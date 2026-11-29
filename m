@@ -1,57 +1,62 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1795978814;
-	b=jNf/KS9EVImfsL7tDT4/noFuNC0E9ayqVDib5bTfLpVdUd+IOQW+5w5b2C4Jy1eBuGio
-	 SZxWK56WZIek1cXqnDzTjwJ7e2y51BfLW8Vv1HZn7n3pEKbay8CIi4sxOFRXNxbMMdPg8
-	 rgIs2FU+0wv4iIsaAGse467AvHfuz95jx6CEkx72A+AFH9GiDZ5QB8ikos6XYblm4+cBY
-	 i5zAetgrw1NAV8ngE+nyjSQKM0hI13xJhxrQiwSkz2Z3BIZV8AYMLxRLHgDSsuMWUhlMI
-	 wxHapGmPJcxfaFKdyzYTKtZN2dSlpSvcK16XkT9YxtP9qoYUc7u/TJP4WvJ5WCttmJw==
+	t=1795978835;
+	b=Yvo0d7trcciBeJwtN+4kqf7aD6iAT6kjoVsggw4pzduJMJVLHkC792ib/g76gn71kjq9
+	 2SIsUp3OqCL3Ul4gHP0Fjo4dwuIv7jwUDNJjEiMIfcC2XHJcZQiWfhJJGK90ULcH5DC93
+	 eCARIthFI7yNAPeQIJqtseAGE9KIMEfpTV7qwLDWA77nSCe8MFrgXwGFxpVxjuGuoWxmG
+	 arXzW0FC1Artf/im55oEcbmOOU5MfiPoOz+ozrd283vqIfAj20aiiXIcBN0t1Ww+XbR0g
+	 Mpnc6zkZLf7RMK2pHd70uWovLNHufqKZc8azfnV/bgprltOyiDOmsJubh4r6dA2hc4g==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1795978814;
+	a=rsa-sha256; c=relaxed/relaxed; t=1795978835;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding;
-	bh=BYJ/qsH7uWMawtLx3E4CxsgnwS5Ckg+FBVjfL9BnZqA=;
-	b=q9KB6OSImpiJUh7bUnkd8KXCZf88f2pfeMUBPLEZCL1rtP59S7inPTvfsTzaczcThseN
-	 1H9ONU+q7cGjaiRo9odBnN7pWFT+vPdqegj1GbVuz+Xzq0dVlLtOlWA9gvtzenYhx9xGm
-	 ooWTMVJ6kXAIzZqUJMmKsBNY91Qeh/lNBzO0YwZRlK3fwINtrq8o1tLqADNYQxjXDVz/L
-	 X5bYq+XVi/cah0UJihdJd9Ko/rav6z6bjxkY/wVO0YSRM6PxuB06LX0GzFfX+OzQfCdmO
-	 rIajwens0fIO6xweK5mJCrOcgaV6WRZWz+Usp0kpPaf9ZH6SA+u4DIVYmYQ3wI1wOuw==
+	bh=E5/GS1XNCPEwQQgk1Wdd8QlMTiywRXVpRRc9WjrdoGs=;
+	b=nGb+c5Bu1twhIEfDYftD4zXER8+9vbskO2RdDzYY4//b38OBHlpAEfFgJbQXFax5GklE
+	 l1YBatOzvbVmljRh7EZiF4U/7CwtFSidVMcvJox7oG6Q2SYWOz1Retbg2z7lgWJn7EAwX
+	 tJW8crk0urL34NciQewBo9DNFQVZVUuYZVlftRtEJvoaGquAk/ltcNfUHABKQ4szd7I0f
+	 5xCx772kSoqT2FYpqbyLB4zWcqII0ySZ3viW5M83LBnmTVj76Vze55gBjT0cslKbIOVTB
+	 6a74wi4VQltcvXzqPcSsAzoS7JtnpLfqnie1YV0nAIahs7UMfwBOxo9++jmV97vRHJQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="SMzO/2Vt";
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=l4Nw9Roh;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 246FA606A32A;
-	Sun, 29 Nov 2026 19:00:13 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DE96C606A323;
+	Sun, 29 Nov 2026 19:00:35 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=SMzO/2Vt
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 4BD2A1F00898;
-	Sun, 29 Nov 2026 19:00:12 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=l4Nw9Roh
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 391E21F00898;
+	Sun, 29 Nov 2026 19:00:34 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1795978813;
-	bh=BYJ/qsH7uWMawtLx3E4CxsgnwS5Ckg+FBVjfL9BnZqA=;
+	s=k20260515; t=1795978835;
+	bh=E5/GS1XNCPEwQQgk1Wdd8QlMTiywRXVpRRc9WjrdoGs=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=SMzO/2Vt+RXNXxj+P9vLh9ggsRhv3zdKcc/0JJ+Z1o4FadPnR1nTUrL0FJvTIESuN
-	 lJhrYt68a4+VqQ0RbHf/VOTPjG06FiWrMj1kA3DXgUB1Hj6WC9BTB+mc1VVhnU2unX
-	 zXOl0zd2eVN0HcbgrGBMSw2XoFovj5EhOUDAzWF61kjqSOPDFcVimNYzoZ4fzDAznJ
-	 oqpyHtzlno+420dbEex9Qy7teR8VQz9FX2P1mFVEFVdpaNTGOE09FkTMM+ulrdMHJR
-	 xAx48aJVLSdzTRqeIKRd6sRLjGtalT4EtcRP+xYRGcsFYxcVetJBkq0MToy6l+7XHP
-	 Wpepgu4t8jQTg==
+	b=l4Nw9RohRf+Wa5vH97ACfwW6qe7FuFmQ6bgWl1pzbs3+4i5mfMkZxRQE+JMw7X1Mo
+	 3jkEWFwWDH34CRVk94koMH0Wi/vqhUEhR+tsfZ8CZs/VN0OlXXZVP9ytuXNRS2EggW
+	 C425VEHt81pIuIbHT4zB7KYQU98/ulsQlydAK0RWwWjKdk5HwwLQd91NWgQP+OGhPn
+	 fLyRdubeqb1zBI6mKQyCoZ9NpHzNWb+GGZOWtuGrJpTgUU1fjs5O/N1Y77ePHIujTh
+	 X75l8CJ/wl8czFjyD/RuE9A6mcET9v9VLADpajA+lWyg75DG6TBJ3S5atdoJTsLBVd
+	 yNgYnQmZHcGnQ==
 From: Sasha Levin <sashal@kernel.org>
-To: stable <stable@vger.kernel.org>,
-	Greg Kroah-Hartman <gregkh@linuxfoundation.org>
+To: stable@vger.kernel.org
 Cc: Sasha Levin <sashal@kernel.org>,
-	regressions@lists.linux.dev,
-	Harshit Mogalapalli <harshit.m.mogalapalli@oracle.com>,
-	Muchun Song <muchun.song@linux.dev>
-Subject: Re: [REGRESSION] 6.12.y: HugeTLB vmemmap restore corrupts LRU links after THP split
-Date: Sun, 29 Nov 2026 13:59:35 -0500
-Message-ID: <2026-11-28-1-daily-reply-0008@kernel.org>
+	luiz.von.dentz@intel.com,
+	eadavis@qq.com,
+	marcel@holtmann.org,
+	linux-bluetooth@vger.kernel.org,
+	syzbot+10bd8fe6741eedd2be2e@syzkaller.appspotmail.com,
+	Dan Carpenter <dan.carpenter@linaro.org>,
+	Dominique Martinet <dominique.martinet@atmark-techno.com>,
+	Salvatore Bonaccorso <carnil@debian.org>,
+	regressions@lists.linux.dev
+Subject: Re: [PATCH 6.1] Bluetooth: L2CAP: Fix corrupted list in hci_chan_del
+Date: Sun, 29 Nov 2026 13:59:51 -0500
+Message-ID: <2026-11-28-1-daily-reply-0024@kernel.org>
 X-Mailer: git-send-email 2.53.0
-In-Reply-To: <100adc4c-d19f-4678-b009-365e47c89c8e@oracle.com>
-References: <100adc4c-d19f-4678-b009-365e47c89c8e@oracle.com>
+In-Reply-To: <20261127080307.3214776-1-dominique.martinet@atmark-techno.com>
+References: <20261127080307.3214776-1-dominique.martinet@atmark-techno.com>
 X-Mailing-List: regressions@lists.linux.dev
 List-Id: <regressions.lists.linux.dev>
 List-Post: <mailto:regressions@lists.linux.dev>
@@ -63,16 +68,17 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-> I propose reverting 4b7920465ee8 pending a restoration change adapted
-> to the 6.12.y metadata layout.
+> This fixes the following trace by reworking the locking of l2cap_conn
+> so instead of only locking when changing the chan_l list this promotes
+> chan_lock to a general lock of l2cap_conn so whenever it is being held
+> it would prevents the likes of l2cap_conn_del to run:
 
-I've reverted it on 6.12, and on 6.18 as well, which has the same
-layout: 622026e87c40 ("mm/hugetlb: remove fake head pages") isn't there
-either.
-
-Muchun, could you send a version of c7bde43f6daf ("mm/hugetlb_vmemmap:
-fix incorrect vmemmap restore in rollback") adapted to 6.12.y and
-6.18.y?
+Thanks, but this is superseded by the copy already queued for 6.1:
+ab4eedb790ca ("Bluetooth: L2CAP: Fix corrupted list in hci_chan_del")
+together with its follow-ups 752a6c9596dd ("Bluetooth: L2CAP: Fix
+use-after-free in l2cap_unregister_user") and 115e6a21c88a ("Bluetooth:
+L2CAP: hold l2cap_conn::lock in l2cap_connect_cfm()"). It will be in
+the next 6.1 release.
 
 -- 
 Thanks,
