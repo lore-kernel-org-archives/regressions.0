@@ -1,56 +1,69 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=62.210.214.84
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1795978836;
-	b=HG24pDILWJj4sbLF1bi+7D4m/w/btXZk93qPhWWH0gC5TNIredZWr4HxiFQaNCAp7W4H
-	 6Eo/0umVCpXjabnlH/edWGjGbJ8v359+Dg2tTNHJvAW7eBkYBexONhaphPsgx1+b0t/57
-	 /JcSuUyZqI8bxUexadZRxH8vFjopr68bKtDm67Y1kwHGVeXoJ4OzCxOX2UnI5kyjSF/rq
-	 9OINyB1CjCBv2adgXetZDGWwuZAxmKnEda7W8nwgdyldzRbvL/3J6Q3/APjmuEvoVw6nZ
-	 8UsLS2uqSApXE4ti3i2vZFA2++edlFHGwjJgE98eXTW7Y27JAH7dFLrlF5msJEHWTNg==
+	t=1795983737;
+	b=c2/l1cpMQrslgVa4Jg/w/XuHDO30WqHvZ1dDwyNYtJllsGFu0AryvAAFzrDzwdJlZehc
+	 5PjqDJshpG+u6xAaAw3q8KUL8LQwKrZAR44BKWU0Zn9FftBbjqZta4s9IMLZQB9prlQYd
+	 t+erLAAHJucSKYPXPGHSI3mmCF6n5fu8Z5F6+bX2ZMy8G4wuSr4W72UtYm5WaAto13+h0
+	 O7vpDZVzyZFT4DC/WizbPwaeOPxiPaWJb7fc/32BZGLKr1rkuwMSfbP0iy0qoxPYqenXj
+	 IYeZaeA+p/SYX0cD4ymhM2Iq51CZSnPIgBt3M031Co4Azv925wGemivdV22RDDd4kKw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1795978836;
-	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
-	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding;
-	bh=SJIYwtJeL5hg3Px0iwp4cRSv2HV/gb3LduSy2Jom9ZU=;
-	b=lv65XEMscROjRXLc2yj4CjzuMDiGmo6aBK+OpHKgWyhTr42mvBJaSQF2Q4RrU4mm3qgQ
-	 32ApSqFzamrhhXCkZmo3XeU8+2+rLcQ/JOEHQbtb9EeA9MaUPW+SFXgltw8AQW3Hhn5xT
-	 U/V0qD95rK3kLNTOeni/vOYyLV6bNFn59b2t2UnjpFJmtfBq6IV1a85CaUvgH2mGIqe92
-	 jupN+4ZwJq9lOTUWsE4a7cdU1/VQOaHLaDZ6hzeCa7To5xGGayuD69IeiHdfQz9fVmejg
-	 ev/IwcE3Ioq+2ZNVgO7HdqQwUF+eqyD9Db+lEoBdkKr3Is2SZf3niuZb8ep/yW7oy7A==
+	a=rsa-sha256; c=relaxed/relaxed; t=1795983737;
+	h=DMARC-Filter:Received:DKIM-Signature:Received:Date:From:To:Cc:
+	 Subject:Message-ID:References:MIME-Version:Content-Type:
+	 Content-Disposition:In-Reply-To;
+	bh=D2w2iHbhgpsi5thLd/JRCvBdkgWG9WO8QhL034HDt+s=;
+	b=Ba9pnrMM9y1F9nIjvjK1zTl9ZQtnwOnN+P3//J20t8L1N9HQHfaPx/l64fd/KFpJLtQh
+	 SZqi/dgQbL3vmJITU/++TVBI1DqaCpIMbcUV9zsW4tGnXKRLVcRl22FtIT6UVi2U379SI
+	 fekhNZZKR6XYR8XXo76jwO9xbdx4Gu/VdjpRtHlaHlHdnN7ek1pOiUofFvLeK+lRoUIF1
+	 tM7jgsERQF24Wklr7yelPPVtefX9wyl1+p1kWeOxPP99YLRwBxiYmqqCy7pfYVFPZi5LG
+	 Dp548VSYAMJcbID/je4hEh3gFcorNKp+Y3BNRXfdzPJ7hungHvEUjMMTnseyPd3H/vw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=GFfox7N7;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=pass header.from=codewreck.org;
+	spf=pass smtp.mailfrom=codewreck.org;
+	dkim=pass header.d=codewreck.org header.i=@codewreck.org header.a=rsa-sha256 header.s=2 header.b=bQgvSsbz;
+	arc=none smtp.remote-ip=62.210.214.84
+Received: from submarine.notk.org (submarine.notk.org [62.210.214.84])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AA389606A329;
-	Sun, 29 Nov 2026 19:00:36 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D4583606A683
+	for <regressions@lists.linux.dev>; Sun, 29 Nov 2026 20:22:10 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D4583606A683
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=codewreck.org
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=codewreck.org
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=GFfox7N7
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id CB0831F00897;
-	Sun, 29 Nov 2026 19:00:35 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1795978836;
-	bh=SJIYwtJeL5hg3Px0iwp4cRSv2HV/gb3LduSy2Jom9ZU=;
-	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=GFfox7N7TjPpqQ1jgwQwTeELXobAx/2Pim0xB9bJA/PW/9/qc9hmf2Vj8Hk0lCBrt
-	 5KV2H/QZ7DebOR1WXDB5fwmfjv4XOw6vfxfq6Bz5pCUt6J/L/PzmSRZUVTjHDP1D29
-	 nhGd59VoPFKpBhq2TwlG+LsVtU3hHrQroSx67/EjC/8UUZLpO9QLas8rWiTBKpy+p5
-	 rLzMl3ISTUbB59PMtxDWSIV/MdStY5E6TrkyO3/p4LBtMRx9DEb1XI0DDC0clrySen
-	 dMq6iaRP4Mq/1nlQTD02aUE7imVMDo1NGKJ49WYyMV9PfZab9DmqN/+GrTI3uK1+Qc
-	 fSTMmbsRKRtkg==
-From: Sasha Levin <sashal@kernel.org>
-To: "stable@vger.kernel.org" <stable@vger.kernel.org>
-Cc: Sasha Levin <sashal@kernel.org>,
-	"regressions@lists.linux.dev" <regressions@lists.linux.dev>,
-	"linux-bluetooth@vger.kernel.org" <linux-bluetooth@vger.kernel.org>,
-	"metatron320@yahoo.com" <metatron320@yahoo.com>
-Subject: Re: [REGRESSION] 6.1.191+: list_del corruption in hci_chan_del from l2cap_chan_destroy
-Date: Sun, 29 Nov 2026 13:59:52 -0500
-Message-ID: <2026-11-28-1-daily-reply-0025@kernel.org>
-X-Mailer: git-send-email 2.53.0
-In-Reply-To: <505718284.984961.1795905405648@mail.yahoo.com>
-References: <505718284.984961.1795905405648@mail.yahoo.com>
+	dkim=pass (2048-bit key, unprotected) header.d=codewreck.org header.i=@codewreck.org header.a=rsa-sha256 header.s=2 header.b=bQgvSsbz
+Received: from gaia.codewreck.org (localhost [127.0.0.1])
+	by submarine.notk.org (Postfix) with ESMTPS id 7CD8C14C2D6;
+	Sun, 29 Nov 2026 21:21:59 +0100 (CET)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=codewreck.org;
+	s=2; t=1795983722;
+	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
+	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
+	 in-reply-to:in-reply-to:references:references;
+	bh=D2w2iHbhgpsi5thLd/JRCvBdkgWG9WO8QhL034HDt+s=;
+	b=bQgvSsbzmq6oS60NxTFIZ5VYO+iCzEBH0TISasa52jJrjbTZ723oA2FwPlN5b2+vntiWjD
+	0084sh8i+pbjiKp3DrA+6FSNfzWBa9xQdmmVDSqnhfI/e/+3v1AnfqxXQdhtoOGAAg+LZf
+	BumGWzZ4ptXmcFQnSz85Y5G+3mg9Zzqp4DbLUhyomtTRz5twAPOVpVNXqa6xEoy1aSVdgy
+	4SLim3gQOo/DLWz18yAesTm7Mo4lcAijlomOhZ6rMcDR1Uu+cJy4R7hkoNDL2ShJuFFe+6
+	lTk7ONjOqh3sH5B/r5tRAviYm2qmC7MVl3YEkK5n7JgVoCahsE6KJ/Rp4z0egw==
+Received: from localhost (gaia.codewreck.org [local])
+	by gaia.codewreck.org (OpenSMTPD) with ESMTPA id 6fca488b;
+	Sun, 29 Nov 2026 20:21:57 +0000 (UTC)
+Date: Mon, 30 Nov 2026 05:21:42 +0900
+From: Dominique Martinet <asmadeus@codewreck.org>
+To: Sasha Levin <sashal@kernel.org>
+Cc: stable@vger.kernel.org, luiz.von.dentz@intel.com, eadavis@qq.com,
+	marcel@holtmann.org, linux-bluetooth@vger.kernel.org,
+	syzbot+10bd8fe6741eedd2be2e@syzkaller.appspotmail.com,
+	Dan Carpenter <dan.carpenter@linaro.org>,
+	Dominique Martinet <dominique.martinet@atmark-techno.com>,
+	Salvatore Bonaccorso <carnil@debian.org>,
+	regressions@lists.linux.dev
+Subject: Re: [PATCH 6.1] Bluetooth: L2CAP: Fix corrupted list in hci_chan_del
+Message-ID: <awyJVs8v4eaeR8Fh@codewreck.org>
+References: <20261127080307.3214776-1-dominique.martinet@atmark-techno.com>
+ <2026-11-28-1-daily-reply-0024@kernel.org>
 X-Mailing-List: regressions@lists.linux.dev
 List-Id: <regressions.lists.linux.dev>
 List-Post: <mailto:regressions@lists.linux.dev>
@@ -60,13 +73,24 @@ List-Unsubscribe: <mailto:regressions+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:regressions+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+Content-Type: text/plain; charset=utf-8
+Content-Disposition: inline
+In-Reply-To: <2026-11-28-1-daily-reply-0024@kernel.org>
 
-> Please either backport ab4eedb790ca (and its follow-ups) to 6.1.y or revert 967473b1e8bb. The same crash has also been reported on Debian's 6.1.192 kernel.
+Sasha Levin wrote on Sun, Nov 29, 2026 at 01:59:51PM -0500:
+> > This fixes the following trace by reworking the locking of l2cap_conn
+> > so instead of only locking when changing the chan_l list this promotes
+> > chan_lock to a general lock of l2cap_conn so whenever it is being held
+> > it would prevents the likes of l2cap_conn_del to run:
+> 
+> Thanks, but this is superseded by the copy already queued for 6.1:
 
-ab4eedb790ca and its follow-ups are queued for the next 6.1 release, so
-no revert of 967473b1e8bb is needed, thanks.
+This mails predates your copy, but yes, I was too lazy to reply to your
+notification just ignore this. Thank you for taking care of it.
 
+FWIW I checked we resolved the conflict the same way (give or take
+whitespace), so feel free to add a reviewed-by to your queue if that's
+the kind of things you do, but don't go out of your way if that's a
+hassle.
 -- 
-Thanks,
-Sasha
+Dominique Martinet | Asmadeus
