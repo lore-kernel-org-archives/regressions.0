@@ -1,69 +1,68 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=188.68.63.102
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=192.198.163.11
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796058766;
-	b=NUpJNntNnni4Gu3THeV0iUkHuIftGJlihNuWJEnGyWLIIwhoJkZplikOemMDTb6ammR8
-	 mQ0c0tM9U0/h9OQQfyOhDYe0i2itZtEd8C4JLFO8Fm9L69UoTppX2EGNpK6boDzyMF5wX
-	 K9IvMDfRXTQt0fKgcQMKIDcTBr0l6weG9USns5/ti6z8coYdyvbKI1x6WUCgK/0PLGfaJ
-	 qTkWybYQ/JWfRKvpTzYBG/a2PTZg4hUNldfImPwdg/LWx1ghR1P9YUMXsl+MqG0W6tI9m
-	 WUUgJfFvpmJ9Rn1AvMN3xOqlXENlItSU5QOzoqR4jK2iIKr/JQCk0RQprL1/d4KVjaw==
+	t=1796062068;
+	b=ot5Febo/Bk+cGlXUj2bRVby/zOYHF8ejdUWBxL4Enl7BQr5hn5uQb5sO9ziJ50Z4z8ez
+	 CWSwq7yTItA2rAibyS1y3jT656e6nKUNywJtEYxLSlOKYnNdQUg1PWdnmmxin/ne8nOvY
+	 /TzSLIkYB6W26wAax14/LVjnAyGdaId2+64A2odrgTpmmRcINiKZhcpGYq+Q3tygzR6g9
+	 m83NBN68YUhE+NgUjOxfBTL+6QvvbKIidyQHtfeDmLrvr6/bPAbt6jyAGxfOsLXhPJtzP
+	 Ra83bxaRI9CtvLb+xcjgkkEOU381ITeRTewxtUfwKlmhaFnVq0fw58oRioIUJAra/Ow==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796058766;
-	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:Received:
-	 Received-SPF:Message-ID:Date:MIME-Version:User-Agent:Subject:From:To:
-	 References:Content-Language:In-Reply-To:Content-Type:
-	 Content-Transfer-Encoding:X-PPP-Message-ID:X-NC-CID;
-	bh=NqPgMtVaXXmvnVOnxmDbmDbxmkXN7WrzrIldwkRLxqg=;
-	b=vnzswxrSWg1HbIlJicPT1qgrY3ZDiCvxjX/Hp5YbvpaVCd/L3+pywdd/V3a6SrcBsLDo
-	 VJLpLV/pvwRPuvMqGgcQnx9liLvRxFRsaiEV+/tEn9PVgC//goAStyj8gQXvDIl91oUUQ
-	 g71pto0FhtTUZGcceZBwX9rEIazpO3Fxa4heCbZ/RFV/u92n0rw0GeDUumqiA2CDc9wRf
-	 TtfA9Z90OMzQ94QjfP/DZQlzBzN7MSnlfnmBTvzSMTKpJ+vjy1XjO8BE2qW+HpBm9c1yp
-	 Go/Qsf3TNDa1YSV4Pfa3y+tY146hJ3HYSup12O6qIYg9Xh+aK98r6E2jwfxnhAMYh4Q==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796062068;
+	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
+	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
+	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Message-ID:Date:
+	 MIME-Version:User-Agent:Subject:To:Cc:References:From:
+	 Content-Language:In-Reply-To:Content-Type:Content-Transfer-Encoding;
+	bh=ISWRH6XO6rOU1I3Qn0cGIXwa9j0zxaeGr0h7loWXDV4=;
+	b=0ckKwe/4CQVO7opLKJuBCzwqxS7Yz/jroQUb3DEHo8DDIgoEOXOzipcpsd95ESOgS0AO
+	 I2wF6uolkExsvtM/pVrWVDbxZZ6hnZYLlXRHWLC0VYzMNwIebFrormBpAtLrfMWph3627
+	 kWywEscwHaoe68vnmr9csLqlc490tdqGDEiGo8JB0OSEadtKayQ8ph8V89FXp2Fo/B7u0
+	 yqpGKR6Vw/cGthXeMRLrikYzPVIv7TtLEfi6obR2pBfpoZ1OeiU0xKy+TY0DTRnVnvsMg
+	 X24BlPyZGoo16jG0ta6zF9oVFK7pnATSZ4d9FrpRUJowy3ijQJ5ZC03RNvJZYWcZG+A==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=leemhuis.info;
-	spf=pass smtp.mailfrom=leemhuis.info;
-	dkim=pass header.d=leemhuis.info header.i=@leemhuis.info header.a=rsa-sha256 header.s=key2 header.b="lRfI/ubv";
-	arc=none smtp.remote-ip=188.68.63.102
-Received: from relay.yourmailgateway.de (relay.yourmailgateway.de [188.68.63.102])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dmarc=pass header.from=intel.com;
+	spf=pass smtp.mailfrom=intel.com;
+	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b="M/sAkR5W";
+	arc=none smtp.remote-ip=192.198.163.11
+Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.11])
+	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CE483606A325
-	for <regressions@lists.linux.dev>; Mon, 30 Nov 2026 17:12:45 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org CE483606A325
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=leemhuis.info
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=leemhuis.info
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 798DF606A320;
+	Mon, 30 Nov 2026 18:07:47 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 798DF606A320
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=intel.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=intel.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=leemhuis.info header.i=@leemhuis.info header.a=rsa-sha256 header.s=key2 header.b=lRfI/ubv
-Received: from mors-relay-2502.netcup.net (localhost [127.0.0.1])
-	by mors-relay-2502.netcup.net (Postfix) with ESMTPS id 4jdVpN2Vccz6BSg
-	for <regressions@lists.linux.dev>; Mon, 30 Nov 2026 18:08:12 +0100 (CET)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=leemhuis.info;
-	s=key2; t=1796058492;
-	bh=NqPgMtVaXXmvnVOnxmDbmDbxmkXN7WrzrIldwkRLxqg=;
-	h=Date:Subject:From:To:References:In-Reply-To:From;
-	b=lRfI/ubvNOzzWyOWhf4B2DXXC6CchqrJ//my5ypfdUThwle2KqFgiSBvLdSFl7/rJ
-	 7mAV06Zobk8OwHRLgHjU5fj4ZbEo8dDw0fLO/UqKpBSHp/rM9vbxUNc0dM8yxRouIy
-	 ejpUd0C9em0qPNc4FHz8A5/ykNRHLOiELT7l+qiBRYBfYCZoFZeQhuZcGoMftKumB5
-	 ot/Ki5R9g09uuqPwj43HB/uU2RNAolQhpQ6Jf4PrGto+qlcAZ1FUfMR1KwCXrGT6yP
-	 76eZZgAUxRAA5ww42rqJ0zntHlnSHZ5i3E9IzG6Wi7A3dYW2m1S26Paa8rsj7Rr5iC
-	 Q+Bc9x2S8VF2g==
-Received: from policy02-mors.netcup.net (unknown [46.38.225.35])
-	by mors-relay-2502.netcup.net (Postfix) with ESMTPS id 4jdVpN1kNWz4xqM
-	for <regressions@lists.linux.dev>; Mon, 30 Nov 2026 18:08:12 +0100 (CET)
-Received: from mxe9fb.netcup.net (unknown [10.243.12.53])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange ECDHE (P-256) server-signature RSA-PSS (2048 bits) server-digest SHA256)
-	(No client certificate requested)
-	by policy02-mors.netcup.net (Postfix) with ESMTPS id 4jdVpM3X0Yz8tH9
-	for <regressions@lists.linux.dev>; Mon, 30 Nov 2026 18:08:11 +0100 (CET)
-Received: from [IPV6:2a02:8108:8984:1d00:a0cf:1912:4be:477f] (unknown [IPv6:2a02:8108:8984:1d00:a0cf:1912:4be:477f])
-	by mxe9fb.netcup.net (Postfix) with ESMTPSA id 9670D5FA00
-	for <regressions@lists.linux.dev>; Mon, 30 Nov 2026 18:07:49 +0100 (CET)
-Authentication-Results: mxe9fb;
-        spf=pass (sender IP is 2a02:8108:8984:1d00:a0cf:1912:4be:477f) smtp.mailfrom=regressions@leemhuis.info smtp.helo=[IPV6:2a02:8108:8984:1d00:a0cf:1912:4be:477f]
-Received-SPF: pass (mxe9fb: connection is authenticated)
-Message-ID: <61e5cc7c-e79c-42af-ac9e-6df31b7216de@leemhuis.info>
-Date: Mon, 30 Nov 2026 18:07:49 +0100
+	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=M/sAkR5W
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
+  t=1796062068; x=1827598068;
+  h=message-id:date:mime-version:subject:to:cc:references:
+   from:in-reply-to:content-transfer-encoding;
+  bh=ISWRH6XO6rOU1I3Qn0cGIXwa9j0zxaeGr0h7loWXDV4=;
+  b=M/sAkR5WCg8FaSmpezm3bVZcD84l8HJ/cxIc01dEPSutXWA3+GbKSrkJ
+   QS9QBxQ4baIJBb5NnRL4//Emp7Esph8iJGfvdE+ksqlL4qIqA8XJVvGi0
+   dYOumDunnPb3IPgkD5iy2jfDbJf8XTGtOXHF+1hgdNl+WuGALsYL24Vs9
+   OJDqAINqZbb5HY6sYw3vmX6oyIHDys0YhPppR0iWxHwAhb0QdSiaOt1Gq
+   9qPoHXegC5ntmCiuweEqQnB6+pKsFwRx95mhDCnTpCrZCnYCWqwI+QCxm
+   HbYrMR97YsR/WcM75HFt+ZtbPvu2z26fkopbmqfbSGgkhJeZ/doXjiWU7
+   Q==;
+X-CSE-ConnectionGUID: qOCGwCBHTZeVsGyUFkvh+A==
+X-CSE-MsgGUID: 9knYuynmT8mOWyNixpuNNg==
+X-IronPort-AV: E=McAfee;i="6800,10657,11982"; a="4821398"
+X-IronPort-AV: E=Sophos;i="6.27,243,1787036400"; 
+   d="scan'208";a="4821398"
+Received: from orviesa003.jf.intel.com ([10.64.159.143])
+  by fmvoesa105.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 30 Nov 2026 10:07:47 -0800
+X-CSE-ConnectionGUID: hSZ5HpLWRdeM1imXbsHchg==
+X-CSE-MsgGUID: PnDS8TIqR+Wj3/KCGK+PBw==
+X-ExtLoop1: 1
+X-IronPort-AV: E=Sophos;i="6.27,243,1787036400"; 
+   d="scan'208";a="12894284"
+Received: from cooperst-gp92.amr.corp.intel.com (HELO [10.125.110.218]) ([10.125.110.218])
+  by smtpauth.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 30 Nov 2026 10:07:47 -0800
+Message-ID: <9e0508a5-5718-49ed-9552-1e3f407f5754@intel.com>
+Date: Mon, 30 Nov 2026 11:07:44 -0700
 X-Mailing-List: regressions@lists.linux.dev
 List-Id: <regressions.lists.linux.dev>
 List-Post: <mailto:regressions@lists.linux.dev>
@@ -74,59 +73,53 @@ List-Owner: <mailto:regressions+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
 User-Agent: Mozilla Thunderbird
-Subject: Re: Thread for updating minor properties of tracked regressions
- [consider ignoring it!]
-From: Thorsten Leemhuis <regressions@leemhuis.info>
-To: Linux kernel regressions list <regressions@lists.linux.dev>
-References: <fb0c84ab-5407-4a17-bbe7-832d8c4a51da@leemhuis.info>
-Content-Language: de-DE, en-US
-In-Reply-To: <fb0c84ab-5407-4a17-bbe7-832d8c4a51da@leemhuis.info>
+Subject: Re: [PATCH v2] ntb: ntb_tool: accept hexadecimal addresses in
+ peer_mw_trans again
+To: =?UTF-8?Q?O=C4=9Fuzhan_Kaynak?= <kaynak.oguzhan0@gmail.com>,
+ Koichiro Den <den@valinux.co.jp>
+Cc: Jon Mason <jdmason@kudzu.us>, Allen Hubbe <allenbh@gmail.com>,
+ ntb@lists.linux.dev, linux-kernel@vger.kernel.org,
+ regressions@lists.linux.dev, yangqixiao <yangqixiao@inspur.com>,
+ stable@vger.kernel.org
+References: <20261127154157.3541-1-kaynak.oguzhan0@gmail.com>
+ <aw1hCuLuy095Js8m@z790sl>
+ <CAAKAQ7LG8hws9tFJpyvxqhC06VOWvfMES+Vp+mDPV=uBkLWEfA@mail.gmail.com>
+From: Dave Jiang <dave.jiang@intel.com>
+Content-Language: en-US
+In-Reply-To: <CAAKAQ7LG8hws9tFJpyvxqhC06VOWvfMES+Vp+mDPV=uBkLWEfA@mail.gmail.com>
 Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 7bit
-X-PPP-Message-ID: 
- <179605846980.2603486.14767674145269794098@mxe9fb.netcup.net>
-X-NC-CID: HTmAtduwQJHcqBDLM1495MZm9PVdiyrudXlA7Y1CA3Omi8Rz6Ng=
+Content-Transfer-Encoding: 8bit
 
 
 
-On 3/9/24 11:18, Thorsten Leemhuis wrote:
-> Hi! This is the start of a thread I'll use for updating minor properties
-> of regressions tracked by regzbot. Consider telling your mailer to
-> ignore this thread, the replies are unlikely to be of relevance for you,
-> but done here to ensure a public paper trail.
+On 11/30/26 9:02 AM, Oğuzhan Kaynak wrote:
+> On Sun, Nov 30, 2026, Koichiro Den wrote:
+>> With v2, "0x1000:0x1000" now just clears the MW and returns success.
+>> Shouldn't that only happen when the whole size field really represents zero
+>> (e.g. "0x1000:0")?
+> 
+> Yes, the size is still parsed with %zu there, which stops at the 'x'.
+> 
+>> My first thought was to use kstrtou64(.., 0, ..) for both fields. But should
+>> "010" mean 8 or 10? Looking into it, it seems that "010:010" was (8, 8) before
+>> 21fbdc4d0b1e, is (10, 10) on mainline, and would be (8, 10) with v2.. :(
+>>
+>> I think the choice of base is the maintainer's call, but AFAIC it would be nice
+>> to document whichever rule we settle on.
+> 
+> Thanks, good catch. Unless Jon prefers otherwise, I'd use base 0 for both
+> fields in v3 (kstrtou64() for the address, kstrtoul() for the size): that
+> is what "%lli:%zi" did before 21fbdc4d0b1e, so "010:010" would be (8, 8)
+> again, and it matches every other number ntb_tool parses (kstrto*() with
+> base 0, or %lli). Trailing garbage would be rejected in both fields, so
+> "0x1000:0x1000" maps 0x1000 bytes and only a real zero unmaps, and I'd
+> document the rule next to the usage example at the top of ntb_tool.c.
+> 
+> I'll send v3 in a couple of days if there are no objections.
 
-#regzbot report:
-https://lore.kernel.org/all/20261127-b4-fuse-wt-eof-v1-0-e055e2af652d@exe.dev/
-#regzbot introduced: ef7e7cbb323f
-#regzbot title: fuse: data loss when writeback races a write-through
-extending write
-#regzbot fix: fuse: update i_size before unlocking the EOF folio in
-write-through writes
+Sounds good to me. Thanks for documenting.
 
-#regzbot report:
-https://lore.kernel.org/lkml/20261126031625.166614-1-kaynak.oguzhan0@gmail.com/
-#regzbot fix: ntb: ntb_tool: accept hexadecimal addresses in
-peer_mw_trans again
+> 
+> Best regards,
+> Oguzhan
 
-#regzbot report:
-https://lore.kernel.org/all/CAGyO31tYkSetfYtH3pcziC3=jM6mxVYEsw1BieUxv9G_theY0g@mail.gmail.com/
-#regzbot introduced: d201427d0319
-
-#regzbot report: https://bugzilla.kernel.org/show_bug.cgi?id=222345
-#regzbot introduced: 3958bf16e2fe1b1c95467e58694102122c951a
-#regzbot title: PCI: bridge window sized as plain sum of children loses
-NVMe/NIC/GPU behind chipset bridge
-#regzbot dup:
-https://lore.kernel.org/all/CABhMZUW75FuU4cYQ8qeWYv-An2_gi+gysb2UwRaSrEkMrzrtNQ@mail.gmail.com/
-#regzbot fix: PCI: Fix composite resource sizing
-
-#regzbot report:
-https://lore.kernel.org/all/CACKiatc1Bj2et4kcXDJiYx28XXxoo6iHPc9nYt3GhTCxUmdnsA@mail.gmail.com/
-#regzbot introduced: v7.3.3..v7.3.4
-#regzbot title: Creative Sound Blaster X3 (041e:3264) fails USB audio probe
-
-#regzbot report:
-https://lore.kernel.org/lkml/HYhMd0Klo0XE_yiVY7XmsgyKKFDwKHfKRy22KrycLcYd0V_ykA4xdbBMJXkA07YX3os6qK-NhMIVi6ITo-CkNIIF0e-GcI0UwwZmdDhAJ0I=@protonmail.com/
-#regzbot introduced: c376a3456d8b
-#regzbot dup:
-https://lore.kernel.org/all/5ad27a97aafbc08a8702d5b90d09cd59@posteo.de/
