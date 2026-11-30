@@ -1,75 +1,64 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=188.68.61.103
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=216.40.44.17
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796046667;
-	b=T6bVzBlhzgihiwk0CGbqQ0s9EU8Lmp6lcKoNBrg62CRCxYF4HcufMu+oNdSc/Zul6Wbv
-	 5bJ1AYKj4FQFxj9sbR44U9ROBx4940L+Nb5U2TBoR2Jv+jP5AR1awi+eBSWKw2W04cQhB
-	 YUs+EG+grrjv9ZC2eZeSqZ3c/moFpiAIeJc/2nh/bcinwoOsdDECNhzDDX9Rsl0Bw4adL
-	 P9qkRyGCDgBgI8c/82b8J4v6cuYQMyq0LX2SzeaRTC9QPQ7RLQkOUiyi7V6UdOLCAoF3f
-	 9BoKIEwwuxC5u2Sl9pfr/DghDH/a3m04UbYvpA7+qZCDe9nEbmX+l99YP3BRdbj23Ew==
+	t=1796048174;
+	b=18rhjKd9ePtyKbPhfVPxm+DQ8iV1ton0HdIkICF1gPdvyFETyf+2Vmc4qzFBCryq8NgA
+	 GZ2hIXVsjg7Nrc1oKP3rLuvUHk7IemE7uhVR8EsOPTEcuM+hkLypmn6sgBlv1gWnIkUfk
+	 iXRVCyVdR+tuUn8aHJhG9XKaXClCfBB+XVZw9vI80qC/9Ewpvpgx7Flxx1E4Ydp42N24l
+	 sM+LPt+7BZJWAG8o7Y+zqRuCX+h16fGqq9QnCwQKXncRVpQxAzkSNV5G1lm9SYoIbqiUk
+	 jtIyCK7uMG67YP0Q34j2BmFSPIionIshBBz1/Lh4svtxwyMKJT1xbRsvrQw5PKhiLjw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796046667;
-	h=DMARC-Filter:Received:DKIM-Signature:Received:X-Virus-Scanned:
-	 X-Spam-Flag:X-Spam-Score:X-Spam-Level:X-Spam-Status:Received:Received:
-	 Received-SPF:Message-ID:Date:MIME-Version:User-Agent:Subject:To:
-	 References:From:Content-Language:In-Reply-To:Content-Type:
-	 Content-Transfer-Encoding:X-PPP-Message-ID:X-Rspamd-Server:
-	 X-Rspamd-Queue-Id:X-NC-CID;
-	bh=vObciTTefEPLMGDQV/oWTFY/Eo+RbOAhx3/+J7dTzpo=;
-	b=5G05BKBJbL3g0wRgt+V0xTdqwKdm0vziHwdzosC/hKszV7io3sOSGUetkY8KPUWynsP+
-	 z8I2qnrs8N0FvRtgqL+biVsX+p38XXEgrFOppTu4QuPtnxw3q3V+8bmV3FG/e9Py65orl
-	 6xGTirjdkMvT9c+chkI8n55Uo4qh3rvDv6iLeLtg7V1XePknrMJ2EORqg9sTSmwkiHMNS
-	 FJS+64jXL1Bchn9s+YFJfPVxQ3CIWOyPk7QQeDoHbz9bM/ilw5bU/n2Ccpsgk8x12VMQO
-	 MK2d6HtJrHTQa82NyWsvuc44WpBr7wTeBu60gEvuJxsSjkh1ntWqqUM2NoQ7u0WzbAw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796048174;
+	h=DMARC-Filter:Received:Received:Date:From:To:Cc:Subject:Message-ID:
+	 In-Reply-To:References:X-Mailer:MIME-Version:Content-Type:
+	 Content-Transfer-Encoding:X-Stat-Signature:X-Spam-Status:
+	 X-Rspamd-Server:X-Rspamd-Queue-Id:X-Session-Marker:X-Session-ID:
+	 DKIM-Signature:X-HE-Tag:X-HE-Meta;
+	bh=w5JpH/Uk8xdjdlixTU2h6qvqF3wUUbO4X4WTzlanac4=;
+	b=zMFcoRAHQr3tczxF22pYDmQwH+hb1XIkhS/VBeZhvs/r8OkLDsq7So+MCo1ZwyE/kTrE
+	 Qk3ogJX3d8MA+zhbOjUlzFH7P1YvbP8to9Nu9DWNwPMCFcoZH5hgSszqv+LL8vD4cINoF
+	 7weN2dIFi3XMjISaJKVDuUP9f5dAigwzgUR3Cub+DNeawrhxLw8V4Sdeqs8NUIHDmp911
+	 ihldkCzfOoivx6dq5dDoaq3A1TzIi/FWc0ting+hx1IxGwxuQi7+NcoxVOcok8fMlrrAy
+	 8XEbYp5qdpnXmfXiu7OKlf0mqpgME0qbyVn30YyiE8Dl71RBogtycd4TtkbdLwpU6rw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=leemhuis.info;
-	spf=pass smtp.mailfrom=leemhuis.info;
-	dkim=pass header.d=leemhuis.info header.i=@leemhuis.info header.a=rsa-sha256 header.s=key2 header.b=R+MPa00W;
-	arc=none smtp.remote-ip=188.68.61.103
-Received: from relay.yourmailgateway.de (relay.yourmailgateway.de [188.68.61.103])
+	dmarc=pass header.from=goodmis.org;
+	spf=pass smtp.mailfrom=goodmis.org;
+	dkim=pass header.d=goodmis.org header.i=@goodmis.org header.a=rsa-sha256 header.s=dkim1 header.b=f3vDGhle;
+	arc=none smtp.remote-ip=216.40.44.17
+Received: from relay.hostedemail.com (smtprelay0017.hostedemail.com [216.40.44.17])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 47EE7606A31C
-	for <regressions@lists.linux.dev>; Mon, 30 Nov 2026 13:51:06 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 47EE7606A31C
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=leemhuis.info
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=leemhuis.info
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D46C8606A329
+	for <regressions@lists.linux.dev>; Mon, 30 Nov 2026 14:16:13 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D46C8606A329
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=goodmis.org
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=goodmis.org
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=leemhuis.info header.i=@leemhuis.info header.a=rsa-sha256 header.s=key2 header.b=R+MPa00W
-Received: from mors-relay-8403.netcup.net (localhost [127.0.0.1])
-	by mors-relay-8403.netcup.net (Postfix) with ESMTPS id 4jdQQJ0tMgz8PHd;
-	Mon, 30 Nov 2026 14:50:32 +0100 (CET)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=leemhuis.info;
-	s=key2; t=1796046632;
-	bh=F+2GTk4B8sjKO22LFxkPDUQqB8OGshkiAz+RvPrWGuU=;
-	h=Date:Subject:To:References:From:In-Reply-To:From;
-	b=R+MPa00WGi+AWdqT2IKOoKSzczdzauvAUbV6LxXq9NZ2KK+WXARbhd+TnY9zUqLv7
-	 DxAyn8z9sOhUicGIlGlHcSx7sqT8ycqrLQl+1maKszabU9giR6lMuIYz+e41KHyk69
-	 W03cTMCqOXjNnsbIlUO1XDZ+QM/9xksT1cfZ0nIe18VQPGw7rbke7W0l3xF16IItCL
-	 mTFXYr6URkpFW9wLh/lLFXtDlEpMSzt9B8BIFb+v98m2GEfH21xPcqWKPa1+PnKdwA
-	 XtpwKfUDQwcaIDgdh5elrKcEDLZtFxFW4S4cYmTplmawqxGdH3I6rwX0bpi2Amy9gs
-	 S3V1J+MCOtLzA==
-Received: from policy01-mors.netcup.net (unknown [46.38.225.35])
-	by mors-relay-8403.netcup.net (Postfix) with ESMTPS id 4jdQQJ06sdz8PHJ;
-	Mon, 30 Nov 2026 14:50:32 +0100 (CET)
-X-Virus-Scanned: Debian amavisd-new at policy01-mors.netcup.net
-X-Spam-Flag: NO
-X-Spam-Score: -2.901
-X-Spam-Level: 
-Received: from mxe9fb.netcup.net (unknown [10.243.12.53])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange ECDHE (P-256) server-signature RSA-PSS (2048 bits) server-digest SHA256)
-	(No client certificate requested)
-	by policy01-mors.netcup.net (Postfix) with ESMTPS id 4jdQQB1vJ4z8v5R;
-	Mon, 30 Nov 2026 14:50:26 +0100 (CET)
-Received: from [IPV6:2a02:8108:8984:1d00:a0cf:1912:4be:477f] (unknown [IPv6:2a02:8108:8984:1d00:a0cf:1912:4be:477f])
-	by mxe9fb.netcup.net (Postfix) with ESMTPSA id BCAA85F957;
-	Mon, 30 Nov 2026 14:50:18 +0100 (CET)
-Authentication-Results: mxe9fb;
-        spf=pass (sender IP is 2a02:8108:8984:1d00:a0cf:1912:4be:477f) smtp.mailfrom=regressions@leemhuis.info smtp.helo=[IPV6:2a02:8108:8984:1d00:a0cf:1912:4be:477f]
-Received-SPF: pass (mxe9fb: connection is authenticated)
-Message-ID: <13220e37-2d36-434b-8cc3-e2033b165f6f@leemhuis.info>
-Date: Mon, 30 Nov 2026 14:50:18 +0100
+	dkim=pass (1024-bit key) header.d=goodmis.org header.i=@goodmis.org header.a=rsa-sha256 header.s=dkim1 header.b=f3vDGhle
+Received: from omf03.hostedemail.com (lb01a-stub [10.200.18.249])
+	by unirelay06.hostedemail.com (Postfix) with ESMTP id C56C5A8426;
+	Mon, 30 Nov 2026 14:16:06 +0000 (UTC)
+Received: from [HIDDEN] (Authenticated sender: rostedt@goodmis.org) by omf03.hostedemail.com (Postfix) with ESMTPA id B406B6000F;
+	Mon, 30 Nov 2026 14:16:04 +0000 (UTC)
+Date: Mon, 30 Nov 2026 09:16:03 -0500
+From: Steven Rostedt <rostedt@goodmis.org>
+To: Chaosheng Qu <chaosheng.qu.linux@gmail.com>
+Cc: Martin King <martin3kx@gmail.com>, Peter Zijlstra
+ <peterz@infradead.org>, Juri Lelli <juri.lelli@redhat.com>, Thorsten
+ Leemhuis <regressions@leemhuis.info>, regressions@lists.linux.dev,
+ linux-kernel@vger.kernel.org, linux-rt-users@vger.kernel.org
+Subject: Re: [PATCH] sched/rt: push a queued task when its priority is
+ boosted
+Message-ID: <20261130091603.51ee966b@gandalf.local.home>
+In-Reply-To: <179526068763.97100.12205093734161349836@gmail.com>
+References: <CAEB5A_91hob8ddOhW=PrO1=O7GrFmSxY3r1-_Ard6x8KHHuJGA@mail.gmail.com>
+	<20260814183652.611e7ecf@gandalf.local.home>
+	<6db9c47f-a1f8-49dd-9e80-f9014d75f9e8@leemhuis.info>
+	<20260903092037.5b739980@gandalf.local.home>
+	<20261015061915.126442-1-chaosheng.qu.linux@gmail.com>
+	<20261015084615.05957ae3@gandalf.local.home>
+	<179526068763.97100.12205093734161349836@gmail.com>
+X-Mailer: Claws Mail 3.20.0git84 (GTK+ 2.24.33; x86_64-pc-linux-gnu)
 X-Mailing-List: regressions@lists.linux.dev
 List-Id: <regressions.lists.linux.dev>
 List-Post: <mailto:regressions@lists.linux.dev>
@@ -79,94 +68,55 @@ List-Unsubscribe: <mailto:regressions+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:regressions+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [REGRESSION] linux 7.3.6 adds +8.03s stall before start_kernel()
- / first printk on MSI Modern 15 H AI C1MG (worked in 7.3.5)
-To: V SS KARTHIK <vsskartheek@gmail.com>, Greg KH
- <gregkh@linuxfoundation.org>, stable@vger.kernel.org, x86@kernel.org,
- linux-efi@vger.kernel.org, regressions@lists.linux.dev
-References: 
- <CAGyO31tYkSetfYtH3pcziC3=jM6mxVYEsw1BieUxv9G_theY0g@mail.gmail.com>
- <2026113026-doctrine-freefall-1d53@gregkh>
- <CAGyO31vHaQWpg_LEg4u4u33RNnCz3DJxiMZy7WfykgoX1cuyDQ@mail.gmail.com>
- <CAGyO31sFLM8eGXneNSmsV31AjBxu2HuDF7AhHx3R4bgrk0F+qA@mail.gmail.com>
- <CAGyO31sRCoq3LXVAM2fMbQR5HUv5X0_g+NMW3poOEVqc2h9=4g@mail.gmail.com>
-From: Thorsten Leemhuis <regressions@leemhuis.info>
-Content-Language: de-DE, en-US
-In-Reply-To: 
- <CAGyO31sRCoq3LXVAM2fMbQR5HUv5X0_g+NMW3poOEVqc2h9=4g@mail.gmail.com>
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 8bit
-X-PPP-Message-ID: <179604661912.1128242.4194126844615956895@mxe9fb.netcup.net>
-X-Rspamd-Server: rspamd-worker-8404
-X-Rspamd-Queue-Id: BCAA85F957
-X-NC-CID: aXbDO/0bBTvb4vNjjuiGyPzxcDyfLubgmUSeJIC1wgxVLWj0LLI=
+Content-Type: text/plain; charset=US-ASCII
+Content-Transfer-Encoding: 7bit
+X-Stat-Signature: 7ndbo71er68wnhbz7n6f3gtsc9tsk5ye
+X-Rspamd-Server: rspamout05
+X-Rspamd-Queue-Id: B406B6000F
+X-Session-Marker: 726F737465647440676F6F646D69732E6F7267
+X-Session-ID: U2FsdGVkX18JJXlJP/WgbXYwOgNswq3RsSqcmMWPXpk=
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=goodmis.org; h=date:from:to:cc:subject:message-id:in-reply-to:references:mime-version:content-type:content-transfer-encoding; s=dkim1; bh=w5JpH/Uk8xdjdlixTU2h6qvqF3wUUbO4X4WTzlanac4=; b=f3vDGhlewVAkcMaP3zEvYTbyxJGi5CvzWPj+/vj54DhpfE2GYCgTkv/JJIc/ciEOVykVa6vqvpz7hGgxhPIprfDiuKkspt3PO4+UBIsnrmUoBCG91gw0MkVVaedEj3zaAyynNI3sSskwd01I6R9zBj06SnSrZa03QPRp8/PzNdE=
+X-HE-Tag: 1796048164-847616
+X-HE-Meta: U2FsdGVkX1+pc8zMrTBI9j4aXw5fgKIv/qW42SevGtDApl6ofpKg8Mbyl9VXc/uuqEem2IwrBRkWIMnXz5OpctfvRMu0qg713zF0yQ3FgSoY7Lz3D2gibB3rhImjAAdPQ4BktfcfcXFpKT7tFLqoezwA3M47KNuxT9T0HTVHGC95bWgwX3+Cf1nUF2GvgU680FXG5Hv1A9kK13j1t+/Uq7C7k5VEiu4HOKaLMmX1VHMDs4S+tG6Ntu8BTBnzJTpAkUmkbUeC42kHDibgfLAEtxDAXjycLv8EQJciJ32MtPjxpHnzq5QDvV0qnZLUmcdFQwUl7QsVXtinvbrMErEhdkaIPP4OQIp5
 
-On 11/30/26 13:07, V SS KARTHIK wrote:>
-> Reporting a boot-time regression in stable 7.3.6 (details also sent
-> to Greg earlier). git bisect between v7.3.5 and v7.3.6 points to:
-> 
->   d201427d0319 ("ACPI: scan: Stop calling acpi_bus_init_power() early")
->   (upstream 2f4ddf2bd1ba)
-> 
-> Kernel time as reported by systemd-analyze is ~0.55s on the parent
-> and ~8.5s with this commit, reproducible across rebuilds.
-> 
-> Confirmed by reverting only this commit on top of v7.3.6: kernel
-> time drops back to 584ms.
-> 
-> First kernel message timestamp in the attached logs:
->   7.3.5-arch1-1: 0.71s
->   7.3.6-arch1-1: 8.74s
-> There is no large gap inside either log; the delay is before the
-> first printk.
-> 
-> Hardware: MSI Modern 15H AI C1MG-045IN, BIOS E15H5IMS.110
-> I have not tested mainline.
-> 
-> Attached: bisect.log, dmesg-7_3_5-good-redacted.log,
-> dmesg-7_3_6-bad-redacted.log (MAC addresses, hostname and
-> machine-id redacted). I can test patches or collect more data if
-> that helps.
+On Sat, 21 Nov 2026 19:31:27 +0800
+Chaosheng Qu <chaosheng.qu.linux@gmail.com> wrote:
 
-A fix[1] for the culprit will be in the next 7.3.y release. Just a lucky
-guess, as this is not my area of expertise, but might be worth trying:
-https://lore.kernel.org/all/20261127142238.1260712-1-gyokhan@amazon.de/
+> diff --git a/kernel/sched/rt.c b/kernel/sched/rt.c
+> index 85303add7..db93bfff7 100644
+> --- a/kernel/sched/rt.c
+> +++ b/kernel/sched/rt.c
+> @@ -2499,6 +2499,19 @@ prio_changed_rt(struct rq *rq, struct task_struct *p, u64 oldprio)
+>  		 */
+>  		if (p->prio < rq->donor->prio)
+>  			resched_curr(rq);
+> +
+> +		/*
+> +		 * A (PI) boost can make @p the highest priority
+> +		 * pushable task on this rq while it still cannot run
+> +		 * here, because the running task is of equal or higher
+> +		 * priority. If @p's affinity excludes the CPUs that
+> +		 * become idle, the pull side cannot pick it and it may
+> +		 * stay queued until the current task schedules out.
+> +		 * Trigger a push for the new priority.
+> +		 */
+> +		if (oldprio > p->prio && p->nr_cpus_allowed > 1 &&
+> +		    p->prio >= rq->donor->prio)
+> +			rt_queue_push_tasks(rq);
+>  	}
+>  }
 
-Ciao, Thorsten
+Nit, it should be an if/else statement:
 
-[1] b91ad39f29ce ("ACPI: PM: Avoid initializing power management for
-absent devices")
+	if (p->prio < rq->donor->prio) {
+		resched_curr(rq);
+	} else if (oldprio > p->prio && p->nr_cpus_allowed > 1) {
+		/*
+		 * The task priority increased but not more than the
+		 * current running task. There may be other CPUs that this
+		 * task can now run on. Let's check for that.
+		 */
+		rt_queue_push_tasks(rq);
+	}
 
-
-> On Mon, Nov 30, 2026 at 5:27 PM V SS KARTHIK <vsskartheek@gmail.com> wrote:
->>
->> Hi Greg,
->>
->> git bisect between v7.3.5 and v7.3.6 points to:
->>
->>   d201427d0319 ("ACPI: scan: Stop calling acpi_bus_init_power() early")
->>   (upstream 2f4ddf2bd1ba)
->>
->> Kernel time as reported by systemd-analyze is ~0.55s on the parent
->> and ~8.5s with this commit, reproducible across rebuilds.
->>
->> Confirmed by reverting only this commit on top of v7.3.6: kernel
->> time drops back to 584ms.
->>
->> First kernel message timestamp in journalctl -b -k -o short-monotonic
->> on the distro kernels:
->>   7.3.5-arch1-1: 0.717s
->>   7.3.6-arch1-1: 8.688s
->> There is no large gap inside either log; the delay is before the
->> first printk.
->>
->> Hardware: MSI Modern 15H AI C1MG-045IN, BIOS <version>.
->> I have not tested mainline.
->>
->> Attached: bisect.log, dmesg-7.3.5-good.txt, dmesg-7.3.6-bad.txt.
->> I can test patches or collect more data if that helps.
->>
->> Thanks,
->> Karthik
-
+-- Steve
