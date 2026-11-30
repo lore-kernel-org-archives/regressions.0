@@ -1,70 +1,75 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=188.68.61.103
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=188.68.63.166
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796056308;
-	b=X9PQkkIAOXPbnz7KsqrUpt3SE5cftN3bEOf5wPHyVGe9npGlELA2ynV2CqAQgTMzpS7z
-	 VQPdBSLNUMKxPxfqYlG5+8B2nPLiIVzrPriKtadIPdBBi2GeH2cfzHZDlIo3w17/p4tSu
-	 /QWbO1r0bzcEDHQbKwv86a+vcjUIhJbLj9KNJasNXAz/CjzT0SX95Vck2NL89ddCFVrCA
-	 y2MFUZHg58WWF+UNVO8q9tZXdhIs6X8ScJJ4S0XPzlftLGRoXyR6aIS41+eJjz5LJHrT9
-	 Yky7UDOo7fPQ3Zlva99ET0GTUHlQXBji5tlF+JUXOUlfGTcqyJDe/CqhE3jtR3xCr7g==
+	t=1796056640;
+	b=qm03qTvE4sFGejSomrVPvlrjpsUzKJUkB1PDtW70X1/i+Oqnt50MPp6FFG7KZBYX+hJg
+	 qowfsBM+2YBIFAeZZ1WZiwve80W3PhrdA7psdTNIcaxZlaBWujdQD3YYBELpUZX6CROJF
+	 Nrh95ah+earBQRTeSIPHcnWci8/kvo9O4quSG3VRjhFAOGzpnKRP4GJMxzc73iEMNFUFA
+	 Z1pBYplGOg4ehHikynmDkPKJs9NtFM+evsbibYJQyiyUqpbCjUaFiRrtK4GIuSnqU7KTq
+	 9j5zp2nGf3H+ShaYl6m4wQcSFOed5MW/scaNrAV2Etg3aILE5ZRUdUmsR0pO/zJFC3g==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796056308;
-	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:Received:
+	a=rsa-sha256; c=relaxed/relaxed; t=1796056640;
+	h=DMARC-Filter:Received:DKIM-Signature:Received:X-Virus-Scanned:
+	 X-Spam-Flag:X-Spam-Score:X-Spam-Level:X-Spam-Status:Received:Received:
 	 Received-SPF:Message-ID:Date:MIME-Version:User-Agent:Subject:To:Cc:
 	 References:From:Content-Language:In-Reply-To:Content-Type:
 	 Content-Transfer-Encoding:X-PPP-Message-ID:X-Rspamd-Server:
 	 X-Rspamd-Queue-Id:X-NC-CID;
-	bh=ofoRPSD/awe+WP8Bc7/9HphmVuzj9DXe79suHkRSlik=;
-	b=q7pwy+tyiwFw+jUxyyrTUmaFmvSRBFcmoDQl+B0lLOwD+3O2+tOzEUPOhmqPv9CXY8K5
-	 g9N5YMMOrB2DwXllMEwo+SRnUNB8GHJE38kk8G4s2tDyuq58fM3eFcCIsqxixSM/SNlmC
-	 K9rvtI4scrbcnsfvAjUpdqxpsvCt1dcBpQO8Kj/Ew1wB4Fq2Te6WFSbpRPEJF9wowxlmd
-	 OvTH8crnGQyLuzZ7DNcFUNk5usWfKCGyLzbeDrpG+GDengsz3eG+zPO40DyB4Llu4r6Vm
-	 Lmfp7MlpBIFfXiArsgJ8Lz+iluATHFdYsYhmG7rXKgTR2hkhQ15iHKH3DnX0VfpRHKw==
+	bh=U4hmkXO48RjIlE9dIPKjTnS/0p/kICf4zZinPDZK5JA=;
+	b=wM6JrLnq/7P2xBq0YWWu6HUUk0iwavvGI3+B4/vkdG6CPG3iorpsJY6iZiKIutevY+bi
+	 1BaOkdeeseQ3WqXU2mhamOFhc2OhsKwu6AEWho6BXNSjhYvLEPO3R0uDKnFBLMN8uGI1s
+	 GQKgLQW27bWwWWNiVFndTklf9XlXZ2yMoxJb5NQVPmqXhVirm/PH9zMR+XIFPoIoq5p+t
+	 HUhimrQlHer5iCF51Ye30RrY6YvrFnsNWccIFTz3D8d9tkVMzI6Qoxxjutofm4ncO4buA
+	 fObX0A7OWsgvdkdSniPacbZtR3pvIHaDVphElEr9uBZyb+wIub+n9+P1CsQlz0BfaXw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=leemhuis.info;
 	spf=pass smtp.mailfrom=leemhuis.info;
-	dkim=pass header.d=leemhuis.info header.i=@leemhuis.info header.a=rsa-sha256 header.s=key2 header.b=PwANaKBE;
-	arc=none smtp.remote-ip=188.68.61.103
-Received: from relay.yourmailgateway.de (relay.yourmailgateway.de [188.68.61.103])
+	dkim=pass header.d=leemhuis.info header.i=@leemhuis.info header.a=rsa-sha256 header.s=key2 header.b=TXMTkDLF;
+	arc=none smtp.remote-ip=188.68.63.166
+Received: from relay.yourmailgateway.de (relay.yourmailgateway.de [188.68.63.166])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 78E55606A320
-	for <regressions@lists.linux.dev>; Mon, 30 Nov 2026 16:31:47 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 78E55606A320
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 37D9F606A320
+	for <regressions@lists.linux.dev>; Mon, 30 Nov 2026 16:37:20 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 37D9F606A320
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=leemhuis.info
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=leemhuis.info
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=leemhuis.info header.i=@leemhuis.info header.a=rsa-sha256 header.s=key2 header.b=PwANaKBE
-Received: from mors-relay-8403.netcup.net (localhost [127.0.0.1])
-	by mors-relay-8403.netcup.net (Postfix) with ESMTPS id 4jdV0H5fpZz8L6S;
-	Mon, 30 Nov 2026 17:31:43 +0100 (CET)
+	dkim=pass (2048-bit key, unprotected) header.d=leemhuis.info header.i=@leemhuis.info header.a=rsa-sha256 header.s=key2 header.b=TXMTkDLF
+Received: from mors-relay-8202.netcup.net (localhost [127.0.0.1])
+	by mors-relay-8202.netcup.net (Postfix) with ESMTPS id 4jdV6b1xJcz4J87;
+	Mon, 30 Nov 2026 17:37:11 +0100 (CET)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=leemhuis.info;
-	s=key2; t=1796056303;
-	bh=1eoNgerzuwlsmXMtOhmTE7q2cuuBYdGqkKAlLOKe5x4=;
+	s=key2; t=1796056631;
+	bh=U4hmkXO48RjIlE9dIPKjTnS/0p/kICf4zZinPDZK5JA=;
 	h=Date:Subject:To:Cc:References:From:In-Reply-To:From;
-	b=PwANaKBENJvxzhw/gtXaSqvrxkMhHxE4eQKkWvBGiJgbiEhnsy7VjQLT3bHux2i5y
-	 muD8ZnHShTEAxlcaDIZejazkugnFO26EfyN1H0pFvBn/DNmd+hOIENLcZEVoz4HQ/v
-	 slsYY+aLaJawrUmAjvUGf/Fv86v0oYCHn48+OspGSCm/mHNs3Wpovxzb6t1+QpD94M
-	 Yar3qUcPj/ZqxOo2jUXZbIYIELZSia/bjZjPfJ6mZCsoRbiN+CakOFco9ZhzWiWlgf
-	 vDWiIMlKlVqVVX9k4rns9iCqcr1WJsQVdmhcQIxwTHQXq31feLBfPZyhgCIuN193vr
-	 pZzwr+N/dBdVQ==
-Received: from policy02-mors.netcup.net (unknown [46.38.225.35])
-	by mors-relay-8403.netcup.net (Postfix) with ESMTPS id 4jdV0H4yLKz8K2Q;
-	Mon, 30 Nov 2026 17:31:43 +0100 (CET)
+	b=TXMTkDLFVQFoChs3c/pqRj/ox0pGsyJsPLllmH2z/AtypgqJvDs+JXXCtWtw91dwE
+	 ukbG2skekLfd5WKi/ln4uWly/b1GfxpjdnS5/OoujEbx0dKrXNBggvnlcyq7/mSA20
+	 SPviq0Jml62q7nSubvgjvFdMSXAZ0zwXT4gsZuO9+YzccIe4GZMvpFO6Pdb+rg1EZT
+	 4xWDtyc971djcdXeoE2GeeL9MqS2mXivd4h5KYUJSflCD0GTQqxJR9h+oRi1a4K8uk
+	 BS/e360NIcH2q8ek724RcRd8bzD+wKONMvxYuc40ZdAzA+jXjtX+NJDZYNNibWvixj
+	 f0RBLzuH5O/Bg==
+Received: from policy01-mors.netcup.net (unknown [46.38.225.35])
+	by mors-relay-8202.netcup.net (Postfix) with ESMTPS id 4jdV6b1CWtz4HgC;
+	Mon, 30 Nov 2026 17:37:11 +0100 (CET)
+X-Virus-Scanned: Debian amavisd-new at policy01-mors.netcup.net
+X-Spam-Flag: NO
+X-Spam-Score: -2.901
+X-Spam-Level: 
 Received: from mxe9fb.netcup.net (unknown [10.243.12.53])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange ECDHE (P-256) server-signature RSA-PSS (2048 bits) server-digest SHA256)
 	(No client certificate requested)
-	by policy02-mors.netcup.net (Postfix) with ESMTPS id 4jdV0G0WBLz8sb7;
-	Mon, 30 Nov 2026 17:31:42 +0100 (CET)
+	by policy01-mors.netcup.net (Postfix) with ESMTPS id 4jdV6X4ZcRz8vJc;
+	Mon, 30 Nov 2026 17:37:08 +0100 (CET)
 Received: from [IPV6:2a02:8108:8984:1d00:a0cf:1912:4be:477f] (unknown [IPv6:2a02:8108:8984:1d00:a0cf:1912:4be:477f])
-	by mxe9fb.netcup.net (Postfix) with ESMTPSA id 3B02B5F957;
-	Mon, 30 Nov 2026 17:31:36 +0100 (CET)
+	by mxe9fb.netcup.net (Postfix) with ESMTPSA id A8AE65F957;
+	Mon, 30 Nov 2026 17:36:59 +0100 (CET)
 Authentication-Results: mxe9fb;
         spf=pass (sender IP is 2a02:8108:8984:1d00:a0cf:1912:4be:477f) smtp.mailfrom=regressions@leemhuis.info smtp.helo=[IPV6:2a02:8108:8984:1d00:a0cf:1912:4be:477f]
 Received-SPF: pass (mxe9fb: connection is authenticated)
-Message-ID: <2d78dce1-b0ce-4244-a10f-de36e63e3a96@leemhuis.info>
-Date: Mon, 30 Nov 2026 17:31:35 +0100
+Message-ID: <6b3731f3-688f-4572-8dff-be69d4e66b54@leemhuis.info>
+Date: Mon, 30 Nov 2026 17:36:59 +0100
 X-Mailing-List: regressions@lists.linux.dev
 List-Id: <regressions.lists.linux.dev>
 List-Post: <mailto:regressions@lists.linux.dev>
@@ -75,89 +80,66 @@ List-Owner: <mailto:regressions+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
 User-Agent: Mozilla Thunderbird
-Subject: Re: [REGRESSION] HID: logitech-hidpp: Signature M650 Bluetooth side
- buttons broken in GNOME/browsers
-To: Felix Plamper <felix@plamper.com>, linux-input@vger.kernel.org
-Cc: jikos@kernel.org, bentiss@kernel.org, hadess@hadess.net,
- regressions@lists.linux.dev, edouglas7358@gmail.com
-References: <74ce70a8-8faf-4bf0-8967-e5b4a4418ced@plamper.com>
+Subject: Re: [EXTERNAL] Re: [PATCH v7] ASoC: tas2783-sdw: add firmware
+ download status check
+To: "Xu, Baojun" <baojun.xu@ti.com>, Mark Brown <broonie@kernel.org>
+Cc: "Ding, Shenghao" <shenghao-ding@ti.com>,
+ "Holalu Yogendra, Niranjan" <niranjan.hy@ti.com>,
+ "antoine@montane.tech" <antoine@montane.tech>,
+ "andrey.golovko@gmail.com" <andrey.golovko@gmail.com>,
+ Lee Mann <leepaulmann@gmail.com>,
+ "pierre-louis.bossart@linux.dev" <pierre-louis.bossart@linux.dev>,
+ "matthew.schwartz@linux.dev" <matthew.schwartz@linux.dev>,
+ "linux-sound@vger.kernel.org" <linux-sound@vger.kernel.org>,
+ "regressions@lists.linux.dev" <regressions@lists.linux.dev>
+References: <4d940e83-a3cc-4b2c-8f1f-9a4ce67c1f89@leemhuis.info>
+ <20261113124358.11823-1-leepaulmann@gmail.com>
+ <52ec243f-5d13-4260-86cf-57800e1b887a@leemhuis.info>
+ <075d49a5-8595-4fc2-9180-b7e98a4dfefb@sirena.org.uk>
+ <8e3ca22e2bbf4cfcb6b807d5f1c3b058@ti.com>
 From: Thorsten Leemhuis <regressions@leemhuis.info>
 Content-Language: de-DE, en-US
-In-Reply-To: <74ce70a8-8faf-4bf0-8967-e5b4a4418ced@plamper.com>
+In-Reply-To: <8e3ca22e2bbf4cfcb6b807d5f1c3b058@ti.com>
 Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 8bit
-X-PPP-Message-ID: <179605629657.2526438.3247829231494776425@mxe9fb.netcup.net>
+Content-Transfer-Encoding: 7bit
+X-PPP-Message-ID: 
+ <179605662021.2528522.12686751061637691615@mxe9fb.netcup.net>
 X-Rspamd-Server: rspamd-worker-8404
-X-Rspamd-Queue-Id: 3B02B5F957
-X-NC-CID: RetutUNFfG9N5ec1OwJYFvdDB8FbS0Y2FJFrtVCULp8epab7xzo=
+X-Rspamd-Queue-Id: A8AE65F957
+X-NC-CID: e1nMwUglL2/2SesWInvdmj9+bFZQ7P+sNX3H/VEvHma8qT+V518=
 
-On 11/24/26 14:08, Felix Plamper wrote:
-> 
-> After upgrading to Linux 7.3.4 (NixOS 26.05, GNOME 50 / Wayland), the
-> two side buttons on my Logitech Signature M650 (Bluetooth ID
-> 0005:046D:B02A) stopped working for Back/Forward navigation in GNOME
-> apps and web browsers. The same mouse still works as expected over the
-> USB dongle.
-> 
-> This appears to be a regression introduced by:
->   HID: logitech-hidpp: enable reprogrammable buttons on Signature M650
+On 11/23/26 16:42, Xu, Baojun wrote:>> From: Mark Brown <broonie@kernel.org>
+>> On Mon, Nov 23, 2026 at 12:24:40PM +0100, Thorsten Leemhuis wrote:
+>>> On 11/13/26 13:43, Lee Mann wrote:
+>>>> On 11/13/26 13:07, Thorsten Leemhuis wrote:
+>>
+>>>>> But if not: Lee, does a revert of the culprit fix this?
+>>>> Yes.
+>>
+>>> Hmmm. After more than two weeks still no reaction from Baojun Xu so far
+>>> afaics, neither here not in the ticket mentioned below. Lore also
+>>> doesn't find any other messages from Baojun Xu since early Nov.
+>>
+>>> Mark, do you know how to bring this to the attention of the right
+>>> developers? Or should we just revert the culprit for now?
+>>
+>> I've got no better way of contacting them than anyone else here; if
+>> someone wants to submit a revert explaining the issue...?
+>>
+> Please accept my apologies for the late response. Unfortunately, the patch
+> failed to function correctly on my 4-AMP platform, so I have reverted the
+> changes. I am currently looking into the matter and will provide an update
+> shortly..
+Xu, Baojun: did you submit some update or a revert? A revert really
+seems to be needed here, unless there is a simple fix that can be
+quickly reviewed.
 
-FWIW, that is 81a2f7801c11c7, merged for v7.3-rc1
+Or is this change your submitted earlier today supposed to fix this?
 
-You used the word "appears", hence: could you try if 7.4-rc5 is still
-affected and if a revert fixes it?
+ASoC: tas2783-sdw: ensure PM runtime active to fix no sound issue
+https://lore.kernel.org/all/20261130000912.492-1-baojun.xu@ti.com/
+
+But it lacks a Fixes tag, so I doesn't look like it.
 
 Ciao, Thorsten
-> Before Linux 7.3 (and still over USB), the side buttons emitted
-> BTN_SIDE (275) and BTN_EXTRA (276). With the new HID++ 2.0 diversion
-> enabled for Bluetooth in 7.3, they now emit BTN_BACK (278) and
-> BTN_FORWARD (277), which GTK/Firefox/Chromium seem to ignore for
-> standard mouse Back/Forward navigation.
-> 
-> Remapping BTN_BACK -> BTN_SIDE and BTN_FORWARD -> BTN_EXTRA in
-> userspace (via evremap) immediately restores Back/Forward navigation.
-> 
-> Wouldn't it make more sense to map the diverted 0x0053 / 0x0056 controls
-> to BTN_SIDE and BTN_EXTRA instead of BTN_BACK and BTN_FORWARD so
-> standard Linux desktop navigation doesn't break?
-> 
-> Device info (libinput list-devices):
->   Device: Logitech Signature M650
->   Id:     bluetooth:046d:b02a
-> 
-> Logs:
-> $ sudo libinput debug-events
-> event16  POINTER_BUTTON               +390.788s        BTN_BACK (278)
-> pressed, seat count: 1
-> event16  POINTER_BUTTON               +390.953s        BTN_BACK (278)
-> released, seat count: 0
-> event16  POINTER_BUTTON               +392.506s        BTN_FORWARD (277)
-> pressed, seat count: 1
-> event16  POINTER_BUTTON               +392.701s        BTN_FORWARD (277)
-> released, seat count: 0
-> 
-> After Remap:
->  event17  POINTER_BUTTON               +0.570s  BTN_EXTRA (276) pressed,
-> seat count: 1
->  event17  POINTER_BUTTON               +0.773s  BTN_EXTRA (276)
-> released, seat count: 0
->  event17  POINTER_BUTTON               +1.635s  BTN_SIDE (275) pressed,
-> seat count: 1
->  event17  POINTER_BUTTON               +1.808s  BTN_SIDE (275) released,
-> seat count: 0
-> 
-> With USB Dongle:
->  event19  POINTER_BUTTON               +2.828s  BTN_SIDE (275) pressed,
-> seat count: 1
->  event19  POINTER_BUTTON               +2.835s  BTN_SIDE (275) released,
-> seat count: 0
->  event19  POINTER_BUTTON               +5.003s  BTN_EXTRA (276) pressed,
-> seat count: 1
->  event19  POINTER_BUTTON               +5.010s  BTN_EXTRA (276)
-> released, seat count: 0
-> 
-> #regzbot introduced: v7.2..v7.3
-> 
-> Thanks,
-> Felix Plamper
 
