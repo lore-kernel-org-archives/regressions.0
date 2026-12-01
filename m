@@ -1,70 +1,59 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=188.68.61.103
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=57.103.78.245
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796119324;
-	b=HGwHcsAKr+praPcNJPzTTE8bYKqY8bLcufm+g1PU2ngFt0ZSZ3KB4A7kr5tGkJmsGcMt
-	 2mXA76jQ3r8O1XTIIgWbNP/qJjG8ViTCSU2YyMT3n7IiKsFcDuGRrMlK4XGCtl61ygZ71
-	 0ToCXBcGDl+fb5J2/qsEIVTtEqb00jWT/dOIKWu/LCN/jMKUQnmD6DFsRPjqzhf+JDkPZ
-	 OFasj56IwHM0RMGKYuXucUNl2lu6IwLj/aayHjdK4OFOj2EWLmu8vK+NEWT00X8d+NVDi
-	 tyMlAo8w505D545+y5Jl6k9HxAeRIo52v794YcHQ4NQS3f8nGa76mgnPRHtPnlyi/0w==
+	t=1796119423;
+	b=Lbgp80o7P8ZjJVzOVw0rSkFc3TRugFcs3tzOYAIoCVUqiszPkn6qqQWjZfwkvMXur9dM
+	 GDwKCAcYUdnanvnT3iRa++eRsKTgu76CKGcuqnpxIHtcOGC8Lk3050cpxTX+H1SBWxFiT
+	 1MetHyXDfcnYCuadMEygSChKI4jt8hQ8zaaagMuK/Xu20XK2B6/kh0qekuVNpJF8fuxy6
+	 UP0pB1OKVboe7HPasmavZ9ESlERdSj2sMjv6r/tsP31H73s1Cg0n4Vq24zoPO9o9Iq5lu
+	 4YLRF2F4C8Zo35dvBgk48VU0GV3a9URic5Q1X9nSee3fCNjAabgxSICsyCQhjJeUbvg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796119324;
-	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:Received:
-	 Received-SPF:Message-ID:Date:MIME-Version:User-Agent:Subject:To:Cc:
-	 References:From:Content-Language:In-Reply-To:Content-Type:
-	 Content-Transfer-Encoding:X-PPP-Message-ID:X-Rspamd-Server:
-	 X-Rspamd-Queue-Id:X-NC-CID;
-	bh=Zsk7CX3Q7kmt3tb3ANw0L4lzqqRXoDk0Javzp1LWY/g=;
-	b=fXYyYtopVKrI3B+Q+nQSLerbLjAbOE47ne/h5Iv4DJyVQRmsbEd4d1rRGr2QeGGbHkTq
-	 9gNSZUVuLCry6f4k0HzgX1IlDNRxTLS2+NYwJzJJppKNeyftlWmJVxrwJEMA+oapZiIeA
-	 VrwJemEDJBFN4K91Cxuv5RcPvaBpm/185win/9NuUIk2DsFkYpVfix0qpIau3Jyjm2Hwf
-	 QIeCyUQqARm/QLI/yCB4tQ6898u4cuy/BOu4Xc6vtkpkOSml6qUqrHNFolZ1lXt8TepfB
-	 2wcOdL87LYbVmUYHhaYVGEktAKXy53352MsYtCn9YrJQ5a9082oiuM3Yv2IGKztsUuw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796119423;
+	h=DMARC-Filter:Received:X-ICL-RepId:Dkim-Signature:Received:From:To:Cc:
+	 Subject:Date:Message-ID:X-Mailer:MIME-Version:
+	 Content-Transfer-Encoding:X-Proofpoint-Spam-Info:X-Proofpoint-GUID:
+	 X-Authority-Info-Out:X-Proofpoint-ORIG-GUID:
+	 X-Proofpoint-Spam-Details-Enc:X-JNJ;
+	bh=ykOBiwcT5jOUoAwdVxrJHfTBYZF3nqsnHLG9XkRt5oc=;
+	b=gCW7zA/ZZft2M0VNWHMHzOHB8iGpMb9kDO+NICVH24qr+qBDwf/ce+fcV6NqGCtbAj2l
+	 c5Sb3hcpjwbiblil4HYYT/ifec1uhzv8ONI83gAphk9FXZcFaaxILdoIEUhbK0HFkZ9JE
+	 Qavty1ZVYimJjJ+q0rpN1RdaNTJvn/ps6jLwlv1roe8dnRFGGoqMem7TvWWvG+4Yn22RR
+	 U1KaU3nY2Ma4exA5BceJxEeGHksnJ0NPGEPH3TS9e3DTJo17xTUmN8qZNLf2CIooAuhA+
+	 RW5+8p4p2TLJLlTc/0hRL5UJ8S1QSydORNs7Y7NUzx47EEcVj8QO8OZi8jq/SRsyEjQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=leemhuis.info;
-	spf=pass smtp.mailfrom=leemhuis.info;
-	dkim=pass header.d=leemhuis.info header.i=@leemhuis.info header.a=rsa-sha256 header.s=key2 header.b=KOjsbFCR;
-	arc=none smtp.remote-ip=188.68.61.103
-Received: from relay.yourmailgateway.de (relay.yourmailgateway.de [188.68.61.103])
+	dmarc=pass header.from=icloud.com;
+	spf=pass smtp.mailfrom=icloud.com;
+	dkim=pass header.d=icloud.com header.i=@icloud.com header.a=rsa-sha256 header.s=1a1hai header.b=ESBiRYJx;
+	arc=none smtp.remote-ip=57.103.78.245
+Received: from outbound.st.icloud.com (st-2004h-snip4-4.eps.apple.com [57.103.78.245])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6EFBA606A320
-	for <regressions@lists.linux.dev>; Tue,  1 Dec 2026 10:02:03 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 6EFBA606A320
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=leemhuis.info
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=leemhuis.info
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0CC33606A32F
+	for <regressions@lists.linux.dev>; Tue,  1 Dec 2026 10:03:42 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 0CC33606A32F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=icloud.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=icloud.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=leemhuis.info header.i=@leemhuis.info header.a=rsa-sha256 header.s=key2 header.b=KOjsbFCR
-Received: from mors-relay-8403.netcup.net (localhost [127.0.0.1])
-	by mors-relay-8403.netcup.net (Postfix) with ESMTPS id 4jdxJ76ytlz8Dq8;
-	Tue,  1 Dec 2026 11:01:59 +0100 (CET)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=leemhuis.info;
-	s=key2; t=1796119320;
-	bh=2+iw9nqoPVmmxpkBd7Fz7+UGJn8vEamxZEZgGN831lM=;
-	h=Date:Subject:To:Cc:References:From:In-Reply-To:From;
-	b=KOjsbFCRH94/fHs6DVfCJo2heX8YmpA1udXFymXzaPgY8SWqDzE5VVUYydi+qEhEy
-	 6ejDOAmMNXBl59JWv0J7CdjylBjyQKgZLlAiGdzl4iREcbsK6cxtTgJibaxBpKWYtW
-	 DvQX0lkc73eG3dzqq9SEwIiIQA4syCHJsGIHmExSFajUUBW9vvqTNUACFJn/2LTILV
-	 ptSvVjDrxc5WP8WVU/KCHIf340FSa/+BRuRhzMOYJ7X4mQ3al1AuFNzeNMJaSdPvwi
-	 5YI2Sf08s0pBFogmlbcH7zI6AatS8UuOHuSs6Z4V0HA3j9YdQsu6oSa+WdfbKwXfFb
-	 f+bmzFh0VGr1g==
-Received: from policy02-mors.netcup.net (unknown [46.38.225.35])
-	by mors-relay-8403.netcup.net (Postfix) with ESMTPS id 4jdxJ76F1fz8Dy3;
-	Tue,  1 Dec 2026 11:01:59 +0100 (CET)
-Received: from mxe9fb.netcup.net (unknown [10.243.12.53])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange ECDHE (P-256) server-signature RSA-PSS (2048 bits) server-digest SHA256)
-	(No client certificate requested)
-	by policy02-mors.netcup.net (Postfix) with ESMTPS id 4jdxJ70W6Tz8sgw;
-	Tue,  1 Dec 2026 11:01:59 +0100 (CET)
-Received: from [IPV6:2a02:8108:8984:1d00:a0cf:1912:4be:477f] (unknown [IPv6:2a02:8108:8984:1d00:a0cf:1912:4be:477f])
-	by mxe9fb.netcup.net (Postfix) with ESMTPSA id AA8845FB34;
-	Tue,  1 Dec 2026 11:01:51 +0100 (CET)
-Authentication-Results: mxe9fb;
-        spf=pass (sender IP is 2a02:8108:8984:1d00:a0cf:1912:4be:477f) smtp.mailfrom=regressions@leemhuis.info smtp.helo=[IPV6:2a02:8108:8984:1d00:a0cf:1912:4be:477f]
-Received-SPF: pass (mxe9fb: connection is authenticated)
-Message-ID: <c4761d74-da8b-4266-9d40-532486cee828@leemhuis.info>
-Date: Tue, 1 Dec 2026 11:01:48 +0100
+	dkim=pass (2048-bit key) header.d=icloud.com header.i=@icloud.com header.a=rsa-sha256 header.s=1a1hai header.b=ESBiRYJx
+Received: from outbound.st.icloud.com (unknown [127.0.0.2])
+	by p00-icloudmta-asmtp-us-east-1a-10-percent-2 (Postfix) with ESMTPS id BB94618023CC;
+	Tue, 01 Dec 2026 10:03:39 +0000 (UTC)
+X-ICL-RepId: 01a2310f-5b04-7b73-a8c1-737b6bd76c8a
+Dkim-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=icloud.com; s=1a1hai; t=1796119422; x=1827655422; bh=ykOBiwcT5jOUoAwdVxrJHfTBYZF3nqsnHLG9XkRt5oc=; h=From:To:Subject:Date:Message-ID:MIME-Version:x-icloud-hme; b=ESBiRYJxl1gdxaOMwhbHOEplOeIRguaMJ974EAnAw4i/HUdUwjlghuhdqjzjXvXPr8/J07r41rUs/GwTADiL1Xt4m+armMczg5nJMLXtGqBBF3W9A6NGfqyBJP77pHkp23PgtMweqTzaSDwwMN7OqUktwAXmIgPSh+SNHI2ZHR1ssmgpYXl4dGIIRY6q59sE3S+rTVp7ytFOGgLFLP5/A4ybxjFruo+0tmTRcH+ETnGkxTTu60Yr6NHahirvm7PUyIATW1h0X2ITFMOhZodr9zPJsuWGCygf6UDXs+udyNpIJ5QRs7mBdlf9ZTpwCj0BCzSTJ7PJmoZ6T8Ol01pggQ==
+Received: from fedora (unknown [17.156.216.30])
+	by p00-icloudmta-asmtp-us-east-1a-10-percent-2 (Postfix) with ESMTPSA id DD27118001A5;
+	Tue, 01 Dec 2026 10:03:35 +0000 (UTC)
+From: "Yuxiang (Kurath) Ji" <kurath0307@icloud.com>
+To: joannelkoong@gmail.com,
+	miklos@szeredi.hu
+Cc: fuse-devel@lists.linux.dev,
+	regressions@lists.linux.dev,
+	linux-kernel@vger.kernel.org,
+	jlayton@kernel.org
+Subject: [REGRESSION] fuse: since 6.16 an attribute change takes the write-back error and close() returns 0
+Date: Tue,  1 Dec 2026 18:03:23 +0800
+Message-ID: <20261201100323.2958149-1-kurath0307@icloud.com>
+X-Mailer: git-send-email 2.56.1
 X-Mailing-List: regressions@lists.linux.dev
 List-Id: <regressions.lists.linux.dev>
 List-Post: <mailto:regressions@lists.linux.dev>
@@ -74,99 +63,174 @@ List-Unsubscribe: <mailto:regressions+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:regressions+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [EXTERNAL] Re: [PATCH v7] ASoC: tas2783-sdw: add firmware
- download status check
-To: "Xu, Baojun" <baojun.xu@ti.com>, Mark Brown <broonie@kernel.org>
-Cc: "Ding, Shenghao" <shenghao-ding@ti.com>,
- "Holalu Yogendra, Niranjan" <niranjan.hy@ti.com>,
- "antoine@montane.tech" <antoine@montane.tech>,
- "andrey.golovko@gmail.com" <andrey.golovko@gmail.com>,
- Lee Mann <leepaulmann@gmail.com>,
- "pierre-louis.bossart@linux.dev" <pierre-louis.bossart@linux.dev>,
- "matthew.schwartz@linux.dev" <matthew.schwartz@linux.dev>,
- "linux-sound@vger.kernel.org" <linux-sound@vger.kernel.org>,
- "regressions@lists.linux.dev" <regressions@lists.linux.dev>
-References: <4d940e83-a3cc-4b2c-8f1f-9a4ce67c1f89@leemhuis.info>
- <20261113124358.11823-1-leepaulmann@gmail.com>
- <52ec243f-5d13-4260-86cf-57800e1b887a@leemhuis.info>
- <075d49a5-8595-4fc2-9180-b7e98a4dfefb@sirena.org.uk>
- <8e3ca22e2bbf4cfcb6b807d5f1c3b058@ti.com>
- <6b3731f3-688f-4572-8dff-be69d4e66b54@leemhuis.info>
- <3a7685b52ad14928828ff36f717b9440@ti.com>
-From: Thorsten Leemhuis <regressions@leemhuis.info>
-Content-Language: de-DE, en-US
-In-Reply-To: <3a7685b52ad14928828ff36f717b9440@ti.com>
-Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-X-PPP-Message-ID: <179611931216.258142.2281547877974853072@mxe9fb.netcup.net>
-X-Rspamd-Server: rspamd-worker-8404
-X-Rspamd-Queue-Id: AA8845FB34
-X-NC-CID: xxSChou3J5QZqSt0aGmIfCGtM/XMkNZjWaXGjLONHmBrhx3221Y=
+X-Proofpoint-Spam-Info: AW1haW4tMjYxMjAxMDAzOSBTYWx0ZWRfXy7KVQn3ajVM8
+ KuIGPLXdPyEfF9ac7y0UB5rUROPspqAzD5g0bWDIeLivAo0cvBS6lpRGC+OT900VfcQr/ClUGr5
+ qcjitPJvgDfGT+Z5qmfi5TVpbzvz4Rw=
+X-Proofpoint-GUID: VEOmTZLMawXBw6m_EbrBlbHVxXaz5ktP
+X-Authority-Info-Out: v=2.4 cv=Q9lHcI2a c=1 sm=1 tr=0 ts=6b0e9b7c
+ cx=c_apl:c_pps:t_out a=oyWFxbOnq+dmhQrAPgaJYA==:117
+ a=oyWFxbOnq+dmhQrAPgaJYA==:17 a=pUM-KoujPXoA:10 a=x7bEGLp0ZPQA:10
+ a=O1aR1u3RWL4A:10 a=VkNPw1HP01LnGYTKEx00:22 a=AZoGnDOZhPiq548KR6q9:22
+ a=oPt-bpzCUupNiBt5qcZk:22 a=NzJYmlS5TlDOGoGR87gA:9
+X-Proofpoint-ORIG-GUID: VEOmTZLMawXBw6m_EbrBlbHVxXaz5ktP
+X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjAxMDAzOSBTYWx0ZWRfX7h6AuNlqKDG2
+ ywdYDXNTRwrzkvUWpdXuAF0cPe/+yzYVdutyEJixKTND2JdHAexxtqWaMQ6N2I+6VvSHb8GLNG1
+ bPRFMDejnwMiwd6yURoNWor7MHkgCeBUqrhJSKMP0UvPTUv6xJgcHCAxwFgyVXbDDfL1iZXCsLN
+ +1GEKi2r3SMbDIT4HDmjR5lputuRCLDmYLjW3VGYpi1Gms1CK8bEUyRbMZPq0bsRa4wyghFVQM4
+ Sg7dbT0N9BW4DbF4r7/fvRI4Ac/mxjizF9swihW1WhMNGLAS2t6Y8MOndenKFIeLHIUjaPSQVuA
+ 4QSvZwZ5PMZydzf+bya9YWGhSbMbdMv47v8LsPfzOT72fq0i8AG0Ln9jbexNLY=
+X-JNJ: AAAAAAABRL8ulAVtVCCUQ9q053TnKp7idGokU6k4Gqmw7g4o+ALzfVEDWwtf/CbOJW8wMP
+ eOFMo9Y3BrNN1DHEAgrmOnsDTfzU20RfSK/7ysrExxCGLJiBLDh1OhFfUAGDsFMa+lKgUp
+ rU95MkNsvLq/t+kEXlA8dVmSg0+Lx2QFRKOcK8QyWcB0hVQgjIBVJazkEyfveDbXI5hq0e
+ W0yd2v/TnsUeA7/X0whXJQi6iUoc6r5fOb7lOvANtQ0GuGK69zvzev3HbhL/eRQB7wcRD+
+ zQJBT/fV5ouyVMxxRbjECw4aSm2XfDLGNfWfjJoCrl+8fl/jjcux2Ut8/0Emt09rKu4Up7
+ P09WNGXXRJyRU1CZ6kBwf3xrXVZVgldAsizbKe1j7+9CnfUbC1VytEpfJJzaXQeYlvdVG+
+ jEyxefYgFiL+h7hmXq0WtfDct01YXuKJyPkRCz3a/iuTRbQaeLmmkvmy3w6PnwmP/iqA/y
+ Tx6//WvWUxGYXSPD47eeIUSz3n4rfNJeQ03vXXt9GJtMdawZJ3HEWlbUzrCJkFjnHRzfMQ
+ M9gMArKrHvlbVDGZrdZQzBtuzGUTberIJo2W5MABkxnhiH0MINwu2PUU9nnZYQuaLjnAnS
+ aBmetna5NpAKHXSjo+nR6YG7sOoP/vZBfWmwO8CF6LkX7Icy/3P8iPXD56uyY6FZxfy1IK
+ qKZ77aS7qDGv10oE9kZechwPInurGy6aAc2dJBYuFSAuGScF06Q02VYHTq4LaRbGpxChLA
+ Hnn+X3o6pFFSeuOPsAiUJ9WTykZumUBekeGBKFsRnYGPFfQdFCweWO/smxGYxnQRyACR7A
+ MD3nhbpi441cP9iQ1fMJ5UI46HUs6d8GHlM2ulVJr8f4bYVxLmzZJAbESTm3eAPEC9+Nm4
+ +fRfCLMHUOAhq5rroCyIJHjERJtMStk44iOMGnlveyVty7LSZHGes/yIgt9iTN4XBBf/Z4
+ c/5FgoLOAaaq6OW7e7mCqwo574VCyg7FkdT2Id3UXrK3mGs5sbj/JXElma81QjqLm8zTOL
+ wOKKIlIWNtkfXlCEbYaqfUahP8LIiHQZVbEMHNzVyMzWNccQi8gzPBaz7dIpkHdoEJP4aB
+ aqvoIuC7DOJM73w3C/nDStcU+yHnpqliD4nf+7PAxfuPJd+G0qTrLpLVA2vhXFq9sqs/Pv
+ /MnsEfDpFxt2Hf0BZqz/vCqVqD/xIbRnUTSag+LAu9i/2IL+NbcpTT5kbi/AUA9cRfeL+e
+ BcCFJHDjYmaebXwvzKX7x7EyaMq8sSd0oNtiQZBhcU9BP6NmFYYZRtd2ygRcd3B2ZR9ZHK
+ akX64f/gmE7f4UDq2fT+v+IPAgM6lUjKU=
 
-On 12/1/26 10:51, Xu, Baojun wrote:>>
-________________________________________
->> From: Thorsten Leemhuis <regressions@leemhuis.info>
->> Sent: 01 December 2026 00:36
->> To: Xu, Baojun; Mark Brown
->> Cc: Ding, Shenghao; Holalu Yogendra, Niranjan; antoine@montane.tech; andrey.golovko@gmail.com; Lee Mann; pierre-louis.bossart@linux.dev; matthew.schwartz@linux.dev; linux-sound@vger.kernel.org; regressions@lists.linux.dev
->> Subject: Re: [EXTERNAL] Re: [PATCH v7] ASoC: tas2783-sdw: add firmware download status check
->>
->>
->> On 11/23/26 16:42, Xu, Baojun wrote:>> From: Mark Brown <broonie@kernel.org>
->>>> On Mon, Nov 23, 2026 at 12:24:40PM +0100, Thorsten Leemhuis wrote:
->>>>> On 11/13/26 13:43, Lee Mann wrote:
->>>>>> On 11/13/26 13:07, Thorsten Leemhuis wrote:
->>>>
->>>>>>> But if not: Lee, does a revert of the culprit fix this?
->>>>>> Yes.
->>>>
->>>>> Hmmm. After more than two weeks still no reaction from Baojun Xu so far
->>>>> afaics, neither here not in the ticket mentioned below. Lore also
->>>>> doesn't find any other messages from Baojun Xu since early Nov.
->>>>
->>>>> Mark, do you know how to bring this to the attention of the right
->>>>> developers? Or should we just revert the culprit for now?
->>>>
->>>> I've got no better way of contacting them than anyone else here; if
->>>> someone wants to submit a revert explaining the issue...?
->>>>
->>> Please accept my apologies for the late response. Unfortunately, the patch
->>> failed to function correctly on my 4-AMP platform, so I have reverted the
->>> changes. I am currently looking into the matter and will provide an update
->>> shortly..
->> Xu, Baojun: did you submit some update or a revert? A revert really
->> seems to be needed here, unless there is a simple fix that can be
->> quickly reviewed.
->>
->> Or is this change your submitted earlier today supposed to fix this?
->>
->> ASoC: tas2783-sdw: ensure PM runtime active to fix no sound issue
->> https://urldefense.com/v3/__https://lore.kernel.org/all/20261130000912.492-1-baojun.xu@ti.com/__;!!G3vK!Wc1gyNWwooNzB1Jl3l0mNxqRRfWY4lK-M5gTEwaf9LpUhV5Ww10wSpi8_vqNRRaLwJl_9Npw2M2ayJVAeEQPFGCj$
->>
->> But it lacks a Fixes tag, so I doesn't look like it.
-> 
-> This is another patch addressing the no-sound issue after several reboots.
+Hello,
 
-FWIW, fixing regressions should normally be a priority over other kernel
-work afaik.
-> Regarding the revert patch, I don't have an HN7306 on hand, but I tested
-> it on my side across 2 4-AMP platforms (Cashmere-A (0x103C8EF5), Sundae
-> (0x103C8F6D)) and 2 2-AMP platforms (Koki-A (0x103C8EA2), B5605CAA (0x104335E1)).
-> All results show no sound from the right speaker after applying your workaround.
-> 
-> I suspect something may be off in the BIOS settings — could you help share
-> your ACPI BIOS dump?
+On a FUSE file system with the write-back cache, a program that writes
+a file, then sets its times or mode through the descriptor (futimens(),
+fchmod()), then closes it, was told about a failed write-back by
+close() up to 6.15.  Since 6.16 the attribute call returns the error
+and close() returns 0.  Programs that treat a failure to set times or
+mode as a warning now report success for data that was not stored.
+mv across file systems (GNU coreutils 9.10 and 9.12) is one: it warns
+"preserving times ...: No space left on device", removes the source
+and exits 0, so the only copy of the file is lost.  gzip removes its
+input the same way, with its warning exit status 2.
 
-I can't help, as I'm not affected; I'm just here to ensure regressions
-are fixed in the time they are supposed to be. And this one takes longer
-already than it should. So please just send a revert, and then work out
-the problem + a solution with the affected parties. Then resend an
-improved change (or reapply the culprit with a fix right afterwards).
+Last good: v6.15 (Fedora's 6.15.10).  First bad: v6.16 (Fedora's
+6.16.12), with the same image.  Building 0c58a97f919c ("fuse: remove
+tmp folio for writebacks and internal rb tree") and its parent
+0c4f8ed498ce with one configuration, the change follows the commit:
 
-FWIW, note that the GitHub ticket mentioned earlier in this thread
-somewhere IIRC pointed out a solution for the problem (if that one is
-correct is a different story). Just please just send the revert for now
-and look into that afterwards.
+  kernel        write, futimens, close    write, fchmod, close    mv
+  parent        futimens 0, close ENOSPC  fchmod 0, close ENOSPC  exit 1, source kept
+  0c58a97f919c  futimens ENOSPC, close 0  fchmod ENOSPC, close 0  exit 0, source removed
+  v7.4-rc5      futimens ENOSPC, close 0  fchmod ENOSPC, close 0  exit 0, source removed
 
-Ciao, Thorsten
+On all three kernels, close() directly after write() returns ENOSPC,
+and so does fsync().  The change acts while the file still has cached
+data at the attribute call, as when mv sets the times right after the
+copy.  With files of 16 KiB to 1 GiB and 0 to 40 seconds between the
+last write and futimens(), ten runs each: on the parent, close()
+returned ENOSPC in 200 of 200 runs, after the attribute call had
+returned it too in 74 of them (files of 16 MiB and more), and mv kept
+its source in 30 of 30 moves of up to 256 MiB; on 0c58a97f919c,
+close() returned it in 0 of 50 runs with no delay and in 50 of 50
+after 40 seconds, when the kernel had written the file back already,
+and mv lost its source in 30 of 30.  virtiofs behaves the same when
+virtiofsd runs with --writeback: in a 6.19 guest whose shared
+directory was full, mv warned, removed the source and exited 0.
+
+Why: fuse_do_setattr() writes the inode out
+with write_inode_now() before a non-truncating SETATTR (fs/fuse/dir.c,
+around line 2215 in v7.4-rc5).  Since 0c58a97f919c the write-back of a
+page ends when its request has ended, so that write-out now waits for
+the server's answer and returns the error, and in doing so clears
+AS_EIO/AS_ENOSPC on the mapping.  fuse_flush() checks the mapping with
+filemap_check_errors() (fs/fuse/file.c, line 494), finds nothing, and
+close() returns 0.  fuse_fsync() uses file_check_and_advance_wb_err()
+(line 587), which is why fsync() through the writer's descriptor still
+reports.  Before the commit, the write-back of a page ended as soon as
+the temporary copy was queued, the attribute call's write-out returned
+before the answer, and the error was recorded later, for close() to
+find.
+
+A fix: when the write-out in fuse_do_setattr() fails and the mapping
+recorded a write-back error, leave the error on the mapping and go on
+with the attribute change, so that fsync() and close() report it as
+before.  NFS made the same choice for getattr in d19e0183a883 ("NFS:
+Do not report writeback errors in nfs_getattr()").  The patch in the
+reply does this.  With it, on v7.4-rc5, futimens() and fchmod() return
+0 and close() returns ENOSPC; mv says "failed to close", exits 1 and
+keeps its source; and the writer's fsync() still returns ENOSPC after
+a duplicate's close, a child's close or a child's exit that follows
+the attribute call (9 of 9 runs).  Over the grid above, run on
+v7.4-rc3 with the same patch, close() returned ENOSPC in 200 of 200
+runs and the attribute call in none.
+
+Another possible fix lets fuse_flush() also check the file's errseq
+cursor without advancing it.  Tried on the same grid, it gives close()
+the error back too, but the attribute call still returns it, so a
+program that checks both is told twice (the attribute call in 138 of
+the 200 runs).
+
+To reproduce, as an ordinary user (fuse-overlayfs, here 1.16, over an
+upper directory on a full tmpfs, mounted in a user namespace; Python 3
+for the calls):
+
+  #!/bin/sh
+  set -e
+  work=$(mktemp -d)
+  trap 'rm -rf "$work"' EXIT
+  cd "$work"
+  cat > calls.py <<'PYEOF'
+  import errno, os, sys
+
+  def result(f):
+      try:
+          r = f()
+          return "0" if r is None else str(r)
+      except OSError as e:
+          return errno.errorcode.get(e.errno, str(e.errno))
+
+  steps = {"futimens": lambda fd: os.utime(fd, (0, 0)),
+           "fchmod": lambda fd: os.fchmod(fd, 0o644), "fsync": os.fsync}
+  for case in sys.argv[2:]:
+      fd = os.open(os.path.join(sys.argv[1], case),
+                   os.O_WRONLY | os.O_CREAT | os.O_TRUNC, 0o644)
+      out = ["write " + result(lambda: os.write(fd, b"x" * (1 << 20)))]
+      if case in steps:
+          out.append(case + " " + result(lambda: steps[case](fd)))
+      out.append("close " + result(lambda: os.close(fd)))
+      print("; ".join(out))
+  PYEOF
+  unshare --user --map-root-user --mount sh -c '
+    set -e
+    mkdir low back mnt src
+    mount -t tmpfs -o size=8m tmpfs back
+    mount -t tmpfs -o size=8m tmpfs src
+    mkdir back/upper back/work
+    fuse-overlayfs -o lowerdir=$PWD/low,upperdir=$PWD/back/upper,workdir=$PWD/back/work "$PWD/mnt"
+    head -c 1048576 /dev/urandom > src/file
+    # Fill the file system under the upper directory.
+    head -c 16777216 /dev/zero > back/filler 2>/dev/null || true
+    python3 calls.py mnt alone futimens fchmod fsync
+    status=0
+    mv src/file mnt/moved > mv.err 2>&1 || status=$?
+    echo "mv: exit status $status; source still there: $(test -e src/file && echo yes || echo no); stderr: $(head -c 100 mv.err | tr "\n" " ")"
+    fusermount3 -u mnt
+  '
+
+Output on v7.4-rc5 (x86_64 KVM guest, Fedora 44 user space):
+
+  write 1048576; close ENOSPC
+  write 1048576; futimens ENOSPC; close 0
+  write 1048576; fchmod ENOSPC; close 0
+  write 1048576; fsync ENOSPC; close 0
+  mv: exit status 0; source still there: no; stderr: mv: preserving times for 'mnt/moved': No space left on device
+
+On the parent of 0c58a97f919c the second and third lines read
+"futimens 0; close ENOSPC" and "fchmod 0; close ENOSPC", and mv says
+"failed to close 'mnt/moved': No space left on device", exits 1 and
+keeps its source.
+
+Assisted by Claude Code.
+
+#regzbot introduced: 0c58a97f919c
