@@ -1,147 +1,100 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=40.107.201.26
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.214.180
 ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796144911;
-	b=Ax/jxEcpzXu4NsjXmSTZj0LwEIkQ1H+zcA/pXhajnsLCeEiAvuZNKdyaYtkW/j50oTNo
-	 rweisAfB58EJKAa6OYxa/G/RyyUOtDron+RHAr4SWt2UB0eDNExuPXIcNZU7c0gsHhhjW
-	 jG6+cFLZ3hOhlG0XQULC9SvgKdajlN09Xbne1NGIuL+xhIte5MFD/O3VwcnNvvFA5Y84P
-	 jez+hSxrDd3pDnS9NIpNUp9hzJXkoV+1xlX+QOmCH3STkWEDQkRHK2XTs7cmCULx20EVs
-	 SxZe/UlGb2jFC3FmfyE/oZ7KH5rt66luSVwmkfcYAN38HsY4GFqENx5gdTVW7CZrASw==
+	t=1796145243;
+	b=mYCXKzVBCnNSUVNvAqU7ohdhq9mUMYlVuJhHq0tNdMMJKyRHHY75VhbIbkOuv6kM+aL2
+	 OG/b/2XQi+RcWnkfdSHsF3TYQh0oktcVIAS66gHhbw+BC+V5GPVKBj6GFNva0hLot0Avf
+	 AL57cImpqqYPXgE+o3j3h6Zo56FX07Mle7vdj8QkxPMG7pvzgph0eUHL6glzQxptk7MVD
+	 EYOsvojuuGRor8YPYDn2hhrfCseQj6Xu3RcTnnyW2KtutvjuWD2wGsCb7iPF0pE3jTCl8
+	 jqoSS7lCNjW2KDYyFHOip3Ubl20AVQ2UFkxS8Iw7ysu94Wq45nXZBZd0pIET0RSsltQ==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796144911;
-	h=DMARC-Filter:DKIM-Signature:Received:Received:From:To:CC:Subject:
-	 Thread-Topic:Thread-Index:Date:Message-ID:References:In-Reply-To:
-	 Accept-Language:Content-Language:X-MS-Has-Attach:X-MS-TNEF-Correlator:
-	 msip_labels:x-ms-publictraffictype:x-ms-traffictypediagnostic:
-	 x-ms-office365-filtering-correlation-id:x-ms-exchange-senderadcheck:
-	 x-ms-exchange-antispam-relay:x-microsoft-antispam:
-	 x-microsoft-antispam-message-info:x-forefront-antispam-report:
-	 x-ms-exchange-antispam-messagedata-chunkcount:
-	 x-ms-exchange-antispam-messagedata-0:Content-Type:
-	 Content-Transfer-Encoding:MIME-Version:X-OriginatorOrg:
-	 X-MS-Exchange-CrossTenant-AuthAs:X-MS-Exchange-CrossTenant-AuthSource:
-	 X-MS-Exchange-CrossTenant-Network-Message-Id:
-	 X-MS-Exchange-CrossTenant-originalarrivaltime:
-	 X-MS-Exchange-CrossTenant-fromentityheader:
-	 X-MS-Exchange-CrossTenant-id:X-MS-Exchange-CrossTenant-mailboxtype:
-	 X-MS-Exchange-CrossTenant-userprincipalname:
-	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
-	bh=wa5yMqTfDxeyFUObGvNqBoaTTwohv4gFrJTUWHtdLTE=;
-	b=NhFo7h2lFyd+lsZ8Pooy2LZKZFvhbY7729Koo2EVrIeSSPwtRtB5hZNff1s0HSay6Gq3
-	 go9W/wqcCIVz4KyKfWyw7z7bYpchVG1T1WvjvcmC4k0yIUPJkj+x5gACGvyGJdA4Ihz5Z
-	 su5DhMNfgDaAuXqN1oJq+g3EGC4B47n3NnEbHL5gt2K7MmXqdtgewDgxQ1yy+UgFfhMiu
-	 RDrpiv5VHimoX3xt0qlTDd0JWBuEy9ns75x0/8Y64OOOiJWxlRyvW8q1a2HWY7269/5PY
-	 jcnCM7yMXY74jUhBnuWtkHRnTegzguVscrWiFRmoe3gIo3N3hkMvok12Bs01zVs2qUw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796145243;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
+	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
+	 Message-ID:Subject:To:Cc:Content-Type;
+	bh=gxIFnQk0fQUru0xksA6H6QhbLRGyKL6JRa3cTK8LXEs=;
+	b=o46CVIn+4Pcp3Y3gWabWJRTVZaya9FuCQQyxqWRe5LSBXebNByGjYD4n0nD1zlIeTQIC
+	 VCNV6Us/h5JVjCIomh7zjV2Jv5msWlnuq2q/1v0rkMd3SRit9Yo/C+00UAO5I5s2HrZQr
+	 hPV7CshiNGxh56el37aSKwHSCn3E5F1zoRM1pjb+lZUpRiURcyWU375/r8Z2QXYN6y9Mb
+	 94mXKY6m/Xi1/gS0n1gyEsjWN9eEFMiikQgNfTbH4gpXk05WGxQ6ODl/wyhNveWJb80kW
+	 gAe11lV164QIK2AHOsryuNfq1VpOurFsM6hCr6BXYun8CuX1+MT51jpAUEyT8bZpS1w==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=saatchi.fr;
-	spf=pass smtp.mailfrom=saatchi.fr;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=40.107.201.26
-Received: from CH4PR04CU002.outbound.protection.outlook.com (mail-northcentralusazon11013026.outbound.protection.outlook.com [40.107.201.26])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=v0Zp4SPA;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.214.180
+Received: from mail-pl1-f180.google.com (mail-pl1-f180.google.com [209.85.214.180])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3592A606A681
-	for <regressions@lists.linux.dev>; Tue,  1 Dec 2026 17:08:30 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 3592A606A681
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=saatchi.fr
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=saatchi.fr
-ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=khLMPDtOl4F0TotJ+8d8rI4DJ0Cvg1vsfuTC+2tUTtdz4XQzGHM3jA+stw/HSfC0q+rF86Mc7EmWzEsSwxM4xy4Ky4aMOiIddsjNQ7gBzT0ot1n9zRV50bQikZMiSlDXcWmHTm5UfrAzdf2uPBC5AV26iMwPCeo0aiaKPelKg0I/I6DAv1zsqZBRDMEwWehy+HLLiw0CJISi+/TieLDx17pWCAxlAYe7jJFfQIzMQAKb8rl2wSQEOb9SW0cpQ39BX+FjNU9mGJMsxcmKW+O1Tlg2IaW1hrbTWnSEtS0bMUCARlY/xbyfylFO7JhPPsr4gvjNxsT37uQaZYwNUD7SKg==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
- s=arcselector10001;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=wa5yMqTfDxeyFUObGvNqBoaTTwohv4gFrJTUWHtdLTE=;
- b=WUwMjqXHbRbj069DwPKATCgzv+FIJeeTSAfVmLJJL3Vu93poUOBKAQpJuwv20wPlEyxareUAnjaCHLdBwdk6tUWSsJZpE/aH7Bfi7jLlq+lpugp4N1yPeI20eDJOP37bapb82fpiegxFG6qe48sIvmsXzDRoUmffm9Ipu2hMAO7WJa/b7P3yL4xdO71THA1jDWFz7svgJcMNZq8KrGd0BugiU1u7Tc6Ec5JaI4opwQszMMfYrIi1Z8XvtKs1ssnw01UPN34o7XXq0xYjkSAWEqBn+BWGAGw80A68CbNCSwMmVAsIAO5n6HzNIvl9ugw+/VrZV16GJiiGqCHe3t7EFg==
-ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
- smtp.mailfrom=saatchi.fr; dmarc=pass action=none header.from=saatchi.fr;
- dkim=pass header.d=saatchi.fr; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=saatchi.fr;
- s=selector1;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
- bh=wa5yMqTfDxeyFUObGvNqBoaTTwohv4gFrJTUWHtdLTE=;
- b=sn6PpgVRFSiMPo36qGarMzkUCYfV6q84+IxSat2hscmhI5mN0TZntd1EW/Bl54TyTmLtPr24Pv1cv3bD4KJ102q3K9LgbiStjGo8Qo4dxTAdPnTvt4WRckoYCKTruU7UZnhADHeaF04WzZkBaUZAPl8/nbAPaNvrknpDPUP2LrtSbxjghWNeghR1H9Qmn+Y2DVe/ftSYRN20T7hrgWM4cTQdGiVMbYpzfwwJ5Z9STNBeNVCkbKjZn0M0Kii3/LfkcimoKoppZeCaIsKpeOQtAH5YML+GZVUX61MD2zvVufqg4Pha3tU8HCe0dravERfX6J31nUPREQ+i1XIib/Soyg==
-Received: from SADPR02MB574770.namprd02.prod.outlook.com
- (2603:10b6:802:109::13) by DSWPR02MB11396.namprd02.prod.outlook.com
- (2603:10b6:8:355::5) with Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.662.13; Tue, 1 Dec
- 2026 17:08:27 +0000
-Received: from SADPR02MB574770.namprd02.prod.outlook.com
- ([fe80::aa4c:2f0d:2e0c:167f]) by SADPR02MB574770.namprd02.prod.outlook.com
- ([fe80::aa4c:2f0d:2e0c:167f%6]) with mapi id 15.21.0688.009; Tue, 1 Dec 2026
- 17:08:26 +0000
-From: Julien Leclerc <julien.leclerc@saatchi.fr>
-To: Jeff Layton <jlayton@kernel.org>, "linux-nfs@vger.kernel.org"
-	<linux-nfs@vger.kernel.org>
-CC: Chuck Lever <chuck.lever@oracle.com>, "regressions@lists.linux.dev"
-	<regressions@lists.linux.dev>, "1153524@bugs.debian.org"
-	<1153524@bugs.debian.org>
-Subject: RE: [REGRESSION] nfsd: blocking NFSv4.2 LOCK never woken by
- CB_NOTIFY_LOCK since 6.12, cross-client waiters stall 30 s
-Thread-Topic: [REGRESSION] nfsd: blocking NFSv4.2 LOCK never woken by
- CB_NOTIFY_LOCK since 6.12, cross-client waiters stall 30 s
-Thread-Index: AQHdgXmnyIijsmaKck6EFOXlnhfKxLdINzwAgAAywNM=
-Date: Tue, 1 Dec 2026 17:08:26 +0000
-Message-ID:
- <SADPR02MB574770B2C27CA5277D9878958CE84D2@SADPR02MB574770.namprd02.prod.outlook.com>
-References:
- <SADPR02MB57477008DD7FC05578586D9C93E84D2@SADPR02MB574770.namprd02.prod.outlook.com>
- <28b95155ac40f5435eb94f206ff1e35111ce481a.camel@kernel.org>
-In-Reply-To: <28b95155ac40f5435eb94f206ff1e35111ce481a.camel@kernel.org>
-Accept-Language: fr-FR, en-US
-Content-Language: fr-FR
-X-MS-Has-Attach:
-X-MS-TNEF-Correlator:
-msip_labels:
- MSIP_Label_4844e20a-15e7-4911-b9d2-faab53fbf78b_Enabled=True;MSIP_Label_4844e20a-15e7-4911-b9d2-faab53fbf78b_SiteId=d52c9ea1-7c21-47b1-82a3-33a74b1f74b8;MSIP_Label_4844e20a-15e7-4911-b9d2-faab53fbf78b_SetDate=2026-12-01T17:08:26.693Z;MSIP_Label_4844e20a-15e7-4911-b9d2-faab53fbf78b_Name=Internal
- (Employees and Authorized Third
- Parties);MSIP_Label_4844e20a-15e7-4911-b9d2-faab53fbf78b_ContentBits=1;MSIP_Label_4844e20a-15e7-4911-b9d2-faab53fbf78b_Method=Standard;
-authentication-results: mx.microsoft.com 1; dkim=none (message not signed)
- header.d=none;dmarc=none action=none header.from=saatchi.fr;
-x-ms-publictraffictype: Email
-x-ms-traffictypediagnostic: SADPR02MB574770:EE_|DSWPR02MB11396:EE_
-x-ms-office365-filtering-correlation-id: 39ae277d-1e88-45ec-9655-08df4fcdb727
-x-ms-exchange-senderadcheck: 1
-x-ms-exchange-antispam-relay: 0
-x-microsoft-antispam:
- BCL:0;ARA:13230040|1800799024|366016|23010399003|376014|38070700021|56012099006|10067099003|261026140227099003|261026121527099003|261022075727099003|261028144727099003|261021123027099003|261102123227099003|261021121427099003|261022105027099003|261102130727099003|261009223027099003|18002099003|22082099003|11063799006|5023799004|4143699003|6133799003;
-x-microsoft-antispam-message-info:
- Rgtx27xNRO/qZWE259j42OlM8hBQObbIZoqLuXR8VRCslkEcl/aAKVaTgJO+N/6OEJTKI4VhvMEKyWwTdYl7QcBjmTegiZrnwsNHk835NA97q9TH4ejUe48nP7r4pqzy7SjlDAOaKGD4HTaDJCtW0R+yu0/eVjNC6B+k3glmi1ztF0W+mXjANdm0Y6uYTNbMn5EVcUoLVkrOkM9wqBqpUVzlKUyvnxHpg0I+fOYskA7upxMIPEGolzPXqhc7QBBJdaPYhGRHvRnmBsp8VonkV6Qc2H/pWtVGffe3OPfR/KA8FuT4E0kDP7DTw/4vIJvPKVd5Sv3GrBg/3TdEx8qvP34U5k57PEDUbORpP3G4L1wOIdZ5YEWxPfIMuFGcLY4mXSEsXvmqhv0AUxqb4lmr+2B6nJUja3pr9+n3zQnuifrnfEuCCsWaWG3cNWauayq8nuDSmuAm7rJSFCTzRqW2dsnl1igVshYaQsXdS4r2MhzhOxsneXFn7EEBy4JtyaMc6dDm9nosOrDvHltTfkT10GOxpjbBHv5FJdbuTInteYToDvWGjvvTOjo3vdVxe1ZrfuIbPx0McA8BLyIo+Y5jSUkFx22hYS8f7PF/NobqS++Ojr3F3GPv6LUzN1EgC1anCbI/diXghtkex9AD8rVLE+wHusJrpH6w7aa/vrCACS4=
-x-forefront-antispam-report:
- CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:SADPR02MB574770.namprd02.prod.outlook.com;PTR:;CAT:NONE;SFS:(13230040)(1800799024)(366016)(23010399003)(376014)(38070700021)(56012099006)(10067099003)(261026140227099003)(261026121527099003)(261022075727099003)(261028144727099003)(261021123027099003)(261102123227099003)(261021121427099003)(261022105027099003)(261102130727099003)(261009223027099003)(18002099003)(22082099003)(11063799006)(5023799004)(4143699003)(6133799003);DIR:OUT;SFP:1101;
-x-ms-exchange-antispam-messagedata-chunkcount: 1
-x-ms-exchange-antispam-messagedata-0:
- =?iso-8859-1?Q?4tkF7IFezUCIi2gwdWfglzr0A/CWdQMDsFwvMHxGPfArggYX7O+uNn5V64?=
- =?iso-8859-1?Q?JUG22FizkB5jZffV5HURoIMuxrtkm+I9TuS1tBRfMNODv9KvKXMqVJxi5k?=
- =?iso-8859-1?Q?ca/rM2hlBg5ZBsQaHcV3zLD9LqB4S0py0Ia7mJPiAEjFR9S8YTWB75Sjzi?=
- =?iso-8859-1?Q?9qJbjX+NPShQUYx1GfV3vn9hDdtS0m+8Rw3z3wn8OkjRaBiOT6McQ/DnBc?=
- =?iso-8859-1?Q?SY7XtQpTLzLyt76aL2qN1j+8Nd/7C9CW0yxdZzF2NH2MIl5QwTZrSifuJq?=
- =?iso-8859-1?Q?B6++hHhxhF5LIDWB99lx5fgDE8+d9eXQDWZRygIfwTQiY9LqKnsoZwZDWI?=
- =?iso-8859-1?Q?nCZKKe58deRVcHOEG9CnmnjBDUQ+zVXEhx02qbhN35sHqOztB176f66ebJ?=
- =?iso-8859-1?Q?U03toCUf6m5wx4wg2p5ZAvJlc7P+iNFXygrgozD6BRhdPk0BsvFy7OBX5A?=
- =?iso-8859-1?Q?1Y0TlJqstdArq/GRU4wGJp3HxQLFa67yLruoHufnIbFp+dtM+USIzYTPzB?=
- =?iso-8859-1?Q?TC5R3/4JZ5c3lvSLG7qjFjgbPHUwEblJ/gdoDmNA8DE8RzLp1HF3LXUVIa?=
- =?iso-8859-1?Q?13lr0jKrtU/ZseRCuJk2IjukK97R4IKqoYdoQXIQ3gEABlKDj+Zl0tNPYU?=
- =?iso-8859-1?Q?ywv4Q/dUZFnztjzz57xFQ++pMdAZS2Rxm0BwURb8NFdiwlVxaojMhr54lj?=
- =?iso-8859-1?Q?nBXl3SJxVPDixcoIYhSE8YlOIPjFm9D8DgOY/J2cWeF3A3WMJP1xph6/Ts?=
- =?iso-8859-1?Q?DFQUqAFMY4LC7/H/tIJLVv+yTPEb6EeVVpfCR6ypNz/DUspLQI+wZRjsxA?=
- =?iso-8859-1?Q?dI8e9wEkY3hn0p0NDRq5ESIAZkRm9CdpiN84osCDP+tHmVkZT9bAoSqWPJ?=
- =?iso-8859-1?Q?FSUSwhazUgzdYt7dBUQWlSx0+tnPW8RV6MqU5da1jxPgiqqAYIMPrANmhw?=
- =?iso-8859-1?Q?0wQJ6unLA0uWFbZZlHA15nB7CeiNB76RqEDC7iCQ4mQLm/8Zo7p6ldLKob?=
- =?iso-8859-1?Q?0axQRKfL3pqXroktdNX/l+OndvFcYZW6Yg5wDKxgZ/P5VU99eiEAFNzw47?=
- =?iso-8859-1?Q?KEOXG8W3Qo+4q0WrIro4tPUfS8S5aPne7HxMfxsJ028zT33cUya0iBJ/7H?=
- =?iso-8859-1?Q?uz36OJ2oAVTTD6e6hJMD9UoOannrXsnY6AhHwSNpPT7+6oXCSN6gGB83Ni?=
- =?iso-8859-1?Q?N5KHiGMPsOt36eHTlltG+A0F3v1895m9H0kk/TpO82K/1QI83XsvT4Zz2E?=
- =?iso-8859-1?Q?RM8nDFqtbWyO/JUPTk7+w83JmXSF7MoIvlI24zC/Qd3xAqygW4dGnVXSAx?=
- =?iso-8859-1?Q?FUxCWyS8oQ1v2PvAiY5yQcP+G6wpARb1xa6lxPVejKZ7hzyjInqhkM+yS1?=
- =?iso-8859-1?Q?S8GzeQiNBN6oJkVwPSB+l1aRtunjaOV+cb9aOnJUdEABYuJnO6gCyvnhcO?=
- =?iso-8859-1?Q?PNjuLvB5r9gEqBBv7TaV+IVLXtcEdtsjV2BijPAtpNvpccP2hIEDBYnBY5?=
- =?iso-8859-1?Q?e6a0q3t+XjWUUggSbZYpOzl/bI8vqi3zSlUpeWA6+l3o51re2c+lx+2UBC?=
- =?iso-8859-1?Q?pOwSD96I9cA7lA+35yTadh7JFec43r7hGNC81NyxGSnA1cikCwuEqk/ljK?=
- =?iso-8859-1?Q?nuelvWBizdRyczM6jicnY6mqfkEYIDuE8N9OSF+t3RYOTKpoEVLCJhiwNC?=
- =?iso-8859-1?Q?3vjRJA0xUaFGeNXT9EJwQNyzDUqSmaHNS/ZAW7CyZGPOWyTan00rM6mnyt?=
- =?iso-8859-1?Q?IWBczIWbIjHRULq7+JHWq3JIUbUTket9LnfrRuJ6MD3aO6e3fHsk8v6BfQ?=
- =?iso-8859-1?Q?UKYuv1GDFA=3D=3D?=
-Content-Type: text/plain; charset="iso-8859-1"
-Content-Transfer-Encoding: quoted-printable
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EA2A1606A320
+	for <regressions@lists.linux.dev>; Tue,  1 Dec 2026 17:14:02 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org EA2A1606A320
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=v0Zp4SPA
+Received: by mail-pl1-f180.google.com with SMTP id d9443c01a7336-2f0918f9e6cso40447185ad.1
+        for <regressions@lists.linux.dev>; Tue, 01 Dec 2026 09:14:02 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1796145242; cv=none;
+        d=google.com; s=arc-20260327;
+        b=W9aTxjOG842gVNzfbTipYmH1MiWUmt/4W1oJK4Ijj10JDDDTTHuBMu51OBFQfYGHnC
+         bBHvLBNFyQNr7qekD8/5KhPn0ls8otlOWsRkZyRTb+UZWLBKtC/5ZIa3H3vTyskkZhRE
+         fjFW6vgZw1xKSjo1LDfh9YOjbGyRerf4Zuzp+ovRmaFUwO51GMr4tbbM+a8hnzZk6EUB
+         BqRkp2q5/NftcWw5YkJs9JN7hDXZyotTMkfFZ83mAUBoeQtLQC9dF4lxsOBRt80qXNwN
+         UCR+ysfMFAoPASbIr8WXymo+VGVZX2d6vMhvCtwdB7UB0s25ppCWJgu9yWn4GJiWXNwA
+         oh5A==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
+        h=cc:to:subject:message-id:date:from:in-reply-to:references
+         :mime-version:dkim-signature;
+        bh=gxIFnQk0fQUru0xksA6H6QhbLRGyKL6JRa3cTK8LXEs=;
+        fh=180seQstp6NKGLRNgoiUeAiDnYugbX+ZkUf0aVyUQDE=;
+        b=buxniK84cmR8BrhCCsirwfMUzeoG9VqrV3+XXxHhcLocUaYmg3fA9swmcKwiOfB58O
+         o3ASZ1dY1oRmEOa55k6wIdMuonWCJutPkHJTvM1P7XUkfUla0l64kH7YgtjG/bpKYO1p
+         p5GBUmr98LW753XNn1i4FtlizRKjsMR6gMe832ExLLG55VIjz1kLPmlOs3XbysEBfT8V
+         l/kZY0rdQdxktOQBDNm95dYTkPLp+EwYEruGtgA/RRlvsjNbhXxFOKPAYZx8Fn7vUD+j
+         stqSdgAY0zC9N/1xcL89pv6ZCyLjLvuiIGUBEawc+bfgh1Fo1qk8gXzYzXcrDOLzqwO/
+         q/Ug==;
+        darn=lists.linux.dev
+ARC-Authentication-Results: i=1; mx.google.com; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1796145242; x=1796750042; darn=lists.linux.dev;
+        h=content-type:cc:to:subject:message-id:date:from:in-reply-to
+         :references:mime-version:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=gxIFnQk0fQUru0xksA6H6QhbLRGyKL6JRa3cTK8LXEs=;
+        b=v0Zp4SPAGrce/hkRvLMNuIv2tn+qYca1zVa+zob+ASauWPWUuqaYKRQr38HSwxr9Km
+         X0A4QIJZGaU8kTVJb0ctSHnDWGEBm6a8Ihfooy5dTh1xS1NPdq1WlZXuZ4ocaEOQiDP9
+         HY/dsti1xbnk1He9nNMimYXLKWU+/PCVWL0kQYG4KULPMONGGPJ17ImxjgI1XN+kC9Rk
+         /oZhbr+i/EAvy/xBUTr62tRMKaLck/adP13NOF3cQNY5S5/FwqjH+sZIo23HcvLGRaqF
+         28uaaD0NK1STp/B0lmoDMY/hqpS3q2aZ7GffXonAsOMyq6ae7/txbQpJ+6JT0GbOOXZn
+         JTig==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796145242; x=1796750042;
+        h=content-type:cc:to:subject:message-id:date:from:in-reply-to
+         :references:mime-version:x-gm-gg:x-gm-message-state:from:to:cc
+         :subject:date:message-id:reply-to:content-type;
+        bh=gxIFnQk0fQUru0xksA6H6QhbLRGyKL6JRa3cTK8LXEs=;
+        b=D7lbMQpIjIDtezbgNCEEGxKMYE5caZqleA8iE7I4pa5ZmZLmvPKQ0kOA3slgWPpQN+
+         Fs3qUJgw9q9UBFLYXBZWsxqzSbG3lxCQCfhmBAyE9z7VuBBDGQttVm9UFQmcr8YkDbqQ
+         w8Hctc9KzTk4d9Cc2Z5/k14YWZO0ORdZEno9635CVOCLjuQN3zAe+jxWJveRa2rXfEHM
+         xWvJ6SRIvldVwcbXHXG6xcrBl8Oj3sLrkl0FjILRUW+hx3wqq622txe75fyARdEe5RW/
+         cqU1MSASYOp/Osl/BoKDReZTWtUbeGhUDIULMWGc+4Hut7H9WP6BlOWX0iUNnRA7gO0r
+         UDig==
+X-Forwarded-Encrypted: i=1; AL+hErFdcghXdN5Kh1dOW1uAsojBVGQuOKE+FeXwmp5nWjDvfo1jNXIdKMrPNMqNHkDySxnSewXX0Zh6xuEeng==@lists.linux.dev
+X-Gm-Message-State: APuU4Z+v2/ZOKXXgVHP5A/1RbLR2XHT1k6auisIAKLX9KQ2Q6KUBgjTd
+	c7YOwybKgbhxpvdpbnzjPGsSvBmEqEbmgp5laAJXg/lXLzOY7DmVYpSLsWEYqs82vlGASyI8po+
+	ICLtuyEYJ0xrFVXT4/rN2Gfrnfa+TLlM=
+X-Gm-Gg: AZFdTZcpZOSjoPcvz2uFqvEZgVQfmbXi3SRk4a/D+LBOyGsQo9e5/F8y02bBkD5VPRV
+	4Os2SUnbHftHkZrUC4wbgQDhuqYqAQXzluTqzlNWSiWVKWyRMpLnuHn+XWeR8oHdrMz8Vi8t+Ee
+	+oNP/Gtf9Fvx5b8prfcogroDq7E68v8ih+SzOBi1RJ2099XlbOs3ySlpCDLzmQPWsJTmCJ9Brai
+	dLqlFItec82Mg6j5h5k3geP4B5i5nKnmVIyvvjgfAJiLzAI6rr5uncYnYqFHVr/gmWZlwHEcq+a
+	YsOOZkdRR6hed3IbHN5Crl+7OhJ9jjYjR0IYBULwA5C2gBnTYv7Oze4jdh9D/irrx/s0HAWUP7O
+	47E4ZaSr0pT9U7eJCRk/WCqELGlbuLulEKOhtaLE4JUai5sYhC4AT74AK1PMiWjXyaHW1r48NuG
+	MAYpSlfpp+fh/7
+X-Received: by 2002:a17:903:26cd:b0:2f1:5c05:f967 with SMTP id
+ d9443c01a7336-2f15c05fb7fmr41781115ad.54.1796145241968; Tue, 01 Dec 2026
+ 09:14:01 -0800 (PST)
 X-Mailing-List: regressions@lists.linux.dev
 List-Id: <regressions.lists.linux.dev>
 List-Post: <mailto:regressions@lists.linux.dev>
@@ -151,220 +104,117 @@ List-Unsubscribe: <mailto:regressions+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:regressions+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-X-OriginatorOrg: saatchi.fr
-X-MS-Exchange-CrossTenant-AuthAs: Internal
-X-MS-Exchange-CrossTenant-AuthSource: SADPR02MB574770.namprd02.prod.outlook.com
-X-MS-Exchange-CrossTenant-Network-Message-Id: 39ae277d-1e88-45ec-9655-08df4fcdb727
-X-MS-Exchange-CrossTenant-originalarrivaltime: 01 Dec 2026 17:08:26.9326
- (UTC)
-X-MS-Exchange-CrossTenant-fromentityheader: Hosted
-X-MS-Exchange-CrossTenant-id: d52c9ea1-7c21-47b1-82a3-33a74b1f74b8
-X-MS-Exchange-CrossTenant-mailboxtype: HOSTED
-X-MS-Exchange-CrossTenant-userprincipalname: f1DpDhx3CMGUj5AW2r8ceRicwdyYcUgIjhH7RD6LCpnaS9f2Ts+D8AfR6f5xeMgeWNnSgWI+jq6kv3JgTHBokREr3fTT8tJ0Q7gehfRH7OE=
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: DSWPR02MB11396
+References: <CACKiatc1Bj2et4kcXDJiYx28XXxoo6iHPc9nYt3GhTCxUmdnsA@mail.gmail.com>
+ <20261125203211.76029bf0.michal.pecio@gmail.com> <CACKiateKEggvx60zugZt_C1ejcLv55OiL6Hyv=DkF72370FU1Q@mail.gmail.com>
+ <20261128064331.7324a947.michal.pecio@gmail.com> <CACKiatfenfh_7hOHjuAaY0DptHG2JMjQ0r8Zo6E0bfawFpXXxw@mail.gmail.com>
+ <87mrqpz4bu.wl-tiwai@suse.de> <20261201133002.3ca8e13a.michal.pecio@gmail.com>
+ <87fqwhyx2x.wl-tiwai@suse.de>
+In-Reply-To: <87fqwhyx2x.wl-tiwai@suse.de>
+From: Flavio Giacchetti <flv.giacchetti@gmail.com>
+Date: Tue, 1 Dec 2026 18:13:50 +0100
+X-Gm-Features: Aa3M54qUuHLWfecpv19PkmTvfbei_ZQUhkJwv_1UT0_1MTjvrMcMSlrc4Ka83T8
+Message-ID: <CACKiatd54XMRgCC0aXZag4XAZUHHvZhFLfbdEob5DyAk-+=JHw@mail.gmail.com>
+Subject: Re: [REGRESSION] Creative Sound Blaster X3 (041e:3264) fails USB
+ audio probe on Fedora 7.3.4
+To: tiwai@suse.de
+Cc: michal.pecio@gmail.com, linux-usb@vger.kernel.org, 
+	linux-sound@vger.kernel.org, regressions@lists.linux.dev, 
+	regressions@leemhuis.info, oneukum@suse.com, perex@perex.cz
+Content-Type: text/plain; charset="UTF-8"
 
-Hi Jeff,
+Hi Takashi, Michal, Thorsten,
 
-Thanks for digging into this so quickly. Your explanation matches
-everything we saw in the traces.
+I ran the upstream tests I promised, using the physical X3 in QEMU USB
+passthrough on the same Intel xHCI host. I tested 7.3.3, 7.3.4 and
+7.4-rc5 in the guest. The host was still running Fedora 7.3.6.
 
-I tested the four commits on top of v6.12.118, resolving the fs.h
-conflict the same way (FOP_ASYNC_LOCK as (1 << 6)), on a separate test
-setup:
+The X3 kept the same USB ID (041e:3264) and enumerated at 480 Mb/s,
+but presented configuration descriptors with two different total
+lengths. With the 1245-byte descriptor, all three guest kernels
+registered the card without quirks. With the 893-byte descriptor,
+enumeration alone succeeded, but stock 7.3.3 and 7.4-rc5 both failed
+during the ALSA probe. I did not capture a descriptor-matched 893-byte
+run on 7.3.4 in this tracing series.
 
-- Server: Debian 13, x86_64, v6.12.118 + the 4 commits, built with the
-  config of the Debian 6.12.118 kernel; export on ext4 with the same
-  options as our production server.
-- Clients: two Debian 13 hosts (Debian 6.12.118), mounted with
-  vers=3D4.2.
-- Test: client A holds an exclusive flock for 4 s, client B asks for
-  it 1 s later with flock -w 60.
+In both failed probes, SET_CUR for the sample frequency on clock
+source 0x21 succeeded, and the following GET_CUR returned -EPROTO in
+the guest. On 7.4-rc5 I saw -EPROTO on that same transfer in the
+physical host's usbmon trace. The host's "Event dma ... not part of TD"
+warning appeared later, when the device disconnected again under a
+new USB address.
 
-Debian 6.12.118 on the server (unpatched):
+I then tested the 893-byte configuration on 7.4-rc5 with
+skip_iface_setup alone and with skip_clock_selector added. Both
+allowed ALSA to register the card. Starting stereo S32_LE playback
+at 48 kHz still disconnected it in both runs. The physical bus
+completed SET_INTERFACE for interface 4, altsetting 3, then the
+next control request completed with -ESHUTDOWN. I still haven't
+tested the 16-bit altsetting in this state.
 
-  A holds, B waits:   31.32 s, 31.37 s
-  B holds, A waits:   30.64 s
-  A holds, A waits:    3.59 s (same client, control)
+So I don't have a good/bad pair for bisection. The VM reproduces the
+failure with both 7.3.3 and 7.4-rc5, and the quirks only get past the
+probe in the failing configuration. I would hold off on submitting
+them as a regression fix. I also don't know yet what causes the X3
+to switch between the two descriptor sets.
 
-v6.12.118 + the 4 commits on the server:
+I have sanitized guest and host traces for both failure points. I can
+send the relevant excerpts or collect a targeted trace if there is
+something specific you'd like me to check.
 
-  A holds, B waits:    3.16 s, 3.04 s, 2.98 s, 3.17 s
-  B holds, A waits:    2.99 s, 2.96 s
-  A holds, A waits:    2.98 s, 2.98 s (same client, control)
-
-The waiter now gets the lock as soon as it is released (the remaining
-~3 s is the holder's sleep). With the nfsd tracepoints enabled, the
-LOCKU is followed by nfsd_cb_notify_lock and nfsd_cb_queue for the
-waiting client, then nfsd_cb_notify_lock_done. A non-blocking request
-(flock -n) still fails immediately.
-
-Tested-by: Julien Leclerc <julien.leclerc@saatchi.fr>
-
-Thanks again for the quick backport.
-
-
-Julien Leclerc
-Directeur technique
-Saatchi&Saatchi
-
-
-
-
-
-________________________________________
-De : Jeff Layton <jlayton@kernel.org>
-Envoy=E9 : mardi 1 d=E9cembre 2026 15:06
-=C0 : Julien Leclerc; linux-nfs@vger.kernel.org
-Cc : Chuck Lever; regressions@lists.linux.dev; 1153524@bugs.debian.org
-Objet : Re: [REGRESSION] nfsd: blocking NFSv4.2 LOCK never woken by CB_NOTI=
-FY_LOCK since 6.12, cross-client waiters stall 30 s
-
-External to the Groupe / en provenance de l'ext=E9rieur du Groupe
+Thanks,
+Flavio
 
 
-On Tue, 2026-12-01 at 09:56 +0000, Julien Leclerc wrote:
-> Hello,
+
+On Tue, 01 Dec 2026 14:00:54 +0100, Takashi Iwai <tiwai@suse.de> wrote:
+> On Tue, 01 Dec 2026 13:30:02 +0100,
+> Michal Pecio wrote:
+> >
+> > On Tue, 01 Dec 2026 11:24:21 +0100, Takashi Iwai wrote:
+> > > On Sat, 28 Nov 2026 13:37:17 +0100,
+> > > Flavio Giacchetti wrote:
+> > > >
+> > > > Hi Michal,
+> > > >
+> > > > I checked the historical kernel logs for both questions. The same X3
+> > > > (041e:3264, bcdDevice 10.90) came up at 480 Mb/s with cdc_acm bound to
+> > > > interface 1 on these Fedora kernels:
+> > > >
+> > > >   7.2.15-200.fc44: 4 boots
+> > > >   7.3.3-200.fc44: 10 boots
+> > > >   7.3.3-300.fc45: 6 boots
+> > > >
+> > > > I found no disconnect or re-enumeration of the X3 in those boot logs,
+> > > > and no sample-rate or mixer timeouts of the kind seen on 7.3.4. There
+> > > > was one later 7.3.3-300.fc45 boot at 12 Mb/s, which I excluded from the
+> > > > high-speed comparison. I have not yet reproduced the failure on an
+> > > > upstream build or identified the first bad commit.
+> > > >
+> > > > In the meantime, would you and the ALSA maintainers consider a quirk in
+> > > > snd-usb-audio limited to 041e:3264? The setting I have been using is:
+> > > >
+> > > >   options snd_usb_audio
+> > > > quirk_flags=041e:3264:skip_clock_selector|skip_iface_setup;
+> > >
+> > > If that improves the situation, then why not.
+> >
+> > Because it was apparently never necessary, until an unknown and most
+> > likely unrelated change caused some problems nobody understands.
+> > Unless 22247f502468 is somehow responsible, this bug is practically
+> > guranteed not to be a your problem:
+> >
+> > git log --oneline v7.3.3..v7.3.4 sound/usb/
+> > 2a66353afb99 ALSA: ua101: Bound packet copies by the PCM buffer size
+> > 22247f502468 ALSA: usb-audio: Bound packet copies by the PCM buffer size
+> > 43baee8a998b ALSA: line6: Handle period elapsed calls outside the locks
+> > b732d57875d8 ALSA: usb-audio: Skip sample-rate read-back on PreSonus AudioBox USB
+> > 60a352da1064 ALSA: usb-audio: Fix missing sample-rate control for PreSonus AudioBox USB
+> > 658109ba3930 ALSA: usb-audio: Add mic resolution quirk for Logitech Webcam C200
 >
-> Since our NFS server moved from the 6.1 kernel to 6.12, blocking locks
-> taken by two different NFSv4.2 clients are no longer woken up when the
-> holder releases them. The waiting client only gets the lock after its
-> 30 s back-off (NFS4_LOCK_MAXTIMEOUT). I reported this to Debian three
-> weeks ago (https://bugs.debian.org/1153524, in Cc). It still reproduces
-> with the latest 6.12 stable update, so I am bringing it here.
->
-> Versions (server side, Debian kernels)
->
-> Last known good:  6.1.0-54-amd64 (bookworm)
-> First known bad:  6.12.115-1 (trixie)
-> Still bad:        6.12.116-1, 6.12.118-1
-> Mainline:         not tested
->
-> The clients ran 6.12 for three months before the server upgrade, and
-> cross-client locking worked during that time. Nothing changed on the
-> clients when the stalls started, so the regression is on the server.
->
-> Setup
->
-> - Server: Debian 13, nfs-kernel-server 1:2.8.3-1, export on ext4 over
-> md RAID1, options sync,wdelay,hide,no_subtree_check,sec=3Dsys,rw,
-> secure,root_squash,no_all_squash.
-> - Clients: two Debian 13 hosts, same kernel as the server, mounted with
-> vers=3D4.2 (local_lock=3Dnone).
->
-> Reproducer
->
-> client A:               flock -x /mnt/share/testfile sleep 2
-> client B, 1 s later:    time flock -x -w 60 /mnt/share/testfile true
->
-> Results on 6.12.118 (server and clients), 2026-12-01:
->
-> A holds, B waits:       30.55 s, then 30.65 s
-> B holds, A waits:       31.93 s
-> A holds, A waits:       0.54 s (same client, control)
->
-> Server-side traces (6.12.115, same test, kernel tracepoints)
->
-> - The blocking LOCK from client B (WRITEW_LT) reaches nfsd, but the
-> lock is set without FL_SLEEP: posix_lock_inode shows
-> fl_flags=3DFL_POSIX only. nfsd treats it as non-blocking, returns
-> NFS4ERR_DENIED and records no blocked lock.
-> - When client A releases the lock (OP_LOCKU), there is no
-> nfsd_cb_queue or nfsd_cb_notify_lock event: CB_NOTIFY_LOCK is never
-> sent.
-> - The client behaves as designed: it waits for the callback up to the
-> 30 s cap, then retries. Two LOCK attempts in total, at t0 and t0+31 s.
->
-> I noticed a recent nfsd series that fixes the FL_SLEEP test in
-> nfsd4_lock (introduced by 7e64c5bc497c), but for the opposite case,
-> FL_SLEEP wrongly set on non-blocking locks. This may be the mirror
-> case; I have not confirmed the root cause.
->
-> Impact: any application that serialises on files shared between NFS
-> clients stalls for 30 s per contended lock. For us it was PHP file
-> sessions on a two-node web front, which caused gateway timeouts. We
-> have a workaround in place, but other shared directories are still
-> exposed.
->
-> The affected server is in production, so I cannot easily boot a
-> mainline kernel on it. I can test patches on the Debian 6.12 kernel,
-> collect more traces, or try to reproduce on a separate test setup if
-> that would help.
->
-> #regzbot introduced: v6.1..v6.12
->
-> Best regards,
->
-> Julien Leclerc
->
-> Directeur technique
-> Saatchi&Saatchi
->
-> 145 rue de Courcelles
-> 75017 Paris
-> (+33) 6 62 83 71 93
->
-> julien.leclerc@saatchi.fr
->
-> www.saatchi.fr
+> Aha, I thought Flavio's suggestion was something that isn't directly
+> related with the regression but an improvement in general for that
+> device, but if it's about the recent regression, it's a different
+> story, of course.
 >
 >
-
-Thanks for the detailed report. The traces pointed straight at the
-problem.
-
-In v6.12.y, nfsd4_lock() sets FL_SLEEP on a blocking LOCK from an
-NFSv4.1+ client, then clears it again unless the exported filesystem
-sets EXPORT_OP_ASYNC_LOCK:
-
-        if (!exportfs_lock_op_is_async(sb->s_export_op))
-                flags &=3D ~FL_SLEEP;
-
-Only gfs2 and ocfs2 set EXPORT_OP_ASYNC_LOCK. On ext4, every blocking
-LOCK reaches vfs_lock_file() as a plain FL_POSIX request. NFSD does
-not queue an nfsd4_blocked_lock for it, and posix_lock_inode() does
-not add a waiter to the conflicting lock. The LOCKU from the other
-client then has no waiter to wake, so NFSD never sends CB_NOTIFY_LOCK.
-
-v6.1 tested f_op->lock instead. ext4 has no ->lock method, so FL_SLEEP
-stayed set. The check changed in v6.7 with:
-
-  2dd10de8e6bc ("lockd: introduce safe async lock op")
-
-Ben Coddington's series fixed the check in v6.13. None of it went to
-6.12.y:
-
-  8cf9a01edc21 ("fs: Introduce FOP_ASYNC_LOCK")
-  2253ab99f2e9 ("gfs2/ocfs2: set FOP_ASYNC_LOCK")
-  7e64c5bc497c ("NLM/NFSD: Fix lock notifications for async-capable
-filesystems")
-
-The recent patch you noticed is 246a90a5109b ("nfsd: fix FL_SLEEP
-being set unconditionally for all LOCK types"). It fixes a bug that
-7e64c5bc497c introduced, so it needs to be backported along with the
-other three.
-
-All four commits apply to v6.12.118 with one trivial conflict in
-include/linux/fs.h. v6.12 already defines FOP_UNSIGNED_OFFSET as bit
-5, so FOP_ASYNC_LOCK goes in as (1 << 6), its value in v6.13. I've
-only compile-tested the result. Could you try it on your test setup?
-
-A Tested-by from you would help the case for taking the series into
-6.12.y.
-
-#regzbot introduced: 2dd10de8e6bc
---
-Jeff Layton <jlayton@kernel.org>
-
-
-
-
-------------------------------------------------------------------------
-Disclaimer The information in this email and any attachments may contain pr=
-oprietary and confidential information that is intended for the addressee(s=
-) only. If you are not the intended recipient, you are hereby notified that=
- any disclosure, copying, distribution, retention or use of the contents of=
- this information is prohibited. When addressed to our clients or vendors, =
-any information contained in this e-mail or any attachments is subject to t=
-he terms and conditions in any governing contract. If you have received thi=
-s e-mail in error, please immediately contact the sender and delete the e-m=
-ail.
+> Takashi
