@@ -1,61 +1,111 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=202.12.124.146
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796078381;
-	b=jVFr+kFw2AE/P0kODP/9x2wkVhe+jOzzxORqWLEM5/2op/JxRl3us7H7yapSq3fdFpc+
-	 pruBxiT6iVFMt2imoZ7KFgurBUCrOZHBaUsU4gBJZnLJGUGOxakA12lEOziZM6Ey0HPCi
-	 SQU0+sGNBuV/Lul9aAUN4VqXHN5yOMfYzjkNvLNAW2VfZjZUTwjOrWwaXtB3IiDnKVM5+
-	 J81xkUBLHT8oYUXzuSneoKvuxBlKRJp59c7xFOTQ0CEqehM7YuynBNArM5+jUjClqCoL5
-	 JlSR4sl7TRqyaR4AtkHfW3o32Ck9QG0R+HggJQZ7aE1G2234B21Fwd3RFIs6evs5xEw==
+	t=1796083932;
+	b=hbXv13JH6nmEZW2MIfY4fYLE6eO6g7Lcs7LrOVtZ1CXYRNey3M+tKR2nkg7DLWY1Chaz
+	 wvpbzLCYHP2+AK3mtYZw7ye/S9Ffbh+f+OR4vdzUsxSgKI4Mh3P61K/bXaqgcC3pl3ED8
+	 unjbAphuuBcGOOOi/w3y/p7lHXD2KJ7D3PZ1uRckQrzSDREmUuRFIqs8es8C8fpwfsFYZ
+	 dAj4jbF8/n4dBG1tII0SROAIv7Rsi1/nH6NmZ3cvAH63sSSY9ohSY5UtximdcUjtGole8
+	 zRtIWHhqK9Xnq8oKz52Ub8wezRgvk224ec+r/gvPV0b+Q2Hc1orUD8IujGUYZYJRVsA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796078381;
-	h=Received:DKIM-Signature:Subject:From:To:Cc:Date:Message-ID:
-	 In-Reply-To:References:X-sashiko-severity:Content-Type:
-	 Content-Transfer-Encoding:MIME-Version;
-	bh=6PcLu4+RP38ttqs2angsxfb1hARM75Jwx2K89K7z3E0=;
-	b=Xs8GQ7vu3vwOmS0oM3P/Xb4eaY1rcSTJA4YtPCS2nk3VFS/2jmIahIWMB3TuTPvZzVq1
-	 2MhEVDbgqjtdCq8ikn2UBV0OFj1SIN2fwOwq1GZzQ5nEKVrAwOSKP+FuJCtbthApC/vhC
-	 DfO7EtQGKaD0WyL8Bn6+xf7GNAEd6LagndyvZD1SWlfeAezqqQun3PzTrEhJkqf4uHqQ7
-	 k6GfgNQZdxt9VReQZ8SbGADQy2W41mwO9rPemHBIGkZxikEO8OssUm/O7FRVWArZjkQJO
-	 1tLBx3NFOBoA3N2EA1xita/gPEJoH2k2hxsbDon5gMQmjgNhTMqUMlYW+5K659eddjQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796083932;
+	h=DMARC-Filter:Received:Received:DKIM-Signature:DKIM-Signature:
+	 X-DKIM2-Info:DKIM2-Signature:X-DKIM2-Info:Message-Instance:
+	 X-ME-Sender:X-ME-Proxy-Cause:X-ME-Proxy:Feedback-ID:Received:X-Mailer:
+	 MIME-Version:X-ThreadId:Date:From:To:Cc:Message-Id:In-Reply-To:
+	 References:Subject:Content-Type:Content-Transfer-Encoding;
+	bh=ilwvizxmpgEJuIsme/SP4PiIXX7GeTFEuZMRSxU8ORo=;
+	b=wCudetYBYRl3Szudu9FlHnVHzQlBhXxWqrxY68JW4xbDnVi8yRYWpPG5lGtA0F7hL4fP
+	 Nf+x9ucACl8Y1vREL2P4JL55lRhmKfFqR3Kzbz87/zskNa4wlkCXcCLeiiVecWCxFPdvz
+	 zWq70zfxwIAJxU2urHUstUYLEi6ETHTlVrr++1rwtafopS4FOlxTW6iJMBGCU2RMBndRi
+	 iPPhec90E1qlFrUpqqybIWeil0uydP2elvoNyx3mobOvHLO1bzMjWNTaxBpfuR0R0d9/1
+	 2NE05jOxMYCfw7p+yl8u41DEYw1yOua37bwaJQp2iKwyZN/TK+PokpdNLyoaeT4+fGQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=f9Z8wdRs;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=pass header.from=cbannister.uk;
+	spf=pass smtp.mailfrom=cbannister.uk;
+	dkim=pass header.d=cbannister.uk header.i=@cbannister.uk header.a=rsa-sha256 header.s=fm3 header.b=QRkQ1nnt;
+	dkim=pass header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm3 header.b="l0y/L3l5";
+	arc=none smtp.remote-ip=202.12.124.146
+Received: from fout-b3-smtp.messagingengine.com (fout-b3-smtp.messagingengine.com [202.12.124.146])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1500E606A320;
-	Mon, 30 Nov 2026 22:39:40 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 91DA9606A325
+	for <regressions@lists.linux.dev>; Tue,  1 Dec 2026 00:12:11 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 91DA9606A325
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=cbannister.uk
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=cbannister.uk
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=f9Z8wdRs
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 8E3BA1F00899;
-	Mon, 30 Nov 2026 22:39:39 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796078380;
-	bh=6PcLu4+RP38ttqs2angsxfb1hARM75Jwx2K89K7z3E0=;
-	h=Subject:From:To:Cc:Date:In-Reply-To:References;
-	b=f9Z8wdRsPLlNpYSvdSnJK4sh7M0NvPHmdA4NJw5zxm/42ker/LSsFTWZ95HvhWBdD
-	 /r42+RuZsl0MoaadEq8X/RiROm6GyHH5rZ95SY/hqrvrLrP8dTBYGvK/9thN19GTvs
-	 ZUJ3vDYC1rsukQp2QuPYPdOrb77/P62kJ7urfYDyAKJB4mLu6DjR1LG0C2kNlv7can
-	 Rg2xUJ3eOplej7Fv2OycPpRKGNK0AUMdtJhx8Te6yRLVMEG8qS3A6eyTQU7rWlRJvh
-	 JgrY13iAZvFut8vPWeureT2c/IpbCuSauM40qC/SdWontEudB3YAkdZWXafaR/btG6
-	 11sNG4+v7N4QA==
-Subject: Re: [PATCH net 3/3] selftests: net: test that RTM_GETLINK answers
- from the target netns
-From: netdev-bot+sashiko@kernel.org
-To: kernel@cbannister.uk
-Cc: edumazet@kernel.org, kuba@kernel.org, pabeni@redhat.com,
- davem@davemloft.net, netdev@vger.kernel.org, willemb@google.com,
- horms@kernel.org, kuniyu@google.com, shuah@kernel.org,
- linux-kselftest@vger.kernel.org, regressions@lists.linux.dev,
- linux-kernel@vger.kernel.org
-Date: Mon, 30 Nov 2026 22:39:39 +0000
-Message-ID: <179607837909.3146.12869515913198207631@kernel.org>
-In-Reply-To: <20261129223628.2167924-4-kernel@cbannister.uk>
-References: <20261129223628.2167924-4-kernel@cbannister.uk>
-X-sashiko-severity: Medium
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 8bit
+	dkim=pass (2048-bit key, unprotected) header.d=cbannister.uk header.i=@cbannister.uk header.a=rsa-sha256 header.s=fm3 header.b=QRkQ1nnt;
+	dkim=pass (2048-bit key, unprotected) header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm3 header.b=l0y/L3l5
+Received: from ams-compute-01.internal (ams-compute-01.internal [10.64.2.61])
+	by mailfout.stl.internal (Postfix) with ESMTP id 950781D0039C
+	for <regressions@lists.linux.dev>; Mon, 30 Nov 2026 19:12:10 -0500 (EST)
+Received: from ams-imap-03 ([10.64.2.23])
+  by ams-compute-01.internal (MEProxy); Mon, 30 Nov 2026 19:12:10 -0500
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=cbannister.uk;
+	 h=cc:cc:content-transfer-encoding:content-type:content-type
+	:date:date:from:from:in-reply-to:in-reply-to:message-id
+	:mime-version:references:reply-to:subject:subject:to:to; s=fm3;
+	 t=1796083925; x=1796170325; bh=ilwvizxmpgEJuIsme/SP4PiIXX7GeTFE
+	uZMRSxU8ORo=; b=QRkQ1nntNO8pi9syozKtnSwR3GHcVrpKTptXo/wcrYeryn45
+	beiBItpJioDLO7RRqGmsXW5H6wDUvOiM54ndFqXD4c2jEq44GUkTkSe/fxyOkdVC
+	Whotiaulcq/9mDX8zQLg6zokbQAEKU5PX74Z8/BFNb6LyrjjNdlY5m8A7osmrIe9
+	yEepzJChFe0nilqpzEiT04OQ7IC+cRPgW8u4vGhalqpXZCQKMOCUiu5msRf3WeYh
+	YvZjKfoPqwUT6N/Qj85Ri/M/tQD9nErD6F3H8AKczeW2tLogc510Cswe8OUqvjz4
+	2qcF6rw6aZntoNIW9bXCAjHiomJ0K/Q8PSs0hg==
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=
+	messagingengine.com; h=cc:cc:content-transfer-encoding
+	:content-type:content-type:date:date:feedback-id:feedback-id
+	:from:from:in-reply-to:in-reply-to:message-id:mime-version
+	:references:reply-to:subject:subject:to:to:x-me-proxy
+	:x-me-sender:x-me-sender:x-sasl-enc; s=fm3; t=1796083925; x=
+	1796170325; bh=ilwvizxmpgEJuIsme/SP4PiIXX7GeTFEuZMRSxU8ORo=; b=l
+	0y/L3l5bmxSn6B/AB18hOxNsGZKgG+E99B+fdLLhoy20FGnEpriNUKV8eUaftNPv
+	PT4WsxqhHk+s/UmsH8BdTWjPrQ2gSHbrnBGmBEwnux2314ue5/QmS6SH647M4vnL
+	8bG9Mc46Ye+I7KSsdpPUOywhDR0dSP39fIr4GQrtWmUZnFVia4adDeJWNSoV8hmf
+	ZhvIgli6ZhNWbLQbpmdQT37MpfMOvZEFfbdpDSuGKVDROBPnq+dQEKy8NuIZHbtS
+	2Ul4ZR+UQDbOMxuMdrZCn54SQGLw9gbeCn5t74J5Tl/YgFHvCFEl0Qc7zUkq84Ya
+	DUEUGD/pDacvSHwTogC0g==
+X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
+	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
+	action=sign d=cbannister.uk a=rsa-sha256;
+DKIM2-Signature: i=1; m=1; t=1796083925; d=cbannister.uk;
+	mf=PGtlcm5lbEBjYmFubmlzdGVyLnVrPg==;
+	rt=PHJlZ3Jlc3Npb25zQGxpc3RzLmxpbnV4LmRldj4=;
+	s=fm3:rsa-sha256:XeV5bHAe4ZrejzYecMNqBOzmQVnQ7kemqyjzQ7xXAS/e2FC
+	Koh5tnQ74gwbt6DuUOqVWUu4sWiBkgla4by2A/FrsLgEZh9MUneqlnQidDOvN2kc
+	ud2Puvsif/L+2HZprJSlEBTpsx1T2d3lqpjTQB0qKYIUJJ8QwbkHIkBKdMOy1nc6
+	6Hcv69F2g6UgNZfxM102Y9e/ROlULSRUHRm5mI41y/RgTFvsZ67GCDemLgf+yxFV
+	OBhs5d6ub0+R2DziXZC9DFUIpg42bnNrKfpDXzltGjrunmCkRg4VpnCTgvWMNodU
+	hD+CVJZIyNEMKK5zoTm747UNcaxHpQ6Sl7/BoTA==;
+X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
+	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
+	action=mi-m=1; hc=12;
+	hn=cc,content-transfer-encoding,content-type,date,feedback-id,
+	from,in-reply-to,message-id,mime-version,references,subject,to;
+Message-Instance: m=1; h=sha256:EaIwHpyc4fpPgzzKPbKbieJ+1OXxI6N92sRCy4uPTHQ=:ilwvizxmpgEJuIsme/SP4PiIXX7GeTFEuZMRSxU8ORo=;
+X-ME-Sender: <xms:0RAOa_DzKMdKMecZ1zyndbe8oP0vMlYQn7eMxYuBWLPH2LzmRZ1YDg>
+    <xme:0RAOawVRaHStg34wh4dmDQ6S1k4WgJQkaGO_uMyrPVcitQZsCv0KtJE7U11WRZHCC
+    RnnWn4y_TPOkfROImfGzHWarA6uJNtpK2VYO5SRSZRmlGFZ8jlS5J7t>
+X-ME-Proxy-Cause: dmFkZTEz5ZfJUkpbQ3D8v1D/NbOoVOiGID7xbS5KV4LkSHcB2WHpZopcgCkqN6UGlzbQca
+    uhAzZPyfItuxJ12xlqMYxyv23GKL2Xk9KBhXfPyj6ng59obCfuJuMoSsnUPDwTeAx3Et+o
+    3eA0uXpW77tg6rAX2xcHnLt331FTZtk13JFbRqErCn7wi7pQuO5qkUAv5bqWW9r5HuFsUB
+    fz6NBU/gVb1wOiCWPiLmLD1P/PAfA/GZc1y0SV8vWo6v1BT143OxHw1B1LPRiamkYhfTct
+    xW513oHB7N2w0lTxHsoc4ICrcjs8Cr2jpYqLos4f2aprXs92MmYvLwCax0l7uQmwfihHAF
+    /f8V8E/ih8IzZsuxpczA90N0jzMKX4dbXFCaCA/S1bhl9yPrHMkgR9x0/g1qG2sBgSuWuS
+    JuUv162tE3EqwXee3xQwdI2iQkRSsIfWrBUOZFudeOS6AIBBrohFMA8U++fCIx0Ifl28p8
+    LVK22IkV3uO2KoStWqXKjQ0s38BnzEiqjROG4Iyz1OwUhiGGhkkzC7Fp/8sIoknPeCk0Is
+    Igg1LOz9XqnmXzWqqjQPzGOEV1s9xox+CuKbB9ue36fODyOjmmzLc73iSom0nkhCI1IJVH
+    UY18DHeJCW6aFiNf3UHoEVKNc3evf1NU0lHSEfF18yxv4DgBAPrU3U5U+y7g
+X-ME-Proxy: <xmx:0xAOa192c4hZMA9Ubi4GPa4vxPFeNkC6pd_34JMtI2gNiCJitgCaww>
+    <xmx:0xAOa-4Hl4dFltJe0glMbS0wUUc6fRV_7zb06TONmAZ7lB3FtcD0cA>
+    <xmx:0xAOa2a8QD9nd_v4DEHrOvL5rS59NBco25kGAnxgUcKoPg0mJSxG_w>
+    <xmx:0xAOa48a-tf7McA1ZGMDa_KdVhnwg1VJGxdH8_NLY6AATy79uYnFvg>
+    <xmx:1RAOa5bUwGmbDqeq4lChZXlxOPpmFrGXtRipku63jNeroeBFWXbM9hQ->
+Feedback-ID: ic4a04a9c:Fastmail
+Received: by mailuser.ams.internal (Postfix, from userid 501)
+	id 1759A32A0099; Mon, 30 Nov 2026 19:12:01 -0500 (EST)
+X-Mailer: MessagingEngine.com Webmail Interface
 X-Mailing-List: regressions@lists.linux.dev
 List-Id: <regressions.lists.linux.dev>
 List-Post: <mailto:regressions@lists.linux.dev>
@@ -65,256 +115,78 @@ List-Unsubscribe: <mailto:regressions+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:regressions+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
+X-ThreadId: A_m61xmPlSDw
+Date: Tue, 01 Dec 2026 00:11:40 +0000
+From: "Chris Bannister" <kernel@cbannister.uk>
+To: netdev-bot+sashiko@kernel.org
+Cc: edumazet@kernel.org, kuba@kernel.org, pabeni@redhat.com,
+ davem@davemloft.net, netdev@vger.kernel.org, willemb@google.com,
+ horms@kernel.org, kuniyu@google.com, shuah@kernel.org,
+ linux-kselftest@vger.kernel.org, regressions@lists.linux.dev,
+ linux-kernel@vger.kernel.org
+Message-Id: <efcebbca-a312-4ff3-b99f-0e19d5c60e1f@app.fastmail.com>
+In-Reply-To: <179607837909.3146.12869515913198207631@kernel.org>
+References: <20261129223628.2167924-4-kernel@cbannister.uk>
+ <179607837909.3146.12869515913198207631@kernel.org>
+Subject: Re: [PATCH net 3/3] selftests: net: test that RTM_GETLINK answers from the
+ target netns
+Content-Type: text/plain
+Content-Transfer-Encoding: 7bit
 
-Thank you for your contribution! Sashiko AI review found 6 potential
-issue(s) to consider.
+Thanks for the review. The points about the test are fair, and I will
+send a v2.
 
-Critical: 0 · High: 0 · Medium: 1 · Low: 5
+> Could the fix this test depends on be named by its subject rather than
+> as "1/3 and 2/3"?
 
-If you believe none of the issues are legitimate, please reply to each
-issue of Medium severity or higher and explain why the AI is wrong.
-If any of them are legitimate and you plan to respin, please let patchwork
-know by including "pw-bot: cr" as a separate line at the end of your reply
-(one such reply per series is enough).
+Yes. The test needs "rtnetlink: look the device up under RTNL in full
+rtnl_getlink() requests".
 
-- [Medium] The test depends on a kernel behaviour that lets user space
-  hold the global RTNL for as long as it likes.
-- [Low] The commit message contradicts itself about testing.
-- [Low] The Testing paragraph says "v7.4-rc4 with 1/3 and 2/3 applied"
-  and never names the fix this selftest checks.
-- [Low] The selftest only checks lookup by ifindex.
-- [Low] wait_blocked() takes any 'D' state in /proc/self/task/<tid>/stat
-  as proof that the sender thread is on rtnl_mutex's wait list.
-- [Low] The test holds the global rtnl_mutex, plus the per-netns lock
-  taken by rtnl_net_lock() in dev_ifconf(), while the gifconf thread…
+> Could the message say who produced these results?
 
---
+AI tools that I directed did those 80 runs, in VMs on a test machine of
+mine. I had not run the test when I posted it. I have now run it myself
+in VMs: it fails without the fixes and passes with them.
 
-selftests: net: test that RTM_GETLINK answers from the target netns
+> Is a 'D' state enough to show that the sender is on the rtnl_mutex
+> wait list?
 
-This adds a selftest that holds RTNL by stalling a SIOCGIFCONF ioctl on a
-userfaultfd page. It then queues an RTM_SETLINK that moves a dummy device
-to another netns, and an RTM_GETLINK by ifindex behind it, and expects the
-GETLINK to fail with -ENODEV once the fault is resolved. CONFIG_USERFAULTFD=y
-is added to the net selftests config.
+No. With a 50 ms sleep added before the lookup in a kernel without the
+fixes, the test passed all 20 runs when it should have failed.
 
-> Testing: on vanilla kernel.org builds in a VM with CONFIG_USERFAULTFD=y,
-> the test failed in each of 20 runs on that commit and on v7.4-rc4,
-> and passed in each of 20 runs on its parent and on
-> v7.4-rc4 with 1/3 and 2/3 applied. None of the 80 runs was skipped.
+Checking wchan instead is not simple, because the function it shows
+differs between kernels. It showed rtnl_setlink and rtnl_getlink,
+rtnetlink_rcv_msg for the request before e896e5c0734b, and
+rt_mutex_schedule with PREEMPT_RT. It never showed rtnl_lock or
+__mutex_lock in the kernels tried.
 
-[Severity: Low]
-Could the fix this test depends on be named by its subject rather than as
-"1/3 and 2/3"? Once the series is merged, those positions mean nothing in
-git history.
+> Should the test skip rather than fail in that case, so that fixing the
+> RTNL stall doesn't make this selftest fail?
 
-The test fails by design on any kernel without "rtnetlink: look the device
-up under RTNL in full rtnl_getlink() requests". That includes e896e5c0734b
-and the tree just before this series. Someone backporting only the selftest
-has nothing in this commit that points to the commit it needs.
+Yes, it should skip. On a kernel changed so that SIOCGIFCONF waits for
+the page before taking RTNL, the test did not fail. It passed all 20
+runs, because it mistook another sleep during the netns move for waiting
+on RTNL.
 
-> AI assistance: this test and this commit message were produced by AI
-> tools directed by the submitter: Claude Opus 5.5, Claude Fable 5.2 and
-> Claude Sonnet 5.5 (Anthropic), and OpenAI gpt-6.2-sol and
-> gpt-6.2-astra via Codex. Claude Fable 5.2 designed the test.
-> The submitter read the test and follows its method, and has not run
-> it.
+> Would resolving the fault before the ASSERT fails keep a failing run
+> from stalling RTNL for the whole machine?
 
-[Severity: Low]
-The Testing paragraph above gives exact results for 80 runs, but this
-paragraph says the submitter "has not run it". Who ran those 80 runs, and
-where?
+Not by much, because a failed ASSERT ends the process, and that releases
+the lock. The stall comes from the waiting before it, so that is what
+needs a limit.
 
-The fix commit "rtnetlink: look the device up under RTNL in full
-rtnl_getlink() requests" cites the same selftest numbers as evidence. From
-the message alone, it isn't clear whether a person saw these results or an
-AI tool reported them.
+> Should there also be a request by name?
 
-Documentation/process/generated-content.rst asks "How is the submission
-tested and what tools were used to test the fix?". Item 8 of
-Documentation/process/coding-assistants.rst asks submitters to say plainly
-what could not be tested.
+Yes. With only the lookup by name moved back before RTNL, the test still
+passed all 20 runs.
 
-Could the message say who produced these results?
+AI tools that I directed also did the runs on changed kernels and with
+PREEMPT_RT.
 
-> diff --git a/tools/testing/selftests/net/rtnl_getlink.c b/tools/testing/selftests/net/rtnl_getlink.c
-> new file mode 100644
-> index 0000000000000..03d578870673c
-> --- /dev/null
-> +++ b/tools/testing/selftests/net/rtnl_getlink.c
-> @@ -0,0 +1,356 @@
+A question for the maintainers, following the one in the cover letter:
+is this test worth keeping? It relies on SIOCGIFCONF holding RTNL while
+it copies to user space, and checking the wait properly seems to need
+more reliance on kernel internals. I can send a fixed 3/3, or only 1/3
+and 2/3.
 
-[ ... ]
-
-> +static char task_state(pid_t tid)
-> +{
-> +	char path[64], buf[512], *p;
-> +	int fd, len;
-> +
-> +	snprintf(path, sizeof(path), "/proc/self/task/%d/stat", tid);
-> +	fd = open(path, O_RDONLY | O_CLOEXEC);
-> +	if (fd < 0)
-> +		return 0;
-> +	len = read(fd, buf, sizeof(buf) - 1);
-> +	close(fd);
-> +	if (len <= 0)
-> +		return 0;
-> +	buf[len] = 0;
-> +	p = strrchr(buf, ')');
-> +	return p && p[1] == ' ' ? p[2] : 0;
-> +}
-> +
-> +/* Waits until the thread sleeps uninterruptibly, as a task waiting for RTNL
-> + * does once the lock's owner is itself asleep.
-> + */
-> +static int wait_blocked(struct sender *s)
-> +{
-> +	long start = now_ms();
-> +	pid_t tid;
-> +
-> +	while (now_ms() - start < WAIT_MS) {
-> +		tid = __atomic_load_n(&s->tid, __ATOMIC_ACQUIRE);
-> +		if (tid && task_state(tid) == 'D')
-> +			return 0;
-
-[Severity: Low]
-Is a 'D' state enough to show that the sender is on the rtnl_mutex wait
-list? task_state() reads only the one-letter state. A TASK_UNINTERRUPTIBLE
-or TASK_KILLABLE sleep can also happen before rtnl_lock() is reached.
-
-rtnl_setlink() and rtnl_getlink() are both called without RTNL and take it
-themselves. Before that, the sender thread runs netlink_sendmsg(), which
-allocates the skb with GFP_KERNEL and can enter direct reclaim or memcg
-throttling. Copying the request from the main thread's stack may also need
-a swap-in.
-
-Suppose the GETLINK thread is caught in one of these sleeps before its RCU
-lookup, on a kernel with e896e5c0734b. The fault is resolved, the move
-completes, and the late lookup returns -ENODEV, so the test passes on a
-broken kernel. That contradicts the commit message:
-
-  so a kernel that looks the device up before taking RTNL fails on every
-  run.
-
-If the move thread is caught early instead, the GETLINK can reach
-rtnl_mutex first, and the test skips on any kernel.
-
-Could the test check /proc/<tid>/wchan or /proc/<tid>/stack for rtnl_lock
-or __mutex_lock, so this assumption is checked and not just stated in the
-commit message? Once the sleep really is on the mutex, the ordering holds:
-__mutex_add_waiter() appends to the tail under wait_lock.
-
-[ ... ]
-
-> +	/* Hold RTNL: the ioctl faults on the page in copy_to_user(), and
-> +	 * sleeps there until the fault is resolved.
-> +	 */
-> +	gifconf.ifc.ifc_len = page_size;
-> +	gifconf.ifc.ifc_buf = page;
-> +	ASSERT_EQ(0, pthread_create(&gifconf_t, NULL, gifconf_thread,
-> +				    &gifconf));
-
-[Severity: Medium]
-This makes the test depend on dev_ifconf() holding the global RTNL across
-a copy_to_user() into a user buffer:
-
-net/core/dev_ioctl.c:dev_ifconf() {
-    ...
-	rtnl_net_lock(net);
-	for_each_netdev(net, dev) {
-		...
-			done = inet_gifconf(dev, pos + total,
-					    len - total, size);
-    ...
-}
-
-net/ipv4/devinet.c:inet_gifconf() {
-    ...
-		if (copy_to_user(buf + done, &ifr, size)) {
-    ...
-}
-
-That behaviour predates this patch, but it lets a local user stall RTNL
-for every netns on the host. sock_ioctl() requires no capability for
-SIOCGIFCONF. The fault can be held open with userfaultfd (with privilege
-or vm.unprivileged_userfaultfd=1), or with an mmap of a FUSE file whose
-daemon never answers.
-
-If dev_ifconf() is later changed to collect the ifreqs into a kernel buffer
-and copy them out after rtnl_net_unlock(), the uffd fault still arrives
-and poll() succeeds, but the move no longer blocks. wait_blocked(&move)
-then polls for WAIT_MS and the ASSERT fails.
-
-Should the test skip rather than fail in that case, so that fixing the
-RTNL stall doesn't make this selftest fail?
-
-> +	pfd.fd = uffd;
-> +	ASSERT_EQ(1, poll(&pfd, 1, WAIT_MS));
-> +	ASSERT_EQ(sizeof(msg), read(uffd, &msg, sizeof(msg)));
-> +	ASSERT_EQ(UFFD_EVENT_PAGEFAULT, msg.event);
-> +
-> +	/* Queue the move to the other netns, where the device gets another
-> +	 * ifindex, as the first waiter for RTNL.
-> +	 */
-> +	req_init(&move.req, RTM_SETLINK, NLM_F_ACK, 2, ifindex);
-> +	req_put(&move.req, IFLA_NET_NS_FD, &other_ns, sizeof(other_ns));
-> +	req_put(&move.req, IFLA_NEW_IFINDEX, &new_ifindex,
-> +		sizeof(new_ifindex));
-> +	ASSERT_EQ(0, pthread_create(&move_t, NULL, sender_thread, &move));
-> +	ASSERT_EQ(0, wait_blocked(&move)) {
-> +		TH_LOG("the move never waited for RTNL");
-> +	}
-
-[Severity: Low]
-At this point the gifconf thread holds RTNL, plus the per-netns lock from
-rtnl_net_lock(), while it sleeps in the uffd fault. If this wait_blocked()
-times out, does RTNL stay held for the full WAIT_MS, until the harness child
-exits?
-
-The only explicit release is the UFFDIO_COPY further down. On the failure
-paths, the lock is dropped only when process exit makes the gifconf
-thread's copy_to_user() fail. That is up to 10 s here, and up to about 20 s
-if this check passes late and wait_blocked(&get) then times out.
-
-During that time every rtnl_lock() user on the host sleeps in D state,
-including linkwatch and other selftests running in parallel. This is not a
-deadlock. Would resolving the fault before the ASSERT fails keep a failing
-run from stalling RTNL for the whole machine?
-
-> +
-> +	/* Queue the request behind it. The device is still in this netns,
-> +	 * so a lookup done before taking RTNL finds it.
-> +	 */
-> +	req_init(&get.req, RTM_GETLINK, 0, 3, ifindex);
-
-[Severity: Low]
-Should there also be a request by name? The file header comment claims the
-property for any RTM_GETLINK request without RTEXT_FILTER_NAME_ONLY.
-rtnl_getlink() makes the same promise for both kinds of lookup:
-
-net/core/rtnetlink.c:rtnl_getlink() {
-    ...
-		/* Look the device up under the lock the reply is built under:
-		 * RTNL keeps it registered in tgt_net, with the requested
-		 * ifindex or name, until the reply is complete.
-		 */
-		rtnl_lock();
-		if (ifm->ifi_index > 0)
-			dev = __dev_get_by_index(tgt_net, ifm->ifi_index);
-		else
-			dev = rtnl_dev_get(tgt_net, tb);
-    ...
-}
-
-This test sends only a request by ifindex. If the rtnl_dev_get() lookup
-moved back before RTNL, as the RTEXT_FILTER_NAME_ONLY path does with
-rtnl_dev_get_rcu(), the test would still pass.
-
-The fix commit says its reproducer found the netns bug with requests by
-name. The device keeps the name getlink0 after the move, so an IFLA_IFNAME
-request could be queued behind the move in the same way.
-
-[ ... ]
-
--- 
-Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20261129223628.2167924-1-kernel%40cbannister.uk
+pw-bot: cr
