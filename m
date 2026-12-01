@@ -1,99 +1,147 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.50
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796141832;
-	b=PM+KvbkIuXhKbyK4Q+Oi6JVfCQxT2Rf1zBPgtPvljAKNfhshkf68rS7UCnP4Qe7e4ln8
-	 KT2pjOVipdvzHBRpvaej771x2/aFQ2tfPFbkr8OvMKDVnQtruoz+o/4lxO+8d7o7qyKGa
-	 hIKEBZQ8ogEiE/PSo1bjNp8JJRrFvBIqWhKZfiRf5L8eMvzi7kgw+rvXF+tlqmc51SRWL
-	 uz8CbWKoP18cNUicBfVCiuZ/G2OTcBvilsDYIVxx9wpE6Qtcf00V7ghXr/XWTaqekGs5K
-	 gTdksvqX60qwL6WCnyMAtiDAOmgxnktJyl8El//D/F+T8tQkZolZQSuTIVPVWNyD2fQ==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796141832;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-Id:X-Mailer:MIME-Version:
-	 Content-Transfer-Encoding;
-	bh=Riyxnq/j95EFIBYX7Z8A3ptRsZgw9tCBmzs9In3jyX4=;
-	b=wJjaCJy4zTpe7TGAUuxIxlqX1WChuVGCCxqMmnhO8z6iHPQqU49SYUeBtMTeqKRlmItk
-	 4VsViGGeJHH2gza10cacqUwDS09MYjgQ3IqNXRYScdCH49y95w+4cWIYWnE1NhxYLO8D+
-	 qLTxvHHHoudo7pqYqTKylfOj4GMZ+Yhc6jY+EmFYQw3JhUBcV6Nhs+etkaC708jT+QBq6
-	 VJtllkLy5pDGHPPgp0iYsVE7kKImMRRx32h9WXFY4WXDuCQrN4v7iilka4vSSjuiUJ7Qn
-	 /4pj0H47oCwTruW6sjMBFIRLv8z4DqjRpjf1faMgxBwUBMOwv8H/SKgVXcKRdj0JmuQ==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b="s/l9yuxe";
-	arc=none smtp.remote-ip=209.85.221.50
-Received: from mail-wr1-f50.google.com (mail-wr1-f50.google.com [209.85.221.50])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=40.107.201.26
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1796144911;
+	b=Ax/jxEcpzXu4NsjXmSTZj0LwEIkQ1H+zcA/pXhajnsLCeEiAvuZNKdyaYtkW/j50oTNo
+	 rweisAfB58EJKAa6OYxa/G/RyyUOtDron+RHAr4SWt2UB0eDNExuPXIcNZU7c0gsHhhjW
+	 jG6+cFLZ3hOhlG0XQULC9SvgKdajlN09Xbne1NGIuL+xhIte5MFD/O3VwcnNvvFA5Y84P
+	 jez+hSxrDd3pDnS9NIpNUp9hzJXkoV+1xlX+QOmCH3STkWEDQkRHK2XTs7cmCULx20EVs
+	 SxZe/UlGb2jFC3FmfyE/oZ7KH5rt66luSVwmkfcYAN38HsY4GFqENx5gdTVW7CZrASw==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796144911;
+	h=DMARC-Filter:DKIM-Signature:Received:Received:From:To:CC:Subject:
+	 Thread-Topic:Thread-Index:Date:Message-ID:References:In-Reply-To:
+	 Accept-Language:Content-Language:X-MS-Has-Attach:X-MS-TNEF-Correlator:
+	 msip_labels:x-ms-publictraffictype:x-ms-traffictypediagnostic:
+	 x-ms-office365-filtering-correlation-id:x-ms-exchange-senderadcheck:
+	 x-ms-exchange-antispam-relay:x-microsoft-antispam:
+	 x-microsoft-antispam-message-info:x-forefront-antispam-report:
+	 x-ms-exchange-antispam-messagedata-chunkcount:
+	 x-ms-exchange-antispam-messagedata-0:Content-Type:
+	 Content-Transfer-Encoding:MIME-Version:X-OriginatorOrg:
+	 X-MS-Exchange-CrossTenant-AuthAs:X-MS-Exchange-CrossTenant-AuthSource:
+	 X-MS-Exchange-CrossTenant-Network-Message-Id:
+	 X-MS-Exchange-CrossTenant-originalarrivaltime:
+	 X-MS-Exchange-CrossTenant-fromentityheader:
+	 X-MS-Exchange-CrossTenant-id:X-MS-Exchange-CrossTenant-mailboxtype:
+	 X-MS-Exchange-CrossTenant-userprincipalname:
+	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
+	bh=wa5yMqTfDxeyFUObGvNqBoaTTwohv4gFrJTUWHtdLTE=;
+	b=NhFo7h2lFyd+lsZ8Pooy2LZKZFvhbY7729Koo2EVrIeSSPwtRtB5hZNff1s0HSay6Gq3
+	 go9W/wqcCIVz4KyKfWyw7z7bYpchVG1T1WvjvcmC4k0yIUPJkj+x5gACGvyGJdA4Ihz5Z
+	 su5DhMNfgDaAuXqN1oJq+g3EGC4B47n3NnEbHL5gt2K7MmXqdtgewDgxQ1yy+UgFfhMiu
+	 RDrpiv5VHimoX3xt0qlTDd0JWBuEy9ns75x0/8Y64OOOiJWxlRyvW8q1a2HWY7269/5PY
+	 jcnCM7yMXY74jUhBnuWtkHRnTegzguVscrWiFRmoe3gIo3N3hkMvok12Bs01zVs2qUw==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=saatchi.fr;
+	spf=pass smtp.mailfrom=saatchi.fr;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=40.107.201.26
+Received: from CH4PR04CU002.outbound.protection.outlook.com (mail-northcentralusazon11013026.outbound.protection.outlook.com [40.107.201.26])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 047BC606A325
-	for <regressions@lists.linux.dev>; Tue,  1 Dec 2026 16:17:11 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 047BC606A325
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=s/l9yuxe
-Received: by mail-wr1-f50.google.com with SMTP id ffacd0b85a97d-4aa5833c263so11528778f8f.2
-        for <regressions@lists.linux.dev>; Tue, 01 Dec 2026 08:17:11 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796141830; x=1796746630; darn=lists.linux.dev;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=Riyxnq/j95EFIBYX7Z8A3ptRsZgw9tCBmzs9In3jyX4=;
-        b=s/l9yuxeFwcy5jUUVzOEPBXL5M2OEfnN3XWgoG2J27hS77FMu69zreCBpmWuBGlt3E
-         tB4t9YSzAmcEL1alVKzrDcktCDv25MMsS1ctVUhXp5by01x2nFS53rwU6arLKI1saj85
-         LROe3U4TT4MAy9sopPn1B9nJjMxgphxI3uFYCAinC3twlPIcOYGWGgMjJpyKQCNRsK92
-         TrTRJdq+/g22AB2lOxmWNaHsLlrHDlY1w/5z9Dx678ZFQsKD49ldkbf3VcKkxOj1H+t3
-         2XsAPkuFRtXhkpAa/y/K5rq0t0Oq+L7AVpkTd6o49AJ10lcDGOQRmFH+q3HJOoDEvYAY
-         rdQA==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796141830; x=1796746630;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=Riyxnq/j95EFIBYX7Z8A3ptRsZgw9tCBmzs9In3jyX4=;
-        b=EQRD+kvU+IQpRaHxbOoz0EJgHUnda/NdRy5rDb5vsXYSuIrbrUQrmnDSYAso538cqH
-         XEc1EQnOgZGaJuCUcQ06AiWNB+vlXkRja5rvqMx7tZ3Z8bDBq3CdVtRjNsW4qecsXhKw
-         0yD5tjMvmrXK1eY8q5PsrPqAM4+LAMJ4DgIctC9+g7O5OsROtK4c7fDhzI/GlXuBQ0fy
-         wCsFV8A7qjzC0TvbufUwIrnI5y3AbAlp3JdKzDkYWGzPELA2FC26KKWBuZ10GcjelpVV
-         73ByGH3C/PSuYdD1GejQzrSeKFQNN/tasma1EDF4g21GYs4POcke/ekFpP83xqwYP993
-         Vrhg==
-X-Forwarded-Encrypted: i=1; AL+hErEQ2Yl8okpA7p8yAvvtqBFBTwxFA8vXchMTj035YsR56JfV48H1eBXKDG/rIeKhVCtwFDDKXbiPkpFJ6w==@lists.linux.dev
-X-Gm-Message-State: APuU4Z91CdYVGJ6Z75QxKUH5CNV9GwX4xjbnN2lyHcHBRHCvF66K83Sv
-	FfBoqKu4tYPJFpC3kz/IwpGvjCSA2Wodc4s47eHgJVLXVbUPyAy/qM42
-X-Gm-Gg: AZFdTZd2o82ltCKGHdxnWAogzq5j0jVRFc31MkIt85lzvG3GopZVHaKH7tEZdIxz+6i
-	cqoW4CAymRvGN5L8Rztq+NNhPK4tHwoKGWAtAXANnqzvkoucM2Gd+BV3SlXstI2ABkXDom51KAz
-	MLqr1lYTNE3I0px5SOWj61zRMDF8Nl58Hk5oat590mItwk7nPrXhLAC2SZmrcfUwa1qlJoX6eoh
-	JgI7+L+DCmoeT7Wxai2WXnsxFG7DCjNW0dw+FtvxFRjNv14MnMKauOcJj0PKFDV6lh5QcnVeyX5
-	KGRxysZLWJURAKqO2fddMmxdzeDPzbHVosrvsMtSZMsWBqUbvxac4ZM/KJBx+NaxFHv3MOhEUnT
-	1mfww/z0eRfQuVSG3xHK35OvOMr2byWYrbmTRHbfF4vsfUlxIByB5ijpQewflWf9knqba/rR415
-	FqISu/RtGvVe2Laqr63c/jbJ590Q0Sy7SJZW/o2u7biCMmzQNJT4aT4t2zgg3iG38Nx4z1pSD5T
-	Mnxve0IShFkg1I0MQMkKXXznxU4YIBNblpGHfc58T7AeeHLkzMG3Y2oYq+GGe7pz2Ai9iV92+qS
-	ql8GK+Zh50MMy0Yqri8Skrk/5yLmSOHiWUbxJxSQcH2C776rrnpDxBaZfmENOtbJ2dmFhdwLNAj
-	KQTJOj9qZOrLzoOGa/66nyFUAm6IkyZyaT/kifDVsWhIa8DkOkBtV6zpPuo9SPFS6/kP3mr5N9i
-	GFj1U2jWj9fNxX
-X-Received: by 2002:a05:600c:34c9:b0:4a3:5d64:df91 with SMTP id 5b1f17b1804b1-4bb88810d28mr823087145e9.18.1796141830069;
-        Tue, 01 Dec 2026 08:17:10 -0800 (PST)
-Received: from localhost.localdomain ([31.223.101.75])
-        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bb905f1489sm705182455e9.0.2026.12.01.08.17.08
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Tue, 01 Dec 2026 08:17:09 -0800 (PST)
-From: Oguzhan KAYNAK <kaynak.oguzhan0@gmail.com>
-To: Jon Mason <jdmason@kudzu.us>,
-	Dave Jiang <dave.jiang@intel.com>,
-	Allen Hubbe <allenbh@gmail.com>
-Cc: Koichiro Den <den@valinux.co.jp>,
-	ntb@lists.linux.dev,
-	linux-kernel@vger.kernel.org,
-	regressions@lists.linux.dev,
-	Oguzhan KAYNAK <kaynak.oguzhan0@gmail.com>,
-	stable@vger.kernel.org,
-	yangqixiao <yangqixiao@inspur.com>
-Subject: [PATCH v3] ntb: ntb_tool: accept hexadecimal addresses in peer_mw_trans again
-Date: Tue,  1 Dec 2026 19:16:58 +0300
-Message-Id: <20261201161658.6286-1-kaynak.oguzhan0@gmail.com>
-X-Mailer: git-send-email 2.34.1
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3592A606A681
+	for <regressions@lists.linux.dev>; Tue,  1 Dec 2026 17:08:30 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 3592A606A681
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=saatchi.fr
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=saatchi.fr
+ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
+ b=khLMPDtOl4F0TotJ+8d8rI4DJ0Cvg1vsfuTC+2tUTtdz4XQzGHM3jA+stw/HSfC0q+rF86Mc7EmWzEsSwxM4xy4Ky4aMOiIddsjNQ7gBzT0ot1n9zRV50bQikZMiSlDXcWmHTm5UfrAzdf2uPBC5AV26iMwPCeo0aiaKPelKg0I/I6DAv1zsqZBRDMEwWehy+HLLiw0CJISi+/TieLDx17pWCAxlAYe7jJFfQIzMQAKb8rl2wSQEOb9SW0cpQ39BX+FjNU9mGJMsxcmKW+O1Tlg2IaW1hrbTWnSEtS0bMUCARlY/xbyfylFO7JhPPsr4gvjNxsT37uQaZYwNUD7SKg==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
+ s=arcselector10001;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
+ bh=wa5yMqTfDxeyFUObGvNqBoaTTwohv4gFrJTUWHtdLTE=;
+ b=WUwMjqXHbRbj069DwPKATCgzv+FIJeeTSAfVmLJJL3Vu93poUOBKAQpJuwv20wPlEyxareUAnjaCHLdBwdk6tUWSsJZpE/aH7Bfi7jLlq+lpugp4N1yPeI20eDJOP37bapb82fpiegxFG6qe48sIvmsXzDRoUmffm9Ipu2hMAO7WJa/b7P3yL4xdO71THA1jDWFz7svgJcMNZq8KrGd0BugiU1u7Tc6Ec5JaI4opwQszMMfYrIi1Z8XvtKs1ssnw01UPN34o7XXq0xYjkSAWEqBn+BWGAGw80A68CbNCSwMmVAsIAO5n6HzNIvl9ugw+/VrZV16GJiiGqCHe3t7EFg==
+ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
+ smtp.mailfrom=saatchi.fr; dmarc=pass action=none header.from=saatchi.fr;
+ dkim=pass header.d=saatchi.fr; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=saatchi.fr;
+ s=selector1;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
+ bh=wa5yMqTfDxeyFUObGvNqBoaTTwohv4gFrJTUWHtdLTE=;
+ b=sn6PpgVRFSiMPo36qGarMzkUCYfV6q84+IxSat2hscmhI5mN0TZntd1EW/Bl54TyTmLtPr24Pv1cv3bD4KJ102q3K9LgbiStjGo8Qo4dxTAdPnTvt4WRckoYCKTruU7UZnhADHeaF04WzZkBaUZAPl8/nbAPaNvrknpDPUP2LrtSbxjghWNeghR1H9Qmn+Y2DVe/ftSYRN20T7hrgWM4cTQdGiVMbYpzfwwJ5Z9STNBeNVCkbKjZn0M0Kii3/LfkcimoKoppZeCaIsKpeOQtAH5YML+GZVUX61MD2zvVufqg4Pha3tU8HCe0dravERfX6J31nUPREQ+i1XIib/Soyg==
+Received: from SADPR02MB574770.namprd02.prod.outlook.com
+ (2603:10b6:802:109::13) by DSWPR02MB11396.namprd02.prod.outlook.com
+ (2603:10b6:8:355::5) with Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.662.13; Tue, 1 Dec
+ 2026 17:08:27 +0000
+Received: from SADPR02MB574770.namprd02.prod.outlook.com
+ ([fe80::aa4c:2f0d:2e0c:167f]) by SADPR02MB574770.namprd02.prod.outlook.com
+ ([fe80::aa4c:2f0d:2e0c:167f%6]) with mapi id 15.21.0688.009; Tue, 1 Dec 2026
+ 17:08:26 +0000
+From: Julien Leclerc <julien.leclerc@saatchi.fr>
+To: Jeff Layton <jlayton@kernel.org>, "linux-nfs@vger.kernel.org"
+	<linux-nfs@vger.kernel.org>
+CC: Chuck Lever <chuck.lever@oracle.com>, "regressions@lists.linux.dev"
+	<regressions@lists.linux.dev>, "1153524@bugs.debian.org"
+	<1153524@bugs.debian.org>
+Subject: RE: [REGRESSION] nfsd: blocking NFSv4.2 LOCK never woken by
+ CB_NOTIFY_LOCK since 6.12, cross-client waiters stall 30 s
+Thread-Topic: [REGRESSION] nfsd: blocking NFSv4.2 LOCK never woken by
+ CB_NOTIFY_LOCK since 6.12, cross-client waiters stall 30 s
+Thread-Index: AQHdgXmnyIijsmaKck6EFOXlnhfKxLdINzwAgAAywNM=
+Date: Tue, 1 Dec 2026 17:08:26 +0000
+Message-ID:
+ <SADPR02MB574770B2C27CA5277D9878958CE84D2@SADPR02MB574770.namprd02.prod.outlook.com>
+References:
+ <SADPR02MB57477008DD7FC05578586D9C93E84D2@SADPR02MB574770.namprd02.prod.outlook.com>
+ <28b95155ac40f5435eb94f206ff1e35111ce481a.camel@kernel.org>
+In-Reply-To: <28b95155ac40f5435eb94f206ff1e35111ce481a.camel@kernel.org>
+Accept-Language: fr-FR, en-US
+Content-Language: fr-FR
+X-MS-Has-Attach:
+X-MS-TNEF-Correlator:
+msip_labels:
+ MSIP_Label_4844e20a-15e7-4911-b9d2-faab53fbf78b_Enabled=True;MSIP_Label_4844e20a-15e7-4911-b9d2-faab53fbf78b_SiteId=d52c9ea1-7c21-47b1-82a3-33a74b1f74b8;MSIP_Label_4844e20a-15e7-4911-b9d2-faab53fbf78b_SetDate=2026-12-01T17:08:26.693Z;MSIP_Label_4844e20a-15e7-4911-b9d2-faab53fbf78b_Name=Internal
+ (Employees and Authorized Third
+ Parties);MSIP_Label_4844e20a-15e7-4911-b9d2-faab53fbf78b_ContentBits=1;MSIP_Label_4844e20a-15e7-4911-b9d2-faab53fbf78b_Method=Standard;
+authentication-results: mx.microsoft.com 1; dkim=none (message not signed)
+ header.d=none;dmarc=none action=none header.from=saatchi.fr;
+x-ms-publictraffictype: Email
+x-ms-traffictypediagnostic: SADPR02MB574770:EE_|DSWPR02MB11396:EE_
+x-ms-office365-filtering-correlation-id: 39ae277d-1e88-45ec-9655-08df4fcdb727
+x-ms-exchange-senderadcheck: 1
+x-ms-exchange-antispam-relay: 0
+x-microsoft-antispam:
+ BCL:0;ARA:13230040|1800799024|366016|23010399003|376014|38070700021|56012099006|10067099003|261026140227099003|261026121527099003|261022075727099003|261028144727099003|261021123027099003|261102123227099003|261021121427099003|261022105027099003|261102130727099003|261009223027099003|18002099003|22082099003|11063799006|5023799004|4143699003|6133799003;
+x-microsoft-antispam-message-info:
+ Rgtx27xNRO/qZWE259j42OlM8hBQObbIZoqLuXR8VRCslkEcl/aAKVaTgJO+N/6OEJTKI4VhvMEKyWwTdYl7QcBjmTegiZrnwsNHk835NA97q9TH4ejUe48nP7r4pqzy7SjlDAOaKGD4HTaDJCtW0R+yu0/eVjNC6B+k3glmi1ztF0W+mXjANdm0Y6uYTNbMn5EVcUoLVkrOkM9wqBqpUVzlKUyvnxHpg0I+fOYskA7upxMIPEGolzPXqhc7QBBJdaPYhGRHvRnmBsp8VonkV6Qc2H/pWtVGffe3OPfR/KA8FuT4E0kDP7DTw/4vIJvPKVd5Sv3GrBg/3TdEx8qvP34U5k57PEDUbORpP3G4L1wOIdZ5YEWxPfIMuFGcLY4mXSEsXvmqhv0AUxqb4lmr+2B6nJUja3pr9+n3zQnuifrnfEuCCsWaWG3cNWauayq8nuDSmuAm7rJSFCTzRqW2dsnl1igVshYaQsXdS4r2MhzhOxsneXFn7EEBy4JtyaMc6dDm9nosOrDvHltTfkT10GOxpjbBHv5FJdbuTInteYToDvWGjvvTOjo3vdVxe1ZrfuIbPx0McA8BLyIo+Y5jSUkFx22hYS8f7PF/NobqS++Ojr3F3GPv6LUzN1EgC1anCbI/diXghtkex9AD8rVLE+wHusJrpH6w7aa/vrCACS4=
+x-forefront-antispam-report:
+ CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:SADPR02MB574770.namprd02.prod.outlook.com;PTR:;CAT:NONE;SFS:(13230040)(1800799024)(366016)(23010399003)(376014)(38070700021)(56012099006)(10067099003)(261026140227099003)(261026121527099003)(261022075727099003)(261028144727099003)(261021123027099003)(261102123227099003)(261021121427099003)(261022105027099003)(261102130727099003)(261009223027099003)(18002099003)(22082099003)(11063799006)(5023799004)(4143699003)(6133799003);DIR:OUT;SFP:1101;
+x-ms-exchange-antispam-messagedata-chunkcount: 1
+x-ms-exchange-antispam-messagedata-0:
+ =?iso-8859-1?Q?4tkF7IFezUCIi2gwdWfglzr0A/CWdQMDsFwvMHxGPfArggYX7O+uNn5V64?=
+ =?iso-8859-1?Q?JUG22FizkB5jZffV5HURoIMuxrtkm+I9TuS1tBRfMNODv9KvKXMqVJxi5k?=
+ =?iso-8859-1?Q?ca/rM2hlBg5ZBsQaHcV3zLD9LqB4S0py0Ia7mJPiAEjFR9S8YTWB75Sjzi?=
+ =?iso-8859-1?Q?9qJbjX+NPShQUYx1GfV3vn9hDdtS0m+8Rw3z3wn8OkjRaBiOT6McQ/DnBc?=
+ =?iso-8859-1?Q?SY7XtQpTLzLyt76aL2qN1j+8Nd/7C9CW0yxdZzF2NH2MIl5QwTZrSifuJq?=
+ =?iso-8859-1?Q?B6++hHhxhF5LIDWB99lx5fgDE8+d9eXQDWZRygIfwTQiY9LqKnsoZwZDWI?=
+ =?iso-8859-1?Q?nCZKKe58deRVcHOEG9CnmnjBDUQ+zVXEhx02qbhN35sHqOztB176f66ebJ?=
+ =?iso-8859-1?Q?U03toCUf6m5wx4wg2p5ZAvJlc7P+iNFXygrgozD6BRhdPk0BsvFy7OBX5A?=
+ =?iso-8859-1?Q?1Y0TlJqstdArq/GRU4wGJp3HxQLFa67yLruoHufnIbFp+dtM+USIzYTPzB?=
+ =?iso-8859-1?Q?TC5R3/4JZ5c3lvSLG7qjFjgbPHUwEblJ/gdoDmNA8DE8RzLp1HF3LXUVIa?=
+ =?iso-8859-1?Q?13lr0jKrtU/ZseRCuJk2IjukK97R4IKqoYdoQXIQ3gEABlKDj+Zl0tNPYU?=
+ =?iso-8859-1?Q?ywv4Q/dUZFnztjzz57xFQ++pMdAZS2Rxm0BwURb8NFdiwlVxaojMhr54lj?=
+ =?iso-8859-1?Q?nBXl3SJxVPDixcoIYhSE8YlOIPjFm9D8DgOY/J2cWeF3A3WMJP1xph6/Ts?=
+ =?iso-8859-1?Q?DFQUqAFMY4LC7/H/tIJLVv+yTPEb6EeVVpfCR6ypNz/DUspLQI+wZRjsxA?=
+ =?iso-8859-1?Q?dI8e9wEkY3hn0p0NDRq5ESIAZkRm9CdpiN84osCDP+tHmVkZT9bAoSqWPJ?=
+ =?iso-8859-1?Q?FSUSwhazUgzdYt7dBUQWlSx0+tnPW8RV6MqU5da1jxPgiqqAYIMPrANmhw?=
+ =?iso-8859-1?Q?0wQJ6unLA0uWFbZZlHA15nB7CeiNB76RqEDC7iCQ4mQLm/8Zo7p6ldLKob?=
+ =?iso-8859-1?Q?0axQRKfL3pqXroktdNX/l+OndvFcYZW6Yg5wDKxgZ/P5VU99eiEAFNzw47?=
+ =?iso-8859-1?Q?KEOXG8W3Qo+4q0WrIro4tPUfS8S5aPne7HxMfxsJ028zT33cUya0iBJ/7H?=
+ =?iso-8859-1?Q?uz36OJ2oAVTTD6e6hJMD9UoOannrXsnY6AhHwSNpPT7+6oXCSN6gGB83Ni?=
+ =?iso-8859-1?Q?N5KHiGMPsOt36eHTlltG+A0F3v1895m9H0kk/TpO82K/1QI83XsvT4Zz2E?=
+ =?iso-8859-1?Q?RM8nDFqtbWyO/JUPTk7+w83JmXSF7MoIvlI24zC/Qd3xAqygW4dGnVXSAx?=
+ =?iso-8859-1?Q?FUxCWyS8oQ1v2PvAiY5yQcP+G6wpARb1xa6lxPVejKZ7hzyjInqhkM+yS1?=
+ =?iso-8859-1?Q?S8GzeQiNBN6oJkVwPSB+l1aRtunjaOV+cb9aOnJUdEABYuJnO6gCyvnhcO?=
+ =?iso-8859-1?Q?PNjuLvB5r9gEqBBv7TaV+IVLXtcEdtsjV2BijPAtpNvpccP2hIEDBYnBY5?=
+ =?iso-8859-1?Q?e6a0q3t+XjWUUggSbZYpOzl/bI8vqi3zSlUpeWA6+l3o51re2c+lx+2UBC?=
+ =?iso-8859-1?Q?pOwSD96I9cA7lA+35yTadh7JFec43r7hGNC81NyxGSnA1cikCwuEqk/ljK?=
+ =?iso-8859-1?Q?nuelvWBizdRyczM6jicnY6mqfkEYIDuE8N9OSF+t3RYOTKpoEVLCJhiwNC?=
+ =?iso-8859-1?Q?3vjRJA0xUaFGeNXT9EJwQNyzDUqSmaHNS/ZAW7CyZGPOWyTan00rM6mnyt?=
+ =?iso-8859-1?Q?IWBczIWbIjHRULq7+JHWq3JIUbUTket9LnfrRuJ6MD3aO6e3fHsk8v6BfQ?=
+ =?iso-8859-1?Q?UKYuv1GDFA=3D=3D?=
+Content-Type: text/plain; charset="iso-8859-1"
+Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: regressions@lists.linux.dev
 List-Id: <regressions.lists.linux.dev>
 List-Post: <mailto:regressions@lists.linux.dev>
@@ -103,120 +151,220 @@ List-Unsubscribe: <mailto:regressions+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:regressions+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+X-OriginatorOrg: saatchi.fr
+X-MS-Exchange-CrossTenant-AuthAs: Internal
+X-MS-Exchange-CrossTenant-AuthSource: SADPR02MB574770.namprd02.prod.outlook.com
+X-MS-Exchange-CrossTenant-Network-Message-Id: 39ae277d-1e88-45ec-9655-08df4fcdb727
+X-MS-Exchange-CrossTenant-originalarrivaltime: 01 Dec 2026 17:08:26.9326
+ (UTC)
+X-MS-Exchange-CrossTenant-fromentityheader: Hosted
+X-MS-Exchange-CrossTenant-id: d52c9ea1-7c21-47b1-82a3-33a74b1f74b8
+X-MS-Exchange-CrossTenant-mailboxtype: HOSTED
+X-MS-Exchange-CrossTenant-userprincipalname: f1DpDhx3CMGUj5AW2r8ceRicwdyYcUgIjhH7RD6LCpnaS9f2Ts+D8AfR6f5xeMgeWNnSgWI+jq6kv3JgTHBokREr3fTT8tJ0Q7gehfRH7OE=
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: DSWPR02MB11396
 
-Commit 21fbdc4d0b1e ("ntb/ntb_tool: correct sscanf format for u64 and
-size_t in tool_peer_mw_trans_write") changed the format of the
-peer_mw_trans parser from "%lli:%zi" to "%llu:%zu". Unlike %lli, the
-kernel's vsscanf() parses %llu in base 10 only, so an address written in
-hexadecimal is read as 0, the ':' in the format no longer matches, and
-the write fails with -EINVAL.
+Hi Jeff,
 
-This breaks the usage documented at the top of ntb_tool.c
-("echo 0xADD0BA5E:16384 > $DBG_DIR/peer0/peer_mw_trans0") and the NTB
-selftest. tools/testing/selftests/ntb/ntb_test.sh writes back the "DMA
-Address" that mw_trans<N> prints with %pad, i.e. in hexadecimal. As the
-address format comes from ntb_tool itself, the first memory window test
-fails this way independent of the NTB hardware driver:
+Thanks for digging into this so quickly. Your explanation matches
+everything we saw in the traces.
 
-  Running mw0 tests on: 0000:00:04.0 /  0000:00:05.0
-  ntb_test.sh: line 117: echo: write error: Invalid argument
+I tested the four commits on top of v6.12.118, resolving the fs.h
+conflict the same way (FOP_ASYNC_LOCK as (1 << 6)), on a separate test
+setup:
 
-Split the input at the ':' and parse both fields with kstrtou64() and
-kstrtoul() in base 0. Both fields again take decimal, 0x-prefixed
-hexadecimal and 0-prefixed octal, as they did with "%lli:%zi" before
-that commit and as every other number ntb_tool reads does (kstrto*()
-with base 0, or %lli). Unlike with "%lli:%zi", a negative value,
-whitespace around a number and anything after a number (except the
-newline from echo) are rejected; a malformed size no longer reads as 0
-and unmaps the window. Document the rule next to the usage example.
+- Server: Debian 13, x86_64, v6.12.118 + the 4 commits, built with the
+  config of the Debian 6.12.118 kernel; export on ext4 with the same
+  options as our production server.
+- Clients: two Debian 13 hosts (Debian 6.12.118), mounted with
+  vers=3D4.2.
+- Test: client A holds an exclusive flock for 4 s, client B asks for
+  it 1 s later with flock -w 60.
 
-Found by running the NTB selftest against a virtual NTB device in
-QEMU; the fix was tested the same way: the unmodified selftest passes,
-hexadecimal addresses and sizes are accepted ("0x1000:0x1000" maps 4096
-bytes), and "-1:16384", "0x1000:-1", "0x1000:16384x", "0x1000:",
-"0x1000" and ":16384" are rejected.
+Debian 6.12.118 on the server (unpatched):
 
-I directed an AI coding assistant (an LLM), which analysed the
-regression, drafted the fix and this changelog, and wrote and ran the
-QEMU tests; I reviewed and tested the result.
+  A holds, B waits:   31.32 s, 31.37 s
+  B holds, A waits:   30.64 s
+  A holds, A waits:    3.59 s (same client, control)
 
-Fixes: 21fbdc4d0b1e ("ntb/ntb_tool: correct sscanf format for u64 and size_t in tool_peer_mw_trans_write")
-Cc: stable@vger.kernel.org
-Cc: yangqixiao <yangqixiao@inspur.com>
-Suggested-by: Koichiro Den <den@valinux.co.jp>
-Signed-off-by: Oguzhan KAYNAK <kaynak.oguzhan0@gmail.com>
----
+v6.12.118 + the 4 commits on the server:
 
-Notes:
-    v3:
-    - Parse the size with kstrtoul(base 0) as well, so "0x1000:0x1000" maps
-      0x1000 bytes instead of reading the size as 0 and unmapping, and
-      anything after the size is rejected (Koichiro Den).
-    - Both fields now use base 0, as before 21fbdc4d0b1e and as the rest of
-      ntb_tool; document that in the usage comment (Koichiro Den, Dave Jiang).
-    - Describe the AI assistance in the changelog instead of the tag used
-      in v1 and v2, following Documentation/process/generated-content.rst.
-    
-    v2:
-    - Keep rejecting a negative address: split at ':' with strsep() and
-      parse the address with kstrtou64(base 0) instead of going back to
-      %lli (Koichiro Den).
-    
-    v2: https://lore.kernel.org/all/20261127154157.3541-1-kaynak.oguzhan0@gmail.com/
-    v1: https://lore.kernel.org/all/20261126031506.165973-1-kaynak.oguzhan0@gmail.com/
+  A holds, B waits:    3.16 s, 3.04 s, 2.98 s, 3.17 s
+  B holds, A waits:    2.99 s, 2.96 s
+  A holds, A waits:    2.98 s, 2.98 s (same client, control)
 
- drivers/ntb/test/ntb_tool.c | 20 +++++++++++++++++---
- 1 file changed, 17 insertions(+), 3 deletions(-)
+The waiter now gets the lock as soon as it is released (the remaining
+~3 s is the holder's sleep). With the nfsd tracepoints enabled, the
+LOCKU is followed by nfsd_cb_notify_lock and nfsd_cb_queue for the
+waiting client, then nfsd_cb_notify_lock_done. A non-blocking request
+(flock -n) still fails immediately.
 
-diff --git a/drivers/ntb/test/ntb_tool.c b/drivers/ntb/test/ntb_tool.c
-index 7a88014..7a0f497 100644
---- a/drivers/ntb/test/ntb_tool.c
-+++ b/drivers/ntb/test/ntb_tool.c
-@@ -168,6 +168,8 @@
-  * root@peer# head -c 7 $DBG_DIR/peer0/mw0
-  *
-  * # Map outbound memory window/check it settings (on peer device)
-+ * # (address:size; like the other numbers here, each may be decimal,
-+ * # 0x-prefixed hexadecimal or 0-prefixed octal; a size of 0 unmaps)
-  * root@peer# echo 0xADD0BA5E:16384 > $DBG_DIR/peer0/peer_mw_trans0
-  * root@peer# cat $DBG_DIR/peer0/peer_mw_trans0
-  *
-@@ -926,8 +928,10 @@ static ssize_t tool_peer_mw_trans_write(struct file *filep,
- 	struct tool_mw *outmw = outmw_wrap->mw;
- 	size_t buf_size, wsize;
- 	char buf[TOOL_BUF_LEN];
--	int ret, n;
-+	char *addr_str, *size_str;
-+	unsigned long val;
- 	u64 addr;
-+	int ret;
- 
- 	buf_size = min(size, (sizeof(buf) - 1));
- 	if (copy_from_user(buf, ubuf, buf_size))
-@@ -935,10 +939,20 @@ static ssize_t tool_peer_mw_trans_write(struct file *filep,
- 
- 	buf[buf_size] = '\0';
- 
--	n = sscanf(buf, "%llu:%zu", &addr, &wsize);
--	if (n != 2)
-+	size_str = buf;
-+	addr_str = strsep(&size_str, ":");
-+	if (!size_str)
- 		return -EINVAL;
- 
-+	ret = kstrtou64(addr_str, 0, &addr);
-+	if (ret)
-+		return ret;
-+
-+	ret = kstrtoul(size_str, 0, &val);
-+	if (ret)
-+		return ret;
-+	wsize = val;
-+
- 	tool_free_peer_mw(outmw->tc, outmw->widx);
- 	if (wsize) {
- 		ret = tool_setup_peer_mw(outmw->tc, outmw_wrap->pidx,
--- 
-2.34.1
+Tested-by: Julien Leclerc <julien.leclerc@saatchi.fr>
 
+Thanks again for the quick backport.
+
+
+Julien Leclerc
+Directeur technique
+Saatchi&Saatchi
+
+
+
+
+
+________________________________________
+De : Jeff Layton <jlayton@kernel.org>
+Envoy=E9 : mardi 1 d=E9cembre 2026 15:06
+=C0 : Julien Leclerc; linux-nfs@vger.kernel.org
+Cc : Chuck Lever; regressions@lists.linux.dev; 1153524@bugs.debian.org
+Objet : Re: [REGRESSION] nfsd: blocking NFSv4.2 LOCK never woken by CB_NOTI=
+FY_LOCK since 6.12, cross-client waiters stall 30 s
+
+External to the Groupe / en provenance de l'ext=E9rieur du Groupe
+
+
+On Tue, 2026-12-01 at 09:56 +0000, Julien Leclerc wrote:
+> Hello,
+>
+> Since our NFS server moved from the 6.1 kernel to 6.12, blocking locks
+> taken by two different NFSv4.2 clients are no longer woken up when the
+> holder releases them. The waiting client only gets the lock after its
+> 30 s back-off (NFS4_LOCK_MAXTIMEOUT). I reported this to Debian three
+> weeks ago (https://bugs.debian.org/1153524, in Cc). It still reproduces
+> with the latest 6.12 stable update, so I am bringing it here.
+>
+> Versions (server side, Debian kernels)
+>
+> Last known good:  6.1.0-54-amd64 (bookworm)
+> First known bad:  6.12.115-1 (trixie)
+> Still bad:        6.12.116-1, 6.12.118-1
+> Mainline:         not tested
+>
+> The clients ran 6.12 for three months before the server upgrade, and
+> cross-client locking worked during that time. Nothing changed on the
+> clients when the stalls started, so the regression is on the server.
+>
+> Setup
+>
+> - Server: Debian 13, nfs-kernel-server 1:2.8.3-1, export on ext4 over
+> md RAID1, options sync,wdelay,hide,no_subtree_check,sec=3Dsys,rw,
+> secure,root_squash,no_all_squash.
+> - Clients: two Debian 13 hosts, same kernel as the server, mounted with
+> vers=3D4.2 (local_lock=3Dnone).
+>
+> Reproducer
+>
+> client A:               flock -x /mnt/share/testfile sleep 2
+> client B, 1 s later:    time flock -x -w 60 /mnt/share/testfile true
+>
+> Results on 6.12.118 (server and clients), 2026-12-01:
+>
+> A holds, B waits:       30.55 s, then 30.65 s
+> B holds, A waits:       31.93 s
+> A holds, A waits:       0.54 s (same client, control)
+>
+> Server-side traces (6.12.115, same test, kernel tracepoints)
+>
+> - The blocking LOCK from client B (WRITEW_LT) reaches nfsd, but the
+> lock is set without FL_SLEEP: posix_lock_inode shows
+> fl_flags=3DFL_POSIX only. nfsd treats it as non-blocking, returns
+> NFS4ERR_DENIED and records no blocked lock.
+> - When client A releases the lock (OP_LOCKU), there is no
+> nfsd_cb_queue or nfsd_cb_notify_lock event: CB_NOTIFY_LOCK is never
+> sent.
+> - The client behaves as designed: it waits for the callback up to the
+> 30 s cap, then retries. Two LOCK attempts in total, at t0 and t0+31 s.
+>
+> I noticed a recent nfsd series that fixes the FL_SLEEP test in
+> nfsd4_lock (introduced by 7e64c5bc497c), but for the opposite case,
+> FL_SLEEP wrongly set on non-blocking locks. This may be the mirror
+> case; I have not confirmed the root cause.
+>
+> Impact: any application that serialises on files shared between NFS
+> clients stalls for 30 s per contended lock. For us it was PHP file
+> sessions on a two-node web front, which caused gateway timeouts. We
+> have a workaround in place, but other shared directories are still
+> exposed.
+>
+> The affected server is in production, so I cannot easily boot a
+> mainline kernel on it. I can test patches on the Debian 6.12 kernel,
+> collect more traces, or try to reproduce on a separate test setup if
+> that would help.
+>
+> #regzbot introduced: v6.1..v6.12
+>
+> Best regards,
+>
+> Julien Leclerc
+>
+> Directeur technique
+> Saatchi&Saatchi
+>
+> 145 rue de Courcelles
+> 75017 Paris
+> (+33) 6 62 83 71 93
+>
+> julien.leclerc@saatchi.fr
+>
+> www.saatchi.fr
+>
+>
+
+Thanks for the detailed report. The traces pointed straight at the
+problem.
+
+In v6.12.y, nfsd4_lock() sets FL_SLEEP on a blocking LOCK from an
+NFSv4.1+ client, then clears it again unless the exported filesystem
+sets EXPORT_OP_ASYNC_LOCK:
+
+        if (!exportfs_lock_op_is_async(sb->s_export_op))
+                flags &=3D ~FL_SLEEP;
+
+Only gfs2 and ocfs2 set EXPORT_OP_ASYNC_LOCK. On ext4, every blocking
+LOCK reaches vfs_lock_file() as a plain FL_POSIX request. NFSD does
+not queue an nfsd4_blocked_lock for it, and posix_lock_inode() does
+not add a waiter to the conflicting lock. The LOCKU from the other
+client then has no waiter to wake, so NFSD never sends CB_NOTIFY_LOCK.
+
+v6.1 tested f_op->lock instead. ext4 has no ->lock method, so FL_SLEEP
+stayed set. The check changed in v6.7 with:
+
+  2dd10de8e6bc ("lockd: introduce safe async lock op")
+
+Ben Coddington's series fixed the check in v6.13. None of it went to
+6.12.y:
+
+  8cf9a01edc21 ("fs: Introduce FOP_ASYNC_LOCK")
+  2253ab99f2e9 ("gfs2/ocfs2: set FOP_ASYNC_LOCK")
+  7e64c5bc497c ("NLM/NFSD: Fix lock notifications for async-capable
+filesystems")
+
+The recent patch you noticed is 246a90a5109b ("nfsd: fix FL_SLEEP
+being set unconditionally for all LOCK types"). It fixes a bug that
+7e64c5bc497c introduced, so it needs to be backported along with the
+other three.
+
+All four commits apply to v6.12.118 with one trivial conflict in
+include/linux/fs.h. v6.12 already defines FOP_UNSIGNED_OFFSET as bit
+5, so FOP_ASYNC_LOCK goes in as (1 << 6), its value in v6.13. I've
+only compile-tested the result. Could you try it on your test setup?
+
+A Tested-by from you would help the case for taking the series into
+6.12.y.
+
+#regzbot introduced: 2dd10de8e6bc
+--
+Jeff Layton <jlayton@kernel.org>
+
+
+
+
+------------------------------------------------------------------------
+Disclaimer The information in this email and any attachments may contain pr=
+oprietary and confidential information that is intended for the addressee(s=
+) only. If you are not the intended recipient, you are hereby notified that=
+ any disclosure, copying, distribution, retention or use of the contents of=
+ this information is prohibited. When addressed to our clients or vendors, =
+any information contained in this e-mail or any attachments is subject to t=
+he terms and conditions in any governing contract. If you have received thi=
+s e-mail in error, please immediately contact the sender and delete the e-m=
+ail.
