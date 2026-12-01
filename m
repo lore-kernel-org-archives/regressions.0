@@ -1,57 +1,56 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=188.68.63.166
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796123513;
-	b=Yh1PDBAQsHR2QMmrBQ8BiZdzirS5szQeGroFb/4IJWs7GQfDuai1OA3wq8DG5kd4CbEu
-	 X/ByxlbUM6RR+Hh302XnBAfXqoHaDi0K05OzcgAaF768kwvokRK7I44pAx8HtU6RUKzkL
-	 Wx3erAtmJh8u0K+B8LGT5e3faJwrTwCTLsUKMEt+lJxhFRiCL+kiY1RDtamgp+BOjDM40
-	 yCfQMFrAgkfVAuI4ODCp/3LJKaJKiGncu0PIcNBQyKVI8fqcA+EI0n+qg/8/1VSeuAlpq
-	 gVDENLF/hVE2PYZG+JGLosNDuu4KZLzsMWZw/CZ6YcMPl/UmibQki6eDtVE9SG9ELxw==
+	t=1796123996;
+	b=unGD1Sr53rtit8GMiBZli1j8Fyl/wdf4vGLGiFZ5oMtY6q3bPW0tD994S0mqmL3UGhmp
+	 9ErMrJ0J7wU6lFsZtNS2Q6Y/oIqj+/qWXqUGCsq+9Kx//+Z6+Db+4rh0+asSzZn0XHGAb
+	 wjnjsWlRjf1+A2N7JK6E2np5i8AQjUXxB3mhE2pZ1d2oRcs6SNhiHKqnoml8j5ML0hDn7
+	 nt0kU1Q8uosBlTrpLHGOZe/HBW/VKo1iVHHWg60DaJqliGPyBugICkkJZWz8dHiOv9Ud7
+	 syyXay6cu2meiIvGteaGMIxKznaTSMLMCDKAgqpO/DRUUzz99SeyVsNr/krBwhyi1vQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796123513;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796123996;
 	h=DMARC-Filter:Received:DKIM-Signature:Received:X-Virus-Scanned:
 	 X-Spam-Flag:X-Spam-Score:X-Spam-Level:X-Spam-Status:Received:Received:
 	 Received-SPF:Message-ID:Date:MIME-Version:User-Agent:Subject:To:Cc:
 	 References:From:Content-Language:In-Reply-To:Content-Type:
-	 Content-Transfer-Encoding:X-PPP-Message-ID:X-Rspamd-Server:
-	 X-Rspamd-Queue-Id:X-NC-CID;
-	bh=KLPw3zyOvc5fx4FJfU/lloxAFE/T0CcRZML0z6ALfRc=;
-	b=y3LJX/Dx40CybwwS9jp1m1OHvS5UyjX+0KWy1G4xc0zO8ymDZaIpl1oQ2v9ZW7lTW2+j
-	 FCwBfmvUqOm870SnLo45P0dfz75NRD3UrSsrNYbJBg2AoZfP3IwSAXHxFKQy8o0SR4RJA
-	 C9fC5UOcIUKY9WjuntdIqTBCITaZgyXnfykDPnL7fSIuG0lUNKTknvrRwY7nV56FJU4fw
-	 /uBIK8QARs7O4qASz6MwEvZQpHBarlr+vcQ/OIjlsVh5xm++6cFoJY+DPNrf9HANS5bI3
-	 6tOQtHbh2KeT8wtfXTfn8cIMrub7EG4x4A6DoZXXgZ+HWJnTVHlWKpp5SHkXGsKERBA==
+	 Content-Transfer-Encoding:X-PPP-Message-ID:X-NC-CID;
+	bh=X3XX3fwHlpik3eUaEL8dbUmQh4m6ePClOtBhEY0eTEc=;
+	b=ZdV8vBru3f/q6eQrUfLezGDOdC2HZ09uGGVEMUEcxlPsok9ByJLkfGeI0t4msQAx9gLj
+	 5/v8lWPnGU8w5WWkhxBTVbBSgOKJkhzX9VqZoR1BeQGG4lejAqusVqhCMZvEAj8MHCFJA
+	 s7qjOpGpUPgUq+qlRph5f1WT15MwoTIg55hSvdIsAEI2EioqYXikHWI5OPDstxZyvhxvA
+	 8XuYy3mUwGnEwJu69IZsJPISkVqE4oM0RxCnZdgN2f3i6VTnPRP+/RcJI71ClFr3aDdzJ
+	 o4etDmO1uvdCdbS1mWE64G7v8TJfSuSsXUvayZa0yV3ArdkfZq4OrSDOc7dDVCXbLDw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=leemhuis.info;
 	spf=pass smtp.mailfrom=leemhuis.info;
-	dkim=pass header.d=leemhuis.info header.i=@leemhuis.info header.a=rsa-sha256 header.s=key2 header.b=L3YbvA1w;
+	dkim=pass header.d=leemhuis.info header.i=@leemhuis.info header.a=rsa-sha256 header.s=key2 header.b="X0qvt/uz";
 	arc=none smtp.remote-ip=188.68.63.166
 Received: from relay.yourmailgateway.de (relay.yourmailgateway.de [188.68.63.166])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1E796606A31A
-	for <regressions@lists.linux.dev>; Tue,  1 Dec 2026 11:11:51 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 1E796606A31A
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B97FF606A31A
+	for <regressions@lists.linux.dev>; Tue,  1 Dec 2026 11:19:55 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B97FF606A31A
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=leemhuis.info
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=leemhuis.info
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=leemhuis.info header.i=@leemhuis.info header.a=rsa-sha256 header.s=key2 header.b=L3YbvA1w
+	dkim=pass (2048-bit key, unprotected) header.d=leemhuis.info header.i=@leemhuis.info header.a=rsa-sha256 header.s=key2 header.b=X0qvt/uz
 Received: from mors-relay-8202.netcup.net (localhost [127.0.0.1])
-	by mors-relay-8202.netcup.net (Postfix) with ESMTPS id 4jdyrV298Rz49Kv;
-	Tue,  1 Dec 2026 12:11:38 +0100 (CET)
+	by mors-relay-8202.netcup.net (Postfix) with ESMTPS id 4jdz194Pdwz46XP;
+	Tue,  1 Dec 2026 12:19:09 +0100 (CET)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=leemhuis.info;
-	s=key2; t=1796123498;
-	bh=gKpM+lk4FRvgG15LnigoYyISFgFucZJPo0c8qR/IOzM=;
+	s=key2; t=1796123949;
+	bh=8Rfh1PxYQAG+wq3IMzvJ8Zh6/yeD78yyC2jvioKQM3M=;
 	h=Date:Subject:To:Cc:References:From:In-Reply-To:From;
-	b=L3YbvA1wQCzh+I3yYOSumifzrXaxItiaG/gK+ADFbvFMSDFUSAJGBP7+yr9oiENWT
-	 7ltumRm3/iRz7kpwM51Z22ZCPITd0W4HiLZjSL5a2VlnBLlFou/4tUQWGQFEqCUhFt
-	 6RjEyhmlpNRQVpgVdpsnd2AtP8mw81kXqTayey64Zf3R4/bU7WaKZ7H9aK1qtHy2E8
-	 mtP/p8R3M7HtzNgOf7rWI6bgaLUzduYI779u3VDzZGYJ7OuTmpmfED+MzHwe4l0QM/
-	 hbaRAjJW64hCiU9ZQ9h0XW9trahU8QSFMhOkvUfxnFALMSaf1pax25uyPNNGA54lkb
-	 NzJTa3nvPYHnw==
+	b=X0qvt/uz/mXMyYPXNNRIpa2d54Tx9oActNcOLIeHh+zeHeTwO8UX6APw9dhFIzNmv
+	 4NPQHmxtzvgFpyO9cVK0nEh5wN2bbWxlPoL594o05GazY+x4Y9PxTxQqlJgiVx9zSO
+	 0QGjQppVL5DxcK5rGcDxP56nKN0HCj0iQcUsvr8uJdltTmUjw1Ku8NV5wamX48qbIL
+	 20cidK2uvWmzkGZNR3nQ8wOSR4WT1gL7ian+mPmntypFZ839ypYa9dcXOZINnMul3G
+	 3VuW/IzljRq+w28wnbrHLOn+AR12yTBq3jd1KxmnAknG19/83uBARqde0SAfPWdzhR
+	 Rp0RCXMgiyKIw==
 Received: from policy01-mors.netcup.net (unknown [46.38.225.35])
-	by mors-relay-8202.netcup.net (Postfix) with ESMTPS id 4jdyrV1R6Gz43KS;
-	Tue,  1 Dec 2026 12:11:38 +0100 (CET)
+	by mors-relay-8202.netcup.net (Postfix) with ESMTPS id 4jdz0n2gqdz4JkT;
+	Tue,  1 Dec 2026 12:18:49 +0100 (CET)
 X-Virus-Scanned: Debian amavisd-new at policy01-mors.netcup.net
 X-Spam-Flag: NO
 X-Spam-Score: -2.901
@@ -60,16 +59,16 @@ Received: from mxe9fb.netcup.net (unknown [10.243.12.53])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange ECDHE (P-256) server-signature RSA-PSS (2048 bits) server-digest SHA256)
 	(No client certificate requested)
-	by policy01-mors.netcup.net (Postfix) with ESMTPS id 4jdyrS0Qd4z8v4Z;
-	Tue,  1 Dec 2026 12:11:36 +0100 (CET)
+	by policy01-mors.netcup.net (Postfix) with ESMTPS id 4jdz0m2Xy1z8v5w;
+	Tue,  1 Dec 2026 12:18:48 +0100 (CET)
 Received: from [IPV6:2a02:8108:8984:1d00:a0cf:1912:4be:477f] (unknown [IPv6:2a02:8108:8984:1d00:a0cf:1912:4be:477f])
-	by mxe9fb.netcup.net (Postfix) with ESMTPSA id 6734E5FA43;
-	Tue,  1 Dec 2026 12:11:27 +0100 (CET)
+	by mxe9fb.netcup.net (Postfix) with ESMTPSA id 68C6F5FBC0;
+	Tue,  1 Dec 2026 12:18:47 +0100 (CET)
 Authentication-Results: mxe9fb;
         spf=pass (sender IP is 2a02:8108:8984:1d00:a0cf:1912:4be:477f) smtp.mailfrom=regressions@leemhuis.info smtp.helo=[IPV6:2a02:8108:8984:1d00:a0cf:1912:4be:477f]
 Received-SPF: pass (mxe9fb: connection is authenticated)
-Message-ID: <ff4ee037-699f-4397-a9bc-d7db84143d62@leemhuis.info>
-Date: Tue, 1 Dec 2026 12:11:25 +0100
+Message-ID: <dadc3866-dbad-4990-accf-c662a5bcf529@leemhuis.info>
+Date: Tue, 1 Dec 2026 12:18:17 +0100
 X-Mailing-List: regressions@lists.linux.dev
 List-Id: <regressions.lists.linux.dev>
 List-Post: <mailto:regressions@lists.linux.dev>
@@ -80,55 +79,73 @@ List-Owner: <mailto:regressions+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
 User-Agent: Mozilla Thunderbird
-Subject: Re: [REGRESSION] Creative Sound Blaster X3 (041e:3264) fails USB
- audio probe on Fedora 7.3.4
-To: Takashi Iwai <tiwai@suse.de>, Flavio Giacchetti <flv.giacchetti@gmail.com>
-Cc: michal.pecio@gmail.com, linux-usb@vger.kernel.org,
- linux-sound@vger.kernel.org, regressions@lists.linux.dev, oneukum@suse.com,
- tiwai@suse.com, perex@perex.cz
-References: 
- <CACKiatc1Bj2et4kcXDJiYx28XXxoo6iHPc9nYt3GhTCxUmdnsA@mail.gmail.com>
- <20261125203211.76029bf0.michal.pecio@gmail.com>
- <CACKiateKEggvx60zugZt_C1ejcLv55OiL6Hyv=DkF72370FU1Q@mail.gmail.com>
- <20261128064331.7324a947.michal.pecio@gmail.com>
- <CACKiatfenfh_7hOHjuAaY0DptHG2JMjQ0r8Zo6E0bfawFpXXxw@mail.gmail.com>
- <87mrqpz4bu.wl-tiwai@suse.de>
+Subject: Re: [PATCH] drm/msm/dp: skip the link teardown after a failed enable
+To: Burke Cates <burke.cates@gmail.com>, Simona Vetter <simona@ffwll.ch>,
+ David Airlie <airlied@gmail.com>
+Cc: Abhinav Kumar <abhinav.kumar@linux.dev>,
+ Dmitry Baryshkov <dmitry.baryshkov@oss.qualcomm.com>,
+ robin.clark@oss.qualcomm.com, Yongxing Mou <yongxing.mou@oss.qualcomm.com>,
+ Jessica Zhang <jesszhan0024@gmail.com>, Sean Paul <sean@poorly.run>,
+ Marijn Suijten <marijn.suijten@somainline.org>,
+ Dmitry Baryshkov <lumag@kernel.org>, Xilin Wu <sophon@radxa.com>,
+ linux-arm-msm@vger.kernel.org, dri-devel@lists.freedesktop.org,
+ freedreno@lists.freedesktop.org, linux-kernel@vger.kernel.org,
+ regressions@lists.linux.dev,
+ Gianfranco Mariotti <gianfranco.mariotti94@gmail.com>
+References: <20261104072048.3486286-1-burke.cates@gmail.com>
+ <0212b0be-857c-475c-98a3-165df9de34c7@leemhuis.info>
+ <6052053c-5e1c-46e4-98e3-e6e7608683c1@gmail.com>
 From: Thorsten Leemhuis <regressions@leemhuis.info>
 Content-Language: de-DE, en-US
-In-Reply-To: <87mrqpz4bu.wl-tiwai@suse.de>
+In-Reply-To: <6052053c-5e1c-46e4-98e3-e6e7608683c1@gmail.com>
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 7bit
-X-PPP-Message-ID: <179612348785.425345.5752844431557606732@mxe9fb.netcup.net>
-X-Rspamd-Server: rspamd-worker-8404
-X-Rspamd-Queue-Id: 6734E5FA43
-X-NC-CID: ST7lNNjYu6yGGCHBL5C5+iI5DFDp9bZdoqOBqFGoX7WiGEtER8I=
+X-PPP-Message-ID: <179612392807.428530.9562591872503840632@mxe9fb.netcup.net>
+X-NC-CID: mjqHd6OANweroVQtlipf2oZodlT9iCgZuSO9YkguJg2Z1UXpMS8=
 
-On 12/1/26 11:24, Takashi Iwai wrote:> On Sat, 28 Nov 2026 13:37:17 +0100,
-> Flavio Giacchetti wrote:
->>
->> I checked the historical kernel logs for both questions. The same X3
->> (041e:3264, bcdDevice 10.90) came up at 480 Mb/s with cdc_acm bound to
->> interface 1 on these Fedora kernels:
->>
->>   7.2.15-200.fc44: 4 boots
->>   7.3.3-200.fc44: 10 boots
->>   7.3.3-300.fc45: 6 boots
->>
->> I found no disconnect or re-enumeration of the X3 in those boot logs,
->> and no sample-rate or mixer timeouts of the kind seen on 7.3.4. There
->> was one later 7.3.3-300.fc45 boot at 12 Mb/s, which I excluded from the
->> high-speed comparison. I have not yet reproduced the failure on an
->> upstream build or identified the first bad commit.
->>
->> In the meantime, would you and the ALSA maintainers consider a quirk in
->> snd-usb-audio limited to 041e:3264? The setting I have been using is:
->>
->>   options snd_usb_audio
->> quirk_flags=041e:3264:skip_clock_selector|skip_iface_setup;
+On 11/23/26 17:25, Burke Cates wrote:> On 23/11/2026 03:00, Thorsten
+Leemhuis wrote:
+>> Was this regression ever resolved through the proposed or another
+>> patch[1]? Looks like it feel through the cracks, but it's easy to miss
+>> something from the outside.
 > 
-> If that improves the situation, then why not.
-Still: Flavio, could you please check if 7.4 is still affected and
-bisect? I fear we are papering over a problem that affects other
-use-cases, too.
+> No, it is still open, and there has been no reply from the
+> maintainers.
+
+That is still the case afaics (please correct me if I'm wrong).
+
+Given that we are close to -rc6 (which is where Linus wants all known
+regressions to be fixed), I'm considering to ask Linus to pull this
+straight from the list.
+
+Dave, Sima: Or do you want to pick this up for this weeks -fixes pull?
 
 Ciao, Thorsten
+
+> 1bda647ce61b was not reverted, and nothing in
+> drivers/gpu/drm/msm/dp has changed this path in v7.4-rc4 or
+> next-20261120: msm_dp_display_unprepare() still calls
+> msm_dp_ctrl_off_link() after a failed enable. The patch applies
+> unchanged to both.
+> 
+> Two other postings touch the same function, but as far as I can tell
+> neither covers this path:
+> 
+> - Gianfranco Mariotti's 7/7 has a Fixes: tag for 1bda647ce61b. It
+>   gates the dongle power-down and PHY re-init on dp->plugged for a
+>   cable unplug; the off_link() call stays unconditional.
+>   https://lore.kernel.org/all/20261121214105.32596-8-gianfranco.mariotti94@gmail.com/
+> - MST v9 08/29 replaces power_on with active_stream_mask. After a
+>   failed enable no stream bit is set, so unprepare() still runs
+>   off_link(). My patch would need rework on top of it.
+>   https://lore.kernel.org/all/20261119-msm-dp-mst-v9-8-ca61be4edfc3@oss.qualcomm.com/
+> 
+> Xilin Wu's broader rework (hdr10 v2 09/20) has no newer revision.
+> 
+> I'm happy to send a v2 or test a different approach on the A16.
+> 
+> An AI coding assistant helped check the trees and draft this reply.
+> 
+> Thanks,
+> Burke
+
