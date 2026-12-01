@@ -1,52 +1,75 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=83.223.95.204
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=188.68.63.166
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796122940;
-	b=Ukps/ez5OfUw1EJScKzxVr8Nv6PrKYX4fG7c2MoaRUBhWZvbn1839EJ+Ff9aDGSYeIKo
-	 4dWKWIlJi16GfuIY1+oWrN7C7PHBECjlVY4Pw7CIpGiW5qZvxDtNTtUnulBs0xlyj3jFn
-	 oaORWXNboQYtRBfQDjMxjllovltXr29AtALcTbVsWznUeWj+FpeGA+3YP9DfWGjG3G59q
-	 h2G8DcBRBKPGcPjoR82QKMB0ve4mWoj7OvUf2ZYF9/ErKRiOyZdAiFAS4MRZTZ9LrQpCG
-	 aV5qWsq7aVPYrelX4xQJGcwJvUSl6UbdSAgU9+QY8/C0vd+zRAvLgXFtO7xABUS0bFQ==
+	t=1796123513;
+	b=Yh1PDBAQsHR2QMmrBQ8BiZdzirS5szQeGroFb/4IJWs7GQfDuai1OA3wq8DG5kd4CbEu
+	 X/ByxlbUM6RR+Hh302XnBAfXqoHaDi0K05OzcgAaF768kwvokRK7I44pAx8HtU6RUKzkL
+	 Wx3erAtmJh8u0K+B8LGT5e3faJwrTwCTLsUKMEt+lJxhFRiCL+kiY1RDtamgp+BOjDM40
+	 yCfQMFrAgkfVAuI4ODCp/3LJKaJKiGncu0PIcNBQyKVI8fqcA+EI0n+qg/8/1VSeuAlpq
+	 gVDENLF/hVE2PYZG+JGLosNDuu4KZLzsMWZw/CZ6YcMPl/UmibQki6eDtVE9SG9ELxw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796122940;
-	h=DMARC-Filter:Received:Received:Date:From:To:Cc:Subject:Message-ID:
-	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=StQQJSeX3lFgGrazuweC9IucLWZi42BeWhCf2eWDMwg=;
-	b=WeJw1zjrrqUbQYSwUfC2g2iCWyim13HhDZVy1GJu8OKcYrl5eHkGd62UMOInaduL5ASf
-	 vhaOBhOBaYAdMzsjYUluZ9oxg7ydXxHuUK+X1tPGD29BzUT+E/39QMqZQ5Dcw3q+e2me+
-	 8JTCmsbc7OY/7xdrlqQBawXHnILHsLPkEcfK7uERhQ4fsdBj1JsXuKoqEWfU7kKIO4vT7
-	 o6KbzJXqJ2xBCZ/AhYFqLvOdATo8W018Er72HF3vuC9rQk+OshVecy5XGQ5x/Yw6loA5D
-	 JZjyuIyLCbf4p5f37ev4/O4kTWe1G7zvPzV8GFxk0fYO5twszE/pe8zwfXlGiQA6tlw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796123513;
+	h=DMARC-Filter:Received:DKIM-Signature:Received:X-Virus-Scanned:
+	 X-Spam-Flag:X-Spam-Score:X-Spam-Level:X-Spam-Status:Received:Received:
+	 Received-SPF:Message-ID:Date:MIME-Version:User-Agent:Subject:To:Cc:
+	 References:From:Content-Language:In-Reply-To:Content-Type:
+	 Content-Transfer-Encoding:X-PPP-Message-ID:X-Rspamd-Server:
+	 X-Rspamd-Queue-Id:X-NC-CID;
+	bh=KLPw3zyOvc5fx4FJfU/lloxAFE/T0CcRZML0z6ALfRc=;
+	b=y3LJX/Dx40CybwwS9jp1m1OHvS5UyjX+0KWy1G4xc0zO8ymDZaIpl1oQ2v9ZW7lTW2+j
+	 FCwBfmvUqOm870SnLo45P0dfz75NRD3UrSsrNYbJBg2AoZfP3IwSAXHxFKQy8o0SR4RJA
+	 C9fC5UOcIUKY9WjuntdIqTBCITaZgyXnfykDPnL7fSIuG0lUNKTknvrRwY7nV56FJU4fw
+	 /uBIK8QARs7O4qASz6MwEvZQpHBarlr+vcQ/OIjlsVh5xm++6cFoJY+DPNrf9HANS5bI3
+	 6tOQtHbh2KeT8wtfXTfn8cIMrub7EG4x4A6DoZXXgZ+HWJnTVHlWKpp5SHkXGsKERBA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=none header.from=wunner.de;
-	spf=pass smtp.mailfrom=wunner.de;
-	arc=none smtp.remote-ip=83.223.95.204
-Received: from mailout1.hostsharing.net (mailout1.hostsharing.net [83.223.95.204])
+	dmarc=pass header.from=leemhuis.info;
+	spf=pass smtp.mailfrom=leemhuis.info;
+	dkim=pass header.d=leemhuis.info header.i=@leemhuis.info header.a=rsa-sha256 header.s=key2 header.b=L3YbvA1w;
+	arc=none smtp.remote-ip=188.68.63.166
+Received: from relay.yourmailgateway.de (relay.yourmailgateway.de [188.68.63.166])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B9C3C606A325
-	for <regressions@lists.linux.dev>; Tue,  1 Dec 2026 11:02:19 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B9C3C606A325
-Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=wunner.de
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=wunner.de
-Received: from h08.hostsharing.net (h08.hostsharing.net [IPv6:2a01:37:1000::53df:5f1c:0])
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1E796606A31A
+	for <regressions@lists.linux.dev>; Tue,  1 Dec 2026 11:11:51 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 1E796606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=leemhuis.info
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=leemhuis.info
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key, unprotected) header.d=leemhuis.info header.i=@leemhuis.info header.a=rsa-sha256 header.s=key2 header.b=L3YbvA1w
+Received: from mors-relay-8202.netcup.net (localhost [127.0.0.1])
+	by mors-relay-8202.netcup.net (Postfix) with ESMTPS id 4jdyrV298Rz49Kv;
+	Tue,  1 Dec 2026 12:11:38 +0100 (CET)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=leemhuis.info;
+	s=key2; t=1796123498;
+	bh=gKpM+lk4FRvgG15LnigoYyISFgFucZJPo0c8qR/IOzM=;
+	h=Date:Subject:To:Cc:References:From:In-Reply-To:From;
+	b=L3YbvA1wQCzh+I3yYOSumifzrXaxItiaG/gK+ADFbvFMSDFUSAJGBP7+yr9oiENWT
+	 7ltumRm3/iRz7kpwM51Z22ZCPITd0W4HiLZjSL5a2VlnBLlFou/4tUQWGQFEqCUhFt
+	 6RjEyhmlpNRQVpgVdpsnd2AtP8mw81kXqTayey64Zf3R4/bU7WaKZ7H9aK1qtHy2E8
+	 mtP/p8R3M7HtzNgOf7rWI6bgaLUzduYI779u3VDzZGYJ7OuTmpmfED+MzHwe4l0QM/
+	 hbaRAjJW64hCiU9ZQ9h0XW9trahU8QSFMhOkvUfxnFALMSaf1pax25uyPNNGA54lkb
+	 NzJTa3nvPYHnw==
+Received: from policy01-mors.netcup.net (unknown [46.38.225.35])
+	by mors-relay-8202.netcup.net (Postfix) with ESMTPS id 4jdyrV1R6Gz43KS;
+	Tue,  1 Dec 2026 12:11:38 +0100 (CET)
+X-Virus-Scanned: Debian amavisd-new at policy01-mors.netcup.net
+X-Spam-Flag: NO
+X-Spam-Score: -2.901
+X-Spam-Level: 
+Received: from mxe9fb.netcup.net (unknown [10.243.12.53])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange x25519 server-signature ECDSA (secp384r1) server-digest SHA384
-	 client-signature ECDSA (secp384r1) client-digest SHA384)
-	(Client CN "*.hostsharing.net", Issuer "GlobalSign GCC R6 AlphaSSL CA 2025" (verified OK))
-	by mailout1.hostsharing.net (Postfix) with ESMTPS id 4872538F;
-	Tue, 01 Dec 2026 12:02:11 +0100 (CET)
-Received: by h08.hostsharing.net (Postfix, from userid 100393)
-	id 333F0602095E; Tue,  1 Dec 2026 12:02:11 +0100 (CET)
-Date: Tue, 1 Dec 2026 12:02:11 +0100
-From: Lukas Wunner <lukas@wunner.de>
-To: Thomas Belway <thomas@belway.ca>
-Cc: linux-pci@vger.kernel.org, Bjorn Helgaas <bhelgaas@google.com>,
-	regressions@lists.linux.dev
-Subject: Re: [REGRESSION] v7.3: boot hang in PCI enumeration on AMD EPYC
- Rome, with pcie_ports=native (ANFE unmask on 1022:148a?)
-Message-ID: <aw6pM41ZRPDSqHfi@wunner.de>
-References: <a138596b-9ff2-4484-abd1-9c4784f0a106@belway.ca>
+	 key-exchange ECDHE (P-256) server-signature RSA-PSS (2048 bits) server-digest SHA256)
+	(No client certificate requested)
+	by policy01-mors.netcup.net (Postfix) with ESMTPS id 4jdyrS0Qd4z8v4Z;
+	Tue,  1 Dec 2026 12:11:36 +0100 (CET)
+Received: from [IPV6:2a02:8108:8984:1d00:a0cf:1912:4be:477f] (unknown [IPv6:2a02:8108:8984:1d00:a0cf:1912:4be:477f])
+	by mxe9fb.netcup.net (Postfix) with ESMTPSA id 6734E5FA43;
+	Tue,  1 Dec 2026 12:11:27 +0100 (CET)
+Authentication-Results: mxe9fb;
+        spf=pass (sender IP is 2a02:8108:8984:1d00:a0cf:1912:4be:477f) smtp.mailfrom=regressions@leemhuis.info smtp.helo=[IPV6:2a02:8108:8984:1d00:a0cf:1912:4be:477f]
+Received-SPF: pass (mxe9fb: connection is authenticated)
+Message-ID: <ff4ee037-699f-4397-a9bc-d7db84143d62@leemhuis.info>
+Date: Tue, 1 Dec 2026 12:11:25 +0100
 X-Mailing-List: regressions@lists.linux.dev
 List-Id: <regressions.lists.linux.dev>
 List-Post: <mailto:regressions@lists.linux.dev>
@@ -56,44 +79,56 @@ List-Unsubscribe: <mailto:regressions+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:regressions+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <a138596b-9ff2-4484-abd1-9c4784f0a106@belway.ca>
+User-Agent: Mozilla Thunderbird
+Subject: Re: [REGRESSION] Creative Sound Blaster X3 (041e:3264) fails USB
+ audio probe on Fedora 7.3.4
+To: Takashi Iwai <tiwai@suse.de>, Flavio Giacchetti <flv.giacchetti@gmail.com>
+Cc: michal.pecio@gmail.com, linux-usb@vger.kernel.org,
+ linux-sound@vger.kernel.org, regressions@lists.linux.dev, oneukum@suse.com,
+ tiwai@suse.com, perex@perex.cz
+References: 
+ <CACKiatc1Bj2et4kcXDJiYx28XXxoo6iHPc9nYt3GhTCxUmdnsA@mail.gmail.com>
+ <20261125203211.76029bf0.michal.pecio@gmail.com>
+ <CACKiateKEggvx60zugZt_C1ejcLv55OiL6Hyv=DkF72370FU1Q@mail.gmail.com>
+ <20261128064331.7324a947.michal.pecio@gmail.com>
+ <CACKiatfenfh_7hOHjuAaY0DptHG2JMjQ0r8Zo6E0bfawFpXXxw@mail.gmail.com>
+ <87mrqpz4bu.wl-tiwai@suse.de>
+From: Thorsten Leemhuis <regressions@leemhuis.info>
+Content-Language: de-DE, en-US
+In-Reply-To: <87mrqpz4bu.wl-tiwai@suse.de>
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 7bit
+X-PPP-Message-ID: <179612348785.425345.5752844431557606732@mxe9fb.netcup.net>
+X-Rspamd-Server: rspamd-worker-8404
+X-Rspamd-Queue-Id: 6734E5FA43
+X-NC-CID: ST7lNNjYu6yGGCHBL5C5+iI5DFDp9bZdoqOBqFGoX7WiGEtER8I=
 
-On Tue, Dec 01, 2026 at 01:26:50AM +0000, Thomas Belway wrote:
-> This is my first regression report so please let me know if it needs 
-> improvement.
+On 12/1/26 11:24, Takashi Iwai wrote:> On Sat, 28 Nov 2026 13:37:17 +0100,
+> Flavio Giacchetti wrote:
+>>
+>> I checked the historical kernel logs for both questions. The same X3
+>> (041e:3264, bcdDevice 10.90) came up at 480 Mb/s with cdc_acm bound to
+>> interface 1 on these Fedora kernels:
+>>
+>>   7.2.15-200.fc44: 4 boots
+>>   7.3.3-200.fc44: 10 boots
+>>   7.3.3-300.fc45: 6 boots
+>>
+>> I found no disconnect or re-enumeration of the X3 in those boot logs,
+>> and no sample-rate or mixer timeouts of the kind seen on 7.3.4. There
+>> was one later 7.3.3-300.fc45 boot at 12 Mb/s, which I excluded from the
+>> high-speed comparison. I have not yet reproduced the failure on an
+>> upstream build or identified the first bad commit.
+>>
+>> In the meantime, would you and the ALSA maintainers consider a quirk in
+>> snd-usb-audio limited to 041e:3264? The setting I have been using is:
+>>
+>>   options snd_usb_audio
+>> quirk_flags=041e:3264:skip_clock_selector|skip_iface_setup;
+> 
+> If that improves the situation, then why not.
+Still: Flavio, could you please check if 7.4 is still affected and
+bisect? I fear we are papering over a problem that affects other
+use-cases, too.
 
-Thanks for the report, you're doing great.  I apologize for the breakage.
-
-> The firmware does not grant AER to the OS, so with pcie_ports=native the 
-> kernel forces it:
-
-Is there a BIOS knob that turns on native AER, or what's the reason why
-"pcie_ports=native" must be used?  It would be interesting to know if
-the same issue occurs with native AER if it's granted to the OS.
-
-> I can test patches, for example an EARLY quirk setting no_aer_anfe for
-> 1022:148a, or a revert of eddba19b8b5f on top of 7.3.y. Full serial
-> excerpts of the three boots and the lspci output are available on request.
-
-Below is a patch to set no_aer_anfe for 1022:148a.  Does it help?
-
-It's unclear to me if this is a general problem with the PCIe Dummy Device
-on AMD Rome or whether it's specific to the BIOS.  In the latter case,
-a DMI quirk might be more appropriate.
-
--- >8 --
-
-diff --git a/drivers/pci/quirks.c b/drivers/pci/quirks.c
-index 1aa87a3ef9ed..fedfef06ab1b 100644
---- a/drivers/pci/quirks.c
-+++ b/drivers/pci/quirks.c
-@@ -2584,6 +2584,7 @@ static void quirk_no_aer_anfe(struct pci_dev *dev)
- 	dev->no_aer_anfe = 1;
- }
- DECLARE_PCI_FIXUP_EARLY(PCI_VENDOR_ID_APPLE, 0x1802, quirk_no_aer_anfe);
-+DECLARE_PCI_FIXUP_EARLY(PCI_VENDOR_ID_AMD, 0x148a, quirk_no_aer_anfe);
- 
- /*
-  * Under some circumstances, AER is not linked with extended capabilities.
+Ciao, Thorsten
