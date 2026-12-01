@@ -1,97 +1,78 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.56.67
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796107449;
-	b=meU38GsHLJR7MM73qwIBpAW+Xn7vMp1TlkWPuhO7/KdXfiEo4IDGA7G+LyMuErYAue7V
-	 2Bam4U+UwqWcSBQvQNwpHwEpZ8xRr3YuehQ2azRK3BeyyB2qYjRKrXn4rt4nUwGNErgqE
-	 qQGQJKWS9DiJ0Zc0yyftrmQP/qZgun0XiIqatekHvxgej7V2T4ZAwUE5j7+XuwCogyhfk
-	 zeEFCYcrHcHugDWCVZad62kJ0kBTn4bULLC8760BOCFOZPja2D9GJN+Crc6SeG1Xcn11k
-	 xJDOoQhyl/h3u9+z7MBmAZqoEQ2rUKHeXEPyfrw2U3CppLXxqIWRiuHn2w9Ajuj8KTw==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796107449;
-	h=DMARC-Filter:DKIM-Signature:Received:Received:Message-ID:Date:
-	 User-Agent:Subject:To:Cc:References:Content-Language:From:In-Reply-To:
-	 Content-Type:Content-Transfer-Encoding:X-ClientProxiedBy:MIME-Version:
-	 X-MS-PublicTrafficType:X-MS-TrafficTypeDiagnostic:
-	 X-MS-Office365-Filtering-Correlation-Id:X-MS-Exchange-SenderADCheck:
-	 X-MS-Exchange-AntiSpam-Relay:X-Microsoft-Antispam:
-	 X-Microsoft-Antispam-Message-Info:X-Forefront-Antispam-Report:
-	 X-MS-Exchange-AntiSpam-MessageData-ChunkCount:
-	 X-MS-Exchange-AntiSpam-MessageData-0:X-OriginatorOrg:
-	 X-MS-Exchange-CrossTenant-Network-Message-Id:
-	 X-MS-Exchange-CrossTenant-AuthSource:X-MS-Exchange-CrossTenant-AuthAs:
-	 X-MS-Exchange-CrossTenant-OriginalArrivalTime:
-	 X-MS-Exchange-CrossTenant-FromEntityHeader:
-	 X-MS-Exchange-CrossTenant-Id:X-MS-Exchange-CrossTenant-MailboxType:
-	 X-MS-Exchange-CrossTenant-UserPrincipalName:
-	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
-	bh=4qZiaBODo0exiska8FPQ6hgqEBXE5xcBByvBFC2Qdbo=;
-	b=oDujsb0J66r4hBS540GNj4JaWJf+NNvPCcCg/uYIKjjlSV2Zx3oaeGxY0rnVlQIi+Avy
-	 nMMtStWlRGBsYWN2t2jSrVbI5xqyRJ4EvwRtsL11dlW7V3gGiwuDyllOU4YbX4EcB4uyj
-	 hUg2+PUz7jp1chE6fcGtCtJAaRAbhLWokKqPnJVT0ox8CKz+la2jKZUAPpHonMUHUz8TO
-	 YodWr9KKDSWEYJIK653Vv1rHmAQvMxjHXvVX27V1oDksGKZCgBUIJqpxB7/xqHq37AZOu
-	 X6+H+g10eMc8tOxgmEa72+yrWFymuxjpVBdk1ODKOZoNXGvDBPm+u0Dh1avieNorNJA==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=amd.com;
-	spf=fail smtp.mailfrom=amd.com;
-	dkim=pass header.d=amd.com header.i=@amd.com header.a=rsa-sha256 header.s=selector1 header.b=jd7pQm9E;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.56.67
-Received: from BN1PR04CU002.outbound.protection.outlook.com (mail-eastus2azon11010067.outbound.protection.outlook.com [52.101.56.67])
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=193.238.174.39
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1796110559;
+	b=UdjCnMChTKtCwrx/SJg1mkzcj71C/p+kvmldBE1dPFGzh6fJia34XDVcB4kCiQ5rBoTK
+	 DbZNxNg931FAHjFdqx27AkwEX3KSixlm30KGS1db4HwF3ceW+xRhFG5feriiAfu5yxl/O
+	 6eJXvJhI/qNXp5uJUUm7jro/SjJvxz8++tvWrcxlMsmbFIQoLHqPZ1MfFlWLgnJKZE7l9
+	 S4Arb6nu6Fuu7QRwjQG21bbieK+hOyM8ZUAZWk52J4d+0JqXyf17tWrclORAcBHztWhFj
+	 qFoZARUV8h2Tzpq1WVE0RzDvyQrJle/snWMFLUHQ38ri92wvr3CaHCvZUh23sDgWwGQ==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796110559;
+	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:Received:Date:
+	 From:To:cc:Subject:In-Reply-To:Message-ID:References:MIME-Version:
+	 Content-Type;
+	bh=ZxZxyD00KPbI0uofGD8LvmROW5Uxe9KdS58UeVLB2w4=;
+	b=sAtHoBY2maymN0o2olqTBdpdGZEwOhpvIeqI7z10CxEhmC34JqNHOCS7GDp0ljAmGaIQ
+	 YQQg6e0TBQqV2wp0hUGyAHaX/cZ7kDMnenyItrk57OH4ke8aJkey9RHg7Mm4/eG4we4t0
+	 MYQuFu/3hgN34tXxEexeLeIbNqsnDHYNzXzm1ygFcgonyaZ08ZuO5140DgmF6+7JnpHzY
+	 Wgo7j9PZ5xrTrFgFXOpMDwzKS9oDYh/rpfKFlh627cFeUgeUMoq5LXASPosLTSprOh1Hy
+	 75HomBeW2pUQuN9dOhbc/6eZReRvMll/ioONzD5AOF0N0zh3ikAgfUhngOqFOTi7WXg==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=ssi.bg;
+	spf=pass smtp.mailfrom=ssi.bg;
+	dkim=pass header.d=ssi.bg header.i=@ssi.bg header.a=rsa-sha256 header.s=ssi header.b=3jdgzSoG;
+	arc=none smtp.remote-ip=193.238.174.39
+Received: from mx.ssi.bg (mx.ssi.bg [193.238.174.39])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 260E5606A31A;
-	Tue,  1 Dec 2026 06:44:08 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 260E5606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=amd.com
-Authentication-Results: smtp.subspace.kernel.org; spf=fail smtp.mailfrom=amd.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9B321606A327
+	for <regressions@lists.linux.dev>; Tue,  1 Dec 2026 07:35:57 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 9B321606A327
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=ssi.bg
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=ssi.bg
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=amd.com header.i=@amd.com header.a=rsa-sha256 header.s=selector1 header.b=jd7pQm9E
-ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=VIhVEcFkM/rp364pnn8eVLxwXRj0ZdWA+0nKd802Tj4psjSEpQNOL72YOW/LCkqRNGnhbmWmdFUQNZ5Qm4C9aqzE73+3REPyUd/7Js8+k/TagLnn7K+1uV2EJGZpgEgGeTX+tUJaGCtmoTBwOKMsCSnb8yjVb9uSyhpN5Q05VAVRa7ju5IQPBPz6Ps+YgFI6xpxlSTfRYKfnUqSSIp9EdLCNkmX1eyAZsjxotYUiT0IHCQGEhwh5TDrU+zOXXjMj2lP96SBcImFAvYZo0Xo+7+AN+jXkkmxYso1+uAOqEhBdhyKYhaQyiTvwRtzWTestCDDr6+EJaPvxUwnjAT6FtQ==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
- s=arcselector10001;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=4qZiaBODo0exiska8FPQ6hgqEBXE5xcBByvBFC2Qdbo=;
- b=zQBUjwfq7z62QKCHIKln3yb+F9U4LdAy25dJILVMqRfbr4CCUeuR+FmfSUi5Syn4RY7xQ+LXVhjb5GshuNG0V48HPpt6yZSg8epYCJRiDqG7Wt258F+M3PT4HP6SfOZ+WFepDsbCff/1xLqMAcpZx0d2EPHO9F7qbg3aivBHrO9vJ8cqwV8yG3sKlTBoOfL/4AJ5UBmB2y5unC4ilKpOzX9VdB5lkrMtjflofVlC9d53k+Y0bDaTZPUk3BAulEsSaHKNIeFjm60gLafpVedL//LlACh6pGBvLj30xyaIGZ2ImJdWxC/QTx8hgF6tMbE+TdV6NYEaTtVM5t42m0F3PA==
-ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
- smtp.mailfrom=amd.com; dmarc=pass action=none header.from=amd.com; dkim=pass
- header.d=amd.com; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=amd.com; s=selector1;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
- bh=4qZiaBODo0exiska8FPQ6hgqEBXE5xcBByvBFC2Qdbo=;
- b=jd7pQm9EJnk0/D8nOmT61iU813n/uHLLJ72uRuQtiNIhppvn7K8VUwM7ckOt4WsIJKoNajMTJ9elymSUm1bmewFdxP/dOBXeCNzTFrjSPLXi/YP6uyWxWHitNzJMZheN+FTz9vIKzMozhStDATj2kl4+f6c8lFNg2qlMzyWlWzY=
-Authentication-Results: mx.microsoft.com 1; dkim=none (message not signed)
- header.d=none;dmarc=none action=none header.from=amd.com;
-Received: from BL4PR12MB9505.namprd12.prod.outlook.com (2603:10b6:208:591::16)
- by IA1PR12MB9465.namprd12.prod.outlook.com (2603:10b6:208:593::10) with
- Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.662.11; Tue, 1 Dec
- 2026 06:44:05 +0000
-Received: from BL4PR12MB9505.namprd12.prod.outlook.com
- ([fe80::73aa:eb8c:a86b:5a83]) by BL4PR12MB9505.namprd12.prod.outlook.com
- ([fe80::73aa:eb8c:a86b:5a83%5]) with mapi id 15.21.0662.007; Tue, 1 Dec 2026
- 06:44:05 +0000
-Message-ID: <ef59dbb7-5de3-46ff-be92-c76904171ff2@amd.com>
-Date: Tue, 1 Dec 2026 12:13:58 +0530
-User-Agent: Mozilla Thunderbird
-Subject: Re: [REGRESSION] Commit 16f52863b2ec broke the IOAPIC check in ESXi
- guests
-To: Wei Wang <wei.w.wang@hotmail.com>,
- Artem Anisimov <artem.anisimov.255@gmail.com>, regressions@lists.linux.dev,
- "iommu@lists.linux.dev" <iommu@lists.linux.dev>
-Cc: joerg.roedel@amd.com
-References: <d5646630-9f56-4b29-b0e5-56f5052f9f75@gmail.com>
- <TY0PR01MB57633CCFDFBB06DAB5B9DFB4DC4E2@TY0PR01MB5763.apcprd01.prod.exchangelabs.com>
- <9e670a11-7068-44a8-aaeb-d1b71559a766@gmail.com>
- <JH0PR01MB5779412F0C7B6D02B65DDD69DC4D2@JH0PR01MB5779.apcprd01.prod.exchangelabs.com>
-Content-Language: en-US
-From: Vasant Hegde <vasant.hegde@amd.com>
-In-Reply-To: <JH0PR01MB5779412F0C7B6D02B65DDD69DC4D2@JH0PR01MB5779.apcprd01.prod.exchangelabs.com>
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 8bit
-X-ClientProxiedBy: MA0PR01CA0072.INDPRD01.PROD.OUTLOOK.COM
- (2603:1096:a01:ad::19) To BL4PR12MB9505.namprd12.prod.outlook.com
- (2603:10b6:208:591::16)
+	dkim=pass (4096-bit key, unprotected) header.d=ssi.bg header.i=@ssi.bg header.a=rsa-sha256 header.s=ssi header.b=3jdgzSoG
+Received: from mx.ssi.bg (localhost [127.0.0.1])
+	by mx.ssi.bg (Potsfix) with ESMTP id 5684E21CC9;
+	Tue, 01 Dec 2026 09:35:49 +0200 (EET)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=ssi.bg; h=cc:cc
+	:content-type:content-type:date:from:from:in-reply-to:message-id
+	:mime-version:references:reply-to:subject:subject:to:to; s=ssi;
+	 bh=ZxZxyD00KPbI0uofGD8LvmROW5Uxe9KdS58UeVLB2w4=; b=3jdgzSoGXCN1
+	xQZ1wKcjCZKw1OHSEyjRF59x7qj2OMxEr/zNX33zyYVzlaa1ZTBxtx+F794sOEnT
+	5+WN92Wz+PnurGvzZMBXZI2Ct+3atDRMjtIlB3p0zufnb9weGecEBZd3/8XCbS3q
+	PXkKEmmcnwenraFhWOJnmllf+3nXLv3Tb6dAU2W6QSsXEGrc7Q/M6npWTSFr6rjo
+	/q64zMoZyLYq9gPHa4lf09NJg5NG87HTwqYkiVaU3oTPHy09lS90YRhY3zxVonPH
+	IqFoshyCCkqZVLHSya7GrwT5n9L9m5zt5Yv5a3ywXOmEVfAGhT7q2w3pT84Fx/vn
+	m2f40EZf3lWV63fYTgCLYxKWpJ854dAUG/XK0qhIGyF92iW95qiNmyyF1j5AanMi
+	Ybq7A8EKF5gxA9t45LrGVqudZ5ra8O4dJ+K/wSbCez2nKn/F9c0KRetGrmY5b9Pk
+	14YNnIxpio5ft3maFHmj0Hr70zuCctj+YYKx+J92YykItt71RTAGjSc7dXh28vD6
+	/XbS55swDkn9m6YI1PMDb96APtJGAligc3JDonf/ytynvlmPgNXQxL9SDxcwpTNZ
+	gVgZV8W+WktLazH6qdsjWjSN9lGDPw5LPERkmazm0ApMskdjNJb63PP/ZWIY00gy
+	HKICFK5ANTt8NlgtgSwOwavQsLHrUU0=
+Received: from box.ssi.bg (box.ssi.bg [193.238.174.46])
+	by mx.ssi.bg (Potsfix) with ESMTPS;
+	Tue, 01 Dec 2026 09:35:49 +0200 (EET)
+Received: from ja.ssi.bg (unknown [213.16.62.126])
+	by box.ssi.bg (Potsfix) with ESMTPSA id E167460857;
+	Tue,  1 Dec 2026 09:35:48 +0200 (EET)
+Received: from localhost.localdomain (localhost.localdomain [127.0.0.1])
+	by ja.ssi.bg (8.18.2/8.18.2) with ESMTP id 6B17ZbaN024269;
+	Tue, 1 Dec 2026 09:35:39 +0200
+Date: Tue, 1 Dec 2026 09:35:37 +0200 (EET)
+From: Julian Anastasov <ja@ssi.bg>
+To: "Zhenrong (Daniel) Gu" <zrgu@stu.xjtu.edu.cn>
+cc: Simon Horman <horms@kernel.org>, Pablo Neira Ayuso <pablo@netfilter.org>,
+        Florian Westphal <fw@strlen.de>, lvs-devel@vger.kernel.org,
+        netfilter-devel@vger.kernel.org, netdev@vger.kernel.org,
+        regressions@lists.linux.dev, Xing Feng <xingfeng@stu.xjtu.edu.cn>,
+        Peng Zhang <p-zhang@xjtu.edu.cn>
+Subject: Re: [BUG] ipvs: replies of a connection leave with the address of
+ another virtual service after a conn_tab resize
+In-Reply-To: <aw0a1va6B42zeaKL@fxxowodeMacBook-Pro.local>
+Message-ID: <2daba149-b1e2-3119-fd06-15067a780fba@ssi.bg>
+References: <aw0a1va6B42zeaKL@fxxowodeMacBook-Pro.local>
 X-Mailing-List: regressions@lists.linux.dev
 List-Id: <regressions.lists.linux.dev>
 List-Post: <mailto:regressions@lists.linux.dev>
@@ -101,97 +82,402 @@ List-Unsubscribe: <mailto:regressions+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:regressions+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-X-MS-PublicTrafficType: Email
-X-MS-TrafficTypeDiagnostic: BL4PR12MB9505:EE_|IA1PR12MB9465:EE_
-X-MS-Office365-Filtering-Correlation-Id: 3fea6a4c-0cf0-4077-4de6-08df4f767e40
-X-MS-Exchange-SenderADCheck: 1
-X-MS-Exchange-AntiSpam-Relay: 0
-X-Microsoft-Antispam:
-	BCL:0;ARA:13230040|376014|23010399003|366016|1800799024|10067099003|56012099006|11063799006|261026140227099003|261022105027099003|261028144727099003|22082099003|18002099003|4143699003;
-X-Microsoft-Antispam-Message-Info:
-	/hI2NLONhQimxNRSPRWeUxCrc8Tleb7C705GRPZoXuKZl2gQ0COLMrG+ZRhYUoZHCNag59kJkAv9ZSN3omblj7J5uYnyNZG/pQzfW3lW1Aha06F5y1VOTlN/W/yd0VvTkT8XdQFsNpLm8HWZc4oP0W04QM+4hzFYqwIatcvKpDUUh30mhGrwxgS5gzM3xg9xTvyyyGlddEbbXfOxsvHbkCSKc0tAJwQ9Krgy1T2RPiF54JIkzWcscpJDkFHWCRM9u1T2cFaKXRgncqnCDWpg/6P9rcFeheXiaQasOXBIMjFuz920skmyUMq99aGlRAySrMdB5uwzFr02CkkRFknNsAbHLiH4MQBBnnAZxkooGXMgjRH9/4KpzI33B2kjYnWyqIOGOfkusdnkB2w2BN6bO+1kiZhJaRT8EWCITY1kvZxoaaYuuVAH28IdmnRMC0oDrgD/4bMx2bvVGphSP4Y56BrM/tjuxCntSqJqCOhQLyx9bICURQ+KAat4MbirnPMia19rhPLRaWbBaERJokR+eDfNqQLIRRWbNzXr1vBpTxMdMmhmURD8yJnhtSG4wyk8diX9qPFMv9KyzyHxaUdjGNaKLT8KWlbaHb5w8eBxH3jGKbXpd5fGOCZV6X8voeHkQcbvo8MjvqbE6NxIkAa9DRyTIBN9hyvN8ztpcgCni44=
-X-Forefront-Antispam-Report:
-	CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:BL4PR12MB9505.namprd12.prod.outlook.com;PTR:;CAT:NONE;SFS:(13230040)(376014)(23010399003)(366016)(1800799024)(10067099003)(56012099006)(11063799006)(261026140227099003)(261022105027099003)(261028144727099003)(22082099003)(18002099003)(4143699003);DIR:OUT;SFP:1101;
-X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
-X-MS-Exchange-AntiSpam-MessageData-0:
-	=?utf-8?B?bW16ZFFRcmFPQTlWT2t3SDEwaFoySlZTQkErVjJaT2FWMnJ3TjRsTUZGMUdn?=
- =?utf-8?B?ZSs1U1NpZGFraUFQcVNyTFd2SFRtUUhVT2ROOWFSaFRoWGNvL1M0eFhmb1Fa?=
- =?utf-8?B?V1hMcnk5SmRmaWVoSGwrUklDNW4yU01VYWxNd1dGNzV6ZTVBT01Ic3ZUS1Bu?=
- =?utf-8?B?WHBXMVJmYWVyR3VYdFZYZ0JXa1BVZlJ4VjRiWHJvbTdsYWRKZytVa0dsbE1w?=
- =?utf-8?B?cy9DQ2RxdVp4cklKY1RVajUyY2hUbGo1ejJENTFCY3RDem0wQTNrY1BCbjJn?=
- =?utf-8?B?bUUwdlBFd2UvQy9FUHdtZ1hBYVcxNEo5Z1pneW9ybXVRNVM0YWhWcU5ieGk5?=
- =?utf-8?B?OWNBaWxQbW1wSW16Nk90L1Fhem5rT3h1TjlVdGs0YnBOOTU0TU8vSGptaDBq?=
- =?utf-8?B?dE9sWFA0cXpwNHo0TGMwWGJkcTFMbnhvR21KbzlTTDBtOFUrakFiN1pJczhj?=
- =?utf-8?B?aFJxVmZFcFptTGdlYVI2bTVlT0p2R3BLQ1pmOXpGVUM3VUZ0OG9VblNBZjNo?=
- =?utf-8?B?WGtNWEUrakROUHcyQnpDVEFaTWNEdDZhZ2NGcitpaXRneEtvb1RPUVZWRm5P?=
- =?utf-8?B?eVRlZ0dWWHBEMjZvV2VyKzBLQmtlbHhKeGY4ZmFqaXZodllxNE5BQnJUdTVt?=
- =?utf-8?B?TlJzaG9WNVoraDZZb2VpZG1LdDl0UTZVRHRLYXB1NWZzT0JoYWwrMjJXaWJp?=
- =?utf-8?B?SVZ5QlNydXQ3cFNweDRtdjdsOUswRi9ZV2o4bVBmeERSdEpWc0c3SFIzWTVJ?=
- =?utf-8?B?eTd1Vk5KZ3M4WW93VWdkYmMvbStvcURndnhGZHJzUXJmMzNvaDJ5cDNwV3Np?=
- =?utf-8?B?WTRha3JDaGxHNTlSLzJGNE1XQi9WOXFzWUU1dVRSekV5UmMrcFB5Wk9qTmxq?=
- =?utf-8?B?NXJILzBPRSt3RnhRSFBnNVlnYVB3MURFUnZBVmF4VFcwTmppOE5PS0J2Tnla?=
- =?utf-8?B?UzdkNE5vVkVRZmJvNE0wZ0pwRVcreStlK2F6SnJ2eUp0Ny9sQTBGcWkrSThM?=
- =?utf-8?B?T0tDWnFqdEtmSjlibzUvT1BXYXFlUmt3SVA4VXdiUE5NOGVVTDRaMTRaWEdK?=
- =?utf-8?B?bDlWeEFBVjJad2RMRlphanlSTDBXNzNwM2RoVWlvc3dQazc5QitYMUtVV0VD?=
- =?utf-8?B?NTV4MlJ5b0tTZXZudWh3NE5hSE0vSWsvaWw3dVRXQS9kazExeXAwRFZRMHIv?=
- =?utf-8?B?MU9YeWRyWldyT0RGNnk0dkxZT29kQ1JOL3d5c21qVkxjSmM4L25kSlFySTZP?=
- =?utf-8?B?SjMwd3ZEOTZkeitrREtraURCdnlvRW1DMmt2L1ZHSWNXN2lhTUtRSXpxVU9J?=
- =?utf-8?B?SWFWdlljaFhaT1hxVzQ4ekNhR2FQanRveW1VOWxHTnpwc21hbkk0cWtGZ3JV?=
- =?utf-8?B?eTA1TUducUdHdGd6OWNoYlFINTVCdGQ3SlB2SGVma0pWSnRyRXFUZTUrbFZK?=
- =?utf-8?B?d3hJZndSTEhRaFBUU2FJdzB2QThXdGhacVlPbDVURzMrMW5ZOHFsa1h3Nndj?=
- =?utf-8?B?VGd6eEhMTTFUTVVWN1FPR3VYWklwbzdTWVhaNWcvZms3Sk5KNi9qNFg0MkZN?=
- =?utf-8?B?cXBabUpZeTlhTnNweGdQS0pvYW1JdVJNdzV2ZS9ENVBDSHBCYjNCaGZ5WUpY?=
- =?utf-8?B?UkR3UCtKY1huYk1acjhrRmY1elgrQ2F2MnVXZkpoSHRCMUp4R3prc2lRLzFk?=
- =?utf-8?B?MTNyb1lUV1Z4U2VKbCtGbkVBNjNBNnZVbnZacE9XWkZ0aC9aTHY5aUg4dlIz?=
- =?utf-8?B?R3d4WE9TRjB0WkhsVXg0THVuaTFzWk95VTRLR2hobDhSWFNPd2lVNldxVlJZ?=
- =?utf-8?B?U0JndlhqeDJmZ000MVhBcWNHNHFuL2hGSVpjdXJabUR1Sit6WEtvREZQZzB4?=
- =?utf-8?B?RWVyY2hEYmpYZXNKNTUvWjdIU0l2UDczK2tUaTVEcE5tbGw5R2R6UWVQL21m?=
- =?utf-8?B?M3RBSDlwYTNGdGJtVHZjUGhBYWJOQTlyb3dxWFVzNDQwTStWekZvUnNZUk5p?=
- =?utf-8?B?TnVrU1NON1A4WXB1Y3VnM0xkZ25LeEdLWk9OckF2NDlFSkpvM2FjaDQ1ckNh?=
- =?utf-8?B?V1dHQ0cwd0xNM05pQkZxdVdLNWVXU3NjS0plNXNGV0E3UmpUYXl2cnA3VnJO?=
- =?utf-8?B?cFRyd3RveEVRTFY4RHNqaFZKMG9iYXhsMEhoS1B3Q2Y2YjhSU3ZCUVFLa253?=
- =?utf-8?B?bEhkKzdMYUtiQUlFOTR5QnM0cDh0azF2MThNbmxvWFAyWkh5aEZZZ0FFdnlw?=
- =?utf-8?B?bi9LUlF5SlczWUtPdFVmVU1XUk45bDh2RmxCOUZYVVlaOFRQNDBON2k5Z3F4?=
- =?utf-8?B?eXdydVJFTXptOXgxUXRrSTZVcjcveC9hN0NQQ1kzcC9Halp0bG5Pdz09?=
-X-OriginatorOrg: amd.com
-X-MS-Exchange-CrossTenant-Network-Message-Id: 3fea6a4c-0cf0-4077-4de6-08df4f767e40
-X-MS-Exchange-CrossTenant-AuthSource: BL4PR12MB9505.namprd12.prod.outlook.com
-X-MS-Exchange-CrossTenant-AuthAs: Internal
-X-MS-Exchange-CrossTenant-OriginalArrivalTime: 01 Dec 2026 06:44:05.3691
- (UTC)
-X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
-X-MS-Exchange-CrossTenant-Id: 3dd8961f-e488-4e60-8e11-a82d994e183d
-X-MS-Exchange-CrossTenant-MailboxType: HOSTED
-X-MS-Exchange-CrossTenant-UserPrincipalName: 27Y8JjhQWOskyAnCrxUQcgH/F3FCR1OJ0dInRHJ+MW4fNB1f0D18Ltry+4G/c++DzyBhpNKt78yMMlQoX8+Ohg==
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: IA1PR12MB9465
+Content-Type: text/plain; charset=US-ASCII
 
 
+	Hello,
 
-On 12/1/2026 7:35 AM, Wei Wang wrote:
-> On 2026/12/01 3:58, Artem Anisimov wrote:
->> Hi Wei,
->>
->> Thanks for the patch. 7.3.0 + the patch boots with IOMMU enabled in the VM
->> config.
->>
->> Dmesg reads:
->>
->> [    0.057909] AMD-Vi: Using global IVHD EFR:0x400000000084, EFR2:0x0
->> [    0.057961] AMD-Vi: SB IOAPIC source 0000:00:14.0, PCI class 0xffff
->> [    0.275278] AMD-Vi: Extended features (0x400000000084, 0x0): X2APIC GA
->> [    0.275282] AMD-Vi: Interrupt remapping enabled
->> [    0.275282] AMD-Vi: X2APIC enabled
->>
+On Mon, 30 Nov 2026, Zhenrong (Daniel) Gu wrote:
+
+> Hello Julian,
 > 
-> OK. Thanks Artem for testing. This confirms the PCI class read at 00:14.0 returns
-> 0xffff on your guest, and that the VM boots with interrupt remapping enabled when
-> we skip the class check.
+> This is a second ordering problem with the resizable connection table,
+> next to the conn_reuse one in "[PATCH nf v2] ipvs: fix connection
+> reuse with the resizable hash tables" [1]. This one is in the out
+> direction, and that patch does not cover it.
 > 
-> I’ll send the fix patch.
+> Two NAT virtual services, VIP1:80 and VIP2:80, share a real server
+> RS:8080. A client connects to VIP1, the real server closes, and the
+> client connects from the same source port to VIP2. If conn_tab is
+> resized while the VIP1 entry is still in TIME_WAIT, the SYN-ACK of the
+> VIP2 connection leaves the director with VIP1 as its source. The client
+> has no such connection and answers with a RST, so the connection fails.
+> 
+> Seen on 7.3.4 (Fedora 7.3.4-300.fc45.x86_64) and on net at
+> e9e45fcb6d39 (7.4.0-rc4), with and without the RFC version of [1] (v2
+> is unchanged on this path). All sysctls at their defaults; rr
+> scheduler. We have not run 7.0; going by the code, this comes from the
+> same commit as the conn_reuse report:
+> 
+> #regzbot introduced: 2fa7cc9c7025
+> 
+> Example (capture on the client, port 45018, VIP1 10.96.0.10, VIP2
+> 10.96.0.11; the VIP1 connection on this port had ended 50 ms earlier):
+> 
+>        +0.0 ms  10.1.0.2.45018 > 10.96.0.11.80: [S]  seq 2781900371
+>        +0.0 ms  10.96.0.10.80 > 10.1.0.2.45018: [S.] seq 313299061,
+>                                                     ack 2781900372
+>        +0.0 ms  10.1.0.2.45018 > 10.96.0.10.80: [R]  seq 2781900372
+>     +1026.7 ms  10.1.0.2.45018 > 10.96.0.11.80: [S]  seq 2781900371
+>     +1026.8 ms  10.96.0.10.80 > 10.1.0.2.45018: [S.] seq 330082370,
+>                                                     ack 2781900372
+>     +1026.8 ms  10.1.0.2.45018 > 10.96.0.10.80: [R]  seq 2781900372
+> 
+> The client's RST to VIP1:80 matches the VIP1 entry and apparently
+> resets the half-open connection on the real server (the next SYN-ACK
+> has a new ISN). The SYN retransmitted 1 s later gets the same wrong
+> answer, long after the resize (a few ms) has finished.
+> 
+> 
+> Analysis
+> --------
+> 
+> ip_vs_conn_out_get() keys on protocol, real server and client, without
+> the virtual address. Entry A (client:45018 -> VIP1 -> RS:8080,
+> TIME_WAIT) and entry B (client:45018 -> VIP2 -> RS:8080) therefore both
+> match RS:8080 -> client:45018. Their in-direction keys differ, so
+> conn_reuse_mode is not involved and A is not marked IP_VS_CONN_F_REUSED.
+> 
+> Before 7.1, B was hashed at the bucket head and found first. With the
+> resizable table, conn_resize_work_handler() moves A to the head of its
+> bucket in the new table, in front of B, and that order stays until A
+> expires. ip_vs_out() then SNATs B's replies with VIP1. (While the
+> resize runs, the old table being walked first has the same effect, but
+> only for those few ms.)
+> 
+> On the real server A and B are the same 4-tuple, so only one of them
+> can exist there at a time and any reply from it belongs to the newest
+> entry. A is still needed for late packets from the client to VIP1.
+> 
+> 
+> Reproduction
+> ------------
+> 
+> The script below sets up VIP1 and VIP2 in front of one real server.
+> 1000 threads cycle through ports 45000-45999 (VIP1, then VIP2 from the
+> same port) while 4 threads connect from ephemeral ports; a client
+> capture counts SYN-ACKs whose source is not the VIP of the SYN they
+> acknowledge. Modes (force, grow, noresize) are the same as in the
+> conn_reuse reproducer.
+> 
+> SYN-ACKs from the wrong VIP on net (7.4.0-rc4, 8-vCPU KVM guest, one
+> guest per run):
+> 
+>   mode               net       net + RFC patch
+>   force, 30 s       12683           8536
+>   grow, 60 s        58, 0, 145      0, 1044, 377    (3 runs each)
+>   noresize, 30 s        0              0
+> 
+> With the RFC patch, the conn_reuse reproducer showed no misrouted
+> connection in the same guests. On 7.3.4 bare metal, a 30 s grow run had
+> 2225 wrong-VIP SYN-ACKs and 1428 of 94832 VIP2 connections timed out
+> after 2 s, vs 0 in noresize.
+> 
+> ---8<--- repro.sh ---8<---
+> #!/bin/bash
+> # IPVS: two virtual services with the same real server. A client connects
+> # to VIP1, then from the same source port to VIP2. Each reply to the VIP2
+> # connection must have VIP2 as its source; the client capture counts the
+> # replies to a port's VIP2 connection that came from VIP1.
+> #
+> # usage: sudo ./repro.sh [force|grow|noresize] [seconds]
+> #   force     switch conn_lfactor every 100 ms: one resize each time
+> #   grow      kernel defaults; the table grows with the connection count
+> #   noresize  conn_lfactor=8: no resize under this load (control)
+> set -euo pipefail
+> MODE=${1:-force}
+> SECS=${2:-30}
+> V1=10.96.0.10 V2=10.96.0.11 RS=10.2.1.2
+> NS="xv-cli xv-lb xv-rs"
+> DIR=$(mktemp -d)
+> PIDS=()
+> cleanup() {
+> 	for p in "${PIDS[@]}"; do kill "$p" 2>/dev/null || true; done
+> 	wait 2>/dev/null || true
+> 	for n in $NS; do ip netns del "$n" 2>/dev/null || true; done
+> }
+> trap cleanup EXIT
+> lb() { ip netns exec xv-lb "$@"; }
+> for n in $NS; do ip netns add "$n"; ip -n "$n" link set lo up; done
+> link() {
+> 	ip link add "$2" netns "$1" type veth peer name "$5" netns "$4"
+> 	ip -n "$1" addr add "$3/24" dev "$2"; ip -n "$1" link set "$2" up
+> 	ip -n "$4" addr add "$6/24" dev "$5"; ip -n "$4" link set "$5" up
+> }
+> link xv-lb cli 10.1.0.1 xv-cli eth0 10.1.0.2
+> link xv-lb rs 10.2.1.1 xv-rs eth0 $RS
+> ip -n xv-cli route add default via 10.1.0.1
+> ip -n xv-rs route add default via 10.2.1.1
+> ip netns exec xv-rs python3 -c '
+> import socket, threading
+> s = socket.socket(); s.setsockopt(socket.SOL_SOCKET, socket.SO_REUSEADDR, 1)
+> s.bind(("10.2.1.2", 8080)); s.listen(1024)
+> def serve(c):
+>     try:
+>         c.settimeout(5)
+>         if c.recv(64): c.sendall(b"ok")
+>     except OSError: pass
+>     c.close()  # the real server closes first
+> while True:
+>     threading.Thread(target=serve, args=(s.accept()[0],), daemon=True).start()
+> ' &
+> PIDS+=($!)
+> lb sysctl -qw net.ipv4.ip_forward=1
+> ip -n xv-lb link add ipvs0 type dummy
+> ip -n xv-lb addr add $V1/32 dev ipvs0
+> ip -n xv-lb addr add $V2/32 dev ipvs0
+> lb ipvsadm -A -t $V1:80 -s rr
+> lb ipvsadm -A -t $V2:80 -s rr
+> lb ipvsadm -a -t $V1:80 -r $RS:8080 -m
+> lb ipvsadm -a -t $V2:80 -r $RS:8080 -m
+> LF=$(lb sysctl -n net.ipv4.vs.conn_lfactor)
+> if [ "$MODE" = noresize ]; then LF=8; lb sysctl -qw net.ipv4.vs.conn_lfactor=8; fi
+> sleep 1
+> ip netns exec xv-cli tcpdump -i eth0 -nn -s 96 -U -w "$DIR/cli.pcap" \
+> 	'tcp portrange 45000-45999 and tcp[tcpflags] & tcp-syn != 0' 2>/dev/null &
+> PIDS+=($!)
+> sleep 1
+> if [ "$MODE" = force ]; then
+> 	( v=$LF; while :; do
+> 		v=$(( v == LF ? LF + 1 : LF ))
+> 		lb sysctl -qw net.ipv4.vs.conn_lfactor=$v
+> 		sleep 0.1
+> 	done ) &
+> 	PIDS+=($!)
+> fi
+> # 4 threads of connections from ephemeral ports to VIP1 keep a few thousand
+> # entries in the table; 1000 threads cycle through ports 45000-45999: VIP1,
+> # then VIP2 from the same port.
+> ip netns exec xv-cli python3 -c '
+> import socket, sys, threading, time
+> v1, v2, stop = sys.argv[1], sys.argv[2], time.monotonic() + float(sys.argv[3])
+> res = {"ok": 0, "fail": 0, "slow": 0}
+> lock = threading.Lock()
+> def one(vip, port):
+>     s = socket.socket(); s.setsockopt(socket.SOL_SOCKET, socket.SO_REUSEADDR, 1)
+>     s.settimeout(2)
+>     t = time.monotonic()
+>     try:
+>         if port: s.bind(("0.0.0.0", port))
+>         s.connect((vip, 80)); s.sendall(b"x"); s.recv(64)
+>         while s.recv(64): pass
+>         return time.monotonic() - t
+>     except OSError:
+>         return None
+>     finally: s.close()
+> def pairs(port):
+>     while time.monotonic() < stop:
+>         one(v1, port); time.sleep(0.05)
+>         d = one(v2, port)
+>         with lock:
+>             res["fail" if d is None else "slow" if d > 0.5 else "ok"] += 1
+>         time.sleep(0.05)
+> def load():
+>     while time.monotonic() < stop: one(v1, 0)
+> ts = [threading.Thread(target=load) for _ in range(4)]
+> ts += [threading.Thread(target=pairs, args=(p,)) for p in range(45000, 46000)]
+> for t in ts: t.start()
+> for t in ts: t.join()
+> print(f"  VIP2 connections: {res}")
+> ' $V1 $V2 "$SECS"
+> sleep 1
+> kill "${PIDS[-1]}" 2>/dev/null || true
+> [ "$MODE" = force ] && { kill "${PIDS[-2]}" 2>/dev/null || true; }
+> sleep 1
+> # Pair each SYN-ACK with the SYN it acknowledges: its source must be the
+> # VIP that SYN went to.
+> tcpdump -nn -S -r "$DIR/cli.pcap" 2>/dev/null | python3 -c '
+> import re, sys
+> syn, n = {}, {"right": 0, "wrong": 0, "unpaired": 0}
+> for l in sys.stdin:
+>     m = re.search(r"IP 10\.1\.0\.2\.(\d+) > (10\.96\.0\.1[01])\.80: Flags \[S\], seq (\d+)", l)
+>     if m:
+>         syn[(m.group(1), int(m.group(3)))] = m.group(2); continue
+>     m = re.search(r"IP (10\.96\.0\.1[01])\.80 > 10\.1\.0\.2\.(\d+): Flags \[S\.\], seq \d+, ack (\d+)", l)
+>     if m:
+>         d = syn.get((m.group(2), (int(m.group(3)) - 1) % 2**32))
+>         n["unpaired" if d is None else "right" if d == m.group(1) else "wrong"] += 1
+>         if d and d != m.group(1) and n["wrong"] <= 3: print("   ", l.strip()[:110], "| SYN went to", d)
+> print(f"  SYN-ACKs: {n}")
+> '
+> echo "  max conn entries: $(lb ipvsadm -Lnc | wc -l)"
+> ---8<--- end of repro.sh ---8<---
+> 
+> Either a separate flag set on older entries with the same out-direction
+> key when hashing a NAT connection (not IP_VS_CONN_F_REUSED, since A
+> must still match client packets and be synced), or adding moved entries
+> at the tail of the new bucket instead of the head, might avoid this
+> (untested). With [1], in-direction lookups no longer depend on the
+> order.
+
+	If we add new flag REUSED_OUT just to let client's packets
+to reach the real server, the acks from real server still will be
+dropped. If we tracked the SEQs we can probably determine the
+right connection from the packet from real server but what happens
+if they are many... The chance for error increases.
+
+	So, in the following patch I decided to drop the new
+packets, if both ends from the old connection send FIN and we
+enter sTW, the traffic will be allowed for the new connection.
+The drawback is that we drop any retransmissions on packet loss
+once the old connection is marked as reused.
+
+> Xing Feng, Peng Zhang (Cc'd) and I found this with the same runtime
+> checker against kube-proxy in IPVS mode, where two Services selecting
+> the same pods share real servers.
+> 
+> [1] https://lore.kernel.org/netfilter-devel/20261125190940.118112-1-ja@ssi.bg/
+> 
+> Thanks,
+> Zhenrong (Daniel) Gu
+
+	In fact, I found this patch in the 2018 archives, it was
+forgotten during discussions. It always dropped the new packets,
+now I added check for the finished state. This is not tested yet.
+
+[PATCH nf] ipvs: drop duplicate NAT connections
+
+Zhenrong (Daniel) Gu, Xing Feng and Peng Zhang report for
+a problem on NAT collision while testing a passive runtime
+checker for L4 load balancers against kube-proxy in IPVS mode.
+
+Setups with one or many virtual IPs using IPVS NAT rules to
+redirect to same real server IP/port are prone to be attacked
+with traffic that causes long hash table chains because such
+connections according to the real server have same addresses
+and ports (duplicates) and are hashed in same bucket.
+
+Additionally, with the introduction of the resizable connection
+hash table which started to reverse the order of connections
+each time the table is resized, we can see outdated duplicate
+connection to be hit for packets from real server which are
+part of a new connection. As result, the client can see packets
+coming from the wrong (old) virtual IP.
+
+Fix it by adding collision check when creating NAT connections.
+The collision is resolved based on the conn_reuse_mode sysctl
+var: if old connection from CADDR:CPORT to any virtual IP is
+finished (both sides closed it and we are in sTW/sCL), it can
+be marked as reused.
+
+If the old connection is not finished, we drop the new traffic.
+Collisions can be avoided if administrators use unique RIP/RPORT
+for every used VIP/VPORT.
+
+This change depends on the commit that marks reused connections:
+"ipvs: fix connection reuse with the resizable hash tables".
+
+Reported-by: "Zhenrong (Daniel) Gu" <zrgu@stu.xjtu.edu.cn>
+Reported-by: Xing Feng <xingfeng@stu.xjtu.edu.cn>
+Reported-by: Peng Zhang <p-zhang@xjtu.edu.cn>
+Link: https://lore.kernel.org/all/aw0a1va6B42zeaKL@fxxowodeMacBook-Pro.local/
+Fixes: 2fa7cc9c7025 ("ipvs: switch to per-net connection table")
+Signed-off-by: Julian Anastasov <ja@ssi.bg>
+---
+ net/netfilter/ipvs/ip_vs_core.c | 60 +++++++++++++++++++++++++++++++++
+ 1 file changed, 60 insertions(+)
+
+diff --git a/net/netfilter/ipvs/ip_vs_core.c b/net/netfilter/ipvs/ip_vs_core.c
+index 5354ecfe2607..ef9c4008d7bd 100644
+--- a/net/netfilter/ipvs/ip_vs_core.c
++++ b/net/netfilter/ipvs/ip_vs_core.c
+@@ -86,6 +86,9 @@ static atomic_t ipvs_netns_cnt = ATOMIC_INIT(0);
+ #define icmp_id(icmph)          (((icmph)->un).echo.id)
+ #define icmpv6_id(icmph)        (icmph->icmp6_dataun.u_echo.identifier)
+ 
++static bool ip_vs_conn_out_collision(struct netns_ipvs *ipvs,
++				     const struct ip_vs_conn_param *p);
++
+ const char *ip_vs_proto_name(unsigned int proto)
+ {
+ 	static char buf[20];
+@@ -568,6 +571,19 @@ ip_vs_sched_persist(struct ip_vs_service *svc,
+ 		 && iph->protocol == IPPROTO_UDP) ?
+ 		IP_VS_CONN_F_ONE_PACKET : 0;
+ 
++	/* Avoid many duplicate connections from client to same server */
++	if (IP_VS_DFWD_METHOD(dest) == IP_VS_CONN_F_MASQ &&
++	    !(flags & IP_VS_CONN_F_ONE_PACKET)) {
++		ip_vs_conn_fill_param(svc->ipvs, svc->af, iph->protocol,
++				&dest->addr, dport, src_addr, src_port,
++				&param);
++		if (ip_vs_conn_out_collision(svc->ipvs, &param)) {
++			ip_vs_conn_put(ct);
++			*ignored = -1;
++			return NULL;
++		}
++	}
++
+ 	/*
+ 	 *    Create a new connection according to the template
+ 	 */
+@@ -715,6 +731,20 @@ ip_vs_schedule(struct ip_vs_service *svc, struct sk_buff *skb,
+ 		 && iph->protocol == IPPROTO_UDP) ?
+ 		IP_VS_CONN_F_ONE_PACKET : 0;
+ 
++	/* Avoid many duplicate connections from client to same server */
++	if (IP_VS_DFWD_METHOD(dest) == IP_VS_CONN_F_MASQ &&
++	    !(flags & IP_VS_CONN_F_ONE_PACKET)) {
++		struct ip_vs_conn_param p;
++
++		ip_vs_conn_fill_param(svc->ipvs, svc->af, iph->protocol,
++				&dest->addr, dest->port ? dest->port : vport,
++				caddr, cport, &p);
++		if (ip_vs_conn_out_collision(svc->ipvs, &p)) {
++			*ignored = -1;
++			return NULL;
++		}
++	}
++
+ 	/*
+ 	 *    Create a connection entry.
+ 	 */
+@@ -1299,6 +1329,36 @@ static inline bool is_new_conn_expected(const struct ip_vs_conn *cp,
+ 	}
+ }
+ 
++/* Avoid large hash chains in conn_tab: check for in->out collision.
++ * Called for pkts coming from INside-to-OUTside.
++ *   p->caddr, p->cport: pkt source address (inside host)
++ *   p->vaddr, p->vport: pkt dest address (foreign host)
++ */
++static bool ip_vs_conn_out_collision(struct netns_ipvs *ipvs,
++				     const struct ip_vs_conn_param *p)
++{
++	struct ip_vs_conn *cp = ip_vs_conn_out_get(p);
++	bool ret = false;
++
++	if (cp) {
++		IP_VS_DBG_BUF(9, "lookup/out %s %s:%d->%s:%d collision\n",
++			      ip_vs_proto_name(p->protocol),
++			      IP_VS_DBG_ADDR(p->af, p->caddr), ntohs(p->cport),
++			      IP_VS_DBG_ADDR(p->af, p->vaddr), ntohs(p->vport));
++		if (is_new_conn_expected(cp, sysctl_conn_reuse_mode(ipvs))) {
++			ip_vs_conn_mark_reused(cp);
++			if (!atomic_read(&cp->n_control))
++				ip_vs_conn_expire_now(cp);
++		} else {
++			/* Avoid new connection while another is active */
++			ret = true;
++		}
++		__ip_vs_conn_put(cp);
++	}
++
++	return ret;
++}
++
+ /* Generic function to create new connections for outgoing RS packets
+  *
+  * Pre-requisites for successful connection creation:
+
+Prerequisite-Message-Id: <20261103165746.39516-1-axel.mierczuk@1password.com>
+Prerequisite-Message-Id: <20261125190940.118112-1-ja@ssi.bg>
+-- 
+2.56.1
 
 
-Thanks Wei and Artem. This works w/ qemu as well. Please send proper fix.
+Regards
 
-
--Vasant
+--
+Julian Anastasov <ja@ssi.bg>
 
