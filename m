@@ -1,57 +1,68 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=79.135.106.104
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=198.175.65.19
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796094559;
-	b=IlTapdtp8gGzki8BpBwUz2BzVQ4tzcc85REz2oZD3ZXOErGAhdlZTQFJsTiZtsn99llT
-	 MxXWe8G6VipaCnGcK6mp8fDlefLxsRprgTuOVr6EM7rIy4v51MEbqsatXdhuUxxTme7Pl
-	 4G54e5UHUsgl1BBtLLEFi9ryQwR9J6F9ZwpDQ+XXWSmytDIvNYPCSE1HsnNVDdcxWuwNJ
-	 OpCQ6KlgvxDLq24aQ3opN1Y9FyrjWp0cdNyL+exiAq/agAy1w6Jq2dWtkEIVc7cEwIE4s
-	 MO2+O9v7Bii4btZZV1Eof0IAPy/vV8gh6oFp6UOl+8HNGj54Dm4TirXhQw9UpK0zrkA==
+	t=1796106520;
+	b=c0ucrNo/Lbbuk4wzQ0enXwm4JxGUrzsYGbpAbH7ecYS+ve1+kXnCTSk4k8+XrCWUUwjY
+	 mzTpfyz1rsO8ga9VVQxqd6l/GKJMLsc3MwC+vwc4FKKJnC/Aghek1305Ft19hRZYTGw/k
+	 2PWWvVpGW1DKPxNjDfsWG+ajI/MdouEhWNoF+gDKs9ewgPeSo7+bVIQCsXt2qyKCnvIhd
+	 ogwNFZh6qWjv4NfBrF5hWfCZVdBiGlJDPY/MvxSI9rujEx19wKgoWgJ3USSn54fbMsQQ9
+	 UFx6xnA3brLGAirasmdmDJ+en2L87AkJ36I+yNFvJ/2XDoODubig+k7rB45OhgkCe0A==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796094559;
-	h=DMARC-Filter:DKIM-Signature:Date:To:From:Cc:Subject:Message-ID:
-	 Feedback-ID:X-Pm-Message-ID:MIME-Version:Content-Type:
-	 Content-Transfer-Encoding;
-	bh=PGw4AhjBQ0wJ4WjcggVgmN4YmzU7j4CFvlUXNwkEbjs=;
-	b=z6Et0OmBRIg0761s89p0NyWpV7ipBS6GnliUcIGsK19kxfnEv9zu2T8NXIMphJ+ZN9dZ
-	 Ls2+0/vqvfs0gUlEe7/8OjbcfVpA5K8U82+V5kJfYJsXceFgY//sw9jeoQycI3XF1pNSX
-	 06d7MAD/+LTTiXj3JVH+cb145VbW+611pgHCazjD0lVmR01qrP6J4V6l3HS3dsmB3kKo4
-	 ypoJsZbcyBnQJCHXO/aJVizLay/JIVxl81cjxEUlCu6pII4xB8U12ED5VMzQroj6HvnaB
-	 WP9lK+Q7P/SI7RXAfvEtdeRHyAi0/0LCMvXn2GV3KbvceW9f7qThg1eFHZrcWV3xyzw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796106520;
+	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
+	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
+	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Message-ID:Date:
+	 MIME-Version:User-Agent:Subject:To:Cc:References:Content-Language:
+	 From:In-Reply-To:Content-Type:Content-Transfer-Encoding;
+	bh=GJfOLVO+DgOhNKwxNYFq9pDw3nUOSJmj2E+GMndQa4A=;
+	b=yeJVq3YdzMjErKXelXHXgQJLBg6YhMfhPpusPMnX86c19fnMT7P3I3Il3X0SU3QW0gIH
+	 UOvGV/HiSYCVuL+JRcTLHLFezrzsIhtobAdspFvCT3u/M47Xj2bUw3opM3Vyvx/nHMt7z
+	 z/yrBj9ufHvO1H0kiYvH64Ec+1WVa1vpL1aCDft+zOFzqkjKjeJx8Ivts3nKqif5HVF5k
+	 LCph8eG5i226Bep5gyPPblXTHIKiDFQHluMPqJLRLQZ2kmEfhoDawGjSYQhsF9GMwS11k
+	 xcgwoMDwtQ3fSRIaKCrOpVg6BuVTlLOJeHzK4tQW4LQEH1CWIPenFt209kGKiQe0LzA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=protonmail.com;
-	spf=pass smtp.mailfrom=protonmail.com;
-	dkim=pass header.d=protonmail.com header.i=@protonmail.com header.a=rsa-sha256 header.s=protonmail3 header.b=ft2OdlSA;
-	arc=none smtp.remote-ip=79.135.106.104
-Received: from mail-106104.protonmail.ch (mail-106104.protonmail.ch [79.135.106.104])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dmarc=pass header.from=linux.intel.com;
+	spf=pass smtp.mailfrom=linux.intel.com;
+	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=c8zXuZ9w;
+	arc=none smtp.remote-ip=198.175.65.19
+Received: from mgamail.intel.com (mgamail.intel.com [198.175.65.19])
+	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4502B606A320
-	for <regressions@lists.linux.dev>; Tue,  1 Dec 2026 03:09:19 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 4502B606A320
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=protonmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=protonmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A07DA606A31A;
+	Tue,  1 Dec 2026 06:28:39 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A07DA606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.intel.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.intel.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=protonmail.com header.i=@protonmail.com header.a=rsa-sha256 header.s=protonmail3 header.b=ft2OdlSA
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=protonmail.com;
-	s=protonmail3; t=1796094555; x=1796353755;
-	bh=PGw4AhjBQ0wJ4WjcggVgmN4YmzU7j4CFvlUXNwkEbjs=;
-	h=Date:To:From:Cc:Subject:Message-ID:Feedback-ID:From:To:Cc:Date:
-	 Subject:Reply-To:Feedback-ID:Message-ID:BIMI-Selector;
-	b=ft2OdlSAuEJ0A+1QU3pKg1voFH1fpq40HdDi1PEsaBHLDAHn00gohhoxYy2VEgok9
-	 zklrAR9orU6em3cHsnvUhmt3fkFF0Lgf3+P+aAuS1BXhMNOR1xWmscevr5N3JMXZRa
-	 XWcb6mPhqbnQkZs+wGeL4tncDEGC7oMw7yRBPWSg1lvVaaC91S/zCgqGp5mQCoze88
-	 spA1zLZRo2/3aUit7rDoeCr//Jvr8wOUzNXCvUOnAv18L9yiRwm28UdGzSS9JOWgyx
-	 iyQOMLNG9idUKoCWlyrLVgGSzYSCM/SuHO3Y/JGmKm0zbJZL+4naAXAUzpwvBKIE/0
-	 h8VoqYHKIoinw==
-Date: Tue, 01 Dec 2026 03:09:09 +0000
-To: "linux-wireless@vger.kernel.org" <linux-wireless@vger.kernel.org>
-From: Cristian <cristianpacheco@protonmail.com>
-Cc: "linux-mediatek@lists.infradead.org" <linux-mediatek@lists.infradead.org>, "linux-firmware@kernel.org" <linux-firmware@kernel.org>, "regressions@lists.linux.dev" <regressions@lists.linux.dev>, "nbd@nbd.name" <nbd@nbd.name>, "lorenzo@kernel.org" <lorenzo@kernel.org>, "ryder.lee@mediatek.com" <ryder.lee@mediatek.com>, "shayne.chen@mediatek.com" <shayne.chen@mediatek.com>, "sean.wang@mediatek.com" <sean.wang@mediatek.com>, "cristianpacheco@fastmail.com" <cristianpacheco@fastmail.com>
-Subject: [REGRESSION] mt7925e: TX broken on 6 GHz (no DHCP) with linux-firmware 20261124 on 7.3.x; fine on 6.18 LTS
-Message-ID: <hH7Nnr6W9EhCwq2SF8HddxIKbaTLK4eC9IaTwiKyOGg6QZ9PPPNgQNJw2HVjwHgePGwsG8WLU86CW0XdP-j1aO6-T7jbtNk9Ge5mktmNxsI=@protonmail.com>
-Feedback-ID: 5024784:user:proton
-X-Pm-Message-ID: 89675ccd3519bd02551993d813a14fafb6c5b92b
+	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=c8zXuZ9w
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
+  t=1796106520; x=1827642520;
+  h=message-id:date:mime-version:subject:to:cc:references:
+   from:in-reply-to:content-transfer-encoding;
+  bh=GJfOLVO+DgOhNKwxNYFq9pDw3nUOSJmj2E+GMndQa4A=;
+  b=c8zXuZ9wnhpoLI5i/19lW3KzRj5v4jL1XOEGUucgAN/UxZZ4emvZ6YL4
+   htiyMtbnirFd6YS6gGwsnXv2v184pNhAo6vCWNe04e+e8Yn54TXqEicep
+   vLxtvL8lT2N0fxzIhN4mpBkXUx9qe/pPnhWVclPCxfeidRiZNLfIUVclm
+   DTh+096QeLEoc50rvMXPFAQeUefymZPI+II3uDUkCp0A2hv9Svx6EGE0u
+   p+w8S1T1z1nbQJtslSdaegGw6Re2LbLwPmGQSeDf+J/F+r5md7/aQD+az
+   F0DhxzC5ffsZgDZ06EfXGZGDFYaYV10UdDoFInbRV8ZhK9DPuCYi9Mhfg
+   A==;
+X-CSE-ConnectionGUID: GBEvpZ3bTvaTg1VvDzQSFQ==
+X-CSE-MsgGUID: mnsXjOBES2CAy+mrcwmFZA==
+X-IronPort-AV: E=McAfee;i="6800,10657,11982"; a="5034319"
+X-IronPort-AV: E=Sophos;i="6.27,244,1787036400"; 
+   d="scan'208";a="5034319"
+Received: from fmviesa012.fm.intel.com ([10.60.135.152])
+  by orvoesa111.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 30 Nov 2026 22:28:39 -0800
+X-CSE-ConnectionGUID: obRTGsrFSAqw2LJq6HNtDA==
+X-CSE-MsgGUID: FsN0UU9ZQr2Ii456QCNv1g==
+X-ExtLoop1: 1
+X-IronPort-AV: E=Sophos;i="6.27,244,1787036400"; 
+   d="scan'208";a="14796039"
+Received: from blu2-desk.sh.intel.com (HELO [10.239.156.26]) ([10.239.156.26])
+  by smtpauth.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 30 Nov 2026 22:28:35 -0800
+Message-ID: <7e6c65cd-e6d9-4095-b828-baff9da73200@linux.intel.com>
+Date: Tue, 1 Dec 2026 14:28:33 +0800
 X-Mailing-List: regressions@lists.linux.dev
 List-Id: <regressions.lists.linux.dev>
 List-Post: <mailto:regressions@lists.linux.dev>
@@ -61,88 +72,39 @@ List-Unsubscribe: <mailto:regressions+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:regressions+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+User-Agent: Mozilla Thunderbird
+Subject: Re: [REGRESSION] DMAR fault by Intel H97 SATA controller since
+ "block: Increase BLK_DEF_MAX_SECTORS_CAP" (6.17-rc1)
+To: Laurence Oberman <loberman@redhat.com>,
+ Tobias Laas <tobias.laas@posteo.de>,
+ Thorsten Leemhuis <regressions@leemhuis.info>
+Cc: Niklas Cassel <cassel@kernel.org>, Damien Le Moal <dlemoal@kernel.org>,
+ Jens Axboe <axboe@kernel.dk>, regressions@lists.linux.dev,
+ linux-block@vger.kernel.org, linux-ide@vger.kernel.org,
+ iommu@lists.linux.dev, linux-kernel@vger.kernel.org,
+ David Woodhouse <dwmw2@infradead.org>, Joerg Roedel <joro@8bytes.org>,
+ Will Deacon <will@kernel.org>
+References: <5ad27a97aafbc08a8702d5b90d09cd59@posteo.de>
+ <awSs5Cw3hFkf4O4T@ryzen>
+ <7eb28c6334a655eb5bfbf3035cf1f1ff1041bb3e.camel@redhat.com>
+ <ea064dc05dbf146814f1495adad4d39e@posteo.de>
+ <8bb1bdab536b9f727b00e6b6d2246f44d5ff8567.camel@redhat.com>
+Content-Language: en-US
+From: Baolu Lu <baolu.lu@linux.intel.com>
+In-Reply-To: <8bb1bdab536b9f727b00e6b6d2246f44d5ff8567.camel@redhat.com>
+Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Transfer-Encoding: 7bit
 
-Hi,
+On 11/25/26 20:45, Laurence Oberman wrote:
+> Lu, is there a known Haswell erratum here? If so, a platform quirk
+> that disables superpages (or restores the common-denominator rule)
 
-After updating linux-firmware (MediaTek) from 20261019 to 20261124, my
-MT7925 can no longer transmit reliably: on 6 GHz it associates and
-completes the 4-way handshake but never gets an IP (almost every TX frame
-is retried/fails), and on 5 GHz TX rate collapses to MCS0/1 NSS1 with
-heavy retries. Downgrading only the firmware fixes it on the same
-kernels. The same new firmware works fine with the 6.18 LTS driver.
+No, I haven't seen any erratum on this. A quirk for the affected
+platforms seems to be a right approach.
 
-Hardware / software
--------------------
-  Laptop:    Lenovo ThinkPad T16 Gen 4 (21QQCTO1WW), BIOS R2XET35W (1.15)
-  Device:    c2:00.0 MEDIATEK Corp. MT7925 802.11be 160MHz 2x2 PCIe
-             [Filogic 360] [14c3:7925], subsystem Lenovo [17aa:e025]
-  Driver:    mt7925e
-  Distro:    Arch Linux
-  Userspace: NetworkManager 1.58.1, wpa_supplicant 2.12
-  Regdomain: MX (6 GHz LPI, 12 dBm)
-  AP:        Ubiquiti U7 Pro, fw 8.8.14, 6 GHz 160 MHz (ch 37 and ch 85),
-             WPA3-SAE, MLO off, 802.11r off. Other 6 GHz clients
-             (WiFi 6E and WiFi 7) work fine on the same APs.
-
-Firmware versions (as reported by the driver)
----------------------------------------------
-  linux-firmware 20261019 (good):
-    HW/SW Version: 0x8a108a10, Build Time: 20260813113015a
-    WM Firmware Version: ____000000, Build Time: 20260813113118
-  linux-firmware 20261124 (bad):
-    HW/SW Version: 0x8a108a10, Build Time: 20261016232915a
-    WM Firmware Version: ____000000, Build Time: 20261016233029
-
-  Files: mediatek/mt7925/WIFI_MT7925_PATCH_MCU_1_1_hdr.bin,
-         mediatek/mt7925/WIFI_RAM_CODE_MT7925_1_1.bin
-
-Test matrix (6 GHz, same AP, same location, signal -44 dBm)
------------------------------------------------------------
-  kernel           firmware   result
-  7.3.5-arch1-1    20261019   OK
-  7.3.5-arch1-1    20261124   BROKEN
-  7.3.6-arch1-2    20261019   OK
-  7.3.6-arch1-2    20261124   BROKEN
-  6.18.65 (LTS)    20261124   OK
-
-Broken case (7.3.6 + fw 20261124), 6 GHz, 6375 MHz, 160 MHz:
-  signal: -44 dBm
-  tx packets: 21   tx retries: 210   tx failed: 15
-  tx bitrate: 6.0 MBit/s   rx bitrate: 6.0 MBit/s
-  NetworkManager stuck in "getting IP configuration".
-  Packet capture on wlan0: DHCP Discover/Request frames are sent,
-  zero DHCP replies and zero incoming ARP. (Same numbers on 7.3.5.)
-
-Broken case, 5 GHz (control, 5785 MHz):
-  Association and DHCP succeed, but TX is degraded:
-  7.3.6: tx bitrate 17.2 MBit/s 40MHz EHT-MCS 0 EHT-NSS 1,
-         rx bitrate 1080.6 MBit/s 80MHz EHT-MCS 10 EHT-NSS 2,
-         tx packets 53 / tx retries 305 / tx failed 7
-  7.3.5: tx bitrate 34.4 MBit/s 40MHz EHT-MCS 1 EHT-NSS 1,
-         tx packets 45 / tx retries 247 / tx failed 4, RTT up to ~1 s
-
-Good case (7.3.6 + fw 20261019), 6 GHz, 6135 MHz, 160 MHz:
-  tx/rx bitrate: 2401.9 MBit/s 160MHz EHT-MCS 11 EHT-NSS 2
-  tx failed: 0, ping to gateway 0% loss, ~3 ms
-Good case (7.3.5 + fw 20261019), 6 GHz, 6375 MHz:
-  tx bitrate: 2882.3 MBit/s 160MHz EHT-MCS 13 EHT-NSS 2
-  tx packets 45 / tx retries 29 / tx failed 0
-Good case (6.18.65 LTS + fw 20261124), 6 GHz, 6375 MHz:
-  tx bitrate: 2882 MBit/s EHT-MCS 13, tx packets 25 / tx retries 2
-
-Since the receive side works and only TX is affected, and since the
-6.18 driver copes with the new firmware while the 7.3.x driver does not,
-this looks like an incompatibility between the 20261124 firmware and the
-mt7925 driver in recent mainline (possibly TX power / rate control,
-given that 6 GHz LPI at 12 dBm fails completely while 5 GHz degrades).
-
-Full logs (iw link, station dump, kernel firmware lines) and the DHCP
-packet captures are available on request.
-
-#regzbot introduced: linux-firmware 20261019..20261124
+> when the igfx DRHD lacks superpage support seems like the right fix,
+> along the lines of the earlier Geminilake igfx superpage quirk,
+> rather than limiting max_sectors in libata.
 
 Thanks,
-Cristian Pacheco
-
+baolu
