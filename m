@@ -1,62 +1,115 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=57.103.78.231
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=195.135.223.130
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796119860;
-	b=z0ZggIPC2+hkm1hfi6le3oSQK/EGNV/hSF8dUBns2HOmRL1HPhPJGPXajvko/POJj6J5
-	 5ABA1qbnCDdh5aHj905+dJUt6XTjLY5e8kynzTEQPfK4DVn41QVMHQmOJRMtpRyb76SiN
-	 i3oxDbBxDfYT26WdTOHbkGjTLs7+FKigHg72B6AWmrTW9StKxxr/J/+f2MEn9446Q1ARo
-	 ChnanrQDStyBAYBrUzQ12pu6K6L7M79dGwT27mYv7pAs2WYIuI3flCQgkE7b3U0s1Irwb
-	 JfBQWksU5AZ/Q5894FIrlIUmeJJIUW4C9t2AUK0RKbtZFkB3Usw/+qz5VGjjyXLzyNQ==
+	t=1796120664;
+	b=FCanFWc1zXPvS41/YIgeO2k6fFjMvQB/AXtLAfoNz7+TmsehsvRMhF4J8mt/sbc07pXi
+	 ZbiNn/PNuZkWrNkpuP3gp+DDQHrJRT2HZ545FXoXIqTgjNvJWOZI1hYhAjiW9oRQFNL2Z
+	 E4kxbpyS9AC2dhGm2iAC5FgGRYVdWRqjgwMe+atUMhRGj92+9cDgAQXL4tG+Z+ZTm3W+v
+	 kILYi1F3ISTtU5ZI2GZyoCweUsmqFNgyWqbO7dn6HEgWiMX0NBnnC7M6Yw2X93QLq0Bgg
+	 QOXRJTdM1GUYKroQIK0jfzAkp/5+I6fDc6Jk6nnYZ/ehMIUgNEoZ2FBDy6Y9A1QbySQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796119860;
-	h=DMARC-Filter:Received:X-ICL-RepId:Dkim-Signature:Received:From:To:Cc:
-	 Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
-	 Content-Transfer-Encoding:X-Authority-Info-Out:X-Proofpoint-Spam-Info:
-	 X-Proofpoint-GUID:X-Proofpoint-Spam-Details-Enc:
-	 X-Proofpoint-ORIG-GUID:X-JNJ:X-Apple-Category-Label;
-	bh=FwJJdQA95zsKZzsjo29KMaFlCBBRzJU9YFOs+icc2Ns=;
-	b=fpLncrxsy+mM2ABKc5TPMc2ru24WGEvcV1s9DBflZvhCmNSxfN3VvuV8gffQ0Hs2zQ2q
-	 dUCdCF91qi6eoXVE1h9joahVVkwyU7nPl4SN7FwP7JedKx+Q5qHWxsWrA1ElJB5V/s9I7
-	 1yvvAeQE3blJie05M58aGworK7nnDZEEPNsH9e/ODhBgQlab8A3PZhDRflh/CyYS4Crv7
-	 hZ17a93+BtKwV8hikeCLnPFdRq1UqAf6rZn4LP5Wzqdaz9Hbn8CHqMjVr+eqndphYfObt
-	 MGOiPYdIH30zrEbnU5AZhXOOtP98UgCUt1+6LfbvxMhPsGkevSCGGUtpcNJ4ch90RgA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796120664;
+	h=DMARC-Filter:Received:DKIM-Signature:DKIM-Signature:DKIM-Signature:
+	 DKIM-Signature:Received:Received:Date:Message-ID:From:To:Cc:Subject:
+	 In-Reply-To:References:User-Agent:MIME-Version:Content-Type:
+	 X-Spamd-Result:X-Spam-Score:X-Spam-Level:X-Spam-Flag;
+	bh=8ROaWK7mTaBgfhWeM5FrtFlHa+KhbkDdJAVnEXJ92KY=;
+	b=4j3tjePphYBcjYKD4ISwVaJDVLlGd75vdoQZ+JBROl8l4a9eaIC6kGnuairnDQJ3KawW
+	 tsM7oJaY/Bn2n8R41UktokDmKVvOxVLLZKY7GG8os75rvJhliXZJA+Dxnchk/mszALkcv
+	 uzeGYAqnLKnB8eRSihslGPioSEGRwv33HG0t7EVh3pfx85BmnDRRcYgE/AeFt1kdByf7v
+	 EhL1Q4uWozKnVJaB+T9TYna6Ugz064RSK94dHBAXRMUx+kdeiisTLY2oHJJIlSbpgu+Ch
+	 KC77Qk3odUau+zje//ob3JgbieuyHjPnyZOiIxs47fM6O+cuLxVxPFUuGjXX6AMKW4g==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=icloud.com;
-	spf=pass smtp.mailfrom=icloud.com;
-	dkim=pass header.d=icloud.com header.i=@icloud.com header.a=rsa-sha256 header.s=1a1hai header.b=W6sICGHR;
-	arc=none smtp.remote-ip=57.103.78.231
-Received: from outbound.st.icloud.com (st-2004j-snip4-11.eps.apple.com [57.103.78.231])
+	dmarc=pass header.from=suse.de;
+	spf=pass smtp.mailfrom=suse.de;
+	dkim=pass header.d=suse.de header.i=@suse.de header.a=rsa-sha256 header.s=susede2_rsa header.b=UA6msm+Z;
+	dkim=pass header.d=suse.de header.i=@suse.de header.a=ed25519-sha256 header.s=susede2_ed25519 header.b="vA23+/gG";
+	dkim=pass header.d=suse.de header.i=@suse.de header.a=rsa-sha256 header.s=susede2_rsa header.b=UA6msm+Z;
+	dkim=neutral header.d=suse.de header.i=@suse.de header.a=ed25519-sha256 header.s=susede2_ed25519 header.b="vA23+/gG";
+	arc=none smtp.remote-ip=195.135.223.130
+Received: from smtp-out1.suse.de (smtp-out1.suse.de [195.135.223.130])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BE46A606A32C
-	for <regressions@lists.linux.dev>; Tue,  1 Dec 2026 10:10:59 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org BE46A606A32C
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=icloud.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=icloud.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2E664606A330
+	for <regressions@lists.linux.dev>; Tue,  1 Dec 2026 10:24:23 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 2E664606A330
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=suse.de
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=suse.de
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=icloud.com header.i=@icloud.com header.a=rsa-sha256 header.s=1a1hai header.b=W6sICGHR
-Received: from outbound.st.icloud.com (unknown [127.0.0.2])
-	by p00-icloudmta-asmtp-us-east-1a-60-percent-5 (Postfix) with ESMTPS id 3963A18002D7;
-	Tue, 01 Dec 2026 10:10:56 +0000 (UTC)
-X-ICL-RepId: 01a23116-040f-726e-8b31-c8ae36f98fca
-Dkim-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=icloud.com; s=1a1hai; t=1796119858; x=1827655858; bh=FwJJdQA95zsKZzsjo29KMaFlCBBRzJU9YFOs+icc2Ns=; h=From:To:Subject:Date:Message-ID:MIME-Version:x-icloud-hme; b=W6sICGHRsrMhdicYW8hIKDEN+/xbNa+Kt06YACf5zyFz8niiT4kn/9dnAZe7A/J9FHwXW/H7s5XCT6IKQEb0WeDdbpqtklWme7+TMZCTOgD8McyiP9Ysy4ArgQ6WIh0lW0mYEdqdV1u/gvujx7O8s9/xtNxog59gcM5mWxu0EK1K4dv/cRXvuNwGBOp1mjXG9LFhQj56XW28PNXYzequkugtwIo1ULf5ILgA5DcrGl8H1hO6/LVUJTwnB/DmGDn5JGzkChSMvI9dcXVwQqfye2PucHhWYJqoP0YLlOvm7dWnCvT5oZxFsn4u12cc7wapJRwTuk20hDiXDyMlx38yXg==
-Received: from fedora (unknown [17.156.216.30])
-	by p00-icloudmta-asmtp-us-east-1a-60-percent-5 (Postfix) with ESMTPSA id 1BD221800114;
-	Tue, 01 Dec 2026 10:10:52 +0000 (UTC)
-From: "Yuxiang (Kurath) Ji" <kurath0307@icloud.com>
-To: joannelkoong@gmail.com,
-	miklos@szeredi.hu
-Cc: fuse-devel@lists.linux.dev,
+	dkim=pass (1024-bit key) header.d=suse.de header.i=@suse.de header.a=rsa-sha256 header.s=susede2_rsa header.b=UA6msm+Z;
+	dkim=pass header.d=suse.de header.i=@suse.de header.a=ed25519-sha256 header.s=susede2_ed25519 header.b=vA23+/gG;
+	dkim=pass (1024-bit key) header.d=suse.de header.i=@suse.de header.a=rsa-sha256 header.s=susede2_rsa header.b=UA6msm+Z;
+	dkim=neutral header.d=suse.de header.i=@suse.de header.a=ed25519-sha256 header.s=susede2_ed25519 header.b=vA23+/gG
+Received: from imap1.dmz-prg2.suse.org (unknown [10.150.64.97])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature RSA-PSS (4096 bits) server-digest SHA256)
+	(No client certificate requested)
+	by smtp-out1.suse.de (Postfix) with ESMTPS id 626D322304;
+	Tue,  1 Dec 2026 10:24:22 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=suse.de; s=susede2_rsa;
+	t=1796120662; h=from:from:reply-to:date:date:message-id:message-id:to:to:cc:cc:
+	 mime-version:mime-version:content-type:content-type:
+	 in-reply-to:in-reply-to:references:references;
+	bh=8ROaWK7mTaBgfhWeM5FrtFlHa+KhbkDdJAVnEXJ92KY=;
+	b=UA6msm+ZCqMExn27SI/YAjzN+5tSPEEpms6E58UvpKwq99fuC6LGT/PrM7CXw6zKT2o/VF
+	3kZ+YsBJ2Ff0WLv6VrbPnWWnlCAmtP2AXZxXV8X7i3AAXtoznNS7bOLHG0GyS6FHslw0xi
+	gZg4Tm4KfQa9U4qFhZKSIpcQK4ce8Rc=
+DKIM-Signature: v=1; a=ed25519-sha256; c=relaxed/relaxed; d=suse.de;
+	s=susede2_ed25519; t=1796120662;
+	h=from:from:reply-to:date:date:message-id:message-id:to:to:cc:cc:
+	 mime-version:mime-version:content-type:content-type:
+	 in-reply-to:in-reply-to:references:references;
+	bh=8ROaWK7mTaBgfhWeM5FrtFlHa+KhbkDdJAVnEXJ92KY=;
+	b=vA23+/gGQNWQP51H/ReUKospNyC/PbBOvQLOA/2ADlYTR1jRWji4NH8wIiEoGKmIzj39GT
+	qc/g5ybSV7X8zzBw==
+Authentication-Results: smtp-out1.suse.de;
+	none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=suse.de; s=susede2_rsa;
+	t=1796120662; h=from:from:reply-to:date:date:message-id:message-id:to:to:cc:cc:
+	 mime-version:mime-version:content-type:content-type:
+	 in-reply-to:in-reply-to:references:references;
+	bh=8ROaWK7mTaBgfhWeM5FrtFlHa+KhbkDdJAVnEXJ92KY=;
+	b=UA6msm+ZCqMExn27SI/YAjzN+5tSPEEpms6E58UvpKwq99fuC6LGT/PrM7CXw6zKT2o/VF
+	3kZ+YsBJ2Ff0WLv6VrbPnWWnlCAmtP2AXZxXV8X7i3AAXtoznNS7bOLHG0GyS6FHslw0xi
+	gZg4Tm4KfQa9U4qFhZKSIpcQK4ce8Rc=
+DKIM-Signature: v=1; a=ed25519-sha256; c=relaxed/relaxed; d=suse.de;
+	s=susede2_ed25519; t=1796120662;
+	h=from:from:reply-to:date:date:message-id:message-id:to:to:cc:cc:
+	 mime-version:mime-version:content-type:content-type:
+	 in-reply-to:in-reply-to:references:references;
+	bh=8ROaWK7mTaBgfhWeM5FrtFlHa+KhbkDdJAVnEXJ92KY=;
+	b=vA23+/gGQNWQP51H/ReUKospNyC/PbBOvQLOA/2ADlYTR1jRWji4NH8wIiEoGKmIzj39GT
+	qc/g5ybSV7X8zzBw==
+Received: from imap1.dmz-prg2.suse.org (localhost [127.0.0.1])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature RSA-PSS (4096 bits) server-digest SHA256)
+	(No client certificate requested)
+	by imap1.dmz-prg2.suse.org (Postfix) with ESMTPS id 1F14D134E9;
+	Tue,  1 Dec 2026 10:24:22 +0000 (UTC)
+Received: from dovecot-director2.suse.de ([2a07:de40:b281:106:10:150:64:167])
+	by imap1.dmz-prg2.suse.org with ESMTPSA
+	id wybCOlWgDmtjSgAAD6G6ig
+	(envelope-from <tiwai@suse.de>); Tue, 01 Dec 2026 10:24:22 +0000
+Date: Tue, 01 Dec 2026 11:24:21 +0100
+Message-ID: <87mrqpz4bu.wl-tiwai@suse.de>
+From: Takashi Iwai <tiwai@suse.de>
+To: Flavio Giacchetti <flv.giacchetti@gmail.com>
+Cc: michal.pecio@gmail.com,
+	linux-usb@vger.kernel.org,
+	linux-sound@vger.kernel.org,
 	regressions@lists.linux.dev,
-	linux-kernel@vger.kernel.org,
-	jlayton@kernel.org,
-	"Yuxiang (Kurath) Ji" <kurath0307@icloud.com>
-Subject: [PATCH] fuse: keep a write-back error of the data for fsync and close in setattr
-Date: Tue,  1 Dec 2026 18:10:31 +0800
-Message-ID: <20261201101031.2981145-1-kurath0307@icloud.com>
-X-Mailer: git-send-email 2.56.1
-In-Reply-To: <20261201100323.2958149-1-kurath0307@icloud.com>
-References: <20261201100323.2958149-1-kurath0307@icloud.com>
+	regressions@leemhuis.info,
+	oneukum@suse.com,
+	tiwai@suse.com,
+	perex@perex.cz
+Subject: Re: [REGRESSION] Creative Sound Blaster X3 (041e:3264) fails USB audio probe on Fedora 7.3.4
+In-Reply-To: <CACKiatfenfh_7hOHjuAaY0DptHG2JMjQ0r8Zo6E0bfawFpXXxw@mail.gmail.com>
+References: <CACKiatc1Bj2et4kcXDJiYx28XXxoo6iHPc9nYt3GhTCxUmdnsA@mail.gmail.com>
+	<20261125203211.76029bf0.michal.pecio@gmail.com>
+	<CACKiateKEggvx60zugZt_C1ejcLv55OiL6Hyv=DkF72370FU1Q@mail.gmail.com>
+	<20261128064331.7324a947.michal.pecio@gmail.com>
+	<CACKiatfenfh_7hOHjuAaY0DptHG2JMjQ0r8Zo6E0bfawFpXXxw@mail.gmail.com>
+User-Agent: Wanderlust/2.15.9 (Almost Unreal) Emacs/30.2 Mule/6.0
 X-Mailing-List: regressions@lists.linux.dev
 List-Id: <regressions.lists.linux.dev>
 List-Post: <mailto:regressions@lists.linux.dev>
@@ -65,105 +118,63 @@ List-Subscribe: <mailto:regressions+subscribe@lists.linux.dev>
 List-Unsubscribe: <mailto:regressions+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:regressions+owner@lists.linux.dev>
 Precedence: list
-MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
-X-Authority-Info-Out: v=2.4 cv=AZQkjHXG c=1 sm=1 tr=0 ts=6b0e9d31
- cx=c_apl:c_pps:t_out a=oyWFxbOnq+dmhQrAPgaJYA==:117
- a=oyWFxbOnq+dmhQrAPgaJYA==:17 a=KCK4-79IMmdzQhB2:21 a=pUM-KoujPXoA:10
- a=x7bEGLp0ZPQA:10 a=O1aR1u3RWL4A:10 a=VkNPw1HP01LnGYTKEx00:22
- a=4Xuvw5ty44FKcjjuTMQI:22 a=u51xplLbJFFac7_6oUtg:22 a=v3ZZPjhaAAAA:8
- a=kR2e7WB4fnRnEPv3jr8A:9
-X-Proofpoint-Spam-Info: AW1haW4tMjYxMjAxMDA0MCBTYWx0ZWRfXyJyLy6aFQr4a
- Fzh2nNNRLcXy5o5tC9djBoqxi+GH6Gnef22BodWnmsjt8NU+MqzJM9/C+wj8oNiFqhCiHouQW8+
- H+DK+yLWSzwPogWShvmXZOrnWKeCfpw=
-X-Proofpoint-GUID: ZRY7M3N92_bjeCvMSqOoSt5kGqIrwsiP
-X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjAxMDA0MCBTYWx0ZWRfX9hfefq/Lno6d
- tBws338lFmSL5+PKXWJmzQQG7CXJb5fWEiDu8EFGloaeSXz4+k+pEBqmyzMmlNBWX26JOplr8QT
- 9i1bofDVe56rkB43/P23rF54xFhvLDuUUEji5AZs6FzJc6fD1OVUDC1JAbvk7dtUDsm2PkfVKVP
- s0UDzENXEuP0F8G24N373ePTG7SAzLchCncmGmgL/xuNgy3qCppZxDxr2QFqNYEwuMHbQ/36gs5
- DB64lewPMaT/tmmWZCKqgV8c50IfPZ5C83C2B8gLSocQ/QwXVCYLaJ1b6CGHrSwhoOnXjlKJupt
- hHHIcHq3YaS+QlHqdf0OsGwUD3noi6orUG/lHLVWAUAVbhlNwuHrHfj8ofMVg0=
-X-Proofpoint-ORIG-GUID: ZRY7M3N92_bjeCvMSqOoSt5kGqIrwsiP
-X-JNJ: AAAAAAABc/gNuMzaZzVHj6ckWSxjtJmgNn1VLhwHTPDWuw8+8UORqBppxItnuZXr8KNtAc
- GC0U/5nxxVcZNPOkg2vF3h25FLk44SUY8aRGJN7S32+kc4YBb6g/E0eDkbwJ4aKDUFeM+y
- sM75ukn84ZI5IjZMVgIbibf5ER8EHgM1QjKtpjqoH3pMOQcEc5Ay9eB5ZPwjNLPCrkOk5a
- 8FO3Gxa5HkoxMUE/NZ/jjT++Ra7XMeLH30Pm0zhR18x13Tzt31v1u1LlbcM2kY07kft+Hi
- o5uvWOArawoEgAd3HZ1faFMCxgSwGEw8K8XNqXsu5at1V/uqr9+dGKzxo+0N+hPVXB8j2j
- pj2UeIbKVhKSIKGvErTYBEfOZ41pj+7+POankYt+nSySW6hkMDHhD3Ypo+WULQiMG+9z8l
- oKmlCOf1ta10jYeJn8BwYysWy69OXCOzLSW+weJVwvpp9+QHgJ74gjc9eUD+7MplTAKZoX
- r9bzgxN+dUHrx9pMjDGcExSrPz6kFoJL0lN6hbC3yHLqVDGE2f/lj2Oyk3mzIWSdi/gK8q
- BBNW88BVsdnQD9nSvmLujJj7VU1hetqiOyzEC5ejAWQINudAwkd5cR5UIO/6STD4c/63NQ
- JqAqW06JMWZZDjmJLbKs9D8iFTshX1jNJQZ9xHVqMIqHRMGzdg42tjvhjgflZDf7cqNYKu
- ckiNcipJ5mABk890VqRK2jgquQOHjD8gGujwuVITlZrNpjDy8mT/qs/Ti24ti9MueCeomA
- SxRi7nM4qroa/L39ZEoisKd5j98/GmpL1r/gFionHdwx+pe3LC+BvxizuQPtyPKA0r3FdN
- V0aQxVInbYWb3F3mxya4kXx/2ZYIb8DkyB7Nf6oP0wohcaFB9pp52uS1x5rqL6uB6bvDgj
- FD1JNWOEgqr8doyusTf9BOpJV7fPCZuy7biaW34yxQLsJt4XEBvbnQQQfpGu4Hzj/Zj46I
- 9gWaFZc6c9Xyneq1fCoyR6lpN7/sJm3VCwfhSTIZSY+qnBpFcQuUMUXHZNeLOd3srAp205
- XHmKUvIyDIMN8b+zjwLtKqMphWIMsJoAJSM32cviDnDcblnSFwwbWYcF50IRaWXlXprwi8
- 9twnWfj2hsRwK+jd7kWZo8jTjcJfmYCywcxg4LMOtJucDwzKvBZNUXGpHUNfYDcqY53FcO
- faJ45Bu8B4SV4qlaWPy/fbkofGhejppcESHYdC5TZYiU0w5V7U7KZ5ZRFU8t1AMJfaHK8U
- 5OY9qCgp7JKTCjy+K8rHOKK7aYKjsnuT3tAKHmyyUetqEtOvGeSXFOTgktgBEBm6L/oFxo
- 5yoCpzFX7tc5w=
-X-Apple-Category-Label: MjA0MDYyODMxODY6JGNhdGVnb3J5JF9QZXJzb25hbCw=
+MIME-Version: 1.0 (generated by SEMI-EPG 1.14.7 - "Harue")
+Content-Type: text/plain; charset=US-ASCII
+X-Spamd-Result: default: False [-10.80 / 50.00];
+	SUSE_INTERNAL_BYPASS(-9.00)[];
+	BAYES_HAM(-3.00)[100.00%];
+	SUSPICIOUS_RECIPS(1.50)[];
+	NEURAL_HAM_LONG(-1.00)[-1.000];
+	MID_CONTAINS_FROM(1.00)[];
+	NEURAL_HAM_SHORT(-0.20)[-1.000];
+	MIME_GOOD(-0.10)[text/plain];
+	RCVD_TLS_ALL(0.00)[];
+	ARC_NA(0.00)[];
+	RCVD_VIA_SMTP_AUTH(0.00)[];
+	TAGGED_RCPT(0.00)[];
+	TO_DN_SOME(0.00)[];
+	MIME_TRACE(0.00)[0:+];
+	FREEMAIL_ENVRCPT(0.00)[gmail.com];
+	RCPT_COUNT_SEVEN(0.00)[9];
+	DKIM_SIGNED(0.00)[suse.de:s=susede2_rsa,suse.de:s=susede2_ed25519];
+	FROM_HAS_DN(0.00)[];
+	FREEMAIL_CC(0.00)[gmail.com,vger.kernel.org,lists.linux.dev,leemhuis.info,suse.com,perex.cz];
+	FREEMAIL_TO(0.00)[gmail.com];
+	FROM_EQ_ENVFROM(0.00)[];
+	RCVD_COUNT_TWO(0.00)[2];
+	TO_MATCH_ENVRCPT_ALL(0.00)[];
+	DBL_BLOCKED_OPENRESOLVER(0.00)[imap1.dmz-prg2.suse.org:helo]
+X-Spam-Score: -10.80
+X-Spam-Level: 
+X-Spam-Flag: NO
 
-Before a SETATTR that does not truncate, fuse_do_setattr() writes the
-inode out.  Since commit 0c58a97f919c ("fuse: remove tmp folio for
-writebacks and internal rb tree") the write-back of a page ends only
-when the server has answered, so that write-out returns a failure of
-the data and clears the mapping's error flag, which fuse_flush()
-checks: the call that sets times or mode reports the failure, and the
-close() after it returns 0.  A program that treats a failure to set
-times as cosmetic, such as mv across file systems, then takes its data
-for stored and removes the source.
+On Sat, 28 Nov 2026 13:37:17 +0100,
+Flavio Giacchetti wrote:
+> 
+> Hi Michal,
+> 
+> I checked the historical kernel logs for both questions. The same X3
+> (041e:3264, bcdDevice 10.90) came up at 480 Mb/s with cdc_acm bound to
+> interface 1 on these Fedora kernels:
+> 
+>   7.2.15-200.fc44: 4 boots
+>   7.3.3-200.fc44: 10 boots
+>   7.3.3-300.fc45: 6 boots
+> 
+> I found no disconnect or re-enumeration of the X3 in those boot logs,
+> and no sample-rate or mixer timeouts of the kind seen on 7.3.4. There
+> was one later 7.3.3-300.fc45 boot at 12 Mb/s, which I excluded from the
+> high-speed comparison. I have not yet reproduced the failure on an
+> upstream build or identified the first bad commit.
+> 
+> In the meantime, would you and the ALSA maintainers consider a quirk in
+> snd-usb-audio limited to 041e:3264? The setting I have been using is:
+> 
+>   options snd_usb_audio
+> quirk_flags=041e:3264:skip_clock_selector|skip_iface_setup;
 
-When the write-out fails and the mapping recorded a write-back error,
-leave the error on the mapping and go on with the change, so that
-fsync() and close() report it, as they did before that commit.  NFS
-made the same choice for getattr in commit d19e0183a883 ("NFS: Do not
-report writeback errors in nfs_getattr()").
+If that improves the situation, then why not.
+Could you work on a patch and submit for upstreaming?
 
-Found with a test FUSE file system that fails write-back requests, and
-reproduced with fuse-overlayfs over a full upper directory: since 6.16
-mv across file systems warns about the times, exits 0 and removes the
-source.  Building the commit above and its parent showed the change.
-Assisted by Claude Code.
 
-Tested on v7.4-rc5 in an x86_64 KVM guest with fuse-overlayfs 1.16:
-futimens() and fchmod() return 0 and the close() after them returns
-ENOSPC; mv reports the failed close, exits 1 and keeps its source; and
-the writer's fsync() still returns ENOSPC after a duplicate's close, a
-child's close or a child's exit that follows the attribute call.
-
-Fixes: 0c58a97f919c ("fuse: remove tmp folio for writebacks and internal rb tree")
-Signed-off-by: Yuxiang (Kurath) Ji <kurath0307@icloud.com>
----
- fs/fuse/dir.c | 12 ++++++++++++
- 1 file changed, 12 insertions(+)
-
-diff --git a/fs/fuse/dir.c b/fs/fuse/dir.c
-index a04d93d5f..895cd0e0a 100644
---- a/fs/fuse/dir.c
-+++ b/fs/fuse/dir.c
-@@ -2212,7 +2212,19 @@ int fuse_do_setattr(const struct mnt_idmap *idmap, struct dentry *dentry,
- 	    attr->ia_valid &
- 			(ATTR_MODE | ATTR_UID | ATTR_GID | ATTR_MTIME_SET |
- 			 ATTR_TIMES_SET)) {
-+		errseq_t since = filemap_sample_wb_err(inode->i_mapping);
-+
- 		err = write_inode_now(inode, true);
-+		if (err && filemap_check_wb_err(inode->i_mapping, since)) {
-+			/*
-+			 * The data failed to reach the server. That failure
-+			 * belongs to the file's data, not to this change of its
-+			 * attributes: leave it on the mapping for fsync() and
-+			 * close() to report, and go on with the change.
-+			 */
-+			mapping_set_error(inode->i_mapping, err);
-+			err = 0;
-+		}
- 		if (err)
- 			goto unlock;
- 
--- 
-2.56.1
-
+Takashi
