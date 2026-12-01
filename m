@@ -1,103 +1,85 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.214.174
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.182
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796151101;
-	b=y7ubYgCWVg3c+HWnKuIQhi/w9feZHq7x02FhXHdhPG+jSTidQDJkDb6n8wgVKx+2FpbJ
-	 YDW/l771XzqNQd5xPyTf122yCtg/zk/Dyz+ZELgFtQfLoaBdwXyLOD7MgKHYEHqR5Mt5Z
-	 fF8d7VrVXyf5Znab12UEJi+TRFvC9KFCbCStI6xtv8hbyZHPiDtl8K+5j6ULwvskg6h6/
-	 2K11VJq+7qo4ylbUPnKnUDlmvk7CmX+Xn5f6sFZKqDjV/bvg8JKVl1NBHAiyoTYdVgs6D
-	 06zB4WN0tC3Sy+T0IEuQN6hAXMoYmTFb54O4hBwsy5c5uzgSs3hR3vTOjDSNRHDpMbw==
+	t=1796155145;
+	b=uzoeneg2eE2E4QbFh4GeKdRGD4sM2Pm3SZzaj8rdcqjtjo7SAhp1jrgz59LxTc0Wu14m
+	 M1Decze7lsMxOZ7c8xHXFFDTJiJzGxlHn3n7xKoELyfXvueaesZP4vg4Bph7R05dpASbA
+	 nMlgYnUcz62e62RZ41iVu82LaljCgpRFecTA4Ca3DQqYzK3p+AIiiq1+7THKwplcYRG4H
+	 ZyVAUDpTVfALH0iqaQHRCwjFZEf2+mxoiH1ocgemYHZmKumgDqtSeX8CHWSgFoYLPiTIl
+	 lzDxxLXKj9Up9GSfawSBWmpTIoRfnuqWHNGe+Lv5hGGZjehPjf4dlMqwhMnCGms+e4g==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796151101;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796155145;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 Date:From:To:Cc:Subject:Message-ID:In-Reply-To:References:
-	 MIME-Version:Content-Type:Content-Transfer-Encoding;
-	bh=A0uvOd9HOMz8jd0Yd46AL0QwegyCg5h+j/fs7hNHxt4=;
-	b=pUySLCTPkOBLW+N8SXCC0HdNhoW+0eLuRTAC5UP7lMlTu18vfLvsBg7hxaoFWVjubWDq
-	 Ehw5S7RUm3ee0Q94zWSMpukxcjEelGUbpiBgCFJALExKCT9sUiydsgvnjsKbF2l/oHy23
-	 7dnNn3Gsuef866vKMDucidfBykrFf84xndmD0YjzfKwMHSO104TbQEu5vyyj3PUSEnM9q
-	 st9Q5ySZBMJhH2YgJ8609294lkgGGjWiCxUdMvCx9smswNZ8YkuBS6/CFGs5QD009pEMb
-	 5Z/5amofGzNi9k/qnDOs2GRWldMaxSNq0/C/Wu3IunvfTFIk0Et6/dU13ypZ/eBj/ZA==
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:Content-Type:
+	 MIME-Version:Content-Transfer-Encoding:Subject:From:To:Cc:Reply-To:
+	 Date:Message-ID;
+	bh=zEWPeedBe5y1FlgZfHvcYTqpURWp05lp2BNdE1UHvJg=;
+	b=d0JoGLWPZ7Hj8hL080rzSbt7WyDlODeCdcr+jUnLVV78TDOuRvuJu01jgA2hMeWjBLyl
+	 SKT1JWph3OTEvQnakqzVb9iiZu4vV98cb1XBc1G86+rf2JMq2bFDKOhOgHUq3cyiKsNIa
+	 ku/gE8hXRx+gbk/swrpnJjWkOElPg4asXvmt/0LVafN1Tfkxl9PvqHF/Vi6wbvpYuQuRv
+	 0exISjbfoRmKbWkGmSNdKdyD0d8DwTkBN6tLuCLz0jVjMhYLg4/wWPg4rrvP8NPwf6rAW
+	 Kej2LVYASMf8FsME6mRP/I0VJeCJrniRbwqQg2ZuQFjm9tNEc1FLORtyjgqFr90Cxuw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=liGHXLgU;
-	arc=none smtp.remote-ip=209.85.214.174
-Received: from mail-pl1-f174.google.com (mail-pl1-f174.google.com [209.85.214.174])
+	dmarc=pass header.from=kernelci.org;
+	spf=pass smtp.mailfrom=kernelci.org;
+	dkim=pass header.d=kernelci.org header.i=@kernelci.org header.a=rsa-sha256 header.s=google header.b="Fz0/YEri";
+	arc=none smtp.remote-ip=74.125.82.182
+Received: from mail-dy1-f182.google.com (mail-dy1-f182.google.com [74.125.82.182])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9F13E606A332
-	for <regressions@lists.linux.dev>; Tue,  1 Dec 2026 18:51:40 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 9F13E606A332
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2AC27606A31A
+	for <regressions@lists.linux.dev>; Tue,  1 Dec 2026 19:59:04 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 2AC27606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=kernelci.org
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=kernelci.org
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=liGHXLgU
-Received: by mail-pl1-f174.google.com with SMTP id d9443c01a7336-2f03f3631b2so60379115ad.2
-        for <regressions@lists.linux.dev>; Tue, 01 Dec 2026 10:51:40 -0800 (PST)
+	dkim=pass (2048-bit key, unprotected) header.d=kernelci.org header.i=@kernelci.org header.a=rsa-sha256 header.s=google header.b=Fz0/YEri
+Received: by mail-dy1-f182.google.com with SMTP id 5a478bee46e88-3866a784546so17021954eec.0
+        for <regressions@lists.linux.dev>; Tue, 01 Dec 2026 11:59:04 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796151100; x=1796755900; darn=lists.linux.dev;
-        h=content-transfer-encoding:content-type:mime-version:references
-         :in-reply-to:message-id:subject:cc:to:from:date:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=A0uvOd9HOMz8jd0Yd46AL0QwegyCg5h+j/fs7hNHxt4=;
-        b=liGHXLgU5oacz1k3UASdZxD8KrScD0LRlnTQfcBkTt1P5GCACbBHQ3QIK5MVKYs6dF
-         +M07SbY+4smDyQuDUKievF7OYiH4cN9PF34h2SODVu/O/DQb9ZYA9UKV+MTQoXgybGIw
-         87damqRpOOaet9ytAsvYoWQP0WiCBax11iaU6ANJ4S13BKW3TPHpeCeP6Y+k4t08+GRJ
-         mQ+/gL86njLr8L1Yq18zrnShVNRFmpCHhEhrFMS/PLKNjeOOqB/4RiG8FFhaCcaJVLZV
-         5LLfeIRpfh+YX9YAwhwqMP6Dq0/KtIeB4/1Hjxc66Clc9tVVAkNuIp6C9H4Pbc3SaS/6
-         +Pxw==
+        d=kernelci.org; s=google; t=1796155144; x=1796759944; darn=lists.linux.dev;
+        h=message-id:date:reply-to:cc:to:from:subject
+         :content-transfer-encoding:mime-version:content-type:from:to:cc
+         :subject:date:message-id:reply-to:content-type;
+        bh=zEWPeedBe5y1FlgZfHvcYTqpURWp05lp2BNdE1UHvJg=;
+        b=Fz0/YEriJNU1Qa0HhI7JxgPbf92WRtWq8ADafNlk1DksjJeyai0eifcKckmi/kTYQF
+         6LrrfUAVU0kzcCthQDXtHMvAdwQ8fcQvjibWT0L75FY9U8wCLGGGGzjXvuOoMsnUL0aC
+         BS7fMUhUjhdaY0wF4ApTFI923lLDgEUF5AgOmkeslHqj+TOoPStRk4gwSXRnVvCQxbVn
+         fkN5iOmO05/DUoe8j0fIajMzc8nMjjLdvCjCIBd5fep/u0lKL0xNne+AA1D8VAGzyJv7
+         rWW2YrAdBIW2t9zuHVxe6gygEtkjKwoOxT7RmvOvSXXzofjOp+H6GO/SsQBaB+uiiVwL
+         GDFw==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796151100; x=1796755900;
-        h=content-transfer-encoding:content-type:mime-version:references
-         :in-reply-to:message-id:subject:cc:to:from:date:x-gm-gg
+        d=1e100.net; s=20260707; t=1796155144; x=1796759944;
+        h=message-id:date:reply-to:cc:to:from:subject
+         :content-transfer-encoding:mime-version:content-type:x-gm-gg
          :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=A0uvOd9HOMz8jd0Yd46AL0QwegyCg5h+j/fs7hNHxt4=;
-        b=FyCPrX6XeBFW1eF/XrMUMTpfxP5NnCTwR7peW3f/NBm1zt6Ny48NFZAW+9sDeAvAxg
-         Dwps72dUmhvdGUTDK2WgUlb0c/XvUZvTtOqUBsOnrFAnJ2Oi4cyd2IQcrCrevYy8T+si
-         9fXHY11jsxrsTjqQplUoZNRZcxd/Ic/JeHiJl/f7wSilnCbKxiaWOVreUe7rJs88y5On
-         991SuTXGhI1XQgPR/UVKawBMiSNSFm3C3oX/v1KMlUxgVQtLrjULzODLDxXZ0Ew3ovO6
-         57tm/KJyQ6UHv9mJqv9tUv7fBjROCv30gaIJ431Mf89YzcQhIrLR0xuRoxxufm0vaZM7
-         6Oxg==
-X-Forwarded-Encrypted: i=1; AL+hErEcDAggwdtrp+zr0iu9usINylBmWhjUK/SCmQoL0ddOsN3GHGWYMO/98RJWLQ7jX2JycTcZy96xr4+H9Q==@lists.linux.dev
-X-Gm-Message-State: APuU4Z/6u5NYkZNkd4Gxkb7YxR1oVQV8iDtU5KFNVr6ybqVNcJDvjR8o
-	E2Wq6K8P2iELg6ByOzLLBr3r3AhoVr1DjFK+XQd51+yc3nc4NQg8XFtc
-X-Gm-Gg: AZFdTZdznvYlQOhNyAIoZdYUOmUCpT+nCQH6Tx+HbMc70siYnADMn4zFRWdquuAZZgT
-	04eVSOtK0IEs944R4Ur24DhhTQt7kpRlIVXTQlx/hmABwweebSjg4gfJGySyWWKtQmMRP42Iian
-	5HSfJG/juzp42XFU3gQEZ+NVt/J+CVpg++LPJD6ydf9xICL9Mz1+aJKn+iG9e/ACJGfR322JvxF
-	9ufsZTzeZYsVf48yHyPNhxoExlSnT/T2BbbPxEVCvw72QDQ70qzEh/PANOvnDT7OT8O1eucllq0
-	r5VxDjLWicr7H579V1sDuY4WOnpmKrsEyPbJeKTfYgTGvqdUvwCjmQvjS+UIDlLsDa0kKQofsDI
-	Tzeh7MD9DzDHvBXTSZeyF41zjvyFuxOHMlTepy+MNPqTCgU/9JM8/nUWPyWMAmilED3b7I1iCOv
-	iaN1ujF3qjbx+nS/oBNUZUtZjZxjkhzcqI0+2xGX6GJvP+pB8zE/Umt3LqpXmHBqxkz/hsv8RkA
-	1LcrGc1Ik4JMEP9T4+c/uWh7oqXb8Qi525dueR460+MRLJ/dKLdw/7uLAuSmJW+ZBDFn1S+j+Qk
-	wZiJMe1v40ju5JZVhsg+5sDUenf8YgAK/tshrA==
-X-Received: by 2002:a17:903:1c9:b0:2e2:e0f8:e57c with SMTP id d9443c01a7336-2f114345b77mr150313525ad.70.1796151099646;
-        Tue, 01 Dec 2026 10:51:39 -0800 (PST)
-Received: from foxbook (bfj60.neoplus.adsl.tpnet.pl. [83.28.47.60])
-        by smtp.gmail.com with ESMTPSA id d9443c01a7336-2f03f120282sm185558515ad.59.2026.12.01.10.51.37
-        (version=TLS1_2 cipher=AES128-SHA bits=128/128);
-        Tue, 01 Dec 2026 10:51:39 -0800 (PST)
-Date: Tue, 1 Dec 2026 19:51:39 +0100
-From: Michal Pecio <michal.pecio@gmail.com>
-To: Flavio Giacchetti <flv.giacchetti@gmail.com>
-Cc: tiwai@suse.de, linux-usb@vger.kernel.org, linux-sound@vger.kernel.org,
- regressions@lists.linux.dev, regressions@leemhuis.info, oneukum@suse.com,
- perex@perex.cz
-Subject: Re: [REGRESSION] Creative Sound Blaster X3 (041e:3264) fails USB
- audio probe on Fedora 7.3.4
-Message-ID: <20261201195139.2f68b98f.michal.pecio@gmail.com>
-In-Reply-To: <CACKiatd54XMRgCC0aXZag4XAZUHHvZhFLfbdEob5DyAk-+=JHw@mail.gmail.com>
-References: <CACKiatc1Bj2et4kcXDJiYx28XXxoo6iHPc9nYt3GhTCxUmdnsA@mail.gmail.com>
-	<20261125203211.76029bf0.michal.pecio@gmail.com>
-	<CACKiateKEggvx60zugZt_C1ejcLv55OiL6Hyv=DkF72370FU1Q@mail.gmail.com>
-	<20261128064331.7324a947.michal.pecio@gmail.com>
-	<CACKiatfenfh_7hOHjuAaY0DptHG2JMjQ0r8Zo6E0bfawFpXXxw@mail.gmail.com>
-	<87mrqpz4bu.wl-tiwai@suse.de>
-	<20261201133002.3ca8e13a.michal.pecio@gmail.com>
-	<87fqwhyx2x.wl-tiwai@suse.de>
-	<CACKiatd54XMRgCC0aXZag4XAZUHHvZhFLfbdEob5DyAk-+=JHw@mail.gmail.com>
+        bh=zEWPeedBe5y1FlgZfHvcYTqpURWp05lp2BNdE1UHvJg=;
+        b=WaBbZwB6CIMubDx9iQPBiaxND1sThQiA1YLBo53VrSlUKsW1XfoD3raiCX80RXZZss
+         077VwYJQZWG/sFMGkSTEmQmRB8bCFXymkVvvF0dhRltuxN86oKUOXMLi05lB/kUkj5+6
+         TNhXrPutu5cPKaYU1L+GaLPL3WgrXe0vHyNnvP2fr0pp5hSQ4XPErdBsBdiWQad5gtLH
+         fIhKZlquPD4IBDHKmc8cbIshfUA7xwfRFAH1j8i+NpE3fJXGrEq8yaP1s12lNrplisnd
+         dbiHy6iVt42Q7KWNCMAnu1YoGLSV5R0gk2PO7PWhMcLYxPh0MVJiIDogCk+nIN5slPs+
+         TGOQ==
+X-Gm-Message-State: APuU4Z++ZAue0Z9QGiy0lDIVnLcWaSLAsJpE2P1xqadKv+SLXebR+hWs
+	TARXNm6k9M2IDUkHnGvzzm4+DEkLJn+oOrHgfek56LPWlg1ZCKSmFJl/Hf8oUAfR2vczT/1SIvf
+	moV91
+X-Gm-Gg: AZFdTZeX1JTWQduNDgoIxGqxdgRmjP6kBwtpgQIwR6/2vcMI5zQWq5/1S3WXBhbKo1o
+	obX9bEJYGzYhU9AKr61c8yUtt4o3KvXfi5fslhzGhli7yECP78k5neu+d6hZi3zcze1iASL9M/v
+	hWRv9lnRw4peiJLIi2snTIjN96ptAXzWif76S7XUtZkINUf5ymXiK5PVRjGi5omYup6RFmkKUcq
+	X9SyBMgm0C3I9aAxXT8IeDk+lZ0FV72i1UF3rMYXI/61R2WskhTBrAUpSAmNOGi/Dv0r9C/osrC
+	CuBLoV/IouNZM6e8gVtOqECYM0kTuYgZvMC58C71pBGnjorZt57pnb6qlL7N6QWEsD0z20bG7kc
+	VhJo2I1wyuq+oIMSuLSfqU5t1e7Ou9OhQFrL4jfD9CJbueAn1XLfo9Rqlge8gDKaTDaShe/TanF
+	gKEf3IrSBh24v+J3JY/2NKCAvGb5Vs7TrsCmsU6pCyV648+XA1W15D1qpFJ71q7NiZbziUDV95P
+	6tJN14EG8KWleNPZGvkVdvayJU3IT0WsrOhxITf16FqHaF77RZmib16bBXs9SepaCldArW4wKXO
+	n8FN6lpAq+hT1/sxygdvbfm3+DHaoO5/3yW/2dXVBDY=
+X-Received: by 2002:a05:7300:881a:b0:385:8aea:11bf with SMTP id 5a478bee46e88-3858aea13eamr43133842eec.41.1796155144143;
+        Tue, 01 Dec 2026 11:59:04 -0800 (PST)
+Received: from 52d83ede7c60 ([20.38.40.137])
+        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-38567daaf70sm111332877eec.28.2026.12.01.11.59.03
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Tue, 01 Dec 2026 11:59:03 -0800 (PST)
+Content-Type: text/plain; charset="utf-8"
 X-Mailing-List: regressions@lists.linux.dev
 List-Id: <regressions.lists.linux.dev>
 List-Post: <mailto:regressions@lists.linux.dev>
@@ -107,42 +89,57 @@ List-Unsubscribe: <mailto:regressions+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:regressions+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=US-ASCII
 Content-Transfer-Encoding: 7bit
+Subject: [REGRESSION] mainline/master: (build)Error in
+ /tmp/kci/kernel_build/tests/shell/lib/attr.py.mypy_log (te...
+From: KernelCI bot <bot@kernelci.org>
+To: kernelci-results@groups.io
+Cc: regressions@lists.linux.dev, broonie@kernel.org
+Reply-To: kernelci@lists.linux.dev
+Date: Tue, 01 Dec 2026 19:59:03 -0000
+Message-ID: <179615514331.437299.7293676207604131092@kernelci.org>
 
-On Tue, 1 Dec 2026 18:13:50 +0100, Flavio Giacchetti wrote:
-> Hi Takashi, Michal, Thorsten,
-> 
-> I ran the upstream tests I promised, using the physical X3 in QEMU USB
-> passthrough on the same Intel xHCI host. I tested 7.3.3, 7.3.4 and
-> 7.4-rc5 in the guest. The host was still running Fedora 7.3.6.
-> 
-> The X3 kept the same USB ID (041e:3264) and enumerated at 480 Mb/s,
-> but presented configuration descriptors with two different total
-> lengths. With the 1245-byte descriptor, all three guest kernels
-> registered the card without quirks. With the 893-byte descriptor,
-> enumeration alone succeeded, but stock 7.3.3 and 7.4-rc5 both failed
-> during the ALSA probe. I did not capture a descriptor-matched 893-byte
-> run on 7.3.4 in this tracing series.
+Cc from: regression/mainline.yaml
 
-Could you post 'lsusb -v' for each configuration descriptor?
-Do you see these different descriptors on the host?
+New build issue found on mainline/master:
 
-Would you still see different descriptors on he host or guest, if the
-host is running a known good kernel like Fedora 7.3.3?
+---
+Error in /tmp/kci/kernel_build/tests/shell/lib/attr.py.mypy_log (tests/Build:110) [logspec:kbuild,kbuild.other]
+---
 
-What happens if you run the good kernel in the VM with the whole xHCI
-controller passed through, not one device?
+Log excerpt:
+=====================================================
+make[3]: *** [tests/Build:110: /tmp/kci/kernel_build/tests/shell/lib/attr.py.mypy_log] Error 1
 
-This could possibly be a bug in the host's USB stack, though I have no
-idea how any USB commit from v7.3.3..v7.3.4 could cause it.
+=====================================================
 
-> The host's "Event dma ... not part of TD" warning appeared later,
-> when the device disconnected again under a new USB address.
+When fixing this issue, please attribute this report according to the
+patch submission rules:
 
-That *is* a bug in the host's USB stack, but it shouldn't be a v7.3.4
-regression - more likely it's related to known v7.3 problems. Though
-please post whatever logs you have showing this.
+Reported-by: kernelci.org bot <bot@kernelci.org>
+Link: https://lore.kernel.org/all/179615514331.437299.7293676207604131092@kernelci.org/
 
-Regards,
-Michal
+For complete logs and details about the environment used, see the issue
+on the KernelCI dashboard:
+
+- dashboard: https://d.kernelci.org/i/maestro:170f63cff429b1bef48faca2d4922d74243b0b19
+- giturl: https://git.kernel.org/pub/scm/linux/kernel/git/torvalds/linux.git
+- commit HEAD:  693c2e04e3f1d4c59af236e1211b7b8cb165a790
+
+# Builds where the incident occurred:
+
+## defconfig+lab-setup+perf+perf-arm64 on (arm64):
+- compiler: gcc-14
+- config: None
+- dashboard: https://d.kernelci.org/build/maestro:6b0f0e1a286e1965ecf5d1ae
+
+#regzbot introduced: a30be8b2de97d6430a91246d7d72e36a3696c2fd..693c2e04e3f1d4c59af236e1211b7b8cb165a790
+#regzbot link: https://d.kernelci.org/i/maestro:170f63cff429b1bef48faca2d4922d74243b0b19
+
+#kernelci issue maestro:170f63cff429b1bef48faca2d4922d74243b0b19
+
+--
+This is an experimental report format. Please send feedback in!
+Talk to us at kernelci@lists.linux.dev
+
+Made with love by the KernelCI team - https://kernelci.org
