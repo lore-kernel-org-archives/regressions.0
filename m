@@ -1,94 +1,57 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=52.103.74.83
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796090755;
-	b=IkG/yp40jbsyHcnQO9InVg7wX432JSAYiEfLHnVl1jqWgJJ/yr3u1c37O9O3Gtwlq9pb
-	 JOesAK11bjUvgngkNiw7sb403SRCFPUdlp+h9hl5QLwzI2UvXSwCUofU2sIzRjbsth5ag
-	 SN8NscQTQFoqTJCpz0N0378oy2x8MASHchSJS1ah2LRDjH1jvyKTaolPCvIVTeqtxNqyf
-	 fynHg8k89xdjxFU81VKO3EajANIwujLvCMBTv6kqgcjHL8DTmob0b1C7MOCjIClPOcJtl
-	 qvlb1jczV8dnFhvqrflbFOof85/oWG/8U/FMgUaYF39mirHBppJBCfWpcBhltc/4rHA==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796090755;
-	h=DMARC-Filter:DKIM-Signature:Received:Received:Message-ID:Date:
-	 User-Agent:Subject:To:Cc:References:Content-Language:From:In-Reply-To:
-	 Content-Type:Content-Transfer-Encoding:X-ClientProxiedBy:
-	 X-Microsoft-Original-Message-ID:MIME-Version:
-	 X-MS-Exchange-MessageSentRepresentingType:X-MS-TrafficTypeDiagnostic:
-	 X-MS-PublicTrafficType:client-request-id:request-id:
-	 X-MS-Office365-Filtering-Correlation-Id:X-Microsoft-Antispam:
-	 X-Microsoft-Antispam-Message-Info:
-	 X-MS-Exchange-AntiSpam-MessageData-ChunkCount:
-	 X-MS-Exchange-AntiSpam-MessageData-0:X-OriginatorOrg:
-	 X-MS-Exchange-CrossTenant-Network-Message-Id:
-	 X-MS-Exchange-CrossTenant-AuthSource:X-MS-Exchange-CrossTenant-AuthAs:
-	 X-MS-Exchange-CrossTenant-OriginalArrivalTime:
-	 X-MS-Exchange-CrossTenant-FromEntityHeader:
-	 X-MS-Exchange-CrossTenant-Id:
-	 X-MS-Exchange-CrossTenant-RMS-PersistedConsumerOrg:
-	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
-	bh=n5Jv7R+rA65tjWpae54zhH4Br7I13I5yRWx2yRIWegQ=;
-	b=gvxDJfFFMvDK4m7v860T4vLXi9S2jwb1cm9eK+sawbNm6N4QqW3uTCOsr6wwS1VmYhV4
-	 2p87A0zkjxAjnwQtUwD97653MOkkf+OHUmdxnvyjUqw34uEjdxCJIWI8Oh0FQpZVxiwti
-	 QM0+uSGRkhUdmNI035MNHLtryld5AkwDeVtTM0WVIEjsCYad9vvhuLn7OC0kRXp5Wq2i8
-	 bwNSH3x4exBDmYljO4Zexl3fXGndPrRDNsjNtuwkdIQUfAmdLZygnjY4qXYEvenaXO95L
-	 v+FIb0/p/LuirkQ9MAfSHuboJdYZfFHgNA0/ITEcPvIzHeXxIu02tFxSh6Vvw6uIYuw==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=hotmail.com;
-	spf=pass smtp.mailfrom=hotmail.com;
-	dkim=pass header.d=hotmail.com header.i=@hotmail.com header.a=rsa-sha256 header.s=selector1 header.b=PEUN9T6P;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=52.103.74.83
-Received: from SEYPR02CU001.outbound.protection.outlook.com (mail-koreacentralazolkn19013083.outbound.protection.outlook.com [52.103.74.83])
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=79.135.106.104
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1796094559;
+	b=IlTapdtp8gGzki8BpBwUz2BzVQ4tzcc85REz2oZD3ZXOErGAhdlZTQFJsTiZtsn99llT
+	 MxXWe8G6VipaCnGcK6mp8fDlefLxsRprgTuOVr6EM7rIy4v51MEbqsatXdhuUxxTme7Pl
+	 4G54e5UHUsgl1BBtLLEFi9ryQwR9J6F9ZwpDQ+XXWSmytDIvNYPCSE1HsnNVDdcxWuwNJ
+	 OpCQ6KlgvxDLq24aQ3opN1Y9FyrjWp0cdNyL+exiAq/agAy1w6Jq2dWtkEIVc7cEwIE4s
+	 MO2+O9v7Bii4btZZV1Eof0IAPy/vV8gh6oFp6UOl+8HNGj54Dm4TirXhQw9UpK0zrkA==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796094559;
+	h=DMARC-Filter:DKIM-Signature:Date:To:From:Cc:Subject:Message-ID:
+	 Feedback-ID:X-Pm-Message-ID:MIME-Version:Content-Type:
+	 Content-Transfer-Encoding;
+	bh=PGw4AhjBQ0wJ4WjcggVgmN4YmzU7j4CFvlUXNwkEbjs=;
+	b=z6Et0OmBRIg0761s89p0NyWpV7ipBS6GnliUcIGsK19kxfnEv9zu2T8NXIMphJ+ZN9dZ
+	 Ls2+0/vqvfs0gUlEe7/8OjbcfVpA5K8U82+V5kJfYJsXceFgY//sw9jeoQycI3XF1pNSX
+	 06d7MAD/+LTTiXj3JVH+cb145VbW+611pgHCazjD0lVmR01qrP6J4V6l3HS3dsmB3kKo4
+	 ypoJsZbcyBnQJCHXO/aJVizLay/JIVxl81cjxEUlCu6pII4xB8U12ED5VMzQroj6HvnaB
+	 WP9lK+Q7P/SI7RXAfvEtdeRHyAi0/0LCMvXn2GV3KbvceW9f7qThg1eFHZrcWV3xyzw==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=protonmail.com;
+	spf=pass smtp.mailfrom=protonmail.com;
+	dkim=pass header.d=protonmail.com header.i=@protonmail.com header.a=rsa-sha256 header.s=protonmail3 header.b=ft2OdlSA;
+	arc=none smtp.remote-ip=79.135.106.104
+Received: from mail-106104.protonmail.ch (mail-106104.protonmail.ch [79.135.106.104])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BF015606A31A;
-	Tue,  1 Dec 2026 02:05:54 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org BF015606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=hotmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=hotmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4502B606A320
+	for <regressions@lists.linux.dev>; Tue,  1 Dec 2026 03:09:19 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 4502B606A320
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=protonmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=protonmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=hotmail.com header.i=@hotmail.com header.a=rsa-sha256 header.s=selector1 header.b=PEUN9T6P
-ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=IYxXpHm0t3RR6hT3l4WNANRcdLrYj60HZqRC0hcuhEHzaVW6BQ1sq2K6vpKXRYqqp03gFNI0BapDYplOvdoD4alUm+p8l71DpuwYWiKi6KpSsYJ04cpRm7qtNDej463oozR9OeIo1gj/fc3U8zyAu4kCz35iYVo562PZZxtJGsrQaGciISmMLgqZRb12bJIs+A2uQuMghDq/6iQJZUIj78nFiqhVBr1vSN0KIh55JLiOCXyDp3FfakxDMpWPngr0WITs15NeC9dRvzpgb/mdU2w10J0AWZCiQZ8nMrDoC+x6T7JQ3Fjo69f18FYTiVWQRIvBg68INS/5Wqs3nyestg==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
- s=arcselector10001;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=n5Jv7R+rA65tjWpae54zhH4Br7I13I5yRWx2yRIWegQ=;
- b=rLweCroyLkjc5V8Z56h1NsV/VTUc0GU6bjqUTzCWDFLitsM864PGLI4lIBY7AQtlBgwhf3FzETBbvn7aav69bc8+jrgi9zkh3lSABQBfYBlPvUQTECqmfLMROWRl4taBoFJSbma7Act2cDznwxr/s2Dj/zgfW5bbikrkEwWCJCCLf1MOublliatCaQo2bku/GINBGp8cxIXG/c8cI8IuDkLUfDCDZrhrmK0EOVa1RSKPhRcYAGCZN0F/kFLSFxdDyTuzdN0Eg3EPGfx511h5mvDMlNyQIMMDm75tPKFagABZyF8x/eKcEEkJmWszlwrh/w6EtAm5C70bqXYB6QpOIg==
-ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=none; dmarc=none;
- dkim=none; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=hotmail.com;
- s=selector1;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
- bh=n5Jv7R+rA65tjWpae54zhH4Br7I13I5yRWx2yRIWegQ=;
- b=PEUN9T6PGAcK7ra+jKx8t1PrdPX7OX1FDwrHKoSZTsloECyUZgme0WTMqMDuBZrXAQU5imQ/NEzHQdqqlG8i2ybXMlmskt+wB7cXg8PpoSof5Y645vdqrkK+1U+t+IcdI8K3puYxBv7EQq6Dbtqi9ov5zXPJMEzIhKTMmAb4WskG4akz5zEJv25XGQHsYJdvnBwJ0GwbZZDKoJhPJcZwRWf/gwTPRBydBOXF2hvdw5yPvBu8mFoj5q7oXhDMM1P1NTDASzBU3UZtIGS/18J1p+dqE01AgU0ZPLDy+/egCYyUhaZrpQ7KNTeB9XixbAr+GB7TKCf0BZBVnVADWpCn7w==
-Received: from JH0PR01MB5779.apcprd01.prod.exchangelabs.com
- (2603:1096:990:49::9) by SG2PR01MB4313.apcprd01.prod.exchangelabs.com with
- HTTP via P2P; Tue, 1 Dec 2026 02:05:50 +0000
-Received: from JH0PR01MB5779.apcprd01.prod.exchangelabs.com
- ([fe80::1d17:30a3:e2ff:4f45]) by JH0PR01MB5779.apcprd01.prod.exchangelabs.com
- ([fe80::1d17:30a3:e2ff:4f45%6]) with mapi id 15.21.0662.012; Tue, 1 Dec 2026
- 02:05:47 +0000
-Message-ID:
- <JH0PR01MB5779412F0C7B6D02B65DDD69DC4D2@JH0PR01MB5779.apcprd01.prod.exchangelabs.com>
-Date: Tue, 1 Dec 2026 10:05:42 +0800
-User-Agent: Mozilla Thunderbird
-Subject: Re: [REGRESSION] Commit 16f52863b2ec broke the IOAPIC check in ESXi
- guests
-To: Artem Anisimov <artem.anisimov.255@gmail.com>,
- regressions@lists.linux.dev, "iommu@lists.linux.dev" <iommu@lists.linux.dev>
-Cc: vasant.hegde@amd.com, joerg.roedel@amd.com
-References: <d5646630-9f56-4b29-b0e5-56f5052f9f75@gmail.com>
- <TY0PR01MB57633CCFDFBB06DAB5B9DFB4DC4E2@TY0PR01MB5763.apcprd01.prod.exchangelabs.com>
- <9e670a11-7068-44a8-aaeb-d1b71559a766@gmail.com>
-Content-Language: en-US
-From: Wei Wang <wei.w.wang@hotmail.com>
-In-Reply-To: <9e670a11-7068-44a8-aaeb-d1b71559a766@gmail.com>
-Content-Type: text/plain; charset=UTF-8; format=flowed
-Content-Transfer-Encoding: 8bit
-X-ClientProxiedBy: TP0P295CA0041.TWNP295.PROD.OUTLOOK.COM (2603:1096:910:4::7)
- To JH0PR01MB5779.apcprd01.prod.exchangelabs.com (2603:1096:990:49::9)
-X-Microsoft-Original-Message-ID:
- <516fc81e-254a-452c-adfa-9494255aa3e3@hotmail.com>
+	dkim=pass (2048-bit key) header.d=protonmail.com header.i=@protonmail.com header.a=rsa-sha256 header.s=protonmail3 header.b=ft2OdlSA
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=protonmail.com;
+	s=protonmail3; t=1796094555; x=1796353755;
+	bh=PGw4AhjBQ0wJ4WjcggVgmN4YmzU7j4CFvlUXNwkEbjs=;
+	h=Date:To:From:Cc:Subject:Message-ID:Feedback-ID:From:To:Cc:Date:
+	 Subject:Reply-To:Feedback-ID:Message-ID:BIMI-Selector;
+	b=ft2OdlSAuEJ0A+1QU3pKg1voFH1fpq40HdDi1PEsaBHLDAHn00gohhoxYy2VEgok9
+	 zklrAR9orU6em3cHsnvUhmt3fkFF0Lgf3+P+aAuS1BXhMNOR1xWmscevr5N3JMXZRa
+	 XWcb6mPhqbnQkZs+wGeL4tncDEGC7oMw7yRBPWSg1lvVaaC91S/zCgqGp5mQCoze88
+	 spA1zLZRo2/3aUit7rDoeCr//Jvr8wOUzNXCvUOnAv18L9yiRwm28UdGzSS9JOWgyx
+	 iyQOMLNG9idUKoCWlyrLVgGSzYSCM/SuHO3Y/JGmKm0zbJZL+4naAXAUzpwvBKIE/0
+	 h8VoqYHKIoinw==
+Date: Tue, 01 Dec 2026 03:09:09 +0000
+To: "linux-wireless@vger.kernel.org" <linux-wireless@vger.kernel.org>
+From: Cristian <cristianpacheco@protonmail.com>
+Cc: "linux-mediatek@lists.infradead.org" <linux-mediatek@lists.infradead.org>, "linux-firmware@kernel.org" <linux-firmware@kernel.org>, "regressions@lists.linux.dev" <regressions@lists.linux.dev>, "nbd@nbd.name" <nbd@nbd.name>, "lorenzo@kernel.org" <lorenzo@kernel.org>, "ryder.lee@mediatek.com" <ryder.lee@mediatek.com>, "shayne.chen@mediatek.com" <shayne.chen@mediatek.com>, "sean.wang@mediatek.com" <sean.wang@mediatek.com>, "cristianpacheco@fastmail.com" <cristianpacheco@fastmail.com>
+Subject: [REGRESSION] mt7925e: TX broken on 6 GHz (no DHCP) with linux-firmware 20261124 on 7.3.x; fine on 6.18 LTS
+Message-ID: <hH7Nnr6W9EhCwq2SF8HddxIKbaTLK4eC9IaTwiKyOGg6QZ9PPPNgQNJw2HVjwHgePGwsG8WLU86CW0XdP-j1aO6-T7jbtNk9Ge5mktmNxsI=@protonmail.com>
+Feedback-ID: 5024784:user:proton
+X-Pm-Message-ID: 89675ccd3519bd02551993d813a14fafb6c5b92b
 X-Mailing-List: regressions@lists.linux.dev
 List-Id: <regressions.lists.linux.dev>
 List-Post: <mailto:regressions@lists.linux.dev>
@@ -98,156 +61,88 @@ List-Unsubscribe: <mailto:regressions+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:regressions+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-X-MS-Exchange-MessageSentRepresentingType: 1
-X-MS-TrafficTypeDiagnostic: JH0PR01MB5779:EE_|SG2PR01MB4313:EE_
-X-MS-PublicTrafficType: Email
-client-request-id: b96f596f-ec92-4802-a6cd-9d74221399c7
-request-id: c5d20d24-eede-4ac1-b203-08df4f4f9cc9
-X-MS-Office365-Filtering-Correlation-Id: c5d20d24-eede-4ac1-b203-08df4f4f9cc9
-X-Microsoft-Antispam:
-	BCL:0;ARA:14566002|25010399006|51005399006|19101099003|19110799012|12121999013|8060799015|55001999006|37011999003|15080799012|41001999006|5072599009|23021999003|6090799003|40105399003|440099028|3412199025;
-X-Microsoft-Antispam-Message-Info:
-	=?utf-8?B?NGErdGNSSzU1VzVvdVdvbS8xTFc1bE5Ib0pJQjBxYzYvZHRJWXhLbGJLM20r?=
- =?utf-8?B?aU5FQkZNYWVDUFNVcHUxUTVPVGVMNHZiN3I3OVJKWldnRHVFTHo5cDdpbjJK?=
- =?utf-8?B?SjFMWEQzTDNEMXRPcytHSWd3Q0x2bVhTSjBCYmRteitBOGRzQXNCMUJ4VGFU?=
- =?utf-8?B?aERaQk1reHFLWTdROWlQbUdtMmJKSFV3OUpNQ0JrWE1KZStUYWljb2VEeVcx?=
- =?utf-8?B?WVJZVU9veVR1b1RxTjhSWjM0bmRCWVJhN1FtRksxeDAxUzQ1VlJnMDhXazBZ?=
- =?utf-8?B?cXlERTNoQUh2VlA1NCtkU1lkeFltNE5aRDdKOTloNFpLdW80a2Niby9pMzJt?=
- =?utf-8?B?MERwOTB0cDloS2pnYWVwc3B5dDVwY2YrWkZ6c1NYU0NTTGZTRzhkKzFoQzE4?=
- =?utf-8?B?U0ZXZjlQamdDTkFTOVRzd213RlVKbXFTa25vaTZub2JEVFcxSGkxZjJzMlZD?=
- =?utf-8?B?MXkvNUtTZ2twaGE2SU0rQVZlcFlOOFpPZ0EyU1hadUNRaDN0K3RGTDFPMkdQ?=
- =?utf-8?B?MWxSKzdpcXVzRUxoRlJxT1JJT2g0WlRNMWxaWjAyWFRNeERTL3lTTWU5dHVp?=
- =?utf-8?B?OEVyOXpmWjBrRUtnKzE4TFBobXo3ZWplbXltSGUrY0JaSE9DQkZYUnFtSUdl?=
- =?utf-8?B?ZjNDa0hGSjhiRVVsZmtKUzFDTUw4aWJKbDBFa0F1cVlhMW1xVWZlUTU5MjRK?=
- =?utf-8?B?aEU1STYxSkE1VUFMR0JxdDZtdkJkcTlQVmxqZkcybW1kbkdIZkdncUdTejBV?=
- =?utf-8?B?Y3lJcVc5cG9YUVJLanNOaXlWWWdOaHZQcDZWZHhRc1VEN2lTOWtDVWJHNmIx?=
- =?utf-8?B?R1RyaFBydnhuLzJGRlg1b0JvcStqMnU2Vml0Vk9XVldtZW5tVExHQVZyL0J5?=
- =?utf-8?B?dUZhRkFEdUplN0hLU2EzaFYyY2xWRmhMSG9nTVhwRWN0cmtGb0kyVG4zMjFE?=
- =?utf-8?B?a2tHM1lOa0pER1JxeWVYaHZrMnlOQ3QzaUdhUUdsTmRqamEvMWZudGFWNWJJ?=
- =?utf-8?B?YmFqTzdEc1B5ZlVBby9PK0QrU3BtdDJEWkI2SjlhcEIvZUxGK0pjS2ZRdEEz?=
- =?utf-8?B?N2xhWWt5VUNRd0hzbWpHeTRrVWtaY0VkanBFY01ZQWtad3V1bTY1cUx6WG1v?=
- =?utf-8?B?ZWQ3UkNLRHlDSDVwM0FZc2lpc3BpbEpqN2FzQ1QwVURlcVFUSjh2QWsxazZs?=
- =?utf-8?B?dWFTOG91QXJYRnlEMnVYbmVVK0J0TWVyaFpTQWtRdElQYlRrcjRqMmt1RWgw?=
- =?utf-8?B?bmEwYmVmeHl3SHN3TUtCeXB2M2JyOTdFUDAxR2dWZFl0VWx6Vk1zNU5Da2dm?=
- =?utf-8?B?VlgrclZteGFMSUxMWEJOeENVWERRaGhEdzVIZmFraDlKczMrRU5zcmYrRFFC?=
- =?utf-8?B?YnlGZndMZ3g4UEZMc1lKL2JhNzBQdGROZnpTOG5odmRWc2JTOTcwRE5nY1Ba?=
- =?utf-8?B?WjhuanRMV1lGZ21TRGhySzRYMVRyNmNaN1NKdktTblJaS1V5QUtjNjR1T204?=
- =?utf-8?Q?jbw4iA=3D?=
-X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
-X-MS-Exchange-AntiSpam-MessageData-0:
-	=?utf-8?B?enhmVkJBQXJJRnVDaEw1b01xM2hLaDJSRVNyVHcxa1pQOHRGajRNcnJENE5E?=
- =?utf-8?B?cU5zdzM1bWliajdEdXJ1bjBGOE93bjA1aldnUFhwSGJWN1c2NWN2TkQvN21p?=
- =?utf-8?B?TnowSFl3QWZVbHdCVDFwazVMWHpDcU1YNEZMOHJZVmxOSGhIaTlBdWMrQit6?=
- =?utf-8?B?amI0WHRKUXYvYThibDZnMGhOK3ljdlNmN2hvME1Ma09kTmFHQXUybS8zcnpV?=
- =?utf-8?B?K1BxUFkyUXFBREpuSk44WldZQ3oxdU14dGoyTTJqWStpVTRtMHFCZVJ6TzB3?=
- =?utf-8?B?WDg4L0lyZTNHNmFadkowR0FWWHd0VHliL2RlcW1WZDhYSmRpMkd2OUZzZUxr?=
- =?utf-8?B?R1hLUGQ0QXk2a1BHTDhtQkZmZ1BWNVl2R2dPWW50VlhpcVJVMW01UWZOTTFC?=
- =?utf-8?B?TnZSWDU5dkRNOVZIckJmZzBEaXVuYWxPZEFNNXVlaklFT004N1dTckFqc3V6?=
- =?utf-8?B?RERXc0pFUEgrWFhsNmIwTzB5SXdrWmFQQ0FFcVlYMUJSQlZxanVNdTZWcnVE?=
- =?utf-8?B?bmRzOVJ2UDdFaExOdzdXandtbTM3dmUzUHVHdE9iNlYyZEpFc0p5c0FPWEpp?=
- =?utf-8?B?TzNvWk9BazkrNnZGczZHbmMxTFhFaHlhOFhIcTVXVHFnOEREb0hZWEpJSktx?=
- =?utf-8?B?bGp6ZWtLUURxWXRDWDk1NmhiYnRiZnU4bVRsMmFVaHZhUmNMcmZ0WDhRSmpH?=
- =?utf-8?B?WGs5Q0pTV3hHRmowdGlzaExmeXBoTVZNNGtDcnFwSm1MbXRnTUpxNkVKK1hq?=
- =?utf-8?B?STV0NFh5eHRPaHJGQ2ZWM0dmYTRYMlFWZFlWZm1ydEZ3QldteitBcytXMFZs?=
- =?utf-8?B?WDNUckt3amZWVXZKNmNVMmFBais2aGVGeVdDTlVLUGVrbncxdzlBNmdoT0FC?=
- =?utf-8?B?V2I4NlM5Z2puVUQyRFRRMkhnOE1vVDVyaHhpYmM2WmQ3eXhxcmhOT1l2TDh3?=
- =?utf-8?B?UFFFMjhtSEQweW1RbGcvM3pnZXRvQ1luaWRYQkpQMXlEbXNDeWtjMjFheHRr?=
- =?utf-8?B?R2E2OUhvSmlvMUNUSTJNNWFXRG1CczB0aExkakcvcFRmaWorMVhKUDN6OUIx?=
- =?utf-8?B?NTR5TXpVRVhDUGxhZUdRN3JVREJlTVRrcm1RVnNBeXIzSEkvQS9VYjdHT2sw?=
- =?utf-8?B?V2QvcXEzcHpmQlBPVFpwTmRGRzhlbVVOcVdBNlovSnRlUUNFNUppUnl4VU9l?=
- =?utf-8?B?ZnVIR0hubnIwbDRad3NSM1M5Wkk5ekJ3YVRDRy96VnU3UnROMVNpeE1PMEJG?=
- =?utf-8?B?V3RBajl6VDY2YmMrcFd1RWtHYTNhN1hoZXJHUnZjVGFUS0tIU2xNU21ZMVla?=
- =?utf-8?B?L21UM29sSXRGZVpEMEo4eG9CYXhLSDM1a0cyRE51UFlPSkRVRFNKcHZCVGdN?=
- =?utf-8?B?L0NVampsSnhESlo2Q00ycGc3Rlk2TXgzalpBZGdwa2kzMDMxaHprQzJ0ek1v?=
- =?utf-8?B?UWQ2ZUJpcjBPQXVYL0FoYzZtMEtraUpBdFRZNWdhd3BQYUVJVzVmSStHelJK?=
- =?utf-8?B?STFBMndLQXNEWUNKVlJtU1Z0MlA3eG9Xd0Y1WmZyWmZIb0hVZ0N3TVJNZmlr?=
- =?utf-8?B?TkJZd3ZCQVJhdEloM05WNkNibXZtakRIVWRjQlVuOExRb3Q3ZnYwZFhQVEZF?=
- =?utf-8?B?bDlWTTg2OFFSc08rcTNDSm5XMEJZNVZNeWswNEdhWEUwZHJiRHhmb3VTZVpw?=
- =?utf-8?B?QmlLWENPNnFUZkxDUkI5b3RMd2UxNlpnaEFwdDNBcnJGNzZCbjI5TEloSk52?=
- =?utf-8?B?Y0NxajlVaVNTbUhna094UlplZGZQUm1EdWpvdUlDOWN4M0ZpeHBMMyt0eFNl?=
- =?utf-8?B?RHJ1VHIrK04yK01LejJmRVhwTFg0QklNV2VVTHo5aTNMbWNLR3RkZ1N1OWY2?=
- =?utf-8?Q?mBDMXtlB2pDHd?=
-X-OriginatorOrg: sct-15-20-9412-4-msonline-outlook-3e488.templateTenant
-X-MS-Exchange-CrossTenant-Network-Message-Id: c5d20d24-eede-4ac1-b203-08df4f4f9cc9
-X-MS-Exchange-CrossTenant-AuthSource: JH0PR01MB5779.apcprd01.prod.exchangelabs.com
-X-MS-Exchange-CrossTenant-AuthAs: Internal
-X-MS-Exchange-CrossTenant-OriginalArrivalTime: 01 Dec 2026 02:05:46.9573
- (UTC)
-X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
-X-MS-Exchange-CrossTenant-Id: 84df9e7f-e9f6-40af-b435-aaaaaaaaaaaa
-X-MS-Exchange-CrossTenant-RMS-PersistedConsumerOrg:
-	00000000-0000-0000-0000-000000000000
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: SG2PR01MB4313
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
 
-On 2026/12/01 3:58, Artem Anisimov wrote:
-> Hi Wei,
-> 
-> Thanks for the patch. 7.3.0 + the patch boots with IOMMU enabled in the VM config.
-> 
-> Dmesg reads:
-> 
-> [    0.057909] AMD-Vi: Using global IVHD EFR:0x400000000084, EFR2:0x0
-> [    0.057961] AMD-Vi: SB IOAPIC source 0000:00:14.0, PCI class 0xffff
-> [    0.275278] AMD-Vi: Extended features (0x400000000084, 0x0): X2APIC GA
-> [    0.275282] AMD-Vi: Interrupt remapping enabled
-> [    0.275282] AMD-Vi: X2APIC enabled
-> 
+Hi,
 
-OK. Thanks Artem for testing. This confirms the PCI class read at 00:14.0 returns
-0xffff on your guest, and that the VM boots with interrupt remapping enabled when
-we skip the class check.
+After updating linux-firmware (MediaTek) from 20261019 to 20261124, my
+MT7925 can no longer transmit reliably: on 6 GHz it associates and
+completes the 4-way handshake but never gets an IP (almost every TX frame
+is retried/fails), and on 5 GHz TX rate collapses to MCS0/1 NSS1 with
+heavy retries. Downgrading only the firmware fixes it on the same
+kernels. The same new firmware works fine with the 6.18 LTS driver.
 
-I’ll send the fix patch.
+Hardware / software
+-------------------
+  Laptop:    Lenovo ThinkPad T16 Gen 4 (21QQCTO1WW), BIOS R2XET35W (1.15)
+  Device:    c2:00.0 MEDIATEK Corp. MT7925 802.11be 160MHz 2x2 PCIe
+             [Filogic 360] [14c3:7925], subsystem Lenovo [17aa:e025]
+  Driver:    mt7925e
+  Distro:    Arch Linux
+  Userspace: NetworkManager 1.58.1, wpa_supplicant 2.12
+  Regdomain: MX (6 GHz LPI, 12 dBm)
+  AP:        Ubiquiti U7 Pro, fw 8.8.14, 6 GHz 160 MHz (ch 37 and ch 85),
+             WPA3-SAE, MLO off, 802.11r off. Other 6 GHz clients
+             (WiFi 6E and WiFi 7) work fine on the same APs.
 
+Firmware versions (as reported by the driver)
+---------------------------------------------
+  linux-firmware 20261019 (good):
+    HW/SW Version: 0x8a108a10, Build Time: 20260813113015a
+    WM Firmware Version: ____000000, Build Time: 20260813113118
+  linux-firmware 20261124 (bad):
+    HW/SW Version: 0x8a108a10, Build Time: 20261016232915a
+    WM Firmware Version: ____000000, Build Time: 20261016233029
 
-> Best regards,
-> Artem.
-> 
-> On 30/11/2026 17:35, Wei Wang wrote:
->> On 2026/11/29 5:15, Artem Anisimov wrote:
->>> Hi all,
->>>
->>> Since 7.3.0, my Debian VM on ESXi 7.0U3 gets stuck when booting. It can be fixed by disabling IOMMU in the VM's settings.
->>>
->>> I've tracked this down to commit 16f52863b2ec. I've built 7.3.0 with this commit reverted, and it boots fine both with IOMMU disabled and IOMMU enabled.
->>>
->>> My ESXi host has a Ryzen 3950x CPU. The dmesg is attached to the email. If you need any further data, please provide an instruction how to collect it.
->>>
->>> #regzbot introduced: 16f52863b2ec
->>>
->>
->>
->> Hi Artem,
->>
->> Thanks for tracking this down. I suspect the IVRS on ESXi lists the
->> IOAPIC under a source ID with no PCI function behind it.
->>
->> Could you apply the test patch below on top of plain 7.3.0, boot with
->> the IOMMU enabled in the VM settings, and send:
->>
->>    - whether it boots
->>    - the output of: dmesg | grep AMD-Vi
->>
->> diff --git a/drivers/iommu/amd/init.c b/drivers/iommu/amd/init.c
->> index 69f38ca8ff87..1f3a16bf48cd 100644
->> --- a/drivers/iommu/amd/init.c
->> +++ b/drivers/iommu/amd/init.c
->> @@ -3211,6 +3211,16 @@ static bool __init check_sb_ioapic(int devid)
->>          val = read_pci_config_16(bus, PCI_SLOT(devfn), PCI_FUNC(devfn),
->>                                   PCI_CLASS_DEVICE);
->>
->> +       pr_info("SB IOAPIC source %04x:%02x:%02x.%u, PCI class %#06x\n",
->> +               devid >> 16, bus, PCI_SLOT(devfn), PCI_FUNC(devfn), val);
->> +       /*
->> +        * A virtual IOAPIC may use a source ID with no corresponding PCI
->> +        * function. Skip the PCI class check in guests and accept the source
->> +        * ID from IVRS.
->> +        */
->> +       if (boot_cpu_has(X86_FEATURE_HYPERVISOR))
->> +               return true;
->> +
->>          /*
->>           * The SB IOAPIC is integrated into the FCH (Southbridge), which is
->>           * exposed as an SMBus or ISA bridge in PCI config space.
-> 
+  Files: mediatek/mt7925/WIFI_MT7925_PATCH_MCU_1_1_hdr.bin,
+         mediatek/mt7925/WIFI_RAM_CODE_MT7925_1_1.bin
+
+Test matrix (6 GHz, same AP, same location, signal -44 dBm)
+-----------------------------------------------------------
+  kernel           firmware   result
+  7.3.5-arch1-1    20261019   OK
+  7.3.5-arch1-1    20261124   BROKEN
+  7.3.6-arch1-2    20261019   OK
+  7.3.6-arch1-2    20261124   BROKEN
+  6.18.65 (LTS)    20261124   OK
+
+Broken case (7.3.6 + fw 20261124), 6 GHz, 6375 MHz, 160 MHz:
+  signal: -44 dBm
+  tx packets: 21   tx retries: 210   tx failed: 15
+  tx bitrate: 6.0 MBit/s   rx bitrate: 6.0 MBit/s
+  NetworkManager stuck in "getting IP configuration".
+  Packet capture on wlan0: DHCP Discover/Request frames are sent,
+  zero DHCP replies and zero incoming ARP. (Same numbers on 7.3.5.)
+
+Broken case, 5 GHz (control, 5785 MHz):
+  Association and DHCP succeed, but TX is degraded:
+  7.3.6: tx bitrate 17.2 MBit/s 40MHz EHT-MCS 0 EHT-NSS 1,
+         rx bitrate 1080.6 MBit/s 80MHz EHT-MCS 10 EHT-NSS 2,
+         tx packets 53 / tx retries 305 / tx failed 7
+  7.3.5: tx bitrate 34.4 MBit/s 40MHz EHT-MCS 1 EHT-NSS 1,
+         tx packets 45 / tx retries 247 / tx failed 4, RTT up to ~1 s
+
+Good case (7.3.6 + fw 20261019), 6 GHz, 6135 MHz, 160 MHz:
+  tx/rx bitrate: 2401.9 MBit/s 160MHz EHT-MCS 11 EHT-NSS 2
+  tx failed: 0, ping to gateway 0% loss, ~3 ms
+Good case (7.3.5 + fw 20261019), 6 GHz, 6375 MHz:
+  tx bitrate: 2882.3 MBit/s 160MHz EHT-MCS 13 EHT-NSS 2
+  tx packets 45 / tx retries 29 / tx failed 0
+Good case (6.18.65 LTS + fw 20261124), 6 GHz, 6375 MHz:
+  tx bitrate: 2882 MBit/s EHT-MCS 13, tx packets 25 / tx retries 2
+
+Since the receive side works and only TX is affected, and since the
+6.18 driver copes with the new firmware while the 7.3.x driver does not,
+this looks like an incompatibility between the 20261124 firmware and the
+mt7925 driver in recent mainline (possibly TX power / rate control,
+given that 6 GHz LPI at 12 dBm fails completely while 5 GHz degrades).
+
+Full logs (iw link, station dump, kernel firmware lines) and the DHCP
+packet captures are available on request.
+
+#regzbot introduced: linux-firmware 20261019..20261124
+
+Thanks,
+Cristian Pacheco
 
