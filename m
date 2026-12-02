@@ -1,60 +1,58 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796219375;
-	b=FaREaQzhNsgvyA0pxvJk01IJt7p4GD6lIgoS6Md2/KUl+aEPfTVue+E1jXc9WjNwO6Fq
-	 ag1vHipFBIFBO5BgYeZhg0EtdfgIwnupHbYHqTGGPCIS/whnLt+N3UOM0QKCcxxslC3fp
-	 tAcs2twS7P5rlsDu7ze0bI0KgctQXYB8ejZk4xYOasI/xK6t+jSFm10Ig2lQlD2bEafCe
-	 bW4lx8LVkHR9ey6wx04Bv1ndhV6Qk1+t5f0EoDJitzMRrwtYciL2NAl+1qpY6EHY4i/3U
-	 0NVIGH037Jg7e7On6UfaTiiVNrRLV76YuIZYtUuixjiP8C4jac2RMDC859kXER9SAEQ==
+	t=1796219948;
+	b=dvsVHead/qqS3HwgkhXMunOdPAccQLhxLyJ4bmqrG0183EotpRPd/g0C77t4ryfhDrYs
+	 FGklLSoxmSXUy19eBhpV/DRuGuYnMzB9Wc+jiQFOC3gbLMpL3g86X+duLwWbxBeqOOtIj
+	 6/igPXJBhC1WeEpz/f7YRLDp60D1qEcZwiLidQ90FrvKaKVsBvZqaqzo6FWetoqpH2qTa
+	 Qm5yGh26Ab9H9k8YcUewiXlOIXAVF0UCBmkUBPYZA2He0/c57DFYKPZYSji4Wi/WhqFI7
+	 a37pkPP5y6peubUrQhi8/4ph4gLFYE4nJmUzr8uy1b9wiih5ZSeeFwxN/UdRgCKtxPw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796219375;
-	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
-	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding;
-	bh=bKSQ4ftPpF5StE9v/6NCoYzuuuLM8VHo3ZBgrozgwFE=;
-	b=q44C0rPtSmVtjbl0+dHGUgY9877s57J5aeKyvGxnN05u+kYqwdJhnvxl+ZXc55eVpaFJ
-	 GhMeb61h5N8A4tf2qEuXB7FRRwpJfnkLPhfSlJyaaIw1kfGUtovSl0d+omgfiJ84ifkJM
-	 8hRQTzDfg3cNeTkBpaH/H7npCJ24O4erCmFaVvbBFoDV6iK3wkDFHI8LJKVaV3pEydCzi
-	 D7Op0tKL2tngQkPKH2dIDsNVlwbAMYYjaGSNr4M1cwENtcv+t5Ka0dTRcAhiXnWtFLR5p
-	 Trc6Hu7ZXnweTT92OU1WoWvIeGIn6EILE0Dooqr0EIbG4TDcXI83m2DecDVllcVEPEw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796219948;
+	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
+	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
+	bh=Plm7rRpbz92cX/l9ccn3hFcNBlAnAHEEpO9NylTeSMY=;
+	b=TnDPfjTWB0BoqiicfvlPWIzHAZ3lC3kdYDldIPRfKAgoitthme/ZqYxmn3bU07FlmRGT
+	 GZoALcwkLU0TVOPKuEuLDz7lwWDppTbNrrB4iLZaGQrCwVoFyCLW0ThCf/udJKePAfLXU
+	 poiNc5ik42yfXozVS8xIYI3FfCn37JMNQ9Ej1lMBZNFrzY7KVBeAzGSEHC/U74NCvUqlE
+	 qhHnepr09IRglNmwtBKyWmvm2x7W+NyqeOO7HjbfVuYVC3utZKYbdMaa59cjsPg1wmWoS
+	 MXkJnLFJgv5P8z0QzaejNzRBlVkbGOIGoWrgwqNhUJGsW77zr3t40uFpNJ3ENw5gzSg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=gQBgGbGI;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=JXBCmX2g;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CC38B60A2601;
-	Wed,  2 Dec 2026 13:49:35 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with UTF8SMTPS id 876B5606A31A;
+	Wed,  2 Dec 2026 13:59:08 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=gQBgGbGI
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 466091F00A28;
-	Wed,  2 Dec 2026 13:49:34 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=JXBCmX2g
+Received: by smtp.kernel.org (Postfix) with UTF8SMTPSA id 1565A1F00896;
+	Wed,  2 Dec 2026 13:59:06 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796219375;
-	bh=bKSQ4ftPpF5StE9v/6NCoYzuuuLM8VHo3ZBgrozgwFE=;
-	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=gQBgGbGISPnBhf1ERJlApzulB9YzvrBRN/aEPeFfHScttqVRX/xDzmWlbu8YdjRP/
-	 7mZ0sebFsoZyElpxDn6mZf94hyrXD/pBpyTfhjVsyXeGyJ9kVGCHK5oKbfHsj7Exi2
-	 fvq65DlYDMEGVj/7m8aeqvQjovjR8tSpsc+5nSttIffhnpgLPGCkc/Fz0HHkZ3VwGi
-	 fWHHCBzDdO/qMdl1SKhlg1pWiF0rh72jEbYNXYq2IcQpFbUjtHDKe/YpKmzEVApzWh
-	 q/2I0eptFfOrZBeSyDnVaf4ceWRi+PJoLWon8jR00T/ePnUcUO748yiGEmMzyFItuq
-	 s6Nq7tSsIRzHA==
-From: Sasha Levin <sashal@kernel.org>
-To: Greg KH <gregkh@linuxfoundation.org>,
-	stable@vger.kernel.org,
-	x86@kernel.org,
-	linux-efi@vger.kernel.org,
-	regressions@lists.linux.dev
-Cc: Sasha Levin <sashal@kernel.org>,
-	V SS KARTHIK <vsskartheek@gmail.com>,
-	"Rafael J. Wysocki" <rafael@kernel.org>,
-	linux-acpi@vger.kernel.org
-Subject: Re: [REGRESSION] linux 7.3.6 adds +8.03s stall before start_kernel() / first printk on MSI Modern 15 H AI C1MG (worked in 7.3.5)
-Date: Wed,  2 Dec 2026 08:48:41 -0500
-Message-ID: <2026-12-01-1-daily-reply-0028@kernel.org>
-X-Mailer: git-send-email 2.53.0
-In-Reply-To: <CAGyO31sRCoq3LXVAM2fMbQR5HUv5X0_g+NMW3poOEVqc2h9=4g@mail.gmail.com>
-References: <CAGyO31sRCoq3LXVAM2fMbQR5HUv5X0_g+NMW3poOEVqc2h9=4g@mail.gmail.com>
+	s=k20260515; t=1796219948;
+	bh=Plm7rRpbz92cX/l9ccn3hFcNBlAnAHEEpO9NylTeSMY=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To;
+	b=JXBCmX2gFicY7BLC0Dw7TGxk3IRqFIQ+dgj/08931Tq3ZUktsM379p034MYW1I27g
+	 +hIUpbVx89+COZSQy6IibfhtUr2xw/y05yjbeTDWwMBnm6lWnsbq8r8aavEqDwkMXj
+	 bYQfh7ltWcZEoPFvHoOA8rhDhoU2ZRGFWi9SbxI0izT/woQXuBw0QdKEzI4UgIRJTP
+	 kQdhEf51tN+oOkB6mSSXv3u1uwc0JcF9plnisCVHxqy8CiFhNpyc6DmXpokwuq9A0m
+	 KMt0xIiaFk8/Gqrs6PhtfR4wM+TTlZRDcTrtGG7eJjCgu2Mb+EcMlyzyBSE3jRwpOK
+	 MuoFbAZ8dPWWw==
+Date: Wed, 2 Dec 2026 14:59:03 +0100
+From: Bartosz Golaszewski <brgl@kernel.org>
+To: James Clark <jjc@jclark.com>
+Cc: Arnd Bergmann <arnd@arndb.de>, 
+	Bartosz Golaszewski <bartosz.golaszewski@oss.qualcomm.com>, Catalin Marinas <catalin.marinas@arm.com>, 
+	Will Deacon <will@kernel.org>, Thorsten Leemhuis <regressions@leemhuis.info>, 
+	Greg Kroah-Hartman <gregkh@linuxfoundation.org>, Linus Walleij <linusw@kernel.org>, Frank Li <Frank.Li@nxp.com>, 
+	Mark Rutland <mark.rutland@arm.com>, Matthias Kaehlcke <mka@chromium.org>, 
+	Robert Nelson <robertcnelson@gmail.com>, soc@lists.linux.dev, linux-arm-kernel@lists.infradead.org, 
+	linux-gpio@vger.kernel.org, linux-kernel@vger.kernel.org, regressions@lists.linux.dev
+Subject: Re: [PATCH] Revert "arm64: enable HAVE_SHARED_GPIOS for all ARM64
+ platforms"
+Message-ID: <rn5onpjymzbdzemuxa6qd7jbm4kpm5stpqv6z3mtozizavmmqu@nibvjcnwtu7h>
+References: <20261202103853.3885406-1-jjc@jclark.com>
 X-Mailing-List: regressions@lists.linux.dev
 List-Id: <regressions.lists.linux.dev>
 List-Post: <mailto:regressions@lists.linux.dev>
@@ -64,23 +62,41 @@ List-Unsubscribe: <mailto:regressions+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:regressions+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <20261202103853.3885406-1-jjc@jclark.com>
 
-> git bisect between v7.3.5 and v7.3.6 points to:
->
->   d201427d0319 ("ACPI: scan: Stop calling acpi_bus_init_power() early")
->   (upstream 2f4ddf2bd1ba)
+On Wed, Dec 02, 2026 at 05:38:53PM +0700, James Clark wrote:
+> This reverts commit f918e380449880824c415a39214b553aa7f64d5d.
+> 
+> Since that commit, the BeagleY-AI no longer boots. The reset GPIO of its
+> on-board USB hub is shared, so it is now handled by gpio-shared-proxy.
+> This exposes a bug in onboard_usb_dev, which loops in deferred probing
+> for about 90 seconds during boot, and systemd goes into emergency mode.
+> 
+> A fix for onboard_usb_dev has been posted [1] but has not yet been
+> reviewed. Revert this commit until the bug is fixed.
+> 
+> Closes: https://lore.kernel.org/all/20261030114705.3159093-1-jjc@jclark.com/
+> Link: https://lore.kernel.org/all/cover.1794018128.git.jjc@jclark.com/ [1]
+> Link: https://lore.kernel.org/all/1f23ba10-a4d1-4d59-b869-1d29975cb852@leemhuis.info/
+> Signed-off-by: James Clark <jjc@jclark.com>
+> ---
+> I am sending this revert at the request of Thorsten Leemhuis, the Linux
+> kernel regression tracker (see the last Link: above).
+> 
 
-b91ad39f29ce ("ACPI: PM: Avoid initializing power management for absent
-devices") is a fix for the commit you bisected to, and it is queued for
-the next 7.3.y release. Could you test it on top of 7.3.6?
+Honestly, I don't see a good reason to revert it. The commit uncovered an
+existing bug (didn't cause a regression due to its own bad logic) and this bug
+has a pending fix on the list (how far are we from getting it upstream
+anyway?).
 
-If the delay is still there with it, please send the full dmesg of a
-boot with initcall_debug (the journal log doesn't show where the 8
-seconds go), and try mainline as well.
+We don't typically do this kind of revert-fix-bug-re-apply back and
+forth with new functionalities.
 
-Adding Rafael and linux-acpi.
+Unless there's a good reason to not queue the fix right now, I'd prefer
+to wait until it's in the tree.
 
--- 
-Thanks,
-Sasha
+Of course it's not my decision to make so treat it as my 2 cents.
+
+Bartosz
