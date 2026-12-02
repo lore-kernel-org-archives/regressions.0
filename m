@@ -1,140 +1,56 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=fail smtp.remote-ip=67.231.157.127
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=fail;
-	t=1796225217;
-	b=QF192TAvme9nCtcS6+zEDgFY5JXtTqZqawM6XK90zyQb2H2nS0cdYWTF8GAIlCfPuE3J
-	 ckxyMUr0Vfo3DRq4up0nTOLgf+1k0dMGGZFsfHTqhbCKmsUxEUc4uXUavUx6vcNH643DW
-	 ZbKHWndoGigqTQEVNWvwJPlxykPSRUY+i7uW/TsjN3kv7BpwSAbbSkzxZ+Ce66IePENhQ
-	 fZ4CQ0+7mD/tMZJMZft/fKyEBGJtt17BQYsjqfLcEcYFSgyc3Gdq9/mfLXqdCGTqTyIaf
-	 78dtS8rJrxxOXNS7kMBQD6WBJdptX+s+Q9DPX5v2J/UI7GaZIQgEZglS7PeRk8Ni9/g==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796225217;
-	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:Received:
-	 Received:Received:Received:Received:Received:Message-ID:Date:
-	 User-Agent:Subject:To:CC:References:Content-Language:From:In-Reply-To:
-	 Content-Type:Content-Transfer-Encoding:X-ClientProxiedBy:MIME-Version:
-	 X-MS-PublicTrafficType:X-MS-TrafficTypeDiagnostic:
-	 X-MS-Office365-Filtering-Correlation-Id:X-MS-Exchange-SenderADCheck:
-	 X-MS-Exchange-AntiSpam-Relay:X-Microsoft-Antispam:
-	 X-Microsoft-Antispam-Message-Info:X-Forefront-Antispam-Report:
-	 X-MS-Exchange-AntiSpam-MessageData-ChunkCount:
-	 X-MS-Exchange-AntiSpam-MessageData-0:X-Exchange-RoutingPolicyChecked:
-	 X-MS-Exchange-CrossTenant-Network-Message-Id:
-	 X-MS-Exchange-CrossTenant-AuthSource:X-MS-Exchange-CrossTenant-AuthAs:
-	 X-MS-Exchange-CrossTenant-OriginalArrivalTime:
-	 X-MS-Exchange-CrossTenant-FromEntityHeader:
-	 X-MS-Exchange-CrossTenant-Id:X-MS-Exchange-CrossTenant-MailboxType:
-	 X-MS-Exchange-CrossTenant-UserPrincipalName:
-	 X-MS-Exchange-Transport-CrossTenantHeadersStamped:X-OriginatorOrg:
-	 X-Proofpoint-Virus-Version:X-Proofpoint-Spam-Details:
-	 X-Proofpoint-Spam-Info:X-Proofpoint-GUID:X-Proofpoint-ORIG-GUID:
-	 X-Authority-Analysis:X-Proofpoint-Spam-Details-Enc:
-	 X-Proofpoint-Virus-Version:X-Proofpoint-Spam-Details;
-	bh=oEeIAVZPy74uCxd3xlMeE7XwHO0jvfHZ/n0YRXlduZQ=;
-	b=KG+nWWMBXpK6+0xACB2ZvoNSccOD2BoOGH2LPuBGgEd4lH96qFa2kViCEsqb1J2PxnrE
-	 KNOEDkkr3JkrmF+GtNHKuMgct8+4IC5YKrPc+nSiyJcmddsTf1WatGrPLZf5at8YQ+gL2
-	 YTUUT7CMh6bYotWLG9pQ33njuZDxQMUJTHzzED0f5so5JcZeMF7HiL+FdoixkacWBKwkB
-	 5Xehc+BV5eG+kOkwrlqV27OnFalUgDWifIURTw4H0Vtasd8/9t39ny+X1LpD09hiwCUw9
-	 AmQ3O9jjvJPCovv8QjHMt57ditVzDjcu2rS1LufEAdaG0FAK7eyOzjrLVscI5RHt1qQ==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=akamai.com;
-	spf=pass smtp.mailfrom=akamai.com;
-	dkim=pass header.d=akamai.com header.i=@akamai.com header.a=rsa-sha256 header.s=apr2026.eng header.b=jMkJWg26;
-	arc=fail smtp.remote-ip=67.231.157.127
-Received: from mx0b-00190b01.pphosted.com (mx0b-00190b01.pphosted.com [67.231.157.127])
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=185.70.43.98
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1796228069;
+	b=MYL7L+gvb2kMDKoYEQGBDjR0TPj3JkVMceJ4EXSc0M48BdQK/Pxy4Fw2ut6umaH/994I
+	 at8ATsSwmem5CKFPK0dHPaUSRZMhl+I223RoQLNPIfi/hwkROlkRPeopkJaUnPYtEcGXO
+	 v09xaAL9JnpgnCRxFVRDjPU91j4Fq2oNS3B05xy+EEqF4W/W6BxMyBiADqmm/0IJivEej
+	 QPAS+yAUqyVJsaOHXVznWBxI9UC9K/BlRCNiQTfs671hmJn4eLJCgdJe2B1NrgtpeOanv
+	 Y3VJ7pw1k54s1dZOb6MrS+BN86fScICuwrpKFcTMPzisUa6EyLSnazATTVEpLFLz0nQ==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796228069;
+	h=DMARC-Filter:DKIM-Signature:Date:To:From:Cc:Subject:Message-ID:
+	 Feedback-ID:X-Pm-Message-ID:MIME-Version:Content-Type;
+	bh=x6d2THGBi3NviTwt0onzKDqHp0AjG/lFkSwbEonu32Y=;
+	b=nf/mJ02eaMYOYuBnauncc7F8JCsMqQvNKa/UUKkSbaF8MrBtXh+WGqnuQlXdE5+nSs8I
+	 IzCo5i5rDwgl3H7SEbTomfBF7h+y5d0L4/rMq/8GcFzB/mCX6JrTPbqRVwoS5ibSXNiyh
+	 ygurYqdugz+I1ooMh3NSxguhmdEte06bfeVo3LLUxGdrVDty8j18RxfpkcPBQvaaix7Xs
+	 p0bdr7Vute1yrXOpzCdTF/N7/kp6ixS3kxmMHv3nWcQQyWipnpVeOc+P575NW9/PQhTxW
+	 Cpw7yeEEWIdAbikEg3mCs0MUtGsMR8Nf01j7OakE8MgBWUB08yqQ4CHzqd7ZrBHaDLQ==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=prophecytech.org;
+	spf=pass smtp.mailfrom=prophecytech.org;
+	dkim=pass header.d=prophecytech.org header.i=@prophecytech.org header.a=rsa-sha256 header.s=protonmail2 header.b=JEEafwlh;
+	arc=none smtp.remote-ip=185.70.43.98
+Received: from mail-4398.protonmail.ch (mail-4398.protonmail.ch [185.70.43.98])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B8103606A32A
-	for <regressions@lists.linux.dev>; Wed,  2 Dec 2026 15:26:56 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B8103606A32A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=akamai.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=akamai.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 50F44606A31A
+	for <regressions@lists.linux.dev>; Wed,  2 Dec 2026 16:14:28 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 50F44606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=prophecytech.org
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=prophecytech.org
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=akamai.com header.i=@akamai.com header.a=rsa-sha256 header.s=apr2026.eng header.b=jMkJWg26
-Received: from pps.filterd (m0050102.ppops.net [127.0.0.1])
-	by m0050102.ppops.net-00190b01. (8.18.1.11/8.18.1.11) with ESMTP id 6B2BqJuJ1741859;
-	Wed, 2 Dec 2026 15:25:19 GMT
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=akamai.com; h=cc
-	:content-transfer-encoding:content-type:date:from:in-reply-to
-	:message-id:mime-version:references:subject:to; s=apr2026.eng;
-	 bh=oEeIAVZPy74uCxd3xlMeE7XwHO0jvfHZ/n0YRXlduZQ=; b=jMkJWg26V7cp
-	61LNOA9ge6H6QV1gAbimxnggc2fTPqt3P+Gha6oWgSRjLMAl5NruKApee/x6epgc
-	IhDkAqr6QM64gV/rxcgN/J8tsho2on/PMXBvELhh86RVyi355F2kB0dmMEzcWqVe
-	I+d+r84/+PHhSP31gA6m0BQrh24OWTPlQ1KT1KsPtx6XqNAHE9ex50a7mTPpe6Af
-	F1ix22gLLmDd/d7GN4jFptbd1tzItOVJRGFgf5nqOLzysMZTJON5KeJVWVMbUmmO
-	kRaofTtHvRwPzHjOfMhjRVyCbVKqXh9CThS+P/kvGT242UkA9rTL4IPRTBYcUbqa
-	+07fHWUhYA==
-Received: from prod-mail-ppoint7 (a72-247-45-33.deploy.static.akamaitechnologies.com [72.247.45.33] (may be forged))
-	by m0050102.ppops.net-00190b01. (PPS) with ESMTPS id 4ja8sbhacw-1
-	(version=TLSv1.2 cipher=ECDHE-RSA-AES256-GCM-SHA384 bits=256 verify=NOT);
-	Wed, 02 Dec 2026 15:25:19 +0000 (GMT)
-Received: from pps.filterd (prod-mail-ppoint7.akamai.com [127.0.0.1])
-	by prod-mail-ppoint7.akamai.com (8.18.1.7/8.18.1.7) with ESMTP id 6B2FMWOV012279;
-	Wed, 2 Dec 2026 10:25:18 -0500
-Received: from email.msg.corp.akamai.com ([172.27.50.220])
-	by prod-mail-ppoint7.akamai.com (PPS) with ESMTPS id 4ja83771y1-1
-	(version=TLSv1.2 cipher=ECDHE-RSA-AES256-GCM-SHA384 bits=256 verify=NOT);
-	Wed, 02 Dec 2026 10:25:18 -0500 (EST)
-Received: from ustx2ex-exedge3.msg.corp.akamai.com (172.27.50.214) by
- ustx2ex-dag5mb3.msg.corp.akamai.com (172.27.50.220) with Microsoft SMTP
- Server (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
- 15.2.2562.56; Wed, 2 Dec 2026 07:25:18 -0800
-Received: from ustx2ex-exedge4.msg.corp.akamai.com (172.27.50.215) by
- ustx2ex-exedge3.msg.corp.akamai.com (172.27.50.214) with Microsoft SMTP
- Server (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
- 15.2.2562.56; Wed, 2 Dec 2026 09:25:18 -0600
-Received: from BYAPR08CU003.outbound.protection.outlook.com (72.247.45.132) by
- ustx2ex-exedge4.msg.corp.akamai.com (172.27.50.215) with Microsoft SMTP
- Server (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
- 15.2.2562.56 via Frontend Transport; Wed, 2 Dec 2026 07:25:17 -0800
-ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=vAiSEAZ+SsYaI94Gu5TgbmXIwLlKcMFHreTEkCgStFoksQDvJQtL4CGpYSMZF+UpaxE+/erC5Kno51kcUzAq5Pdyg+OvhbpF4gbrbA+dRt8TkV+Ealy72e8lY8IGpGyFPoY+0uOg3hqzTivo98eIZSE38senJg+vqKZ9UfFGZsP45H0BCxsUgTCSXqx3aUzivb2+OWFwC419OWeP5hYm5gQR3Q/sv7jB+8kZGnq2ZqP5aorBhxtIGIl3/tBtux+ZYMNNsBuUzDOODuvc4uhN7S93D2s6HnIfWijYXRDqTVA/l9YzKOZ0qHiCO5/UtKXGqR81vl9+9GPLj65Z+fo6nw==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
- s=arcselector10001;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=oEeIAVZPy74uCxd3xlMeE7XwHO0jvfHZ/n0YRXlduZQ=;
- b=VJaqEq+JgUu3bhmdEI5IVDOIiEZL4oc0gd9Rp0h4uJFo4RqSViXTNH4b3YIuSKyduzAJaoOf94mWec/whjpfPGL+6BXnipDTkWjascUv83wC40TveuH233ucfSo35I1hUcQz0G43mtiG/LtBKLNpg40iYZTdZb3tYN+/FuaFm7mSEnwZcpdUlX0z7W25DFZhAP3mwKwVH4GlSpa3kr7IYxP7WrSA8iAMFVzmQK0CSvo6srhM9NBFkWtVe9PMYU/A+TqkQC2BCMB/2RNxIgu8WJA99OlBO9MXcwNRrOoC6c77kjKx/+4sMkQcRIcj4+b9zNZpG5IdVBaFIxhvvdDXmw==
-ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
- smtp.mailfrom=akamai.com; dmarc=pass action=none header.from=akamai.com;
- dkim=pass header.d=akamai.com; arc=none
-Authentication-Results: mx.microsoft.com 1; dkim=none (message not signed)
- header.d=none;dmarc=none action=none header.from=akamai.com;
-Received: from EA3PR17MB469859.namprd17.prod.outlook.com
- (2603:10b6:303:30b::15) by SJ0PR17MB6497.namprd17.prod.outlook.com
- (2603:10b6:a03:4e5::18) with Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.688.10; Wed, 2 Dec
- 2026 15:25:11 +0000
-Received: from EA3PR17MB469859.namprd17.prod.outlook.com
- ([fe80::5e6:9cf9:9ca6:ea34]) by EA3PR17MB469859.namprd17.prod.outlook.com
- ([fe80::5e6:9cf9:9ca6:ea34%2]) with mapi id 15.21.0688.010; Wed, 2 Dec 2026
- 15:25:11 +0000
-Message-ID: <fbf6a8b3-5e02-4661-93c7-eec45b243f16@akamai.com>
-Date: Wed, 2 Dec 2026 10:24:43 -0500
-User-Agent: Mozilla Thunderbird
-Subject: Re: [REGRESSION] 6.18.y: HugeTLB vmemmap restore leaves stale struct
- pages since v6.18.51
-To: Sasha Levin <sashal@kernel.org>, <stable@vger.kernel.org>
-CC: <regressions@lists.linux.dev>,
-        Greg Kroah-Hartman
-	<gregkh@linuxfoundation.org>,
-        Kiryl Shutsemau <kas@kernel.org>, Muchun Song
-	<muchun.song@linux.dev>,
-        Muchun Song <songmuchun@bytedance.com>,
-        "Oscar
- Salvador" <osalvador@suse.de>,
-        David Hildenbrand <david@kernel.org>,
-        "Andrew
- Morton" <akpm@linux-foundation.org>, <linux-mm@kvack.org>
-References: <20261201180905.2170289-1-jbaron@akamai.com>
- <2026-12-01-1-daily-reply-0019@kernel.org>
-Content-Language: en-US
-From: Jason Baron <jbaron@akamai.com>
-In-Reply-To: <2026-12-01-1-daily-reply-0019@kernel.org>
-Content-Type: text/plain; charset="UTF-8"; format=flowed
-Content-Transfer-Encoding: 7bit
-X-ClientProxiedBy: CH2PR04CA0001.namprd04.prod.outlook.com
- (2603:10b6:610:52::11) To EA3PR17MB469859.namprd17.prod.outlook.com
- (2603:10b6:303:30b::15)
+	dkim=pass (2048-bit key, unprotected) header.d=prophecytech.org header.i=@prophecytech.org header.a=rsa-sha256 header.s=protonmail2 header.b=JEEafwlh
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=prophecytech.org;
+	s=protonmail2; t=1796228064; x=1796487264;
+	bh=x6d2THGBi3NviTwt0onzKDqHp0AjG/lFkSwbEonu32Y=;
+	h=Date:To:From:Cc:Subject:Message-ID:Feedback-ID:From:To:Cc:Date:
+	 Subject:Reply-To:Feedback-ID:Message-ID:BIMI-Selector;
+	b=JEEafwlhO/e1dPC9elCzp6PENvepVkaiD70TiuXJqucTuWradr3e24ycRN5kM6j4y
+	 AYZE1wy1GCSVzRvezopKMVJj3jsrqaXvI22RwxfBoQcSUCUbRfMXNsba+Th48P81SD
+	 AbAEIpRMoJb3cCgVWNLJI9yYfd4HvpIqecKUIibwTIQmWcvKsESSzujoPSlsqvG9E6
+	 Fpa/A/I/vAek72NQkYm8xCS4skx/S80M6BXozcMjJDCLIGAxqPSYyMrh0ecgGRpiFD
+	 tQBZJvkc8DVhGV+oNMy2p7f5dC6YN2WvcmxxnwLbENbFsL/e6Scm3VrscTJmjEF5Pj
+	 WRwSZElpXwKEg==
+Date: Wed, 02 Dec 2026 16:14:19 +0000
+To: "linux-pci@vger.kernel.org" <linux-pci@vger.kernel.org>, "regressions@lists.linux.dev" <regressions@lists.linux.dev>
+From: Daniel Walker <daniel@prophecytech.org>
+Cc: Bjorn Helgaas <bhelgaas@google.com>, =?utf-8?Q?Ilpo_J=C3=A4rvinen?= <ilpo.jarvinen@linux.intel.com>, Lukas Wunner <lukas@wunner.de>
+Subject: [REGRESSION] 7.3: NVIDIA dGPU BAR1 enumerates at 256 MiB instead of ReBAR size on Lenovo Legion 5 Pro Gen 7 (Alder Lake PEG 8086:460d); state persists across warm reboot
+Message-ID: <EvauPvQ5lRqAnv_ed9teaugf8qroQ-vPVjVGmcBcpi4CPF0VG12I9cLcUghdkm-ZNbbVRtwrcsCz_78biIIcaIO9DxwWdklFvI1xtmb92mY=@prophecytech.org>
+Feedback-ID: 123246021:user:proton
+X-Pm-Message-ID: 4438102d4ad29b26314e3434ff98cbec7c18183c
 X-Mailing-List: regressions@lists.linux.dev
 List-Id: <regressions.lists.linux.dev>
 List-Post: <mailto:regressions@lists.linux.dev>
@@ -144,137 +60,146 @@ List-Unsubscribe: <mailto:regressions+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:regressions+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-X-MS-PublicTrafficType: Email
-X-MS-TrafficTypeDiagnostic: EA3PR17MB469859:EE_|SJ0PR17MB6497:EE_
-X-MS-Office365-Filtering-Correlation-Id: 97c6d866-d624-43d6-6620-08df5088747c
-X-MS-Exchange-SenderADCheck: 1
-X-MS-Exchange-AntiSpam-Relay: 0
-X-Microsoft-Antispam: BCL:0;ARA:13230040|1800799024|366016|376014|7416014|23010399003|22082099003|18002099003|261009223027099003|261022075727099003|261022105027099003|261028144727099003|261026140227099003|4143699003|56012099006|10067099003;
-X-Microsoft-Antispam-Message-Info: pln2TPcDWoMFK/W4v/ENsUOgDBKmKEwadkds0sV3/emxPScIBuwLQIJsJB9RtqkJsO/kcaehqkuOvlk/yqrkk07eUtL6vuPQl2u5FMib7+muKkN4VNQxN1lZzQuaXSWCWB6H8os9bmeou3+5k8QEa7JHNyib+bJivKaSY74eGI5Be7k5JVBBzkzQdnL2GRT2mFGyCwmaMZadOlb78U77Ez6EIEyHSD88mU7oBrsEDzqmwBl6PamO/qtPZGvmQOZ18jU/tQntlG+bxiJvyGzJxHKM/tRBGk97NPGocDoSq6J+vVqwZVek0wX7AP8TSP/1hzm0FUtcmj5YIwG9DQQ99mihs5i2pLLcJdX7uGWDvQT1/VlK61VDdRDOwEarcM8ParJJumh1AMfqmLVi8TyvwAOBZJQYQU1fb8hBgLrOnpdm6g3H1nBZ1uGBnfAZtabLYEpDRA83w9LwWyHNfWEDxTBONLZBbKAWszuhYrKhSQ9/0GlC9nBSuOV/CnkQbukpRiIUobx+/h2QZOHifJ1bRWk9ot9DOgTsQMEtnTG4GzQsiptuWX27V64Mc7UhNq8RUFQhSpaSmH4G4JhpLQNRIaoOHmP9ReIzFZsHGJ9vUqSscDE87H1icWAD6bZm15Ut2D7Lz6eYXOnoFOwehIuA5fcF1a2Hpf1Nj/Ay2ns5U44=
-X-Forefront-Antispam-Report: CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:EA3PR17MB469859.namprd17.prod.outlook.com;PTR:;CAT:NONE;SFS:(13230040)(1800799024)(366016)(376014)(7416014)(23010399003)(22082099003)(18002099003)(261009223027099003)(261022075727099003)(261022105027099003)(261028144727099003)(261026140227099003)(4143699003)(56012099006)(10067099003);DIR:OUT;SFP:1101;
-X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
-X-MS-Exchange-AntiSpam-MessageData-0: =?utf-8?B?ZmJub05qTnFIQ1h1TUxmVjY0M0Q1K01DQUg0TitMT2lFRGNuL3REdDY5OWJk?=
- =?utf-8?B?RXE5NDM3QTZnN2tPM1ZCYXhHUzdkSnNGcGovSGk0WTBFMzB3MDh4d2tjRDNs?=
- =?utf-8?B?YXVHS1k5bi9yRmJMRTh0L1liRDd3SXhGYWU1WlV4cGZEQlVFQnJGOHVObll5?=
- =?utf-8?B?S1dIZ084ZjBFbGthaG43RHR6Sk1LdVI3TElFZjcvN243SzZsUld2bXcvYmhD?=
- =?utf-8?B?MWM1cmJFaUhFSWJMUnN2ZmZTcExRVlhqNHpHY3B4TWFpZk9NaXBWVDdHSVpZ?=
- =?utf-8?B?TkdEbFE2ank4UXliaVhHdEo1QnAwQ0NoWHZIM0M2L29mb1MwSXdEejRUc2Fh?=
- =?utf-8?B?dStYNHB6TGR5SHZHS2JiQ1EraUloaEttWmZVSkMzRGg3YTdjZ1lWcnJpRE9H?=
- =?utf-8?B?aUxoV0h2bHpCbnF4ZWFmcWExenlrQlZMNkpyWFUxY3NSQnRCZHVoWHhSZXZM?=
- =?utf-8?B?MGxzNFl0QnpSdGRUelIrSmFBR0xTUEd6S1dGMFNGckFWb0wzSHJhZ25sQXcw?=
- =?utf-8?B?QVUxbHZMaStQQWVPTlNxTUhuZElFUmJkNEpjUWU4V1Q1YUdFcTRhbWF0NkpP?=
- =?utf-8?B?NzFDK2RBRWlnUm9hVDhsdG5VQVZYMWMrMXE0UXg5K2sxbmVJZ0h0NmFTSWJk?=
- =?utf-8?B?azl1cHowQUt1U0d3S0ZSUmhYckRRU2hadXVFWVdzWkdWNm1Eb2ZZQy9YUCtS?=
- =?utf-8?B?R2JFMEhuUjkvZnZ2eVA2aGFsV0VacjNjRkFRT0h3ZUxMbENnS0xQSDJxRUht?=
- =?utf-8?B?RFlqbXBqbG5YNmJhbWFrVmx4eHFqVjdvUGxVaFprZkxGcmN0V1gzYmN6L1hG?=
- =?utf-8?B?TmhNMnBuVVBiUVlPd2cvU1VicDFzeVk3elZlNmt3VUdjVGlNRUQxT2plZUZ5?=
- =?utf-8?B?dCtsWnNrTEdkQ1J6R2dxd3RabkZ6Vk9ZRjVMRGhJNFFSVDdjTExubDRYSW9L?=
- =?utf-8?B?dnBOQmpMQkdUWGgrdCt0aHVjK0Y4TmV1L0dZWjN5blNhMmJ2TlAvaWV3RVVG?=
- =?utf-8?B?eDh0V3hXTlY3SER3Y1ZpS085Q3lBK21ia0RZcUFsSjVZWmlJSWtjaXJlM0I0?=
- =?utf-8?B?Q0VBdldONG9FWFhaVDd5dCtJUmdwaU96WEF5UGdHQWVFNXhDQmxjTDBYYTFB?=
- =?utf-8?B?YjV1ZzZNbUV2OSt3Zi82N2JNRjM3Rlo5YmlObk9RYUozRWU2cjJUc1oxdkVX?=
- =?utf-8?B?c0ZPM3JNYXBETkc3SitDaENJWjArOFBZYXAwaVZob21RWEJMS3hnYUxCcXJj?=
- =?utf-8?B?WE9nKytGWWVyZDJOaG9ZN1J3K09LMElNcWV4MW1MWE9aaVVINEhBUlZLVWwy?=
- =?utf-8?B?ZGR1UkZuZ1B5SWZMMW5tQzg0RVBzU1VITG1jL0ZVZjlSakkvUWtRekFRODBC?=
- =?utf-8?B?UWRGbFhXb3JKSlJGTUhEKzhCaHpYZXpORHgzRmErdWx2NzdZdmZZdnduTXQ4?=
- =?utf-8?B?QkFJdW9ISVoxK0RML2tmQmJDMEZUSEx2c0JZOGRJS0pFTmt3Y29HemdUcDk3?=
- =?utf-8?B?T1RpTzdCN2ZiU0g5Y0xpZlByZHFhMUVjUXRHSTNScnNOVDZvakFlQmo3T3RE?=
- =?utf-8?B?UUxOSHpGWkNsUThHWGxxL2QwdFd4Ny9zNGVub1hGaHBhMXFRRy9ZSEowOU5J?=
- =?utf-8?B?OXpkVVJNSUVBMG85RVpwYXF1MnFnZnhoZHVYRDhqNk5VVjM1VjBJc3ZNTXgw?=
- =?utf-8?B?enFDdWhPR0RLYm1YYmpyWUR6a2drZXJTSk5xR3E5LzdteTQ4OTBNV3pnOENv?=
- =?utf-8?B?bjVvMVNIdHpqYk1ra1NURXAvdHBZZ0tMMHdjOTMxVzdKdVdESjcxV1NvZnps?=
- =?utf-8?B?Y0h2QmpQcVl3Vm5CUWRWZzVYcTBmanplSE4xY1lGdFpCK0ZTeFJ2NW1OYmUw?=
- =?utf-8?B?RGtheldFZi8xYk5UYkNiM0pFME1XVW1XVTYzbWxZdTBma2pZaDVwNUdWSjVk?=
- =?utf-8?B?UjVIOXJ6eWlEZHBNczdRb0VWalRTbEZ1SWRGa0pqK0F3YWxad3JEckFtdUtq?=
- =?utf-8?B?bWQ2U1ZyaGN5bUw1QmZmNDdWMkVjUjRSSmJqdUpkdEtiTmk0aitYK3cxRENo?=
- =?utf-8?B?WkxyRHVDcHFLdjhZd2M5YVY0bVN3d1BRVHF1ZXVaRG9PQlRmb2dxeVZiWEkx?=
- =?utf-8?B?NlQ4NEtuYjZ2N1ZjeVpQY2doVFJuUldvTnZBVWlvdHFhcWswVUgyTkVOWXVI?=
- =?utf-8?B?UGp3dVlwTWtLSkM2WFZ3eTlkUitRaERKVDlqRWRjK1FrRHlocnhwTWF1RFlV?=
- =?utf-8?B?cDFZZmpydW9XcDdhTHhOZ3Bmc2tPRFpDa3VoNlZ4YzFtdFQ5WjZUREdyR1ly?=
- =?utf-8?B?dFN5cXg4dzl6M2tObXpBcDlTdGdPVGVaZWZWQ2Y1UWI1OXVyY0EyUT09?=
-X-Exchange-RoutingPolicyChecked: op2Nl0JuW5CWRnlc1ExtYCYUR5/RUICN2v5pCzr/boi8qcy9L1/XMBrKkh9r6rsIvidasZ43GXv8QE1g12XXZBihX7KBi5HGzCKQQAEEUw1ZD2bhIFdU4uhO3tLHToyE6W9DPmDTnzju9RGgFRtzf0lmu6AskzhiKKCbVoX+s+bTCB98OCazHNwfnY7jtdC4KvEL/Gf6BnE5mKMkDM/NMgFg/dv88N0Ei5NjppJZelPsz1I0rOs6eKPt+kGBXdkE0KmPLn0xR5ItrzDlBDldMJXUp+34m1c95lSE6O3pWXK+Sgsdz5et58xPwhXWtwvdADxYCa3QT7PDZYGokE2qaA==
-X-MS-Exchange-CrossTenant-Network-Message-Id: 97c6d866-d624-43d6-6620-08df5088747c
-X-MS-Exchange-CrossTenant-AuthSource: EA3PR17MB469859.namprd17.prod.outlook.com
-X-MS-Exchange-CrossTenant-AuthAs: Internal
-X-MS-Exchange-CrossTenant-OriginalArrivalTime: 02 Dec 2026 15:25:11.1182
- (UTC)
-X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
-X-MS-Exchange-CrossTenant-Id: 514876bd-5965-4b40-b0c8-e336cf72c743
-X-MS-Exchange-CrossTenant-MailboxType: HOSTED
-X-MS-Exchange-CrossTenant-UserPrincipalName: MglAybhSqoQkiREQ4UHOjjVEgBVn0aldlK/NCX7Ns4A1d+/iBTsuoxMOQEqX0UIwCIicBYe/X6d4FmXQJRdFgQ==
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: SJ0PR17MB6497
-X-OriginatorOrg: akamai.com
-X-Proofpoint-Virus-Version: vendor=nai engine=6900 definitions=11984
- signatures=596817
-X-Proofpoint-Spam-Details: rule=notspam policy=default score=0 phishscore=0
- bulkscore=0 spamscore=0 malwarescore=0 adultscore=0 suspectscore=0
- lowpriorityscore=0 classifier=typeunknown authscore=0 authtc= authcc=
- route=outbound adjust=0 reason=mlx scancount=1 engine=8.19.0-2611040000
- definitions=main-2612020061
-X-Proofpoint-Spam-Info: AW1haW4tMjYxMjAyMDA2MSBTYWx0ZWRfXy7WYmSJT+zay
- dC1rnHmXmjkVyl+Q3lzXD2Gaviq/9Vt5zyeEJRwxIQvyvwRFEVBrJzq40jH9lKUGwz9tHtucRSe
- mSlChZJkFKz5JSr2vvvM/T4txBed6bg=
-X-Proofpoint-GUID: v0ci1WqMt3x5_PJRybG_p4bqsKHLydKE
-X-Proofpoint-ORIG-GUID: v0ci1WqMt3x5_PJRybG_p4bqsKHLydKE
-X-Authority-Analysis: v=2.4 cv=ROcmjIi+ c=1 sm=1 tr=0 ts=6b10385f cx=c_pps
- a=3lD5tZmBJQAvN++OlPJl4w==:117 a=3lD5tZmBJQAvN++OlPJl4w==:17
- a=6eWqkTHjU83fiwn7nKZWdM+Sl24=:19 a=z/mQ4Ysz8XfWz/Q5cLBRGdckG28=:19
- a=lCpzRmAYbLLaTzLvsPZ7Mbvzbb8=:19 a=xqWC_Br6kY4A:10 a=IkcTkHD0fZMA:10
- a=pUM-KoujPXoA:10 a=VkNPw1HP01LnGYTKEx00:22 a=Ifg-1AOnLHOf1gn6spyb:22
- a=Pq72nHwyFlvh3xMh7ENp:22 a=968KyxNXAAAA:8 a=zZ1lGP458JNaOKxFhD4A:9
- a=QEXdDO2ut3YA:10
-X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjAyMDA2MSBTYWx0ZWRfXy18y49Rc0gr1
- /LkLyA39JM98Y10DrPB7Tw0RLnZfA5Qd/KYSo7i9/IeXa8+t9e+LfftTAPvcepsIuBBDz5u8ewd
- 1Tt6KZZPE0Qp4QTRo04H5EHeUWAM6RH34zXU1rGkRMbBSInD88hzJ0KWQkMJzvwnAB3qKyaCK55
- TKuLMmXcDmCTeE/AJ8WakXWD3klaPVOVOssZgQmahqj57QrFAfi47Wt4OFqoDFWqRmrBZT+v/yy
- EnBZWK8XGnZsecuQ/+RHzkap2LDQP5eO6z/p8Bqn1Lxkdm8NcG80kg5ODcoKxJTgTl1M81xiLGA
- vnJ+hY0cvcZ/eUaQ9e2XYbidYmGDNzD0/wm6SpfcW2C6qDE481bXC1mOS2/NijlQptlJoTgSmJS
- o6H1o3V2P1N3VK0Jzy5ovS6+YboCMwu19Ppv/dGuMieD1XxE3Ei7g4dUdanI4fqspvvsRBPsWaf
- 4bpSLS4xvfHnzWwuzKw==
-X-Proofpoint-Virus-Version: vendor=nai engine=6900 definitions=11984
- signatures=596817
-X-Proofpoint-Spam-Details: rule=notspam policy=default score=0 phishscore=0
- lowpriorityscore=0 adultscore=0 clxscore=1015 priorityscore=1501
- malwarescore=0 bulkscore=0 suspectscore=0 impostorscore=0 spamscore=0
- classifier=typeunknown authscore=0 authtc= authcc= route=outbound adjust=0
- reason=mlx scancount=1 engine=8.22.0-2612010000 definitions=main-2612020061
+Content-Type: multipart/signed; protocol="application/pgp-signature"; micalg=pgp-sha512; boundary="------2a912d4c86bd91fbfc9a793b5f0ef2cecef9fbe89cc8b1179f4201a18c589cc5"; charset=utf-8
 
+This is an OpenPGP/MIME signed message (RFC 4880 and 3156)
+--------2a912d4c86bd91fbfc9a793b5f0ef2cecef9fbe89cc8b1179f4201a18c589cc5
+Content-Type: multipart/mixed;boundary=---------------------2f5e573ac42b33ea1529d55035cc40a7
 
+-----------------------2f5e573ac42b33ea1529d55035cc40a7
+Content-Transfer-Encoding: quoted-printable
+Content-Type: text/plain;charset=utf-8
 
-On 12/2/26 8:48 AM, Sasha Levin wrote:
-> !-------------------------------------------------------------------|
->    This Message Is From an External Sender
->    This message came from outside your organization.
-> |-------------------------------------------------------------------!
-> 
->> Reverting these two commits on v6.18.66 fixes it:
->>
->>     git revert --no-commit d73f79d1a2c2 daeffb841bb9
-> 
-> The revert of the c7bde43f6daf ("mm/hugetlb_vmemmap: fix incorrect vmemmap
-> restore in rollback") backport is already queued for 6.18 and 6.12. Could you
-> test 6.18 with only that revert, keeping the c0b495b91a47 ("mm/hugetlb:
-> refactor code around vmemmap_walk") backport?
-> 
-> Once you confirm, Muchun's adapted fix
-> <20261130035130.2441486-1-songmuchun@bytedance.com> will be queued for 6.18 and
-> 6.12.
-> 
+#regzbot introduced: v7.2..v7.3
 
 Hi,
 
-I've tested v6.18.66 with only d73f79d1a2c2 reverted (git revert 
-d73f79d1a2c2), x86-64, CONFIG_HUGETLB_PAGE_OPTIMIZE_VMEMMAP=y with HVO 
-enabled, booted with init_on_free=1 so the page sanity checks are on.
+Since 7.3, the discrete NVIDIA GPU on Lenovo Legion 5 Pro Gen 7 Intel
+laptops frequently enumerates with BAR1 at its 256 MiB power-on default
+instead of the Resizable BAR size the firmware programs (4 GiB / 8 GiB).
+The GPU then can't be initialized by any driver. 7.2.x and 6.18.y LTS
+are fine on the same machines. I haven't been able to bisect (each
+failure needs a full power-off with AC unplugged to recover), so this is
+a characterization in the hope it points someone at the cause.
 
-The reproducer from my first mail now exits 0 and dmesg has no "Bad page
-state" reports. Unmodified v6.18.66 reports on the first run.
+Affected (three independent reports, same platform family, three
+different GPUs):
+- Legion 5 Pro 16IAH7 (82S0), BIOS J2CN61WW, GA107 RTX 3050 Ti
+=C2=A0 [10de:25e0] (this report, Arch)
+- Legion 5 Pro 16IAH7H (82RF), BIOS J2CN61WW, GA104 RTX 3070 Ti
+=C2=A0 [10de:24e0] (Fedora 44,
+=C2=A0 https://bugzilla.redhat.com/show_bug.cgi?id=3D2577519)
+- Legion 5 Pro 82RF, BIOS J2CN40WW, GA106 RTX 3060 [10de:2560] (Arch,
+=C2=A0 https://github.com/zen-kernel/zen-kernel/issues/427; also reproduce=
+d
+=C2=A0 on stock 7.3.4-arch)
+All have the GPU at 01:00.0 behind the Alder Lake CPU root port 00:01.0
+[8086:460d]. Reports of the same card in other vendors' laptops on 7.3
+don't show this.
 
-I only exercised the normal restore path (shrinking nr_hugepages). I
-did not test the vmemmap_remap_free() rollback path that d73f79d1a2c2 
-was written to fix.
+Symptom (bad boot, before any GPU driver loads):
+=C2=A0 pci 0000:00:01.0: broken device, retraining non-functional downstre=
+am link at 2.5GT/s
+=C2=A0 pci 0000:00:01.0: removing 2.5GT/s downstream link speed restrictio=
+n
+=C2=A0 pci 0000:01:00.0: [10de:25e0] type 00 class 0x030000 PCIe Legacy En=
+dpoint
+=C2=A0 pci 0000:01:00.0: BAR 1 [mem 0x00000000-0x0fffffff 64bit pref] =C2=A0=
+ =C2=A0 =C2=A0<- 256 MiB
+Good boot (7.2.15, same sequence, same retrain messages):
+=C2=A0 pci 0000:01:00.0: BAR 1 [mem 0x00000000-0xffffffff 64bit pref] =C2=A0=
+ =C2=A0 =C2=A0<- 4 GiB
+On the 82RF the ReBAR capability still reports "current size: 8GB" while
+Linux sized BAR1 at 256M, and the upstream bridge window is still the
+full 8 GiB.
+
+The driver then fails (NVRM kbusVerifyBar2 "returned garbage",
+RmInitAdapter failed 0x24:0x72), which looks like the GPU lost its
+firmware-time initialization. On 2 of 3 machines, failed boots were also
+followed by early memory corruption (Bad page map / Bad rss-counter /
+swap_put_entries_direct WARNING in udev-worker). That may be a
+consequence of the driver's error path rather than the PCI issue itself.
+
+Results on the 82S0 (journal-verified):
+- 7.3.4 (arch and zen): 5 of 6 boots bad; the first-ever 7.3 boot was
+=C2=A0 good.
+- 7.2.15: 0 of 10+ bad. 6.18.63: 0 of 3 bad from a clean state.
+- After a bad 7.3 boot, a warm reboot into 6.18.63 is ALSO bad (256
+=C2=A0 MiB). Only a full power-off with AC unplugged clears it, after whic=
+h
+=C2=A0 6.18/7.2 are fine again.
+- 7.3 also went bad on a warm reboot straight from a clean 6.18 or 7.2
+=C2=A0 boot, so it doesn't need prior bad state.
+- One 7.3 boot also lost the root NVMe (initramfs emergency shell).
+
+What I checked, in case it saves someone time:
+- Kernel log up to 01:00.0 enumeration is identical between good 7.2.15
+=C2=A0 and bad 7.3.4 boots, apart from noise and the 00:1d.0 empty-slot
+=C2=A0 change from "PCI: Skip Target Speed quirk on clamped ports with no
+=C2=A0 link" (also in 6.18.63, which works). The platform _OSC masks are
+=C2=A0 identical.
+- The cmdline has pcie_aspm=3Doff pcie_port_pm=3Doff, so _OSC does not gra=
+nt
+=C2=A0 native PCIe control ("not requesting OS control; OS requires
+=C2=A0 [ExtendedConfig ASPM ClockPM MSI]"). AER/DPC/pciehp changes therefo=
+re
+=C2=A0 shouldn't apply. pcieport was already bound to 00:01.0 on 7.2.
+- I read the v7.2..v7.3 diffs of drivers/pci core, drivers/pci/pcie,
+=C2=A0 arch/x86/pci, drivers/acpi/{scan,bus,pci_root,power,ec}.c and
+=C2=A0 drivers/iommu/intel/dmar.c. I could not find anything that acts on
+=C2=A0 this device or port before 01:00.0's BARs are read on this platform=
+.
+=C2=A0 WAKE# configuration is OF-only, the new x86 fixups are AMD-only, th=
+e
+=C2=A0 MPC IRBNCE quirk matches only old PCH root ports, and the EC change=
+ is
+=C2=A0 GPIO-IRQ only. I also checked the 7.3.1=E2=80=937.3.4 stable patche=
+s not
+=C2=A0 present in 6.18.55=E2=80=9363 and found nothing relevant to x86 PCI=
+.
+- On every boot (7.2 and 7.3) the link to the GPU is down at handoff
+=C2=A0 (the failed-link quirk fires). The quirk does two back-to-back
+=C2=A0 target-speed changes within ~60 =C2=B5s, and 01:00.0's config space=
+ is read
+=C2=A0 ~4 ms later. If the link drops during those retrains, the GPU sees =
+a
+=C2=A0 reset after firmware set it up, which would match the 256 MiB defau=
+lt
+=C2=A0 BAR and lost init. However, that sequence and its timing look the s=
+ame
+=C2=A0 on 7.2 and 7.3, so I can't explain why only 7.3 is affected.
+
+Questions:
+- Is there anything in 7.3 that could make the endpoint behind an Intel
+=C2=A0 PEG root port go through a reset (link down / hot reset) during ear=
+ly
+=C2=A0 boot, not visible in dmesg?
+- Would booting 7.3 with the failed-link quirk bypassed, or with a delay
+=C2=A0 after it, be a useful experiment? I can test patches, a few boots a=
+t a
+=C2=A0 time, and can provide full dmesg and lspci -vvv for good and bad bo=
+ots
+=C2=A0 on 7.2.15 / 7.3.x.
 
 Thanks,
+Daniel Walker
+-----------------------2f5e573ac42b33ea1529d55035cc40a7--
 
--Jason
+--------2a912d4c86bd91fbfc9a793b5f0ef2cecef9fbe89cc8b1179f4201a18c589cc5
+Content-Type: application/pgp-signature; name="signature.asc"
+Content-Description: OpenPGP digital signature
+Content-Disposition: attachment; filename="signature.asc"
+
+-----BEGIN PGP SIGNATURE-----
+
+wrsEARYKAG0FgmsQQ8wJEIxG5w4adFS3RRQAAAAAABwAIHNhbHRAbm90YXRp
+b25zLm9wZW5wZ3Bqcy5vcmcgvL41XsRbzWKqUK2Ci2oWsJ68ubh5KXL6zu3L
+ENjCJhYhBKmw+ejqL4ahTyV+vYxG5w4adFS3AACqgQEArEh4BsNY4O2bKO5u
+YNCwc1jCTaMWptz8HKC+h85c3KkA/20qnMrv1Hc/Tan8y+dWWPPacesuvTMF
+IbWAacb1rb0G
+=3BrW
+-----END PGP SIGNATURE-----
+
+
+--------2a912d4c86bd91fbfc9a793b5f0ef2cecef9fbe89cc8b1179f4201a18c589cc5--
 
