@@ -1,77 +1,109 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=192.198.163.9
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.222.181
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796215740;
-	b=xgM5pkbjNCteTpocSvNvzWdZMvICN9mcc3RcfEO3UcjXshGLUthaj9rQFkcY8d6oi2K2
-	 zhGB7OP8DN1WwsDu7uTIxj/pk2EyQOzPJas95um5bnYUo4Ccz158rcxssffp+WNJg/bY+
-	 AKgP6JuzfqOdgzbtjSuOvvZmXLvr2XnUvVSs352sDGYJy+6rYuDqLh9Xmr2s2b8iYKwQv
-	 uYfGOo8EZh33U/Ygw0kD1MQMZ8vKDPeUVeRSpCfHHMiaRWtyj0Tw1XvfaoQKosqbGuGWl
-	 LnX3Vn7Bxo8Gt04U9F7/+5bsDDV5RogJdke+7WmytB9hu8CqWCoIsey9Gn48/Z0G3gQ==
+	t=1796217168;
+	b=4KMCRmGTkWefvVxm9dkbxzT5is8MlIG36eb1mtgXLgKBmd2RYpXFUWq3VRySRHbdoZfn
+	 gcMDeE3gfcu/43rMNTbO3DqpqRXAB+ih3Enxtfj5IZ1cb2kRC42qlLpS5anGu1HCcU6Dl
+	 3HdfS0pXPZKi3xLQAes4jX0L/hQ6+4dqQ82nnNmO2MqUoCHsWtfi7c5J3GNC+s+IP6gAk
+	 ZEX8MmBmkA65FQ8+Hhpymj8yBj0yyAQ0vRnlj0kMgyApEOHPGT5sakdlpB4T/OUNqOMeT
+	 ndg30zjNc/DB6NK6ynUJTWhPlX4QXa4SpdWH49/TGM10UTEc6VqYhJ66RyirdhxHlhw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796215740;
-	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
-	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
-	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:From:Date:To:cc:
-	 Subject:In-Reply-To:Message-ID:References:MIME-Version:Content-Type;
-	bh=II6IuWN5JhIaYUrp2RAuSusHTh8wyqcYW6j91FAO5vk=;
-	b=wEimMu4YiILpZ5pPXGJMVEpAO11FD1ZeHnd9PufFLwbw4UcXr7qtKJCIHTelYoMGUtH6
-	 rPBqa6Ya7JUdnLDMuEfj4HE0T6NcrRQwHcaQ9etKzgpWQV13+DbR5isFwU/r0kLVEzuv3
-	 FxtZxpnguRLg29iWsCOi8EWUtwvzwVziXXu6gne4kN9lAv5iuXDOW3x4RBA+ZvYKEgGfP
-	 rmcOOkJc+VLzFKjxSNXb3L8fYTF/lH2c5D5C1wr6Eqgtvk2rGF/hVk/UffivqqA/CZ079
-	 lu7qnfrVyTkgATvI9IOr4vi9cmMoXZPsTI749q3pcew8rqwY6DgWieGDnHg0nR8Fztg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796217168;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
+	 MIME-Version:Content-Transfer-Encoding;
+	bh=7Xgv3xGWlY/UeP9gmfyjGY97Z1zxVRXq14pK83aHdU4=;
+	b=ayjhN1n+c1yaFPpu4rWB6D412pKdziFLSkye0O+Wtnh3iToCcfMvGir3wM1yBLKXyA3b
+	 sbvBR3dKDLwzZPEvMhFSCOGmakHmcf3c8cfdumgvIF93CxhyK2I5FCaDxxDrz3bt2FnR0
+	 0eAHY9BBLRAMpq1CQBBTVGNuKpT16IpcBS4PGroxsiYoSwRA9Jl5FFyOgD7gFIrRU6SF1
+	 G31yrTI1eduFe5pzI6cGZPpkBEgbXere2YULoCoNzTYCMGVwvXtQirzUPnRcZ0+Nr0O62
+	 bSOaPex3zSRM2ReaIupr27ek5xzNCePljRuG5Sr/8T5bcG60X/7PbkUqKc3PExZ4BhQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linux.intel.com;
-	spf=pass smtp.mailfrom=linux.intel.com;
-	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=Rwv1Tf61;
-	arc=none smtp.remote-ip=192.198.163.9
-Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.9])
-	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
+	dmarc=none header.from=thinkoid.org;
+	spf=none smtp.mailfrom=thinkoid.org;
+	dkim=pass header.d=thinkoid-org.20260707.gappssmtp.com header.i=@thinkoid-org.20260707.gappssmtp.com header.a=rsa-sha256 header.s=20260707 header.b=YfRu9T1z;
+	arc=none smtp.remote-ip=209.85.222.181
+Received: from mail-qk1-f181.google.com (mail-qk1-f181.google.com [209.85.222.181])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B4413606A322
-	for <regressions@lists.linux.dev>; Wed,  2 Dec 2026 12:48:59 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B4413606A322
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.intel.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.intel.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D8124606A323
+	for <regressions@lists.linux.dev>; Wed,  2 Dec 2026 13:12:47 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D8124606A323
+Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=thinkoid.org
+Authentication-Results: smtp.subspace.kernel.org; spf=none smtp.mailfrom=thinkoid.org
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=Rwv1Tf61
+	dkim=pass (2048-bit key) header.d=thinkoid-org.20260707.gappssmtp.com header.i=@thinkoid-org.20260707.gappssmtp.com header.a=rsa-sha256 header.s=20260707 header.b=YfRu9T1z
+Received: by mail-qk1-f181.google.com with SMTP id af79cd13be357-9496473b511so1537063885a.0
+        for <regressions@lists.linux.dev>; Wed, 02 Dec 2026 05:12:47 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
-  t=1796215739; x=1827751739;
-  h=from:date:to:cc:subject:in-reply-to:message-id:
-   references:mime-version;
-  bh=II6IuWN5JhIaYUrp2RAuSusHTh8wyqcYW6j91FAO5vk=;
-  b=Rwv1Tf610Mr7JSPd8wZHD3jS8XgqleOs9RG11VA/+tlNfm8CbTtL/Osf
-   f6oNJhVAMtlUr2EkguqP02F0V4IWa6f2+f5KeGgRlCk5o0j7OrfHP2hl2
-   XsV+3nujnrGPISLuI3Em2DNveg6cfakaasOlEF+0aoB5xn8l+Mn5cpBCV
-   F3AZcEm/UFsqkaaNKaGRFMPBbjYugrpck2cH3R5zZFDf1TABUCsQVO/CM
-   R2/N/gPFEPOf/jEDLJ6zDoVmDB+GVVZmpPnkzDPuqyNyywB40vaSfmpB6
-   UbSHCiZHidyzoBcM5WiNOES3BQ8MrH8epwk2brlF/ALTVgo6KxH2/t2dH
-   w==;
-X-CSE-ConnectionGUID: zIVKMVVsTGCz/Yc4OqPJJw==
-X-CSE-MsgGUID: eQBzwUsgSICrFBlGz/JNyA==
-X-IronPort-AV: E=McAfee;i="6800,10657,11984"; a="4994132"
-X-IronPort-AV: E=Sophos;i="6.27,246,1787036400"; 
-   d="scan'208";a="4994132"
-Received: from orviesa007.jf.intel.com ([10.64.159.147])
-  by fmvoesa103.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 02 Dec 2026 04:48:59 -0800
-X-CSE-ConnectionGUID: drbwLb66Q/uA/rUhUsXWdQ==
-X-CSE-MsgGUID: Pr0YTJnhR3Ku3SQlSdHhmg==
-X-ExtLoop1: 1
-X-IronPort-AV: E=Sophos;i="6.27,246,1787036400"; 
-   d="scan'208";a="13522923"
-Received: from ijarvine-mobl1.ger.corp.intel.com (HELO localhost) ([10.245.245.219])
-  by smtpauth.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 02 Dec 2026 04:48:56 -0800
-From: =?UTF-8?q?Ilpo=20J=C3=A4rvinen?= <ilpo.jarvinen@linux.intel.com>
-Date: Wed, 2 Dec 2026 14:48:53 +0200 (EET)
-To: Greg Lamberson <greg@lamco.io>
-cc: Bjorn Helgaas <bhelgaas@google.com>, 
-    =?ISO-8859-15?Q?Ilpo_J=E4rvinen?= <ilpo.jarvinen@linux.intel.com>, 
-    linux-pci@vger.kernel.org, LKML <linux-kernel@vger.kernel.org>, 
-    regressions@lists.linux.dev
-Subject: Re: [PATCH] PCI: Don't move a window's start when it holds a
- non-power-of-2 resource
-In-Reply-To: <179619168710.49678.17788537403657229665@lamco.io>
-Message-ID: <14697f43-d43b-886d-7cc9-36f96c3f100d@linux.intel.com>
-References: <179619168710.49678.17788537403657229665@lamco.io>
+        d=thinkoid-org.20260707.gappssmtp.com; s=20260707; t=1796217167; x=1796821967; darn=lists.linux.dev;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=7Xgv3xGWlY/UeP9gmfyjGY97Z1zxVRXq14pK83aHdU4=;
+        b=YfRu9T1zH5YYPywDSAqqV8Dp9WX6/QxYjzPRzL9o58s4sPVN5uNYDZkl66Uzfe+nDP
+         NT3mRIQdH9FaAzXIbIQ4Notjhn3UaQ2vRVlJjmfIgIepgJ2RvzmlebuB2xsJ0YQ/9zyu
+         KWBsVOycBVV2/bFOelupnyaffjNCxihEuQAZiwETvlPtmkCv/ilCP/svPZ09ZvySsjwT
+         RwsHiZUD5gSCmrOefO+c9nrqbQkFtZ3eorPlRxyC0IZ69nIUXxc299+hqe7en+cg4FSG
+         0W573ewFVLclgs3yYR2RgYK0W9Ujp4LABtoFGS1UbfbzBNSpAjCKFbR9Ji3xr3rgbSoE
+         rTSg==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796217167; x=1796821967;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
+         :to:cc:subject:date:message-id:reply-to:content-type;
+        bh=7Xgv3xGWlY/UeP9gmfyjGY97Z1zxVRXq14pK83aHdU4=;
+        b=Gz2iisOLEbWdQ6thUOpGDJsaD9Xr081p6iCz8o350zAEABOtYo+qPcvrZMhb1BDsiM
+         nuin9ED0535knalj+jPZSHcrzGJ0ADtwFqaNcYTCOLVM3VxIWdKaEje6PGwpiln6HYPS
+         ocLWIeLVBAEwv7JXdyqJfnu/yvKk8pDcYLMQK2l7iTPpYFOg3cN1RXJmkYDZYDCb5RN5
+         J/whlYxCmuouFqggC+M2/Ai4EREAj3CFY1TzJ2kNgEAyrB+eyXlDTP1v/plhSVE7grk8
+         5Uyrz9GKVBde/N2RyGrNcPhEvsJDPGL8/0+QDhWHsdZkIqbiT/8xc4kqgthkN7uWipIV
+         dQiw==
+X-Forwarded-Encrypted: i=1; AL+hErHZx/y8eDYI1PPGIwaLVYi88yGe0TdPRBPnohlznMMEEjF07fACZ22z0wKihuYR9rFbq9wmkInyT7qs8g==@lists.linux.dev
+X-Gm-Message-State: APuU4Z89/sE8QVuG9ShS72nwkbsQzQ2W7D5NSTg9pbj4E27Jj6naJ/ii
+	X1rAx3c9NDQ/6I5isAu9HQ2K0FW5FEXPJ3216o6NxLtg8p9Ahf+mv0Nci+X9wuuEx5o=
+X-Gm-Gg: AZFdTZe2yjYAuOWl86JF40Y/dtvDr63YYvigyvOLem2K067gso6JkbVjGXIbVGW1WnE
+	0eS9a6Q+5evqkIkkJGvg6DFik/dKqpIbSr2f2gsXZ4n3bB8pe0FkBEm9ZcLESEBn4lkjUEQZDjJ
+	IjtaMLLzlfInW89kvA7ZwaHdzLBtU+r1XiFx0isQY1hgbAeQvV2A6g7n/L5+FmjBHhdBMHYeB0z
+	S5MZuM7KNRMOmobHmImpcSJ/J4rJGcSgGqnY6BELeEQXNglsQ9dYDi8n1a2Q+PzG2yfTLYHOJdw
+	htkJHAbItdv9EZjseoilZeXtUScyDxQaUERoVww0C9DVUGJE+BWnXEXchbKqQPL3mphrq07kxNM
+	0p5er9rnAlXYIn3AWum6q4+wzJWmXg/dMmm2LL+Aw71UfzewBSePS44e6m/ZlohbiZ7G7w9nG4f
+	hLzT0ir0TOrbXygABg8jWbI0Hb8Wg4X3WkYPC3mZYN1LlCZeQCj75jwbgIt+SEjjF+TuVzSOD7Q
+	i4R186XDQtlNDG+squ25hrIASmpNgQ593Pdsf6RXqhBvPnud/Y2acv17LAVZcuHfximaapiJsZo
+	qGrQsA==
+X-Received: by 2002:a05:620a:2792:b0:93e:64ac:5dfd with SMTP id af79cd13be357-949b3402246mr6992834485a.3.1796217166542;
+        Wed, 02 Dec 2026 05:12:46 -0800 (PST)
+Received: from armok ([2605:a601:9b7d:cc00::4])
+        by smtp.gmail.com with ESMTPSA id af79cd13be357-949c555faf9sm2986484285a.0.2026.12.02.05.12.45
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Wed, 02 Dec 2026 05:12:46 -0800 (PST)
+From: Liviu Nicoara <lnicoara@thinkoid.org>
+To: Thorsten Leemhuis <regressions@leemhuis.info>,
+	Burke Cates <burke.cates@gmail.com>,
+	Simona Vetter <simona@ffwll.ch>,
+	David Airlie <airlied@gmail.com>
+Cc: Abhinav Kumar <abhinav.kumar@linux.dev>,
+	Dmitry Baryshkov <dmitry.baryshkov@oss.qualcomm.com>,
+	robin.clark@oss.qualcomm.com,
+	Yongxing Mou <yongxing.mou@oss.qualcomm.com>,
+	Jessica Zhang <jesszhan0024@gmail.com>,
+	Sean Paul <sean@poorly.run>,
+	Marijn Suijten <marijn.suijten@somainline.org>,
+	Dmitry Baryshkov <lumag@kernel.org>,
+	Xilin Wu <sophon@radxa.com>,
+	Gianfranco Mariotti <gianfranco.mariotti94@gmail.com>,
+	linux-arm-msm@vger.kernel.org,
+	dri-devel@lists.freedesktop.org,
+	freedreno@lists.freedesktop.org,
+	linux-kernel@vger.kernel.org,
+	regressions@lists.linux.dev
+Subject: Re: [PATCH] drm/msm/dp: skip the link teardown after a failed enable
+Date: Wed,  2 Dec 2026 08:12:30 -0500
+Message-ID: <20261202131230.26167-1-lnicoara@thinkoid.org>
+X-Mailer: git-send-email 2.56.0
+In-Reply-To: <dadc3866-dbad-4990-accf-c662a5bcf529@leemhuis.info>
+References: <dadc3866-dbad-4990-accf-c662a5bcf529@leemhuis.info>
 X-Mailing-List: regressions@lists.linux.dev
 List-Id: <regressions.lists.linux.dev>
 List-Post: <mailto:regressions@lists.linux.dev>
@@ -81,131 +113,58 @@ List-Unsubscribe: <mailto:regressions+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:regressions+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=US-ASCII
+Content-Transfer-Encoding: 8bit
 
-On Wed, 2 Dec 2026, Greg Lamberson wrote:
+On Tue, 1 Dec 2026 12:18:17 +0100, Thorsten Leemhuis wrote:
+> Given that we are close to -rc6 (which is where Linus wants all known
+> regressions to be fixed), I'm considering to ask Linus to pull this
+> straight from the list.
+>
+> Dave, Sima: Or do you want to pick this up for this weeks -fixes pull?
 
-> pci_align_resource() moves a bridge window's start down by the part of
-> its size that isn't a multiple of its alignment, so the smaller
-> resources can fill the space before the first aligned address. That
-> relies on every resource below the window having a power-of-2 size. An
-> IOV resource is the VF BAR size times TotalVFs, which isn't a power of 2
-> unless TotalVFs is.
-> 
-> On an Intel Arc Pro B60, BAR 2 is 32 GiB and each of the seven VF BAR 2s
-> is 8 GiB, so the window needs 88 GiB plus 128 MiB, aligned to 32 GiB.
-> Its start is moved down by 24 GiB plus 128 MiB, BAR 2 is placed at the
-> lowest 32 GiB boundary in the window, and the 56 GiB IOV resource then
-> fits neither below nor above it. Since v7.1, enabling SR-IOV fails:
-> 
->   xe 0000:03:00.0: not enough MMIO resources for SR-IOV
->   xe 0000:03:00.0: [drm] PF: Failed to enable 5 VFs (-ENOMEM)
-> 
-> Keep the aligned start for a window that holds a resource whose size
-> isn't a power of 2, directly or behind child bridges.
-> 
-> Fixes: 9036bd0efcb6 ("PCI: Align head space better")
-> Cc: stable@vger.kernel.org # v7.1+
-> Signed-off-by: Greg Lamberson <greg@lamco.io>
-> ---
-> I tested this on Proxmox's 7.3.5 kernel with the patch applied, on an
-> AMD Raphael board with the B60 behind the card's own switch. With the
-> patch, VF BAR 2 is assigned at the same address v7.0 gives it and all
-> five VFs come up. Without it, the same kernel logs the two lines above.
-> I haven't booted pci/next or mainline on that machine. The patch
-> applies cleanly to both, and setup-res.c builds with W=1 on pci/next
-> without warnings.
-> 
-> I used Claude (claude-opus-5-5) to trace the cause and write this
-> patch. I've reviewed the change and tested it on the affected machine.
+Another data point for taking this in -rc6: this regression also hits
+organically on mainline-supported X1E80100 (Dell XPS 13 9345, external
+USB-C DisplayPort monitor) running v7.4-rc5 with unmodified
+drivers/gpu/drm/msm (the only local patches are board DTS additions for
+audio, camera, and thermal zones).
 
-Hi,
+When the external DP attach fails to enable ctrl_link (-16) during
+.atomic_enable() and the connector is then turned off, the unguarded
+msm_dp_ctrl_off_link() in msm_dp_display_unprepare() takes an EL1
+synchronous external abort and the machine resets seconds later:
 
-Have you tested if the PCI resource placement generalization series v5 
-fixes your problem:
+  [   21.612656] disp_cc_mdss_dptx1_link_clk status stuck at 'off'
+  [   21.612665] WARNING: drivers/clk/qcom/clk-branch.c:87 at clk_branch_toggle+0x180/0x1a4, CPU#5: tyler/1463
+  [   21.612999] Failed to enable clk 'ctrl_link': -16
+  [   21.613001] [drm:msm_dp_ctrl_enable_mainlink_clocks [msm]] *ERROR* Unable to start link clocks. ret=-16
+  [   21.613013] [drm:msm_dp_display_atomic_enable [msm]] *ERROR* Failed link training (rc=-16)
+  [   21.613024] [drm:msm_dp_display_atomic_enable [msm]] *ERROR* DP display prepare failed, rc=-16
+  [   22.134699] Internal error: synchronous external abort: 0000000096001610 [#1]  SMP
+  [   22.134828] CPU: 5 UID: 1001 PID: 1463 Comm: tyler Tainted: G   M    W           7.4.0-rc5-1.1-aarch64-ARTIX #1 PREEMPT(full)
+  [   22.134832] Hardware name: Dell Inc. XPS 13 9345/0W8JXV, BIOS 2.15.0 08/31/2026
+  [   22.134836] pc : msm_dp_ctrl_off_link+0x4c/0xa8 [msm]
+  [   22.134853] lr : msm_dp_ctrl_off_link+0x44/0xa8 [msm]
+  [   22.134888] Call trace:
+  [   22.134889]  msm_dp_ctrl_off_link+0x4c/0xa8 [msm] (P)
+  [   22.134901]  msm_dp_display_atomic_post_disable+0x64/0x190 [msm]
+  [   22.134911]  msm_dp_bridge_atomic_post_disable+0x18/0x40 [msm]
+  [   22.134921]  drm_atomic_bridge_chain_post_disable+0x88/0x260 [drm]
+  [   22.134934]  drm_atomic_helper_commit_encoder_bridge_post_disable+0xf8/0x19c [drm_kms_helper]
+  [   22.134940]  drm_atomic_helper_commit_modeset_disables+0x2c/0x80 [drm_kms_helper]
+  [   22.134944]  msm_atomic_commit_tail+0x198/0x590 [msm]
+  [   22.135032] Code: 9129c063 97f5b6aa f9401a61 d503201f (b9400020)
 
-https://lore.kernel.org/linux-pci/20261106134341.39493-1-ilpo.jarvinen@linux.intel.com/
+From the disassembly of msm_dp_ctrl_off_link+0x4c, the faulting
+instruction (b9400020: ldr w0, [x1]) is the first REG_DP_MAINLINK_CTRL
+read inside msm_dp_ctrl_mainlink_disable(), before DP_SW_RESET is
+reached.
 
---
- i.
+On v7.2.14 (before 1bda647ce61b), the same disp_cc_mdss_dptx1_link_clk
+-16 failure hit six times in one boot without taking an abort, because
+msm_dp_display_disable() returned early on !power_on.
 
->  drivers/pci/setup-res.c | 50 +++++++++++++++++++++++++++++++++++++++++
->  1 file changed, 50 insertions(+)
-> 
-> diff --git a/drivers/pci/setup-res.c b/drivers/pci/setup-res.c
-> index 376f09630a4a..8b2b6d5ef5ed 100644
-> --- a/drivers/pci/setup-res.c
-> +++ b/drivers/pci/setup-res.c
-> @@ -260,10 +260,49 @@ resource_size_t pci_resource_alignment(const struct pci_dev *dev,
->  	return resource_alignment(res);
->  }
->  
-> +/*
-> + * Whether @win of @bus->self holds, directly or behind child bridges, a
-> + * resource whose size isn't a power of 2. An IOV resource is the VF BAR size
-> + * times TotalVFs, so it's a power of 2 only when TotalVFs is.
-> + */
-> +static bool pbus_window_holds_npot(struct pci_bus *bus,
-> +				   const struct resource *win)
-> +{
-> +	struct pci_dev *dev;
-> +
-> +	list_for_each_entry(dev, &bus->devices, bus_list) {
-> +		struct resource *r;
-> +		int i;
-> +
-> +		pci_dev_for_each_resource(dev, r, i) {
-> +			if (!r->flags || (r->flags & IORESOURCE_DISABLED) ||
-> +			    !resource_size(r))
-> +				continue;
-> +			if (pbus_select_window(bus, r) != win)
-> +				continue;
-> +			if (pci_resource_is_bridge_win(i)) {
-> +				if (dev->subordinate &&
-> +				    pbus_window_holds_npot(dev->subordinate, r))
-> +					return true;
-> +				continue;
-> +			}
-> +			if (!is_power_of_2(resource_size(r)))
-> +				return true;
-> +		}
-> +	}
-> +
-> +	return false;
-> +}
-> +
->  /*
->   * For mem bridge windows, try to relocate tail remainder space to space
->   * before res->start if there's enough free space there. This enables
->   * tighter packing for resources.
-> + *
-> + * The head can only be filled when every resource below the window has a
-> + * power-of-2 size. A resource that isn't one may be larger than the head and
-> + * still need its own alignment, so a window holding one keeps its aligned
-> + * start.
->   */
->  resource_size_t pci_align_resource(struct pci_dev *dev,
->  				   const struct resource *res,
-> @@ -290,6 +329,17 @@ resource_size_t pci_align_resource(struct pci_dev *dev,
->  	if (empty_res->start > start_addr)
->  		return res->start;
->  
-> +	/*
-> +	 * @res is the allocator's copy of the window, so find the window itself
-> +	 * among the bridge's resources by type.
-> +	 */
-> +	if (dev->hdr_type == PCI_HEADER_TYPE_BRIDGE && dev->subordinate &&
-> +	    pbus_window_holds_npot(dev->subordinate,
-> +				   pci_resource_n(dev, res->flags & IORESOURCE_PREFETCH ?
-> +						  PCI_BRIDGE_PREF_MEM_WINDOW :
-> +						  PCI_BRIDGE_MEM_WINDOW)))
-> +		return res->start;
-> +
->  	pci_dbg(dev, "%pR: moving candidate start address below align to %llx\n",
->  		res, (unsigned long long)start_addr);
->  	return start_addr;
-> 
+I have not rebuilt with Burke's patch yet, so no Tested-by, just
+confirming the regression is live on mainline X1E80100.
 
--- 
- i.
-
+Thanks,
+Liviu
