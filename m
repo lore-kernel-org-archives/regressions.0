@@ -1,63 +1,60 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796219360;
-	b=G/sT/KgV3dNoekcnGZ2iqxXAsTbmvACxsYqcVuDvkXFW7sHftaol0QExA9r4FKC6i6Lz
-	 Ikxc1dpiJ7DK9NIp5eDVDsyQ3RWhyrwDibDqTEBK6Qr1acx2V3HWSLbaw9krfdxJosy81
-	 /oN1ud8rsLLsPzJsSjN5kV6HiFjb5QC5Qt4ZD2LfqmBlGuDS5nkF1i7xJeSEVyNc+8mo3
-	 KmnGIb68b4yJveDGI33hQC3BFOuBNlzbc9tvgYl67GwRLKQzARjDEwRY974wzyX6UmHfS
-	 TfoItd6cEL6xHz47Ix/3Ue9NzzBC2MwGmgLpLZYFvYLO4hWgRn6yuC+Z9l42R3h3MkQ==
+	t=1796219375;
+	b=FaREaQzhNsgvyA0pxvJk01IJt7p4GD6lIgoS6Md2/KUl+aEPfTVue+E1jXc9WjNwO6Fq
+	 ag1vHipFBIFBO5BgYeZhg0EtdfgIwnupHbYHqTGGPCIS/whnLt+N3UOM0QKCcxxslC3fp
+	 tAcs2twS7P5rlsDu7ze0bI0KgctQXYB8ejZk4xYOasI/xK6t+jSFm10Ig2lQlD2bEafCe
+	 bW4lx8LVkHR9ey6wx04Bv1ndhV6Qk1+t5f0EoDJitzMRrwtYciL2NAl+1qpY6EHY4i/3U
+	 0NVIGH037Jg7e7On6UfaTiiVNrRLV76YuIZYtUuixjiP8C4jac2RMDC859kXER9SAEQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796219360;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796219375;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding;
-	bh=GmM6r2eJFMUk/+sw7gETHBDi3zrTC7kGAHxBLph+fe4=;
-	b=t++KkqaLNIfEiDAsnl9jyJbaLnhm8HAaJQuVyhLo3yUy6RcKfUVYZES9e2sAvaVDjAfM
-	 KqFzZbLCn2v+zbhM1bvritoLtbOFGgocfKCzw+g2+SOzYjRbHrPzT8enRXnZ4ibmi5XDa
-	 tAoi9gj56cAYPlbxZeTl3eXC1sWfR2X3YpnmlkZQlHPIDZqSGwweV1g+35OiK8Q/sJHlw
-	 n+6+Ckeh1fj5gTRpHMCyfkGwu+3F1/ia7ktd63+OqGs+cayIvb1V8lKp2SSnrAMkmwSx4
-	 sHB2qT3BpwpDqpiqLqRGBdCzycXXmxS2u1KC658EWuwWNbWdY2souo/bFDn7vY541FQ==
+	bh=bKSQ4ftPpF5StE9v/6NCoYzuuuLM8VHo3ZBgrozgwFE=;
+	b=q44C0rPtSmVtjbl0+dHGUgY9877s57J5aeKyvGxnN05u+kYqwdJhnvxl+ZXc55eVpaFJ
+	 GhMeb61h5N8A4tf2qEuXB7FRRwpJfnkLPhfSlJyaaIw1kfGUtovSl0d+omgfiJ84ifkJM
+	 8hRQTzDfg3cNeTkBpaH/H7npCJ24O4erCmFaVvbBFoDV6iK3wkDFHI8LJKVaV3pEydCzi
+	 D7Op0tKL2tngQkPKH2dIDsNVlwbAMYYjaGSNr4M1cwENtcv+t5Ka0dTRcAhiXnWtFLR5p
+	 Trc6Hu7ZXnweTT92OU1WoWvIeGIn6EILE0Dooqr0EIbG4TDcXI83m2DecDVllcVEPEw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=iwCBw23E;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=gQBgGbGI;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2DD66606A327;
-	Wed,  2 Dec 2026 13:49:20 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CC38B60A2601;
+	Wed,  2 Dec 2026 13:49:35 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=iwCBw23E
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 60C261F00893;
-	Wed,  2 Dec 2026 13:49:18 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=gQBgGbGI
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 466091F00A28;
+	Wed,  2 Dec 2026 13:49:34 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796219359;
-	bh=GmM6r2eJFMUk/+sw7gETHBDi3zrTC7kGAHxBLph+fe4=;
+	s=k20260515; t=1796219375;
+	bh=bKSQ4ftPpF5StE9v/6NCoYzuuuLM8VHo3ZBgrozgwFE=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=iwCBw23EzzkuZtrFMirRWrMovsh/PZ8x6BZcVpSWbX4DBBTw5AUtCOfibQ6lU+FFp
-	 IBf4yKZJdID0AQnyEgo5indWabqlI1wbLQotghy577C188xK4i9yNLFbegp4Ro0C0x
-	 Bw8tp2M3tzZRA6jDjZDY+mvTVVj24BBcrvwFYGA5K/oA4uMbXjg8ttCc2y8Er1zz+j
-	 e735f2KasVTeUujxoXSTLK/cr2wQpYxkBUrFupKuRkqonAT0XnXJjv9xFfmg/oYHd4
-	 mNTZuk4vBTjVyAARSB7AIeUwFo38ry9PX/eow+Wg+lfcdeh8BkZbvS87GvoP9gATK8
-	 lDMyTcpGNXxCw==
+	b=gQBgGbGISPnBhf1ERJlApzulB9YzvrBRN/aEPeFfHScttqVRX/xDzmWlbu8YdjRP/
+	 7mZ0sebFsoZyElpxDn6mZf94hyrXD/pBpyTfhjVsyXeGyJ9kVGCHK5oKbfHsj7Exi2
+	 fvq65DlYDMEGVj/7m8aeqvQjovjR8tSpsc+5nSttIffhnpgLPGCkc/Fz0HHkZ3VwGi
+	 fWHHCBzDdO/qMdl1SKhlg1pWiF0rh72jEbYNXYq2IcQpFbUjtHDKe/YpKmzEVApzWh
+	 q/2I0eptFfOrZBeSyDnVaf4ceWRi+PJoLWon8jR00T/ePnUcUO748yiGEmMzyFItuq
+	 s6Nq7tSsIRzHA==
 From: Sasha Levin <sashal@kernel.org>
-To: stable@vger.kernel.org
+To: Greg KH <gregkh@linuxfoundation.org>,
+	stable@vger.kernel.org,
+	x86@kernel.org,
+	linux-efi@vger.kernel.org,
+	regressions@lists.linux.dev
 Cc: Sasha Levin <sashal@kernel.org>,
-	regressions@lists.linux.dev,
-	Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
-	Kiryl Shutsemau <kas@kernel.org>,
-	Muchun Song <muchun.song@linux.dev>,
-	Muchun Song <songmuchun@bytedance.com>,
-	Oscar Salvador <osalvador@suse.de>,
-	David Hildenbrand <david@kernel.org>,
-	Andrew Morton <akpm@linux-foundation.org>,
-	jbaron@akamai.com,
-	linux-mm@kvack.org
-Subject: Re: [REGRESSION] 6.18.y: HugeTLB vmemmap restore leaves stale struct pages since v6.18.51
-Date: Wed,  2 Dec 2026 08:48:32 -0500
-Message-ID: <2026-12-01-1-daily-reply-0019@kernel.org>
+	V SS KARTHIK <vsskartheek@gmail.com>,
+	"Rafael J. Wysocki" <rafael@kernel.org>,
+	linux-acpi@vger.kernel.org
+Subject: Re: [REGRESSION] linux 7.3.6 adds +8.03s stall before start_kernel() / first printk on MSI Modern 15 H AI C1MG (worked in 7.3.5)
+Date: Wed,  2 Dec 2026 08:48:41 -0500
+Message-ID: <2026-12-01-1-daily-reply-0028@kernel.org>
 X-Mailer: git-send-email 2.53.0
-In-Reply-To: <20261201180905.2170289-1-jbaron@akamai.com>
-References: <20261201180905.2170289-1-jbaron@akamai.com>
+In-Reply-To: <CAGyO31sRCoq3LXVAM2fMbQR5HUv5X0_g+NMW3poOEVqc2h9=4g@mail.gmail.com>
+References: <CAGyO31sRCoq3LXVAM2fMbQR5HUv5X0_g+NMW3poOEVqc2h9=4g@mail.gmail.com>
 X-Mailing-List: regressions@lists.linux.dev
 List-Id: <regressions.lists.linux.dev>
 List-Post: <mailto:regressions@lists.linux.dev>
@@ -69,18 +66,20 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-> Reverting these two commits on v6.18.66 fixes it:
+> git bisect between v7.3.5 and v7.3.6 points to:
 >
->    git revert --no-commit d73f79d1a2c2 daeffb841bb9
+>   d201427d0319 ("ACPI: scan: Stop calling acpi_bus_init_power() early")
+>   (upstream 2f4ddf2bd1ba)
 
-The revert of the c7bde43f6daf ("mm/hugetlb_vmemmap: fix incorrect vmemmap
-restore in rollback") backport is already queued for 6.18 and 6.12. Could you
-test 6.18 with only that revert, keeping the c0b495b91a47 ("mm/hugetlb:
-refactor code around vmemmap_walk") backport?
+b91ad39f29ce ("ACPI: PM: Avoid initializing power management for absent
+devices") is a fix for the commit you bisected to, and it is queued for
+the next 7.3.y release. Could you test it on top of 7.3.6?
 
-Once you confirm, Muchun's adapted fix
-<20261130035130.2441486-1-songmuchun@bytedance.com> will be queued for 6.18 and
-6.12.
+If the delay is still there with it, please send the full dmesg of a
+boot with initcall_debug (the journal log doesn't show where the 8
+seconds go), and try mainline as well.
+
+Adding Rafael and linux-acpi.
 
 -- 
 Thanks,
