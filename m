@@ -1,56 +1,84 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=185.70.43.98
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.53
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796228069;
-	b=MYL7L+gvb2kMDKoYEQGBDjR0TPj3JkVMceJ4EXSc0M48BdQK/Pxy4Fw2ut6umaH/994I
-	 at8ATsSwmem5CKFPK0dHPaUSRZMhl+I223RoQLNPIfi/hwkROlkRPeopkJaUnPYtEcGXO
-	 v09xaAL9JnpgnCRxFVRDjPU91j4Fq2oNS3B05xy+EEqF4W/W6BxMyBiADqmm/0IJivEej
-	 QPAS+yAUqyVJsaOHXVznWBxI9UC9K/BlRCNiQTfs671hmJn4eLJCgdJe2B1NrgtpeOanv
-	 Y3VJ7pw1k54s1dZOb6MrS+BN86fScICuwrpKFcTMPzisUa6EyLSnazATTVEpLFLz0nQ==
+	t=1796237946;
+	b=t/L+PR/wOpFseLKlRPSw+ub0RENUELzEu94pZBqv6p2qPdBRQk6swuLprqtenjysQdEF
+	 TEm9IXzkw0imc9Q+63mb7c11BTyB+QK92DjKJ+Njqt+Vt0HB3Ug+2QBMfqI+vun+yiZ2q
+	 OzbYj3nWf6KnEXmcYqxEbEPtfwIYLqdgLbmeICeHeDBF3DODm3O1E2x8CSG1HfHClzg3w
+	 8GQaK8p/cObR8Xqfgezlj7sCIqEic2B7seixAp7GMfmBkiXj9ncGWd8Xy/Lh0sduTPdd/
+	 0SSX5MR9UGeev8hW9g1XtbswO2P5GAwr/njKS5CCJOVVfSm5Da1w6yx/dV30W+Qp3RQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796228069;
-	h=DMARC-Filter:DKIM-Signature:Date:To:From:Cc:Subject:Message-ID:
-	 Feedback-ID:X-Pm-Message-ID:MIME-Version:Content-Type;
-	bh=x6d2THGBi3NviTwt0onzKDqHp0AjG/lFkSwbEonu32Y=;
-	b=nf/mJ02eaMYOYuBnauncc7F8JCsMqQvNKa/UUKkSbaF8MrBtXh+WGqnuQlXdE5+nSs8I
-	 IzCo5i5rDwgl3H7SEbTomfBF7h+y5d0L4/rMq/8GcFzB/mCX6JrTPbqRVwoS5ibSXNiyh
-	 ygurYqdugz+I1ooMh3NSxguhmdEte06bfeVo3LLUxGdrVDty8j18RxfpkcPBQvaaix7Xs
-	 p0bdr7Vute1yrXOpzCdTF/N7/kp6ixS3kxmMHv3nWcQQyWipnpVeOc+P575NW9/PQhTxW
-	 Cpw7yeEEWIdAbikEg3mCs0MUtGsMR8Nf01j7OakE8MgBWUB08yqQ4CHzqd7ZrBHaDLQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796237946;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:Content-Type:
+	 MIME-Version:Content-Transfer-Encoding:Subject:From:To:Cc:Reply-To:
+	 Date:Message-ID;
+	bh=FJtofdLAW0H59q3UDTyjPUNczs3IV7yNRbnRhAm/m0c=;
+	b=39JQFpw2itFGMD/kggjcjZmZLhUC1ast2/WlzXBax+udw63Tbqdw1AWLJoWBgX+hU2Mt
+	 0sPBdQPZFGozCzZBIRY9eY9v60kN1x8pXOkSpCIjUgkBJHA09uyUW4uKwcqy6+p6OOaYr
+	 RV2RPPIjvSVcJhRzc2dAHvnSe8gJzgqAsjflnIA7cOd0i6AVCuiSJ62x27d+x3LbnRYph
+	 XwAs3FySjWtnimdN394jJyRpZZXZ3IMHYtV5qvJtio/Hay88/LOKH4cHkseC7ZfHKykIO
+	 BO/vL3g63PEjR85XZZlytrASDiRmRljeOfJ6+o/rFcY+fzukuqDwLveA53GdtbOmo5A==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=prophecytech.org;
-	spf=pass smtp.mailfrom=prophecytech.org;
-	dkim=pass header.d=prophecytech.org header.i=@prophecytech.org header.a=rsa-sha256 header.s=protonmail2 header.b=JEEafwlh;
-	arc=none smtp.remote-ip=185.70.43.98
-Received: from mail-4398.protonmail.ch (mail-4398.protonmail.ch [185.70.43.98])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	dmarc=pass header.from=kernelci.org;
+	spf=pass smtp.mailfrom=kernelci.org;
+	dkim=pass header.d=kernelci.org header.i=@kernelci.org header.a=rsa-sha256 header.s=google header.b=D7NsCpHq;
+	arc=none smtp.remote-ip=74.125.82.53
+Received: from mail-dl1-f53.google.com (mail-dl1-f53.google.com [74.125.82.53])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 50F44606A31A
-	for <regressions@lists.linux.dev>; Wed,  2 Dec 2026 16:14:28 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 50F44606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=prophecytech.org
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=prophecytech.org
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1F50E606A322
+	for <regressions@lists.linux.dev>; Wed,  2 Dec 2026 18:59:05 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 1F50E606A322
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=kernelci.org
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=kernelci.org
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=prophecytech.org header.i=@prophecytech.org header.a=rsa-sha256 header.s=protonmail2 header.b=JEEafwlh
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=prophecytech.org;
-	s=protonmail2; t=1796228064; x=1796487264;
-	bh=x6d2THGBi3NviTwt0onzKDqHp0AjG/lFkSwbEonu32Y=;
-	h=Date:To:From:Cc:Subject:Message-ID:Feedback-ID:From:To:Cc:Date:
-	 Subject:Reply-To:Feedback-ID:Message-ID:BIMI-Selector;
-	b=JEEafwlhO/e1dPC9elCzp6PENvepVkaiD70TiuXJqucTuWradr3e24ycRN5kM6j4y
-	 AYZE1wy1GCSVzRvezopKMVJj3jsrqaXvI22RwxfBoQcSUCUbRfMXNsba+Th48P81SD
-	 AbAEIpRMoJb3cCgVWNLJI9yYfd4HvpIqecKUIibwTIQmWcvKsESSzujoPSlsqvG9E6
-	 Fpa/A/I/vAek72NQkYm8xCS4skx/S80M6BXozcMjJDCLIGAxqPSYyMrh0ecgGRpiFD
-	 tQBZJvkc8DVhGV+oNMy2p7f5dC6YN2WvcmxxnwLbENbFsL/e6Scm3VrscTJmjEF5Pj
-	 WRwSZElpXwKEg==
-Date: Wed, 02 Dec 2026 16:14:19 +0000
-To: "linux-pci@vger.kernel.org" <linux-pci@vger.kernel.org>, "regressions@lists.linux.dev" <regressions@lists.linux.dev>
-From: Daniel Walker <daniel@prophecytech.org>
-Cc: Bjorn Helgaas <bhelgaas@google.com>, =?utf-8?Q?Ilpo_J=C3=A4rvinen?= <ilpo.jarvinen@linux.intel.com>, Lukas Wunner <lukas@wunner.de>
-Subject: [REGRESSION] 7.3: NVIDIA dGPU BAR1 enumerates at 256 MiB instead of ReBAR size on Lenovo Legion 5 Pro Gen 7 (Alder Lake PEG 8086:460d); state persists across warm reboot
-Message-ID: <EvauPvQ5lRqAnv_ed9teaugf8qroQ-vPVjVGmcBcpi4CPF0VG12I9cLcUghdkm-ZNbbVRtwrcsCz_78biIIcaIO9DxwWdklFvI1xtmb92mY=@prophecytech.org>
-Feedback-ID: 123246021:user:proton
-X-Pm-Message-ID: 4438102d4ad29b26314e3434ff98cbec7c18183c
+	dkim=pass (2048-bit key, unprotected) header.d=kernelci.org header.i=@kernelci.org header.a=rsa-sha256 header.s=google header.b=D7NsCpHq
+Received: by mail-dl1-f53.google.com with SMTP id a92af1059eb24-1b5adf7eacdso3004105c88.1
+        for <regressions@lists.linux.dev>; Wed, 02 Dec 2026 10:59:05 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=kernelci.org; s=google; t=1796237945; x=1796842745; darn=lists.linux.dev;
+        h=message-id:date:reply-to:cc:to:from:subject
+         :content-transfer-encoding:mime-version:content-type:from:to:cc
+         :subject:date:message-id:reply-to:content-type;
+        bh=FJtofdLAW0H59q3UDTyjPUNczs3IV7yNRbnRhAm/m0c=;
+        b=D7NsCpHqh+OChr6ic8LCp+/1cFVyiWR2nW8TSXcnNBvNr8fsrgXZCflrgGkWoUETGZ
+         po/B1oLSYZjdmId+W+kD0EvWX083jXo8lttD/QmX49Q5Go5z3UxnOTw7pvQMpRcGcvkw
+         Ml1yXwC/rddGCxrqM9f/TF9p7vIGDS9oKD7OhNGLpFoE4hswCN8QYH9hzMTVKH11cvea
+         /G9T9V/YA+j1U+vw6xufedwe1Q6bnu2pn1rullloRwQC/b6RBZjc0cM14hdWn50FJtRt
+         DiHwYagZgMm1Bf6+8XXJg+LBAbQ+imccwI3QtodHD6NfA6R+ND+dLQDivObGTBu+PeVF
+         Xc3A==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796237945; x=1796842745;
+        h=message-id:date:reply-to:cc:to:from:subject
+         :content-transfer-encoding:mime-version:content-type:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=FJtofdLAW0H59q3UDTyjPUNczs3IV7yNRbnRhAm/m0c=;
+        b=NnaB1Gm//Bozzvy61i4rL6wlb+7iXxciUo0ZY6a9uoSYl2XtuiCfDnoa3noDjIcdYF
+         hIBo5Msn0a56ehMu92nECD5qZde4NoSgIa/5AKGzfSg0SMy8l3MsRFUo7l83UNDhm+G5
+         KOb36ZbzooeG8VLLVdBSKm005PNfwznrsMgjcTyL3wBNJmiZ2gHQHZ0zdnHqN0r0t9IH
+         CUgBr2Gc7huyHIrlkPeNNBpfERfi8qwarsxk52p/Y9RMEmyd26XxPxNfjgZftRVcF3VX
+         +SdTjrRoso9afVcjwpq8MIMaOgNjndd0VBRhLKQyC1eb5rL023bhbtMID9fbJPQPbVYe
+         uqLw==
+X-Gm-Message-State: APuU4Z8V9WiayqIV1h+RNnKOo1FtjeQfSvCFu6vSKADGQ3W1maB5f45q
+	PDpPd/To3WsIxyyYukI9RQXyArKli3XQ+lq4JqrT23ACotLwbv3/AaLmqxazLW5GMVY=
+X-Gm-Gg: AZFdTZdyf87xLi+mZMVEoQwWFfCuhsKeWBROyHq+Z2QPaSEDARdm44aQX2V9czKQvpN
+	QA3WLh8+hk98dFviIEmj2ASZwG5o2Ea4t7MTHCd+CYEhHf2tFNQxP4iIb885/blA70SBN+FUoO4
+	vyHWSzL0MIo3Pl8LXVtcgApRYYFlIcv3U2LjZvugQIX2KynStu4M9W54xR+8qbqJxvi/0qqILrJ
+	ZIiQIV8pmXGGRxqljjYQxmyjk/JXfLxEmxeEkePTrguyKsu1XBWqEEjeiAOHvLcDmjP1C4lhi1t
+	rEMWRGF0r3g1oMWt9vArcp64NhVYquBtdOtxU23b4Q2n7vga1M+aUjm+Sm4cjsNyUBUEF1Tnwfz
+	ypcgGiCfwCxVwVazGvk5dLS344hvsLgD8VcyntYVcSkHXMAAS4ABBYPlW1a8BQ9InGIUzb4zQ7N
+	ypiQpbiVVeuuHD7g9y91v6ZhBUc9CPL5qn5lX4tmRBuNhLWdaPsC07TY4u8O3rODfmzUu4+X36j
+	geU/Ntz0W77yxJ85PybFCc21JRtKffMHHUaF4/qCbh3a1wTV+UgTD6cA3yaRoUrvrzfIPRxJIGj
+	7hle1S+lArnETRVRz2GgIg==
+X-Received: by 2002:a05:701b:4555:20b0:1a2:2da2:b278 with SMTP id a92af1059eb24-1b556894b6emr44335799c88.14.1796237944986;
+        Wed, 02 Dec 2026 10:59:04 -0800 (PST)
+Received: from 52d83ede7c60 ([20.38.40.137])
+        by smtp.gmail.com with ESMTPSA id a92af1059eb24-1b556847fdasm105714939c88.13.2026.12.02.10.59.04
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Wed, 02 Dec 2026 10:59:04 -0800 (PST)
+Content-Type: text/plain; charset="utf-8"
 X-Mailing-List: regressions@lists.linux.dev
 List-Id: <regressions.lists.linux.dev>
 List-Post: <mailto:regressions@lists.linux.dev>
@@ -60,146 +88,57 @@ List-Unsubscribe: <mailto:regressions+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:regressions+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: multipart/signed; protocol="application/pgp-signature"; micalg=pgp-sha512; boundary="------2a912d4c86bd91fbfc9a793b5f0ef2cecef9fbe89cc8b1179f4201a18c589cc5"; charset=utf-8
+Content-Transfer-Encoding: 7bit
+Subject: [REGRESSION] mainline/master: (build)Error in
+ /tmp/kci/kernel_build/pmu-events/arm64_metrics.py.mypy_log...
+From: KernelCI bot <bot@kernelci.org>
+To: kernelci-results@groups.io
+Cc: regressions@lists.linux.dev, broonie@kernel.org
+Reply-To: kernelci@lists.linux.dev
+Date: Wed, 02 Dec 2026 18:59:04 -0000
+Message-ID: <179623794408.488375.11376087660546252777@kernelci.org>
 
-This is an OpenPGP/MIME signed message (RFC 4880 and 3156)
---------2a912d4c86bd91fbfc9a793b5f0ef2cecef9fbe89cc8b1179f4201a18c589cc5
-Content-Type: multipart/mixed;boundary=---------------------2f5e573ac42b33ea1529d55035cc40a7
+Cc from: regression/mainline.yaml
 
------------------------2f5e573ac42b33ea1529d55035cc40a7
-Content-Transfer-Encoding: quoted-printable
-Content-Type: text/plain;charset=utf-8
+New build issue found on mainline/master:
 
-#regzbot introduced: v7.2..v7.3
+---
+Error in /tmp/kci/kernel_build/pmu-events/arm64_metrics.py.mypy_log (pmu-events/Build:229) [logspec:kbuild,kbuild.other]
+---
 
-Hi,
+Log excerpt:
+=====================================================
+make[3]: *** [pmu-events/Build:229: /tmp/kci/kernel_build/pmu-events/arm64_metrics.py.mypy_log] Error 1
 
-Since 7.3, the discrete NVIDIA GPU on Lenovo Legion 5 Pro Gen 7 Intel
-laptops frequently enumerates with BAR1 at its 256 MiB power-on default
-instead of the Resizable BAR size the firmware programs (4 GiB / 8 GiB).
-The GPU then can't be initialized by any driver. 7.2.x and 6.18.y LTS
-are fine on the same machines. I haven't been able to bisect (each
-failure needs a full power-off with AC unplugged to recover), so this is
-a characterization in the hope it points someone at the cause.
+=====================================================
 
-Affected (three independent reports, same platform family, three
-different GPUs):
-- Legion 5 Pro 16IAH7 (82S0), BIOS J2CN61WW, GA107 RTX 3050 Ti
-=C2=A0 [10de:25e0] (this report, Arch)
-- Legion 5 Pro 16IAH7H (82RF), BIOS J2CN61WW, GA104 RTX 3070 Ti
-=C2=A0 [10de:24e0] (Fedora 44,
-=C2=A0 https://bugzilla.redhat.com/show_bug.cgi?id=3D2577519)
-- Legion 5 Pro 82RF, BIOS J2CN40WW, GA106 RTX 3060 [10de:2560] (Arch,
-=C2=A0 https://github.com/zen-kernel/zen-kernel/issues/427; also reproduce=
-d
-=C2=A0 on stock 7.3.4-arch)
-All have the GPU at 01:00.0 behind the Alder Lake CPU root port 00:01.0
-[8086:460d]. Reports of the same card in other vendors' laptops on 7.3
-don't show this.
+When fixing this issue, please attribute this report according to the
+patch submission rules:
 
-Symptom (bad boot, before any GPU driver loads):
-=C2=A0 pci 0000:00:01.0: broken device, retraining non-functional downstre=
-am link at 2.5GT/s
-=C2=A0 pci 0000:00:01.0: removing 2.5GT/s downstream link speed restrictio=
-n
-=C2=A0 pci 0000:01:00.0: [10de:25e0] type 00 class 0x030000 PCIe Legacy En=
-dpoint
-=C2=A0 pci 0000:01:00.0: BAR 1 [mem 0x00000000-0x0fffffff 64bit pref] =C2=A0=
- =C2=A0 =C2=A0<- 256 MiB
-Good boot (7.2.15, same sequence, same retrain messages):
-=C2=A0 pci 0000:01:00.0: BAR 1 [mem 0x00000000-0xffffffff 64bit pref] =C2=A0=
- =C2=A0 =C2=A0<- 4 GiB
-On the 82RF the ReBAR capability still reports "current size: 8GB" while
-Linux sized BAR1 at 256M, and the upstream bridge window is still the
-full 8 GiB.
+Reported-by: kernelci.org bot <bot@kernelci.org>
+Link: https://lore.kernel.org/all/179623794408.488375.11376087660546252777@kernelci.org/
 
-The driver then fails (NVRM kbusVerifyBar2 "returned garbage",
-RmInitAdapter failed 0x24:0x72), which looks like the GPU lost its
-firmware-time initialization. On 2 of 3 machines, failed boots were also
-followed by early memory corruption (Bad page map / Bad rss-counter /
-swap_put_entries_direct WARNING in udev-worker). That may be a
-consequence of the driver's error path rather than the PCI issue itself.
+For complete logs and details about the environment used, see the issue
+on the KernelCI dashboard:
 
-Results on the 82S0 (journal-verified):
-- 7.3.4 (arch and zen): 5 of 6 boots bad; the first-ever 7.3 boot was
-=C2=A0 good.
-- 7.2.15: 0 of 10+ bad. 6.18.63: 0 of 3 bad from a clean state.
-- After a bad 7.3 boot, a warm reboot into 6.18.63 is ALSO bad (256
-=C2=A0 MiB). Only a full power-off with AC unplugged clears it, after whic=
-h
-=C2=A0 6.18/7.2 are fine again.
-- 7.3 also went bad on a warm reboot straight from a clean 6.18 or 7.2
-=C2=A0 boot, so it doesn't need prior bad state.
-- One 7.3 boot also lost the root NVMe (initramfs emergency shell).
+- dashboard: https://d.kernelci.org/i/maestro:78b030cfbdbc7c1d7afc1dccfd6b8a546fcfe894
+- giturl: https://git.kernel.org/pub/scm/linux/kernel/git/torvalds/linux.git
+- commit HEAD:  3f963696da4447986959d4a25c2ed69433ca3665
 
-What I checked, in case it saves someone time:
-- Kernel log up to 01:00.0 enumeration is identical between good 7.2.15
-=C2=A0 and bad 7.3.4 boots, apart from noise and the 00:1d.0 empty-slot
-=C2=A0 change from "PCI: Skip Target Speed quirk on clamped ports with no
-=C2=A0 link" (also in 6.18.63, which works). The platform _OSC masks are
-=C2=A0 identical.
-- The cmdline has pcie_aspm=3Doff pcie_port_pm=3Doff, so _OSC does not gra=
-nt
-=C2=A0 native PCIe control ("not requesting OS control; OS requires
-=C2=A0 [ExtendedConfig ASPM ClockPM MSI]"). AER/DPC/pciehp changes therefo=
-re
-=C2=A0 shouldn't apply. pcieport was already bound to 00:01.0 on 7.2.
-- I read the v7.2..v7.3 diffs of drivers/pci core, drivers/pci/pcie,
-=C2=A0 arch/x86/pci, drivers/acpi/{scan,bus,pci_root,power,ec}.c and
-=C2=A0 drivers/iommu/intel/dmar.c. I could not find anything that acts on
-=C2=A0 this device or port before 01:00.0's BARs are read on this platform=
-.
-=C2=A0 WAKE# configuration is OF-only, the new x86 fixups are AMD-only, th=
-e
-=C2=A0 MPC IRBNCE quirk matches only old PCH root ports, and the EC change=
- is
-=C2=A0 GPIO-IRQ only. I also checked the 7.3.1=E2=80=937.3.4 stable patche=
-s not
-=C2=A0 present in 6.18.55=E2=80=9363 and found nothing relevant to x86 PCI=
-.
-- On every boot (7.2 and 7.3) the link to the GPU is down at handoff
-=C2=A0 (the failed-link quirk fires). The quirk does two back-to-back
-=C2=A0 target-speed changes within ~60 =C2=B5s, and 01:00.0's config space=
- is read
-=C2=A0 ~4 ms later. If the link drops during those retrains, the GPU sees =
-a
-=C2=A0 reset after firmware set it up, which would match the 256 MiB defau=
-lt
-=C2=A0 BAR and lost init. However, that sequence and its timing look the s=
-ame
-=C2=A0 on 7.2 and 7.3, so I can't explain why only 7.3 is affected.
+# Builds where the incident occurred:
 
-Questions:
-- Is there anything in 7.3 that could make the endpoint behind an Intel
-=C2=A0 PEG root port go through a reset (link down / hot reset) during ear=
-ly
-=C2=A0 boot, not visible in dmesg?
-- Would booting 7.3 with the failed-link quirk bypassed, or with a delay
-=C2=A0 after it, be a useful experiment? I can test patches, a few boots a=
-t a
-=C2=A0 time, and can provide full dmesg and lspci -vvv for good and bad bo=
-ots
-=C2=A0 on 7.2.15 / 7.3.x.
+## defconfig+lab-setup+perf+perf-arm64 on (arm64):
+- compiler: gcc-14
+- config: None
+- dashboard: https://d.kernelci.org/build/maestro:6b10598537f1074a9a255c67
 
-Thanks,
-Daniel Walker
------------------------2f5e573ac42b33ea1529d55035cc40a7--
+#regzbot introduced: a30be8b2de97d6430a91246d7d72e36a3696c2fd..3f963696da4447986959d4a25c2ed69433ca3665
+#regzbot link: https://d.kernelci.org/i/maestro:78b030cfbdbc7c1d7afc1dccfd6b8a546fcfe894
 
---------2a912d4c86bd91fbfc9a793b5f0ef2cecef9fbe89cc8b1179f4201a18c589cc5
-Content-Type: application/pgp-signature; name="signature.asc"
-Content-Description: OpenPGP digital signature
-Content-Disposition: attachment; filename="signature.asc"
+#kernelci issue maestro:78b030cfbdbc7c1d7afc1dccfd6b8a546fcfe894
 
------BEGIN PGP SIGNATURE-----
+--
+This is an experimental report format. Please send feedback in!
+Talk to us at kernelci@lists.linux.dev
 
-wrsEARYKAG0FgmsQQ8wJEIxG5w4adFS3RRQAAAAAABwAIHNhbHRAbm90YXRp
-b25zLm9wZW5wZ3Bqcy5vcmcgvL41XsRbzWKqUK2Ci2oWsJ68ubh5KXL6zu3L
-ENjCJhYhBKmw+ejqL4ahTyV+vYxG5w4adFS3AACqgQEArEh4BsNY4O2bKO5u
-YNCwc1jCTaMWptz8HKC+h85c3KkA/20qnMrv1Hc/Tan8y+dWWPPacesuvTMF
-IbWAacb1rb0G
-=3BrW
------END PGP SIGNATURE-----
-
-
---------2a912d4c86bd91fbfc9a793b5f0ef2cecef9fbe89cc8b1179f4201a18c589cc5--
-
+Made with love by the KernelCI team - https://kernelci.org
