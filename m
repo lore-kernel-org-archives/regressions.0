@@ -1,58 +1,62 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796219948;
-	b=dvsVHead/qqS3HwgkhXMunOdPAccQLhxLyJ4bmqrG0183EotpRPd/g0C77t4ryfhDrYs
-	 FGklLSoxmSXUy19eBhpV/DRuGuYnMzB9Wc+jiQFOC3gbLMpL3g86X+duLwWbxBeqOOtIj
-	 6/igPXJBhC1WeEpz/f7YRLDp60D1qEcZwiLidQ90FrvKaKVsBvZqaqzo6FWetoqpH2qTa
-	 Qm5yGh26Ab9H9k8YcUewiXlOIXAVF0UCBmkUBPYZA2He0/c57DFYKPZYSji4Wi/WhqFI7
-	 a37pkPP5y6peubUrQhi8/4ph4gLFYE4nJmUzr8uy1b9wiih5ZSeeFwxN/UdRgCKtxPw==
+	t=1796221457;
+	b=mY0/n85rahMq5t4R2YaQ+MYRMBzkF86vXgbA8ExNyNXNYwU0sWgpNNlPVAKHpjztBSvk
+	 pocMnlSurGoXuXyxB/qHwt5ABYbQNigv8tV8TyjxIOil5QVFCg13yaxE5LhANhN0aPgDI
+	 cjfDJ5cxSVto6uzRXKKiF6YJGXVRofSD1D2r8rlZzg1/itpLfb2QrlN5gJ9bux5AhhoWX
+	 Z5A15comfRA71ZEUpb2nG/oDZZKAtUmowkl+gcXkBh8EYVcG5PxaWd5sXWe7GKi9Ulz8v
+	 v3olmEHJhcmPrD5QROM6oLHZmsnX6DS7dGA9SFE5HKmfSNYG9kz5t+2G2N0GGCKJn+Q==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796219948;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796221457;
 	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=Plm7rRpbz92cX/l9ccn3hFcNBlAnAHEEpO9NylTeSMY=;
-	b=TnDPfjTWB0BoqiicfvlPWIzHAZ3lC3kdYDldIPRfKAgoitthme/ZqYxmn3bU07FlmRGT
-	 GZoALcwkLU0TVOPKuEuLDz7lwWDppTbNrrB4iLZaGQrCwVoFyCLW0ThCf/udJKePAfLXU
-	 poiNc5ik42yfXozVS8xIYI3FfCn37JMNQ9Ej1lMBZNFrzY7KVBeAzGSEHC/U74NCvUqlE
-	 qhHnepr09IRglNmwtBKyWmvm2x7W+NyqeOO7HjbfVuYVC3utZKYbdMaa59cjsPg1wmWoS
-	 MXkJnLFJgv5P8z0QzaejNzRBlVkbGOIGoWrgwqNhUJGsW77zr3t40uFpNJ3ENw5gzSg==
+	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To:
+	 X-Cookie;
+	bh=ZsdXHtTkvi2PiWcbYSu/uE5qycOL5sMUPBJQb59rWdg=;
+	b=ydyS+zP+l934DIhhhMPxnjlqKXhsZPGfapTsENk4H8jP4Y1ZD8MCPI4m+nw5LjBjILKd
+	 0S6B9COF/Ixs/VvdigWxX1nTUKBaGJCUCy68pSEtt7VR8ugtsNXZXXg8HYWJBfnXWUO1u
+	 gARiZrHcbpYq6NRwEcUeUsRGOv5Gkd8aCN3nTT+ENYFnXS0KJn5p4noWcL2tgx1zpqLQa
+	 sefME3qKNtscAJlIbwpjidvxaMgr44aeEsdThL0ETyv8zQ8ZgqJXxJ9kJrqN5QM0E8ZlP
+	 LYdsuwh83ko6+cUSC2NvmQm12BqrX2MCpCGqkQOnkSwgqN5/EjuXnU3lhQz9hcO58AA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=JXBCmX2g;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=TR4mXl1+;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with UTF8SMTPS id 876B5606A31A;
-	Wed,  2 Dec 2026 13:59:08 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3C914606A31A;
+	Wed,  2 Dec 2026 14:24:17 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=JXBCmX2g
-Received: by smtp.kernel.org (Postfix) with UTF8SMTPSA id 1565A1F00896;
-	Wed,  2 Dec 2026 13:59:06 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=TR4mXl1+
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id A22401F00896;
+	Wed,  2 Dec 2026 14:24:14 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796219948;
-	bh=Plm7rRpbz92cX/l9ccn3hFcNBlAnAHEEpO9NylTeSMY=;
+	s=k20260515; t=1796221457;
+	bh=ZsdXHtTkvi2PiWcbYSu/uE5qycOL5sMUPBJQb59rWdg=;
 	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=JXBCmX2gFicY7BLC0Dw7TGxk3IRqFIQ+dgj/08931Tq3ZUktsM379p034MYW1I27g
-	 +hIUpbVx89+COZSQy6IibfhtUr2xw/y05yjbeTDWwMBnm6lWnsbq8r8aavEqDwkMXj
-	 bYQfh7ltWcZEoPFvHoOA8rhDhoU2ZRGFWi9SbxI0izT/woQXuBw0QdKEzI4UgIRJTP
-	 kQdhEf51tN+oOkB6mSSXv3u1uwc0JcF9plnisCVHxqy8CiFhNpyc6DmXpokwuq9A0m
-	 KMt0xIiaFk8/Gqrs6PhtfR4wM+TTlZRDcTrtGG7eJjCgu2Mb+EcMlyzyBSE3jRwpOK
-	 MuoFbAZ8dPWWw==
-Date: Wed, 2 Dec 2026 14:59:03 +0100
-From: Bartosz Golaszewski <brgl@kernel.org>
-To: James Clark <jjc@jclark.com>
-Cc: Arnd Bergmann <arnd@arndb.de>, 
-	Bartosz Golaszewski <bartosz.golaszewski@oss.qualcomm.com>, Catalin Marinas <catalin.marinas@arm.com>, 
-	Will Deacon <will@kernel.org>, Thorsten Leemhuis <regressions@leemhuis.info>, 
-	Greg Kroah-Hartman <gregkh@linuxfoundation.org>, Linus Walleij <linusw@kernel.org>, Frank Li <Frank.Li@nxp.com>, 
-	Mark Rutland <mark.rutland@arm.com>, Matthias Kaehlcke <mka@chromium.org>, 
-	Robert Nelson <robertcnelson@gmail.com>, soc@lists.linux.dev, linux-arm-kernel@lists.infradead.org, 
-	linux-gpio@vger.kernel.org, linux-kernel@vger.kernel.org, regressions@lists.linux.dev
-Subject: Re: [PATCH] Revert "arm64: enable HAVE_SHARED_GPIOS for all ARM64
- platforms"
-Message-ID: <rn5onpjymzbdzemuxa6qd7jbm4kpm5stpqv6z3mtozizavmmqu@nibvjcnwtu7h>
-References: <20261202103853.3885406-1-jjc@jclark.com>
+	b=TR4mXl1+nEH1lReAaDPqpAeV5nKA88ZbpI2fyE1KCM5++gwiW7uAWSZhqOrKYzXTe
+	 66AkAD2V4U7CVyuazbUBEre3Yg9CkmPuFP8DE8wQdE84MqXoMRQ/ka4zsNPagODdJ1
+	 zcvCSNpkNroRNgOE2Gy68SUbsIgGkqxW7i09QaWqJ+ctaB9CtC4XJlXfvSrtT1VjlJ
+	 pTeEmtNoF5l4ljCkatVFBRrFVT9xwK2YMwV6gPxB+Eoxq9tvUqLQ7BUoCbqK0Ejg1K
+	 +cbOqZhpthWzQ+4tKu9suIOHUbZu9kdZgQGaCh5zF/LwTpFPS7gL7BnkV6u0TTfXHK
+	 oVlF5uoqI5jwQ==
+Date: Wed, 2 Dec 2026 14:24:12 +0000
+From: Mark Brown <broonie@kernel.org>
+To: Lee Mann <leepaulmann@gmail.com>
+Cc: Liam Girdwood <lgirdwood@gmail.com>, linux-sound@vger.kernel.org,
+	Baojun Xu <baojun.xu@ti.com>, Shenghao Ding <shenghao-ding@ti.com>,
+	Niranjan H Y <niranjan.hy@ti.com>,
+	Thorsten Leemhuis <regressions@leemhuis.info>,
+	regressions@lists.linux.dev, Antoine Monnet <antoine@montane.tech>,
+	Andrey Golovko <andrey.golovko@gmail.com>,
+	Pierre-Louis Bossart <pierre-louis.bossart@linux.dev>,
+	Matthew Schwartz <matthew.schwartz@linux.dev>,
+	linux-kernel@vger.kernel.org
+Subject: Re: [PATCH] ASoC: tas2783-sdw: restore the stereo split when no SDCA
+ function data
+Message-ID: <5df883f0-591e-4605-af12-3afc9a91719d@sirena.org.uk>
+References: <3a7685b52ad14928828ff36f717b9440@ti.com>
+ <20261201182712.11948-1-leepaulmann@gmail.com>
 X-Mailing-List: regressions@lists.linux.dev
 List-Id: <regressions.lists.linux.dev>
 List-Post: <mailto:regressions@lists.linux.dev>
@@ -62,41 +66,41 @@ List-Unsubscribe: <mailto:regressions+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:regressions+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
+Content-Type: multipart/signed; micalg=pgp-sha512;
+	protocol="application/pgp-signature"; boundary="M939RoWdWIP6KM5p"
+Content-Disposition: inline
+In-Reply-To: <20261201182712.11948-1-leepaulmann@gmail.com>
+X-Cookie: Everything you know is wrong!
+
+
+--M939RoWdWIP6KM5p
 Content-Type: text/plain; charset=us-ascii
 Content-Disposition: inline
-In-Reply-To: <20261202103853.3885406-1-jjc@jclark.com>
 
-On Wed, Dec 02, 2026 at 05:38:53PM +0700, James Clark wrote:
-> This reverts commit f918e380449880824c415a39214b553aa7f64d5d.
-> 
-> Since that commit, the BeagleY-AI no longer boots. The reset GPIO of its
-> on-board USB hub is shared, so it is now handled by gpio-shared-proxy.
-> This exposes a bug in onboard_usb_dev, which loops in deferred probing
-> for about 90 seconds during boot, and systemd goes into emergency mode.
-> 
-> A fix for onboard_usb_dev has been posted [1] but has not yet been
-> reviewed. Revert this commit until the bug is fixed.
-> 
-> Closes: https://lore.kernel.org/all/20261030114705.3159093-1-jjc@jclark.com/
-> Link: https://lore.kernel.org/all/cover.1794018128.git.jjc@jclark.com/ [1]
-> Link: https://lore.kernel.org/all/1f23ba10-a4d1-4d59-b869-1d29975cb852@leemhuis.info/
-> Signed-off-by: James Clark <jjc@jclark.com>
-> ---
-> I am sending this revert at the request of Thorsten Leemhuis, the Linux
-> kernel regression tracker (see the last Link: above).
-> 
+On Tue, Dec 01, 2026 at 06:27:12PM +0000, Lee Mann wrote:
+> Commit f42fbd560cd8 ("ASoC: tas2783-sdw: add firmware download status
+> check") removed the per-amp channel mask from tas_sdw_hw_params(), on
+> the basis that the channel is selected by the SDCA init table from
+> ACPI DisCo.
 
-Honestly, I don't see a good reason to revert it. The commit uncovered an
-existing bug (didn't cause a regression due to its own bad logic) and this bug
-has a pending fix on the list (how far are we from getting it upstream
-anyway?).
+Please don't send new patches in reply to old patches or serieses, this
+makes it harder for both people and tools to understand what is going
+on - it can bury things in mailboxes and make it difficult to keep track
+of what current patches are, both for the new patches and the old ones.
 
-We don't typically do this kind of revert-fix-bug-re-apply back and
-forth with new functionalities.
+--M939RoWdWIP6KM5p
+Content-Type: application/pgp-signature; name="signature.asc"
 
-Unless there's a good reason to not queue the fix right now, I'd prefer
-to wait until it's in the tree.
+-----BEGIN PGP SIGNATURE-----
 
-Of course it's not my decision to make so treat it as my 2 cents.
+iQEzBAABCgAdFiEEreZoqmdXGLWf4p/qJNaLcl1Uh9AFAmsQKgsACgkQJNaLcl1U
+h9CXfwf+P7E6wWoQH9ffQZ6kRjCdaZx2Um6LJVKhbPwqwaI7mX0cbw0Yqk0bfA0X
+lGWRld++bik6rWxd3kDNExRoGWjlXTX7Tiu6omENdYCwz/Crj+3m3Wgn14O5ybfA
+wUc2A/rZgScazv7UZRxcqwIVBN4yHVvjNlTfqq0rsIumrMz41+rfvVjW5rO8/+tK
+FcrxJuKV2gMvsi3dTt9Azp/FrwelQGDHZWTWctIxnhfgmKp42Aojdf8UAIpD+Wp7
+EloO6f2Z5s42HoQKrtvCKLFas5x81fIBAynWbM9MGV6WEsNbB5blgdFUyvyBQ3PH
+HO/GeEJ5wXBliNwKjneSWv6B/YZYcA==
+=GlJd
+-----END PGP SIGNATURE-----
 
-Bartosz
+--M939RoWdWIP6KM5p--
