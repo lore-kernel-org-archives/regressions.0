@@ -1,109 +1,93 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.222.181
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796217168;
-	b=4KMCRmGTkWefvVxm9dkbxzT5is8MlIG36eb1mtgXLgKBmd2RYpXFUWq3VRySRHbdoZfn
-	 gcMDeE3gfcu/43rMNTbO3DqpqRXAB+ih3Enxtfj5IZ1cb2kRC42qlLpS5anGu1HCcU6Dl
-	 3HdfS0pXPZKi3xLQAes4jX0L/hQ6+4dqQ82nnNmO2MqUoCHsWtfi7c5J3GNC+s+IP6gAk
-	 ZEX8MmBmkA65FQ8+Hhpymj8yBj0yyAQ0vRnlj0kMgyApEOHPGT5sakdlpB4T/OUNqOMeT
-	 ndg30zjNc/DB6NK6ynUJTWhPlX4QXa4SpdWH49/TGM10UTEc6VqYhJ66RyirdhxHlhw==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796217168;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
-	 MIME-Version:Content-Transfer-Encoding;
-	bh=7Xgv3xGWlY/UeP9gmfyjGY97Z1zxVRXq14pK83aHdU4=;
-	b=ayjhN1n+c1yaFPpu4rWB6D412pKdziFLSkye0O+Wtnh3iToCcfMvGir3wM1yBLKXyA3b
-	 sbvBR3dKDLwzZPEvMhFSCOGmakHmcf3c8cfdumgvIF93CxhyK2I5FCaDxxDrz3bt2FnR0
-	 0eAHY9BBLRAMpq1CQBBTVGNuKpT16IpcBS4PGroxsiYoSwRA9Jl5FFyOgD7gFIrRU6SF1
-	 G31yrTI1eduFe5pzI6cGZPpkBEgbXere2YULoCoNzTYCMGVwvXtQirzUPnRcZ0+Nr0O62
-	 bSOaPex3zSRM2ReaIupr27ek5xzNCePljRuG5Sr/8T5bcG60X/7PbkUqKc3PExZ4BhQ==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=none header.from=thinkoid.org;
-	spf=none smtp.mailfrom=thinkoid.org;
-	dkim=pass header.d=thinkoid-org.20260707.gappssmtp.com header.i=@thinkoid-org.20260707.gappssmtp.com header.a=rsa-sha256 header.s=20260707 header.b=YfRu9T1z;
-	arc=none smtp.remote-ip=209.85.222.181
-Received: from mail-qk1-f181.google.com (mail-qk1-f181.google.com [209.85.222.181])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.229.137
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1796217739;
+	b=B72bzuu7RdueAECpk3mA1L2wfDCYnCjc8kf0F+zn87KpHgJ7IgSe1MBJallDW2CHPgxu
+	 d4hq7aUl0kOExQhiav8w6VLdGtprn4q+Rto7K9iqTaX028KcSlSTbQiDAn2kW1w60Ys6n
+	 aAzQKwe8TwbhUXFI7wFrTE08o/tSAIJsqJ5QQs5OH7Mp8/+tSegrGlLWKMLZY/f34mpvn
+	 bu3xxlILBQlN9qo7KfeTXF0dwWLGWq0/3F4Kq8IJwsmUKIWj8qHPCxFNnLZYcJzdBwHi8
+	 RhyYjKgv9bY27G91EbCh91VhQxUNJd4yTOG5LZmaC0PDE7PIAEn5Ud38Ba0uUjcztXA==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796217739;
+	h=DMARC-Filter:DKIM-Signature:Received:Received:Date:From:To:Cc:
+	 Subject:Message-ID:References:Content-Type:Content-Disposition:
+	 In-Reply-To:X-ClientProxiedBy:MIME-Version:X-MS-PublicTrafficType:
+	 X-MS-TrafficTypeDiagnostic:X-MS-Office365-Filtering-Correlation-Id:
+	 X-MS-Exchange-SenderADCheck:X-MS-Exchange-AntiSpam-Relay:
+	 X-Microsoft-Antispam:X-Microsoft-Antispam-Message-Info:
+	 X-Forefront-Antispam-Report:
+	 X-MS-Exchange-AntiSpam-MessageData-ChunkCount:
+	 X-MS-Exchange-AntiSpam-MessageData-0:X-OriginatorOrg:
+	 X-MS-Exchange-CrossTenant-Network-Message-Id:
+	 X-MS-Exchange-CrossTenant-AuthSource:X-MS-Exchange-CrossTenant-AuthAs:
+	 X-MS-Exchange-CrossTenant-OriginalArrivalTime:
+	 X-MS-Exchange-CrossTenant-FromEntityHeader:
+	 X-MS-Exchange-CrossTenant-Id:X-MS-Exchange-CrossTenant-MailboxType:
+	 X-MS-Exchange-CrossTenant-UserPrincipalName:
+	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
+	bh=vIQ8DB5rYH9rpQHT7E7xxUtE9Q9LBoFMaiY+C3mD4EU=;
+	b=KzjQj2+FpYbeYXUrl4WvYYXBlvItrqfJiNmpouFWucurMXAtcXp6WjscPpAABbjb2E+E
+	 4bl06Xz3fzwEhDOmiWj9T6wdEcoYWepnto9c9a8UdlvhCTbir4pfQC1aqjEnSq2skuUoF
+	 a2fPB1DBWZNsd2D0evCMf37xcLvzFr6bZmcZubj+uJ+J+yEpHcpMnX8wW8vZ8fL4drQYm
+	 17nY55rfHKzaXBIHdgbBMG7yBh1hz6liiMjn8Sh/zxQrNtSAqIYFUwwG59P8c0DcLv9Lc
+	 Lb/SBi5ASZZQFR8Sik6FnQ6HkpiLT5DWK1X83vOlWqtE5F9AQFgBJkau21fPXpnQbHg==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=valinux.co.jp;
+	spf=pass smtp.mailfrom=valinux.co.jp;
+	dkim=pass header.d=valinux.co.jp header.i=@valinux.co.jp header.a=rsa-sha256 header.s=selector1 header.b=qyNmJqkg;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.229.137
+Received: from TY3P286CU002.outbound.protection.outlook.com (mail-japaneastazon11020137.outbound.protection.outlook.com [52.101.229.137])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D8124606A323
-	for <regressions@lists.linux.dev>; Wed,  2 Dec 2026 13:12:47 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D8124606A323
-Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=thinkoid.org
-Authentication-Results: smtp.subspace.kernel.org; spf=none smtp.mailfrom=thinkoid.org
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0093E606A331;
+	Wed,  2 Dec 2026 13:22:18 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 0093E606A331
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=valinux.co.jp
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=valinux.co.jp
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=thinkoid-org.20260707.gappssmtp.com header.i=@thinkoid-org.20260707.gappssmtp.com header.a=rsa-sha256 header.s=20260707 header.b=YfRu9T1z
-Received: by mail-qk1-f181.google.com with SMTP id af79cd13be357-9496473b511so1537063885a.0
-        for <regressions@lists.linux.dev>; Wed, 02 Dec 2026 05:12:47 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=thinkoid-org.20260707.gappssmtp.com; s=20260707; t=1796217167; x=1796821967; darn=lists.linux.dev;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=7Xgv3xGWlY/UeP9gmfyjGY97Z1zxVRXq14pK83aHdU4=;
-        b=YfRu9T1zH5YYPywDSAqqV8Dp9WX6/QxYjzPRzL9o58s4sPVN5uNYDZkl66Uzfe+nDP
-         NT3mRIQdH9FaAzXIbIQ4Notjhn3UaQ2vRVlJjmfIgIepgJ2RvzmlebuB2xsJ0YQ/9zyu
-         KWBsVOycBVV2/bFOelupnyaffjNCxihEuQAZiwETvlPtmkCv/ilCP/svPZ09ZvySsjwT
-         RwsHiZUD5gSCmrOefO+c9nrqbQkFtZ3eorPlRxyC0IZ69nIUXxc299+hqe7en+cg4FSG
-         0W573ewFVLclgs3yYR2RgYK0W9Ujp4LABtoFGS1UbfbzBNSpAjCKFbR9Ji3xr3rgbSoE
-         rTSg==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796217167; x=1796821967;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
-         :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=7Xgv3xGWlY/UeP9gmfyjGY97Z1zxVRXq14pK83aHdU4=;
-        b=Gz2iisOLEbWdQ6thUOpGDJsaD9Xr081p6iCz8o350zAEABOtYo+qPcvrZMhb1BDsiM
-         nuin9ED0535knalj+jPZSHcrzGJ0ADtwFqaNcYTCOLVM3VxIWdKaEje6PGwpiln6HYPS
-         ocLWIeLVBAEwv7JXdyqJfnu/yvKk8pDcYLMQK2l7iTPpYFOg3cN1RXJmkYDZYDCb5RN5
-         J/whlYxCmuouFqggC+M2/Ai4EREAj3CFY1TzJ2kNgEAyrB+eyXlDTP1v/plhSVE7grk8
-         5Uyrz9GKVBde/N2RyGrNcPhEvsJDPGL8/0+QDhWHsdZkIqbiT/8xc4kqgthkN7uWipIV
-         dQiw==
-X-Forwarded-Encrypted: i=1; AL+hErHZx/y8eDYI1PPGIwaLVYi88yGe0TdPRBPnohlznMMEEjF07fACZ22z0wKihuYR9rFbq9wmkInyT7qs8g==@lists.linux.dev
-X-Gm-Message-State: APuU4Z89/sE8QVuG9ShS72nwkbsQzQ2W7D5NSTg9pbj4E27Jj6naJ/ii
-	X1rAx3c9NDQ/6I5isAu9HQ2K0FW5FEXPJ3216o6NxLtg8p9Ahf+mv0Nci+X9wuuEx5o=
-X-Gm-Gg: AZFdTZe2yjYAuOWl86JF40Y/dtvDr63YYvigyvOLem2K067gso6JkbVjGXIbVGW1WnE
-	0eS9a6Q+5evqkIkkJGvg6DFik/dKqpIbSr2f2gsXZ4n3bB8pe0FkBEm9ZcLESEBn4lkjUEQZDjJ
-	IjtaMLLzlfInW89kvA7ZwaHdzLBtU+r1XiFx0isQY1hgbAeQvV2A6g7n/L5+FmjBHhdBMHYeB0z
-	S5MZuM7KNRMOmobHmImpcSJ/J4rJGcSgGqnY6BELeEQXNglsQ9dYDi8n1a2Q+PzG2yfTLYHOJdw
-	htkJHAbItdv9EZjseoilZeXtUScyDxQaUERoVww0C9DVUGJE+BWnXEXchbKqQPL3mphrq07kxNM
-	0p5er9rnAlXYIn3AWum6q4+wzJWmXg/dMmm2LL+Aw71UfzewBSePS44e6m/ZlohbiZ7G7w9nG4f
-	hLzT0ir0TOrbXygABg8jWbI0Hb8Wg4X3WkYPC3mZYN1LlCZeQCj75jwbgIt+SEjjF+TuVzSOD7Q
-	i4R186XDQtlNDG+squ25hrIASmpNgQ593Pdsf6RXqhBvPnud/Y2acv17LAVZcuHfximaapiJsZo
-	qGrQsA==
-X-Received: by 2002:a05:620a:2792:b0:93e:64ac:5dfd with SMTP id af79cd13be357-949b3402246mr6992834485a.3.1796217166542;
-        Wed, 02 Dec 2026 05:12:46 -0800 (PST)
-Received: from armok ([2605:a601:9b7d:cc00::4])
-        by smtp.gmail.com with ESMTPSA id af79cd13be357-949c555faf9sm2986484285a.0.2026.12.02.05.12.45
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Wed, 02 Dec 2026 05:12:46 -0800 (PST)
-From: Liviu Nicoara <lnicoara@thinkoid.org>
-To: Thorsten Leemhuis <regressions@leemhuis.info>,
-	Burke Cates <burke.cates@gmail.com>,
-	Simona Vetter <simona@ffwll.ch>,
-	David Airlie <airlied@gmail.com>
-Cc: Abhinav Kumar <abhinav.kumar@linux.dev>,
-	Dmitry Baryshkov <dmitry.baryshkov@oss.qualcomm.com>,
-	robin.clark@oss.qualcomm.com,
-	Yongxing Mou <yongxing.mou@oss.qualcomm.com>,
-	Jessica Zhang <jesszhan0024@gmail.com>,
-	Sean Paul <sean@poorly.run>,
-	Marijn Suijten <marijn.suijten@somainline.org>,
-	Dmitry Baryshkov <lumag@kernel.org>,
-	Xilin Wu <sophon@radxa.com>,
-	Gianfranco Mariotti <gianfranco.mariotti94@gmail.com>,
-	linux-arm-msm@vger.kernel.org,
-	dri-devel@lists.freedesktop.org,
-	freedreno@lists.freedesktop.org,
-	linux-kernel@vger.kernel.org,
-	regressions@lists.linux.dev
-Subject: Re: [PATCH] drm/msm/dp: skip the link teardown after a failed enable
-Date: Wed,  2 Dec 2026 08:12:30 -0500
-Message-ID: <20261202131230.26167-1-lnicoara@thinkoid.org>
-X-Mailer: git-send-email 2.56.0
-In-Reply-To: <dadc3866-dbad-4990-accf-c662a5bcf529@leemhuis.info>
-References: <dadc3866-dbad-4990-accf-c662a5bcf529@leemhuis.info>
+	dkim=pass (1024-bit key, unprotected) header.d=valinux.co.jp header.i=@valinux.co.jp header.a=rsa-sha256 header.s=selector1 header.b=qyNmJqkg
+ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
+ b=nsRSDslravbhU9Y4WY6QYdSb2x6Tz9Q2Z88O6yLulqRGNjmwHKhK8HkDEvFQT0kbCg8Yjl7fFM0AWlwXYvsINQ1o+8RktXIa2G6zkXOCGIrdNy6ZlhZK0+vW+twPrnhYMBoRAf80rnhNuggD5w2LenJHdLGSAIaHiI9Ji5uo98wOxMTTk7uKK0CVYbLtFIyKG1FnhEQ03cccMYRrq2Nmkm4XKe/Uhni94B2AXanMf0QsILFVeJ/PnBhLDWv3xLz5uGaGri3+nYKUPH1pznhzX5fCIS9Kh61/tafraDWupFBBIdLKtopNtWgYX/KmcZyUBC92qgrsy8VNmUPx65gPgQ==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
+ s=arcselector10001;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
+ bh=vIQ8DB5rYH9rpQHT7E7xxUtE9Q9LBoFMaiY+C3mD4EU=;
+ b=iaa5bKcS/P4O80FIYKmYaGBtA3tbNQC5dG77O5aIzZ2aJQ6BeQdwvQomWjaCHygJgYI51Bqk7jemPabfUYTJ7yOrE/1ogxLUjgMXC+UO2aMOrNgeHKjc/XoXSbSFN66/osskoDDi0vMKhnBU3grptqokJ9SW3Dy0cZzrMeCivSEw5W9L/RFs6+Ph3qnozd8qgsEef7bXJtm31PzwIDi0UyVpWmDczJ4TXWDi3SK4BPTP4D1wb3RsaipFwA6G6A+eRdHGrgACs/f28iz0fH8Kk8On7GdPnmua6PxBIeE9Hymn8m3fVcr/gSz+JcOsSzY5aZC/g1RFm+07Qv/7wHP35A==
+ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
+ smtp.mailfrom=valinux.co.jp; dmarc=pass action=none
+ header.from=valinux.co.jp; dkim=pass header.d=valinux.co.jp; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=valinux.co.jp;
+ s=selector1;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
+ bh=vIQ8DB5rYH9rpQHT7E7xxUtE9Q9LBoFMaiY+C3mD4EU=;
+ b=qyNmJqkgSiktFfL7woUh7O3qImOnebGS9DuPU9Te7nvmEkcoGR4w5V465XYY4EVZtItqoboO5OmwUwgQCrVphn1lIZC5PeWkDrUKxqxENzQKWvWEof0noj2xR4V0g2Feg3IQxG6uaU9gG4dD4fUJnZs2mUHp4L55kz8FrTRXDJg=
+Authentication-Results: mx.microsoft.com 1; dkim=none (message not signed)
+ header.d=none;dmarc=none action=none header.from=valinux.co.jp;
+Received: from TY7P286MB6866.JPNP286.PROD.OUTLOOK.COM (2603:1096:405:325::11)
+ by OS9P286MB7936.JPNP286.PROD.OUTLOOK.COM (2603:1096:604:475::10) with
+ Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.688.11; Wed, 2 Dec
+ 2026 13:22:15 +0000
+Received: from TY7P286MB6866.JPNP286.PROD.OUTLOOK.COM
+ ([fe80::cce5:2aa8:53f9:dba9]) by TY7P286MB6866.JPNP286.PROD.OUTLOOK.COM
+ ([fe80::cce5:2aa8:53f9:dba9%5]) with mapi id 15.21.0688.010; Wed, 2 Dec 2026
+ 13:22:15 +0000
+Date: Wed, 2 Dec 2026 22:22:13 +0900
+From: Koichiro Den <den@valinux.co.jp>
+To: Oguzhan KAYNAK <kaynak.oguzhan0@gmail.com>
+Cc: Jon Mason <jdmason@kudzu.us>, Dave Jiang <dave.jiang@intel.com>, 
+	Allen Hubbe <allenbh@gmail.com>, ntb@lists.linux.dev, linux-kernel@vger.kernel.org, 
+	regressions@lists.linux.dev, stable@vger.kernel.org, yangqixiao <yangqixiao@inspur.com>
+Subject: Re: [PATCH v3] ntb: ntb_tool: accept hexadecimal addresses in
+ peer_mw_trans again
+Message-ID: <aw-40D6odCTrr9ev@z790sl>
+References: <20261201161658.6286-1-kaynak.oguzhan0@gmail.com>
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <20261201161658.6286-1-kaynak.oguzhan0@gmail.com>
+X-ClientProxiedBy: TYCPR01CA0207.jpnprd01.prod.outlook.com
+ (2603:1096:405:7a::8) To TY7P286MB6866.JPNP286.PROD.OUTLOOK.COM
+ (2603:1096:405:325::11)
 X-Mailing-List: regressions@lists.linux.dev
 List-Id: <regressions.lists.linux.dev>
 List-Post: <mailto:regressions@lists.linux.dev>
@@ -113,58 +97,177 @@ List-Unsubscribe: <mailto:regressions+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:regressions+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+X-MS-PublicTrafficType: Email
+X-MS-TrafficTypeDiagnostic: TY7P286MB6866:EE_|OS9P286MB7936:EE_
+X-MS-Office365-Filtering-Correlation-Id: c7b4ff6e-473d-4a74-2571-08df5077482d
+X-MS-Exchange-SenderADCheck: 1
+X-MS-Exchange-AntiSpam-Relay: 0
+X-Microsoft-Antispam:
+	BCL:0;ARA:13230040|10070799003|376014|366016|23010399003|1800799024|5023799004|6133799003|261009223027099003|18002099003|22082099003|56012099006|10067099003|261102123227099003|261022105027099003|261028144727099003|261026140227099003|261026121527099003|261021123027099003|261021121427099003;
+X-Microsoft-Antispam-Message-Info:
+	0vDSrYRQle8gavCubXc62PpOzowzzOvxNno9ggGK/771s4le4WisLCF5oXzQYByjshdT97WkmjMJx4ma5EknWPpxAGyitpCeXhF1H+H4JxVwl+AQi8MQFIT9swwU1W076AysYQS22J6Q5JxtSOsnf/CPcGalYl1VpqdFBtgWA2PTGZRXPdIU+hNlnEFzMU5FnKOtQaBYZJw8UAqQpbycLwzqBRFU99B4EN7q0HS8M1abKXjho9ZyLqdbxHYvETSO2e12WhnymRaq0XIzoYaJzIRoynvku6JguqF9mbB8KfBlGp3Cz3XXHKtv0PmGEnqNefq8lan9ttQwRGviquFEYHu5kedevEvO4ggxEk8WfuibHXARzNdLOsVy1WEDl4TJUNojuY0DhC0CcZ/fnGM6RBG0ojpu5d1iO/Hpn7pVUJnzOJUipGWNM27YnHqTVat7rGT5LA2UBKg3QH7pvIfk5d3RkAtk2YXaqMH8MUtUI3k1GoePcIHkWGnY7VFqQKTTsObSqpuI95a2ShiKjBHk0AFzYMhr/t5WyE7aYddLBURhH3VK4KDrOTHZ4E/LHNqqdK0Q1cFPDKIoJ4dRcqBDL/qKTFxvQn+1mZ6SSdEdg1QDZoaElNtFPHDHPY4rDFEV
+X-Forefront-Antispam-Report:
+	CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:TY7P286MB6866.JPNP286.PROD.OUTLOOK.COM;PTR:;CAT:NONE;SFS:(13230040)(10070799003)(376014)(366016)(23010399003)(1800799024)(5023799004)(6133799003)(261009223027099003)(18002099003)(22082099003)(56012099006)(10067099003)(261102123227099003)(261022105027099003)(261028144727099003)(261026140227099003)(261026121527099003)(261021123027099003)(261021121427099003);DIR:OUT;SFP:1102;
+X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
+X-MS-Exchange-AntiSpam-MessageData-0:
+	=?us-ascii?Q?LtEcryJMQPB0hu9rL8iCRSRF6GMvk2Rx6tGA6NxsD7Vi3RLkcEJNq6nbpjAj?=
+ =?us-ascii?Q?z9jIIC2TgGc6fBU/4vVutXhLMXtzlL+D1zyKz/6lBmthwfpSXS0yuer8FLmA?=
+ =?us-ascii?Q?Db5T2R6dzFP828M0srLJeN0PN0ZwnP99teDFpcNVFJqInIwRV/plqf11tiwt?=
+ =?us-ascii?Q?UK5VQ3zWrVIsSaOvqiFqTg2bVriM+6qCl9C3Cqmgqu4oyJkeanXBrWrY5q99?=
+ =?us-ascii?Q?bzSXRoGy8dHQp67niC22D4p+YM/T39PUuEi4tQ1h6nWDJpktQbw9ZCSo0/+y?=
+ =?us-ascii?Q?WXaYgIkeCqgyZGBvbbtZ12fOeqedeW6q7V7rSjToAX0MDgAX1RE22WbkORpW?=
+ =?us-ascii?Q?wUh1FFgPsw82d0qwEyq8/ISl4S4cR5N5VObz5tzsLU5s7zD+NXr+TZ1TzT8N?=
+ =?us-ascii?Q?OMxBtY2ceRqAXrVEq8dCXNHySix+tMJZUpU6XMicNBhIgftUSS1DBQtY5/Oa?=
+ =?us-ascii?Q?k0V0RG8BedJyFiHB9eswPGDojfimCe6+Z5FXd+nvk7/R7Qd6eEvlX2nCYJ36?=
+ =?us-ascii?Q?+MjqMfgPnjsJQopSOGVFLPfvY7lEOvJ3cLVIfdWZClPYaYCcaYeOcxMphYUJ?=
+ =?us-ascii?Q?kbUBgfsBGprlFglKG0L/ayZ6LCaSq9EbTlvqCVYqdIjHF/2QWkxGwQQsEkfD?=
+ =?us-ascii?Q?lqX8Y561nmUjGx0HR49utjaMusvczFC5Sj010HtifVvqG3dALC/kROQGynJF?=
+ =?us-ascii?Q?pDGy+qUu2MEtlpCrreLdNUcuL7Cu/x75kq5+kX9hheahhnF8ruM4FRSo+w8k?=
+ =?us-ascii?Q?Y5ehiP7ZDF6t1JxZwfSNxyMy2svBSsDIkjqF5weC+to5dMMkCtKAzDJjM4yQ?=
+ =?us-ascii?Q?9UwHvPsOfkiXJuvP3nUIsbLHWG1836ldDVlHKfrutpa5U9ndhqPaeT/Vvlpk?=
+ =?us-ascii?Q?gVVhJML9Roy54ByOirw+vQn/fJAiw3PqWuziYI5pUQG8E0Pcs76ugY56M/+w?=
+ =?us-ascii?Q?i1Zx83Q5mGlVAFimx4V+QaGWqoS5xHExx8xUK8t6FVKGbHIp7dc3NRVkHw7l?=
+ =?us-ascii?Q?JtPoz3jf87MDhj8hO3zHUPcFFSdN2+cUOLQMNHCSvduEOzdUGnQhVSU9BnbO?=
+ =?us-ascii?Q?DTf604pdf6ISA6wrDSLAX8dYI0NwfJtJNpXXAu8Tyx0KRL8K3mWKEnePBHVG?=
+ =?us-ascii?Q?n5kJGfZGxZaTEyABopNK55zmcpKcgyPUsbuAcZZfrcaxDbohbhUSeJRaL2nM?=
+ =?us-ascii?Q?aCnJv7cA5K9IPMZmFEtMjJjf64pMScoozGIi08AVvfSk9Qd/OTjkJGfYu4ol?=
+ =?us-ascii?Q?bCVwGXBeFLmCuO41F9AD4JJhaUB93cOTEyulnjPsuFnKBdV/xE5LVhaWrBxs?=
+ =?us-ascii?Q?SJoQlCJ9IYSRMoD1SSwJLm/j31uSZ6mANLJ30kdwcCRr8eZNBtU3IGW7x5tP?=
+ =?us-ascii?Q?UWtDb2IY2BQ5Rf56h83IeX67IrmG27Ewq/DxISeXVMXDwaJenwKJbI3rkYzc?=
+ =?us-ascii?Q?RpLCCkza09/c8Zc0L/oa0F4CHQd/Arl6CnZxX7UmKBaN8PRlyfs+Lv5NoAmB?=
+ =?us-ascii?Q?VzDHzmnKGq1HAZfbvI2xSjJD/+DudtSePgdlXVhWq3ciajDAjgjSRx7oipk5?=
+ =?us-ascii?Q?yDpjG+9hvc/TiVkuYRZ/mY/L22zTrQ9+6NS+2cjVngGcJxgHaKuJXntIK4j7?=
+ =?us-ascii?Q?iIEJZDNwRYS+jlDmvDEQvbV07g8IAAjcRIYNuyPUnHJJmnfEAgCFMMa3c2kF?=
+ =?us-ascii?Q?cbWXJ/WLbk1EtkHaso5EQoRTU7Z+fnCbc3QGFobX0f6ijn10P96XKIjc0EbB?=
+ =?us-ascii?Q?rorkg1GihbPd6eDRDXmmUb+vppZyzyfa0nPcUt2gy9xkkghwbC9R?=
+X-OriginatorOrg: valinux.co.jp
+X-MS-Exchange-CrossTenant-Network-Message-Id: c7b4ff6e-473d-4a74-2571-08df5077482d
+X-MS-Exchange-CrossTenant-AuthSource: TY7P286MB6866.JPNP286.PROD.OUTLOOK.COM
+X-MS-Exchange-CrossTenant-AuthAs: Internal
+X-MS-Exchange-CrossTenant-OriginalArrivalTime: 02 Dec 2026 13:22:15.4073
+ (UTC)
+X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
+X-MS-Exchange-CrossTenant-Id: 7a57bee8-f73d-4c5f-a4f7-d72c91c8c111
+X-MS-Exchange-CrossTenant-MailboxType: HOSTED
+X-MS-Exchange-CrossTenant-UserPrincipalName: enjTIA7xhXitxKNTy2t3bteY5q7z7aupWAKWUr3fVc1ai7r13cI+433M38we0FnOVoSSSIj3zhMKDw7YMDidjA==
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: OS9P286MB7936
 
-On Tue, 1 Dec 2026 12:18:17 +0100, Thorsten Leemhuis wrote:
-> Given that we are close to -rc6 (which is where Linus wants all known
-> regressions to be fixed), I'm considering to ask Linus to pull this
-> straight from the list.
->
-> Dave, Sima: Or do you want to pick this up for this weeks -fixes pull?
+On Tue, Dec 01, 2026 at 07:16:58PM +0300, Oguzhan KAYNAK wrote:
+> Commit 21fbdc4d0b1e ("ntb/ntb_tool: correct sscanf format for u64 and
+> size_t in tool_peer_mw_trans_write") changed the format of the
+> peer_mw_trans parser from "%lli:%zi" to "%llu:%zu". Unlike %lli, the
+> kernel's vsscanf() parses %llu in base 10 only, so an address written in
+> hexadecimal is read as 0, the ':' in the format no longer matches, and
+> the write fails with -EINVAL.
+> 
+> This breaks the usage documented at the top of ntb_tool.c
+> ("echo 0xADD0BA5E:16384 > $DBG_DIR/peer0/peer_mw_trans0") and the NTB
+> selftest. tools/testing/selftests/ntb/ntb_test.sh writes back the "DMA
+> Address" that mw_trans<N> prints with %pad, i.e. in hexadecimal. As the
+> address format comes from ntb_tool itself, the first memory window test
+> fails this way independent of the NTB hardware driver:
+> 
+>   Running mw0 tests on: 0000:00:04.0 /  0000:00:05.0
+>   ntb_test.sh: line 117: echo: write error: Invalid argument
+> 
+> Split the input at the ':' and parse both fields with kstrtou64() and
+> kstrtoul() in base 0. Both fields again take decimal, 0x-prefixed
+> hexadecimal and 0-prefixed octal, as they did with "%lli:%zi" before
+> that commit and as every other number ntb_tool reads does (kstrto*()
+> with base 0, or %lli). Unlike with "%lli:%zi", a negative value,
+> whitespace around a number and anything after a number (except the
+> newline from echo) are rejected; a malformed size no longer reads as 0
+> and unmaps the window. Document the rule next to the usage example.
+> 
+> Found by running the NTB selftest against a virtual NTB device in
+> QEMU; the fix was tested the same way: the unmodified selftest passes,
+> hexadecimal addresses and sizes are accepted ("0x1000:0x1000" maps 4096
+> bytes), and "-1:16384", "0x1000:-1", "0x1000:16384x", "0x1000:",
+> "0x1000" and ":16384" are rejected.
+> 
+> I directed an AI coding assistant (an LLM), which analysed the
+> regression, drafted the fix and this changelog, and wrote and ran the
+> QEMU tests; I reviewed and tested the result.
+> 
+> Fixes: 21fbdc4d0b1e ("ntb/ntb_tool: correct sscanf format for u64 and size_t in tool_peer_mw_trans_write")
+> Cc: stable@vger.kernel.org
+> Cc: yangqixiao <yangqixiao@inspur.com>
+> Suggested-by: Koichiro Den <den@valinux.co.jp>
+> Signed-off-by: Oguzhan KAYNAK <kaynak.oguzhan0@gmail.com>
 
-Another data point for taking this in -rc6: this regression also hits
-organically on mainline-supported X1E80100 (Dell XPS 13 9345, external
-USB-C DisplayPort monitor) running v7.4-rc5 with unmodified
-drivers/gpu/drm/msm (the only local patches are board DTS additions for
-audio, camera, and thermal zones).
+Reviewed-by: Koichiro Den <den@valinux.co.jp>
 
-When the external DP attach fails to enable ctrl_link (-16) during
-.atomic_enable() and the connector is then turned off, the unguarded
-msm_dp_ctrl_off_link() in msm_dp_display_unprepare() takes an EL1
-synchronous external abort and the machine resets seconds later:
-
-  [   21.612656] disp_cc_mdss_dptx1_link_clk status stuck at 'off'
-  [   21.612665] WARNING: drivers/clk/qcom/clk-branch.c:87 at clk_branch_toggle+0x180/0x1a4, CPU#5: tyler/1463
-  [   21.612999] Failed to enable clk 'ctrl_link': -16
-  [   21.613001] [drm:msm_dp_ctrl_enable_mainlink_clocks [msm]] *ERROR* Unable to start link clocks. ret=-16
-  [   21.613013] [drm:msm_dp_display_atomic_enable [msm]] *ERROR* Failed link training (rc=-16)
-  [   21.613024] [drm:msm_dp_display_atomic_enable [msm]] *ERROR* DP display prepare failed, rc=-16
-  [   22.134699] Internal error: synchronous external abort: 0000000096001610 [#1]  SMP
-  [   22.134828] CPU: 5 UID: 1001 PID: 1463 Comm: tyler Tainted: G   M    W           7.4.0-rc5-1.1-aarch64-ARTIX #1 PREEMPT(full)
-  [   22.134832] Hardware name: Dell Inc. XPS 13 9345/0W8JXV, BIOS 2.15.0 08/31/2026
-  [   22.134836] pc : msm_dp_ctrl_off_link+0x4c/0xa8 [msm]
-  [   22.134853] lr : msm_dp_ctrl_off_link+0x44/0xa8 [msm]
-  [   22.134888] Call trace:
-  [   22.134889]  msm_dp_ctrl_off_link+0x4c/0xa8 [msm] (P)
-  [   22.134901]  msm_dp_display_atomic_post_disable+0x64/0x190 [msm]
-  [   22.134911]  msm_dp_bridge_atomic_post_disable+0x18/0x40 [msm]
-  [   22.134921]  drm_atomic_bridge_chain_post_disable+0x88/0x260 [drm]
-  [   22.134934]  drm_atomic_helper_commit_encoder_bridge_post_disable+0xf8/0x19c [drm_kms_helper]
-  [   22.134940]  drm_atomic_helper_commit_modeset_disables+0x2c/0x80 [drm_kms_helper]
-  [   22.134944]  msm_atomic_commit_tail+0x198/0x590 [msm]
-  [   22.135032] Code: 9129c063 97f5b6aa f9401a61 d503201f (b9400020)
-
-From the disassembly of msm_dp_ctrl_off_link+0x4c, the faulting
-instruction (b9400020: ldr w0, [x1]) is the first REG_DP_MAINLINK_CTRL
-read inside msm_dp_ctrl_mainlink_disable(), before DP_SW_RESET is
-reached.
-
-On v7.2.14 (before 1bda647ce61b), the same disp_cc_mdss_dptx1_link_clk
--16 failure hit six times in one boot without taking an abort, because
-msm_dp_display_disable() returned early on !power_on.
-
-I have not rebuilt with Burke's patch yet, so no Tested-by, just
-confirming the regression is live on mainline X1E80100.
-
-Thanks,
-Liviu
+> ---
+> 
+> Notes:
+>     v3:
+>     - Parse the size with kstrtoul(base 0) as well, so "0x1000:0x1000" maps
+>       0x1000 bytes instead of reading the size as 0 and unmapping, and
+>       anything after the size is rejected (Koichiro Den).
+>     - Both fields now use base 0, as before 21fbdc4d0b1e and as the rest of
+>       ntb_tool; document that in the usage comment (Koichiro Den, Dave Jiang).
+>     - Describe the AI assistance in the changelog instead of the tag used
+>       in v1 and v2, following Documentation/process/generated-content.rst.
+>     
+>     v2:
+>     - Keep rejecting a negative address: split at ':' with strsep() and
+>       parse the address with kstrtou64(base 0) instead of going back to
+>       %lli (Koichiro Den).
+>     
+>     v2: https://lore.kernel.org/all/20261127154157.3541-1-kaynak.oguzhan0@gmail.com/
+>     v1: https://lore.kernel.org/all/20261126031506.165973-1-kaynak.oguzhan0@gmail.com/
+> 
+>  drivers/ntb/test/ntb_tool.c | 20 +++++++++++++++++---
+>  1 file changed, 17 insertions(+), 3 deletions(-)
+> 
+> diff --git a/drivers/ntb/test/ntb_tool.c b/drivers/ntb/test/ntb_tool.c
+> index 7a88014..7a0f497 100644
+> --- a/drivers/ntb/test/ntb_tool.c
+> +++ b/drivers/ntb/test/ntb_tool.c
+> @@ -168,6 +168,8 @@
+>   * root@peer# head -c 7 $DBG_DIR/peer0/mw0
+>   *
+>   * # Map outbound memory window/check it settings (on peer device)
+> + * # (address:size; like the other numbers here, each may be decimal,
+> + * # 0x-prefixed hexadecimal or 0-prefixed octal; a size of 0 unmaps)
+>   * root@peer# echo 0xADD0BA5E:16384 > $DBG_DIR/peer0/peer_mw_trans0
+>   * root@peer# cat $DBG_DIR/peer0/peer_mw_trans0
+>   *
+> @@ -926,8 +928,10 @@ static ssize_t tool_peer_mw_trans_write(struct file *filep,
+>  	struct tool_mw *outmw = outmw_wrap->mw;
+>  	size_t buf_size, wsize;
+>  	char buf[TOOL_BUF_LEN];
+> -	int ret, n;
+> +	char *addr_str, *size_str;
+> +	unsigned long val;
+>  	u64 addr;
+> +	int ret;
+>  
+>  	buf_size = min(size, (sizeof(buf) - 1));
+>  	if (copy_from_user(buf, ubuf, buf_size))
+> @@ -935,10 +939,20 @@ static ssize_t tool_peer_mw_trans_write(struct file *filep,
+>  
+>  	buf[buf_size] = '\0';
+>  
+> -	n = sscanf(buf, "%llu:%zu", &addr, &wsize);
+> -	if (n != 2)
+> +	size_str = buf;
+> +	addr_str = strsep(&size_str, ":");
+> +	if (!size_str)
+>  		return -EINVAL;
+>  
+> +	ret = kstrtou64(addr_str, 0, &addr);
+> +	if (ret)
+> +		return ret;
+> +
+> +	ret = kstrtoul(size_str, 0, &val);
+> +	if (ret)
+> +		return ret;
+> +	wsize = val;
+> +
+>  	tool_free_peer_mw(outmw->tc, outmw->widx);
+>  	if (wsize) {
+>  		ret = tool_setup_peer_mw(outmw->tc, outmw_wrap->pidx,
+> -- 
+> 2.34.1
+> 
