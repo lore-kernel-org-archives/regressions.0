@@ -1,74 +1,104 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=188.68.63.102
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.46
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796207703;
-	b=dN4Mtwo0oJo+sgIK1/7J+89aGWjZaMxXqk9P7WixFUl9Q8Gon8uqGMg+Vm0sP90+ssnO
-	 3HPuSXPpUojP0dxY0ufiRRJW9olbDQ6vCpYcG9aTwJqkBlq0gUUMVS+uBd4qc1L3a+TMG
-	 EwbX6Fc01nxY31pAW3qWBFEztzcmmK86dkNtqLE7vTcZ8rsyQAQHP4lox3BkkMxRbmcnH
-	 Bss1FGpS/VUcqJa17h/6bIpfezmvb9GM92GoizIN71dR11I+xPvOTDqb2UQy+HBuO+YI1
-	 XLklXWKjJIhrkFwYdq5zeLcjc5cQOHnflQAp+Z0tWxryjQHCdg7f5mClfvrvouFtVqA==
+	t=1796207944;
+	b=GdtnTNZ9+RhFQGFE+j08CN9tbx+ZiMQlYEIbWGX71uiEVTxuwxEdUth2pdeXkY25AXId
+	 XEQENSdifie+zPMhhr3T+QN7LDsKoGIpYNY4dE91johk5LmRK3hL5CijiRpfgZIWzI4AN
+	 eSLwna9OsMjUfQfpEX7J+QpM92GOVXL4mMrNQ6Slb+PYhHlQgZgLLXgCC60ih6mJgmbhl
+	 LV4HLElmnTyBQHDZsbtoM4Pxe4d6wqkJGlaPVeN+tAMPf+aYbyPDvVQqvEFZRkuUb1z2/
+	 a72aIYfvOq/NV6wk81ZaZu91DT2A1vDPXvQYIdnhmC4szQ5MPDezodyWUoHXMVonmlQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796207703;
-	h=DMARC-Filter:Received:DKIM-Signature:Received:X-Virus-Scanned:
-	 X-Spam-Flag:X-Spam-Score:X-Spam-Level:X-Spam-Status:Received:Received:
-	 Received-SPF:Message-ID:Date:MIME-Version:User-Agent:Subject:To:Cc:
-	 References:From:Content-Language:In-Reply-To:Content-Type:
-	 Content-Transfer-Encoding:X-PPP-Message-ID:X-NC-CID;
-	bh=hKVYPb7VKgFBKhqjikv9I8k1SBZ0DSN8FD6JIJR4t3g=;
-	b=Hbw96dCifUsm9NYjMULc/aioCFss953ZIQmoTnb1pkNVvDIrHBerLQY4OG+f9oRYBjpI
-	 qgroHCgGZor7cqA2x3FtvEPMrLTKtLPQoWU4y0aQhqHGDeugpT+5MZPLPSsUBa/RKosqr
-	 XjY7E7Ms2xKPMKcLyTAeBJg/TV73rOZ0sdniQjjdIfQFgHxGPFnabH+lHFItmu2HfOdOO
-	 5TFd3qUqnZ7ei8FW/k0jDXWH3VdmlYjbWlBl4Jv9tAfRuiEX4u9DxSmXefIBzAfB8baoT
-	 ylNy6X/aB6nhzfHUuSb3HypGRoiHgEZR1Y+/0kUOu01XN4HKhgUl3bAuy3yburbEVfg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796207944;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=9Jnx+CB8Xf6i5KGRYDYpLtnxiB51uDnJMr0z3mV0DCU=;
+	b=2TCSz4diH7AvbeT6XGBHRJOLj9KK/75xsnDT5sVGP6vmQOL+PeRTgPW5BynhlNU3oMF/
+	 8NggKEABtBNkxPWKUxBcFUH7mlY/xFuC30nNjZwtTsalB7Fy+o/D1iGZbzSCSK65dNHuE
+	 wYoqStmIi5zBqowf4sgE4vZJ0Je3LMpL4vIoKAgozw8zs/zWTxxlApuYawMKDCjhARRaS
+	 bxvcMfP5rgzhYGYzjbxec0wR1kZZMKwC5i7W/9iWU1adpbFNILpS2+TH7Q1nMTLvwaKIV
+	 tJ0LPZzCYFBIpuFz4eCMc+2ypkWwebSvMC5wOWTB95jeqPWu8CyVqnEsoOPB2DB7S+Q==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=leemhuis.info;
-	spf=pass smtp.mailfrom=leemhuis.info;
-	dkim=pass header.d=leemhuis.info header.i=@leemhuis.info header.a=rsa-sha256 header.s=key2 header.b=jDXt58LM;
-	arc=none smtp.remote-ip=188.68.63.102
-Received: from relay.yourmailgateway.de (relay.yourmailgateway.de [188.68.63.102])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	dmarc=none header.from=jclark.com;
+	spf=pass smtp.mailfrom=jclark.com;
+	dkim=pass header.d=jclark-com.20260707.gappssmtp.com header.i=@jclark-com.20260707.gappssmtp.com header.a=rsa-sha256 header.s=20260707 header.b=dMzu5ONL;
+	arc=none smtp.remote-ip=74.125.82.46
+Received: from mail-dl1-f46.google.com (mail-dl1-f46.google.com [74.125.82.46])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 97473606A325
-	for <regressions@lists.linux.dev>; Wed,  2 Dec 2026 10:35:02 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 97473606A325
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=leemhuis.info
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=leemhuis.info
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D0226606A33F
+	for <regressions@lists.linux.dev>; Wed,  2 Dec 2026 10:39:00 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D0226606A33F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=jclark.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=jclark.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=leemhuis.info header.i=@leemhuis.info header.a=rsa-sha256 header.s=key2 header.b=jDXt58LM
-Received: from mors-relay-2502.netcup.net (localhost [127.0.0.1])
-	by mors-relay-2502.netcup.net (Postfix) with ESMTPS id 4jfYzf4zdrz6L4Y;
-	Wed,  2 Dec 2026 11:34:54 +0100 (CET)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=leemhuis.info;
-	s=key2; t=1796207694;
-	bh=E39+9HGTyQCdqmNjJI+imnGib+p1wrVhw+CJWWOEpII=;
-	h=Date:Subject:To:Cc:References:From:In-Reply-To:From;
-	b=jDXt58LM716tYDzE958wdoj15i7+564EZE2Znbro617095VNoitj+AT/kA/MN+6c4
-	 JK/emUjS4eXiuRWRmEUe7R3emrBGQShRIwbPJweXTJ87sVJODZbwqgjTiJkxRj8YZR
-	 I6iFx7gZXzaT+CL5uw1aKKddhTr2Ju4M0SwdJOpd/Iorvjftgd1onuCS9ISnDkJt/x
-	 qjghUv4edW1ZyPVdkEAFrJhJvKmafkZ1jL22OrwIBl9jY5q5T6BxFI8WaFncVJd5Qp
-	 SnjDAp0xCJtc7IHmGKsOxnf6+libiJkQddaM8pSbFKZaXw5FrD33iqF98/b8vwhprT
-	 jwi+8vATQO8mg==
-Received: from policy01-mors.netcup.net (unknown [46.38.225.35])
-	by mors-relay-2502.netcup.net (Postfix) with ESMTPS id 4jfYzf4C2qz4xpj;
-	Wed,  2 Dec 2026 11:34:54 +0100 (CET)
-X-Virus-Scanned: Debian amavisd-new at policy01-mors.netcup.net
-X-Spam-Flag: NO
-X-Spam-Score: -2.898
-X-Spam-Level: 
-Received: from mxe9fb.netcup.net (unknown [10.243.12.53])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange ECDHE (P-256) server-signature RSA-PSS (2048 bits) server-digest SHA256)
-	(No client certificate requested)
-	by policy01-mors.netcup.net (Postfix) with ESMTPS id 4jfYzb1xtdz8vLJ;
-	Wed,  2 Dec 2026 11:34:51 +0100 (CET)
-Received: from [IPV6:2a02:8108:8984:1d00:a0cf:1912:4be:477f] (unknown [IPv6:2a02:8108:8984:1d00:a0cf:1912:4be:477f])
-	by mxe9fb.netcup.net (Postfix) with ESMTPSA id 3F1045F9D2;
-	Wed,  2 Dec 2026 11:34:33 +0100 (CET)
-Authentication-Results: mxe9fb;
-        spf=pass (sender IP is 2a02:8108:8984:1d00:a0cf:1912:4be:477f) smtp.mailfrom=regressions@leemhuis.info smtp.helo=[IPV6:2a02:8108:8984:1d00:a0cf:1912:4be:477f]
-Received-SPF: pass (mxe9fb: connection is authenticated)
-Message-ID: <1478cfe8-f70f-4c65-b3e0-800e2d04d384@leemhuis.info>
-Date: Wed, 2 Dec 2026 11:34:32 +0100
+	dkim=pass (2048-bit key) header.d=jclark-com.20260707.gappssmtp.com header.i=@jclark-com.20260707.gappssmtp.com header.a=rsa-sha256 header.s=20260707 header.b=dMzu5ONL
+Received: by mail-dl1-f46.google.com with SMTP id a92af1059eb24-15ea896ddc8so20924297c88.0
+        for <regressions@lists.linux.dev>; Wed, 02 Dec 2026 02:39:00 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=jclark-com.20260707.gappssmtp.com; s=20260707; t=1796207940; x=1796812740; darn=lists.linux.dev;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=9Jnx+CB8Xf6i5KGRYDYpLtnxiB51uDnJMr0z3mV0DCU=;
+        b=dMzu5ONLI3WSAn6brE6sJkExTSGh1ZPiKeEWBt9dLMR9ZawwnXZsCSSv+KiKmYNMrU
+         lVBi+4RTZOtr/ognYSoekVKQ5fOZgrM0deiDm98Vfj3nEqeiz1VlEpDF+zueU4I7cTdU
+         nKyrQYDmbPW0huIHyNLleYeajQC1rJjG2/jvzxOA/1Aaw59gC3Sn2F6sEJWTnCkHHjoN
+         bp8wcznbah8faqBKiA/SDQtb8Vu3eGRzu0NMXNot8W41/9r5uWWTarl4MNWmNEGNbi7r
+         fEMh/iNzIkbTuoA7sLzUUNfS7SUHcHpLxfDt+5SlnNlCJPxiGczS3SuBe3PGYEeqR74v
+         xNaQ==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796207940; x=1796812740;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=9Jnx+CB8Xf6i5KGRYDYpLtnxiB51uDnJMr0z3mV0DCU=;
+        b=vsKNnyBLBvR9mnmQk9ijGn3bxLh9haTSFnBpIP39O/CsddI5rrXYuxn+u5Uuby6I0m
+         iN6q/mHRhP6chRaPJJ1F4bNq6KDr//BV2mYkPtfQM57Z7aMmjSV82Tj16b+HYKS9lZzx
+         8K2XzVB5u/+hS/lQZYJ3ZN9wsRFIViMLv6Sv124ztueY0KyGCsGiScPDvdE2srfDqEno
+         KyfV1PQrGvQh+Gr0FwuLvfflXD0fyDCPO2sJXv0yRTCQrAo6Z7waZoAwaPfrPsUlVXMO
+         zLz+nfG2dUYwmZ3Dvt8tDn2I1nncfTpKTDHO4z1y5COZEN59SLBCrPv47u8eqeEUrrfX
+         QQ4g==
+X-Forwarded-Encrypted: i=1; AL+hErGMCY0eOmQ6ax6Ih0P+yvnP+8XRVHOtYAJdFCT5ugOd/CvMszGnTF7Tl6O30VXjt+Es4hvbq7ts82lXMA==@lists.linux.dev
+X-Gm-Message-State: APuU4Z85S+pYZolaUbHO64RHbTmz9SfVN3otrURG7tD+7CtbSAK4rO4Q
+	8Azb6apQgpjByfoSOiVrh9SRRVT513eHkLURVH5Kdv5PBWwabWzZ1DB2B9ifv/DWkg==
+X-Gm-Gg: AZFdTZcLucXMgE+EgwgPidgUTQZKqff8vGAV1XArStJrLa2oWjlhGmCWod4ujHT8w1O
+	0M+1qysUNSi9VwQEdy2OkMmOi9V/cQePtXZ7pzIVg/HcAlirs9atOskOz0/8bXwxfhIUedRRH5D
+	pFCi74+daPAneT23xSe0E009jSKjseizWQb+mXPC1y5QYt4o1CtOO6Rehg484uBHQwrlnefWO8Y
+	PH8CLL+Zd1XnvWXt/K7lvhg7bft/SgZIa2HupRYhaE2/8dVoyO2Ej5cmse0HXX35Sdv+SCWi6oo
+	SPA8KF4KAYm/uNcTvKx5iYn6nv6Vm5knIpFXlV0m2Rn3KVEN9++rWwK05chO3IHy1sy6a8f0bsO
+	ScZw7vrV4gMfaJMlAkxMLYMPllKJFfDBumwzGcKVsR1vO7zR0Ren5RAh7AqYEO1DJFsLiIyAZ93
+	AMdqvk0Gzqukxj8UV4oP7i0v0JzxIZGyCjSTWM7c6zDqVP3vk0COpkeHeUkdSfLdMnnWSh+A6BK
+	E2B5lLRouCSyRGuFRwzLtZRcc8H0AfESAWIBrkSrSyLV3hy9JQciiBaZbeFoX16wSocZ8lOFQJS
+	0j/x95Bs1gPd9qYMKEBlrskf54n65PC8xbcM3wc7hxkMqYwxDAYch3FZDnLb6jjEHtRjO3pTh25
+	F6vLE2kHwP/iUMYi3kg==
+X-Received: by 2002:a05:7300:e9cd:20b0:387:2d4d:596e with SMTP id 5a478bee46e88-3872d4d5a9emr3714965eec.38.1796207939833;
+        Wed, 02 Dec 2026 02:38:59 -0800 (PST)
+Received: from cantal.lan ([58.136.75.118])
+        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-38707b612cbsm58172718eec.4.2026.12.02.02.38.55
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Wed, 02 Dec 2026 02:38:59 -0800 (PST)
+From: James Clark <jjc@jclark.com>
+To: Arnd Bergmann <arnd@arndb.de>,
+	Bartosz Golaszewski <bartosz.golaszewski@oss.qualcomm.com>,
+	Catalin Marinas <catalin.marinas@arm.com>,
+	Will Deacon <will@kernel.org>
+Cc: Thorsten Leemhuis <regressions@leemhuis.info>,
+	Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
+	Linus Walleij <linusw@kernel.org>,
+	Frank Li <Frank.Li@nxp.com>,
+	Mark Rutland <mark.rutland@arm.com>,
+	Matthias Kaehlcke <mka@chromium.org>,
+	Robert Nelson <robertcnelson@gmail.com>,
+	soc@lists.linux.dev,
+	linux-arm-kernel@lists.infradead.org,
+	linux-gpio@vger.kernel.org,
+	linux-kernel@vger.kernel.org,
+	regressions@lists.linux.dev
+Subject: [PATCH] Revert "arm64: enable HAVE_SHARED_GPIOS for all ARM64 platforms"
+Date: Wed,  2 Dec 2026 17:38:53 +0700
+Message-ID: <20261202103853.3885406-1-jjc@jclark.com>
+X-Mailer: git-send-email 2.56.1
 X-Mailing-List: regressions@lists.linux.dev
 List-Id: <regressions.lists.linux.dev>
 List-Post: <mailto:regressions@lists.linux.dev>
@@ -78,116 +108,67 @@ List-Unsubscribe: <mailto:regressions+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:regressions+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [REGRESSION] mt7925e: TX broken on 6 GHz (no DHCP) with
- linux-firmware 20261124 on 7.3.x; fine on 6.18 LTS
-To: Cristian <cristianpacheco@protonmail.com>,
- "linux-wireless@vger.kernel.org" <linux-wireless@vger.kernel.org>
-Cc: "linux-mediatek@lists.infradead.org"
- <linux-mediatek@lists.infradead.org>,
- "linux-firmware@kernel.org" <linux-firmware@kernel.org>,
- "regressions@lists.linux.dev" <regressions@lists.linux.dev>,
- "nbd@nbd.name" <nbd@nbd.name>, "lorenzo@kernel.org" <lorenzo@kernel.org>,
- "ryder.lee@mediatek.com" <ryder.lee@mediatek.com>,
- "shayne.chen@mediatek.com" <shayne.chen@mediatek.com>,
- "sean.wang@mediatek.com" <sean.wang@mediatek.com>,
- "cristianpacheco@fastmail.com" <cristianpacheco@fastmail.com>
-References: 
- <hH7Nnr6W9EhCwq2SF8HddxIKbaTLK4eC9IaTwiKyOGg6QZ9PPPNgQNJw2HVjwHgePGwsG8WLU86CW0XdP-j1aO6-T7jbtNk9Ge5mktmNxsI=@protonmail.com>
-From: Thorsten Leemhuis <regressions@leemhuis.info>
-Content-Language: de-DE, en-US
-In-Reply-To: 
- <hH7Nnr6W9EhCwq2SF8HddxIKbaTLK4eC9IaTwiKyOGg6QZ9PPPNgQNJw2HVjwHgePGwsG8WLU86CW0XdP-j1aO6-T7jbtNk9Ge5mktmNxsI=@protonmail.com>
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 7bit
-X-PPP-Message-ID: <179620767375.838540.13207874751641022316@mxe9fb.netcup.net>
-X-NC-CID: zkSrVe02pJr0vz0m+P77ZKKg+RKjVUESr/G4JKQfKyiAMDO6grk=
+Content-Transfer-Encoding: 8bit
 
-On 12/1/26 04:09, Cristian wrote:>
-> After updating linux-firmware (MediaTek) from 20261019 to 20261124, my
-> MT7925 can no longer transmit reliably: on 6 GHz it associates and
-> completes the 4-way handshake but never gets an IP (almost every TX frame
-> is retried/fails), and on 5 GHz TX rate collapses to MCS0/1 NSS1 with
-> heavy retries. Downgrading only the firmware fixes it on the same
-> kernels. The same new firmware works fine with the 6.18 LTS driver.
+This reverts commit f918e380449880824c415a39214b553aa7f64d5d.
 
-Thx for the report. In case there is no reply here soon, please report
-and issue in https://gitlab.com/kernel-firmware/linux-firmware and ask
-for a revert while  describing the problem, as this from what I should
-not happen, as explained in
-Documentation/driver-api/firmware/firmware-usage-guidelines.rst.
+Since that commit, the BeagleY-AI no longer boots. The reset GPIO of its
+on-board USB hub is shared, so it is now handled by gpio-shared-proxy.
+This exposes a bug in onboard_usb_dev, which loops in deferred probing
+for about 90 seconds during boot, and systemd goes into emergency mode.
 
-Ciao, Thorsten
-> Hardware / software
-> -------------------
->   Laptop:    Lenovo ThinkPad T16 Gen 4 (21QQCTO1WW), BIOS R2XET35W (1.15)
->   Device:    c2:00.0 MEDIATEK Corp. MT7925 802.11be 160MHz 2x2 PCIe
->              [Filogic 360] [14c3:7925], subsystem Lenovo [17aa:e025]
->   Driver:    mt7925e
->   Distro:    Arch Linux
->   Userspace: NetworkManager 1.58.1, wpa_supplicant 2.12
->   Regdomain: MX (6 GHz LPI, 12 dBm)
->   AP:        Ubiquiti U7 Pro, fw 8.8.14, 6 GHz 160 MHz (ch 37 and ch 85),
->              WPA3-SAE, MLO off, 802.11r off. Other 6 GHz clients
->              (WiFi 6E and WiFi 7) work fine on the same APs.
-> 
-> Firmware versions (as reported by the driver)
-> ---------------------------------------------
->   linux-firmware 20261019 (good):
->     HW/SW Version: 0x8a108a10, Build Time: 20260813113015a
->     WM Firmware Version: ____000000, Build Time: 20260813113118
->   linux-firmware 20261124 (bad):
->     HW/SW Version: 0x8a108a10, Build Time: 20261016232915a
->     WM Firmware Version: ____000000, Build Time: 20261016233029
-> 
->   Files: mediatek/mt7925/WIFI_MT7925_PATCH_MCU_1_1_hdr.bin,
->          mediatek/mt7925/WIFI_RAM_CODE_MT7925_1_1.bin
-> 
-> Test matrix (6 GHz, same AP, same location, signal -44 dBm)
-> -----------------------------------------------------------
->   kernel           firmware   result
->   7.3.5-arch1-1    20261019   OK
->   7.3.5-arch1-1    20261124   BROKEN
->   7.3.6-arch1-2    20261019   OK
->   7.3.6-arch1-2    20261124   BROKEN
->   6.18.65 (LTS)    20261124   OK
-> 
-> Broken case (7.3.6 + fw 20261124), 6 GHz, 6375 MHz, 160 MHz:
->   signal: -44 dBm
->   tx packets: 21   tx retries: 210   tx failed: 15
->   tx bitrate: 6.0 MBit/s   rx bitrate: 6.0 MBit/s
->   NetworkManager stuck in "getting IP configuration".
->   Packet capture on wlan0: DHCP Discover/Request frames are sent,
->   zero DHCP replies and zero incoming ARP. (Same numbers on 7.3.5.)
-> 
-> Broken case, 5 GHz (control, 5785 MHz):
->   Association and DHCP succeed, but TX is degraded:
->   7.3.6: tx bitrate 17.2 MBit/s 40MHz EHT-MCS 0 EHT-NSS 1,
->          rx bitrate 1080.6 MBit/s 80MHz EHT-MCS 10 EHT-NSS 2,
->          tx packets 53 / tx retries 305 / tx failed 7
->   7.3.5: tx bitrate 34.4 MBit/s 40MHz EHT-MCS 1 EHT-NSS 1,
->          tx packets 45 / tx retries 247 / tx failed 4, RTT up to ~1 s
-> 
-> Good case (7.3.6 + fw 20261019), 6 GHz, 6135 MHz, 160 MHz:
->   tx/rx bitrate: 2401.9 MBit/s 160MHz EHT-MCS 11 EHT-NSS 2
->   tx failed: 0, ping to gateway 0% loss, ~3 ms
-> Good case (7.3.5 + fw 20261019), 6 GHz, 6375 MHz:
->   tx bitrate: 2882.3 MBit/s 160MHz EHT-MCS 13 EHT-NSS 2
->   tx packets 45 / tx retries 29 / tx failed 0
-> Good case (6.18.65 LTS + fw 20261124), 6 GHz, 6375 MHz:
->   tx bitrate: 2882 MBit/s EHT-MCS 13, tx packets 25 / tx retries 2
-> 
-> Since the receive side works and only TX is affected, and since the
-> 6.18 driver copes with the new firmware while the 7.3.x driver does not,
-> this looks like an incompatibility between the 20261124 firmware and the
-> mt7925 driver in recent mainline (possibly TX power / rate control,
-> given that 6 GHz LPI at 12 dBm fails completely while 5 GHz degrades).
-> 
-> Full logs (iw link, station dump, kernel firmware lines) and the DHCP
-> packet captures are available on request.
-> 
-> #regzbot introduced: linux-firmware 20261019..20261124
-> 
-> Thanks,
-> Cristian Pacheco
+A fix for onboard_usb_dev has been posted [1] but has not yet been
+reviewed. Revert this commit until the bug is fixed.
+
+Closes: https://lore.kernel.org/all/20261030114705.3159093-1-jjc@jclark.com/
+Link: https://lore.kernel.org/all/cover.1794018128.git.jjc@jclark.com/ [1]
+Link: https://lore.kernel.org/all/1f23ba10-a4d1-4d59-b869-1d29975cb852@leemhuis.info/
+Signed-off-by: James Clark <jjc@jclark.com>
+---
+I am sending this revert at the request of Thorsten Leemhuis, the Linux
+kernel regression tracker (see the last Link: above).
+
+Tested on a BeagleY-AI: with this revert on top of
+v7.4-rc5-48-g693c2e04e3f1, it boots normally.
+
+ arch/arm64/Kconfig           | 1 -
+ arch/arm64/Kconfig.platforms | 2 ++
+ 2 files changed, 2 insertions(+), 1 deletion(-)
+
+diff --git a/arch/arm64/Kconfig b/arch/arm64/Kconfig
+index 9b08b2457a55..dc4292f29a7f 100644
+--- a/arch/arm64/Kconfig
++++ b/arch/arm64/Kconfig
+@@ -196,7 +196,6 @@ config ARM64
+ 		if DYNAMIC_FTRACE_WITH_ARGS
+ 	select HAVE_SAMPLE_FTRACE_DIRECT
+ 	select HAVE_SAMPLE_FTRACE_DIRECT_MULTI
+-	select HAVE_SHARED_GPIOS
+ 	select HAVE_BUILDTIME_MCOUNT_SORT
+ 	select HAVE_EFFICIENT_UNALIGNED_ACCESS
+ 	select HAVE_EXIT_THREAD
+diff --git a/arch/arm64/Kconfig.platforms b/arch/arm64/Kconfig.platforms
+index 49dcd7be82ce..c52dc955df5f 100644
+--- a/arch/arm64/Kconfig.platforms
++++ b/arch/arm64/Kconfig.platforms
+@@ -37,6 +37,7 @@ config ARCH_APPLE
+ 	bool "Apple Silicon SoC family"
+ 	select APPLE_AIC
+ 	select APPLE_PMGR_PWRSTATE if PM
++	select HAVE_SHARED_GPIOS
+ 	help
+ 	  This enables support for Apple's in-house ARM SoC family, such
+ 	  as the Apple M1.
+@@ -336,6 +337,7 @@ config ARCH_QCOM
+ 	select GPIOLIB
+ 	select PINCTRL
+ 	select HAVE_PWRCTRL if PCI
++	select HAVE_SHARED_GPIOS
+ 	help
+ 	  This enables support for the ARMv8 based Qualcomm chipsets.
+ 
+
+base-commit: 693c2e04e3f1d4c59af236e1211b7b8cb165a790
+-- 
+2.56.1
 
