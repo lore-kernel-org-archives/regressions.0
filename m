@@ -1,104 +1,88 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.47
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.52
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796305749;
-	b=W73JCn6lCietNpagL/51UZTKGP1r2OUqCre0UJt/b/90wu9POscHsTyJ3Gf0ZhXlapzm
-	 +nCUSuR/FscGejOC6ZQi1ueWRsGj+MceYGBk2Ss/Db7EwBcS15TCQVSc7FVHRlshDFDzH
-	 pMEBkOaQmKj8wTA0sQb6KOYRUK3nX7NMas+kABx+0rlchYgRIdglAgQcbA/Ah2M/UtwRy
-	 RVsZR21P8I2TgW5A0fJIbiCmd9zcea2ICwryYh5d42uPXjMPS9o/v7HETe6fUV2riSQ5I
-	 JxnucyJE1xpccrEo9muJwNqDJ3PUC7hnAOsO33tmkDUCqzyJHh9ig/kcUmUu/aduVOw==
+	t=1796316509;
+	b=E8qI3B/yil25QIhMKm2iDU6ogh37+mphqEF9UBRrbVQvv6rDavZ/wHSVUjQqYGDfBQUg
+	 CwyHfLHn7YZ+YuLjvOAQ4n0ZS750AAPvMmaS2VSHxIN/imd2RYER8eI7tIv75O+OEhqsa
+	 57R86PuiwQoD8Js9C4GzDyNFtx3/E8qUsiNBD3b94GbFhVlBiVsSPloDpo/hxVTphBC+K
+	 Sewqf3in6gshqeB4JcQiRXngolNA27r6Q76Ixwyv3bdUqhfHiUabOXk6vKMvVVyY3J42h
+	 4eOCnp4cNmzbRei+3+qzpgCxoEia72pwmViDZkKthaBJI37VP8eNzjxeb9ZvueoXGjw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796305749;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796316509;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
-	 Content-Transfer-Encoding;
-	bh=HCnEJnrTLpUWECXrteeVQOh9lndDRX0SE5dbC4UmpEk=;
-	b=nlonORNf2bRcTPw56gFJSLkyAMBFl62Ego7Ov3zZ5L1VDtAlnATCRWNF2zXWyHiaOBuG
-	 leG2beFKsHAP49Zz+nLu4JVH2uvjwVQaRETNDi2AheqUCRMBmTAMUvY3azghZikIIPMsG
-	 vfo8vMs/vw8J8HrqomOtz3W5+CwTfMNGmmB12do/IhKyd1uZSCby1XDXwhDvTLjnU/6JD
-	 H50ufiJ9nx2I13jr5DbmC8QmfS4KAuv//Vzu0QgnVd+LpzD/5Wbm0p6AFQ6Gp1RWBVCxo
-	 7Zs/HaJmOlPazz4LylCJsdtpPZMKf0YTcT/GDe0YOLhApJnbPkapZniEbr3YrXPBffg==
+	 From:Date:Subject:MIME-Version:Content-Type:Content-Transfer-Encoding:
+	 Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key;
+	bh=sSQcgMPTEe3WfEeu1+Nll2CFvX/WCLIkdZStI/FNg/0=;
+	b=d/aaw8RCLy6uhRTcK2+S9735AvEc6HNLPmN+TmZjqup9JuNrJFysQcZag5tNAm/eiUtL
+	 dmSpR256qAF5W0PQbtyDrZaYzFaRYE7qKcDnFfD4Xu5GK/RL7QA/bcTuzymUJvI0hL7sg
+	 UkwHjVzq0RQTDQ6ZNMu9qdX6CfoTxJK2HuJlGOOYnoAlLO18W/+oBKto0KGoOPxDb7oFP
+	 wsR8QiU3j0E+fPIci9spHEHw0vp5dWotJf88NQplmyGcJunTuRINujzksYyXB9nD8w9tD
+	 32V0hK+vGHUTaV/UHY9sMIFURHsfhfGHpk7am7NaFD6XG3LspLfLA9E2Ol7FDJX+eeg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=DD3HKyk7;
-	arc=none smtp.remote-ip=209.85.221.47
-Received: from mail-wr1-f47.google.com (mail-wr1-f47.google.com [209.85.221.47])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=PTD2b0bA;
+	arc=none smtp.remote-ip=209.85.128.52
+Received: from mail-wm1-f52.google.com (mail-wm1-f52.google.com [209.85.128.52])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D0BE9606A688
-	for <regressions@lists.linux.dev>; Thu,  3 Dec 2026 13:49:08 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D0BE9606A688
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 589D6606A322
+	for <regressions@lists.linux.dev>; Thu,  3 Dec 2026 16:48:29 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 589D6606A322
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=DD3HKyk7
-Received: by mail-wr1-f47.google.com with SMTP id ffacd0b85a97d-48e3b22e971so7378885f8f.0
-        for <regressions@lists.linux.dev>; Thu, 03 Dec 2026 05:49:08 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=PTD2b0bA
+Received: by mail-wm1-f52.google.com with SMTP id 5b1f17b1804b1-4bba60271d7so81879185e9.2
+        for <regressions@lists.linux.dev>; Thu, 03 Dec 2026 08:48:29 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796305747; x=1796910547; darn=lists.linux.dev;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=HCnEJnrTLpUWECXrteeVQOh9lndDRX0SE5dbC4UmpEk=;
-        b=DD3HKyk7wvu3NN3D9CYkSl+GLR3q5x1aQPf4CJvk/G4Lx9NsHgkRndLFuFqnk0IN/F
-         zJiANo/7qD7/htUXidL/OeFVDDTREAv5WEeAQxBSeHTAsBXuXs2e3jva/FRuhNzVd6Vc
-         JzcZy+L0YNYad/y7YLbvgGXdMhUYFalEwrWY3NCOki3GDf2W44WcRKp4vU+RmjROye00
-         EHEDxEn1da3497/MLJYd47OzxyWzOaqfoAX4MUhpFZyR7ETMM+hD8zPXXDBUDxBPy916
-         qZUdNOlM+lkIB8FMy9j3E4rSs8ggIkdH7ylMZ5w+cTWEes7O8xaQ7KpkYd3JiTXkDi/9
-         2lVw==
+        d=gmail.com; s=20260707; t=1796316508; x=1796921308; darn=lists.linux.dev;
+        h=cc:to:message-id:content-transfer-encoding:content-type
+         :mime-version:subject:date:from:from:to:cc:subject:date:message-id
+         :reply-to:content-type;
+        bh=sSQcgMPTEe3WfEeu1+Nll2CFvX/WCLIkdZStI/FNg/0=;
+        b=PTD2b0bAllx2UGHxL5hCNiuuTHMCQMYdWnlfG35hO8eNpXt4uPIQyaMUqNe7gbyz8z
+         f9Oa2viFfMpsGXd+PqXOVA0JIP5ZTXhUyfvCDj6Bf2HdFpy5hfDS122i2fVFJqRr/l6G
+         LF/tcOOvfed05Zs8F2acZTtNtp4lq3XIsW+QEWrB8IM8qH/6L4iI8HU9QW7yYj5vYcBr
+         3oEiKFxG2aJI4Ques3VEs9RUWUGE/pLmBxDCTKQ20brUUEWgO0rSFbgGIUi9icalwd5j
+         CzjQBjl1IzL4QfdMU1JoHp55wLhqOi9X3fBAJrzTRvWj1F32T+9m9f0OuqSQLGGF2gx5
+         /H7g==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796305747; x=1796910547;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=HCnEJnrTLpUWECXrteeVQOh9lndDRX0SE5dbC4UmpEk=;
-        b=NMulmMTsCHUGrI6b8A8j7NmDioK9NC32IJVYOQXwnyMCVdf/FCfflqT7miZTTxJlp5
-         HCargaQ64Yt6lvZvI9oDfDw0fF/dX7Pxzjv1IRsrhxiwY5T5WpOpTVm/R2C60lPb/XGX
-         Ou9hLo+i2obByjo+FsjAebZHyp19BUywtxF6XUQGvCGOJPOUBQ/1rGPJeIRwnoD4NH/2
-         uwt5TbTbltrrIxUnwJKFEIQ//c+Rdzzo9MVLCd47Xv20VZmvmeczRkmPStEDNxEDAKbE
-         /R0B2j0u59LxXbnb5h/ol+OyTddd0OA/g+98w45pskLZiAy27Fy7OpFR1d98p8759uMT
-         MRhw==
-X-Forwarded-Encrypted: i=1; AL+hErEj7zt0o/w+b/AJZociDZ4+euRFWH0Vko28Ggnuvk7GLYwbQcZEzCxbZqpDTZBH1HKkzDrZBcpJEJ+zbg==@lists.linux.dev
-X-Gm-Message-State: APuU4Z/yv+nP19v+J4JLRQYoNH1g2VQtEVTE3k3U1erH3c6j0xwYWoo8
-	BK8xinmUzonERuoXWay9FUftF3NX8Dt91KfInbfbnfVREfBH9eLB1AXq
-X-Gm-Gg: AZFdTZfUlRrsAqdhWfAPnMRKx3XPq1KXTGAp6MVFpCf805Ca8WR0ba4NT9byqTldvrX
-	00OoAYfj4uDjFUSO/vw7UcryZMPSMtzW7i7RIXBtIsoYPgqFA/AFaWV4Trjbpi7tzQRxnRC0L9p
-	xRLiPbhOQIx4GoRceEg1L6fQtRygRsMnysww1TXYr2DPsAroiXfvq5Nfzh1r7Fd/xfAD8p3cRLA
-	Mn5f0UR0acx6Pr8wBfDTmZ3dS2LKcVQ31bOqvJENTud9ExQCP1tWskcbQKWatsNQSZ9AWeQetWH
-	46PXxomQiwe+lsDUmXGSUQlRAj0j6AExN/d7gV+XqrQY2IN8nzwdZcTkNVCuBSTU0OEld8yliQ+
-	96ZaCjadZlcIoJr4hsVY/1+5zr/N6fc5M2JgbM4r2PjG6hIyjYgUasKcU6onFqlXiRLaUahoqYx
-	XW2hw01Es4G+1HVtM3sXZ7MvPXhi+smp3GVfjozBu4bhulcHPgXpYRusz9DwAI/aIFlzXuLuKAe
-	DLkQRbmZ/0RhpVFoNntnelgJKtOKM82prLwhSti+cBg4JQ38wELVsl/7KP8nugfYq/QkL1q9wcr
-	GFv3RvCIkfoBIG6/OnlvCxOWck5Xlnc+flbkyactU2JUaVNdl/tnP0TK+zdKgQIuctybU2YmHCO
-	L3bJf3T6n3aUPNRNOEtJwEnUV4MRa+QOQE6lKSfckl4AkCYKtel7tvDH+qxxeDWBaDBkVK5J6g/
-	OzqnSb5053TjCaLpl4nr3JRLqAUOme3tr8gFcVOu+xU1hHN1CKT2qz5xjro9E6TEqAg7+s+T4AR
-	/jjTB06iWAe1FrMdthtP5ooMgwSY/x5Y5zLMjBA
-X-Received: by 2002:a05:6000:2406:b0:4af:e519:ccd1 with SMTP id ffacd0b85a97d-4afe519ced4mr82547607f8f.49.1796305746906;
-        Thu, 03 Dec 2026 05:49:06 -0800 (PST)
-Received: from px13.tail3a7e86.ts.net (91-201-160-62.ip4.as24916.net. [91.201.160.62])
-        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4ab658e2d1bsm86640669f8f.8.2026.12.03.05.49.06
+        d=1e100.net; s=20260707; t=1796316508; x=1796921308;
+        h=cc:to:message-id:content-transfer-encoding:content-type
+         :mime-version:subject:date:from:x-gm-gg:x-gm-message-state:from:to
+         :cc:subject:date:message-id:reply-to:content-type;
+        bh=sSQcgMPTEe3WfEeu1+Nll2CFvX/WCLIkdZStI/FNg/0=;
+        b=Jpe1YB+mY40mKoMvSA74MEIjhUVFTblt/kU1YhZsuU2r/c0+59X/Pf6AFKzKSFOXgu
+         uU/Xi3qUxjY+5T4q6IYhUj/wnwfLS6L3eh0yGn69CU0LEvoOyw8XTQj2Z/4GM6oD8fQw
+         TTYE5y4VWO6SYAQJpUzPlw/y8X0wPqYW4uDVKmOFyQdIuNnsU9z8FX62RhfQiv6bm+Ir
+         JWkGvbv+Y5aPzW41Cy/vqjsRX0vvwWBq0oKDqczj5ImhImYfsB8dCvEvN1mxGQBQsTbb
+         v0Ry0j8rSomTezyuxLZSHapbkEeD0R51ALy5mqGOISS8/CUTFvhIoDPm4eL2ToEnjyyn
+         qcGg==
+X-Forwarded-Encrypted: i=1; AL+hErE+mkTCCiU4xh+QB8B9iqGlA2CG5BWZUrKjKmh5Fp3yWpb7F2UY73CaOz8f7g85JffgEkkbK2OP30fgAg==@lists.linux.dev
+X-Gm-Message-State: APuU4Z84X22x4ib17jmRgAT0F0vylvDPk0ltN4mKjzv6kzx06hXsgW/V
+	jyc+KiEmVFPRzN7GsoRPWkE2zRbWsh09iAB4XHE+h2QelA0ZrQMRhnBq
+X-Gm-Gg: AZFdTZfKRD7V3bKy7JJpClce3NeRn3Aqohz6yt6fxHc1NtEUB367cs7FuN0B0pEW/T2
+	3OI5lTCN6DbT/4SfPRtOKW6v2lyyBqJjzeEZtiO49n5BiLccPTzdCKvV6t07HpGR2I4yYcjdVIJ
+	xRAG05rHgBldVuIM+VaG1qqy754dkz5DwpM+sLC4+ppZkdOYWdZw7V1ZVTC7UIBcfbtcwdLbECM
+	lj/wm7ezBY0ePMfeRGIpBn+SKWB5DiMiksoNH6Zpmuc9ODKUQIXwlpS/JzkRyUI+MCd9dLoBChm
+	Bwzw1Y9vzmqZq1rMrK/k6c0viaj0Jcpr6vvxShd6DOoPALHz8HAJgHJKRvpGOIeaG0YvFw5hQir
+	eehv3M93xEzuQDmCQ7rEHchKb+7iz381y7nBeoUTNBT5PckXFyNQdcghRMM8qCxFkso0MLWyjH7
+	86f76V/x8WsbVR+5N5b7LaeC1VAmuPwpeeKaw1SegSEhwApDFhBaMUoVUJ4Gc0PR3bcDHVWl3zP
+	RpfuWSE89QK1PJGr44hfoTIx+NGdNUAL9FbZsicVh1eLflFqkYFvLBGJV/L+KQRgPSJLztr21X1
+	7zOGn8iZGW1sQsZbi3izlIC2l+KqHJfXaR5m1i4ZB6PCNYd8lL2M
+X-Received: by 2002:a05:600c:638f:b0:4aa:2339:a375 with SMTP id 5b1f17b1804b1-4bb8880607cmr856512715e9.13.1796316507584;
+        Thu, 03 Dec 2026 08:48:27 -0800 (PST)
+Received: from localhost ([94.53.77.213])
+        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bbe005543esm98594315e9.5.2026.12.03.08.48.26
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Thu, 03 Dec 2026 05:49:06 -0800 (PST)
-From: Lee Mann <leepaulmann@gmail.com>
-To: Mark Brown <broonie@kernel.org>,
-	Liam Girdwood <lgirdwood@gmail.com>,
-	linux-sound@vger.kernel.org
-Cc: Baojun Xu <baojun.xu@ti.com>,
-	Shenghao Ding <shenghao-ding@ti.com>,
-	Niranjan H Y <niranjan.hy@ti.com>,
-	Waldemar Hamm <waldemarhamm@gmail.com>,
-	Thorsten Leemhuis <regressions@leemhuis.info>,
-	regressions@lists.linux.dev,
-	Antoine Monnet <antoine@montane.tech>,
-	Andrey Golovko <andrey.golovko@gmail.com>,
-	Pierre-Louis Bossart <pierre-louis.bossart@linux.dev>,
-	Matthew Schwartz <matthew.schwartz@linux.dev>,
-	linux-kernel@vger.kernel.org
-Subject: [PATCH v2] ASoC: tas2783-sdw: restore the stereo split when no SDCA function data
-Date: Thu,  3 Dec 2026 13:48:57 +0000
-Message-ID: <20261203134857.11614-1-leepaulmann@gmail.com>
-X-Mailer: git-send-email 2.56.1
+        Thu, 03 Dec 2026 08:48:27 -0800 (PST)
+From: Catalin Iacob <iacobcatalin@gmail.com>
+Date: Thu, 03 Dec 2026 18:53:41 +0200
+Subject: [PATCH REGRESSION] wifi: mac80211: also accept RX frames reported
+ on channel center frequency
 X-Mailing-List: regressions@lists.linux.dev
 List-Id: <regressions.lists.linux.dev>
 List-Post: <mailto:regressions@lists.linux.dev>
@@ -108,91 +92,123 @@ List-Unsubscribe: <mailto:regressions+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:regressions+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
+Message-Id: <20261203-wifi-breakage-7-4-rc1-v1-1-c11ca35ceb89@gmail.com>
+X-B4-Tracking: v=1; b=H4sIAAAAAAAA/yXMTQrCMBAG0KuEb92BJi2t5iriIk1m6ihUmfgHp
+ XcXdfk2b0VlU66IboXxU6teF0TnG4d8SsvMpAXRIbRh8KHt6KWiNBmnS5qZRurJsqfSD9LtZM9
+ lFDQON2PR9+89HP+uj+nM+f7NsG0fmrqx5nkAAAA=
+X-Change-ID: 20261203-wifi-breakage-7-4-rc1-d46f38f9ed7f
+To: Johannes Berg <johannes@sipsolutions.net>, 
+ Benjamin Berg <benjamin.berg@intel.com>
+Cc: Ping-Ke Shih <pkshih@realtek.com>, linux-wireless@vger.kernel.org, 
+ regressions@lists.linux.dev, Catalin Iacob <iacobcatalin@gmail.com>
+X-Mailer: b4 0.17-dev
+X-Developer-Signature: v=1; a=openpgp-sha256; l=4185;
+ i=iacobcatalin@gmail.com; h=from:subject:message-id;
+ bh=DX7+oxrE+QGecxFRXmX51DXVR5Sp38sXclXnnsWtQvY=;
+ b=owGbwMvMwCX261qtXAKXKjvjabUkhmzBeXM0fFe/kZw179UT1SrR8niXL699gkvidvsLlvxVt
+ ErV3z+jo5SFQYyLQVZMkeXFuettG/acCbiXZNcCM4eVCWQIAxenAEyk+xYjw9QegRPzTPXXpObP
+ VV1yO+jE2mbjAqekx8s8k48tm2x5eD3D/9RTGzY8uHtih/GL9afPPvpjfXzt6RmLgrdZ3BB7Oz1
+ OYwEPAA==
+X-Developer-Key: i=iacobcatalin@gmail.com; a=openpgp;
+ fpr=F609BFABD84EB5C9DDDC37EDE89C6A3571CD0E33
 
-Commit f42fbd560cd8 ("ASoC: tas2783-sdw: add firmware download status
-check") removed the per-amp channel mask from tas_sdw_hw_params(), on
-the basis that the channel is selected by the SDCA init table from
-ACPI DisCo.
+Commit 6d531b9af16e ("wifi: mac80211: rework RX packet handling")
+intentionally made mac80211 more strict by checking the RX frame's
+frequency when determining the link. However, it did not account for
+drivers reporting the center frequency of the configured channel rather
+than the primary channel frequency. Relax the check to also accept
+configured channel center frequencies, including both centers for
+80+80MHz channels.
 
-That only holds when the SmartAmp function is parsed. On the ASUS
-ProArt PX13 (HN7306EA, two TAS2783 on SoundWire link 1) the ACPI
-declares the function type without a DisCo constant, so
-sdca_parse_function() fails, sa_func_data stays NULL and the init
-table is never written. Both amps keep ClusterIndex 0x01 from
-tas2783_init_seq and, with the full playback mask, the right speaker
-is silent.
-
-Restore the split for that case only: when sa_func_data is NULL and
-the link has one amp per channel, give each amp a single channel from
-its machine-assigned prefix, as before f42fbd560cd8, and set ch_count
-to match the mask. Links with more amps than channels, such as the
-four-amp tas2783_2_adr boards, keep the full mask: there the split
-pushes amps 3 and 4 past the two-channel payload. Platforms where the
-init table is applied are unchanged.
-
-Tested on the PX13 on v7.3.7 with the v7.4-rc5 driver plus this patch,
-speaker-test -c2 -t wav: left and right correct.
-
-Fixes: f42fbd560cd8 ("ASoC: tas2783-sdw: add firmware download status check")
-Closes: https://lore.kernel.org/all/20261107212552.10990-1-leepaulmann@gmail.com/
-Link: https://github.com/thesofproject/linux/issues/6037
-Assisted-by: LLM
-Signed-off-by: Lee Mann <leepaulmann@gmail.com>
+Fixes: 6d531b9af16e ("wifi: mac80211: rework RX packet handling")
+Signed-off-by: Catalin Iacob <iacobcatalin@gmail.com>
 ---
-v2:
- - only split when the link has two amps (Mark: four-amp tas2783_2_adr;
-   Waldemar Hamm's report from a four-amp HP board shows amps 3/4
-   silent with the split and correct stereo with the full mask)
- - set stream_config.ch_count to 1 to match the mask (Mark). On AMD it
-   only sizes the port slot reservation (offsets come from the mask);
-   the generic allocator used by Intel doesn't read it.
+Since 7.4-rc1 my wireless card doesn't work at all on a 5GHz access
+point, not even ping to the default gateway. This is perfectly
+reproducible at every boot since rc1, I just did not get the chance to
+debug and report it so far. lspci identifies the card as:
 
-Baojun, could you check v2 on your two-amp boards? I expect them to
-log "Found Smart Amp function", in which case nothing changes there.
+ c0:00.0 Network controller: Realtek Semiconductor Co., Ltd. RTL8922AE 802.11be PCIe Wireless Network Ad
 
-v1: https://lore.kernel.org/all/?q=s%3A%22restore+the+stereo+split%22
+From code analysis I expect more drivers could be broken the same way
+though it's dependent on channel frequencies which I guess explains why
+this one is rare enough that it wasn't reported yet based on what I see
+in the wireless tree and on lore.
 
-AI note: written with Claude Code; I reviewed, built and tested it.
+I bisected the issue to 6d531b9af16e ("wifi: mac80211: rework RX packet
+handling")
 
- sound/soc/codecs/tas2783-sdw.c | 24 ++++++++++++++++++++++++
- 1 file changed, 24 insertions(+)
+I don't know the code at all but, with some LLM help, I poked around,
+added some debug prints and this one added to ieee80211_rx_valid_freq
+when it would return falso best shows what's happening:
 
-diff --git a/sound/soc/codecs/tas2783-sdw.c b/sound/soc/codecs/tas2783-sdw.c
-index 3f21700..76280f6 100644
---- a/sound/soc/codecs/tas2783-sdw.c
-+++ b/sound/soc/codecs/tas2783-sdw.c
-@@ -995,6 +995,30 @@ static s32 tas_sdw_hw_params(struct snd_pcm_substream *substream,
- 	snd_sdw_params_to_config(substream, params,
- 				 &stream_config, &port_config);
+ pr_warn_ratelimited("wifihangdebug: mac80211: rejecting RX frame on %s: fc=%04x reported frequency %d MHz, expected primary %d MHz (channel %d), width %d MHz, center_freq1 %d MHz, center_freq2 %d MHz\n",
+                     link->sdata->name, le16_to_cpu(hdr->frame_control),
+                     freq, conf->def.chan->center_freq,
+                     conf->def.chan->hw_value,
+                     nl80211_chan_width_to_mhz(conf->def.width),
+                     conf->def.center_freq1, conf->def.center_freq2);
+prints:
+
+ wifihangdebug: mac80211: rejecting RX frame on wlp192s0: fc=4208 reported frequency 5210 MHz, expected primary 5180 MHz (channel 36), width 80 MHz, center_freq1 5210 MHz, center_freq2 0 MHz
+
+See the patch for what appears to me as a correct fix: drivers can
+report both frequencies so both need to be accepted. In my tests this
+works and fixes wifi for my card. But take the code and expecially the
+commit message with grains of salt, I don't know the area to trust that
+it's a proper fix explained with correct terminology.
+
+#regzbot introduced: 6d531b9af16e
+---
+ net/mac80211/rx.c | 12 ++++++++++--
+ 1 file changed, 10 insertions(+), 2 deletions(-)
+
+diff --git a/net/mac80211/rx.c b/net/mac80211/rx.c
+index f8cfd04c0c6c..2d8c160d84b0 100644
+--- a/net/mac80211/rx.c
++++ b/net/mac80211/rx.c
+@@ -5346,6 +5346,14 @@ static void __ieee80211_rx_handle_8023(struct ieee80211_hw *hw,
+ 	dev_kfree_skb(skb);
+ }
  
-+	/*
-+	 * Without the SDCA SmartAmp function data from ACPI DisCo, the per-amp
-+	 * init table that selects each amp's channel is never written and both
-+	 * amps keep the ClusterIndex from tas2783_init_seq, so with the full
-+	 * mask from snd_sdw_params_to_config() the pair renders one channel.
-+	 * With one amp per channel, give each amp its own channel, keyed off
-+	 * the machine-assigned prefix (tas2783-1 left, tas2783-2 right).
-+	 * Links with more amps than channels keep the full mask, as do
-+	 * platforms where the init table selects the channel.
-+	 */
-+	if (!tas_dev->sa_func_data &&
-+	    substream->stream == SNDRV_PCM_STREAM_PLAYBACK &&
-+	    params_channels(params) == 2 &&
-+	    snd_soc_substream_to_rtd(substream)->dai_link->num_codecs == 2 &&
-+	    component->name_prefix) {
-+		const char *idx_str = strrchr(component->name_prefix, '-');
-+		unsigned long idx;
++static bool ieee80211_rx_freq_matches_chan(int freq,
++					   struct ieee80211_chanctx_conf *conf)
++{
++	return freq == conf->def.chan->center_freq ||
++	       freq == conf->def.center_freq1 ||
++	       (conf->def.center_freq2 && freq == conf->def.center_freq2);
++}
 +
-+		if (idx_str && !kstrtoul(idx_str + 1, 10, &idx) && idx) {
-+			port_config.ch_mask = (idx & 1) ? BIT(0) : BIT(1);
-+			stream_config.ch_count = 1;
-+		}
-+	}
-+
- 	/* port 1 for playback */
- 	if (substream->stream == SNDRV_PCM_STREAM_PLAYBACK)
- 		port_config.num = 1;
--- 
-2.56.1
+ static bool ieee80211_rx_valid_freq(int freq, struct ieee80211_link_data *link)
+ {
+ 	struct ieee80211_chanctx_conf *conf;
+@@ -5358,7 +5366,7 @@ static bool ieee80211_rx_valid_freq(int freq, struct ieee80211_link_data *link)
+ 	if (!conf || !conf->def.chan)
+ 		return false;
+ 
+-	return freq == conf->def.chan->center_freq;
++	return ieee80211_rx_freq_matches_chan(freq, conf);
+ }
+ 
+ static struct ieee80211_link_data *
+@@ -5374,7 +5382,7 @@ ieee80211_link_from_freq(struct ieee80211_sub_if_data *sdata, int freq)
+ 			if (!conf || !conf->def.chan)
+ 				continue;
+ 
+-			if (freq == conf->def.chan->center_freq)
++			if (ieee80211_rx_freq_matches_chan(freq, conf))
+ 				return link;
+ 		}
+ 
+
+---
+base-commit: 2dcd468aff400f859d8e520e41814e7fd35e35aa
+base-tree: git://git.kernel.org/pub/scm/linux/kernel/git/wireless/wireless.git main
+change-id: 20261203-wifi-breakage-7-4-rc1-d46f38f9ed7f
+
+Best regards,
+--  
+Catalin Iacob <iacobcatalin@gmail.com>
 
