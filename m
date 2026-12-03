@@ -1,56 +1,60 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796305684;
-	b=bfB2pEjs1CnvWRQmXpkbtyI5ejCE/rUn01P1kVTm/HhBwIKVZBMiv8bBwY4TRjpxky0x
-	 OEu+iz6ogiKnjSjYMB1CMrIqRIzL8qb8SfWXe1haInyGcR3NqdH8XzyP13m9YJAdjovom
-	 lN5+Hbsgd9gP1XgH4faHhfeIa8l6sjFNpUboXPYxCJPeN1abNUi1s1MV4WMm6p0AYhqRL
-	 UWj+Mbf0Kbjb6vsWDtooMt3UziRr9sz+WdCUXHYzeOCsCdduinXX0u4NsIv+7a5wycQYV
-	 /XgII8dwUYYpDKpFpvIBCEV4TvySNDwZENVG12HsQpz7TCUzgHNe8F8NdU7SnXZ1ZAg==
+	t=1796305701;
+	b=dfM0bsQalXtGNJ9o1t59ES/e7oYvCYVhrZe0KRpyZZil/272btZjn3wby+5pJsgzSaF4
+	 Bz4vplQihJmHNLzNCGRUEW+V8TW2ko9xTBphKEiWX8VLVrsW4Y5DIIMKFFzxyTNIx+dO/
+	 naVXoVXYWNk3bu1LDHYSXarB48J5Dp9ZBihgulWlD6Firz885J1RIy1TJcXzZcoRdPCa8
+	 SljqS48jc80ixoyfmq07jCd1GlyV9QZRvu8ipDJbS9/LKxnlxAYdF6XCZe6DKrTiI/IWb
+	 m1jNbULOL7xRb5lsSDRlsqix0UzZYwxs6UTjiOJvEjLdDKYfzGnOXGdGQNtVADVIckw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796305684;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796305701;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding;
-	bh=/bRdnEB0qepC8OVhg5f7y+w+ddUbVg6eSVB9QK2ajBI=;
-	b=MV9U+NWiqDF+bO8Pl38D6O4oViPysj5Id01xkJMTlCY9dptlK+cXSbe6/LmuCqxbSKfM
-	 KBuEJBzjexpyExEO2+Y6uxJRTGV/yO3HSjFQKPrr3q6JlUUzFQgu6LwpYiYWha76nNDj1
-	 TTERmlM3imQoPnmeWhfVryXZmAfxFeiXPBoSzOOM52hbD5WXPwT9LwFKkWgHZZXFgLB+/
-	 GeZow4NHe3GXXst6CB1b+rv2jkZ/AMUU1MKacFHT5n9cvg6o6zCFoh4RO6u3OyXdr+dU8
-	 atAl2lGFYOBglRHwZa1FlpyIrSvh1tttG+2ExghTvddNAAzwnr+PygY3S3Myn6WU+6Q==
+	bh=GpaL7+12ugERvoWGwa5ARTdEkShbjSXxp5Kprjc0SsU=;
+	b=UnahTmydMLa1Xgb+cKfOKTXaN2jvXRwq12eJShsHMfECwb2FtTL8MujQoyccpT5/wWp7
+	 4eRyWXYFg0gYCKV2nyFwW0DuCakNRnoO7/W/gsMN9OXo8i/vhX10b4NeuAV08/sjVZQJ8
+	 Kc6FXywpjhQSyi8C2RN8+alz1xudqNQrrJ40OiEl9IKIw469m20RqQD4LgB9MA7n88DLi
+	 l2HpIfiEUMxyJrgV/nnev/YRpvcSt4tqxHb53724uLAA8wSnMzyOPGBlgpRdQZj9aEs0n
+	 RagVO9tAXZDIMWlq2Id9qRM3jFirzM59a1AA8nQIFkOzotZZA8N1IHQkY6DlgSjIvbQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=g1y+GuNX;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=nUM3lPZO;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 14DBA606A322;
-	Thu,  3 Dec 2026 13:48:03 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 660AC606A322;
+	Thu,  3 Dec 2026 13:48:21 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=g1y+GuNX
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id DFF621F000C1;
-	Thu,  3 Dec 2026 13:48:02 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=nUM3lPZO
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id F35471F00896;
+	Thu,  3 Dec 2026 13:48:19 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796305683;
-	bh=/bRdnEB0qepC8OVhg5f7y+w+ddUbVg6eSVB9QK2ajBI=;
+	s=k20260515; t=1796305701;
+	bh=GpaL7+12ugERvoWGwa5ARTdEkShbjSXxp5Kprjc0SsU=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=g1y+GuNXegijOt0VG+gVHwtRvb2WoNqnt/V1KP4WezjiMBcs+C3ufKCjDI5cv/spZ
-	 vfQqMNruEn17X7VgKheU5L88M9OMMIXPV/T2pvXLLX2DatajYihMyziwuhUbhfyuP1
-	 OIXo/UjupOnwmFo66ADUP9TLj5T4fHZgU1qCbNfH/zhN4w9FPgRt6oGslMUIL0RQpu
-	 EsJg1ZLT5zm1pjj2AZddg2ylQqc7ZtfoEigUlvIQM+xRsZUx8UiBgKeswC7FkHa09D
-	 1KtdHiiaO2C205akMWtx9rbRyX/pbiA+Jwh3Rqk6NzcvoD0jAUDtcEGVqAQonx4NOs
-	 wk5r+VgjsF9iw==
+	b=nUM3lPZOhcw8Pv3/388Ojn20wbzOH6GOi5ZMBKbs7/lkxfx4LEpBQyM3dTUfPFb6K
+	 dwPLFIDH/Cx6sp7qgFH6HNdTj1ZDKkmHu2LKLMpr69XpfzOZ/iuunvnMOdzRSBPngC
+	 Qbjh6623FvLh2avrL03qG8GQH8yYCAAholY7VyAb7CasGQAUFxesJSVlw8cwzLVoKb
+	 EQRp60hLCcJ9XksFhWjPUMVb5ep4dDrmsgStUvhrTOo0/0QjcthYKMMCsrSPSXDR3N
+	 KuOtQE8ObotWP0ZcdChlBV1Mbq4N9fl4cBIag3F/nSWHN5lC2781XqLZSKs/OW6ZoP
+	 A647L4Hdl5WpA==
 From: Sasha Levin <sashal@kernel.org>
-To: stable@vger.kernel.org,
-	"Rafael J. Wysocki" <rafael.j.wysocki@intel.com>
-Cc: Sasha Levin <sashal@kernel.org>,
+To: Greg KH <gregkh@linuxfoundation.org>,
+	linux-efi@vger.kernel.org,
+	stable@vger.kernel.org,
+	x86@kernel.org,
 	regressions@lists.linux.dev,
-	Mark H Weaver <mhw@netris.org>
-Subject: Re: [REGRESSION] 6.12.y: broken USB since "ACPI: scan: Stop calling acpi_bus_init_power() early"
-Date: Thu,  3 Dec 2026 08:47:36 -0500
-Message-ID: <2026-12-03-1-daily-reply-0008@kernel.org>
+	rafael@kernel.org,
+	linux-acpi@vger.kernel.org
+Cc: Sasha Levin <sashal@kernel.org>,
+	V SS KARTHIK <vsskartheek@gmail.com>
+Subject: Re: [REGRESSION] linux 7.3.6 adds +8.03s stall before start_kernel() / first printk on MSI Modern 15 H AI C1MG (worked in 7.3.5)
+Date: Thu,  3 Dec 2026 08:47:49 -0500
+Message-ID: <2026-12-03-1-daily-reply-0021@kernel.org>
 X-Mailer: git-send-email 2.53.0
-In-Reply-To: <874icvjqzl.fsf@netris.org>
-References: <874icvjqzl.fsf@netris.org>
+In-Reply-To: <CAGyO31s6PVLZsAKZZVnAGEO43bYY9T6phmVizAz3_t3uiwK6fw@mail.gmail.com>
+References: <CAGyO31s6PVLZsAKZZVnAGEO43bYY9T6phmVizAz3_t3uiwK6fw@mail.gmail.com>
 X-Mailing-List: regressions@lists.linux.dev
 List-Id: <regressions.lists.linux.dev>
 List-Post: <mailto:regressions@lists.linux.dev>
@@ -62,17 +66,22 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-> Git bisect between v6.12.118 and v6.12.119 indicates commit 4c20b872f666
-> "ACPI: scan: Stop calling acpi_bus_init_power() early" as the first bad
-> commit.  Reverting that commit on top of v6.12.119 or v6.12.120 fixes
-> the problem.
+> The full dmesg report is attached below.
 
-b91ad39f29ce ("ACPI: PM: Avoid initializing power management for absent
-devices") fixes that commit and is queued for the next 6.12.y release.
-Could you test v6.12.120 with that fix applied, and current mainline as
-well?
+The 8 seconds are here:
 
-Rafael, does this need anything beyond that fix?
+> [    0.347130] acpi PNP0A08:00: OS native features: SHPCHotplug+ PCIeHotplug+ PME+ AER- DPC+ LTR+
+> [    8.352457] pci 0000:00:00.0: [8086:7d01] type 00 class 0x060000 conventional PCI endpoint
+
+That is acpi_dev_power_up_children_with_adr() calling
+acpi_bus_init_power(), the path that 2f4ddf2bd1ba ("ACPI: scan: Stop
+calling acpi_bus_init_power() early") changed and that b91ad39f29ce
+("ACPI: PM: Avoid initializing power management for absent devices")
+fixes. This dmesg is from a plain 7.3.6, without that fix.
+
+That fix isn't in 7.3.7; it is queued for the next 7.3.y release.
+Could you test 7.3.6 or 7.3.7 with it applied (or the next 7.3.y -rc)
+and report back?
 
 -- 
 Thanks,
