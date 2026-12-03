@@ -1,55 +1,66 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=217.140.110.172
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796298131;
-	b=S6ZzNTX8OA9RhBUU7rQ+4ukFuPoldK0q9tu616Wo0/4ite4nbRGWCRW7j63nZy2Fy6UX
-	 y5LfboNUIrCLb6W4HsvYlG7Cnu9KnhRTymnk1TdONDvxytR6SNinKQcyIydA8IkwFOCUt
-	 esO5PWlogWsMdpAqGKBKStZICueejcLX9iUxiaUqM4EBP/4O6slPciGxdY6e1q9Y5IF+b
-	 ConT31QbSGXPE0rMYQkXLvpg08tOF/ETxiFA37jtB8krjQRKX+QMRg/7WqQMFJOprzTwh
-	 z52riASdqk8CnKZ4zEFeAYjsqVxSnMq8l7HJ/0WJKtwk3jRrGIekVKOSAzDDgLg8ilQ==
+	t=1796298640;
+	b=oj4Z/kaso89GuZIoej42jh16uzNpMJvUao8i5t8jYtZ9MlSGLFtDt7XJJY37J7zWIGCL
+	 IY8QhE+6J83H6nGVI3Pp+YK94FR61tFdDZHs71wLeWaxmxX5orRvDDNmN2bx4Do2uEyEr
+	 HJc7GIQcGJNdXDK+t+PnmvGBzlyTYBW6TOAYTGFhrBMxXAkbxwc4OERqAYOIry4JTWIVy
+	 48QDeoRbvy0F+raW8SLGVTg4U17qbK+BS0bCK6ZAGW1DBCOimeRKFJDbsXMPlhYbHMrkK
+	 LOtPkwTLerrwMaIk6qZ98IUV9qe8SB/+cjRY9x6hWfivP90NBzeuDcYDuEwu4gJ40dw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796298131;
-	h=Received:DKIM-Signature:Received:X-Forwarded-Encrypted:
-	 X-Gm-Message-State:X-Received:MIME-Version:References:In-Reply-To:
-	 From:Date:X-Gmail-Original-Message-ID:X-Gm-Features:Message-ID:
-	 Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
-	bh=nNw86f0FHiEE0bONuwJtub5+RVXBPgsNLoUpW2ERZ70=;
-	b=IiJPhbkKsW+sRYgE57LZ8n1enTIeI7WT7qnHmG5mg2k4jJpZM1y1XlzgYWhQVenqkY1g
-	 7wq+bWNgMPcSnHWte443JotcWMVy4zZmcK+5fEa3IigI0NsBn/6vcAWxHBKYzMpH1v0uZ
-	 GAaNimueZNmRJzBSwJBSHSDrdQY7PdLhXp6jlhsX/aTcOFHnChFwGJgPJavMcmaeygRpP
-	 7byDCuHfK3H2mRCjYIVM1UO4mGAWjAeiz22CugReB9rKoJBA8BYi5K91CYtDE+R4HDEms
-	 P25IjDyDxzaaI/IGEdIjJXdDPAq00cufS/qW/shC+AtJyfmOV0Hy7jX5XmPmDVMaDaA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796298640;
+	h=DMARC-Filter:Received:Received:DKIM-Signature:Date:From:To:Cc:
+	 Subject:Message-ID:References:MIME-Version:Content-Type:
+	 Content-Disposition:In-Reply-To;
+	bh=lfkti+PL0ZImLlIP/jEKgSju6802MOYVoy+tnAcckxE=;
+	b=e1IsRxsPLl/VEfdeCfyTRP45wsIY9lwIxkfNw2OfAKuHtYLBk5R9nhrmf/2M0OrAFsN0
+	 o1RCn9555J4obz7yOlirNr4qfiqHf4TPKAO5U3DTWYB6erDtmcz0LRjpRbED8zyE71/EL
+	 BIkgw34BrOsD3bjmrbvP4RrIJNopKUpoXFtq5xvOR88PvN0X1i8JAhJpcJf1LCZKYuSDA
+	 /SAiuCV02NOWrwaqyJYQ7IyIF9trNsm9rL4j3enzw7vdk72KUooI48DDVEWRM83AF/8jd
+	 Jpr4Ss+OF7ELl+W+nFYa1QHe3KL3sRnvMMlbQ7pkDqiqlNv/04ZMTLd+vtdhnmT4QTg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=jSkQD5R+;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
-	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 318F6606A33E
-	for <regressions@lists.linux.dev>; Thu,  3 Dec 2026 11:42:10 +0000 (UTC)
+	dmarc=pass header.from=arm.com;
+	spf=pass smtp.mailfrom=arm.com;
+	dkim=pass header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b=mxcVOQwP;
+	arc=none smtp.remote-ip=217.140.110.172
+Received: from foss.arm.com (foss.arm.com [217.140.110.172])
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id F365F606A32C;
+	Thu,  3 Dec 2026 11:50:38 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org F365F606A32C
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=arm.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=arm.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=jSkQD5R+
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id C38B91F00924
-	for <regressions@lists.linux.dev>; Thu,  3 Dec 2026 11:42:10 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796298130;
-	bh=nNw86f0FHiEE0bONuwJtub5+RVXBPgsNLoUpW2ERZ70=;
-	h=References:In-Reply-To:From:Date:Subject:To:Cc;
-	b=jSkQD5R+4bQMUlNpQ0pJshIqxCQpQkyLV9xkAgTJAPvtUcizztT0lRXvTfrJxqagz
-	 vji7H+OrC+1Mxb7jUtOEAWpiDq7AmvATgecvitnn3sZqjVMQ3QVpW1hFGdgFFcKY0y
-	 k/okVnEX03sCsYStnR/tAnCMStiL1xn5vTPYCgz81RraN5xZX0XIIoHTUEd9ySaYpp
-	 qsGIbZu/JXDGK0AnEVsDYfxqVAui3VHfLSzo95gZUwpMQ7l2pN/mQbM/ARgrY/hdLM
-	 SR4NlhyXrrYDXwV4eTQSy+dOHtCLlgtWv8IZ4uIQ3GnwpVE3/rgvGtzmCtLpD8IgpG
-	 ETpNQgnrAlKuw==
-Received: by mail-lj1-f170.google.com with SMTP id 38308e7fff4ca-3afebb70b8dso12094561fa.0
-        for <regressions@lists.linux.dev>; Thu, 03 Dec 2026 03:42:10 -0800 (PST)
-X-Forwarded-Encrypted: i=1; AL+hErHCFvRk075XHfWpFQA62imsw+ALgzgwMDQGUvqRSZ0tpe5MM1H6SgrkOstHU35ZU1ZUOG5FI+uH6YYmTg==@lists.linux.dev
-X-Gm-Message-State: APuU4Z/975qJxNfbpgUuSbcjO8rK+h6s4Oov9MapgDNjv9ezaea+8yU9
-	tHqgvInK5OaXC2RGRPAewVWziooEaeJvbJ1IbyWpI+IBBpiRDtF7FKUOfnFMwOqzBW2beBdl99W
-	vhBfPPycI52OQFbVZW3J6BgjKJkdujkc=
-X-Received: by 2002:a05:6512:2313:b0:5c1:a403:60f with SMTP id
- 2adb3069b0e04-5c1bc802107mr14362204e87.39.1796298129182; Thu, 03 Dec 2026
- 03:42:09 -0800 (PST)
+	dkim=pass (1024-bit key) header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b=mxcVOQwP
+Received: from usa-sjc-imap-foss1.foss.arm.com (unknown [10.121.207.14])
+	by usa-sjc-mx-foss1.foss.arm.com (Postfix) with ESMTP id 4270314BF;
+	Thu,  3 Dec 2026 03:50:35 -0800 (PST)
+Received: from arm.com (usa-sjc-mx-foss1.foss.arm.com [172.31.20.19])
+	by usa-sjc-imap-foss1.foss.arm.com (Postfix) with ESMTPSA id A37123F7D8;
+	Thu,  3 Dec 2026 03:50:34 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=simple/simple; d=arm.com; s=foss;
+	t=1796298637; bh=F9SuLOB+h9ALBD5D/S1/N0J2y0IFkfKH3FQsWzYuTm4=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To:From;
+	b=mxcVOQwP4KcwrlQSFfUysQup7sWc2x26E3GF7rV9eIyzwaocqwaRZZlcyIk6ew2+/
+	 LPreHTwip4Ylt8EWx3VC3RVIjPkKUY8c0kyqv8P740CJzPM125u8jQRLzJfyRzBabh
+	 adLdQEv/Lu2YTx0KXZ6WfxwLZaE9R84Fj7qpI5TQ=
+Date: Thu, 3 Dec 2026 11:50:30 +0000
+From: Catalin Marinas <catalin.marinas@arm.com>
+To: Bartosz Golaszewski <brgl@kernel.org>
+Cc: James Clark <jjc@jclark.com>, Arnd Bergmann <arnd@arndb.de>,
+	Bartosz Golaszewski <bartosz.golaszewski@oss.qualcomm.com>,
+	Will Deacon <will@kernel.org>,
+	Thorsten Leemhuis <regressions@leemhuis.info>,
+	Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
+	Linus Walleij <linusw@kernel.org>, Frank Li <Frank.Li@nxp.com>,
+	Mark Rutland <mark.rutland@arm.com>,
+	Matthias Kaehlcke <mka@chromium.org>,
+	Robert Nelson <robertcnelson@gmail.com>, soc@lists.linux.dev,
+	linux-arm-kernel@lists.infradead.org, linux-gpio@vger.kernel.org,
+	linux-kernel@vger.kernel.org, regressions@lists.linux.dev
+Subject: Re: [PATCH] Revert "arm64: enable HAVE_SHARED_GPIOS for all ARM64
+ platforms"
+Message-ID: <axFXhmo9SIPVT_F0@arm.com>
+References: <20261202103853.3885406-1-jjc@jclark.com>
+ <rn5onpjymzbdzemuxa6qd7jbm4kpm5stpqv6z3mtozizavmmqu@nibvjcnwtu7h>
 X-Mailing-List: regressions@lists.linux.dev
 List-Id: <regressions.lists.linux.dev>
 List-Post: <mailto:regressions@lists.linux.dev>
@@ -59,65 +70,42 @@ List-Unsubscribe: <mailto:regressions+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:regressions+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-References: <CAGyO31sRCoq3LXVAM2fMbQR5HUv5X0_g+NMW3poOEVqc2h9=4g@mail.gmail.com>
- <2026-12-01-1-daily-reply-0028@kernel.org> <CAGyO31viq_3Eh1hq_4EEOL24WHZNomH8P=9HojzSoJbVdpBZGA@mail.gmail.com>
- <CAGyO31s6PVLZsAKZZVnAGEO43bYY9T6phmVizAz3_t3uiwK6fw@mail.gmail.com>
-In-Reply-To: <CAGyO31s6PVLZsAKZZVnAGEO43bYY9T6phmVizAz3_t3uiwK6fw@mail.gmail.com>
-From: "Rafael J. Wysocki (Intel)" <rafael@kernel.org>
-Date: Thu, 3 Dec 2026 12:41:56 +0100
-X-Gmail-Original-Message-ID: <CAJZ5v0gTmDTNnRTaqH_v=KQQwHZB7AP6scRCA2HTA=5CCZGgMw@mail.gmail.com>
-X-Gm-Features: Aa3M54pG3fP4NmW7vpJvgDEmBZGmSVTzoPNL1uS5PcIk71l_IzdH9K1MnhF3Fxc
-Message-ID: <CAJZ5v0gTmDTNnRTaqH_v=KQQwHZB7AP6scRCA2HTA=5CCZGgMw@mail.gmail.com>
-Subject: Re: [REGRESSION] linux 7.3.6 adds +8.03s stall before start_kernel()
- / first printk on MSI Modern 15 H AI C1MG (worked in 7.3.5)
-To: V SS KARTHIK <vsskartheek@gmail.com>
-Cc: Sasha Levin <sashal@kernel.org>, Greg KH <gregkh@linuxfoundation.org>, 
-	linux-efi@vger.kernel.org, stable@vger.kernel.org, x86@kernel.org, 
-	regressions@lists.linux.dev, rafael@kernel.org, linux-acpi@vger.kernel.org
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <rn5onpjymzbdzemuxa6qd7jbm4kpm5stpqv6z3mtozizavmmqu@nibvjcnwtu7h>
 
-On Thu, Dec 3, 2026 at 5:27=E2=80=AFAM V SS KARTHIK <vsskartheek@gmail.com>=
- wrote:
->
-> Hi all,
-> The full dmesg report is attached below.
+On Wed, Dec 02, 2026 at 02:59:03PM +0100, Bartosz Golaszewski wrote:
+> On Wed, Dec 02, 2026 at 05:38:53PM +0700, James Clark wrote:
+> > This reverts commit f918e380449880824c415a39214b553aa7f64d5d.
+> > 
+> > Since that commit, the BeagleY-AI no longer boots. The reset GPIO of its
+> > on-board USB hub is shared, so it is now handled by gpio-shared-proxy.
+> > This exposes a bug in onboard_usb_dev, which loops in deferred probing
+> > for about 90 seconds during boot, and systemd goes into emergency mode.
+> > 
+> > A fix for onboard_usb_dev has been posted [1] but has not yet been
+> > reviewed. Revert this commit until the bug is fixed.
+> > 
+> > Closes: https://lore.kernel.org/all/20261030114705.3159093-1-jjc@jclark.com/
+> > Link: https://lore.kernel.org/all/cover.1794018128.git.jjc@jclark.com/ [1]
+> > Link: https://lore.kernel.org/all/1f23ba10-a4d1-4d59-b869-1d29975cb852@leemhuis.info/
+> > Signed-off-by: James Clark <jjc@jclark.com>
+> > ---
+> > I am sending this revert at the request of Thorsten Leemhuis, the Linux
+> > kernel regression tracker (see the last Link: above).
+> 
+> Honestly, I don't see a good reason to revert it. The commit uncovered an
+> existing bug (didn't cause a regression due to its own bad logic) and this bug
+> has a pending fix on the list (how far are we from getting it upstream
+> anyway?).
 
-Did you apply b91ad39f29ce on top of 7.3.6 as Sasha asked?
+I agree. Before this commit, HAVE_SHARED_GPIOS was already selected by
+ARCH_QCOM and ARCH_APPLE, both enabled in the arm64 defconfig (and
+likely in most distro kernels). So I'd expect the BeagleY-AI to hit the
+same problem with a 7.3 defconfig kernel. I'd rather get the
+onboard_usb_dev fix merged.
 
-If so, please send a boot log from the same kernel with dyndbg=3D"file
-device_pm.c +p" in the command line.
+However, it's Arnd's call since the patch went in via the soc tree.
 
-> On Wed, Dec 2, 2026 at 9:03=E2=80=AFPM V SS KARTHIK <vsskartheek@gmail.co=
-m> wrote:
-> >
-> > Hi Sasha,
-> > I will look into it
-> >
-> > Thanks
-> > Karthik
-> >
-> > On Wed, Dec 2, 2026 at 7:19=E2=80=AFPM Sasha Levin <sashal@kernel.org> =
-wrote:
-> > >
-> > > > git bisect between v7.3.5 and v7.3.6 points to:
-> > > >
-> > > >   d201427d0319 ("ACPI: scan: Stop calling acpi_bus_init_power() ear=
-ly")
-> > > >   (upstream 2f4ddf2bd1ba)
-> > >
-> > > b91ad39f29ce ("ACPI: PM: Avoid initializing power management for abse=
-nt
-> > > devices") is a fix for the commit you bisected to, and it is queued f=
-or
-> > > the next 7.3.y release. Could you test it on top of 7.3.6?
-> > >
-> > > If the delay is still there with it, please send the full dmesg of a
-> > > boot with initcall_debug (the journal log doesn't show where the 8
-> > > seconds go), and try mainline as well.
-> > >
-> > > Adding Rafael and linux-acpi.
-> > >
-> > > --
-> > > Thanks,
-> > > Sasha
+-- 
+Catalin
