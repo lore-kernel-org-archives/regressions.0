@@ -1,130 +1,47 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=198.175.65.10
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796331697;
-	b=hiZ89w80oxXxw//+h8r+zs7Rzjv7GKMlzrDTa5I5SwXh8wLVOCegweBnafrNFaNpAeLP
-	 33tO/vEMvJyTgxClWfFzFC/RqO+sGl+t00eiFPbHTKKIChRqrNGkc5azNOq7BnMQl5qKm
-	 c3aZbdymUcePplrfHyZ3NhHy7zMNuFdZwUVqw6RNSZQ4aRCfd7awDW8XNASDcKg1avrnw
-	 Nxbtci8FsgyJP99KsQDVX3PN8RQKTST7TTFR0xj0gqPRVgKSwZrRsqKt32I1w0htQ4ofd
-	 0mFpwlPhj0Uu19GaAPGQHYKJha1q/RoerMSBntS7VdM0NnGjRW0P4eH+0L5EfDycMJw==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796331697;
-	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
-	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
-	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Received:Received:
-	 Received:Received:Received:Message-ID:Date:User-Agent:Subject:To:CC:
-	 References:Content-Language:From:In-Reply-To:Content-Type:
-	 Content-Transfer-Encoding:X-ClientProxiedBy:MIME-Version:
-	 X-MS-PublicTrafficType:X-MS-TrafficTypeDiagnostic:
-	 X-MS-Office365-Filtering-Correlation-Id:X-MS-Exchange-SenderADCheck:
-	 X-MS-Exchange-AntiSpam-Relay:X-Microsoft-Antispam:
-	 X-Microsoft-Antispam-Message-Info:X-Forefront-Antispam-Report:
-	 X-MS-Exchange-AntiSpam-MessageData-ChunkCount:
-	 X-MS-Exchange-AntiSpam-MessageData-0:X-Exchange-RoutingPolicyChecked:
-	 X-MS-Exchange-CrossTenant-Network-Message-Id:
-	 X-MS-Exchange-CrossTenant-AuthSource:X-MS-Exchange-CrossTenant-AuthAs:
-	 X-MS-Exchange-CrossTenant-OriginalArrivalTime:
-	 X-MS-Exchange-CrossTenant-FromEntityHeader:
-	 X-MS-Exchange-CrossTenant-Id:X-MS-Exchange-CrossTenant-MailboxType:
-	 X-MS-Exchange-CrossTenant-UserPrincipalName:
-	 X-MS-Exchange-Transport-CrossTenantHeadersStamped:X-OriginatorOrg;
-	bh=fcq5K/bmRzKHRUSkxeVOArnPWqxmTtgW0H0jZMJpyIc=;
-	b=AL8BPfYECLrx9o/MhuEaPKUJY1NBDkiEUCh94Q1Z/nK2cT3ZvyFTYqIlauNgqMXwU0rA
-	 LjgG2h5CkVplBeoy1kPxe6xQxa16jBQc1NdlNloQXdCgRZoRU2lelND+gkzX/YF8wOto1
-	 u42bOr2KkG4wcK0ClhjXG16NzNMPZneUY/Pljf2HoFdoHuPPf59zWHMtC7gX2uQq8khV5
-	 hnVylf6VQqaotjA5FW0Mq9QpQ4QrC/Hkt1bLs/x6QXQQuzBmSVXg3mubHq+yoDjPlkYoT
-	 6CgnZP1g+xBt5N32JbT50TbpP6yzo23TTfP9lKjuXb5O7hrfUMS37HWJ6HCc6DT0x2g==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=intel.com;
-	spf=pass smtp.mailfrom=intel.com;
-	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=gVhdRBjd;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=198.175.65.10
-Received: from mgamail.intel.com (mgamail.intel.com [198.175.65.10])
-	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1796331918;
+	b=dPUGrvzMgG7gy59TDX9I3xbhVNJFehKXtfTOVZt7ld+USGMV00W1nd+00esYFS/xIBvN
+	 oWe+j82iPzBnj2tNY7M09F9ptpbUk7pDRuzyZYsKtMC6UBjcTiBnQEkrGpDHgAE+HwWlF
+	 EqWj3fHs+Jz8NIx8hd28V9sYQkPzwMaR8B/prJjOAMNBR3xGwFo0bl5cSZt89Z4nwRKyJ
+	 gV6WLgekDbSVa2cltrcYUL0/QI14r6puRLJhbEwASNKtduSSHf2Bc82WNqp0QVRNyReQC
+	 xeR7WvYr779WKA8c85Lrn6Nv2L9aQMU+qLP5kxVEimgCFI+0P0/zuCCNAw0iOgBRc/A==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796331918;
+	h=Received:DKIM-Signature:Message-ID:Date:MIME-Version:User-Agent:
+	 Subject:Content-Language:To:Cc:References:From:In-Reply-To:
+	 Content-Type:Content-Transfer-Encoding;
+	bh=TFpi35vIIzVwGy+WTMnF4ENs5lXaVxUHOZ8EhCiHBes=;
+	b=DUFuPAITKwdOGr7IquzucRRWfJTyjAvIxxa0caRcYu4pKM1ww++IIs3nU9Vlj/wg5/gD
+	 KLW1WzLyf8r4cLJN+8aB4nVrFyEfYXokC/8ljzFXfijh+ov+F43X/QsXkdlpSROzM7eMP
+	 g4ckDPpUYbSNgPeZSZe6y0IfAxnf6kh/EdQ4PLhEcu8odOjnDgy2i0fogEOTmj4cCnSO7
+	 GwNugNN6tlGmjSlg576I40OiEASZdni3wzy8yp84QfmTtv9g6sXJBt7J2qNqic8NWM8K8
+	 FoBBIuQnt4rKR/DQecgT09Lst/8Od28mKkj5BR4rYwhNZXx1EAHFLwXjFPoGha0LufQ==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=I94RFnIf;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E4C15606A32D
-	for <regressions@lists.linux.dev>; Thu,  3 Dec 2026 21:01:36 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E4C15606A32D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=intel.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=intel.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CE611606A322;
+	Thu,  3 Dec 2026 21:05:18 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=gVhdRBjd
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
-  t=1796331696; x=1827867696;
-  h=message-id:date:subject:to:cc:references:from:
-   in-reply-to:content-transfer-encoding:mime-version;
-  bh=fcq5K/bmRzKHRUSkxeVOArnPWqxmTtgW0H0jZMJpyIc=;
-  b=gVhdRBjdY5C6G2GgW3257OV3ucGYbMX7IX+d3hM3fhJ1SCPvEVZIZzyP
-   LOGqLSh9PQTPaU/Dfxu1Yc/BkHufNNjQTLkVSkuDcONLdzUg5yggNzBws
-   ebu1wUTg6lwvMs0UAdtZ/Bq+gwmkasAclGJOVxeh2Wgc/471TTv0A6+my
-   WyuGyHoBTnSKBM/yE/50Jtlef9Ozc7v8PMlZBC1Hz8pTwGEg1jgNNzaJC
-   ZXWJycroV+99AHkWdwRHh+3wR+xXjftgP3VQ4c6pGkbefJhXXI1+6UbJD
-   x21ZZq+dMTzcxaz1hFcYlt9CZgYp1RpE2BG/M9lx9AaP/49cOik1fEJ8f
-   g==;
-X-CSE-ConnectionGUID: GwldLxWcQQOy6AB8w1MF8w==
-X-CSE-MsgGUID: J1SQpp6uTcCHGDbEse+vEQ==
-X-IronPort-AV: E=McAfee;i="6800,10657,11985"; a="5243029"
-X-IronPort-AV: E=Sophos;i="6.29,77,1794902400"; 
-   d="scan'208";a="5243029"
-Received: from fmviesa010.fm.intel.com ([10.60.135.150])
-  by orvoesa102.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 03 Dec 2026 13:01:36 -0800
-X-CSE-ConnectionGUID: Qj5Qlu+FSQKxccqvcjB8sg==
-X-CSE-MsgGUID: lOr9/3kTTgSYIChUtvGZ2w==
-X-ExtLoop1: 1
-X-IronPort-AV: E=Sophos;i="6.29,77,1794902400"; 
-   d="scan'208";a="14480586"
-Received: from orsmsx903.amr.corp.intel.com ([10.22.229.25])
-  by fmviesa010.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 03 Dec 2026 13:01:36 -0800
-Received: from ORSMSX903.amr.corp.intel.com (10.22.229.25) by
- ORSMSX903.amr.corp.intel.com (10.22.229.25) with Microsoft SMTP Server
- (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
- 15.2.2562.57; Thu, 3 Dec 2026 13:01:35 -0800
-Received: from ORSEDG903.ED.cps.intel.com (10.7.248.13) by
- ORSMSX903.amr.corp.intel.com (10.22.229.25) with Microsoft SMTP Server
- (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
- 15.2.2562.57 via Frontend Transport; Thu, 3 Dec 2026 13:01:35 -0800
-Received: from BL0PR03CU003.outbound.protection.outlook.com (52.101.53.49) by
- edgegateway.intel.com (134.134.137.113) with Microsoft SMTP Server
- (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
- 15.2.2562.57; Thu, 3 Dec 2026 13:01:29 -0800
-ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=tFU+F7TjfhDdqmWnOhxiaCc1AY3UMHRAj8WXDN4AAIZ03mbdS+hgPXUtsJBfVYKm6LYPNEvQUDaHNNiQQAeWAKeVHeaKebw7NuAhIjK0I6U/lEQrqXLeou0d3+gq5/n0YTS0ozeQiQy3XErTtdUKbiZu+MIpiWtoLt4s+W+lQ8MO/AAdupFKMg5KU6m5IUmMrmdXVLil0bKFBzQ0YSFVpyevVb94zsVCQ1lBNYcuYvgZ5x52WIxyWfHy/YoiiSG0GGJcGkgv0zme4qHEjSY0CL3VmXXSKowk7ZyWHgpujTmrlQVzvHdLtg5skik6KglrM0UthV8t1ykHHEvkmKg3rA==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
- s=arcselector10001;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=fcq5K/bmRzKHRUSkxeVOArnPWqxmTtgW0H0jZMJpyIc=;
- b=MOGpsYN39oRYhn7RN4EXjjscjv3+NA94JW1txOUW182r7CJHO+E0bWOXwauHzuSve7GXaDdzqPmYZM8KT6TMGxL5qS9kjnFwEmiRzLqOcSearD2F+nVHlpwvUSLaRjjnaBcPjOpIgzpOPeVTZR41YNCtjKJIIuLOJbkyFPQsZS3QVGkd/0Mo/q3xSvGQq73I/i5a90wnMorBXFaXkk0csRN218N9jThSdvGnK5mk8a0+tMGhuJXd/wiM27iqWrJFr9nAdmznX8Y4zqQ27RZL99daPSEcMgZAR2O5m633U6bQDhGrHn++7vw4XYxpgpVO63TSubugZTQBp/7XcN7qCA==
-ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
- smtp.mailfrom=intel.com; dmarc=pass action=none header.from=intel.com;
- dkim=pass header.d=intel.com; arc=none
-Authentication-Results: mx.microsoft.com 1; dkim=none (message not signed)
- header.d=none;dmarc=none action=none header.from=intel.com;
-Received: from DM3PPF63A6024A9.namprd11.prod.outlook.com
- (2603:10b6:f:fc00::f27) by SJ1PR11MB6180.namprd11.prod.outlook.com
- (2603:10b6:a03:459::14) with Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.688.12; Thu, 3 Dec
- 2026 21:01:22 +0000
-Received: from DM3PPF63A6024A9.namprd11.prod.outlook.com
- ([fe80::d84d:b037:fcda:b7d3]) by DM3PPF63A6024A9.namprd11.prod.outlook.com
- ([fe80::d84d:b037:fcda:b7d3%4]) with mapi id 15.21.0688.010; Thu, 3 Dec 2026
- 21:01:20 +0000
-Message-ID: <1ec43951-e7b0-4168-aa46-f8cd14396cd3@intel.com>
-Date: Thu, 3 Dec 2026 22:01:16 +0100
-User-Agent: Mozilla Thunderbird
-Subject: Re: [REGRESSION] 6.12.y: broken USB since "ACPI: scan: Stop calling
- acpi_bus_init_power() early"
-To: Sasha Levin <sashal@kernel.org>, <stable@vger.kernel.org>
-CC: <regressions@lists.linux.dev>, Mark H Weaver <mhw@netris.org>
-References: <874icvjqzl.fsf@netris.org>
- <2026-12-03-1-daily-reply-0008@kernel.org>
-Content-Language: en-US
-From: "Wysocki, Rafael J" <rafael.j.wysocki@intel.com>
-In-Reply-To: <2026-12-03-1-daily-reply-0008@kernel.org>
-Content-Type: text/plain; charset=UTF-8; format=flowed
-Content-Transfer-Encoding: 7bit
-X-ClientProxiedBy: VIUP296CA0042.AUTP296.PROD.OUTLOOK.COM
- (2603:10a6:800:34d::6) To DM3PPF63A6024A9.namprd11.prod.outlook.com
- (2603:10b6:f:fc00::f27)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=I94RFnIf
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id E8D661F0092B;
+	Thu,  3 Dec 2026 21:05:17 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796331918;
+	bh=TFpi35vIIzVwGy+WTMnF4ENs5lXaVxUHOZ8EhCiHBes=;
+	h=Date:Subject:To:Cc:References:From:In-Reply-To;
+	b=I94RFnIfO5q/3mEWwt77ZjAL63nDKp5Yg+YzdD8nDEfXW3gqxj1WKKBm+dKMSYSQ8
+	 l9obhLzBgQ8lH4CMpJ3XwlxFPSn8ggUkTHTA1rGbOI/jnfswku/CIrKa1ROAo/hF7u
+	 TrZc2GMlWMLZY2Memys3GkfV8sLNxSqt5BMOqsEDLIAsmbd7guY9Fs6+vNYXoM4k4O
+	 I6rpA+pZYn/b7ZXRfcQBYArG15kJoHNPHN6wjTATjLwfC3sdbvoK2ONwbDS/G3R+U6
+	 oJEieN5sbLZ7sxSQ0rakjc8gxgh+I9WpfS3aLCIqaii5zq4UzKL1wXQ6Eu4/GjF5MI
+	 pANPVbvxO6AzQ==
+Message-ID: <723687f0-969a-45b0-83fc-fbfceca4e451@kernel.org>
+Date: Thu, 3 Dec 2026 15:05:17 -0600
 X-Mailing-List: regressions@lists.linux.dev
 List-Id: <regressions.lists.linux.dev>
 List-Post: <mailto:regressions@lists.linux.dev>
@@ -134,80 +51,92 @@ List-Unsubscribe: <mailto:regressions+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:regressions+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-X-MS-PublicTrafficType: Email
-X-MS-TrafficTypeDiagnostic: DM3PPF63A6024A9:EE_|SJ1PR11MB6180:EE_
-X-MS-Office365-Filtering-Correlation-Id: 3092b2f1-00ee-4eae-501d-08df518094d6
-X-MS-Exchange-SenderADCheck: 1
-X-MS-Exchange-AntiSpam-Relay: 0
-X-Microsoft-Antispam: BCL:0;ARA:13230040|23010399003|366016|1800799024|376014|22082099003|18002099003|10067099003|56012099006|261028144727099003|261022105027099003|261026121527099003|261026140227099003|11063799006|4143699003;
-X-Microsoft-Antispam-Message-Info: D7C1Z5X+3LQn86ozGI+czpD6irGfHxuuN8rem5xIrdso+mUVCgX/b6RNcUGdm0yBofg26Z4z0B9szfTK53fPxYpWRR5Ydeb0rFpmWTw68yEeiacD4ZbPg/HsmsNSxPlPYHtJRP0QulXrk0I8HKFR9ByNpBqRehU+fL24hIaQ8A8GKAtHRKTOXtdposmBA7llK5o24hqZmZcA8h6jviiY3l0A+Qa6TeZSEeMB3zxK1TgtzrJi0noiiPt86HFoKislGelW2JyRzeptogCTXDbAk5Qk0Ap8fob8xvCBw6a3jeqzkehbPvWnQHSpjNrkFjFBJqzPDIkupu+6gMDNBGqwrO4pZMayrVHx966C/+g6MW/BoBnuxY7BNBV1G1YnnujLYkBrvgPYsxHd8qKQHkdHy3htnzBlEwIZwhY+oGUFb8mn3ARi5xIvzBXMmwNvnCwCRjP1V+lcqspJoUs3plmEbzycjhJn/mr5x8QgNnW1/6wbJ/Dcy8EtG6HIZAJVz9L+76he4mjSjymFIGeVUPRGnh6rux7bRWpnm7z43p7l8VNLvFbzFJbnqvECtKcVPoh4EiYMje2VamPSDk2amPi7feP/OjRmid4sSLcdKyrCvpliV+TOhYTJhbmOIzaCtlVK/q9yr6/FpcoaySeIQsSpWNiCi+cE0fifO/ks3Fpb/os=
-X-Forefront-Antispam-Report: CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:DM3PPF63A6024A9.namprd11.prod.outlook.com;PTR:;CAT:NONE;SFS:(13230040)(23010399003)(366016)(1800799024)(376014)(22082099003)(18002099003)(10067099003)(56012099006)(261028144727099003)(261022105027099003)(261026121527099003)(261026140227099003)(11063799006)(4143699003);DIR:OUT;SFP:1101;
-X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
-X-MS-Exchange-AntiSpam-MessageData-0: =?utf-8?B?dWMrNnhzcUdqOEVlYkZZeE55ejBGUDNqM21NY2dVdnhqaGFwTlpLUnFWOThn?=
- =?utf-8?B?WWlrN3d4WnpkRm1VVWFta1F3eG9Td2thY3c0cmpIK3NNNzBiRm9YMU41RGNE?=
- =?utf-8?B?SnZvakNUZXk5YzhvWllJVkZ6U0xWUThDdjFjKzNZRCt6MWNkMzRuYkVwYjl0?=
- =?utf-8?B?TzhKR2Y1SXFRN0p4ZFFRdDc1NnRNV0ViMnhyQ05vaUhOWkdNS2hibDlNNXFT?=
- =?utf-8?B?NHF3WDB0amZ1eGdGU2JFbnZmVHUyQjM2ckhZR1huWWtoOGhCSHV4amI4MHEw?=
- =?utf-8?B?aytBL3RFbDlvSnRLcDlUVXRlU25PVFlSR3p3RloxcU1ybkl2R2xvUjlrYkto?=
- =?utf-8?B?TXAvcThuTTdQRFlTdENLaWhGSk1KUWZQMXhMVzRzWjhKcEZlZkhRMkEyMFZx?=
- =?utf-8?B?dWhaK3hTc2N0MGtOZktFeXJhdE9sbm9iRDFEWU82cjh4N2RiVUtMN0FKM2RV?=
- =?utf-8?B?aGZkelhWQXJRK3FIZ1AzODdUeU41cDZ4bjN0WVdzRHNPcEcyb1phczV6dGJI?=
- =?utf-8?B?ZWRobnJJdUdMc1hYbzhJUi9ScVZYNDVUQ3MzYWpzMjNYR25saVg5QWZ0Tk1k?=
- =?utf-8?B?azZXRmJQS29zSkF0eHkyYXNXOGtiUWdNM1BoRi85NWlkcEwzVzhUc0U5ZlRi?=
- =?utf-8?B?RlZMY0FHRzh0eTVLQ1ZZRG92Sk9UZEJyN09WZUkzZERZVW5ZREhIVm9zZlNl?=
- =?utf-8?B?ZVZTK213UWIwTzlOVFEwdTBDbG44Z21qNEEwdFl5ZERSUCsxalZaRmptODVD?=
- =?utf-8?B?R2FlZitFTDgyaGxtTDgxNmI2dm9hSGVxWTZGcTlIV1BEcDJEdndmb0MzRUc0?=
- =?utf-8?B?L1diMFpnZnNOUWdUQ2VRbWhsd09pMVE3QVVLNWU5bEdhRXNjUWZsczFzbUdM?=
- =?utf-8?B?a2liaTJHWThpdjBkY3A2TXR3RlNadnNITkkvcHo4WlZoL0JHNVo4QkMyZDEx?=
- =?utf-8?B?b0F4NFZWcmZzd2VYOVduaFVLQXRhMDZVZEp1ZDc1ZHZYSnhkY3BYdXZaTmti?=
- =?utf-8?B?T0FMSGVUbjFvdEFQR0dLck1GQmRLdWVmQ2ZLeXgwUHdnQkYwVzJrU0p4S3dY?=
- =?utf-8?B?YUIrQUlxMG4yZlYvQUJta2pHbGpROHJVeUYxM0VUSUJPck45U25Fb2J6MVZZ?=
- =?utf-8?B?OTNpZWhjeU53Q1lTdFQzdFBSekYvNnAyZWJuOWNZMjFGaHBoTmx3NklUR2pv?=
- =?utf-8?B?ZUJXd1FLY1BpUTFRT0JROGJycGtrWkNpZkovSGNOVTJBZWttWEdvMjFLRjBO?=
- =?utf-8?B?VUx3WnlhZ3RsVDRtd3k1cklkM2FJMng2R2FIcXlyOThsWEVhNWd5M1c1bDAw?=
- =?utf-8?B?MC8yK1crSWRrVUVXcGhZeWZlQnFvVWhMQ1h6YVlFRjlIWk5vMUJsTmhmOXNw?=
- =?utf-8?B?NmhjYUQ4MFFRNUtmSzQxdlhJSXgzRXV6MWVaUkJjL29ONGVqQWRHQlF3ankw?=
- =?utf-8?B?dnYwYk4yaGxSTjVXZ0JSaXZPcFlZdXBLWVNtTHI4VnRRMGhROG5zbmJFMXBw?=
- =?utf-8?B?eFI5WUh1U2NUVTF1bGhrTzhBY1JsQjlpV09XY0ZLT3RXcVpvWVhZLytqemEy?=
- =?utf-8?B?WVlsQVUzWnRjSEd4cHFLZzVXM1ptVXp3QmRLQS9DejBNWXpwSWVnVXFwV1Zt?=
- =?utf-8?B?TjFkVTdrTTJRMWNOSnhubDNjbGk1Tk9lWmN1Q09xMDFtcVhWdDZVQzB4aGxE?=
- =?utf-8?B?KzBLeHBmUStVTEZXbGU0Q3BsVFVicHVobWhNWE1zME1idmdqRC8xa0F0dVBP?=
- =?utf-8?B?dy9nWWNTM1ZWdUMrRnJ3TGU0WU01OVViZUQxUlV1dG54SHdJOHZRbk94ODZE?=
- =?utf-8?B?UlFZcDhXaytTY3h0QmhsMXlrZnF1RXgzK1lpdTQ5djc2MTFMODZFcG9ZeTZL?=
- =?utf-8?B?VHduQWJMWXVoV1lXU2ZwekdNWVRyMzRwak1mVHpIUEJOYlpvN3lsSlFlSVFx?=
- =?utf-8?B?Q0pXUHZFVGd3ZzA5UEFKVkN1Mkp5dDVRVXhncXczZFNzNDQ2K1BLQm9Sdk4z?=
- =?utf-8?B?c0hZa2MxV0hPNSsxSlllTXV4L0hyYTJ6WTlRMHk1RjhkY0w5MDdJbVU5M05n?=
- =?utf-8?B?SHhuWld5R2MzdEU3Z0ZqWlN4SEpLTFk3ZFRSczROdDcyaWlUZkJyRFZFWlFt?=
- =?utf-8?B?amoyUEdoNmpxMTlISHZWWUswVEUycW52SmUwR1Y0R1lXeCs0QXhRV2dTTitu?=
- =?utf-8?B?UzArSlhKMk1JYzRwc2ZVWGdDc2dZdGxmdVVOZzdXbDJidmZaaGtyZVBvZTlT?=
- =?utf-8?B?UHE4VUJVanhaTmNNa0dJYnhka2dRVVNWNGx0dnkyUzEyNjNuYnoycXdLbFJC?=
- =?utf-8?B?UEtGK1JVVEcyenNxOXJ4WmFpTVFnbE9LL2dZL0J5cTZLL1EvNGFqa2p5NktY?=
- =?utf-8?Q?tpfic+XuPAtatLLQ=3D?=
-X-Exchange-RoutingPolicyChecked: kJyieDJbbRNQU5dkuI1fEfN+JsHH81BDgt65X6hayOnFd6E+Yrh7ypkVa99FVMck8eax1rxoHcW0j6P85vQam3QQVZdEr4nntKfRSnB0KdQlEfubR64Wq4hykrRukfaZtFt3BKJKn/NdI5ejlDCtfTbF0LsG2c2GQRPzK3eI+iP1A5L3zMPTKFjXnaR1FlFbC13UZESQAkytM7RTpQZGDU7qK64n1GcL+5bOiu80VeLmnrN2R2djCBbBuBxh81PYOm4l8/V9vXoDaIV31TZr+Y6oTJVEBAyPOIVUZcBn/VbtxI4YJThItBQzlwcXHn2o47Z77ZxzYjLc+8K28TH/HA==
-X-MS-Exchange-CrossTenant-Network-Message-Id: 3092b2f1-00ee-4eae-501d-08df518094d6
-X-MS-Exchange-CrossTenant-AuthSource: DM3PPF63A6024A9.namprd11.prod.outlook.com
-X-MS-Exchange-CrossTenant-AuthAs: Internal
-X-MS-Exchange-CrossTenant-OriginalArrivalTime: 03 Dec 2026 21:01:20.7822
- (UTC)
-X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
-X-MS-Exchange-CrossTenant-Id: 46c98d88-e344-4ed4-8496-4ed7712e255d
-X-MS-Exchange-CrossTenant-MailboxType: HOSTED
-X-MS-Exchange-CrossTenant-UserPrincipalName: BXB2sJ/P/Qmu3fasSVJTmHaIbIb6h86ga56XbwNoo8tOaCZxTT90wIUx1w/XhtsNvFfUhzUSMPK6k+rYajSth700vMX4FTzAQQQaT8zeIqs=
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: SJ1PR11MB6180
-X-OriginatorOrg: intel.com
+User-Agent: Mozilla Thunderbird
+Subject: Re: [Bug 222253] New: Dell PowerEdge R730 resets at boot since v6.15:
+ failed disabled ROM BARs trigger PCI realloc, I350 moved
+Content-Language: en-US
+To: Kameron Markham <kameron.markham@gmail.com>
+Cc: regressions@leemhuis.info, Linux PCI <linux-pci@vger.kernel.org>,
+ =?UTF-8?Q?Ilpo_J=C3=A4rvinen?= <ilpo.jarvinen@linux.intel.com>,
+ regressions@lists.linux.dev,
+ Mika Westerberg <mika.westerberg@linux.intel.com>, bjorn@helgaas.com
+References: <bug-222253-41252@https.bugzilla.kernel.org/>
+ <CABhMZUVJjeNUwp_yT3kkyk1U+0MNw0_qF=RU39keKnypd9T2YQ@mail.gmail.com>
+ <CACpBZmVWnoRCRmvLBTQ2T94NG5Vbyw6wkg5g3crbg1MgpSS6dA@mail.gmail.com>
+ <CACpBZmXvVzT+9xS72akJm1vxHVO33z0E5f+FRpuvW1qovH9ktQ@mail.gmail.com>
+ <0ec60b70-1140-4028-82fa-664463efa6d8@kernel.org>
+ <CACpBZmVZOZ8aP8GXTGbk2mNqPaL37wgviUHQ9n8WX5RRiGRasg@mail.gmail.com>
+From: Mario Limonciello <superm1@kernel.org>
+In-Reply-To: <CACpBZmVZOZ8aP8GXTGbk2mNqPaL37wgviUHQ9n8WX5RRiGRasg@mail.gmail.com>
+Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Transfer-Encoding: 7bit
 
-On 12/3/2026 2:47 PM, Sasha Levin wrote:
->> Git bisect between v6.12.118 and v6.12.119 indicates commit 4c20b872f666
->> "ACPI: scan: Stop calling acpi_bus_init_power() early" as the first bad
->> commit.  Reverting that commit on top of v6.12.119 or v6.12.120 fixes
->> the problem.
-> b91ad39f29ce ("ACPI: PM: Avoid initializing power management for absent
-> devices") fixes that commit and is queued for the next 6.12.y release.
-> Could you test v6.12.120 with that fix applied, and current mainline as
-> well?
->
-> Rafael, does this need anything beyond that fix?
+On 12/3/26 14:54, Kameron Markham wrote:
+> On 12/3/26 11:22, Mario Limonciello wrote:
+>> Can you please test this branch?
+>>
+>> https://git.kernel.org/pub/scm/linux/kernel/git/superm1/linux.git/log/?h=superm1/genoa-mess
+> 
+> Hi Mario,
+> 
+> Thanks. I tested it on the Dell R730 from bug 222253, with SR-IOV Global
+> Enable disabled in BIOS (the failing configuration). The machine boots in
+> legacy BIOS mode, so the E820/EFI part of the branch does not apply here.
+> All kernels were built from the same config and booted from PXE with the
+> serial console captured.
+> 
+> 1. v7.4-rc2: the original issue exists. The second assignment pass moves
+>     the I350's root port window onto the hidden PCH thermal BAR, and the
+>     platform resets when igb probes:
+> 
+>    PCI: No. 2 try to assign unassigned res
+>    pci 0000:00:1c.4: bridge window [mem 0x91a00000-0x91bfffff]: releasing
+>    pci 0000:00:1c.4: bridge window [mem 0x92200000-0x924fffff]: assigned
+>    pci 0000:07:00.0: BAR 0 [mem 0x92200000-0x9227ffff]: assigned
+> 
+> 2. superm1/genoa-mess (35c9c60ea8c1): it boots, igb comes up and the link
+>     is up. The second pass still runs, but the new edge placement puts the
+>     window at the other end of the free range:
+> 
+>    PCI: No. 2 try to assign unassigned res
+>    pci 0000:00:1c.4: bridge window [mem 0x91a00000-0x91bfffff]: releasing
+>    pci 0000:00:1c.4: bridge window [mem 0xc7c00000-0xc7efffff]: assigned
+>    pci 0000:07:00.0: BAR 0 [mem 0xc7e80000-0xc7efffff]: assigned
+> 
+> 3. Not needed, since the branch boots.
+> 
+> One caveat: the branch avoids the conflict by placement, not by knowing
+> about the hidden range. Its debug output still evaluates 0x92200000 as
+> the first candidate for that window:
+> 
+>    pci 0000:00:1c.4: [mem 0x92200000-0x924fffff]: candidate 0 free
+> space size=35ae0000 natural_size=20000000 max_align=20000000
+> left_align=100000
+> 
+> The 4 KiB at 0x92200000 is decoded by the BIOS-hidden PCH thermal
+> function (D31:F6, TBARB at config 0x40), and nothing reserves it, so a
+> different layout could still put a BAR there. A small early PCI quirk
+> that unhides D31:F6 on Wellsburg, reads TBARB, hides it again and
+> reserves that range also boots on top of this branch:
+> 
+>    pci 0000:00:1f.0: reserved PCH thermal TBARB (BIOS-hidden) [mem
+> 0x92200000-0x92200fff]
+> 
+> I can post it as an RFC if that would be useful.
+> 
+> Tested-by: Kameron Markham <kameron.markham@gmail.com>
+> 
+> Thanks,
+> Kameron
+> 
+> ---
+> Note on tools: I used an AI assistant to help build the kernels, run the
+> boots and summarize the serial logs. I reviewed the logs quoted above
+> myself. Full logs are available on request or can be attached to bug 222253.
 
-I'm not aware of any other issues related to "ACPI: scan: Stop calling 
-acpi_bus_init_power() early".
+Thanks.
 
+Ilpo, Bjorn,
+
+Another one to add to the list that Ilpo's patch series fixes.  I still 
+do feel that Ilpo's series + the revert is the right direction.
