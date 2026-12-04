@@ -1,69 +1,102 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=188.68.63.162
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.42
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796383582;
-	b=LG3TMN5xXWWFBl6tQjG0FwtYDPxmykna8OmnmTFmmsvCYL1xpfade6VkQ5RBIka/wesR
-	 VSgOZhg40HxNXWCGN4733yQ27Syx8XQ9+TgRzip6VJx9yx+/RhVjuf5IwuzN58JDfXf0f
-	 0KSO3c6ibtYyV1zBt0Z7b1lfdoCwctfI9Fgo93JF5piGO60QsbRJDtYG8vclzdlnIRO15
-	 ufVMsHbtCNd99VcufDo9HFAwlhnMbe7bh+hVGtNafFkuLu5isl/69UhvAYNR9cmoLDEE6
-	 214Yd4JCxRhDYZXdvXXT5kE3si5RE791xz3OnI4ezCdMOIeHqgWuyiDZ3E2XLtey7/Q==
+	t=1796385154;
+	b=FqVle8VZd7JvTYAuvtALSz3r8BCtkQV5h7l8Jl27JIKEfWh4YQvfDgDxl6Z4sLpLQdMa
+	 J/w6OkWvQcq1JZO5+LQlAY+PSdb8w+UFQtoDBZUtWIzK2SQi2ee4KkXr52BtitIx04eut
+	 WveZ+Ad1hKTfzlaw0QOY6zGmGMWTm2TXoa70ws3k/1q5xviOd573ObSNRMPTZ2Y3/EEsm
+	 s5do9WC6dy1DkOGK9OFbfCAof8JirIADBTqImYs0CqyIp7KQs0FrihOfU88ARDlCxR6W2
+	 DO0WUgoe1vJKYq+K7S3079s8RHG6NiOCmVB+qiQEF5YkbhnR3Pv+3i9CT2vbEMrLF5w==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796383582;
-	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:Received:
-	 Received-SPF:Message-ID:Date:MIME-Version:User-Agent:From:
-	 Content-Language:Subject:To:Cc:Content-Type:Content-Transfer-Encoding:
-	 X-PPP-Message-ID:X-Rspamd-Server:X-Rspamd-Queue-Id:X-NC-CID;
-	bh=vP8MZAQfuYsh7SJq5Eo4m9OoyoeZLD7X7KbM0Go6wt0=;
-	b=0gKWLSkisTABAHh85tDB4SXVW3YJyMCmcRe3iahdk7F4QC3Ecboo6NGvhnYE7nirvCGt
-	 l5ovhWfyhuL2vCWHqAc+OJiYpHrxLwzg8nCtAVQqSq2/g8Ich+kyUgx7VLM3sJCbFR/40
-	 t7UA8DnE3AsXJ90wxo22VaxJOWSvelLK9eXhlVEdPojUqilsKpMEVdmaMjBszVbuIdKT4
-	 SmOG8JgnKsuncBIzggTWemVNF+9IPjZD0INpF4/20rrjGydJeX4Fkzc2aoCKjct9Kse09
-	 61dtGG0szDtTtnyR6I0eLVvC5I6rXoth7dmQSNH43dWX7mjRUwyLhuQTJqPp9VdGRlQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796385154;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 Date:From:To:Cc:Subject:Message-ID:Mail-Followup-To:References:
+	 MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
+	bh=XT+S9RZu3tdlrGSYCWEmwzH7qOK6+jhCR5llBoTjsTg=;
+	b=N6grw8YCuSLiM7KuUCCjErMVRzG94p6D1oV8gETJG3kqofgOSukkY0PTtT+Jg2shzc2x
+	 63F5BipmJpS7+j6MazDoUEythmUjnkoZ+Kcrr8S9SmxmQcdJy0IfSsLGKi+dMzC4iU4AX
+	 iCLVzCaUzJURAI0+wZFJKAt3X34UsDxMhzssLxxGqNDwb2EWTAZAs3J1eh9d8J5pGDKur
+	 9deJOoqa6D90k2yct2ZZPAorujbCkcm4h7rySTKfkbhQFTOW4KFB/whz6tR+ExG4NffiX
+	 LHZ3PNTEdxzFhj680i8wPyG32Dn3+GlSxW+gfrFnsaBBwHqFu801lFoyyxr0SN0VSTg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=leemhuis.info;
-	spf=pass smtp.mailfrom=leemhuis.info;
-	dkim=pass header.d=leemhuis.info header.i=@leemhuis.info header.a=rsa-sha256 header.s=key2 header.b=AlxAun3Q;
-	arc=none smtp.remote-ip=188.68.63.162
-Received: from relay.yourmailgateway.de (relay.yourmailgateway.de [188.68.63.162])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=axduIasn;
+	arc=none smtp.remote-ip=209.85.221.42
+Received: from mail-wr1-f42.google.com (mail-wr1-f42.google.com [209.85.221.42])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 93BA3606A32D;
-	Fri,  4 Dec 2026 11:26:21 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 93BA3606A32D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=leemhuis.info
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=leemhuis.info
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8C69D606A335
+	for <regressions@lists.linux.dev>; Fri,  4 Dec 2026 11:52:34 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 8C69D606A335
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=leemhuis.info header.i=@leemhuis.info header.a=rsa-sha256 header.s=key2 header.b=AlxAun3Q
-Received: from mors-relay-8201.netcup.net (localhost [127.0.0.1])
-	by mors-relay-8201.netcup.net (Postfix) with ESMTPS id 4jgq0k3BbSz47WT;
-	Fri,  4 Dec 2026 12:25:10 +0100 (CET)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=leemhuis.info;
-	s=key2; t=1796383510;
-	bh=vP8MZAQfuYsh7SJq5Eo4m9OoyoeZLD7X7KbM0Go6wt0=;
-	h=Date:From:Subject:To:Cc:From;
-	b=AlxAun3Qdir++3BumHcA/dve4XuEcHu8DcIgXpJf/NNmBzqIwv4HoBaZwbviM/6Z8
-	 dr/A0+mAwZYKF1cm8Fv/Age3noKbK82wuDmuR5DgCImBssZR1yytRk8QGU62x6R6nj
-	 zeRVJJ0FiL+Df32lw235bREWUrGnLVakk3nsC6pdTttTFp/DImUnlQeKw3tFFT3iuM
-	 lu2F1CPEaWyGRG7yRnNQ7dGlAehJAfJANPdzFgIF+Rqh4xfX3oZ70hFmvt6yla840l
-	 8erkt6lW/ax13XL0dpA2OCBFyvlFizjpobvSoKsrlTzBqUiFMDOsWKth4L2LHXr5gc
-	 4vUOj2qs0hvgw==
-Received: from policy02-mors.netcup.net (unknown [46.38.225.35])
-	by mors-relay-8201.netcup.net (Postfix) with ESMTPS id 4jgq0k2JLlz44Bp;
-	Fri,  4 Dec 2026 12:25:10 +0100 (CET)
-Received: from mxe9fb.netcup.net (unknown [10.243.12.53])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange ECDHE (P-256) server-signature RSA-PSS (2048 bits) server-digest SHA256)
-	(No client certificate requested)
-	by policy02-mors.netcup.net (Postfix) with ESMTPS id 4jgq0j2dGYz8sZd;
-	Fri,  4 Dec 2026 12:25:09 +0100 (CET)
-Received: from [IPV6:2a02:8108:8984:1d00:a0cf:1912:4be:477f] (unknown [IPv6:2a02:8108:8984:1d00:a0cf:1912:4be:477f])
-	by mxe9fb.netcup.net (Postfix) with ESMTPSA id 2C35D5FBAF;
-	Fri,  4 Dec 2026 12:24:29 +0100 (CET)
-Authentication-Results: mxe9fb;
-        spf=pass (sender IP is 2a02:8108:8984:1d00:a0cf:1912:4be:477f) smtp.mailfrom=regressions@leemhuis.info smtp.helo=[IPV6:2a02:8108:8984:1d00:a0cf:1912:4be:477f]
-Received-SPF: pass (mxe9fb: connection is authenticated)
-Message-ID: <43983966-5807-4267-a81d-02e9fea2d7fc@leemhuis.info>
-Date: Fri, 4 Dec 2026 12:24:26 +0100
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=axduIasn
+Received: by mail-wr1-f42.google.com with SMTP id ffacd0b85a97d-490c3ae81d3so508622f8f.2
+        for <regressions@lists.linux.dev>; Fri, 04 Dec 2026 03:52:34 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1796385153; x=1796989953; darn=lists.linux.dev;
+        h=in-reply-to:content-disposition:content-type:mime-version
+         :references:mail-followup-to:message-id:subject:cc:to:from:date:from
+         :to:cc:subject:date:message-id:reply-to:content-type;
+        bh=XT+S9RZu3tdlrGSYCWEmwzH7qOK6+jhCR5llBoTjsTg=;
+        b=axduIasnPb40ICsqT2Tj0aas4OiHwjh+pTIs9Geh92S71bknZkdXm/T5bPK1GF/IoQ
+         +ZFE1tN8/h68lZ7gCxv1pBo9mmOXC4sPikd8Jdoo8F/oedMLEhnrQmws3YURvDN0oSTP
+         ycOyyLwWbLyZeV3DLIyH+227c40BnvDTXeb4EhsW0RaOG4aYMsrT8b+Y4dijxrig7VAk
+         UU/TPEfW/qSGHcetDPHznc9aI1yfRdKEeTXVJCTQti7hgYiP35ObqDqGZdFhg24v4xIu
+         Ez+XbaIoLZEt17QzjLtUmByat002v0i5AW452RxhmqfNQRNCkoD3910yWxf6P9NE7+pd
+         paow==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796385153; x=1796989953;
+        h=in-reply-to:content-disposition:content-type:mime-version
+         :references:mail-followup-to:message-id:subject:cc:to:from:date
+         :x-gm-gg:x-gm-message-state:from:to:cc:subject:date:message-id
+         :reply-to:content-type;
+        bh=XT+S9RZu3tdlrGSYCWEmwzH7qOK6+jhCR5llBoTjsTg=;
+        b=WD8htvshc0gDAQCClQFKGAatZ4+SwYPicEM4cq+b1atcfE9lioQ/gexOn9Jm77hakR
+         4fHBqxiuDqYgmFaoJOweiqMiSz3T68MHoOpc3U2c849ln3Eup/uroCbJWIdgtFW1F4+q
+         koVMo5kJbHSwh8QLPJUaJxVClbhoXp7adKBUHxISpBPX6CqtNCPoOeIVf+oh/2+dYZaG
+         twqjJUvBpWPGDQ9/u/WtaHjvcHNis/j8yb+tc4CB9MqJwRO6yUg/8HKo/Q9t0+09oIg0
+         +xJjBa9M6rKT0Bi07VjOZz34E2F6hl2c50PEFueYVTbKNcSxcxLU2bOqQMV9hYgJ+TYo
+         TvDw==
+X-Forwarded-Encrypted: i=1; AL+hErGKJaHE044TasRtHcfLlBJ6hJ2hdkMrFl3yC+b/h+BSDSj0N3bJUbt/Lta55zplOvPMJWaI8iqkidjKnw==@lists.linux.dev
+X-Gm-Message-State: APuU4Z+vYD90osTTSXtnx8v9S6Jd5FJuUq5juUiDwwXS1HHYoJDKZZrj
+	eqUZjlW/3qvg4WKtf5jt8CAit11yqgTb7FstZqKTL3eAZdmdBdyfajzU
+X-Gm-Gg: AZFdTZdMoi4bKs2aXFJppLfPsco4lu67LAYePNRtSC8hipD9LgwlltgkumYfp2pnTtW
+	xL0bHhMewGdSn8S3hlr2sNKmOssAMKTiITa7OXYIrOnmGUHA1lihl10Xp6a2lsN3KcKagaG7LdP
+	8zDt/ifmjRurAACN6jGV50jIk5iLoWm0vd+IwwCR/69ATo15rIO3q7+OpD2XVC2vtVcU4bQqnSs
+	6RNx2la3PsE5FcNmL7SoBTdFHTtGm1w7G7OVdcC5IDnDzPLw0iSpuVmdqIOETCpNXnIrBLuCgTb
+	YKZMDY2kkriasixytJd0nD8fGnb9MzRU2EHqbHGSaNRdCb0w4TSHcDeoBcoHVLTqbPPUS9zGCwT
+	lFykZ9bu138+GyGSBjS8bR/AK9vLlLrFZ31+04RVKeLF43xetpyxmrk+lNsZGxYWAGzM7WK0hLa
+	IGvSx1AA259uRx8Gn/440CY0M36xFDhawoI58DtHsRa3Xa2kd+PAOt4zr/fhwGrFPMvA6YZhvX3
+	ONSsR4ykt5PMweoSGgqvBB2gGynWn2uLiwtNjT/XCo+noN9meQ/qZrEWP+xe7zQ24Gu9W9q7Uon
+	2YBFpT7/LOoi5F/x9Zu5qtvSZPj2nog=
+X-Received: by 2002:a5d:5d07:0:b0:4a5:26ff:13d0 with SMTP id ffacd0b85a97d-4d1e8611e0emr3657558f8f.14.1796385152807;
+        Fri, 04 Dec 2026 03:52:32 -0800 (PST)
+Received: from localhost ([94.53.77.213])
+        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4d172e41e06sm5017737f8f.24.2026.12.04.03.52.31
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Fri, 04 Dec 2026 03:52:32 -0800 (PST)
+Date: Fri, 4 Dec 2026 13:57:38 +0200
+From: Catalin Iacob <iacobcatalin@gmail.com>
+To: Lachlan Hodges <lachlan.hodges@morsemicro.com>
+Cc: Ping-Ke Shih <pkshih@realtek.com>, 
+	"Berg, Benjamin" <benjamin.berg@intel.com>, "johannes@sipsolutions.net" <johannes@sipsolutions.net>, 
+	"linux-wireless@vger.kernel.org" <linux-wireless@vger.kernel.org>, "regressions@lists.linux.dev" <regressions@lists.linux.dev>
+Subject: Re: [PATCH REGRESSION] wifi: mac80211: also accept RX frames
+ reported on channel center frequency
+Message-ID: <axKoZWGo4WU7Nfw2@toolbx>
+Mail-Followup-To: Lachlan Hodges <lachlan.hodges@morsemicro.com>, 
+	Ping-Ke Shih <pkshih@realtek.com>, "Berg, Benjamin" <benjamin.berg@intel.com>, 
+	"johannes@sipsolutions.net" <johannes@sipsolutions.net>, 
+	"linux-wireless@vger.kernel.org" <linux-wireless@vger.kernel.org>, "regressions@lists.linux.dev" <regressions@lists.linux.dev>
+References: <20261203-wifi-breakage-7-4-rc1-v1-1-c11ca35ceb89@gmail.com>
+ <20fe63dbc68274d02d05c229989f0aa6a2c72b34.camel@intel.com>
+ <axHSkgKqLqbhSANJ@toolbx>
+ <3c4332c6cffd404e8547f0b7153a2b93@realtek.com>
+ <cthpnf7eytq6mqn74cp3mbokjh3a2mekkgjit6dpxijjx2ffsh@uj575wpaiwns>
 X-Mailing-List: regressions@lists.linux.dev
 List-Id: <regressions.lists.linux.dev>
 List-Post: <mailto:regressions@lists.linux.dev>
@@ -73,44 +106,26 @@ List-Unsubscribe: <mailto:regressions+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:regressions+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-From: Thorsten Leemhuis <regressions@leemhuis.info>
-Content-Language: de-DE, en-US
-Subject: [regression] WOF compressed files broken in ntfs3 since 7.0-rc1;
- fixes exists, but are ignored
-To: Konstantin Komarov <almaz.alexandrovich@paragon-software.com>,
- Linus Torvalds <torvalds@linux-foundation.org>
-Cc: ntfs3@lists.linux.dev, linux-kernel@vger.kernel.org,
- Marcin Mennemann <marcin@mennemann.net>,
- Linux-fsdevel <linux-fsdevel@vger.kernel.org>,
- Linux kernel regressions list <regressions@lists.linux.dev>,
- Christian Brauner <brauner@kernel.org>, Senjin <senjin@hatchling.org>
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 7bit
-X-PPP-Message-ID: <179638346964.1296748.9907760202132058737@mxe9fb.netcup.net>
-X-Rspamd-Server: rspamd-worker-8404
-X-Rspamd-Queue-Id: 2C35D5FBAF
-X-NC-CID: 887GUvVTrKLOSeqttzcns/YSmgFwGNd5xYwE0Z9tvqFeYKEKC3E=
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <cthpnf7eytq6mqn74cp3mbokjh3a2mekkgjit6dpxijjx2ffsh@uj575wpaiwns>
 
-Hi Linus!
+On Fri, Dec 04, 2026 at 03:08:31PM +1100, Lachlan Hodges wrote:
+> FWIW if you are going to make this change, please use the KHz helpers
+> to ensure freq_offset is accounted for (ieee80211_channel_to_khz
+> and ieee80211_rx_status_to_khz) such as in [1] (that patch is only
+> in -next so it will probably conflict)
+> 
+> lachlan
+> 
+> [1] https://lore.kernel.org/linux-wireless/20261028044118.1422069-2-lachlan.hodges@morsemicro.com/
 
-SEEK_DATA/SEEK_HOLE is apparently broken in ntfs3 for WOF compressed and
-dedup files since c6132696772839 ("fs/ntfs3: implement llseek
-SEEK_DATA/SEEK_HOLE by scanning data runs") [v7.0-rc1]. Marcin Mennemann
-and Senjin (both CCed) both reported this in October and provided fixes:
-https://lore.kernel.org/all/20261005223318.19303-1-marcin@mennemann.net/
-https://lore.kernel.org/ntfs3/6adc95fc26efdd1658b01fc5@mailersend.net/
+I see thanks. I have a new version locally incorporating those helpers,
+just tested it and it still works. I'm not posting it yet to not spam
+with patches while there's an ongoing discussion of whether to change
+the driver or relax the check.
 
-Neither afaics got a reply from the maintainer Konstantin Komarov -- who
-should have seen it, as Konstantin added a bunch of changes to next
-during November. A prodding from Marcin didn't help either:
-https://lore.kernel.org/ntfs3/20261122144302.32486-1-marcin@mennemann.net/
-
-It's been broken a few months now, so it's not totally urgent; but OTOH
-it's not an ancient regression, and users tend to be somewhat upset when
-a file they expect to find data in is shown as empty. So I thought I'd
-at least tell you about this, maybe some prodding from your side might
-help -- or maybe you (or Christian, who's CCed) might know somebody who
-can evaluate if those changes are safe to merge.
-
-Ciao, Thorsten
+A question Lachlan: your patch in wireless-next does not change
+ieee80211_link_from_freq() which still has:
+if (freq == conf->def.chan->center_freq)
+without the helpers. Is that intentional or an oversight?
