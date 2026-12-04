@@ -1,88 +1,99 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.214.182
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796374698;
-	b=sdSj1RKBjPneT3Ijz7RC2ZKLARR1NpXD1LLFXwvFxQpNSeAQknUex05U7uOi9zxpfapN
-	 OUDMnl+4vAQAkkTgAZ9RmLimY/DNwcNNZZWMwQ2lrC5LziZIFV0DIUQjS8czc5BXCcohJ
-	 JVT9rbHYhN1ayvX7XpDOJDSqmbRZ0un3/fRB52bfy1LNY8wjuEwM/MKpk+csG0FZ9GU1f
-	 tnJNaOrVc/mVumCTjMxNUc6UvSnsqGkH9RLU1dw3ylE8w/6E5kV6sSarcipCjwLNPPLho
-	 DQhp826wc63sSX40y20tO3lrGERnM0MKAncysoaME/Ajid2qvkWm3SfA04lpc+A8tvg==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796374698;
+Authentication-Results: smtp.subspace.kernel.org; arc=fail smtp.remote-ip=209.85.208.44
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=fail;
+	t=1796375760;
+	b=EMkwDIIfg+RG4uVOU9UN7t130Zot+GvEcvd+ADWFrZ0QAL5T5K8W5Pwvi/ALaNuzypa4
+	 +Fis8KrrUAODgy8H+t0ywCVegV0sKokhHD5wa4YLJledbit+dHfx904U2MREwSTwx21iB
+	 IDxT0XpgaLtPNoOD/SgB/EoaIooC86NvYGmivRvrxtxYYzvkC91FvUyvRIbSYl6o1P8jR
+	 DBF38hpAttXrlurdFIE6F3iKmBqoobv9CTnCqtQfAr/gCAOfA6ttY+reCoM5FF+ZC6G/H
+	 fHafJak6Lhg2utjve2Cg4WEFVob6aXrRCPuAyNfytuAG2s3AoMo2f/5+eqmR7+26Unw==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796375760;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 Message-ID:Date:MIME-Version:User-Agent:Subject:To:Cc:References:
-	 Content-Language:From:In-Reply-To:Content-Type:
-	 Content-Transfer-Encoding;
-	bh=LCe1L1faUZxFKtpK0iTqnW1/UEOLppZNMA7j0aWiyzQ=;
-	b=DlBJWBnISi6Y+hS9Rq91UzJczUIzP1jTtiBUfqdvcpNzov+Mx1/IsfS40GlgWDS0nm/0
-	 30s7EgDufzF9sqRL3vjkccPciCHFg9kPnXz33UqWFv60qsRPsCE1UCRxI/C8FVI7BQZs7
-	 8viPfcXJby54sJ1JxVG04kUrLevONBFpsq0+unpPLy+VX1atLnrg/nvqDFFujhItWO+ZY
-	 e712X2X4wl6a4sR/mrUYkwZ+ovOKJfCGEAfqqgEVk6IKaYo5Y9AwIEUj/4hB3sUoFABdU
-	 CxThKBvxOPCWbpQopCR/zPZMqY6aKEwtbBKl7MpEWZc8QhAOYlRV2WOl9hhFzY+q63A==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=RPXd9jP7;
-	arc=none smtp.remote-ip=209.85.214.182
-Received: from mail-pl1-f182.google.com (mail-pl1-f182.google.com [209.85.214.182])
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
+	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
+	 Message-ID:Subject:To:Cc:Content-Type;
+	bh=xiBwjJSTDFT+M0o4cBUgywMcXH0Ji0bX10Z7OVlyZM0=;
+	b=TPZCqosr1JhzQlfgA/Sbk3Sh/zFqJvuSoQdfDRZ4sfWhTF3UOlR6PjAC94DZjm75qJPO
+	 QX49LA0hTyX4x8UuhHW8kW9YjZkK4+zBtYCl3tH2k2YjG11TuCuXE7zA2z1LJCSi5u3gD
+	 mH/6oQ1KdRh7Dap5xfX7mzbVjAf+yqqkrBKkxsztE1pRgWtcNwzaJHqSebYJafDAqopcK
+	 VZeQw8cwuexDZ2ujF/aJJmeqnLivwYSGDZRhqFzWJSnLDWDU17Gq8/tv2tYzB6j8YXeyu
+	 aQQnq4n3IVbGBygDFPaCmqGsjGyPpP1wZUjEMTWkVxGeyVQiBd3d7G2tCoTdZt+w1zw==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=linaro.org;
+	spf=pass smtp.mailfrom=linaro.org;
+	dkim=pass header.d=linaro.org header.i=@linaro.org header.a=rsa-sha256 header.s=google header.b=GUMbC41f;
+	arc=fail smtp.remote-ip=209.85.208.44
+Received: from mail-ed1-f44.google.com (mail-ed1-f44.google.com [209.85.208.44])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 87A43606A32D
-	for <regressions@lists.linux.dev>; Fri,  4 Dec 2026 08:58:18 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 87A43606A32D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0FE68606A32C
+	for <regressions@lists.linux.dev>; Fri,  4 Dec 2026 09:15:59 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 0FE68606A32C
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linaro.org
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linaro.org
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=RPXd9jP7
-Received: by mail-pl1-f182.google.com with SMTP id d9443c01a7336-2f048476ab9so6209365ad.0
-        for <regressions@lists.linux.dev>; Fri, 04 Dec 2026 00:58:18 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=linaro.org header.i=@linaro.org header.a=rsa-sha256 header.s=google header.b=GUMbC41f
+Received: by mail-ed1-f44.google.com with SMTP id 4fb4d7f45d1cf-6b8a2518f7cso731220a12.2
+        for <regressions@lists.linux.dev>; Fri, 04 Dec 2026 01:15:59 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1796375758; cv=none;
+        d=google.com; s=arc-20260327;
+        b=TM3ErNg+QsZskPoonNoaJj/NFL2uP7/VT4RQqbfXy0vgelkGpZHTA2ZmS4hTJlL4lN
+         +HwJe0BlT8JCSncqy9rrpV3zsMcaPf6Msxt2wv1GIO1HdgXSCRp4V2ZDixitwkdt60Fd
+         YOnyt35nNaUfKMxQbZNmFc2FXtUhPdDGyqIHMcUIGpG+l6Mq/02B4qE3f3ek/HoMsHzo
+         DG95B/0a9D2M/Rfam9Rg0Hx8+ETfMH6QlVUgc1Zy3if6FQM0HfUP1JvvhNVWrwIp+thK
+         zkuJkNvR/7vW/zseFcvqOA7xXU9vknElwA9e1vLXfHTpN/FjTG5cb9qbz40bkZAvcbyO
+         qF3g==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
+        h=cc:to:subject:message-id:date:from:in-reply-to:references
+         :mime-version:dkim-signature;
+        bh=xiBwjJSTDFT+M0o4cBUgywMcXH0Ji0bX10Z7OVlyZM0=;
+        fh=gI8SEA4VzI8/8odXqVvmccjaEqtQuhlEb7uOw+rv2Fg=;
+        b=HpchZFu1nwGboQ+vsVBCn9CB9uG4lyHfbRebxw4YSdTqgKmT2tdpq/abKnl2fBDU4f
+         9RGGq6kiD+ZubsmDgZrb0hcTR4IZcF1MPu9QrAZiw4Tz9hAtK1eK0zrk5SkjyEoGwLOg
+         dxq1xibAZ8IsZ9CQokP7PpT2l64oHmbHVt7tdBD/oPr+HXkGfjt8ve35kjtlKVncdC04
+         Xw3h4sxsTRjhTDiGKTEycVgpI6kBodHnMR1Ea0xCGo/WCSKTblG3sid6W4CMEX2vnP0u
+         WmuNB0t4toOnghiFlHDL8rAPeFt1NLY2/BhEraqMY4q3IrPjnBwHstKVYSmDuYrWP3zz
+         /Evg==;
+        darn=lists.linux.dev
+ARC-Authentication-Results: i=1; mx.google.com; arc=none
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796374698; x=1796979498; darn=lists.linux.dev;
-        h=content-transfer-encoding:content-type:in-reply-to:from
-         :content-language:references:cc:to:subject:user-agent:mime-version
-         :date:message-id:from:to:cc:subject:date:message-id:reply-to
+        d=linaro.org; s=google; t=1796375758; x=1796980558; darn=lists.linux.dev;
+        h=content-type:cc:to:subject:message-id:date:from:in-reply-to
+         :references:mime-version:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=LCe1L1faUZxFKtpK0iTqnW1/UEOLppZNMA7j0aWiyzQ=;
-        b=RPXd9jP7Ck813XdTns0G5rV/H4Pd74kCYdjaxX0laxgGUsMdt7drHBogZsMJWb5rtg
-         3r9YU3fVAG9bzjfrgtVGELzWBobYULh6jRFN59msz7PQtp4uu/iWclW3JH8uN1lKXroX
-         FPh1UHplVFz+sGihL3ddYFTKjQ8Ir18uWQ7jb23B5NQsWEt5N/QyooVMAxpkJLMJqWqS
-         1hbFOYU9ctyNzdBIzq64zsHBTXAlLFOAdBGjiJ6OdfrTxg1vW8mmS9+23xMr6k+DwcMX
-         A5rwwRJ/NjnArNihMB8ERa6YDjRn6Y4ZoiaS/A2RBEuoFTtimMs+zeHih9o7G4VkIOuD
-         IKfQ==
+        bh=xiBwjJSTDFT+M0o4cBUgywMcXH0Ji0bX10Z7OVlyZM0=;
+        b=GUMbC41fsKNYgI0fxnIb8U1Wk4fzN8LL9FdJh0mv/ZqaWJNdCTFxc3BBZzUESHKtci
+         tZSr8WA1m1sDfC9ttxZGp8M+aitbAmtJIx/FjjFDHgLmKm/E39dxPoZIU3v9ITc12ugg
+         KdLW8mrPzYqKcg+sUd2qKuVLsDHjoBwtBm4GHFFjELXhW6XKoLBU6sBF4+5hn1gOonkp
+         EVBMqejlFQ7YFEEHF26IdgVffW7jMxQj9LUX58+3u2t6lHLuq9CKh9Nz6o0bixnJ9fug
+         vqcFQOiCAYMLNyWtaF4YY7N6VGnFT3oyyEQgJKmktIce7ld8EKBMs1texQxbNgZ2Mxe0
+         jdiA==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796374698; x=1796979498;
-        h=content-transfer-encoding:content-type:in-reply-to:from
-         :content-language:references:cc:to:subject:user-agent:mime-version
-         :date:message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=LCe1L1faUZxFKtpK0iTqnW1/UEOLppZNMA7j0aWiyzQ=;
-        b=XsWoYzLBmmSUaEfuVxsrbm0W3hiu6uBXvofZSOYbDzANhYiJ0RpEk6lp9QiaXPwgsn
-         GP8wLlLZ3SoUomm1y3EGFme9RRsQ2gy19KC0tM6uMEDxLMVb6pD3MqH4CsKPiLVvYcn1
-         o9IKlSzF+WBscUrmjhql3wc2YVA6x8NJERVMcXfNn1FGWQo7CkheYFAhC3+gTJyKUG2W
-         PwhGsobkJpte2cuny5q/tw/4mUxThOsb4KbaUFQMFNoCy9LuQu9k0bGwvpJoiB+ZKd/q
-         6akTgbm7pcMWaFOFfwFfniXR/56Oya8zvmYJ91+IIFk3ZNuYstdpMj+Cas2vtDp/lAMW
-         fsgQ==
-X-Forwarded-Encrypted: i=1; AL+hErGZAuYJePxycQudz+JAQ+r9dL5XzzM9HCh88rG/P0fakOUhnH5LXWfruuemGf7nuDd4iXfne1wBfEqNoQ==@lists.linux.dev
-X-Gm-Message-State: APuU4Z9Wbrgu+nKfhIQGn0KkgUwBX5h6tfCHopsimD0KiMyg6z4TwmaP
-	9Ub2KZQ5w4/SeC/0VYO1P4g12GChtadsnyBqHveS7wIj3w6y1f2tdNY=
-X-Gm-Gg: AZFdTZdBnMl95GUsALuN5qbKR56jEj4Kizq9GwIfehLtuQGnqjA8HT0FVX8IiQdepKN
-	hzDmEMInWp4IZ5KmNQinT5ngzyekVG+52IXF/7IRl19DQM0xHQxQIZZIpZ6/obYoj4jVM24/Eci
-	B80UclSnTaUJ5QdkoBEGPj+hIkk/PeGhTkDjek1/3xdu7yJcchgn83LDu7EMLCghRZRtQb32230
-	GVr02rTIBUbd6AcF8oP5b8cUJhAG5VFzLEVL7VLpv4rCI8Ny2L/98RWy94G3vOmzbEuYOLENGy7
-	O9t9Mic8sC1qmUqARGv+n4ryQE/A2TJlzuIl9E5fnXSCOybSRctBaE11RM4G9wjawevy8HiHZhL
-	VcJe6a1McYcV69rb3tEGUViqhGlmvTmXnvSweyb9CCJeGs51l4E7KKUb9MuwI5z8kv+HDM0Wn/C
-	TXik3bZpzes0UBwFMbYViKKN7xE4y3tioFtVFKytXwTgV0LrOsM1r5JvCCYPDLqbOoK2/gwFzix
-	cocyKROEgUkKh8LzghL8eGVs+vvKhlPfDiUV447I0LN4Ug5kfIVxW3MJ1K5ALzXyR3xksbJ6UEk
-	/d21QsQJyA+e548IFmz2dlr56L7pqaFAhxANY1HRmnvaLes1c9QvUGszayjU5w==
-X-Received: by 2002:a17:90b:4c4d:b0:3a8:59d3:5317 with SMTP id 98e67ed59e1d1-3b5e067af58mr1074367a91.32.1796374697712;
-        Fri, 04 Dec 2026 00:58:17 -0800 (PST)
-Received: from [10.1.1.198] ([71.212.222.246])
-        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3b5c7d10d11sm8426300a91.6.2026.12.04.00.58.16
-        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
-        Fri, 04 Dec 2026 00:58:16 -0800 (PST)
-Message-ID: <564c699b-394e-4111-b603-004be2e415e9@gmail.com>
-Date: Fri, 4 Dec 2026 00:58:15 -0800
+        d=1e100.net; s=20260707; t=1796375758; x=1796980558;
+        h=content-type:cc:to:subject:message-id:date:from:in-reply-to
+         :references:mime-version:x-gm-gg:x-gm-message-state:from:to:cc
+         :subject:date:message-id:reply-to:content-type;
+        bh=xiBwjJSTDFT+M0o4cBUgywMcXH0Ji0bX10Z7OVlyZM0=;
+        b=LJ20RGYQs9LH3yUPzoSP09Js4z92DwRddCPe/RBToPHSUKNr4kiXmsqBVwgIR8djGZ
+         C9BKTD1drBAONbigIu9+9mBfqzh10ZCkMLCw7KDEUH8rAz+TlGbuy0YVQyG8t0MZdODU
+         fQ6FTarsfUgR5zoD8yW5RO/rhHZAXF/YYT8xUus9fXno0Yn0uC7mQDGQqTej2D02aWmV
+         U/TW/gCSlGeflF6FbPvZ9fU352kjk487x8K1LWFU/n1yGLluh7Ky33zXZr7vz8tbZdaH
+         D4855Tp8nNrhTtzu644grW8YJtK9kMNUHiKlI0aja5pJ86XuRhFTbEL4OCX2V2OMzCjx
+         cH+w==
+X-Forwarded-Encrypted: i=1; AL+hErEjwH2A0AC9LBt4FFK8Fv9no7W2gpTU4V7wrwbrlkER6hWTebZtNXLvr3JXeNYLH0AujWxxRaYgAebGdA==@lists.linux.dev
+X-Gm-Message-State: APuU4Z8giHDvfFkRX7b+TvDbF39Hp99uJ6J7T9z3eq6COnrOwZitCDdd
+	RmqY2rRPFRcz1GzlOt+Q/uS6ci73alKjDNPCtfGDZyR5AGhc5Qnv4wYHmpHt+cJlnEkGSsLVLDJ
+	SCoEqPm1dJxCx8zS+TXpRigRd2hwhxBV3qDHVgWEssg==
+X-Gm-Gg: AZFdTZeWtvbR7GFrtSg3nZ88G45znW1AbvFPK93Q3Vkm5QKh0X5+xtZyZTuugSzLyme
+	vAKjL/F+we+0fzunZ7y/5TvbLjvi21JaBohiwPHn2WxoYpcYrXU5D6OdKi1RCfN+L1re5VAWEss
+	P+U/lk7c09yUfRfa8i9WTWxPzMhDIWWYfqyCECeBh4n9r5K+WnZLv60prGxcEw6YWbymm4I02tB
+	QblTkDSJhXfmt9dvXyrk5K0668z71XRvlRklYASMjzbHPal85LsB+wCLS6X+LS7oEmOE4H/Laar
+	Vh22qhf/6ASAzPxdiH0CLoBU3limSIAprdt/8vWBEx3rVQB3EIlWEiIyXleNmRofWHt2OoO3cOo
+	Md0rIMYwo/utuy/xKzUgHmiJkx7VYt/ytmXxgZKD37WV+TaeeJXST+i5Yc+fEpWOu7f1WbQ==
+X-Received: by 2002:a05:6402:e9b:b0:6ba:c8f5:180d with SMTP id
+ 4fb4d7f45d1cf-6bcc0c4eb6emr870965a12.19.1796375758312; Fri, 04 Dec 2026
+ 01:15:58 -0800 (PST)
 X-Mailing-List: regressions@lists.linux.dev
 List-Id: <regressions.lists.linux.dev>
 List-Post: <mailto:regressions@lists.linux.dev>
@@ -92,68 +103,169 @@ List-Unsubscribe: <mailto:regressions+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:regressions+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH] drm/msm/dp: skip the link teardown after a failed enable
-To: Liviu Nicoara <lnicoara@thinkoid.org>,
- Thorsten Leemhuis <regressions@leemhuis.info>,
- Simona Vetter <simona@ffwll.ch>, David Airlie <airlied@gmail.com>
-Cc: Abhinav Kumar <abhinav.kumar@linux.dev>,
- Dmitry Baryshkov <dmitry.baryshkov@oss.qualcomm.com>,
- robin.clark@oss.qualcomm.com, Yongxing Mou <yongxing.mou@oss.qualcomm.com>,
- Jessica Zhang <jesszhan0024@gmail.com>, Sean Paul <sean@poorly.run>,
- Marijn Suijten <marijn.suijten@somainline.org>,
- Dmitry Baryshkov <lumag@kernel.org>, Xilin Wu <sophon@radxa.com>,
- Gianfranco Mariotti <gianfranco.mariotti94@gmail.com>,
- linux-arm-msm@vger.kernel.org, dri-devel@lists.freedesktop.org,
- freedreno@lists.freedesktop.org, linux-kernel@vger.kernel.org,
- regressions@lists.linux.dev
-References: <dadc3866-dbad-4990-accf-c662a5bcf529@leemhuis.info>
- <20261202131230.26167-1-lnicoara@thinkoid.org>
-Content-Language: en-US
-From: Burke Cates <burke.cates@gmail.com>
-In-Reply-To: <20261202131230.26167-1-lnicoara@thinkoid.org>
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 7bit
+References: <CAMgFczAf+kRMSxM3BLzFMquuhGhqxRbjWDP9DKiuNQaJrt0T2g@mail.gmail.com>
+In-Reply-To: <CAMgFczAf+kRMSxM3BLzFMquuhGhqxRbjWDP9DKiuNQaJrt0T2g@mail.gmail.com>
+From: Vincent Guittot <vincent.guittot@linaro.org>
+Date: Fri, 4 Dec 2026 10:15:46 +0100
+X-Gm-Features: Aa3M54r5-XR_S58lvKh0eoxokBskipCsz6pz1P3uXwFz7QTOYAvHgXzsG0-_Qo0
+Message-ID: <CAKfTPtB+n6vuozMZYV+fBTgFDvP4z0K0o99GfKvzWoyj+jbZYQ@mail.gmail.com>
+Subject: Re: [REGRESSION] sched: 333238da9a19 makes 1-CPU TCP loopback
+ ping-pong ~25% slower (lost wakeup preemption)
+To: Jiri Vozar <jvozar@redhat.com>
+Cc: Peter Zijlstra <peterz@infradead.org>, Ingo Molnar <mingo@redhat.com>, 
+	Juri Lelli <juri.lelli@redhat.com>, Dietmar Eggemann <dietmar.eggemann@arm.com>, 
+	K Prateek Nayak <kprateek.nayak@amd.com>, linux-kernel@vger.kernel.org, 
+	regressions@lists.linux.dev
+Content-Type: text/plain; charset="UTF-8"
 
-On Wed, 2 Dec 2026 08:12:30 -0500, Liviu Nicoara wrote:
-> When the external DP attach fails to enable ctrl_link (-16) during
-> .atomic_enable() and the connector is then turned off, the unguarded
-> msm_dp_ctrl_off_link() in msm_dp_display_unprepare() takes an EL1
-> synchronous external abort and the machine resets seconds later:
+On Fri, 4 Dec 2026 at 00:26, Jiri Vozar <jvozar@redhat.com> wrote:
+>
+> Hi Vincent, Peter,
+>
+> Commit 333238da9a19 ("sched: Update time before requeueing delayed
+> entities") makes TCP loopback ping-pong between two tasks that share a
+> CPU about 20-25% slower. Our performance CI found it in two places:
+> Fedora ELN 7.2-rc6 -> 7.3-rc5, and the RHEL 6.12 backport of the same
+> commit. Reverting only that commit removes the regression. Tracing
+> shows that the waker is no longer preempted on wakeup: it blocks in
+> read() instead, so every round trip needs two wakeups instead of one.
+>
+> I don't think the commit is wrong; it computes the requeued entity's
+> lag correctly. Please tell me whether this is a known trade-off, or
+> whether the requeue placement should behave differently.
+>
+> Setup
+> -----
+> - Machine: 2 x Intel Xeon 6740P, nosmt (96 CPUs), 2 NUMA nodes.
+> - Boot: isolcpus=nohz_full=rcu_nocbs=72,78,84,90.
+> - Benchmark: libmicro "pipe" TCP mode, two processes ("-x tcp -m mp")
+>   or two threads ("-m mt"), 1-byte messages:
+>
+>     nice -n 19 numactl -m<node> -C 72,78,84,90 bench pipe -s 1 -x tcp -m mp
+>
+>   Isolated CPUs are not load balanced, so both tasks end up on CPU 72.
+>   On a normal boot the tasks get spread over two CPUs and there is no
+>   difference.
+> - Sched features: defaults (DELAY_DEQUEUE, DELAY_ZERO, PLACE_LAG,
+>   RUN_TO_PARITY, PREEMPT_SHORT, NO_NEXT_BUDDY), base_slice 2.8ms.
+> - Preemption model (kernel default, no preempt= on the cmdline):
+>   lazy on 7.3, voluntary on RHEL 6.12.
+>
+> Results
+> -------
+> usecs/op, median of 3 runs on the same host, lower is better (nice 0
+> gives the same split: 5794 vs 4514 for 7.3-rc5 rebuilt vs reverted):
+>
+>                                      tcp     tcp     tcp    unix
+>   kernel                          2-proc   2-thr  1-task  2-proc
+>   7.2-rc6 (Fedora ELN)              4673    4504    2086    4570
+>   7.3-rc5 (Fedora ELN)              5838    5693    2104    3058
+>   7.3-rc5 rebuilt, unmodified       5723    5572    2073    3053
+>   7.3-rc5 rebuilt, commit reverted  4527    4379    2064    3382
+>   RHEL 6.12 without the backport    4978    4782    2393    3321
+>   RHEL 6.12 with the backport       6075    5744    2393    3241
+>   RHEL 6.12 rebuilt, unmodified     6057    5693    2403    3281
+>   RHEL 6.12 rebuilt, commit
+>     reverted                        4880    4732    2404    3255
+>
+>   TCP 2-proc / 2-thr: +25% / +26% on ELN, +22% / +20% on RHEL.
+>   "commit reverted" = only 333238da9a19 reverted, same toolchain.
+>
+> In 7.3 the update_curr() sits in enqueue_task_fair() ahead of the
+> ENQUEUE_DELAYED branch, since 68e37487810a ("sched/fair: Fix flat
+> hierarchy"). The "reverted" kernel moves it below the
+> requeue_delayed_entity() call, so it is skipped for delayed requeues
+> only.
+>
+> What changes
+> ------------
+> 1. How the CPU changes hands. I counted sched_switch events from one
+>    ping-pong task to the other on CPU 72 during 2s of the 2-process
+>    test. R means the sender was preempted while still runnable; S
+>    means it blocked in read().
+>
+>      kernel                      R (preempted)   S (blocked)
+>      6.12 without backport              96,407        97,169
+>      6.12 with backport                      7       184,512
+>      7.3-rc5, commit reverted          151,404       154,088
+>      7.3-rc5                               853       252,166
+>
+> 2. The wakeup decision. bpftrace on enqueue_task_fair() and
+>    wakeup_preempt_fair() for wakeups of the ping-pong peer on CPU 72,
+>    over a whole 2-process run at nice 19 (the CI setting):
+>
+>                                    7.3-rc5 rebuilt   7.3-rc5 reverted
+>      wakee was sched_delayed               3.2%            72%
+>      wakeup set NEED_RESCHED_LAZY          0.5%          98.6%
+>      delayed wakee re-placed (lag->0)     99.9%           0.2%
+>
+> My reading of the mechanism, for two equal-weight tasks A (running,
+> waker) and B (wakee):
+>
+> - Without the commit, B has just blocked with a small negative lag, so
+>   it is delay-dequeued. A's reply wakes it from the loopback receive
+>   path, and requeue_delayed_entity() evaluates B's lag against a stale
+>   V, because A's runtime since it was picked is not yet accounted. B
+>   keeps its negative lag and its old vruntime and deadline.
+>   wakeup_preempt_fair() -> update_curr() then charges A and moves it
+>   past B, so A is no longer eligible. In a nice-0 trace of the
+>   reverted kernel, this update averaged 4.3us of vruntime against B's
+>   1.9us lead. pick_eevdf() returns B, and A is lazily preempted on
+>   return from write(). B replies before A reaches read(), so A never
+>   sleeps. That is one wakeup per round trip, and the pattern sustains
+>   itself.
+>
+> - With the commit, V is current at the requeue. B's lag comes out
+>   >= 0, DELAY_ZERO clamps it to 0, and B is re-placed at V (equal to
+>   A's vruntime) with a fresh deadline, V + slice. That deadline is
+>   usually later than A's. When it isn't, A is still inside its
+>   RUN_TO_PARITY-protected slice. Either way A stays eligible and
+>   protected, so nothing preempts it. A carries on into read(), blocks,
+>   and has to be woken by B's reply. That is two wakeups per round
+>   trip. On the busy CPU that costs about +17% instructions and +27%
+>   cycles per switch, and +20-26% time/op for TCP. From then on every
+>   wakeup is a normal one, with the wakee placed at the waker's
+>   vruntime, so this pattern also sustains itself.
+>
+> On both kernels the wakeup preempts exactly when A is past B after
+> the update. There are no exceptions in 6.0M traced nice-0 wakeups:
+>
+>                                     7.3-rc5 rebuilt   7.3-rc5 reverted
+>   wakeups (nice 0, whole run)             3,424,085          2,579,611
+>   wakee was sched_delayed                     10.4%              72.2%
+>   delayed wakee re-placed (lag->0)            99.9%               0.2%
+>   preempted (A past B)                       17,229          2,523,946
+>   not preempted (A at or behind B)        3,406,741             55,622
+>
+> The commit does not change that rule. It changes how often A ends up
+> past B, through the re-placement of the delayed wakee.
+>
+> Unix-socket ping-pong is not hurt by this commit: on 7.3 it gets
+> about 10% faster (3382 -> 3053), and on RHEL 6.12 it is neutral.
+> Most of the -33% unix gain between 7.2 and 7.3 comes from other
+> changes. We have not worked out why the unix case reacts
+> differently.
+>
+> Questions
+> ---------
+> - Is this an expected consequence of computing the requeue lag
+>   correctly? Is the 1-CPU synchronous ping-pong case acceptable
+>   collateral?
 
-Thanks for the report. That failure is in msm_dp_ctrl_on_link(), so
-.atomic_enable() returns before power_on is set, and with the patch
-msm_dp_display_unprepare() skips msm_dp_ctrl_off_link() in that case.
-I expect it to cover your crash.
+Yes, This is the correct behavior and this is something we discussed
+there as well:
+https://lore.kernel.org/all/CAKfTPtCJVBpZNm7bVUSQZ01Q-iStNZvdz6BiNw1NN9+7y0+=mA@mail.gmail.com/
 
-> From the disassembly of msm_dp_ctrl_off_link+0x4c, the faulting
-> instruction (b9400020: ldr w0, [x1]) is the first REG_DP_MAINLINK_CTRL
-> read inside msm_dp_ctrl_mainlink_disable(), before DP_SW_RESET is
-> reached.
 
-That answers the question my notes left open: the A16 resets without
-a log, so I could not tell which access faults. The commit message
-only mentions the write to REG_DP_MAINLINK_CTRL; if a v2 is wanted,
-I will say there that the read already faults.
-
-> I have not rebuilt with Burke's patch yet, so no Tested-by, just
-> confirming the regression is live on mainline X1E80100.
-
-A Tested-by would help if you find the time.
-
-One update to my earlier reply: Gianfranco Mariotti's v3, posted on
-2026-12-02, now covers this path too. Its 08/11 adds dp->prepared and
-returns early from msm_dp_display_unprepare() when the link was never
-prepared:
-https://lore.kernel.org/all/20261202234640.9379-9-gianfranco.mariotti94@gmail.com/
-
-That patch is part of an 11-patch series based on msm-next, and
-sashiko-bot raised an open eDP PHY question on it, so for -rc I
-think the small fix is the safer choice; 08/11 would then need a
-trivial rebase. The patch still applies to current mainline and
-drm-fixes.
-
-An AI coding assistant helped check the trees and draft this reply.
-
-Thanks,
-Burke
+> - If not: should a delayed entity whose lag gets clamped to 0 on
+>   requeue keep its old deadline instead of getting a fresh one? Or
+>   should synchronous wakeups be handled differently here?
+>
+> I can test patches on the same hardware, or rerun on a vanilla upstream
+> build if that helps.
+>
+> #regzbot introduced: 333238da9a19
+>
+> Thanks,
+> Jiri Vozar
+> Red Hat Kernel Performance QE
