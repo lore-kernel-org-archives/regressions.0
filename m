@@ -1,60 +1,60 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=185.67.36.66
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796413810;
-	b=aQX8eQScSb5i9/aPo6pKzNwVKG3109+Q2sGwHZzzCjrnWNeKY5ZfCRxElW7cD3/aov6m
-	 IUeZp3a33m5A0vEkdGBYCCcxZOAyLyPg864iHpj5uKxaD4U/CLvkz66QPEilWMzRziEUq
-	 wr3cL+tUkreCDpn7Rj4t6pdVd+GmkkJK++lE+RjHd4Y5I305DL0WB5g/yOos4vs9GqNlT
-	 VF4icSQU9VijxdwEJ8wAismmCj4tSH4lr3b+K6ZOd5spFv3MzmMUqal+xpMHu+52pn9Rt
-	 7bI1hdP2PEJM9p/i/Phl0WwDGDYhEt1XbW6uplACTUAflpEYBCpcMppV2dZAM85gOiA==
+	t=1796417534;
+	b=2lkiN0k8UhoJKX3FhqXPtWhLZpXLe+WmOV9SgB/2kiSo7+j0ggYR8g+Jj9BsXsZ1WKkZ
+	 nOkg96mVjsJeSA4lgm2KC5N8JxHAAmHejZZGjRBXU4PJK+fEQiyvtBpy1qG7OFfJ0zKAL
+	 4B3KwWLqWDjWUxIvcHS5GZq9l4jq8ybhEfr61fZ2V29KszMczpdamOLPnbuvXe4aYpIky
+	 vXp4+sluoAhVjimr17rza6BgxO2AU1lRGYL6R6WHevkKvmfZY7SktX433iKL+y78lndMh
+	 9slkWAfefDOSEXHBxdOq9JFV1jYO6cdL5/v0sZlJip3kgfOg5F4NKRAYsOWogx79mAQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796413810;
-	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
-	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding;
-	bh=CHZeRyUqS2m4fqIfSHSGaH8KcLiavcQJbKNj0zWcZi4=;
-	b=A9+GdWq0bxnoZatVupasXkxD66FRiEa5toTwbMrcFKs6vhq2iILo7mMH7gjdr9BOds0U
-	 ct8u7mNO4RR5+VBqxTnptIpIE8KNYPs1QvxXDh8oSLnSC4rmgnRRaxW5IQSyCM9POIz1K
-	 V3O/FsYIuNsY5JksOZfyMm9dNu5cjkOGTMpbQB3IyOxzdm5W4FdP3IjEKcbLXboWr2oR/
-	 WZ9WxlTQ4LobVVGOBH4XpZ8mZj+NQFRnTvRUC/ZuXctAJGA/arXdLj9BWRkOCCa1J8aFG
-	 xv9/3jfinNTft6ljotiV3P2IyganN1FffXidC7WtWFyJrUXSMcjkRcEk4wFACnHzavA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796417534;
+	h=DMARC-Filter:Received:DKIM-Signature:Received:From:To:Cc:Subject:
+	 Date:Message-ID:MIME-Version:Content-Type:Content-Transfer-Encoding;
+	bh=TTQ6FbjI6FybhZTzgHwNn94rcXiHz5a41NEuv4XKarg=;
+	b=YNDnzS7G67dgL1uDGQdQrrrC7/IgkOnYNWOH1JLFJVbH6TkXbOJz9zsqOnHIO0H8VJGo
+	 ZCJdGuK5qsVzm7qzwaiHjxqXIoj+BdTUCRdpSUyWpNTbiOkpuE9fyA+NzFjjpPRhXJVYm
+	 MQBazRNfMZKzFXXlU2WENglXKbJPkDWCRgTcy/Uxk9K4MgXyji9OAB/pck1SWZbTXW4KY
+	 KFKW6JIWD0UrcFNqkwyNIH4YkgQXlU+IhjmSsk755wCLAlEnOmaLLZtzd0FzOo341nxpw
+	 cukktMwSlGFYBLZsz0pX9xrKn0PwX714P0ClPVUjfNUc0IMQjne32G4mdRbOTSecXpQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Ek5zWnQ6;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=pass header.from=posteo.net;
+	spf=pass smtp.mailfrom=posteo.net;
+	dkim=pass header.d=posteo.net header.i=@posteo.net header.a=rsa-sha256 header.s=1984.8680eb header.b="cFNfN/44";
+	arc=none smtp.remote-ip=185.67.36.66
+Received: from mout02.posteo.de (mout02.posteo.de [185.67.36.66])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D9B8C606A322;
-	Fri,  4 Dec 2026 19:50:10 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1F464606A330
+	for <regressions@lists.linux.dev>; Fri,  4 Dec 2026 20:52:12 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 1F464606A330
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=posteo.net
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=posteo.net
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Ek5zWnQ6
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 49A631F0093B;
-	Fri,  4 Dec 2026 19:50:09 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796413810;
-	bh=CHZeRyUqS2m4fqIfSHSGaH8KcLiavcQJbKNj0zWcZi4=;
-	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=Ek5zWnQ67i7LjaxEIRcJyTGsCXaS2n/V8SMMRlmTATKkd0hDZ792Ox+sOif224AfD
-	 LsOQ5GyU2CiuOy/gtF3y4sp9K03tt3EOrZEV5ymAwAm6UozR8j/UtkMWwqmKZOEz0f
-	 uo9B6i3tigqR0Ioew6/gC4nUUEkjtf+Q4Jbw3/WbUFsztM6ORtkIHKZKVRJoh4r0ps
-	 ialu3GsvSypmdkyeYs+xlJGMMSivManCNEbY/qymM+w9N7uXaq6Jl/KpbQnxzBS5Ry
-	 aDLNscpmt30DpjMADGfn/6OzWtNMLtGzFlR7DDbmQP+yhb/6LDYC3Q9SuUIaXu8FXP
-	 2zjnPfv+qxP2w==
-From: Sasha Levin <sashal@kernel.org>
-To: Julien Leclerc <julien.leclerc@saatchi.fr>,
-	Jeff Layton <jlayton@kernel.org>
-Cc: Sasha Levin <sashal@kernel.org>,
-	linux-nfs@vger.kernel.org,
-	1153524@bugs.debian.org,
-	Chuck Lever <chuck.lever@oracle.com>,
-	regressions@lists.linux.dev,
-	stable@vger.kernel.org,
-	Salvatore Bonaccorso <carnil@debian.org>
-Subject: Re: [PATCH 6.12.y 0/4] Backport for "NLM/NFSD: Fix lock notifications for async-capable"
-Date: Fri,  4 Dec 2026 14:49:49 -0500
-Message-ID: <2026-12-04-1-daily-reply-0009@kernel.org>
-X-Mailer: git-send-email 2.53.0
-In-Reply-To: <20261204142703.1100372-1-carnil@debian.org>
-References: <20261204142703.1100372-1-carnil@debian.org>
+	dkim=pass (2048-bit key, unprotected) header.d=posteo.net header.i=@posteo.net header.a=rsa-sha256 header.s=1984.8680eb header.b=cFNfN/44
+Received: from submission (posteo.de [185.67.36.169]) 
+	by mout02.posteo.de (Postfix) with ESMTPS id 39028240101
+	for <regressions@lists.linux.dev>; Fri,  4 Dec 2026 21:52:10 +0100 (CET)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=posteo.net;
+	s=1984.8680eb; t=1796417530;
+	bh=TTQ6FbjI6FybhZTzgHwNn94rcXiHz5a41NEuv4XKarg=;
+	h=From:To:Cc:Subject:Date:Message-ID:MIME-Version:Content-Type:
+	 Content-Transfer-Encoding:From;
+	b=cFNfN/44cIRH9ve/za28lzMt+gjLPy+ARronzQM6hnxAbdJiQNYV+yUBKJOAijOru
+	 n0gTMpLE/JymyIlTAce+PZUO9M7WrScIiAMetaVXQkh9bXpN8J5v5r1j4n3CVZn5nu
+	 Ml620CK/P3OZ2pBtXwSe7g907zzFaDMev809y665sXUg2/aF3gq9AYU58pD+sLW2lu
+	 HlMDgB42ytYTgiD26yZK2tvayHMXU3iQuQNA8Z36+HEZdBRzpPryJMX76rn+V1gXEO
+	 1DcB/TwYPta8rxYiA5ZWVVf5RvxWCecmoRAnnYrtnK/TVc0PNukGkTjp/YA6Pzr92Q
+	 1MXDZmUJLnuaQ==
+Received: from customer (localhost [127.0.0.1])
+	by submission (posteo.de) with ESMTPSA id 4jh3Zx59KKz9rxG;
+	Fri,  4 Dec 2026 21:52:09 +0100 (CET)
+From: "lmxty" <lmxty@posteo.net>
+To: regressions@lists.linux.dev
+Cc: alsa-devel@alsa-project.org
+Subject: Regression: USB audio crackling on DAC SMSL DO400 (snd-usb-audio) introduced in 6.18.66
+Date: Fri, 04 Dec 2026 20:52:10 +0000
+Message-ID: <e9af2fe0-1266-4afd-9736-ee4ee3204c0e@aerion>
 X-Mailing-List: regressions@lists.linux.dev
 List-Id: <regressions.lists.linux.dev>
 List-Post: <mailto:regressions@lists.linux.dev>
@@ -64,13 +64,36 @@ List-Unsubscribe: <mailto:regressions+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:regressions+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
 
-> In Debian we will be in need to apply those ideally with the next round
-> of updates we are going to push.
+Hi,
 
-Queued the series for 6.12, thanks.
+I am reporting a regression in USB audio playback with my SMSL DO400 DAC.
+Good kernel: 6.18.65 Bad kernel: 6.18.66 (and later, including current 7.x)
 
--- 
-Thanks,
-Sasha
+Hardware: DAC: SMSL DO400 (USB Audio Class, XMOS-based)
+Appears in ALSA/PipeWire as: alsa_output.usb-SMSL_SMSL_USB_AUDIO-00.analog-=
+stereo
+Connected via USB
+
+Symptoms:
+Audible crackling during normal playback on the SMSL DO400.
+The problem appeared starting with kernel 6.18.66.
+No errors or warnings in dmesg, journalctl, or pw-top.
+Recording the monitor of the playback sink produces a clean file:
+pw-record -P stream.capture.sink=3Dtrue --target alsa_output.usb-SMSL_SMSL_=
+USB_AUDIO-00.analog-stereo test.wav
+Playing the recorded file back has no crackling. This indicates the digital=
+ stream leaving PipeWire/ALSA is clean and the issue occurs in the real-tim=
+e USB isochronous / feedback path.
+
+Additional notes:
+Suspected related change in 6.18.66: ALSA: usb-audio: Drop capture packets =
+with bogus actual_length (and possibly other recent implicit-feedback / pac=
+ket handling changes). Many XMOS DACs rely on a feedback endpoint even for =
+playback.
+I am happy to provide more details (lsusb -v, /proc/asound/card*/stream*, p=
+ure ALSA test results, different sample rates, etc.) or test patches.
+Thank you.
+Best regards,
