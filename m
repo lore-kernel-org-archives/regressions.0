@@ -1,102 +1,73 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.42
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=185.67.36.66
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796385154;
-	b=FqVle8VZd7JvTYAuvtALSz3r8BCtkQV5h7l8Jl27JIKEfWh4YQvfDgDxl6Z4sLpLQdMa
-	 J/w6OkWvQcq1JZO5+LQlAY+PSdb8w+UFQtoDBZUtWIzK2SQi2ee4KkXr52BtitIx04eut
-	 WveZ+Ad1hKTfzlaw0QOY6zGmGMWTm2TXoa70ws3k/1q5xviOd573ObSNRMPTZ2Y3/EEsm
-	 s5do9WC6dy1DkOGK9OFbfCAof8JirIADBTqImYs0CqyIp7KQs0FrihOfU88ARDlCxR6W2
-	 DO0WUgoe1vJKYq+K7S3079s8RHG6NiOCmVB+qiQEF5YkbhnR3Pv+3i9CT2vbEMrLF5w==
+	t=1796388443;
+	b=MszhmCMpF+osRQ7d5R2fKptGr2i6ZREQ8EcOhYvQpuyz332Qa9yEIyawOc0mftvabCg4
+	 ALRsOT+0NDogpGggnAe7s2z0tEHZkBfoEZ+5BP7dZeVsseHo8HquNUxvhBN/axZ9G5g8S
+	 AJIokUm2YPBogOEkbVqTIh8pFV+bHqa0sUeB4UH3Z69gBQ7bTfkLjYhuI8T9eYT9vQL1Q
+	 jMxi8DZCPK04XlAY/yl36z+ybTzo8v3IjKJLf6E4Le/R7SmobXero3cY31qFYOK5OHLn3
+	 r8CtBMigB2jIY1jL5UYgMFhx/tXoNQzuVbYmMQ+G2RM+2Q+y5S9Bvdrc+wgnTZ+bWGw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796385154;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 Date:From:To:Cc:Subject:Message-ID:Mail-Followup-To:References:
-	 MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=XT+S9RZu3tdlrGSYCWEmwzH7qOK6+jhCR5llBoTjsTg=;
-	b=N6grw8YCuSLiM7KuUCCjErMVRzG94p6D1oV8gETJG3kqofgOSukkY0PTtT+Jg2shzc2x
-	 63F5BipmJpS7+j6MazDoUEythmUjnkoZ+Kcrr8S9SmxmQcdJy0IfSsLGKi+dMzC4iU4AX
-	 iCLVzCaUzJURAI0+wZFJKAt3X34UsDxMhzssLxxGqNDwb2EWTAZAs3J1eh9d8J5pGDKur
-	 9deJOoqa6D90k2yct2ZZPAorujbCkcm4h7rySTKfkbhQFTOW4KFB/whz6tR+ExG4NffiX
-	 LHZ3PNTEdxzFhj680i8wPyG32Dn3+GlSxW+gfrFnsaBBwHqFu801lFoyyxr0SN0VSTg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796388443;
+	h=DMARC-Filter:Received:DKIM-Signature:Received:Date:From:To:CC:
+	 Subject:In-Reply-To:References:Message-ID:MIME-Version:Content-Type:
+	 Content-Transfer-Encoding;
+	bh=+EuHV+IIT5N6Zj4mzaKk/l4/TVKxG0RJ+w0pPwiR9Tk=;
+	b=dw/6wO7ge9KkJ2M4ak5sXc5aT4s0sjiGQuHqzeLfJZBEa0WwwswPmfps+SIJzI3FPfaY
+	 YqCLVdPPoGfXwDUgMlcLGdW48wMww1IMY4uVfnALlVAJDobKCjVNppUH0INw4jHZHEh7I
+	 Ncn6aC47DW89Lvyi2Ydawxtxlp+yoJr/98ECXxQyypCJwoziRxksXdfh+Y0gwyT+VsWEw
+	 gUaStUYjOzVBLYvIBVXB6SLMwtanXwLlV2AM+ufbUf2jv4o8lVveyhl6JGLlMFhnKbvhS
+	 SHJMDwPf765cLyXQBLtRFU/1IFtc0cQZxu8S5GCa1yxakg+B8pCoU/WJwFLEqSpAudg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=axduIasn;
-	arc=none smtp.remote-ip=209.85.221.42
-Received: from mail-wr1-f42.google.com (mail-wr1-f42.google.com [209.85.221.42])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dmarc=pass header.from=posteo.de;
+	spf=pass smtp.mailfrom=posteo.de;
+	dkim=pass header.d=posteo.de header.i=@posteo.de header.a=rsa-sha256 header.s=1984.8680eb header.b=ccqsgj9R;
+	arc=none smtp.remote-ip=185.67.36.66
+Received: from mout02.posteo.de (mout02.posteo.de [185.67.36.66])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8C69D606A335
-	for <regressions@lists.linux.dev>; Fri,  4 Dec 2026 11:52:34 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 8C69D606A335
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4BA4A606A322
+	for <regressions@lists.linux.dev>; Fri,  4 Dec 2026 12:47:22 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 4BA4A606A322
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=posteo.de
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=posteo.de
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=axduIasn
-Received: by mail-wr1-f42.google.com with SMTP id ffacd0b85a97d-490c3ae81d3so508622f8f.2
-        for <regressions@lists.linux.dev>; Fri, 04 Dec 2026 03:52:34 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796385153; x=1796989953; darn=lists.linux.dev;
-        h=in-reply-to:content-disposition:content-type:mime-version
-         :references:mail-followup-to:message-id:subject:cc:to:from:date:from
-         :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=XT+S9RZu3tdlrGSYCWEmwzH7qOK6+jhCR5llBoTjsTg=;
-        b=axduIasnPb40ICsqT2Tj0aas4OiHwjh+pTIs9Geh92S71bknZkdXm/T5bPK1GF/IoQ
-         +ZFE1tN8/h68lZ7gCxv1pBo9mmOXC4sPikd8Jdoo8F/oedMLEhnrQmws3YURvDN0oSTP
-         ycOyyLwWbLyZeV3DLIyH+227c40BnvDTXeb4EhsW0RaOG4aYMsrT8b+Y4dijxrig7VAk
-         UU/TPEfW/qSGHcetDPHznc9aI1yfRdKEeTXVJCTQti7hgYiP35ObqDqGZdFhg24v4xIu
-         Ez+XbaIoLZEt17QzjLtUmByat002v0i5AW452RxhmqfNQRNCkoD3910yWxf6P9NE7+pd
-         paow==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796385153; x=1796989953;
-        h=in-reply-to:content-disposition:content-type:mime-version
-         :references:mail-followup-to:message-id:subject:cc:to:from:date
-         :x-gm-gg:x-gm-message-state:from:to:cc:subject:date:message-id
-         :reply-to:content-type;
-        bh=XT+S9RZu3tdlrGSYCWEmwzH7qOK6+jhCR5llBoTjsTg=;
-        b=WD8htvshc0gDAQCClQFKGAatZ4+SwYPicEM4cq+b1atcfE9lioQ/gexOn9Jm77hakR
-         4fHBqxiuDqYgmFaoJOweiqMiSz3T68MHoOpc3U2c849ln3Eup/uroCbJWIdgtFW1F4+q
-         koVMo5kJbHSwh8QLPJUaJxVClbhoXp7adKBUHxISpBPX6CqtNCPoOeIVf+oh/2+dYZaG
-         twqjJUvBpWPGDQ9/u/WtaHjvcHNis/j8yb+tc4CB9MqJwRO6yUg/8HKo/Q9t0+09oIg0
-         +xJjBa9M6rKT0Bi07VjOZz34E2F6hl2c50PEFueYVTbKNcSxcxLU2bOqQMV9hYgJ+TYo
-         TvDw==
-X-Forwarded-Encrypted: i=1; AL+hErGKJaHE044TasRtHcfLlBJ6hJ2hdkMrFl3yC+b/h+BSDSj0N3bJUbt/Lta55zplOvPMJWaI8iqkidjKnw==@lists.linux.dev
-X-Gm-Message-State: APuU4Z+vYD90osTTSXtnx8v9S6Jd5FJuUq5juUiDwwXS1HHYoJDKZZrj
-	eqUZjlW/3qvg4WKtf5jt8CAit11yqgTb7FstZqKTL3eAZdmdBdyfajzU
-X-Gm-Gg: AZFdTZdMoi4bKs2aXFJppLfPsco4lu67LAYePNRtSC8hipD9LgwlltgkumYfp2pnTtW
-	xL0bHhMewGdSn8S3hlr2sNKmOssAMKTiITa7OXYIrOnmGUHA1lihl10Xp6a2lsN3KcKagaG7LdP
-	8zDt/ifmjRurAACN6jGV50jIk5iLoWm0vd+IwwCR/69ATo15rIO3q7+OpD2XVC2vtVcU4bQqnSs
-	6RNx2la3PsE5FcNmL7SoBTdFHTtGm1w7G7OVdcC5IDnDzPLw0iSpuVmdqIOETCpNXnIrBLuCgTb
-	YKZMDY2kkriasixytJd0nD8fGnb9MzRU2EHqbHGSaNRdCb0w4TSHcDeoBcoHVLTqbPPUS9zGCwT
-	lFykZ9bu138+GyGSBjS8bR/AK9vLlLrFZ31+04RVKeLF43xetpyxmrk+lNsZGxYWAGzM7WK0hLa
-	IGvSx1AA259uRx8Gn/440CY0M36xFDhawoI58DtHsRa3Xa2kd+PAOt4zr/fhwGrFPMvA6YZhvX3
-	ONSsR4ykt5PMweoSGgqvBB2gGynWn2uLiwtNjT/XCo+noN9meQ/qZrEWP+xe7zQ24Gu9W9q7Uon
-	2YBFpT7/LOoi5F/x9Zu5qtvSZPj2nog=
-X-Received: by 2002:a5d:5d07:0:b0:4a5:26ff:13d0 with SMTP id ffacd0b85a97d-4d1e8611e0emr3657558f8f.14.1796385152807;
-        Fri, 04 Dec 2026 03:52:32 -0800 (PST)
-Received: from localhost ([94.53.77.213])
-        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4d172e41e06sm5017737f8f.24.2026.12.04.03.52.31
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Fri, 04 Dec 2026 03:52:32 -0800 (PST)
-Date: Fri, 4 Dec 2026 13:57:38 +0200
-From: Catalin Iacob <iacobcatalin@gmail.com>
-To: Lachlan Hodges <lachlan.hodges@morsemicro.com>
-Cc: Ping-Ke Shih <pkshih@realtek.com>, 
-	"Berg, Benjamin" <benjamin.berg@intel.com>, "johannes@sipsolutions.net" <johannes@sipsolutions.net>, 
-	"linux-wireless@vger.kernel.org" <linux-wireless@vger.kernel.org>, "regressions@lists.linux.dev" <regressions@lists.linux.dev>
-Subject: Re: [PATCH REGRESSION] wifi: mac80211: also accept RX frames
- reported on channel center frequency
-Message-ID: <axKoZWGo4WU7Nfw2@toolbx>
-Mail-Followup-To: Lachlan Hodges <lachlan.hodges@morsemicro.com>, 
-	Ping-Ke Shih <pkshih@realtek.com>, "Berg, Benjamin" <benjamin.berg@intel.com>, 
-	"johannes@sipsolutions.net" <johannes@sipsolutions.net>, 
-	"linux-wireless@vger.kernel.org" <linux-wireless@vger.kernel.org>, "regressions@lists.linux.dev" <regressions@lists.linux.dev>
-References: <20261203-wifi-breakage-7-4-rc1-v1-1-c11ca35ceb89@gmail.com>
- <20fe63dbc68274d02d05c229989f0aa6a2c72b34.camel@intel.com>
- <axHSkgKqLqbhSANJ@toolbx>
- <3c4332c6cffd404e8547f0b7153a2b93@realtek.com>
- <cthpnf7eytq6mqn74cp3mbokjh3a2mekkgjit6dpxijjx2ffsh@uj575wpaiwns>
+	dkim=pass (2048-bit key) header.d=posteo.de header.i=@posteo.de header.a=rsa-sha256 header.s=1984.8680eb header.b=ccqsgj9R
+Received: from submission (posteo.de [185.67.36.169]) 
+	by mout02.posteo.de (Postfix) with ESMTPS id 274E3240103
+	for <regressions@lists.linux.dev>; Fri,  4 Dec 2026 13:47:19 +0100 (CET)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=posteo.de;
+	s=1984.8680eb; t=1796388439;
+	bh=+EuHV+IIT5N6Zj4mzaKk/l4/TVKxG0RJ+w0pPwiR9Tk=;
+	h=Date:From:To:CC:Subject:Message-ID:MIME-Version:Content-Type:
+	 Content-Transfer-Encoding:From;
+	b=ccqsgj9RAZpHRZWbGlTrCn1Rpfc7vKYnECgstV8cJ8qAD0SsE8zn8YB/Liw39ge0P
+	 UxDUirjZgFORvgTobzpsJHYqqmXU7qVVkrRol6SsMclrD4Bct5lynEW0dFQ0guO/A9
+	 85+ykUC4WKFgNuGHFNVTM57DpDqHv3CYlLlftkXuPni4XVeX7aTCdQBluR9NmLDujV
+	 3hk0tM2Za/BU/KxUWYCpr3wGClflmZzKVVAsPzGthEwMVJke0kCNnaM5cP4lm04TNs
+	 UiO9+FLTgEPRLhdTLNWrJPfRRfMerFPG9tyJaZD3VYsNwUTTl6PW/lOrJQFNC+Sev2
+	 jMWGsGULlQlcw==
+Received: from customer (localhost [127.0.0.1])
+	by submission (posteo.de) with ESMTPSA id 4jgrqH6Vnmz9rxb;
+	Fri,  4 Dec 2026 13:47:07 +0100 (CET)
+Date: Fri, 04 Dec 2026 12:47:11 +0000
+From: Tobias Laas <tobias.laas@posteo.de>
+To: Thorsten Leemhuis <regressions@leemhuis.info>, Baolu Lu <baolu.lu@linux.dev>,
+ Bart Van Assche <bvanassche@acm.org>, Lu Baolu <baolu.lu@linux.intel.com>,
+ Jason Gunthorpe <jgg@ziepe.ca>, Joerg Roedel <joro@8bytes.org>
+CC: 70sp <70sp@protonmail.com>, Laurence Oberman <loberman@redhat.com>,
+ Damien Le Moal <dlemoal@kernel.org>, Jens Axboe <axboe@kernel.dk>,
+ regressions@lists.linux.dev, linux-block@vger.kernel.org,
+ linux-ide@vger.kernel.org, iommu@lists.linux.dev,
+ linux-kernel@vger.kernel.org, David Woodhouse <dwmw2@infradead.org>,
+ Will Deacon <will@kernel.org>, Niklas Cassel <cassel@kernel.org>
+Subject: =?US-ASCII?Q?Re=3A_=5BREGRESSION=5D_DMAR_fault_?=
+ =?US-ASCII?Q?by_Intel_H97_SATA_controller_?=
+ =?US-ASCII?Q?since_=22block=3A_Increase_BLK=5FDE?=
+ =?US-ASCII?Q?F=5FMAX=5FSECTORS=5FCAP=22_=286=2E17-rc1=29?=
+In-Reply-To: <a02184bb-5ca2-4d3a-a7c8-9a55d1f18f16@leemhuis.info>
+References: <5ad27a97aafbc08a8702d5b90d09cd59@posteo.de> <awSs5Cw3hFkf4O4T@ryzen> <ec36d13e-e4c2-4bfb-8b50-69d4a1628839@leemhuis.info> <87b1bbd8-8113-4890-8623-738b19a9cc7b@leemhuis.info> <a0ff3156-add0-4f7d-8373-09f95bd7036b@acm.org> <2adaf0ef9e1a2fa18590f7d8dbf203c0f7de2be7.camel@redhat.com> <uJluFNYGCCrdvnYT3MatN_4Om8UczTJX_dzxumJxyCAC7F-Ubrekb7LPwlRxhCW0J91UBf-TqeRoJQfgYIYBRvMsPmE-Qs1eAg5zbDP0s58=@protonmail.com> <0edb9525-5068-42e6-b6c3-a1dcebcbcea7@acm.org> <672d7d54-a485-4e5b-9d5e-d2fd87fe292f@linux.dev> <a02184bb-5ca2-4d3a-a7c8-9a55d1f18f16@leemhuis.info>
+Message-ID: <82B1AB2F-EC1F-4A79-B791-9C14FAFD6F62@posteo.de>
 X-Mailing-List: regressions@lists.linux.dev
 List-Id: <regressions.lists.linux.dev>
 List-Post: <mailto:regressions@lists.linux.dev>
@@ -106,26 +77,70 @@ List-Unsubscribe: <mailto:regressions+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:regressions+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <cthpnf7eytq6mqn74cp3mbokjh3a2mekkgjit6dpxijjx2ffsh@uj575wpaiwns>
+Content-Type: text/plain;
+ charset=utf-8
+Content-Transfer-Encoding: quoted-printable
 
-On Fri, Dec 04, 2026 at 03:08:31PM +1100, Lachlan Hodges wrote:
-> FWIW if you are going to make this change, please use the KHz helpers
-> to ensure freq_offset is accounted for (ieee80211_channel_to_khz
-> and ieee80211_rx_status_to_khz) such as in [1] (that patch is only
-> in -next so it will probably conflict)
-> 
-> lachlan
-> 
-> [1] https://lore.kernel.org/linux-wireless/20261028044118.1422069-2-lachlan.hodges@morsemicro.com/
 
-I see thanks. I have a new version locally incorporating those helpers,
-just tested it and it still works. I'm not posting it yet to not spam
-with patches while there's an ongoing discussion of whether to change
-the driver or relax the check.
 
-A question Lachlan: your patch in wireless-next does not change
-ieee80211_link_from_freq() which still has:
-if (freq == conf->def.chan->center_freq)
-without the helpers. Is that intentional or an oversight?
+Am 4=2E Dezember 2026 09:51:41 MEZ schrieb Thorsten Leemhuis <regressions@=
+leemhuis=2Einfo>:
+>On 12/1/26 10:04, Baolu Lu wrote:
+>> On 11/26/26 07:27, Bart Van Assche wrote:
+>>> On 11/25/26 2:51 PM, 70sp wrote:
+>>>> as I mentioned in the referenced regression thread I reported, the
+>>>> patch I sent out was basically an example to show that it works for
+>>>> my use case=2E I wrote that I don't think the patch is ideal (in fact=
+,
+>>>> I think it's an absolutely terrible solution to fix this)=2E This is
+>>>> also the reason, why I just sent it as a snippet of code=2E
+>>>>
+>>>> Please take a look at the code before the regression started to
+>>>> occur=2E It was implemented universally=2E These vibe coded patches a=
+re
+>>>> horrible compared to the original code=2E We are literally making an
+>>>> exemption for a specific CPU in a place where it shouldn't be=2E The
+>>>> actual correct solution would be to make a patch which works
+>>>> similarly to the pre-regression state=2E
+>>>>
+>>>> If we are going to merge something that is made by a LLM we should
+>>>> at least make it good=2E Ideally made by an actual human=2E
+>>> (+Lu, Jason and Joerg, signers/reviewers of the patch mentioned in the
+>>> Fixes: tag)
+>>>
+>>> Is a better solution possible than the patch "iommu/vt-d: Disable
+>>> superpages on Haswell with integrated graphics" I posted here:
+>>> https://lore=2Ekernel=2Eorg/linux-block/
+>>> uJluFNYGCCrdvnYT3MatN_4Om8UczTJX_dzxumJxyCAC7F-
+>>> Ubrekb7LPwlRxhCW0J91UBf- TqeRoJQfgYIYBRvMsPmE-
+>>> Qs1eAg5zbDP0s58=3D@protonmail=2Ecom/T/
+>>> #mc147f250c5356e3742ab3d30ccf6b4a3a8c4196b ?
+>>=20
+>> I noticed that there is a similar fix here
+>>=20
+>> https://lore=2Ekernel=2Eorg/linux-iommu/20260929151832=2E80069-1-
+>> johnathanc@novasilicon=2Edev/
+>
+>I might have missed something, but it looks like this is stalled again=2E
+>And no wonder, even I feel uncertain here, as there are multiple threads
+>and fixes (some of them similar) for the problem=2E Will likely be simila=
+r
+>for maintainers, so I suspect none will take a closer look at those
+>fixes unless someone re-submits one as the agreed on path forward
+>freshly, containing all Reported-by and Links to earlier discussions
+>(the one from Bart gets close already from what I see, unless I
+>missed/misunderstood something, which is quite possible)=2E
+>
+>Baolu Lu, could you maybe take care of this, given that you authored the
+>culprit, even if that was quite a while ago? Unless somebody has a
+>better idea=2E
+Hi Thorsten,
+
+I am afraid it is not clear yet whether superpages also need to be disable=
+d when the iGFX is disabled=2E=20
+Please bear with me=2E I would like to test this over the weekend=2E
+
+Best regards,
+Tobias Laas
+
+>Ciao, Thorsten
