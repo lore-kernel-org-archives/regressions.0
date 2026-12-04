@@ -1,66 +1,70 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=95.215.58.98
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=188.68.63.162
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796377066;
-	b=HjQnIAMnDp7WSacImWXdy9f+zv0sXVieHM1vxEnMyncAUa7ORhevi+WzxAitc4+AukgK
-	 ev0dmMuYvVR0BHgYlB9LGbO9KI5HzM09L3ht3nfWNM1Vkzs4sAKOfYUx/GAB54tLZ6GoL
-	 O+u7S/xFGpSk9KNHK62wUfUWD0//LmpuG4txJOFDO9fK3IZU+F7aMBcg9seFqpfvVllVE
-	 rJDJwssDfZ9QSJUr0rYzHHSTgSDney/T4Xv1OXcbGpYjTIQQUcDd2jsdgV8euKVYN4EFB
-	 Vw4U3q6fzMY4sGClIL8NqIWbRbz2i6DOAhgzlxpQW7l1flX5q5tBoZ0Sv/SMwMp84lg==
+	t=1796377294;
+	b=F6T+ikn+s8ZCzzw8EcR6uPi131HwFXdYMKvAiFd2tKLyQownpvmXAb0ifGtegrkONjWT
+	 ufqqzJGV+HrgrcRC9tCHJiVL2fZ3lyWQhq1gT5njfkZU3MmrmeLF+Vg4dHvxqp03B2p29
+	 cYEPPmayq2lATBXlEFUOVchg6l4JYyA/JO+Oc8mjaAH7An81r5vKfyviJMfIN6+GIWdQU
+	 a8QTR6NeqLmGQgCMYXbawuT8cRCML/60dxyGYRKHPYGl1ps+clklmVEtTEAOMy8EMvtHH
+	 NH1rSC3+FDfGV2YN0fY/qL5p2dGWIqncJOl392bocKrxR+0xQ0TqZbgE6dWXoksEpQA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796377066;
-	h=DMARC-Filter:X-Envelope-To:DKIM-Signature:X-Envelope-To:Received:
-	 X-Mizu-Trace-ID:X-Migadu-Flow:Date:From:To:Cc:Subject:Message-ID:
-	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=uI2/6QSUQRW6l3fsS8lzkNQ+Fr2bBEP6WMA/r7zueh0=;
-	b=UdrRxIzEOlaOnPnnMXUi9A5gbBdDsuIj3s7wb9DNs1alLHOeUSsk/Y5zUwptouLhGtP/
-	 E2QhZjxY81KBue5aCSZJ2umcpo35IiriJd0nsHFARM9G4noxzE15g9yEGLAzst6USusyj
-	 p1BOtbtlaEuRs8HlgwZmj8nV54gPSLnlDq0S5wECu1/O7rVdk9CAtIOL5XtVettbI8EAY
-	 jAFUSy8tTQAYSUUkrP5ic92usUZaFemwIcWwuFCZ2P5z/ia+27wiSpy+NsjVxJyqTNBNI
-	 ghDacZwkvvlOABDBMadEB30ZT0a2FJ1wcwlTt/cpoe1r/8Hr0WQYMjpgFUaUbbCgkpA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796377294;
+	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:Received:
+	 Received-SPF:Message-ID:Date:MIME-Version:User-Agent:Subject:From:To:
+	 References:Content-Language:In-Reply-To:Content-Type:
+	 Content-Transfer-Encoding:X-PPP-Message-ID:X-Rspamd-Server:
+	 X-Rspamd-Queue-Id:X-NC-CID;
+	bh=im++n6XUsj9xBISxDqxn1RWn1ftLe0hWfBf3KkrYq1I=;
+	b=nCoS44MGCUhYrpR0Py897sM+grgxQQqBgeRK79C4q9oulC8TaAvzFRpbhUSqRCie1SJE
+	 f3jSYAT7kwjjfkSbbDujyAZWQabzxg7qQc2FSViidwOaPHKbU1tWyZCA4GtIWn5C/Tvtf
+	 SVmv3KNv2ab/DPBTElUQyk6ifNuh0JpmjN/Zl+tD3FWt1cmEUANZYs9BJS8PTFIf/Mxlm
+	 iXU/FfytAJqDlAh42POnD1pJVGNXp6WBMwU9iWiYk8mjsWzIRJQkoFmBUQ9FGFzRo0Bq7
+	 hD13gwwf6KdTesjFawMOWRRRrrBUFmtQPo3mVeWm6yaNweWNSEKVfuvMs4cbFUSalqg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linux.dev;
-	spf=pass smtp.mailfrom=linux.dev;
-	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=ACaTqmJH;
-	arc=none smtp.remote-ip=95.215.58.98
-Received: from mta1.migadu.com (out-98.mta1.migadu.com [95.215.58.98])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	dmarc=pass header.from=leemhuis.info;
+	spf=pass smtp.mailfrom=leemhuis.info;
+	dkim=pass header.d=leemhuis.info header.i=@leemhuis.info header.a=rsa-sha256 header.s=key2 header.b=JixchCkN;
+	arc=none smtp.remote-ip=188.68.63.162
+Received: from relay.yourmailgateway.de (relay.yourmailgateway.de [188.68.63.162])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 849F7606A322
-	for <regressions@lists.linux.dev>; Fri,  4 Dec 2026 09:37:45 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 849F7606A322
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.dev
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.dev
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 52745606A335
+	for <regressions@lists.linux.dev>; Fri,  4 Dec 2026 09:41:33 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 52745606A335
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=leemhuis.info
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=leemhuis.info
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=ACaTqmJH
-X-Envelope-To: regressions@lists.linux.dev
-DKIM-Signature: a=rsa-sha256; bh=CfCR4wa43wlzRuEFL+H07uX8KcxZ0PS4odM27S18Zzo=;
- c=simple/simple; d=linux.dev;
- h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
- t=1796377063; v=1; x=1796981863;
- b=ACaTqmJHRKj7DWs9YJzZ4fjg1eHftx8EIlaleKBwpPAvU6RaLEiiXbIly+oGlSelce7qkCJs
- cY+Bpnz0bkBT4yin7+QHzeJwuihOkcRX5COIY4iJ7bYb+fNmfmlKMds8ZDEPcYt6CQ50HrQHPbX
- tc+VjKqhNP3HoJnr/nsMMP4g=
-X-Envelope-To: regressions@lists.linux.dev
-Received: by smtp.migadu.com with ESMTPS id 371cb120b40dccba;
-	Fri, 04 Dec 2026 09:37:43 +0000
-X-Mizu-Trace-ID: 371cb120b40dccba
-X-Migadu-Flow: FLOW_OUT
-Date: Fri, 4 Dec 2026 09:37:35 +0000
-From: Hao Li <hao.li@linux.dev>
-To: "Garg, Shivank" <shivankg@amd.com>
-Cc: "vbabka@kernel.org" <vbabka@kernel.org>, 
-	"harry@kernel.org" <harry@kernel.org>, "linux-mm@kvack.org" <linux-mm@kvack.org>, 
-	"cl@gentwo.org" <cl@gentwo.org>, "edumazet@kernel.org" <edumazet@kernel.org>, 
-	"pfalcato@suse.de" <pfalcato@suse.de>, "akpm@linux-foundation.org" <akpm@linux-foundation.org>, 
-	"surenb@google.com" <surenb@google.com>, "Salunke, Hrushikesh" <Hrushikesh.Salunke@amd.com>, 
-	"ming.lei@redhat.com" <ming.lei@redhat.com>, "linux-kernel@vger.kernel.org" <linux-kernel@vger.kernel.org>, 
-	"regressions@lists.linux.dev" <regressions@lists.linux.dev>, "Rao, Bharata Bhasker" <bharata@amd.com>, 
-	"roman.gushchin@linux.dev" <roman.gushchin@linux.dev>, "rientjes@google.com" <rientjes@google.com>
-Subject: Re: [REGRESSION] slab: Redis loopback throughput drops 40% after the
- sheaves merge, list_lock contention
-Message-ID: <axKEh2zzu2ijU7RU@fedora>
-References: <7c4f1dab201fbefbd318058cd9c7640b76af4d5b.camel@amd.com>
+	dkim=pass (2048-bit key, unprotected) header.d=leemhuis.info header.i=@leemhuis.info header.a=rsa-sha256 header.s=key2 header.b=JixchCkN
+Received: from mors-relay-8201.netcup.net (localhost [127.0.0.1])
+	by mors-relay-8201.netcup.net (Postfix) with ESMTPS id 4jgmhC0x1xz4Chd
+	for <regressions@lists.linux.dev>; Fri,  4 Dec 2026 10:40:43 +0100 (CET)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=leemhuis.info;
+	s=key2; t=1796377243;
+	bh=im++n6XUsj9xBISxDqxn1RWn1ftLe0hWfBf3KkrYq1I=;
+	h=Date:Subject:From:To:References:In-Reply-To:From;
+	b=JixchCkNYjkLY1E8uVAVzR5KlFpscEk91aMMWO2t+4Gn9x7wcT/bw6l4xuqVusbqz
+	 rOJ7DpDTvbjK07bLXYa4A38WlmXLhw9cSHPPsqvPQF86YtAiukqXCCfuE6K03JaJVB
+	 DPiC7o19/vuljFkMABchIixLF/JYlxiBspoDXTAVLbDpS1hxpEFtj+xid2nfnikDWt
+	 jajRt/SzYNyFBLKzhZldBjqwOYGCpLO2xSYeqvkVH2+/YymtDEW2+sl6x5og9GG5Va
+	 yhqRbN420eQ9+L4u9nkYC5jV3FGQdMANXJaJil+yYgy7+ZPz8wPpI4KtcY42zH5yyo
+	 bpdUd8/clufkg==
+Received: from policy02-mors.netcup.net (unknown [46.38.225.35])
+	by mors-relay-8201.netcup.net (Postfix) with ESMTPS id 4jgmhC0DSqz4Ccc
+	for <regressions@lists.linux.dev>; Fri,  4 Dec 2026 10:40:43 +0100 (CET)
+Received: from mxe9fb.netcup.net (unknown [10.243.12.53])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange ECDHE (P-256) server-signature RSA-PSS (2048 bits) server-digest SHA256)
+	(No client certificate requested)
+	by policy02-mors.netcup.net (Postfix) with ESMTPS id 4jgmhB5Y5vz8svJ
+	for <regressions@lists.linux.dev>; Fri,  4 Dec 2026 10:40:42 +0100 (CET)
+Received: from [IPV6:2a02:8108:8984:1d00:a0cf:1912:4be:477f] (unknown [IPv6:2a02:8108:8984:1d00:a0cf:1912:4be:477f])
+	by mxe9fb.netcup.net (Postfix) with ESMTPSA id 6FC135FA31
+	for <regressions@lists.linux.dev>; Fri,  4 Dec 2026 10:40:33 +0100 (CET)
+Authentication-Results: mxe9fb;
+        spf=pass (sender IP is 2a02:8108:8984:1d00:a0cf:1912:4be:477f) smtp.mailfrom=regressions@leemhuis.info smtp.helo=[IPV6:2a02:8108:8984:1d00:a0cf:1912:4be:477f]
+Received-SPF: pass (mxe9fb: connection is authenticated)
+Message-ID: <2d76659b-8b5b-4835-85bb-c67ac1af2f11@leemhuis.info>
+Date: Fri, 4 Dec 2026 10:40:32 +0100
 X-Mailing-List: regressions@lists.linux.dev
 List-Id: <regressions.lists.linux.dev>
 List-Post: <mailto:regressions@lists.linux.dev>
@@ -70,57 +74,41 @@ List-Unsubscribe: <mailto:regressions+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:regressions+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <7c4f1dab201fbefbd318058cd9c7640b76af4d5b.camel@amd.com>
+User-Agent: Mozilla Thunderbird
+Subject: Re: Thread for updating minor properties of tracked regressions
+ [consider ignoring it!]
+From: Thorsten Leemhuis <regressions@leemhuis.info>
+To: Linux kernel regressions list <regressions@lists.linux.dev>
+References: <fb0c84ab-5407-4a17-bbe7-832d8c4a51da@leemhuis.info>
+Content-Language: de-DE, en-US
+In-Reply-To: <fb0c84ab-5407-4a17-bbe7-832d8c4a51da@leemhuis.info>
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 7bit
+X-PPP-Message-ID: 
+ <179637723362.1078291.12245710502883668688@mxe9fb.netcup.net>
+X-Rspamd-Server: rspamd-worker-8404
+X-Rspamd-Queue-Id: 6FC135FA31
+X-NC-CID: VEBJcUjw6/5/nbiYBqzNoIJksZuCL0DCziOGnnXVQauR7VJulwE=
 
-On Fri, Dec 04, 2026 at 08:18:18AM +0000, Garg, Shivank wrote:
-> Hi,
-> 
-> On a 2-socket AMD EPYC Zen 6 system, a Redis/memtier benchmark over
-> loopback TCP loses about 40% of its throughput with the slab-for-7.0
-> merge (148f95f75c51) and has not recovered as of v7.4-rc4.
 
-Hello, Shivank,
 
-Thanks for sharing this performance report.
+On 3/9/24 11:18, Thorsten Leemhuis wrote:
+> Hi! This is the start of a thread I'll use for updating minor properties
+> of regressions tracked by regzbot. Consider telling your mailer to
+> ignore this thread, the replies are unlikely to be of relevance for you,
+> but done here to ensure a public paper trail.
 
-> 
-> Hao Li's slab parking RFC [1] recovers most of the throughput, but the
-> refill side still contends on that lock. Pedro asked in that thread why
-> the slow paths are hit so hard [2]; this workload may be a useful data
-> point.
+#regzbot report: https://lore.kernel.org/all/874icvjqzl.fsf@netris.org/
+#regzbot introduced: 4c20b872f666
+#regzbot title: ACPI: scan: USB devices are no longer recognized on
+Thinkpad X230
 
-This is interesting!
+#regzbot report:
+https://lore.kernel.org/all/EvauPvQ5lRqAnv_ed9teaugf8qroQ-vPVjVGmcBcpi4CPF0VG12I9cLcUghdkm-ZNbbVRtwrcsCz_78biIIcaIO9DxwWdklFvI1xtmb92mY%3D@prophecytech.org/
+#regzbot introduced: 6ef8cc5c344173
 
-> 
-> Kernels:
->   K1: 41f1a08645ab (just before the slab-for-7.0 merge)
+#regzbot report:
+https://lore.kernel.org/all/20261201180905.2170289-1-jbaron@akamai.com/
+#regzbot introduced: daeffb841bb966
 
-I took a look at this commit and noticed it already has both percpu slabs and
-sheaves (i.e., an additional percpu cache layer on top of the sheaves layer).
-So in theory, this commit should have the best performance.
 
->   K2: 148f95f75c51 (Merge tag 'slab-for-7.0')
-
-After this commit, the percpu layer is completely removed, so in theory, some
-performance drop is expected here. Because of that, the data from K1 may
-not be the best reference for comparison. Just to be on the safe side, would
-you mind testing commit 9d4e6ab865c4 (e.g. naming it K0) as well, which
-represents the state before the sheaves mechanism was introduced? Thanks!
-
->   K3: v7.4-rc4
->   K4: v7.4-rc4 + slab parking RFC 2/2 [1]
-> 
-> The cache-aware scheduler (CONFIG_SCHED_CACHE, llc_balancing) was added
-> in v7.2 and changes the scores of K3 and K4, so both settings of
-> /sys/kernel/debug/sched/llc_balancing/enabled are shown. K1 and K2 do
-> not have it.
-
-That's a very helpful point as well. In addition, I will take a closer look at
-the detailed performance metrics in the report, and if possible, I'll also try
-to reproduce the results locally. Thanks!
-
--- 
-Thanks,
-Hao
