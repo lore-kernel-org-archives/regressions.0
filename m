@@ -1,88 +1,101 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.45
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.50
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796397873;
-	b=WXCpftPfQzFei/Hr+0U58Nc4YzB0tClCQqRGSctPR4ieam95h/gNKzVR6GdFAMV8cX7J
-	 QDujMi+q1gXZWd6QNR/X0YL9jPeZfp87/h4a8lTE0xW8JOgsVWwE9MS47kwYZn3Kdgfjc
-	 xKRnBCxhBorDsiN3z5MU5wDqQGvlIht6iJ1HcTZHrErn7RFP7QKo0ew6tttexczLP8ARK
-	 wixaPa3HTE1V3iSIJn1mN8em51q6kA7AmvycdtvQldyWCxn6NMF0cGo2YGvSPCgiMD281
-	 ay0bnMMv9wJEOiGQniOxVOofPc3O0HiG72fpCLKJDqv029DrUGR1uqHL3T8kt1HgmQg==
+	t=1796398134;
+	b=TnCOTo1bz1rJB0OTq/e7+cROpMr4tm/xkCAj3bLzkeGXUdfWfqcPrUf9ss912Z6X3Akd
+	 zKbaJAuqs9xouFVPpWrjKeXKwnDd+T2NW+UaZ8a86WHptCj3hSfqNr/FLjzZbOvbv0WXa
+	 h+BOtcNFF4bofabzmzhjqqbPW/vgWdXQCpys941g/+HhtfEPWOuMMgfPuo8a/2jF67VF4
+	 JUKYbICDUIC/0LUcT8y3Na6kb0fVkvUEXIeg10FMkK4RzimyKN6SjQ75NXgakrMr9NR7u
+	 SnA/Ous2moLBGXawc1oKaP5BaDsZcNkYPOUeV5wd5mH93Mqh7EMdSyru+S552ewmAeA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796397873;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796398134;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:Date:Subject:MIME-Version:Content-Type:Content-Transfer-Encoding:
-	 Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer;
-	bh=/MNFF7r0wvlC+wgJuqGkscnxqLcShKVuAEfP+5RNxJI=;
-	b=opsIgu5QRK493Kc6AUlPqpwmlS51tanLhRGkQPqyX0Q5FfAWEm/5YFfpBOyBYURN/F/z
-	 ymnd34zZwUBS1ZU0vf6SosFGkqwz3XKVB16MZOQ9ry+oytttG4VyaMI3XUFOFQDh9LYvT
-	 r8ru5mZlN+aDsMBQ186cRm5wnOfaHvfwsb4DmxdyfCM6XCelUSq/QdRazspTAef1GvX42
-	 vUB/CeCyO1twinASLOoJ1R9Tu39hD2cENtU8IpRNyviurfmhhqQ638M51LTq8ygLFU8hE
-	 TGnb5r7Jw3MNYwNmHCj33QgsXc7A4PuyiHhiWMx0XrRtb4bl1B9AfwIF9rNXRzQZL8g==
+	 Date:From:To:Cc:Subject:Message-ID:References:MIME-Version:
+	 Content-Type:Content-Disposition:In-Reply-To;
+	bh=QNEsynuQDH04POZfVU7tNMhcRptx91w/Oak8ouJcOVU=;
+	b=XfwtqSsoUnoDgDYGkNwfN14QJDag+2Mn6AXx6emzxI4tglEdkGDcvMC+Dpm4XfWIfpwl
+	 +UVx+SmX53IpiNNr2UHL+UpJUEU4wFiNE4A/Z1kG5YPJsARUK+B/PpxfwFbSJS8QOqbhZ
+	 A6/PA0y3NQt2qUsk6+Lt0Q4m1zPk9fKV4kjh49kum857Z5+su+i2sLL4F80xF8nJ/7U5V
+	 +Llhl8anjVrhBAPBz9Ir0k98wk+dVtDlEJcRRl/JmHdnGPGAN0vup2wWaj5Jzsq0BSk2m
+	 Ar+lY4VzwRyWrpR+gbFTu/oy2ojohu63TfIHqtWJI72srao3XKXrEICs9jLHzJKVh+w==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=dmdWF3Ia;
-	arc=none smtp.remote-ip=209.85.221.45
-Received: from mail-wr1-f45.google.com (mail-wr1-f45.google.com [209.85.221.45])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=yFIowEi+;
+	arc=none smtp.remote-ip=209.85.128.50
+Received: from mail-wm1-f50.google.com (mail-wm1-f50.google.com [209.85.128.50])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 31A75606A322
-	for <regressions@lists.linux.dev>; Fri,  4 Dec 2026 15:24:32 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 31A75606A322
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 30F65606A322
+	for <regressions@lists.linux.dev>; Fri,  4 Dec 2026 15:28:54 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 30F65606A322
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=dmdWF3Ia
-Received: by mail-wr1-f45.google.com with SMTP id ffacd0b85a97d-4c3f0acc1easo790150f8f.0
-        for <regressions@lists.linux.dev>; Fri, 04 Dec 2026 07:24:32 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=yFIowEi+
+Received: by mail-wm1-f50.google.com with SMTP id 5b1f17b1804b1-4bb70074ab2so7478545e9.0
+        for <regressions@lists.linux.dev>; Fri, 04 Dec 2026 07:28:54 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796397871; x=1797002671; darn=lists.linux.dev;
-        h=cc:to:message-id:content-transfer-encoding:content-type
-         :mime-version:subject:date:from:from:to:cc:subject:date:message-id
-         :reply-to:content-type;
-        bh=/MNFF7r0wvlC+wgJuqGkscnxqLcShKVuAEfP+5RNxJI=;
-        b=dmdWF3IaIexrVaj5iWItFc54zBh6bV1eog9QnU3ng6n9zoSVE8HmFWieG3JW1F6NeL
-         SweD1k1EV5bo6qkxvFcQxv7+6KNnYKUqVC68DY113qxzSGkrRauo8XhfckUQSfoMHnMW
-         aAMZDVw4jPn9fVOkYOV103qiD4Cd3yQXFLN/keRe3Y7vh5akYmQaOJikxsAF55mFfNjk
-         2bKufkloXN0jPisLkQgfr2bIQWF/jWri4oxLens9ctd2zRP2eNYtEJjYAROcK4JcWtTO
-         5qoG/POtDMxtstO17wo9DdN1/sOUuIWyulVcgXLrdI3Z3k06pYDhwLHjZRediL8a/VfO
-         aX6A==
+        d=gmail.com; s=20260707; t=1796398133; x=1797002933; darn=lists.linux.dev;
+        h=in-reply-to:content-disposition:content-type:mime-version
+         :references:message-id:subject:cc:to:from:date:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=QNEsynuQDH04POZfVU7tNMhcRptx91w/Oak8ouJcOVU=;
+        b=yFIowEi+Cc1iHu+RBHmDBWBD6i9fl8xh9aOMuxE5BUV5IwIYkmcD0P+M5auJzsjX/v
+         6CmV+0VCA1VY5I0sP9Y60Ri25+51ReEK1ENHy7IZ8rB40682Bpfsah9aTrDJ1CHAQ5PZ
+         daW4KkYjwfH5vPzUapX7SjLWfRpWD+t3qPYTVe6vOL1BCmP/tgxK7D//Pz5Qz//c+nYY
+         s3HbWquhRxiVOpOlzwBc/KSr+ZLRBdAztTkiLXfNnjbtyD88PM7EK0lnfJa5TH/GFwLv
+         7Hu28Uj9AA7HORUkTnYs02ll9GZzqmy7OmnL84UxVzk5tLNeUP/h6eRq4LXwmrbI7z10
+         6JEA==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796397871; x=1797002671;
-        h=cc:to:message-id:content-transfer-encoding:content-type
-         :mime-version:subject:date:from:x-gm-gg:x-gm-message-state:from:to
-         :cc:subject:date:message-id:reply-to:content-type;
-        bh=/MNFF7r0wvlC+wgJuqGkscnxqLcShKVuAEfP+5RNxJI=;
-        b=raEzZ8MFMhyTw29Iy4QeNqo8suSR8dU7ihT9d9Rv0VJ8ydfKR5d3N7mDy+1RfOGEPG
-         hElfhycklcopOlTbdo5JpxIvgThH1dhCRc72WbmXq4pMGcRImz4Tkm5lUIHB6NSZwwBG
-         7rjKvBjDXw007KviubTNEpIqgnszDr0mtN1EEO2yG5wOVAMEN1S84R7VVSsQry20WKkr
-         eIrZ0S/kR0JZqvnyDAsOahIRUk6r/dgVVQ/PlM1mSuGc6VQypYZK9rs2nOsBNfAFmf+h
-         2r1AFYfRQkj6WrHW0H756losRLjKifsn65IemfVz1pObZMZJZVvA9ruOkYFswDIF5mg0
-         wieg==
-X-Forwarded-Encrypted: i=1; AL+hErEIEEC8+4amzVvCKxRsr+N46YtHpwn8i4jjn2tF0wZimTHxKHkKrQTAcrhUNZ39+3wWkTN5ACLWbT5mzA==@lists.linux.dev
-X-Gm-Message-State: AB4q+uGe3Hhs+tvV5I7x2AxxrZ4VZxZW8kY/GSlky/fhcu2Ipm46of/8
-	IwFt8uDZRAvBtqVy2KnGz3+d2NoScLBYzotsqXd5laWbv7tflC4Zqke7
-X-Gm-Gg: AZFdTZevSVqEId6i5Nem2jWeXhw4Knjr7j36HbZfXHwaUc04G/EGMsup0gY0tGDAbuz
-	2XU1vtc8/EMKAqRtv4eBtCber7kQvQeknrYRLR8q2P52Bj8Jq1aRwORUFtykB3CpUfPjGUImVmL
-	amqnsDconMJsjytanJe3npx8HaSiCDfdg6ixqMJxs7JKosiYg0q2ocY6Do8gZOIbN6Z6zEd7xro
-	+eHV7NuWceaMEi38Fks/ZC1AYYxx5Glxu09A82V1IyFL9pe/uCqsSfYWAeFLbBz077kJEbHQauP
-	SxHZtF3lMwnqoxu2jvfj5bL5gPubIuknr/j5qo/mLCKC1fvC1c3uG2q6w5lAiYo5eC0BEDckQOl
-	i8BtSaqsfZf0IitIaUU55ntcYo/ud0Pag5yGQiMF5ImfKP5L/PM/2QmyTz94fut76VUpS421LtS
-	5THU9NQjDlE4S60qaU4OgBLHhUACKJ9OtSe6hl3jJy0S7529nJ0ZLaZ64SUTRH2Xn27A41HQKAj
-	hAlsmTi0RRzvKfj5wrzznlg8F3jG8gFD7ikyyFjdI4YuKxQFq4we9ajg1gQMFk2aFkbHYeXcrDe
-	ALdNVqDrMNpCQRgSxfEtXscIWqEjTomHbiiQUfYbEVvJ25XT/f5rmlbOeiEOpcljkTC1UeYh1r1
-	7uAjuqz9rHMUFG1LdLKl1UqNDLJlS
-X-Received: by 2002:a05:6000:4510:b0:4a9:6c58:1799 with SMTP id ffacd0b85a97d-4cf498ba905mr8454578f8f.13.1796397870445;
-        Fri, 04 Dec 2026 07:24:30 -0800 (PST)
+        d=1e100.net; s=20260707; t=1796398133; x=1797002933;
+        h=in-reply-to:content-disposition:content-type:mime-version
+         :references:message-id:subject:cc:to:from:date:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=QNEsynuQDH04POZfVU7tNMhcRptx91w/Oak8ouJcOVU=;
+        b=Ovl3LknmLLu/xLdpH0BlP8qrm1jljHpqIwhHDfftLJXMR5ZM+kaHMmBzaT3O7s1zaX
+         G7y3jHtuKrHrXaKbqU2/pu9ojoxsOyHqEnFqqQllrgDq+9SLlk1EpTh2sghsDwXZnfq/
+         JaVZfZh2xdvwQxnRqnn8bEjcQQJHhetPSqU8kz8NlCcSUzffyRJ3kLmckyKr+XBrHHSP
+         tXTzZT11lsXFvvg0MCo3N2WXmgfYf0fviGgVHnSCmBggLhwdRiGZzSA4mf9kq9IBAuUE
+         HgBKxq39cRGUXp2FpTtJf9Ra11P2FOZ+DevePeQFUH5GL/8A9de8CanGTK279mu0k5GJ
+         sgNg==
+X-Forwarded-Encrypted: i=1; AL+hErF5fWnRJyvCAPavbswaiPR7VBvKi6Dg0Q/rg9gE69ErT6ifKsSiG460c4Uue/NLHZuE6gq3MTZaD2Qrxg==@lists.linux.dev
+X-Gm-Message-State: APuU4Z+A1ppwF0b1EhJayQq7Lt1OH/5bL8CuA4w9D21hQew6NO5WpKoF
+	edSiRERQDLB2mNrLwpYD6Ihk7Kcb6MifSxa7MdIeedo9f/+81H9oXrjN
+X-Gm-Gg: AZFdTZcFfFCzMPkt6t3gvLqo2N1lmQRuYES4qTqkJc7tJ4TxV0THUPHDMaG6dQJbq5E
+	Mn970tGlgtIvR71Khsv4cKDKlwE1lUcpQ+KwRiMeRBSNtOBYP9Wy4mkhSRGLoZTFMgvnI/fDF/Z
+	s2dfBYU4Q5VaEd0Q5+ltH+nGDSUv2PPpCUKcZMPYcUL9OybQU0mOyO4ElUbvnIDJuKktNKslemY
+	zZn1p49pHSnrdyp2o0aOs3IvXFgh6ICtOMbMETyl34VSIws5utEAW4i5uSsdjanRIR+BLz8Ak7w
+	gNyXTmC3XM0873ry+c8rhoBWGg2GPqGfknGTm5SLBioJuidWBRnj1p/1ctgv4Lh+R5+SpFulk8d
+	QxRqiaHudDdcwSlHAZfdqDXj0iIVwFFeQDBLaQHPps859aNc1uobXQ0f36ef5u6VbtCoW6pt8YK
+	0jP7/TN2UlnTlHMq4K2kGUIwPvH/LRT0XZdQcbZkvhyGn5tl1RgZyRyEad58lX9+1QbWgOetrOl
+	H+djWFeEL5AzQkWDd2h+cjIWTNRoh3+eSjoLqnQGLT3BWJVVOHQC35rIT4uIqzc36opDexGwPFb
+	WFdnsF3iIqXJoV2kZAEIThvi68/yNSkIDv8rdy51EDlUAuJu7lgK92Zpn04O2R0evyAsTCQotR4
+	18vN+evk/xUFR637V0fLVyC27eeg=
+X-Received: by 2002:a05:600c:4f4d:b0:4a5:e6fd:65e5 with SMTP id 5b1f17b1804b1-4bbeb8f5d66mr56907225e9.31.1796398132538;
+        Fri, 04 Dec 2026 07:28:52 -0800 (PST)
 Received: from ernest.hoecke-nb (248.201.173.83.static.wline.lns.sme.cust.swisscom.ch. [83.173.201.248])
-        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4d172e41d76sm5808420f8f.23.2026.12.04.07.24.29
+        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4d174c08b17sm5663010f8f.54.2026.12.04.07.28.51
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Fri, 04 Dec 2026 07:24:29 -0800 (PST)
+        Fri, 04 Dec 2026 07:28:52 -0800 (PST)
+Date: Fri, 4 Dec 2026 16:28:51 +0100
 From: Ernest Van Hoecke <ernestvanhoecke@gmail.com>
-Date: Fri, 04 Dec 2026 16:24:19 +0100
-Subject: [PATCH] Revert "drm: bridge: ti-sn65dsi83: Remove NO_HFP and
- NO_HBP mode flags for LVDS stability"
+To: Andrej Picej <andrej.picej@norik.com>
+Cc: Luca Ceresoli <luca.ceresoli@bootlin.com>, 
+	Francesco Dolcini <francesco@dolcini.it>, regressions@lists.linux.dev, tessolveupstream@gmail.com, 
+	andrzej.hajda@intel.com, neil.armstrong@linaro.org, rfoss@kernel.org, 
+	Laurent.pinchart@ideasonboard.com, jonas@kwiboo.se, jernej.skrabec@gmail.com, 
+	maarten.lankhorst@linux.intel.com, mripard@kernel.org, tzimmermann@suse.de, airlied@gmail.com, 
+	simona@ffwll.ch, marex@denx.de, valentin@compulab.co.il, 
+	philippe.schenker@toradex.com, alexander.stein@ew.tq-group.com, dri-devel@lists.freedesktop.org, 
+	linux-kernel@vger.kernel.org, Teresa Remmet <t.remmet@phytec.de>, upstream@lists.phytec.de
+Subject: Re: [PATCH v3 1/1] drm: bridge: ti-sn65dsi83: Fix DSI mode flags for
+ stable LVDS output
+Message-ID: <3upzghkw3iuxw4xxwdhoiwrb4kzcrtsoneqv5o52stl6u6nwfz@y5ozjdsjskh3>
+References: <DMTXMG427D7Z.MVUAQQE9B08W@bootlin.com>
+ <20261127124012.3664549-1-andrej.picej@norik.com>
 X-Mailing-List: regressions@lists.linux.dev
 List-Id: <regressions.lists.linux.dev>
 List-Post: <mailto:regressions@lists.linux.dev>
@@ -92,94 +105,100 @@ List-Unsubscribe: <mailto:regressions+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:regressions+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 7bit
-Message-Id: <20261204-sn65dsi83-revert-v1-1-8c20f86fa254@toradex.com>
-X-B4-Tracking: v=1; b=H4sIACLbEmsC/yWMSwqAMAwFryJZW2grfq8iLvykGhdVGhVBvLtRN
- w8G3swFjIGQoYouCHgQ0+IFTBxBP7V+REWDMFhtMyOj2GfpwFQkSu4YNqU73eYmtYUrHYi2BnR
- 0fsm6+Zn3bsZ+eztw3w+tkD0pdAAAAA==
-X-Change-ID: 20261202-sn65dsi83-revert-0b0a71528f9f
-To: Neil Armstrong <neil.armstrong@linaro.org>, 
- Dmitry Baryshkov <lumag@kernel.org>, 
- Luca Ceresoli <luca.ceresoli@bootlin.com>, Robert Foss <rfoss@kernel.org>, 
- Laurent Pinchart <Laurent.pinchart@ideasonboard.com>, 
- Jernej Skrabec <jernej.skrabec@gmail.com>, 
- Maarten Lankhorst <maarten.lankhorst@linux.intel.com>, 
- Maxime Ripard <mripard@kernel.org>, Thomas Zimmermann <tzimmermann@suse.de>, 
- David Airlie <airlied@gmail.com>, Simona Vetter <simona@ffwll.ch>, 
- Sudarshan Shetty <tessolveupstream@gmail.com>, 
- Andrej Picej <andrej.picej@norik.com>
-Cc: Francesco Dolcini <francesco@dolcini.it>, 
- Marek Vasut <marex@nabladev.com>, 
- Alexander Stein <alexander.stein@ew.tq-group.com>, 
- dri-devel@lists.freedesktop.org, linux-kernel@vger.kernel.org, 
- regressions@lists.linux.dev, 
- Ernest Van Hoecke <ernest.vanhoecke@toradex.com>, stable@vger.kernel.org
-X-Mailer: b4 0.16.0
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <20261127124012.3664549-1-andrej.picej@norik.com>
 
-From: Ernest Van Hoecke <ernest.vanhoecke@toradex.com>
+On Fri, Nov 27, 2026 at 01:40:12PM +0100, Andrej Picej wrote:
+> Hello Luca, Francesco, Ernest,
+> 
+> On Fri Nov 13, 2026 at 9:15 AM CET, Luca Ceresoli wrote:
+> > I hoped to get better info from Ernest. The commit looks correct so chances
+> > are that regression is caused but other bugs (incorrect timings, inaccurate
+> > clocks, etc).
+> 
+> I see the same regression on another board, the PHYTEC phyBOARD-Polis
+> i.MX8MM with the PEB-AV-10 adapter. This board also had a clock problem,
+> but with that fixed, the display is clean without
+> 4af021a97773 and glitches constantly with it. Details below, following
+> your list.
+> 
+> > * accurate description of what hardware breaks, with pipeline components
+> 
+> i.MX8MM LCDIF (mxsfb) -> samsung-dsim (4 lanes, video burst mode) ->
+> SN65DSI83 (single-link LVDS, LVDS clock taken from the DSI clock) ->
+> EDT ETML1010G3DRA panel, DT overlay
+> imx8mm-phyboard-polis-peb-av-10-etml1010g3dra.dtso.
+> 
+> > * panel timings (or, better, panel datasheet URL with that info)
+> 
+> panel-simple edt_etml1010g3dra, typical values: 72.4 MHz, 1280x800,
+> hfp 72, hbp 86, hsync 2, vfp 15, vbp 21, vsync 2.
+> 
+> > * exact kernel version (upstream kernel tag or SHA-1)
+> 
+> v7.4-rc2 (9d66f26fefac), and Frank Li's imx/fixes (acba37c2e2df, based
+> on v7.4-rc1).
+> 
+> > * clocks used and measured on the lines
+> 
+> Clocks read from the registers, not measured on the lines:
+> - LCDIF pixel clock: 72.375 MHz (video_pll1 144.75 MHz / 2, set by the
+>   DT fix [1])
+> - DSI: 434.4 Mbit/s per lane (samsung,burst-clock-frequency = <434400000>,
+>   DSIM PLLCTRL 0x0155541F), so the SN65DSI83 runs its LVDS clock at
+>   434.4 / 2 / 3 = 72.4 MHz
+> 
+> Without [1], the pixel clock is exactly 72.4 MHz, and the panel shows
+> line glitches even with 4af021a97773 reverted (about 12 per minute).
+> That is a separate, older problem of this board, which [1] fixes.
+> 
+> > * difference observed before/after the patch on the cables and in software
+> 
+>                          4af021a97773 applied   reverted
+>   without [1]            constant glitches      ~12 glitches/min
+>   with [1]               constant glitches      clean (50 display starts)
+> 
+> The glitch is a missing line for one frame. The SN65DSI83 does not
+> report an error (register 0xE5 stays 0). In software, 4af021a97773
+> changes the DSI mode flags from 0x2e3 to 0x283, and DSIM_CONFIG from
+> 0x1670707F to 0x1610707F, so the HFP and HBP blanking packets are
+> sent.
+> 
+> > * any other detail of your investigation
+> 
+> I think, but I'm not sure, that the HFP/HBP packets don't fit into the
+> line time, because the DSI link runs at exactly 72.4 MHz * 24 / 4 =
+> 434.4 Mbit/s per lane and has no headroom. As a quick test, a 724 Mbit/s
+> link with the SN65DSI83 DSI clock divider changed to 5 by hand was clean
+> with 4af021a97773 applied. That can't be set up properly without the DSI
+> link-rate negotiation discussed for patch 2/2.
+> 
+> Unlike on Ernest's board, disabling burst mode does not help here: with
+> patch 2/2 applied on top (DSIM_CONFIG 0x1210707F), the SN65DSI83
+> reports CHA_SYNCH_ERR (0xE5 = 0x80) and the driver resets the pipe
+> about once per second.
+> 
+> [1] https://lore.kernel.org/all/20261127093953.3541816-1-andrej.picej@norik.com/
+> 
+> Best regards,
+> Andrej
 
-This reverts commit 4af021a97773 ("drm: bridge: ti-sn65dsi83: Remove
-NO_HFP and NO_HBP mode flags for LVDS stability").
+Hi Andrej,
+Hi Luca,
 
-Since that commit, the DSI host sends HFP and HBP blanking packets (mode
-flags 0x2e3 become 0x283). On a Toradex Verdin iMX8M Plus (LCDIF ->
-samsung-dsim, 4 lanes, burst -> SN65DSI83 -> Riverdi RVT101HVLNWC00
-1280x800 LVDS panel) this makes the image unstable. Andrej Picej sees
-the same on a PHYTEC phyBOARD-Polis i.MX8MM with another panel [1].
+Thank you for your detailed report and investigation.
 
-Results on drm-misc-fixes (4d6d0a4639a3 ("gpio: tc358762: fix reset gpio
-handling")):
+I finally did some more testing on my side as well, and without a revert
+could not get past this issue, exept for hiding it with a longer HSYNC
+period. I could of course increase HSYNC but in that case I would expect
+other panels to be affected as well.
 
-  pixel clock  hfp/hsync/hbp  vfp/vsync/vbp  before  reverted
-  71.1 MHz     36/24/64       8/8/24         broken  OK
-  69.3 MHz     72/32/64       15/8/15        broken  OK
+Therefore I sent a revert patch with all the details Luca asked for and
+some more investigating:
+https://lore.kernel.org/all/20261204-sn65dsi83-revert-v1-1-8c20f86fa254@toradex.com/T/#u
 
-Pixel and DSI clocks are exact, with DSI at 6 x the pixel clock, as read
-from the registers. For 71.1 MHz, the video PLL is preset to 1066.5 MHz.
-Without that, clk-pll14xx picks a 4.55 GHz VCO, which adds occasional
-glitches of its own. The SN65DSI83 reports no errors (0xe5 stays 0). A
-longer HSYNC hides the problem. Dropping NO_HSA or zeroing HFP in
-samsung-dsim does not fix it, and dropping BURST does not fix Andrej's
-board [1].
+I'm still not sure what the root cause is though.
 
-The root cause is unknown. Andrej found that a faster DSI link works
-with the commit applied [1]. Luca noted that the commit did not fix his
-or the author's panel either [2]. Restore the previous mode flags until
-then.
-
-Fixes: 4af021a97773 ("drm: bridge: ti-sn65dsi83: Remove NO_HFP and NO_HBP mode flags for LVDS stability")
-Closes: https://lore.kernel.org/all/3hfae2i2i2toxbo7hg2if6pztaswgnfj65xfm2c4ofljc6jhua@slaqoewn4mxq/
-Reported-by: Andrej Picej <andrej.picej@norik.com>
-Closes: https://lore.kernel.org/all/20261127124012.3664549-1-andrej.picej@norik.com/ [1]
-Link: https://lore.kernel.org/all/DINH3J2SM26P.3KE6GE9VPB1OC@bootlin.com/ [2]
-Cc: stable@vger.kernel.org # v7.3+
-Signed-off-by: Ernest Van Hoecke <ernest.vanhoecke@toradex.com>
----
-Luca asked for a revert with these details in the regression thread:
-https://lore.kernel.org/all/DMTXMG427D7Z.MVUAQQE9B08W@bootlin.com/
----
- drivers/gpu/drm/bridge/ti-sn65dsi83.c | 1 +
- 1 file changed, 1 insertion(+)
-
-diff --git a/drivers/gpu/drm/bridge/ti-sn65dsi83.c b/drivers/gpu/drm/bridge/ti-sn65dsi83.c
-index eb5b249cc43c..e802d48c622a 100644
---- a/drivers/gpu/drm/bridge/ti-sn65dsi83.c
-+++ b/drivers/gpu/drm/bridge/ti-sn65dsi83.c
-@@ -974,6 +974,7 @@ static int sn65dsi83_host_attach(struct sn65dsi83 *ctx)
- 	dsi->lanes = dsi_lanes;
- 	dsi->format = MIPI_DSI_FMT_RGB888;
- 	dsi->mode_flags = MIPI_DSI_MODE_VIDEO | MIPI_DSI_MODE_VIDEO_BURST |
-+			  MIPI_DSI_MODE_VIDEO_NO_HFP | MIPI_DSI_MODE_VIDEO_NO_HBP |
- 			  MIPI_DSI_MODE_VIDEO_NO_HSA | MIPI_DSI_MODE_NO_EOT_PACKET;
- 
- 	ret = devm_mipi_dsi_attach(dev, dsi);
-
----
-base-commit: 4d6d0a4639a335df10598e6a4373299bc3f167c0
-change-id: 20261202-sn65dsi83-revert-0b0a71528f9f
-
-Best regards,
---  
-Ernest Van Hoecke <ernest.vanhoecke@toradex.com>
-
+Kind regards,
+Ernest
