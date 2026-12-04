@@ -1,63 +1,60 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796413799;
-	b=eCJN/dglaJLN7Sy64ew85NRDJlxkPFWUqI043PmUo3K2PNMgwMVYHjaCX9/Wf66GeTk/
-	 6S7SBHa7c+feArYsjbQUIeEu9V65GQ984B2zkeQX9ELKga7syZWcSyyvAdN/J8kCBi9zh
-	 33j+n31/jlTnxFjWQTHxbYYZeYcDpyqeWYqP8EWOiDhHzoLN20ghfukmfHBRSOBfqs0eq
-	 v9ZRN0pV+0zqICmrEbmSuQUOu02Fjn3p1pXsBB0ux9/6J6oxzcOwjXOy3VrOhVoRoGs57
-	 wLrZPSgIbHPvJ0smv3ZFpO2vXP7ywFtszZxvi0sZJ5Ffm1klhb0rkvK7IsZhWxxPu8Q==
+	t=1796413810;
+	b=aQX8eQScSb5i9/aPo6pKzNwVKG3109+Q2sGwHZzzCjrnWNeKY5ZfCRxElW7cD3/aov6m
+	 IUeZp3a33m5A0vEkdGBYCCcxZOAyLyPg864iHpj5uKxaD4U/CLvkz66QPEilWMzRziEUq
+	 wr3cL+tUkreCDpn7Rj4t6pdVd+GmkkJK++lE+RjHd4Y5I305DL0WB5g/yOos4vs9GqNlT
+	 VF4icSQU9VijxdwEJ8wAismmCj4tSH4lr3b+K6ZOd5spFv3MzmMUqal+xpMHu+52pn9Rt
+	 7bI1hdP2PEJM9p/i/Phl0WwDGDYhEt1XbW6uplACTUAflpEYBCpcMppV2dZAM85gOiA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796413799;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796413810;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding;
-	bh=QFkdA9u6+RSeAhBE18AWE0I9uNv1ZHDQqULm6ytwsCU=;
-	b=iyRoMpYeicOqM3e0y2FbT+nEsN6L7mNE1LdrzDfkoAvde9C8lJA97q4G788tE4IFpBUR
-	 tJT1aTjKOX9fdzDi7dQ93kGqYu3s2QRKevR3k2h+ni87p+EY2odvx+S1Vrwr2f2QnNA4a
-	 ClmPNzyOJmGZNCftoh/h0CknHiFwHQbh7HRUdOtZuJdcnSOW4SvzclSVqsoWxLGTnsvcR
-	 ruHgEibIfsQT+Cba10zQv8yGC5r8RWkax2NLuGjzMS/D5Taq/cg703G3xRW6uzRwW3Gxz
-	 ovEIBYl6PE1MrVQwc2g6QCRjviDULAHdC4eBE6Hnn++T8c4lsdCrl4Usx38jidatEfQ==
+	bh=CHZeRyUqS2m4fqIfSHSGaH8KcLiavcQJbKNj0zWcZi4=;
+	b=A9+GdWq0bxnoZatVupasXkxD66FRiEa5toTwbMrcFKs6vhq2iILo7mMH7gjdr9BOds0U
+	 ct8u7mNO4RR5+VBqxTnptIpIE8KNYPs1QvxXDh8oSLnSC4rmgnRRaxW5IQSyCM9POIz1K
+	 V3O/FsYIuNsY5JksOZfyMm9dNu5cjkOGTMpbQB3IyOxzdm5W4FdP3IjEKcbLXboWr2oR/
+	 WZ9WxlTQ4LobVVGOBH4XpZ8mZj+NQFRnTvRUC/ZuXctAJGA/arXdLj9BWRkOCCa1J8aFG
+	 xv9/3jfinNTft6ljotiV3P2IyganN1FffXidC7WtWFyJrUXSMcjkRcEk4wFACnHzavA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=KgG3gpUH;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Ek5zWnQ6;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 146E4606A322;
-	Fri,  4 Dec 2026 19:49:59 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D9B8C606A322;
+	Fri,  4 Dec 2026 19:50:10 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=KgG3gpUH
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 7436E1F00A06;
-	Fri,  4 Dec 2026 19:49:57 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Ek5zWnQ6
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 49A631F0093B;
+	Fri,  4 Dec 2026 19:50:09 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796413798;
-	bh=QFkdA9u6+RSeAhBE18AWE0I9uNv1ZHDQqULm6ytwsCU=;
+	s=k20260515; t=1796413810;
+	bh=CHZeRyUqS2m4fqIfSHSGaH8KcLiavcQJbKNj0zWcZi4=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=KgG3gpUH3cmeUSdQTkJjBLpgxCyWAaJc66pn3hgNYzVBIqw6bIOt3j0K5wBrNQHoQ
-	 kgtKyVgit8/JDZCgVt3VFOjZEKsqvhQjJKcj+aDzf08n6tfExi7t4AgJEAirUtEUzj
-	 EW5WTtixb6ghND1xfiXLAlkMiKilHkrSRX8DLsi41MldJRiij2FlA/892hP/BfAKjX
-	 rYANHOdhz92WWvIfHK8uldFOpBZeN6TMRwISO0aQhBiJBQtTx63KkB6pyHmEndhVzN
-	 9EUOFzUE0s7/efgZZmZU9buGVvArj3x/Doja3Fbb+U8Z4GClfsbNGrEAvtO9H64ndL
-	 7Shi+jO700V6w==
+	b=Ek5zWnQ67i7LjaxEIRcJyTGsCXaS2n/V8SMMRlmTATKkd0hDZ792Ox+sOif224AfD
+	 LsOQ5GyU2CiuOy/gtF3y4sp9K03tt3EOrZEV5ymAwAm6UozR8j/UtkMWwqmKZOEz0f
+	 uo9B6i3tigqR0Ioew6/gC4nUUEkjtf+Q4Jbw3/WbUFsztM6ORtkIHKZKVRJoh4r0ps
+	 ialu3GsvSypmdkyeYs+xlJGMMSivManCNEbY/qymM+w9N7uXaq6Jl/KpbQnxzBS5Ry
+	 aDLNscpmt30DpjMADGfn/6OzWtNMLtGzFlR7DDbmQP+yhb/6LDYC3Q9SuUIaXu8FXP
+	 2zjnPfv+qxP2w==
 From: Sasha Levin <sashal@kernel.org>
-To: Muchun Song <muchun.song@linux.dev>
+To: Julien Leclerc <julien.leclerc@saatchi.fr>,
+	Jeff Layton <jlayton@kernel.org>
 Cc: Sasha Levin <sashal@kernel.org>,
-	stable@vger.kernel.org,
+	linux-nfs@vger.kernel.org,
+	1153524@bugs.debian.org,
+	Chuck Lever <chuck.lever@oracle.com>,
 	regressions@lists.linux.dev,
-	Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
-	Kiryl Shutsemau <kas@kernel.org>,
-	Muchun Song <songmuchun@bytedance.com>,
-	Oscar Salvador <osalvador@suse.de>,
-	David Hildenbrand <david@kernel.org>,
-	Andrew Morton <akpm@linux-foundation.org>,
-	linux-mm@kvack.org,
-	Jason Baron <jbaron@akamai.com>
-Subject: Re: [REGRESSION] 6.18.y: HugeTLB vmemmap restore leaves stale struct pages since v6.18.51
-Date: Fri,  4 Dec 2026 14:49:41 -0500
-Message-ID: <2026-12-04-1-daily-reply-0001@kernel.org>
+	stable@vger.kernel.org,
+	Salvatore Bonaccorso <carnil@debian.org>
+Subject: Re: [PATCH 6.12.y 0/4] Backport for "NLM/NFSD: Fix lock notifications for async-capable"
+Date: Fri,  4 Dec 2026 14:49:49 -0500
+Message-ID: <2026-12-04-1-daily-reply-0009@kernel.org>
 X-Mailer: git-send-email 2.53.0
-In-Reply-To: <9F38E45B-A549-43CE-9A17-092603573F87@linux.dev>
-References: <9F38E45B-A549-43CE-9A17-092603573F87@linux.dev>
+In-Reply-To: <20261204142703.1100372-1-carnil@debian.org>
+References: <20261204142703.1100372-1-carnil@debian.org>
 X-Mailing-List: regressions@lists.linux.dev
 List-Id: <regressions.lists.linux.dev>
 List-Post: <mailto:regressions@lists.linux.dev>
@@ -69,12 +66,10 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-> Therefore, we do not need c0b495b91a47 or its fix, c7bde43f6daf ("mm/hugetlb_vmemmap:
-> fix incorrect vmemmap restore in rollback"). Commit b1b7c045e808 does not need any
-> additional adaptation after the reverts. Thus, all we need to do is revert the
-> latter two commits.
+> In Debian we will be in need to apply those ideally with the next round
+> of updates we are going to push.
 
-Queued the reverts for 6.18 and 6.12, thanks.
+Queued the series for 6.12, thanks.
 
 -- 
 Thanks,
