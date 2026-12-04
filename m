@@ -1,60 +1,55 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=185.67.36.66
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=185.246.85.4
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796417534;
-	b=2lkiN0k8UhoJKX3FhqXPtWhLZpXLe+WmOV9SgB/2kiSo7+j0ggYR8g+Jj9BsXsZ1WKkZ
-	 nOkg96mVjsJeSA4lgm2KC5N8JxHAAmHejZZGjRBXU4PJK+fEQiyvtBpy1qG7OFfJ0zKAL
-	 4B3KwWLqWDjWUxIvcHS5GZq9l4jq8ybhEfr61fZ2V29KszMczpdamOLPnbuvXe4aYpIky
-	 vXp4+sluoAhVjimr17rza6BgxO2AU1lRGYL6R6WHevkKvmfZY7SktX433iKL+y78lndMh
-	 9slkWAfefDOSEXHBxdOq9JFV1jYO6cdL5/v0sZlJip3kgfOg5F4NKRAYsOWogx79mAQ==
+	t=1796417666;
+	b=Jwgc5/hEocDt/f7cUi/wHuCjgT/hJZt2/PTOrX1EPER8zLDjOW5qTJvDjTyy/ior6WH0
+	 jE4MPu0wDW2JaGFvGXF44AcVwzhlglnJQ8S0xHc2oZrs20o93c1k7sDCoFR+VvW/frGMZ
+	 98GM2auf5ApqX5AfOtg2ZqQDPMPHCkZSnX9e9pupL+4E7fXLxVZ7em3RngLeTsbgd5nKq
+	 2suII/OU9e4HU80OIgE6YJrMnWNAzbXSgskwPzS6cPZ6+zW6ow41mY4U95O6GJmDiq3Ze
+	 XHuLntvlKWJEPnC3vLWPqtVy3zOggnFFx87jhioj9FFscgE7jBczvLfrT3Jw7S0HNjw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796417534;
-	h=DMARC-Filter:Received:DKIM-Signature:Received:From:To:Cc:Subject:
-	 Date:Message-ID:MIME-Version:Content-Type:Content-Transfer-Encoding;
-	bh=TTQ6FbjI6FybhZTzgHwNn94rcXiHz5a41NEuv4XKarg=;
-	b=YNDnzS7G67dgL1uDGQdQrrrC7/IgkOnYNWOH1JLFJVbH6TkXbOJz9zsqOnHIO0H8VJGo
-	 ZCJdGuK5qsVzm7qzwaiHjxqXIoj+BdTUCRdpSUyWpNTbiOkpuE9fyA+NzFjjpPRhXJVYm
-	 MQBazRNfMZKzFXXlU2WENglXKbJPkDWCRgTcy/Uxk9K4MgXyji9OAB/pck1SWZbTXW4KY
-	 KFKW6JIWD0UrcFNqkwyNIH4YkgQXlU+IhjmSsk755wCLAlEnOmaLLZtzd0FzOo341nxpw
-	 cukktMwSlGFYBLZsz0pX9xrKn0PwX714P0ClPVUjfNUc0IMQjne32G4mdRbOTSecXpQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796417666;
+	h=DMARC-Filter:Received:Received:Received:DKIM-Signature:Mime-Version:
+	 Content-Transfer-Encoding:Content-Type:Date:Message-Id:Subject:Cc:To:
+	 From:X-Mailer:References:In-Reply-To:X-Last-TLS-Session-Version;
+	bh=qNlT7EIqGw4xokEf0hDw5P4Kbs9iDbYS/bGPVnc/mVk=;
+	b=nYbsmdvfnuIaFFPPKM0fE1PW0tGGmCEiOcHF0UTA20Cu88ZrSJB006QRJ/atJwds+eTr
+	 ydlMbmo7HYk3foiSzkJM4QChR0ErHE0IzrZ9XWlHY4my2dk2tAvGx4fUPpUT8RYlv+B4G
+	 BkJbeInKmIprw6Rpe7WlIvD1kdAJP3W5mcyxTpcGHhoUg1EYzs4bd5i6/wSkXQf22UwKQ
+	 aRph76i4mZ5OhE4IDBCKVxU9PKj8DXWXMzDO5J+RKCiTTVwJHcutsl6cK2XjjuyggmJmm
+	 fGB7eaMBwzsEDnMUBb+tZus1Ep6FWO68VoMPDJbx7XwNgga9LHpTi53308KPkeDL58Q==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=posteo.net;
-	spf=pass smtp.mailfrom=posteo.net;
-	dkim=pass header.d=posteo.net header.i=@posteo.net header.a=rsa-sha256 header.s=1984.8680eb header.b="cFNfN/44";
-	arc=none smtp.remote-ip=185.67.36.66
-Received: from mout02.posteo.de (mout02.posteo.de [185.67.36.66])
+	dmarc=pass header.from=bootlin.com;
+	spf=pass smtp.mailfrom=bootlin.com;
+	dkim=pass header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=CuHDhROY;
+	arc=none smtp.remote-ip=185.246.85.4
+Received: from smtpout-03.galae.net (smtpout-03.galae.net [185.246.85.4])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1F464606A330
-	for <regressions@lists.linux.dev>; Fri,  4 Dec 2026 20:52:12 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 1F464606A330
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=posteo.net
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=posteo.net
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4854D606A32C
+	for <regressions@lists.linux.dev>; Fri,  4 Dec 2026 20:54:26 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 4854D606A32C
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=bootlin.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=bootlin.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=posteo.net header.i=@posteo.net header.a=rsa-sha256 header.s=1984.8680eb header.b=cFNfN/44
-Received: from submission (posteo.de [185.67.36.169]) 
-	by mout02.posteo.de (Postfix) with ESMTPS id 39028240101
-	for <regressions@lists.linux.dev>; Fri,  4 Dec 2026 21:52:10 +0100 (CET)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=posteo.net;
-	s=1984.8680eb; t=1796417530;
-	bh=TTQ6FbjI6FybhZTzgHwNn94rcXiHz5a41NEuv4XKarg=;
-	h=From:To:Cc:Subject:Date:Message-ID:MIME-Version:Content-Type:
-	 Content-Transfer-Encoding:From;
-	b=cFNfN/44cIRH9ve/za28lzMt+gjLPy+ARronzQM6hnxAbdJiQNYV+yUBKJOAijOru
-	 n0gTMpLE/JymyIlTAce+PZUO9M7WrScIiAMetaVXQkh9bXpN8J5v5r1j4n3CVZn5nu
-	 Ml620CK/P3OZ2pBtXwSe7g907zzFaDMev809y665sXUg2/aF3gq9AYU58pD+sLW2lu
-	 HlMDgB42ytYTgiD26yZK2tvayHMXU3iQuQNA8Z36+HEZdBRzpPryJMX76rn+V1gXEO
-	 1DcB/TwYPta8rxYiA5ZWVVf5RvxWCecmoRAnnYrtnK/TVc0PNukGkTjp/YA6Pzr92Q
-	 1MXDZmUJLnuaQ==
-Received: from customer (localhost [127.0.0.1])
-	by submission (posteo.de) with ESMTPSA id 4jh3Zx59KKz9rxG;
-	Fri,  4 Dec 2026 21:52:09 +0100 (CET)
-From: "lmxty" <lmxty@posteo.net>
-To: regressions@lists.linux.dev
-Cc: alsa-devel@alsa-project.org
-Subject: Regression: USB audio crackling on DAC SMSL DO400 (snd-usb-audio) introduced in 6.18.66
-Date: Fri, 04 Dec 2026 20:52:10 +0000
-Message-ID: <e9af2fe0-1266-4afd-9736-ee4ee3204c0e@aerion>
+	dkim=pass (2048-bit key, unprotected) header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=CuHDhROY
+Received: from smtpout-01.galae.net (smtpout-01.galae.net [212.83.139.233])
+	by smtpout-03.galae.net (Postfix) with ESMTPS id 78E434E418A0;
+	Fri,  4 Dec 2026 20:54:24 +0000 (UTC)
+Received: from mail.galae.net (mail.galae.net [212.83.136.155])
+	by smtpout-01.galae.net (Postfix) with ESMTPS id 2E999603C4;
+	Fri,  4 Dec 2026 20:54:24 +0000 (UTC)
+Received: from [127.0.0.1] (localhost [127.0.0.1]) by localhost (Mailerdaemon) with ESMTPSA id E1C1C11EA1779;
+	Fri, 04 Dec 2026 21:54:08 +0100 (CET)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=bootlin.com; s=dkim;
+	t=1796417658; h=from:subject:date:message-id:to:cc:mime-version:content-type:
+	 content-transfer-encoding:in-reply-to:references;
+	bh=qNlT7EIqGw4xokEf0hDw5P4Kbs9iDbYS/bGPVnc/mVk=;
+	b=CuHDhROYh//5rVMUYASQ1hVc0aPtIrdc8Y6U09v2ZMt1Pzm4SC6dp0x57WZ9t6QjvWVPke
+	b5gmevETuEt5N89zb85wx3FR4MFP0bHnX8lrkN8uckUeWPid2fxa+uAMVeCpCzKLW6uNqT
+	ojlW5HgZumoUQtTeWFQCv2Hmyr/yau8Rv6kQx2P9hAoVkNhso88UHdUtLXKWdEtbWfPSow
+	b/xYGkEf/bekcgFgM9q5NJe4rCTn5+l4DJmPD8iL55g6xFWmttgcVpGolg3PWy2B7f94qJ
+	hqoYZNBtrRS7uPihLPxDTepr85CWZTtUKKV9dN3JLS/TFpn3xMVBsrToJclpoQ==
 X-Mailing-List: regressions@lists.linux.dev
 List-Id: <regressions.lists.linux.dev>
 List-Post: <mailto:regressions@lists.linux.dev>
@@ -63,37 +58,142 @@ List-Subscribe: <mailto:regressions+subscribe@lists.linux.dev>
 List-Unsubscribe: <mailto:regressions+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:regressions+owner@lists.linux.dev>
 Precedence: list
-MIME-Version: 1.0
-Content-Type: text/plain; charset=utf-8
+Mime-Version: 1.0
 Content-Transfer-Encoding: quoted-printable
+Content-Type: text/plain; charset=UTF-8
+Date: Fri, 04 Dec 2026 21:54:07 +0100
+Message-Id: <DNC8WQAAW13P.19ELU6C84T1A1@bootlin.com>
+Subject: Re: [PATCH v3 1/1] drm: bridge: ti-sn65dsi83: Fix DSI mode flags
+ for stable LVDS output
+Cc: "Luca Ceresoli" <luca.ceresoli@bootlin.com>, "Francesco Dolcini"
+ <francesco@dolcini.it>, <regressions@lists.linux.dev>,
+ <tessolveupstream@gmail.com>, <andrzej.hajda@intel.com>,
+ <neil.armstrong@linaro.org>, <rfoss@kernel.org>,
+ <Laurent.pinchart@ideasonboard.com>, <jonas@kwiboo.se>,
+ <jernej.skrabec@gmail.com>, <maarten.lankhorst@linux.intel.com>,
+ <mripard@kernel.org>, <tzimmermann@suse.de>, <airlied@gmail.com>,
+ <simona@ffwll.ch>, <marex@denx.de>, <valentin@compulab.co.il>,
+ <philippe.schenker@toradex.com>, <alexander.stein@ew.tq-group.com>,
+ <dri-devel@lists.freedesktop.org>, <linux-kernel@vger.kernel.org>, "Teresa
+ Remmet" <t.remmet@phytec.de>, <upstream@lists.phytec.de>
+To: "Ernest Van Hoecke" <ernestvanhoecke@gmail.com>, "Andrej Picej"
+ <andrej.picej@norik.com>
+From: "Luca Ceresoli" <luca.ceresoli@bootlin.com>
+X-Mailer: aerc 0.22.0
+References: <DMTXMG427D7Z.MVUAQQE9B08W@bootlin.com>
+ <20261127124012.3664549-1-andrej.picej@norik.com>
+ <3upzghkw3iuxw4xxwdhoiwrb4kzcrtsoneqv5o52stl6u6nwfz@y5ozjdsjskh3>
+In-Reply-To: <3upzghkw3iuxw4xxwdhoiwrb4kzcrtsoneqv5o52stl6u6nwfz@y5ozjdsjskh3>
+X-Last-TLS-Session-Version: TLSv1.3
 
-Hi,
+Hello Ernest, Andrej,
 
-I am reporting a regression in USB audio playback with my SMSL DO400 DAC.
-Good kernel: 6.18.65 Bad kernel: 6.18.66 (and later, including current 7.x)
+On Fri Dec 4, 2026 at 4:28 PM CET, Ernest Van Hoecke wrote:
+> On Fri, Nov 27, 2026 at 01:40:12PM +0100, Andrej Picej wrote:
+>> Hello Luca, Francesco, Ernest,
+>>
+>> On Fri Nov 13, 2026 at 9:15 AM CET, Luca Ceresoli wrote:
+>> > I hoped to get better info from Ernest. The commit looks correct so ch=
+ances
+>> > are that regression is caused but other bugs (incorrect timings, inacc=
+urate
+>> > clocks, etc).
+>>
+>> I see the same regression on another board, the PHYTEC phyBOARD-Polis
+>> i.MX8MM with the PEB-AV-10 adapter. This board also had a clock problem,
+>> but with that fixed, the display is clean without
+>> 4af021a97773 and glitches constantly with it. Details below, following
+>> your list.
+>>
+>> > * accurate description of what hardware breaks, with pipeline componen=
+ts
+>>
+>> i.MX8MM LCDIF (mxsfb) -> samsung-dsim (4 lanes, video burst mode) ->
+>> SN65DSI83 (single-link LVDS, LVDS clock taken from the DSI clock) ->
+>> EDT ETML1010G3DRA panel, DT overlay
+>> imx8mm-phyboard-polis-peb-av-10-etml1010g3dra.dtso.
+>>
+>> > * panel timings (or, better, panel datasheet URL with that info)
+>>
+>> panel-simple edt_etml1010g3dra, typical values: 72.4 MHz, 1280x800,
+>> hfp 72, hbp 86, hsync 2, vfp 15, vbp 21, vsync 2.
+>>
+>> > * exact kernel version (upstream kernel tag or SHA-1)
+>>
+>> v7.4-rc2 (9d66f26fefac), and Frank Li's imx/fixes (acba37c2e2df, based
+>> on v7.4-rc1).
+>>
+>> > * clocks used and measured on the lines
+>>
+>> Clocks read from the registers, not measured on the lines:
+>> - LCDIF pixel clock: 72.375 MHz (video_pll1 144.75 MHz / 2, set by the
+>>   DT fix [1])
+>> - DSI: 434.4 Mbit/s per lane (samsung,burst-clock-frequency =3D <4344000=
+00>,
+>>   DSIM PLLCTRL 0x0155541F), so the SN65DSI83 runs its LVDS clock at
+>>   434.4 / 2 / 3 =3D 72.4 MHz
+>>
+>> Without [1], the pixel clock is exactly 72.4 MHz, and the panel shows
+>> line glitches even with 4af021a97773 reverted (about 12 per minute).
+>> That is a separate, older problem of this board, which [1] fixes.
+>>
+>> > * difference observed before/after the patch on the cables and in soft=
+ware
+>>
+>>                          4af021a97773 applied   reverted
+>>   without [1]            constant glitches      ~12 glitches/min
+>>   with [1]               constant glitches      clean (50 display starts=
+)
+>>
+>> The glitch is a missing line for one frame. The SN65DSI83 does not
+>> report an error (register 0xE5 stays 0). In software, 4af021a97773
+>> changes the DSI mode flags from 0x2e3 to 0x283, and DSIM_CONFIG from
+>> 0x1670707F to 0x1610707F, so the HFP and HBP blanking packets are
+>> sent.
+>>
+>> > * any other detail of your investigation
+>>
+>> I think, but I'm not sure, that the HFP/HBP packets don't fit into the
+>> line time, because the DSI link runs at exactly 72.4 MHz * 24 / 4 =3D
+>> 434.4 Mbit/s per lane and has no headroom. As a quick test, a 724 Mbit/s
+>> link with the SN65DSI83 DSI clock divider changed to 5 by hand was clean
+>> with 4af021a97773 applied. That can't be set up properly without the DSI
+>> link-rate negotiation discussed for patch 2/2.
+>>
+>> Unlike on Ernest's board, disabling burst mode does not help here: with
+>> patch 2/2 applied on top (DSIM_CONFIG 0x1210707F), the SN65DSI83
+>> reports CHA_SYNCH_ERR (0xE5 =3D 0x80) and the driver resets the pipe
+>> about once per second.
+>>
+>> [1] https://lore.kernel.org/all/20261127093953.3541816-1-andrej.picej@no=
+rik.com/
+>>
+>> Best regards,
+>> Andrej
+>
+> Hi Andrej,
+> Hi Luca,
+>
+> Thank you for your detailed report and investigation.
+>
+> I finally did some more testing on my side as well, and without a revert
+> could not get past this issue, exept for hiding it with a longer HSYNC
+> period. I could of course increase HSYNC but in that case I would expect
+> other panels to be affected as well.
 
-Hardware: DAC: SMSL DO400 (USB Audio Class, XMOS-based)
-Appears in ALSA/PipeWire as: alsa_output.usb-SMSL_SMSL_USB_AUDIO-00.analog-=
-stereo
-Connected via USB
+Thanks both for the analysis work. Andrej's report is very detailed, but
+sadly it looks like there's no code that works for all cases.
 
-Symptoms:
-Audible crackling during normal playback on the SMSL DO400.
-The problem appeared starting with kernel 6.18.66.
-No errors or warnings in dmesg, journalctl, or pw-top.
-Recording the monitor of the playback sink produces a clean file:
-pw-record -P stream.capture.sink=3Dtrue --target alsa_output.usb-SMSL_SMSL_=
-USB_AUDIO-00.analog-stereo test.wav
-Playing the recorded file back has no crackling. This indicates the digital=
- stream leaving PipeWire/ALSA is clean and the issue occurs in the real-tim=
-e USB isochronous / feedback path.
+> Therefore I sent a revert patch with all the details Luca asked for and
+> some more investigating:
+> https://lore.kernel.org/all/20261204-sn65dsi83-revert-v1-1-8c20f86fa254@t=
+oradex.com/T/#u
 
-Additional notes:
-Suspected related change in 6.18.66: ALSA: usb-audio: Drop capture packets =
-with bogus actual_length (and possibly other recent implicit-feedback / pac=
-ket handling changes). Many XMOS DACs rely on a feedback endpoint even for =
-playback.
-I am happy to provide more details (lsusb -v, /proc/asound/card*/stream*, p=
-ure ALSA test results, different sample rates, etc.) or test patches.
-Thank you.
-Best regards,
+Thanks. I'm looking at it.
+
+Luca
+
+--
+Luca Ceresoli, Bootlin
+Embedded Linux and Kernel engineering
+https://bootlin.com
