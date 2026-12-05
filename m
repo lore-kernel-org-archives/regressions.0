@@ -1,108 +1,98 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.52
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796439368;
-	b=xlaYC6rcr8CC+7NHiUfteIfHoFnPxWHypYoic+n4PPWO3eHaM5wJDuND52gO/yZtT6G0
-	 ZUvbOsMkod11KldCAYd4i8W1fWVHrOSjhNyJhK+u6ssT05HvPST7MyqaDCv+/ot25Cn2y
-	 w6NSGhsVXkfNMUGOkFie14Hr2ByXXh+lk8VIDcLeJV0CIbVz4kbZYd/rAXIXzNQcpXxqG
-	 S62udJ6UJNk41ybh+YL3HSRQdha34LLSJ4Nf0KaQQZzrNrB1ZVsh/del8u8MeGNh5Ca0D
-	 wyDDydILZqivMhmyUPBP1K9KP/AHgprgOG5FQRDENnknAdH17WYsgMz0JKtf4jWzRHA==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796439368;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
-	 MIME-Version:Content-Type:Content-Transfer-Encoding;
-	bh=XFa8mHNfW/QU+OXdsvpqpMN2uZJ9/uvyQYKJ0oHwajU=;
-	b=CLhHJb9CgB7u6QZ0nW4EKNXCLl3RnnRY+MJwoLOPSluvdnGLGc7+f8bZmyXgchumVhx2
-	 USKwPAeICBO9K+CYdUdRHWj7hqme7Ep2SZW+NH/pNpafyd40zikebSZ34dHpO+Z5lS2tN
-	 S0kNlukR0VSvkas5Y9NL/Uf+AGGWbCPMy3VqGQrJv932Z++lwia1gJtC4p3iIn95t5Vb7
-	 aAvz4axs5nIsI/HRp6dCYD2E8D6GQhYTO11aY2K3iY4BdKL+UiwjjcaDO016v8ctO6Mpe
-	 Ck34yiOjoMr/8HCwuAX9jkPWUjgwrKlOa30msHd9ZhvfZlDqy2d4uJUx5aFP6maqapQ==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b="0VBNaM/l";
-	arc=none smtp.remote-ip=74.125.82.52
-Received: from mail-dl1-f52.google.com (mail-dl1-f52.google.com [74.125.82.52])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=205.220.189.240
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1796444496;
+	b=n2+YFZwp+6rhgWNcFSBOU5lNH+AxDLFtogUXChh4D8jZPSZtHk0DO4q6Tu5OldCaG3hj
+	 SozUPmge0+MG3GkutdGGfYJmjnFrcemrXSvca+yxsvbi5PIZV0X+SKA08FUOmn8cs68Zc
+	 mJ6vLJKpYAJGBOLhAeIEf7tgdEbCSuEsDmMP1UhFTo3SxPx8qxOu3Drk19JeLCoQZaH3G
+	 8tb+moBuTiOe4TDCXnnid3H9kjdlVnIZ5x+Kw0w2MnAJPiab5/RFLVkydEPtalDfQJLsy
+	 NuH6mQXqQVk5ABiRd24BCSGQiUnpvk7NLgB7itsDXSVvYCI/1nlPvPzE0DeeyAGsq6A==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796444496;
+	h=DMARC-Filter:Received:X-Virus-Scanned:Received:Received:Received:
+	 From:To:Cc:Subject:In-Reply-To:References:Date:Message-ID:
+	 Content-Type:Content-Transfer-Encoding:X-ClientProxiedBy:MIME-Version:
+	 X-MS-PublicTrafficType:X-MS-TrafficTypeDiagnostic:
+	 X-MS-Office365-Filtering-Correlation-Id:X-MS-Exchange-SenderADCheck:
+	 X-MS-Exchange-AntiSpam-Relay:X-Microsoft-Antispam:
+	 X-Microsoft-Antispam-Message-Info:X-Forefront-Antispam-Report:
+	 X-MS-Exchange-AntiSpam-MessageData-ChunkCount:
+	 X-MS-Exchange-AntiSpam-MessageData-0:X-Exchange-RoutingPolicyChecked:
+	 X-MS-Exchange-AntiSpam-ExternalHop-MessageData-ChunkCount:
+	 X-MS-Exchange-AntiSpam-ExternalHop-MessageData-0:X-OriginatorOrg:
+	 X-MS-Exchange-CrossTenant-Network-Message-Id:
+	 X-MS-Exchange-CrossTenant-AuthSource:X-MS-Exchange-CrossTenant-AuthAs:
+	 X-MS-Exchange-CrossTenant-OriginalArrivalTime:
+	 X-MS-Exchange-CrossTenant-FromEntityHeader:
+	 X-MS-Exchange-CrossTenant-Id:X-MS-Exchange-CrossTenant-MailboxType:
+	 X-MS-Exchange-CrossTenant-UserPrincipalName:
+	 X-MS-Exchange-Transport-CrossTenantHeadersStamped:X-MDID:X-PPE-STACK:
+	 X-MDID-O:X-PPE-TRUSTED;
+	bh=nhI8r4yh9D5HbfjHoI71+diwNVakvyRhxrO1YPdL1ro=;
+	b=uuFdRHWG8yX7At8RFP1G3r+7ErUbtDmyu+0I4xz/XOmzWg+iXBgRnyLz2KVdDfGQRhmv
+	 Hcsl6G4RdvwnQk6BadlYu34U88wVUcEsu8VMWv6ken/GMWbKrJ/lrVnos0ABF7YFJuq2N
+	 5v7dIjTWOguKzjQvBnW3p9Y6RmxvVUHJukVHlUqRH8U4FkW6qDEPhsH5RxDyYYZ2ADtOW
+	 /TDpS1z9LYhbEP2f9c8OWI9SVRqU/W2LqOxgA+jF5n9Wlbzga3rOjEGP1gIF/zOCv/FOw
+	 Nj9BTBeNzHqfggtaEZWy1XghOBf6MhR+PT7Xlg2AkBt5r1nl3NbtFp17JAm25HGa6dA==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=none header.from=lamco.io;
+	spf=pass smtp.mailfrom=lamco.io;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=205.220.189.240
+Received: from dispatch1-usg1.ppe-hosted.com (dispatch1-usg1.ppe-hosted.com [205.220.189.240])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2F277606A322
-	for <regressions@lists.linux.dev>; Sat,  5 Dec 2026 02:56:07 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 2F277606A322
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=0VBNaM/l
-Received: by mail-dl1-f52.google.com with SMTP id a92af1059eb24-170135e43c7so3628266c88.0
-        for <regressions@lists.linux.dev>; Fri, 04 Dec 2026 18:56:07 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796439367; x=1797044167; darn=lists.linux.dev;
-        h=content-transfer-encoding:content-type:mime-version:references
-         :in-reply-to:message-id:date:subject:cc:to:from:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=XFa8mHNfW/QU+OXdsvpqpMN2uZJ9/uvyQYKJ0oHwajU=;
-        b=0VBNaM/lp0uu9k0IDzy9IKrnRCHqJtO0EQL8cvUTcXSAkvbdnz/KaVpKtonckHTG34
-         FTXNuH86U47Y4h//XAgMO1pjev3hRF7/k5OAE4XWvQ1KDoZSzz/IhCPasyNGepJwvAGI
-         J7pBOssWQKIeTzl1xwemLPGfhlBo0d0TgbnlrOXi47UaMEL1aHSOmQBSeaOisJIZK/p6
-         knnFGTtgY2l2Vo+wB6MWAwu7amkV17IgiUUOdE7jWRvyo6ggFvwk2dmx9FXQEaEsjYVS
-         5EJptX91aimzXIy3aaq2nBwkQmFb+1W4rtOSiFKvVOxvSPLwyiNst+f3/ucOrmKSbbDR
-         DBrQ==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796439367; x=1797044167;
-        h=content-transfer-encoding:content-type:mime-version:references
-         :in-reply-to:message-id:date:subject:cc:to:from:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=XFa8mHNfW/QU+OXdsvpqpMN2uZJ9/uvyQYKJ0oHwajU=;
-        b=E/iTus5RVI9dMok7Pccz2qhZK5gpdOj30JFfXiiGrm1ke5oWx1oiIOpFQ5gcMObumA
-         lSVyCWRvDwS32W0ELHW4gp18hXi34PHATiLoEbzFrKFcFq6VHyk1p7/HvAdWzeA+oHry
-         svdKTCJSjOpKpkhTxrGQXT+k7CqTXUMsk318pK4UXJ2itMxXn3mubPFKXXoC4dTtdXKH
-         hcaNl+d1yalvzl2YX33r/rP+z6RrpZiZOV+JynvR77u8iD97K6vzk3GHuCqF4f22xBVo
-         6MZFgyyCxkMHwjEa3ffrwdvDtRxWq/hSaEIge0fh85vNuTZPOq063oKZFZ3QPPsIqr9C
-         hcxg==
-X-Forwarded-Encrypted: i=1; AL+hErGLA4MxWTNB9m9EMpXttb/LbY8QGHE+SIYva7ZVqLdf+aOo4LKbuZij7qyJvCCOgsCtpoxdYBYUL0nsLQ==@lists.linux.dev
-X-Gm-Message-State: APuU4Z+RzkOupUrO4mucQhwDzSpA/uARZCfLSxw7IsYS7I0WyQ0sk5AD
-	QUZ/dn/D26ypxGXkEi2GlSVVz7NA/zHeF4kPiUo1BY5XWv1SeRzD2RANlFX34uuoiPNs
-X-Gm-Gg: AZFdTZfSlWSFDx7y+XJaVUbHPgshrlI9ihGlaHexPJr9hAoiwjMc2tkMG8vQHYunC8R
-	4e208bQwxjeYTiAPPyzKaADEWmfZeHbQDRc0AIkn0+QO5sFke5KSCoT/ioe6o5f1jefYuj3W99j
-	K8rjLn04lxOMmOT5colhWQfTd503CjoE0B0FCMZQZewZ/sQfXeniloUe/NHh+CibAcgq6ZQwt1x
-	FaquVCbVxe9ViJGDqQDMRlvgsYGHSU/b91KFPwwGsBThUJatLYpyQWQis0jVllVXQ2dqynAYOLq
-	0GwWUFZtpz0X7hMVampOiFUcKSRA67NBJ7qWxDdbGHylLeujoKJuMbhLLS77wHqwHASuQcCimPC
-	e/zRXqBmXCsj62hcKKiVNtgeRrEgDBkjKHYAIZ7/dvGz4zOZP+xLdRX+WqGoQkT2h5vtVeeij0K
-	Jd6vS89SHaeWRGX0ek0Wh1AcvnnqauLzH/htrwH5Ngneh5te9UCJG8lfa8H7RTy+L8pH3n797wC
-	not4RhGc7zwE4JM3Xg8XwEhcom+WHhghSPpjhAze1kkJNP6b5r2Excktp5eE6TfhHUkLwqER7zd
-	e7LNaR/JVPsvHye4wf5b1v/csben1jLGMtdpdaHVPqC8gkdCElHqodFOXukaauVUNck7
-X-Received: by 2002:a05:693c:820a:b0:387:48ee:da5 with SMTP id 5a478bee46e88-38752173a51mr4152791eec.34.1796439367186;
-        Fri, 04 Dec 2026 18:56:07 -0800 (PST)
-Received: from cachyos-x8664 ([179.182.114.114])
-        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-3875218bd23sm13276390eec.8.2026.12.04.18.56.03
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Fri, 04 Dec 2026 18:56:06 -0800 (PST)
-From: Rogerio Lucas <rogeriolucas@gmail.com>
-To: Natalie Vock <nat@pixelcluster.dev>,
-	Arun Pravin <arunpravin.paneerselvam@amd.com>,
-	Christian Koenig <christian.koenig@amd.com>,
-	Matthew Brost <matthew.brost@intel.com>
-Cc: Rogerio Lucas <rogeriolucas@gmail.com>,
-	Huang Rui <ray.huang@amd.com>,
-	Matthew Auld <matthew.auld@intel.com>,
-	=?UTF-8?q?Thomas=20Hellstr=C3=B6m?= <thomas.hellstrom@linux.intel.com>,
-	Alex Deucher <alexander.deucher@amd.com>,
-	Maarten Lankhorst <maarten.lankhorst@linux.intel.com>,
-	Maxime Ripard <mripard@kernel.org>,
-	Thomas Zimmermann <tzimmermann@suse.de>,
-	dri-devel@lists.freedesktop.org,
-	amd-gfx@lists.freedesktop.org,
-	intel-xe@lists.freedesktop.org,
-	regressions@lists.linux.dev,
-	stable@vger.kernel.org
-Subject: [PATCH] Revert "drm/ttm/pool: Try harder for beneficial orders"
-Date: Fri,  4 Dec 2026 23:44:57 -0300
-Message-ID: <20261205024457.1581691-2-rogeriolucas@gmail.com>
-X-Mailer: git-send-email 2.56.1
-In-Reply-To: <20261205024457.1581691-1-rogeriolucas@gmail.com>
-References: <20261205024457.1581691-1-rogeriolucas@gmail.com>
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AAE31606A682
+	for <regressions@lists.linux.dev>; Sat,  5 Dec 2026 04:21:35 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org AAE31606A682
+Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=lamco.io
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=lamco.io
+Received: from m0423796.ppops.net (ip6-localhost [127.0.0.1])
+	by engine.ppe-hosted.com (PPE Hosted ESMTP Server) with ESMTP id A0CC180060;
+	Sat,  5 Dec 2026 04:21:29 +0000 (UTC)
+X-Virus-Scanned: Proofpoint Essentials engine
+Received: from CO1PR03CU002.outbound.protection.outlook.com (mail-westus2azon11020087.outbound.protection.outlook.com [52.101.46.87])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange ECDHE (P-384) server-signature RSA-PSS (4096 bits) server-digest SHA256)
+	(No client certificate requested)
+	by mx1-usg1.ppe-hosted.com (PPE Hosted ESMTP Server) with ESMTPS id 717238C005D;
+	Sat,  5 Dec 2026 04:21:28 +0000 (UTC)
+ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
+ b=b3rmXhNoXtjst6JuEcCwqgCtTJbcphYrHeCOjfyHb8+KDw6+8KsiB1ruY/mffzBqOo3Zavsn+GMw7UYWlf1Ls6tU5po7xfrSqg8KElCTxcF/BFa6rrlznV7iBGUK+cSUwhOsQ1yKlVA0A3gGB5jkaiOLypdNkct6tv0ljTuLmGZ7hAcH90QSzilm7QSuytiCor0CUVa/5KEsh4EzHvjQ/gN2mujr1Zy+7ec2KKEolpnJiglQp0QcrXEd9jFCbXQM0kVU2d5yh3MJ4TacfHjUNUmyp78g593nXNFglKM4+U/1bdlvgqgObVcly+R0WLG2VkeWLTlLf5uuTW5P8ErdKw==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
+ s=arcselector10001;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
+ bh=nhI8r4yh9D5HbfjHoI71+diwNVakvyRhxrO1YPdL1ro=;
+ b=fm3dVKAwEQCRNzFJFaa4B8zuBKGsZfOmvLiEn9UfmC35dgZjapWu4YHO3irUrecc3h/mlgbeqdAI6+3u4Z6G+/axv2FjUwe5SXD8wIUqsir5+v9YZgSbyMSPGKl8vVj9rYudKxGzI7Yu1k39VbjiJrbg3QXLlXSpRcttudlggQP4ytbnOkeDfGMK15d81RSF2MEm77KIqArahXqFVFlYpWwmhHsLJQtG/fSzIaHpkg2jHk1DkRCq0jtWx9BObA7xjiFPPoJ05CPu+iNj+EjmB63G2VFU2deNV0+HdQ8QpBKISy7qGZLSeYuERdmTmZqtgd4Uj9vxkzJil4UPlr6yiQ==
+ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
+ smtp.mailfrom=lamco.io; dmarc=pass action=none header.from=lamco.io;
+ dkim=pass header.d=lamco.io; arc=none
+Authentication-Results: mx.microsoft.com 1; dkim=none (message not signed)
+ header.d=none;dmarc=none action=none header.from=lamco.io;
+Received: from CH0PR07MB9822.namprd07.prod.outlook.com (2603:10b6:610:190::5)
+ by LV3PR07MB10496.namprd07.prod.outlook.com (2603:10b6:408:23d::7) with
+ Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.688.13; Sat, 5 Dec
+ 2026 04:21:25 +0000
+Received: from CH0PR07MB9822.namprd07.prod.outlook.com
+ ([fe80::87f5:6b57:7b0c:97e0]) by CH0PR07MB9822.namprd07.prod.outlook.com
+ ([fe80::87f5:6b57:7b0c:97e0%5]) with mapi id 15.21.0662.007; Sat, 5 Dec 2026
+ 04:21:25 +0000
+From: Greg Lamberson <greg@lamco.io>
+To: Ilpo =?utf-8?q?J=C3=A4rvinen?= <ilpo.jarvinen@linux.intel.com>
+Cc: Bjorn Helgaas <bhelgaas@google.com>, linux-pci@vger.kernel.org,
+ linux-kernel@vger.kernel.org, regressions@lists.linux.dev
+Subject: Re: [PATCH] PCI: Don't move a window's start when it holds a
+ non-power-of-2 resource
+In-Reply-To: <14697f43-d43b-886d-7cc9-36f96c3f100d@linux.intel.com>
+References: <179619168710.49678.17788537403657229665@lamco.io>
+ <14697f43-d43b-886d-7cc9-36f96c3f100d@linux.intel.com>
+Date: Fri, 04 Dec 2026 22:21:18 -0600
+Message-ID: <179644447830.19858.10719557155639455044@lamco.io>
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 8bit
+X-ClientProxiedBy: CH2PR02CA0010.namprd02.prod.outlook.com
+ (2603:10b6:610:4e::20) To CH0PR07MB9822.namprd07.prod.outlook.com
+ (2603:10b6:610:190::5)
 X-Mailing-List: regressions@lists.linux.dev
 List-Id: <regressions.lists.linux.dev>
 List-Post: <mailto:regressions@lists.linux.dev>
@@ -112,63 +102,115 @@ List-Unsubscribe: <mailto:regressions+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:regressions+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 8bit
+X-MS-PublicTrafficType: Email
+X-MS-TrafficTypeDiagnostic: CH0PR07MB9822:EE_|LV3PR07MB10496:EE_
+X-MS-Office365-Filtering-Correlation-Id: 3f585ffe-209a-4f6a-1c31-08df5287395f
+X-MS-Exchange-SenderADCheck: 1
+X-MS-Exchange-AntiSpam-Relay: 0
+X-Microsoft-Antispam:
+	BCL:0;ARA:13230040|1800799024|10070799003|366016|23010399003|376014|4143699003|5023799004|261009223027099003|22082099003|18002099003|260925021911599003|260925022911599003|261028144727099003|260925021311599003|10067099003|56012099006|261026121527099003|261021121427099003|261102123227099003|261026140227099003|261022075727099003|261022105027099003;
+X-Microsoft-Antispam-Message-Info:
+	LphorqjHGdAND9kocyweVdvoo3y10QZZ+l1j5rCubqi9CdmtP42IR3qAZdxzFNX1etMhYnUbeU+LAnJlpYBmPBat8BvJZrDtufd1pKPAcyMPMjH3YVcNlfYaSaJ3VDgNBishgjRm0+N5lQfMsx4aRy4F+r5ljuOohwoZCyTz9uTOU94+rrXTv5FoXCL5TeUD2oRbWcGOGkVy3xvVRxpX9lxxOw3hW4ObKWHanZRryURyHi5wCjDcPoEJsycVhsByxgGoK97RZn2GRgsewYPO0en9Cx3sHr+zU+7hDjB+87gfUicrzPNai8c7jaTz/M0rF+JCtsy/1jBMMFH3qqVmo0rbeYF2VTTMTl+4Zey9v3lTD0yRN4F51PVFdXYUZMohPcrt2VOPPFoeWV8JpfBBReGJPG9KIavpMsZ5gajHFDn+L94K6+SPcMn18zYVy8065iek1iYkv9e60yoHCfOba3XDULaSb0A11SURBYvTqOpcZUJUhetJxgcSBrNrUP6bTd0Q/wqclrD+fnHHfP/pFNprPuE5kz19kNdfPGylKe4uMrYgJ0jpmfwO4nGSXP4ghy1MB7lwLIaqYD6yzPRes6kHX0ondpStcYTMfWhUdKWff9ZAgGWJJAV3e0l88V+N
+X-Forefront-Antispam-Report:
+	CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:CH0PR07MB9822.namprd07.prod.outlook.com;PTR:;CAT:NONE;SFS:(13230040)(1800799024)(10070799003)(366016)(23010399003)(376014)(4143699003)(5023799004)(261009223027099003)(22082099003)(18002099003)(260925021911599003)(260925022911599003)(261028144727099003)(260925021311599003)(10067099003)(56012099006)(261026121527099003)(261021121427099003)(261102123227099003)(261026140227099003)(261022075727099003)(261022105027099003);DIR:OUT;SFP:1102;
+X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
+X-MS-Exchange-AntiSpam-MessageData-0:
+	=?utf-8?B?cVpEWWFqMnVwYUF2cG1jOUxyYWpBSzNKNktFRWlQeEJrMTd4SmRnNW5PWEF3?=
+ =?utf-8?B?TnhZTnJBSjd6QUJKN1RVSzVlN2tkRTA4eUlIM3dxRVpRem0xalY3TUhNRWVv?=
+ =?utf-8?B?RmFVUU8rRDM1UVFKQ2YxZEFZZFE4VmcvbFQzVmtJTEZycVlKZHA4WkN5bXFF?=
+ =?utf-8?B?OWhWSStXMGVYTWF1bDNLa3JDWUtNV0cwM0RNbEh2am5zd3ZmeWw1a0kwcE5z?=
+ =?utf-8?B?OVh6QjRmZHlVdW1Rd3RHR1BvWXE0WHdQVTNsSVpOU2RBWlZCTmwvQWZ4enMv?=
+ =?utf-8?B?UTUyUXZCbStaak9KZnhUWXdXUk00UTlydmMwUDd3emNWeWlIVm14REN5Q1kx?=
+ =?utf-8?B?a2h6Zjk2QnRHdndHRjVZcU9JRHBQNDJCT253L3NNNWRyZUx1MGN3UmVyTDY0?=
+ =?utf-8?B?WGZWeEdlejRnU1hPL3NrTHFVMTEvS3ROVVh1SXB1R3JncW10eWNLMVY1b0xP?=
+ =?utf-8?B?eFNDalY1dGdXTUFBNTJEbEg4SGxWZVRtaDZSTWJEUWxROE1OYS9SMWV3ME1E?=
+ =?utf-8?B?b2R5Z1FVaTQ2Mmk4SjdnSGJkNTJIa2xtbnU2NGhyQ0MyM09QNVhEVitKWGgx?=
+ =?utf-8?B?V24zQnR5ejErQ0RWMThRVEZhYjk5K3Y4RnVlU2ltanN2Wm8ySTJaVUQ3SUxQ?=
+ =?utf-8?B?WmpPZEJjZVZ3dEtzTXI1THJNNVJQRmhzZGFmNkFhTzFqcnZTZ0N2V0dIL210?=
+ =?utf-8?B?dmtkeDQ5NkZ3dlBqTzRmQnBKakJtMFc1YXdsNUZPbSt4M2dndlRmUDJ1MVNw?=
+ =?utf-8?B?T0l6eTZ4VEd1RU5tK0FvRzNuZVNaK2NFRk0yMk1jL0ZvRlF1VFovTG1OeUk4?=
+ =?utf-8?B?VjNEekVKU1p3MDFoazl5bHUvbXJMTXN4MlVzc2dXa20vOStXZ3ZlSUgxNk4y?=
+ =?utf-8?B?WkZMSHBFajBCVXd1NXpjUW5FL0g5Tk9iQ082Q25abW1PRFdsdkdvUlBWTGdh?=
+ =?utf-8?B?MHZ5OTNULzNXZ0QwYitsRTA3LzZnalRUbXBGU3dZQXVyQkp2WXExRVk3NFlI?=
+ =?utf-8?B?aTFVVTZNMmpSTG9aNG4yQzVyajEyWThlam1Lb3FYbEtNS0R5RVpMODcyUEpD?=
+ =?utf-8?B?SDU0M3dGSER6aThrRUcyb0pSa1JpT2pBQjV6YVRlQkl2cHM0TDN6NGdjSjZo?=
+ =?utf-8?B?VithSFVVazhWZmRkbVFUZndEUGVuRTg0dUpBREEvSTM5blJ0R0ttMTBQd0lI?=
+ =?utf-8?B?L1UvWk9aejJwd1BYd1pDMXhSMlpWOHE1UDN6QWc1emlDN2dJOWw2WStzaHYv?=
+ =?utf-8?B?d3RDSk9mMm1LYmFyRG1vMFJONS83YnRXU1E5YXVmZVNLYWNyMVk2OUpwcndW?=
+ =?utf-8?B?YUZJOUlHbSt2WkdicUtPOWlDaDZsMVdMNkVFOHJvL1NMRGlySkp0N3FCcnZP?=
+ =?utf-8?B?eStJY2hJTDI5d295YnVCYytML0N5d3FoL0ZuNFgvUkdWd0NLd0oraXV4ckU1?=
+ =?utf-8?B?SUxXa3lYQXdVelc0clQ3Uk1CRW5NdVp6ZmxDSmJYcGFLUWw4NGQzOHhCbThy?=
+ =?utf-8?B?ZE40cW83clNsamR2NU4yY3U1Nk83RmlGbjZDVmRnTzdmS3NCRFZPUlVyYnZq?=
+ =?utf-8?B?WUhoUG4xZ0kvOVdwT2NqWWFzWHJRYnRHNU04bTVlUjNmY2VVWG9yQWxvdlcw?=
+ =?utf-8?B?Vnk4UERtWU9Sd1hQR0lLdW15aWFxWGhvZnVoWk9xZFZQQlRrVzdlenk5aXpv?=
+ =?utf-8?B?aEpJT2s2SzZKUm1rV2tMT1NqZTFWdnhoTEhQeC9La21hTEFibllxdjNGMVF5?=
+ =?utf-8?B?TEdnejg1OTZlQWc4dXJXWGw0WURZQVNOZWM5NFk3RjBpN1V0Ky9OQTMrdXBT?=
+ =?utf-8?B?c2p3Yjh3b1BWWnJ3MzIzK1NZZXVsNHEwWWhGOTZjbFArMmtBUmRnTzdsZ1NQ?=
+ =?utf-8?B?WUZwVExBL1hxZlJRYmM1WllONllBVjlGSkVMZS9DanJhTWVMdW1ud1diMjh2?=
+ =?utf-8?B?RHhTWXFVRFBpekNTa1lrNUYxdUdQenBQSDM5OUk4WWluSFlNNHd1UVUvMGVy?=
+ =?utf-8?B?SGtMbjVZQk5oRy9XSWZBdUZIeVR4WEZhVkdpN1l1TWJ4dEpuaEdzMEJCK0NT?=
+ =?utf-8?B?SjNXOWhKWXZ4bW5waVZyTDZrQWF6VkhjbHJ5OEwvZzdqemVjMkFLeXV5Wis3?=
+ =?utf-8?B?RWlMeklCSmxVMUJXUzI2TThWQ0k1djc0aGsrc0M4QjBsVk5vRkNLT0dZM2FW?=
+ =?utf-8?B?K0oxbHJibm9KYk14WWphRnRMY3NmVjgyOGZ1aUV3a0l4c0kyd3ZFNExYajR2?=
+ =?utf-8?B?eWdvbTIxcmtWUTZzM2N5UDZCSXcyY1gwSlM5ei90R20rMmlUazRUOXc2NThG?=
+ =?utf-8?B?ZUdWSlBDNkFSeW1KRVpFaFlWMkZQV0U3VjRlalJHTEphMEdmeGw5dz09?=
+X-Exchange-RoutingPolicyChecked:
+	i/4pKQI5WhG8zVwiDGFtKT2q4a8Q2Y/MfDxEJSDdejfhK1EMFzSYU+NlrQ4n6k/+8WkGET8gEw5zDYtzRRUtcv4BU/ma9tDdAK03TAb9LeX2HEzAY2eA0tuCS28vF7RseoRhWmdAmewGaG9p5kTNAdZVgWe4EtBIKRpoVSKiTaj4ZLzuDp52OphgWjZNZ/rFQIkI/3UmPIX8F2beyI8GNsJ7d/A6AnIUPXWoNuDlHxA2/TwMuVD0yjOUMfX4BXPJrvyChU6ol1phKo7vta9/GPQCMk/TAO3AusN1QJuE/XuC3UhhKYc3mIM10iaiLro2QGHivYg82mk441PprnMs/g==
+X-MS-Exchange-AntiSpam-ExternalHop-MessageData-ChunkCount: 1
+X-MS-Exchange-AntiSpam-ExternalHop-MessageData-0:
+	/mo+9EcGSCS/I0NfwNfmm3lM2tr85YAouhMhTgs4FqvckSD2w7EbyY9sD6h6jT3cDF0irGKz8XlsWEuiShELMkWRSxBCugcSREeXU0DmFvLunxi4NTeqnS/VwEMdXnXYkX6s8xKnOCbLT/VMpwUQMek2uK7YsOgX8N+NFbSdhq/eYuyNqj8FzT5weKiaFN8FnX79cqbM9tA5R+2mWbtAMstZtgBJZj6wzULVdUWOL7Qtz5wRGKW1wQi91+DNgrn3O7wwBWvxDI4yORQI69eACzW/uELrlqj75r7chSPc2go8N0YQiRmb2RE6WBMVlnRHPoTtYhbYojvIdlWx2WmE6hDTfDilGKQzyOg3VjKMsiFus8uUT4UNXYtBVAoiiXYJ2qtZgGPhUY4sYrbG6bKvFdJIgp7ecToRMmZLaPhzt+X87IxqNFZTFLb1tbtg82MRtQM6x9+kG05TwEefaRyYcLJ1vBvveSVm6DiHa3lCYenNFtgcdFyMbShWmSP53yI+eBpAzJ7V2l8AhYItrGd+ruzQ1lp2bc0vLXr8GihSbWa4Cdd6AwWd1MDGxS2DgJoIvGo3x+hfLsSHZW2jCP4OiFcxMx8ePsuc/EmSFNnTnpM=
+X-OriginatorOrg: lamco.io
+X-MS-Exchange-CrossTenant-Network-Message-Id: 3f585ffe-209a-4f6a-1c31-08df5287395f
+X-MS-Exchange-CrossTenant-AuthSource: CH0PR07MB9822.namprd07.prod.outlook.com
+X-MS-Exchange-CrossTenant-AuthAs: Internal
+X-MS-Exchange-CrossTenant-OriginalArrivalTime: 05 Dec 2026 04:21:24.8975
+ (UTC)
+X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
+X-MS-Exchange-CrossTenant-Id: 41970caf-9d15-4ba7-bce3-02b104df56b0
+X-MS-Exchange-CrossTenant-MailboxType: HOSTED
+X-MS-Exchange-CrossTenant-UserPrincipalName: QRAZhsPDHnmNFGezURYjeio79mPbu2mIA3oRf7DWmOQpfeZLeHjlvLQQT/Q83dc9
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: LV3PR07MB10496
+X-MDID: 1796444489-mjxrXLLZ8m0D
+X-PPE-STACK: {"stack":"usg1"}
+X-MDID-O:
+ usg1;us-east-1d;1796444489;mjxrXLLZ8m0D;<greg@lamco.io>;d5d2f66e84e8b4dfc0a4e4ecd43d31e5
+X-PPE-TRUSTED: V=1;DIR=OUT;
 
-This reverts commit dd8dde5745eaf7509d5565d539d0c0bf4148bfe7.
+On Wed, 2 Dec 2026, Ilpo Järvinen wrote:
+> Have you tested if the PCI resource placement generalization series v5
+> fixes your problem:
+>
+> https://lore.kernel.org/linux-pci/20261106134341.39493-1-ilpo.jarvinen@linux.intel.com/
 
-With __GFP_RETRY_MAYFAIL instead of __GFP_NORETRY, an allocation at the
-beneficial order no longer fails fast when compaction cannot form a
-block. It enters direct reclaim and the reclaim/compaction retry loops,
-for every chunk of every new BO.
+Yes, it fixes it. I applied all 14 patches of v5 to Proxmox's 7.3.5
+kernel in place of my patch and booted it on the same machine. All five
+VFs come up, VF BAR 2 is assigned at 0x9a00000000-0xa7ffffffff, and the
+"not enough MMIO resources" line is gone. The B60's windows now sit at
+the top of the 64-bit root window rather than where v7.0 puts them. The
+other devices on the board bind as they do on v7.0, and the log shows
+no new device errors.
 
-amdgpu sets the beneficial order to 2 MiB, and on APUs most BOs are
-system memory. On a Radeon 610M with fragmented memory, the compositor
-enters direct reclaim at order 9 from amdgpu_gem_create_ioctl(), and the
-cursor and window switching stall. Seen on distribution kernels, with
-kwin_wayland and plasmashell on 7.3-rc4 and with gnome-shell on 7.3.5:
-87 direct reclaims in 15 s, all order 9 with gfp_flags 0x386dc2, the
-gnome-shell cgroup spending up to 514 ms of each second stalled on
-memory with its main thread running in reclaim and compaction rather
-than blocked.
+The Genoa report in bugzilla 222074 made me check one more thing. This
+board's firmware marks 0x1860000000-0x18801fffff, at the bottom of the
+same root window, as EfiMemoryMappedIO. Nothing was placed in it.
 
-With one page pinned per pageblock on 7.3-rc6, 64 order-9 allocations
-with the TTM flags took 12 ms at the median and up to 321 ms with this
-commit, against 0.1 ms without it. Each run reclaimed about 280 MiB
-directly, pushed about 0.4 GiB to swap, and the retries got one 2 MiB
-page in 128 attempts.
+There's one thing I can't explain yet. The first boot of this kernel,
+a warm reboot from v7.0, hung for several minutes at GRUB's "Loading
+initial ramdisk" message with a frozen cursor and left nothing in the
+journal or in pstore. A power cycle then booted the same kernel
+normally. The command line has "quiet", so I can't tell whether it
+stopped in GRUB or early in the kernel. I haven't tried to reproduce
+it. I'm mentioning it in case it matches something you've
+seen.
 
-Fixes: dd8dde5745ea ("drm/ttm/pool: Try harder for beneficial orders")
-Cc: stable@vger.kernel.org # v7.3+
-Cc: Matthew Brost <matthew.brost@intel.com>
-Cc: Christian Koenig <christian.koenig@amd.com>
-Cc: Huang Rui <ray.huang@amd.com>
-Cc: Matthew Auld <matthew.auld@intel.com>
-Cc: Thomas Hellström <thomas.hellstrom@linux.intel.com>
-Cc: Alex Deucher <alexander.deucher@amd.com>
-Cc: dri-devel@lists.freedesktop.org
-Cc: amd-gfx@lists.freedesktop.org
-Signed-off-by: Rogerio Lucas <rogeriolucas@gmail.com>
----
- drivers/gpu/drm/ttm/ttm_pool.c | 5 -----
- 1 file changed, 5 deletions(-)
+Tested-by: Greg Lamberson <greg@lamco.io>
 
-diff --git a/drivers/gpu/drm/ttm/ttm_pool.c b/drivers/gpu/drm/ttm/ttm_pool.c
-index 1bf37023..48a7d5b6 100644
---- a/drivers/gpu/drm/ttm/ttm_pool.c
-+++ b/drivers/gpu/drm/ttm/ttm_pool.c
-@@ -183,11 +183,6 @@ static struct page *ttm_pool_alloc_page(struct ttm_pool *pool, gfp_t gfp_flags,
- 	if (order && beneficial_order && order != beneficial_order)
- 		gfp_flags &= ~__GFP_RECLAIM;
- 
--	if (beneficial_order && order == beneficial_order) {
--		gfp_flags &= ~__GFP_NORETRY;
--		gfp_flags |= __GFP_RETRY_MAYFAIL;
--	}
--
- 	if (!ttm_pool_uses_dma_alloc(pool)) {
- 		p = alloc_pages_node(pool->nid, gfp_flags, order);
- 		if (p) {
--- 
-2.56.1
+If your series goes in, my patch isn't needed. Are patches 8, 9 and 13
+meant for the v7.1+ stable kernels? If they aren't, my patch may still
+be useful there as a smaller fix.
 
+I used Claude (claude-opus-5-5) to build the test kernel and check the
+results.
+
+--
+Greg
