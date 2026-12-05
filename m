@@ -1,97 +1,53 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.128.175
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796503152;
-	b=E1xQGacWgx/JylWaprMZs0MxzgbtxHh3e7cP6xbSUNbqbrfgb6VI37gYq8jK8XkSyvY3
-	 8VCwC8C0BE51jAiHD4qXSyza/9XJTRiEm6JNa4nI9yvmXPJdD238a0E/m42S2aYw2WR/9
-	 rHLCo7GkUhI6rv8HFiOCuBEB9CDTmqASf9cszFxU+wwof+KMrOWNmQeiYSOjRxwKRH/gP
-	 1t/Fsov6VjWPWElrMyW0AENbXpmbqeGSA1Nt4Zgtw9T3ewbQKzW+PI7prfKVPGdVW9bCt
-	 tuub7ODhnUEhaoVJcPenu+7d3FkODg0d3t7wh2EFHzpKKe0jMd8c7vJNAgOq4CHF+rA==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796503152;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
-	 MIME-Version:From:Date:X-Gm-Features:Message-ID:Subject:To:Cc:
-	 Content-Type;
-	bh=CCtlNdWWKmngOpvmokpCx9Y7THyIemiJu30xTLn7sSg=;
-	b=R46mWADkty1t79fDWe6Q9hrZGczO3aQD40q7+DIXoaEwA8NM/bjxMzy87TpGQum+zqlF
-	 8OV6LLhp/m++cUrY+SmLYvPm4QG0ZtPpbBQPkc8r/3QnVfMfPclvHWEQ+1j/Jp9FIKvuh
-	 owZHa9inA7uGHegtLMJGqenEyh/0F4mxkUaNwdBuULFgSDU7SfYxS9aic3HTanur/uozR
-	 dr+5JrJ10Ic2PlCz0lwfAAK1AiENSuBgqmHlUJ4OzBCVr8hq1Hx6NpB+vgZZAK963CzMP
-	 UTIdUp5x+/NRT26PsV+/LBVcRSHCDEoM3yLsS8TtnJMkhpO7jsUnBFMlUfWiQO32AhQ==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=ep7dtvk2;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.128.175
-Received: from mail-yw1-f175.google.com (mail-yw1-f175.google.com [209.85.128.175])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=217.148.134.188
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1796509828;
+	b=pwntpXWJhOdFCVzvA0ODB0cB9Xekz0IZQBti9/cMo2M8fQtdTmdpRc5CT+CQXyIYSnRq
+	 pCaNLoEjQUlukKjgGm+xbajrGuYYvXRMytBvMRKgCwWyGRx7N+YrH1QHhCTCE0nuSSkVC
+	 gh8tKby7pVl6VYK3X/oyuypNAgWUzriEq+AgMunSmd1+snOYHNbGRTwy3Ps33tUeHVjqm
+	 NI6TLQzz9lFRX7p4zx8AOmeprgVUHDYC4/6+6rxyyNlgOFjNB/6O2eHyejeK3/72vxA0K
+	 XOugYtGdAOSoyasmXY30DV0AMPJl2gOodx9o7qSbsDFsDtmSLk4PTj3hf+drA+8LUzA==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796509828;
+	h=DMARC-Filter:From:DKIM-Signature:X-MS-Reactions:Message-Id:
+	 Content-Type:MIME-Version:Subject:Date:In-Reply-To:Cc:To:References;
+	bh=tfkXnOIb4AXh4UrPZ5po0GUkItVh72HspLgrIrnywtQ=;
+	b=dp4cWjQhIERzEUL0VwVBHjm4SUkMuJwlJ7DXLEL5CgBi54ophq9J2UMMkal/WHfY5ilc
+	 wFyypZNtVkcKQ+AXL8e71r2t4k1DhQS6lTP45v+16lcKicdf3teahNcvGGm36Bu0mgIaI
+	 UOuLe7o9X4ucfeJxXEmFPy3ojZFNKWsueViFCwZeSwPw23f9QzLh7l2eLL8EJ7Z9/FDKb
+	 QwOJY8xm2QpXXN3ixgvwHuVym9TAZOV7wjUvQ8KneMs8be9uesBr7+1c7hXw0uDQSq3Dh
+	 tKG8eEybfxoMHjgQvnwCDL8Hfc1eru4xSreTfK1fNANr2Vu9e/1KyCA760G0I2hqHjw==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=beerstra.org;
+	spf=fail smtp.mailfrom=beerstra.org;
+	dkim=pass header.d=beerstra.org header.i=@beerstra.org header.a=rsa-sha256 header.s=mail header.b=es4MNyZ8;
+	arc=none smtp.remote-ip=217.148.134.188
+Received: from mail.beerstra.org (mail.beerstra.org [217.148.134.188])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 86BD6606A31F
-	for <regressions@lists.linux.dev>; Sat,  5 Dec 2026 20:39:12 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 86BD6606A31F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EDD97606A32F
+	for <regressions@lists.linux.dev>; Sat,  5 Dec 2026 22:30:25 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org EDD97606A32F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=beerstra.org
+Authentication-Results: smtp.subspace.kernel.org; spf=fail smtp.mailfrom=beerstra.org
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=ep7dtvk2
-Received: by mail-yw1-f175.google.com with SMTP id 00721157ae682-8b3402105b9so13833127b3.0
-        for <regressions@lists.linux.dev>; Sat, 05 Dec 2026 12:39:12 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1796503151; cv=none;
-        d=google.com; s=arc-20260327;
-        b=mQoqw2qZoyRftC/5kSqockAszUDXhTibjIQTEbZRdKovf3m5CYo7RuGZr4DQzuZChN
-         YFeyro9Sl7apISQxBDgWggEKt6OThWi0OaR8DQ9cOctsvqFeMiZmi33NNQsHZcpjP+DZ
-         QkB7lJRis20EoKGgtPEAx9ghCRjPNBn40Sy1MTa77mShC63EMz70RExlnm/nOXVa8OgD
-         k7F3eniFWc7cFHJl6qRNrNjopzSvE8sX6oQfyh3x3wZEVliGw1WDtPTR1/uZZ2ccdz02
-         5Xa1XBFhLr6ZqaSo0gMkwSi46fYeJ7fpX3Xegbq1C0SgF5XY+WhyoFNqs/+mI3KVVKiD
-         hQvw==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
-        h=cc:to:subject:message-id:date:from:mime-version:dkim-signature;
-        bh=CCtlNdWWKmngOpvmokpCx9Y7THyIemiJu30xTLn7sSg=;
-        fh=SVV6axya9YIaiFS6jdTrUR0lIHQSrgQvidfJ5bIOhSc=;
-        b=NvcjQ1RchGZQRJU8Wjh7PHpVv20bu+U4x9y6FGgvPIIhlIPNAPHC5jJ7YlX/lTd6Ey
-         10N62KlVEq9ypTU0j+g33RFMKncv2EfR+mpJyb74P2RDuxzcj7onH5UPQ+oCalXoCUqO
-         TPzaibQN2jd11iO7KmoLhmQJqfdPCDOzCxpLXVm779Ikq6NRDGKJQEmA14tO+RNbGYXD
-         6Ce9Axg+iOUPnSfla5gGIIKM2hIYtG3ohO1bC7mjdXtHp7VKFMk6dQlxnRUgxDVdpUBF
-         /HnVu9CRZ38bZ/vbyO+DlChIiStjGaGAif9BIFtlw/UKR7VcQmWBWyap/6z9QdCEi9u5
-         FR5Q==;
-        darn=lists.linux.dev
-ARC-Authentication-Results: i=1; mx.google.com; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796503151; x=1797107951; darn=lists.linux.dev;
-        h=content-type:cc:to:subject:message-id:date:from:mime-version:from
-         :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=CCtlNdWWKmngOpvmokpCx9Y7THyIemiJu30xTLn7sSg=;
-        b=ep7dtvk2byZedm8Mc2Fh1PeukNfgKnd4nB9zBxGaqh23Rm3B/uuWKpx7QiBgwF5mKg
-         SqMYfXTjrbAKU3TdQslTFeW4GFVkIEiHFaRA0Rk37bMj4h4SEaigvEeR5D2iJZf8nt1Q
-         ln1SSdeohm79KpzdU6sUZ3RHCPK/e5ir2M+XY3IEh+/qvGeukhXIpiivO6EKIAjaxcQu
-         dB0WeTFXVAV74ncHLgA/FU4oswXOXMf8gSVRnc5JEiVuoomsEbxdw95Rde9PG9C8dLka
-         i5wlcX/IM6/LD3B4y1+4GtJV2Fm2OU4Yl/lPDmNan1uNK7rVVryV3NghlEQJoCgWftDE
-         QjVg==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796503151; x=1797107951;
-        h=content-type:cc:to:subject:message-id:date:from:mime-version
-         :x-gm-gg:x-gm-message-state:from:to:cc:subject:date:message-id
-         :reply-to:content-type;
-        bh=CCtlNdWWKmngOpvmokpCx9Y7THyIemiJu30xTLn7sSg=;
-        b=hlMY5rdTSfjQIGHxq0tYWx0YvRMR6mp+mUfvrmLhPVqy/pZu8bMr2KZuiZK5m+eAIt
-         ZZ+gPa81lSt3tfkRvni7fTaoOZxZod7llNwlatQ+vCp9PW91yweHiBjBxol0hK80khP4
-         2zZAP4n2/6hGVm48e/zPG09+OpgSgkxDBKclbqSOcZ+yR9/TpKPQoYDZGGuUO5UfmIhn
-         yeRmV3jV4ucZ8CowBkt5F2kcdjkcCLF1rAzAI+fLAgABo3hDvkmmltAMkSQLEExc1+y7
-         U8ykVYAeX0Y3T+5hR1ClQn+Ju1LxdPJinySeevNDcVGKS6ia+Shbklz6JLXKwPWH5XTR
-         w68A==
-X-Forwarded-Encrypted: i=1; AL+hErHJqMs0QrM+c5G10eimDGzCt7AbOguD5NmFz7KP+Vu0/WgOv8NW/SgTeW5skQper373MNXzq7bEmw/vFQ==@lists.linux.dev
-X-Gm-Message-State: AB4q+uEywG/kG5XzZR9Dm5wucniSsa3TKbJOFPHf/Rd+5cVnXxdUcQHb
-	JTAXzwCadRr7vBVOx5/Fw5vu0u2dMT/PD6Yh8WqxPJECy3y2Z18WACaLfbkzjRqwca4uJqPHeoE
-	IszC+WHQ+fBcb4hPP1nzKrCpp2kGq7Wk=
-X-Gm-Gg: AZFdTZcBLzo/MB/wYyf1JZgliaNzlQ2gv4Hd0I5qdrLp0nxSbZaytPVkmS7kPxQAsdU
-	IhVx2owLbOxdDrUqGXDDHM54bSmV9zqDXOR10Ux/I5IGj6wS2pJpEaHq39xDoBIHTAfAoc6L74E
-	L1HQq7oiVoFCASFXs944uVIeXaLgzzS2yBTO13ze+T1FP+lkXDB7EzopxhZGw6/w26nWGZv0Unt
-	Rpt9HHl4cPtui0ttYRLosXP3YHOfMrZbSEu5HYTikoz0ca+LB0t2fXcm7UPQoCQLunk9CgSiK+K
-	nEOTpVwv2o5f8xWSZ9NPv7EpxuFrdtKYxQ9ZO/8YiZWi0M9VdXWv4ek8wbAZe7vugI+YF+txv9x
-	sK+xjztI0FsB6uXhTzA1gAckSTPuFTxYlLNQ=
-X-Received: by 2002:a05:690c:60c1:b0:8b4:d516:f855 with SMTP id
- 00721157ae682-8b66064f1camr24718607b3.26.1796503151571; Sat, 05 Dec 2026
- 12:39:11 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=beerstra.org header.i=@beerstra.org header.a=rsa-sha256 header.s=mail header.b=es4MNyZ8
+From: Jeroen Beerstra <jeroen@beerstra.org>
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=beerstra.org;
+	s=mail; t=1796509818;
+	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
+	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
+	 in-reply-to:in-reply-to:references:references;
+	bh=tfkXnOIb4AXh4UrPZ5po0GUkItVh72HspLgrIrnywtQ=;
+	b=es4MNyZ8X9qWdBUWKryvoSnMLQYpGWgsxObmOeDzvj8UUEWe0tdc+3BlACtGukdU3fVVrG
+	dkB7X44LDJBDCrwcz45JtJsQIh3p5etTSWr3w2TheccI8AMVz/TEtWZrT0R6GqhoPlyUyR
+	xAbmFeA8DMSTj2ASGQjTA0ma41LM+PBjbhKTdnLzfaEExjMgrO49BP0kX9FnhGhBkrSS5H
+	8d/uOYsMFKVUimAOWa77t0HsFghCfPQ2Ee6fSw+SAnjmiaKTLaOH0qu6gSF4UvfRP0M/qL
+	5p2laLNweM9/UkfIoFR+BY08GWOUnogLA9Lt0th1YincVW7zC1tRvc08GcwP9A==
+X-MS-Reactions: disallow
+Message-Id: <33652FC5-C83F-44F1-9339-E8DFCC417953@beerstra.org>
+Content-Type: multipart/mixed;
+	boundary="Apple-Mail=_362C3C19-732F-4C5B-B660-24105C728981"
 X-Mailing-List: regressions@lists.linux.dev
 List-Id: <regressions.lists.linux.dev>
 List-Post: <mailto:regressions@lists.linux.dev>
@@ -101,75 +57,168 @@ List-Unsubscribe: <mailto:regressions+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:regressions+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-From: Roman Rus <rus.roman@gmail.com>
-Date: Sat, 5 Dec 2026 15:39:00 -0500
-X-Gm-Features: Aa3M54o3qELVCzGVJbVFwiBDAevXyHHujgwBXSDtA2R_-kSQtKJjOzD7mT30Kgw
-Message-ID: <CABJonzZYerAPD02qvdDUh+RJBYeL7ps9M6p+cBRcC_F671auYw@mail.gmail.com>
-Subject: [REGRESSION] CIFS buffered write returns EFAULT under memcg pressure:
- 6.9 works, 6.10 fails
-To: linux-cifs@vger.kernel.org
-Cc: netfs@lists.linux.dev, regressions@lists.linux.dev
-Content-Type: text/plain; charset="UTF-8"
+Subject: Re: [REGRESSION] Suspected amdgpu graphics regression on Ryzen 9
+ 7950X since 6.18.58
+Date: Sat, 5 Dec 2026 23:30:07 +0100
+In-Reply-To: <729A37E1-250D-469B-B89D-E24DFA4CABE6@beerstra.org>
+Cc: stable@vger.kernel.org,
+ regressions@lists.linux.dev
+To: amd-gfx@lists.freedesktop.org
+References: <729A37E1-250D-469B-B89D-E24DFA4CABE6@beerstra.org>
 
-Hello,
 
-CIFS buffered writes return EFAULT under memory-cgroup pressure. An
-isolated two-VM reproducer passes on 6.9 and fails on 6.10. It also fails
-on 7.4-rc5, the latest published mainline as of 2026-12-05. Is this known,
-or would a bisect or further tracing be most useful?
+--Apple-Mail=_362C3C19-732F-4C5B-B660-24105C728981
+Content-Transfer-Encoding: quoted-printable
+Content-Type: text/plain;
+	charset=utf-8
 
-Client results (Ubuntu mainline packaged builds):
+It turned out 6.18.57 is also good.
 
-  6.9.0-060900-generic:    PASS, 10 GiB, fsync and SHA-256 verified
-  6.10.0-061000-generic:   EFAULT after 4,505,731,072 bytes; repeated
-  7.4.0-070400rc5-generic: EFAULT after 4,598,005,760 bytes
+I did a git bisect, good was defined as:
+    =E2=80=A2=20
+Able to boot into run level 5 with gem
+    =E2=80=A2 Able to start a GNOME 40 session
+    =E2=80=A2 Able to reboot the system cleanly form GNOME
+    =E2=80=A2 Able to start and run a Windows 11 kvm/qemu guest with the =
+NVIDIA card in passthrough mode via vfio
+    =E2=80=A2 Able to cleanly power off the Windows 11 cvm/qemu guest =
+from within Windows
+    =E2=80=A2 Able to start the Windows 11 guest again after that
+Bad as anything else.
 
-The separate Samba server stays on 6.1.0-54-cloud-amd64; its boot ID,
-Samba PID and configuration stayed unchanged during each comparison.
-Failing clients had kernel taint zero and no OOM events/kills. A return
-probe captured this on both 6.10 and 7.4-rc5:
+According to git bisect the first offending commit is:
 
-  netfs_buffered_write_iter_locked <- netfs_perform_write: ret=-14
+commit 4b963fddf470fc55838349bdca5e86e816e68df0 (HEAD)
+Author: Long Li <leo.lilong@huawei.com>
+Date:   Tue Mar 17 09:51:54 2026 +0800
 
-Reproducer:
+    xfs: factor out xfs_attr3_leaf_init
+        [ Upstream commit e65bb55d7f8c2041c8fdb73cd29b0b4cad4ed847 ]
+        Factor out wrapper xfs_attr3_leaf_init function, which exported =
+for
+    external use.
+        Reviewed-by: Darrick J. Wong <djwong@kernel.org>
+    Signed-off-by: Long Li <leo.lilong@huawei.com>
+    Signed-off-by: Carlos Maiolino <cem@kernel.org>
+    Stable-dep-of: b854e1c4eff3 ("xfs: close crash window in attr =
+dabtree inactivation")
+    Signed-off-by: Sasha Levin <sashal@kernel.org>
 
-* Debian 12 client VM: 16 GiB RAM, 4 GiB swap; copying service has
-  MemoryMax=4G, MemorySwapMax=4G. Dirty ratios: 80/10.
-* Separate Debian 12 server VM: 4 GiB RAM, Samba 4.17.12, XFS target
-  throttled to 40 MB/s; dirty_bytes=134217728,
-  dirty_background_bytes=33554432. No Samba memory cap.
-* SMB mount: vers=3.0,cache=strict,rsize=4194304,wsize=4194304.
-  Samba: aio read size=0, aio write size=0, smb2 max credits=256.
-* Copy an actual 10 GiB ext4 source file using Python 3.11 and a 1 MiB
-  anonymous mmap buffer. Source reads use O_DIRECT; destination writes
-  are buffered. Handle short writes, then fsync and verify SHA-256.
+ fs/xfs/libxfs/xfs_attr_leaf.c | 22 ++++++++++++++++++++++
+ fs/xfs/libxfs/xfs_attr_leaf.h |  3 +++
+ 2 files changed, 25 insertions(+)
 
-  systemd-run --unit=cifs-repro --wait --pipe --collect \
-    -p MemoryMax=4G -p MemorySwapMax=4G \
-    python3 -u /root/cifs-repro/copy-repro-validate.py direct
+Logs are attached. Furthermore I verified that this particular problem =
+does not seem to exist on 7.4-rc5 which was current at the time I ran =
+these tests.
 
-After failure and close/drain, the still-mapped user buffer was readable
-and matched its source chunk. This does not establish its residency at
-the failing write. The 7.4-rc5 run took 110.2 seconds including drain and
-validation, used about 5 MiB of swap, and left the server healthy.
+If more information is required I am willing to provide that. I realize =
+this problem is probably very specific and not very common but it has =
+been bugging me for some time now and these days it is just a matter of =
+time before some critical CVE appears that would leave me vurnable and =
+unable to update now.
 
-Originally observed in LXC copying to a slow SMB disk: 6.8.12-43-pve
-passed; 6.14.11-9-pve and 7.0.14-24/-25-pve failed. The isolated test
-requires neither LXC nor that disk. cache=none and locking the application
-buffer allowed full copies in the original setup.
 
-The version boundary aligns with 3ee1a1fc3981 ("cifs: Cut over to using
-netfslib"), but this is not a same-config source bisect and the commit
-is not a confirmed culprit. Relevant CIFS/netfs, swap, memcg and LRU
-config options match between the 6.9 and 6.10 builds.
+--Apple-Mail=_362C3C19-732F-4C5B-B660-24105C728981
+Content-Disposition: attachment;
+	filename=bisect-6.18.57-6.18.58.log
+Content-Type: application/octet-stream;
+	x-unix-mode=0644;
+	name="bisect-6.18.57-6.18.58.log"
+Content-Transfer-Encoding: 7bit
 
-Reproducer/setup scripts, full kernel configs, result logs and traces are
-available on request. The reproducer reports failure in its RESULT JSON;
-its process exits zero even when the copy fails.
+# bad: [2926d88bb7fc4608fd942453d929c39e4e5ec006] Linux 6.18.58
+# good: [2ff600d29ee478d0a8d46ef8a58afb5e038fe692] Linux 6.18.57
+git bisect start 'v6.18.58' 'v6.18.57'
+# good: [d12c834b97c36e89fdfc0684a869c802c620a076] scsi: ufs: core: Move an assignment in ufshcd_mcq_process_cqe()
+git bisect good d12c834b97c36e89fdfc0684a869c802c620a076
+# bad: [7e54ed8a780c8151350c073f3a91ca1da52c11b0] mm/damon/core: cancel damos_walk() before damon_ctx->kdamond reset
+git bisect bad 7e54ed8a780c8151350c073f3a91ca1da52c11b0
+# good: [7d6fd507464821220a40a0e55f53cda862cc15bb] fat: stop reading directory entries past the end-of-directory marker
+git bisect good 7d6fd507464821220a40a0e55f53cda862cc15bb
+# good: [50144efd23ad9f939aed83ecbc83d4a12c8b9a79] xfs: factor out xfs_attr3_node_entry_remove
+git bisect good 50144efd23ad9f939aed83ecbc83d4a12c8b9a79
+# bad: [7ea3850b9ce005e70f502b308edb2d99ca074ed3] xfs: close crash window in attr dabtree inactivation
+git bisect bad 7ea3850b9ce005e70f502b308edb2d99ca074ed3
+# good: [4b963fddf470fc55838349bdca5e86e816e68df0] xfs: factor out xfs_attr3_leaf_init
+git bisect good 4b963fddf470fc55838349bdca5e86e816e68df0
+# first bad commit: [7ea3850b9ce005e70f502b308edb2d99ca074ed3] xfs: close crash window in attr dabtree inactivation
 
-Please feel free to contact me for any additional test data or details on how
-to reproduce it.
+--Apple-Mail=_362C3C19-732F-4C5B-B660-24105C728981
+Content-Transfer-Encoding: quoted-printable
+Content-Type: text/plain;
+	charset=utf-8
+
 
 
 Regards,
-Roman
+
+Jeroen Beerstra
+
+> Op 17 nov 2026, om 13:46 heeft Jeroen Beerstra <jeroen@beerstra.org> =
+het volgende geschreven:
+>=20
+> I am experiencing graphics problems on AlmaLinux 9 using the
+> integrated graphics of an AMD Ryzen 9 7950X.
+>=20
+> Last known good: Linux 6.18.56
+> First known bad: Linux 6.18.58
+> Still affected: Linux 6.18.63
+>=20
+> The symptoms vary between affected versions:
+>=20
+> I first noticed a hard lockup when I powered off my Windows 11 kvm =
+session where graphics are rendered to a dedicated Nvidia RTX 5080.
+> So the first suspect was either the Nvidia hardware or kvm/qemu. Later =
+the problem got worse and I was unable to boot into run level 5 where my =
+onboard AMD graphics for my Ryzen 9 7950X gets activated. At some point =
+it appeared my system even needed a cold boot to get in a usable state =
+as there were hardware errors unrelated to the graphics at booted that =
+prevented the boot to continue that disappeared after a complete power =
+off. I think this was with 6.18.59 and 6.18.60 but not completely sure. =
+Currently with 6.18.63 the problem is: hard lockup when I power off my =
+Windows 11 kvm/qemu session with the RTX 5080 in passthrough mode and =
+hard lockup when I end my Gnome session in Linux that uses the onboard =
+AMD graphics, so my primary suspect is the amd driver. Because of the =
+hard lockups nothing gets logged, but I=E2=80=99m sure there are ways =
+around that.
+>=20
+> Steps to reproduce:
+>=20
+>    =E2=80=A2 Boot into run level 5 on AMD graphics
+>    =E2=80=A2 Reboot
+>    =E2=80=A2 Lockup
+>=20
+> I currently use 6.18.56, which does not exhibit the problem.
+>=20
+> These kernels are built using rpmbuild from unmodified upstream
+> sources, without additional source patches. The RPM spec is based
+> on ELRepo's spec, with local changes for Secure Boot signing.
+> Secure Boot is enabled.
+>=20
+> I haven=E2=80=99t changed the kernel config or firmware in between.
+> My setup is:
+>    =E2=80=A2 AlmaLinux 9
+>    =E2=80=A2 A custom build 6.18 kernel with secure boot but without =
+patches or other modifications
+>    =E2=80=A2 I have kernel modules via dkms for: zfs, nvidia and =
+anbox. However the nvidia modules are currently completely disabled at =
+boot.
+>    =E2=80=A2 System has 128GB RAM, a Ryzen 9 7950X and Nvidia RTX =
+5080. On the Linux side I run the standard Gnome that comes with =
+AlmaLinux 9: 40 on the onboard graphics for the 7950X and at the same =
+time Windows 11 via kvm/qemu on the RTX 5080.
+>=20
+> Willing to provide further details if required or perform further =
+debugging.
+>=20
+>=20
+> #regzbot introduced: v6.18.56..v6.18.58
+>=20
+> PS second attempt, didn=E2=80=99t ment to send a HTML message :(=20
+>=20
+> Kind regards,
+> Jeroen Beerstra
+
+
+--Apple-Mail=_362C3C19-732F-4C5B-B660-24105C728981--
