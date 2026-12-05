@@ -1,75 +1,82 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=188.68.61.103
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=34.2.86.21
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796445425;
-	b=R9C9y7b6xjhxmw5FA+zfM+mw0HA9C+9TNURYyhDF928W2XTTuaTLXJjhhDF5llmVLKhj
-	 i+7/ZP44Ijg4Sg/9dZRRK9gKOf+scwWxss87jR1TLMD6n4/DC+BT+XxikzMKCZ8RX1SQB
-	 jtny5NVGC68LXCRBKkFnzbZPvCTohULabTj2t9wLJgR0GIE6njVpWXH6rpMqI3DhzB0UH
-	 nuGe80K004ZOTQJyRtFTapw1OZiG/kHcqWQ70ziIdRcIZV4f2JAt3WtlBqrQ3lekbuGre
-	 dC9CNEiacyUVMr5tbIa5Eviyur4AlC0RpzYr0FBtXI+Ob2jxm5Wm6HKZvPi8LfI+Zng==
+	t=1796458867;
+	b=SvQW6ILZ/eRbU6AVXavBP+5tVF4SaYAvmnGqUNFwqExkPkwel64qfYSi6KyLjdC/snF+
+	 yoaIy8+AEEUw2kkRzHG2yAYATIpOVxSUznaXTgM3FZfKysKetbsz1JhXOsiLfWZYd4k1q
+	 EUOJ8Wyai+ggxVk/698m1GmAilMp6sdAmUy3mTaOWrMkusRbGG5z2QGKBebdj30ebeDrl
+	 u4MuMWBoTiPphQoPS3oJTKOkDOKCxLZ+DXDtxpMVTqzzBepMiVAbn/edQmvtOsxajgJUw
+	 gyGWT56tkz7MR5kH/MMK+Zop5qZMgWzNY7njonnoquCGdYCg7tLsZQNXMfHPlzIWH8w==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796445425;
-	h=DMARC-Filter:Received:DKIM-Signature:Received:X-Virus-Scanned:
-	 X-Spam-Flag:X-Spam-Score:X-Spam-Level:X-Spam-Status:Received:Received:
-	 Received-SPF:Message-ID:Date:MIME-Version:User-Agent:Subject:To:Cc:
-	 References:From:Content-Language:In-Reply-To:Content-Type:
-	 Content-Transfer-Encoding:X-PPP-Message-ID:X-Rspamd-Server:
-	 X-Rspamd-Queue-Id:X-NC-CID;
-	bh=3E2WOBIGZE0xUv8iarLsI3RIEFbeTyWoK2jdoPZ4Uww=;
-	b=CkkjaAOuE9rX+Ks8xxXcEDFJ5pBAV1212qTBtKOzMYo7aMPimqNHNwYMWpTofsFIKPB0
-	 SwAYj+nVlJznmWxik5p8z+MJmYL8STZThCuity9fuIJX5aZB6BW5qzCq9efYSzcLNpNHW
-	 rYv9LQjq5QmwF0Or4ME7TZInZFif6voImb9pQBBr8HEc4ijnJczLbM97yXTXByPs7CJFd
-	 fjYnRq/NIp8uAn866HWzeT1FFqTxyHLQAVsNnO+t2lTKZNA1msIxGKBkmPrmjqYgv1/Pn
-	 w21OqcBjFrhWPtrp5XTS2gKUlDmsyo1AGoFNGlSylqDx1wJxLd4iPfsoC9kAmtJSkzw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796458867;
+	h=DMARC-Filter:DKIM-Signature:X-SONIC-DKIM-SIGN:X-YMail-OSG:X-Sonic-MF:
+	 X-Sonic-ID:Received:Date:From:To:Cc:Message-ID:References:Subject:
+	 MIME-Version:Content-Type:Content-Transfer-Encoding:X-Mailer;
+	bh=ExHQDe7orY6ufhHR08TVIDCqHRWNq0kCKYkPS0dlZv4=;
+	b=3i8MHg92JLf39rrxsYpcSzKaiaOhF46EhCPp5RIp/crCA2ukQy5r/EKS4XIn7YrTijGG
+	 vh4dinl8V+dled9zg4EJZSpGv1t+xCzLsEhIHU+8x25AHUbFi4b66Fd62GDge16c2KYIe
+	 52tV2g3Veek6W8eqsdNkUnHPjTV11M7ec9nG3vX5SxrBFCmHx8rWjh4cGPImdto+7Rrgf
+	 q9WjhFyunLZMqGWKhG3g3kBju4q2G5F+toMIuAkG0V1BFRb7Ntqqzb5UGS/6LAbpmIl+1
+	 LfsO9goC39NbuX8lKUKejIGST8VjizScLmeQPm1gF8W7e3oQvGjtmI0syuQeoGkAF6A==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=leemhuis.info;
-	spf=pass smtp.mailfrom=leemhuis.info;
-	dkim=pass header.d=leemhuis.info header.i=@leemhuis.info header.a=rsa-sha256 header.s=key2 header.b="GX/ZU0n0";
-	arc=none smtp.remote-ip=188.68.61.103
-Received: from relay.yourmailgateway.de (relay.yourmailgateway.de [188.68.61.103])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	dmarc=pass header.from=yahoo.com;
+	spf=pass smtp.mailfrom=yahoo.com;
+	dkim=pass header.d=yahoo.com header.i=@yahoo.com header.a=rsa-sha256 header.s=s2048 header.b=sGQHLQks;
+	arc=none smtp.remote-ip=34.2.86.21
+Received: from sonic.asd.mail.yahoo.com (sonic-euwe4-0022.asd.mail.yahoo.com [34.2.86.21])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A4C44606A32F
-	for <regressions@lists.linux.dev>; Sat,  5 Dec 2026 04:37:04 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A4C44606A32F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=leemhuis.info
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=leemhuis.info
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5FB5F606A685
+	for <regressions@lists.linux.dev>; Sat,  5 Dec 2026 08:21:06 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 5FB5F606A685
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=yahoo.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=yahoo.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=leemhuis.info header.i=@leemhuis.info header.a=rsa-sha256 header.s=key2 header.b=GX/ZU0n0
-Received: from mors-relay-8403.netcup.net (localhost [127.0.0.1])
-	by mors-relay-8403.netcup.net (Postfix) with ESMTPS id 4jhFvF0jQQz8Wx5;
-	Sat,  5 Dec 2026 05:36:57 +0100 (CET)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=leemhuis.info;
-	s=key2; t=1796445417;
-	bh=r4hgQlSDSAGCgHIcuJE1eV9Ou0I+zGNXdRNDSKItPj4=;
-	h=Date:Subject:To:Cc:References:From:In-Reply-To:From;
-	b=GX/ZU0n0Quqwwy3IQHzbVTuqIkgyvlIY0WChqm2YS6FdY5WFoFXhHAyWpju8DaSa5
-	 K5JGC70w4b8CN9WbcNN3icJgvL3yshpdIWNPwxB9jRpFJ3BFZsHJm5Fo71jdWgADVC
-	 h/o7rCFmXjxu0OvegxH1xSi3cyOinp/VXVAZKI2jcB01zohcK8yRb9OwgIl4kb0a7X
-	 OJ633uG1hbPrQaDBdEDJAxe7xXE+mgArOyi0wkqBkUl0IgH4dzz3bKlso2/XsR9y00
-	 PNWufEVmT0SIVSmYfzh58cfFYzloQa7q6giksnOUU2TIn56PzFl0s/62z1hJ+FCeQe
-	 Q2EE3m/+JwEdg==
-Received: from policy01-mors.netcup.net (unknown [46.38.225.35])
-	by mors-relay-8403.netcup.net (Postfix) with ESMTPS id 4jhFvD74TTz8Wwf;
-	Sat,  5 Dec 2026 05:36:56 +0100 (CET)
-X-Virus-Scanned: Debian amavisd-new at policy01-mors.netcup.net
-X-Spam-Flag: NO
-X-Spam-Score: -2.899
-X-Spam-Level: 
-Received: from mxe9fb.netcup.net (unknown [10.243.12.53])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange ECDHE (P-256) server-signature RSA-PSS (2048 bits) server-digest SHA256)
-	(No client certificate requested)
-	by policy01-mors.netcup.net (Postfix) with ESMTPS id 4jhFvB2YJRz8vKB;
-	Sat,  5 Dec 2026 05:36:54 +0100 (CET)
-Received: from [IPV6:2a02:8108:8984:1d00:a0cf:1912:4be:477f] (unknown [IPv6:2a02:8108:8984:1d00:a0cf:1912:4be:477f])
-	by mxe9fb.netcup.net (Postfix) with ESMTPSA id 2EC125F8B3;
-	Sat,  5 Dec 2026 05:36:49 +0100 (CET)
-Authentication-Results: mxe9fb;
-        spf=pass (sender IP is 2a02:8108:8984:1d00:a0cf:1912:4be:477f) smtp.mailfrom=regressions@leemhuis.info smtp.helo=[IPV6:2a02:8108:8984:1d00:a0cf:1912:4be:477f]
-Received-SPF: pass (mxe9fb: connection is authenticated)
-Message-ID: <5f21cb75-36ea-4fab-860f-b3a6f3442fb2@leemhuis.info>
-Date: Sat, 5 Dec 2026 05:36:48 +0100
+	dkim=pass (2048-bit key) header.d=yahoo.com header.i=@yahoo.com header.a=rsa-sha256 header.s=s2048 header.b=sGQHLQks
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=yahoo.com; s=s2048; t=1796458864; bh=ExHQDe7orY6ufhHR08TVIDCqHRWNq0kCKYkPS0dlZv4=; h=Date:From:To:Cc:References:Subject:Content-Type:From:Subject:Reply-To:Content-Type; b=sGQHLQksNrDxX1tv9SjMOnOk6WMSleL2LXOECMOByIU4izpbfkzGOVne09ptINBgSZj6pW6IRscyWAGmrmUiCNqp5ixLFINctt71LXewwxwDqfTQJ9nsXyfZ136IFepgDT8K4RO6/9PS39GozpwHu170C+/o7A/4J61BABAv90E6LnTWw2e44yxorDDCHF5epS3jAcpggrHb81Ybqa1Fs50exsbxjJPnQGKIaS1ROP9eXUERD+PXZug0Doww4mvDM+qLcM6fxrWO9kR8LfybQ5i1zXp8oAXgn+2iVNetC5Q0LN4WTkXfzF1Q9vr/VyqxpSfXjwMLiMklXDlHFoh2kg==
+X-SONIC-DKIM-SIGN: v=1; a=rsa-sha256; c=relaxed/relaxed; d=yahoo.com; s=s2048; t=1796458864; bh=N9K2FxOkO4aakWSjBWwc/Ux3KiiU6yIKR6Jb77YTeyA=; h=X-Sonic-MF:Date:From:To:Subject:From:Subject; b=RqYLqCr/QnBjy4mcru+VNCKfcLdGGMX/UfwkjR/Ykq7Nq3JGTzVc7Rkq/sW/Q0HQIVSwO3cITaQ+doGXsdgggJACSxS74/BmKAUI/F0KOsca5ih1J47s5qjXVsGzYy2aUq1cIXtihOATHSihfNC0jikcvA0JvXHqeopJvOW3ZVPDkOnBbaVB2uJoUFqqAb+6uQJc4TP7rIauSEElJbx6d676fzSqb7smO0i53/FKN0AST1mOCU+Hon+d8uOUc9fyxIiZzhip++FOYu5wgpE1ptK/UooPMfJ73QBMnup3cLzYJcap3bXt/HFJp8A7c4NucKtZAQuIdncZvWqy19AyyQ==
+X-YMail-OSG: Bo025UAVM1khZKTy3u39IWB9HGNLigmE7jJbG86CFnSUXjd8KYt3Q1.XhTl1EtR
+ N5mNDlPCa.Zs70r3JXVtYORTO8f40ZCgM34_PI2Zgh9nJConnid_2sEbwHCch_QEVomUx83Imo3J
+ 8ZD48YXmylj1MFcCDXIsolHH79LEAf9e2q7uouEbxRwtFISMYI.HLAzp3jV2hhRM6m9DuJ1kv8nS
+ BTP4R5xlY0z1idx2iFueGisoRulm8uQtxXimiwQs.AqZieTfFb7S9CrdAE.hGtu_BXaK6tR5Q5f2
+ uD.DECQ.ofEzPBZWwB3J3u6aGqBrjIQzPMUgBN7XXIBzHSZTD_6PV7nyGvmPoJWAYZhSFLEEEnRo
+ ye9JcIpp9s9AMe1vPlzM.Tma3e5CdjzEIqtLza0zDEFrpMtmsZAC5ALqBXqRyZRv1MOpzVx_3Ww_
+ Vv7hx9yywD8MOgbdLHmQgO3vpavQVMXKk_orUfI9pe5HlZ4g1.XCNqIUrjCpk9fjQOqCJC7RtfCB
+ 2531wGJgqu0v3FlY2srfw3QUUwNe78xPh9ckvZe0p4zgjVq2kLrOpA52j_wTOx5eomv8G.CB_gW2
+ NJXnLZZfh0BR472LVKxBFVkql2iTwhS5UkqTHCcuxDbBZ9Afa_L5BBt5vXQUqhIcJAYHaruTwF0x
+ .ILKxbGkmscS8D8vFSfG6SQjz1uJw7FLRwVXeSl8nDHGr0gBOdS0r9ESZ3h0tEyrk52Vsxz6h8Pr
+ 1FIJUdG74Pu71S5jjDXig7gTo3JiiGoMLPq3SaN9A030Qhlc1LVpMRl82iZGjiv17mFQZ2x.KgrV
+ pTpp.sNlVkmoZxMvRYp2sqWGUOacuhQ8A3w4bhUwYa34BVIBYZVO9rJjdcqxfAIlkeh9Qhok090u
+ EMh7J9QGlQaVteIW.bfFJoh.PETivMK_P7.3eteL_OJ_c8XVqMQAYlQBIz1k0rcLriN6.YIRiPH2
+ PnYdbiwD1zsKMG11g2DufitDQckc4_3oYij68kzv_rZnEivZ49Qp2sH638Ajz1HDjcX8FwWVCXUe
+ sbDrFFji09l.w5o5FL1msiuEfU5PoGS8P2LJrL2P08a31NqGRJTO8v7HsY2kJ9OTa0z_4iIn6j2V
+ DUVYkajGCekywIl537QEHT4kV1PGdFjSFVu9I0JJV8UmWUE69vMzENb7qkYRu4Ek3zH._bm7Snpm
+ t6iIRPKyaC12UsVqsMsMNhjc.2XGK.4Y2yvni20yvtp7tcUbM07NpL0p6ozTEBm_lb2mFxIDIWP_
+ 27RS1LAfbEEzguDMNG0diHWELUsHU3KxUziHmkak8vht7chwPRSHscK.gFmB1Ak4HkNITKK4WzYk
+ 2vDRGQg8oLFmk28MRUu_ps7EQGjuLaDFjhUgquPv4LZhCVgBdrpoSdKvOukMe02OXPH472u3v9I.
+ KRvLhwwm4wFZB3HEQZ88uagHmyjo0GfO.bd9LkkA.lyU70jIBB12Ljwy20te_QNcuptEaM9ZPQnx
+ eFOEVGv9rUj.HaqQyDyeIZjGqaWaK88T7OBrSB0sAf1hMBjaBXQuKx1sf.qXVfE8A_5iS3Z23pGs
+ wmvHdUUvJQ73c00cIVH9qM3SqHRW13Bv2EM_EvhfGYlDr1pAZWcKCYcylwMGXVgdYGTA2zqwkehU
+ HHtKd7TvOecaJFcOXHSkgb1o11um7.e5ELqNzTvjEg64MAItADoMRrJB6kSYMUQbZGZTVNcS3YAN
+ VCO9Tj3SNUNc7WwY7VdDdoLW.mwaCQ7u9TqRe6o44CxYhFdjI0CHOK1fzjBMNSpnCgXLu2dIL3Mi
+ QjURwfDpNKX1OHxtxL6kqZ6nozobOJcLlCyDihLuUByWWrVnVsDy2nBiXeZC_KXjqBLx3xW.wd3k
+ D4llBjvJxzFcTVjC_sGlNgoKf8jbFQEXbwTapZd_2W9RWZ2DpC3tuF_CeqVx6mzkkls8xzjwnmnl
+ Lw54HxFn.ijH1AecRWmLm1T56_du_wv1HZ8TH7Hd9JQ0rE_pIoiafY6t5cTc82szQTXQhFBCCuuR
+ 5jRlpdXTuJuYzkA_4aaURUDWtWusZ2tRfE8jsl5sMKXzqLWZ74gxkbUzX0KC17Hhl3gOSLKkD
+X-Sonic-MF: <preso_man@yahoo.com>
+X-Sonic-ID: d29ff99b-6c85-4bf8-a871-bcda32800c22
+Received: from sonic.gate.mail.ne1.yahoo.com by mail-asdoutdeli-p-cin-euwe4-prod-sonicconsumer-svc-102 with HTTP; Sat, 5 Dec 2026 08:21:04 +0000
+Date: Sat, 5 Dec 2026 08:20:56 +0000 (UTC)
+From: Presiyan Kostov <preso_man@yahoo.com>
+To: "linux-bluetooth@vger.kernel.org" <linux-bluetooth@vger.kernel.org>
+Cc: 
+	"linux-mediatek@lists.infradead.org" <linux-mediatek@lists.infradead.org>, 
+	"linux-firmware@kernel.org" <linux-firmware@kernel.org>, 
+	"regressions@lists.linux.dev" <regressions@lists.linux.dev>
+Message-ID: <1667259847.243881.1796458856195@mail.yahoo.com>
+References: <1667259847.243881.1796458856195.ref@mail.yahoo.com>
+Subject: [REGRESSION] Bluetooth: btmtk: MT7921 (13d3:3563) drops off USB and
+ cannot re-enumerate (-71) with BT fw 20260224111243
 X-Mailing-List: regressions@lists.linux.dev
 List-Id: <regressions.lists.linux.dev>
 List-Post: <mailto:regressions@lists.linux.dev>
@@ -79,158 +86,76 @@ List-Unsubscribe: <mailto:regressions+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:regressions+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH] Revert "nouveau: pci: quiesce GPU on shutdown"
-To: Lyude Paul <lyude.paul@maintainer.cc>, David Airlie <airlied@gmail.com>
-Cc: dri-devel@lists.freedesktop.org, Danilo Krummrich <dakr@kernel.org>,
- Marek Vasut <marex@nabladev.com>, Li Chen <me@linux.beauty>,
- Maarten Lankhorst <maarten.lankhorst@linux.intel.com>,
- Maxime Ripard <mripard@kernel.org>, Ole Carlsen <ole.carlsen@tutamail.com>,
- Simona Vetter <simona@ffwll.ch>, Thomas Zimmermann <tzimmermann@suse.de>,
- =?UTF-8?Q?Uwe_Kleine-K=C3=B6nig?= <ukleinek@debian.org>,
- linux-kernel@vger.kernel.org, nouveau@lists.freedesktop.org,
- Linux kernel regressions list <regressions@lists.linux.dev>
-References: <20261025213027.842978-1-marex@nabladev.com>
- <b27e10f8-840b-47ca-a5e6-50db3a73313d@leemhuis.info>
- <19567e04deaeac6d444ccc9fc0ca61a8dd348d47.camel@maintainer.cc>
-From: Thorsten Leemhuis <regressions@leemhuis.info>
-Content-Language: de-DE, en-US
-In-Reply-To: <19567e04deaeac6d444ccc9fc0ca61a8dd348d47.camel@maintainer.cc>
 Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 8bit
-X-PPP-Message-ID: <179644540984.784531.9579477020891829156@mxe9fb.netcup.net>
-X-Rspamd-Server: rspamd-worker-8404
-X-Rspamd-Queue-Id: 2EC125F8B3
-X-NC-CID: 0TjSw6vSP1OVdsLCEgX/mp6i+dVKSP7GRNF/J8W2Vv369/WHVKM=
+Content-Transfer-Encoding: 7bit
+X-Mailer: WebService/1.1.27159 YMailCLDNovation
 
-On 12/4/26 22:48, Lyude Paul wrote:
-> Hi - did Dave ever pick this up? I'm back so I can look at this if not
+Hi,
 
-Lo & welcome back! No, he afaics did not. Ciao, Thorsten
 
-> On Thu, 2026-11-26 at 08:58 +0100, Thorsten Leemhuis wrote:
->> On 10/25/26 22:30, Marek Vasut wrote:
->>> This reverts commit 310326bb7df4bba094a3fc60364c641c547fd923.
->>>
->>> This breaks shutdown on ThinkPad W510, without the offending commit
->>> the system normally powers off, with the offending commit the
->>> system
->>> ends up spinning indefinitely and the CPU fan goes full throttle on
->>> shutdown.
->>>
->>> The behavior was already reported in debian bugtracker multiple
->>> times
->>> for various other computers too, and git bisect lands as this
->>> commit.
->>> https://bugs.debian.org/cgi-bin/bugreport.cgi?bug=1141969
->>> https://bugs.debian.org/cgi-bin/bugreport.cgi?bug=1146033
->>
->> @airlied: given that you recently applied a few nouveau bugfixes,
->> could
->> you maybe pick this one up, too?
->>
->> I'd even say it's eligible for -fixes, as I'd say this is still a
->> somewhat recent regressions and the fix hence "should be expedited",
->> as
->> Linus said some time ago[1].
->>
->> And to make it obvious: this will reintroduce warnings during kexec
->> the
->> commit being reverted tried to fix. YMMV, but that seems like the
->> smaller problem.
->>
->> Ciao, Thorsten
->>
->> [1]
->> https://lore.kernel.org/all/CAHk-=wis_qQy4oDNynNKi5b7Qhosmxtoj1jxo5wmB6SRUwQUBQ@mail.gmail.com/
->>
->>> I tested the revert with Linux 7.2.12 from debian unstable, not
->>> next
->>> or drm trees, mainly because it was easier with debian test-patches
->>> script on that machine.
->>>
->>> Signed-off-by: Marek Vasut <marex@nabladev.com>
->>> ---
->>> Cc: Danilo Krummrich <dakr@kernel.org>
->>> Cc: David Airlie <airlied@gmail.com>
->>> Cc: Li Chen <me@linux.beauty>
->>> Cc: Lyude Paul <lyude@redhat.com>
->>> Cc: Maarten Lankhorst <maarten.lankhorst@linux.intel.com>
->>> Cc: Maxime Ripard <mripard@kernel.org>
->>> Cc: Ole Carlsen <ole.carlsen@tutamail.com>
->>> Cc: Simona Vetter <simona@ffwll.ch>
->>> Cc: Thomas Zimmermann <tzimmermann@suse.de>
->>> Cc: Uwe Kleine-König <ukleinek@debian.org>
->>> Cc: dri-devel@lists.freedesktop.org
->>> Cc: linux-kernel@vger.kernel.org
->>> Cc: nouveau@lists.freedesktop.org
->>> ---
->>> NOTE: Maybe the revert is not the ideal solution, but it does fix
->>> my
->>>       problem, and I think being able to shut computer down is a
->>> good
->>>       functionality to have.
->>> ---
->>>  drivers/gpu/drm/nouveau/nouveau_drm.c | 32 -----------------------
->>> ----
->>>  1 file changed, 32 deletions(-)
->>>
->>> diff --git a/drivers/gpu/drm/nouveau/nouveau_drm.c
->>> b/drivers/gpu/drm/nouveau/nouveau_drm.c
->>> index 5e1336615cf6d..36c74f9edaa83 100644
->>> --- a/drivers/gpu/drm/nouveau/nouveau_drm.c
->>> +++ b/drivers/gpu/drm/nouveau/nouveau_drm.c
->>> @@ -1090,37 +1090,6 @@ nouveau_pmops_resume(struct device *dev)
->>>  	return ret;
->>>  }
->>>  
->>> -static void
->>> -nouveau_drm_shutdown(struct pci_dev *pdev)
->>> -{
->>> -	struct nouveau_drm *drm = pci_get_drvdata(pdev);
->>> -	int ret;
->>> -
->>> -	if (!drm)
->>> -		return;
->>> -
->>> -	if (drm->dev->switch_power_state == DRM_SWITCH_POWER_OFF
->>> ||
->>> -	    drm->dev->switch_power_state ==
->>> DRM_SWITCH_POWER_DYNAMIC_OFF)
->>> -		return;
->>> -
->>> -	ret = nouveau_do_suspend(drm, false);
->>> -	if (ret)
->>> -		NV_ERROR(drm, "shutdown suspend failed with:
->>> %d\n", ret);
->>> -
->>> -	pci_save_state(pdev);
->>> -	pci_disable_device(pdev);
->>> -	pci_set_power_state(pdev, PCI_D3hot);
->>> -	/*
->>> -	 *  This is just to give the pci power transition time to
->>> settle
->>> -	 *  before an immediate kexec jump. it’s mirroring the
->>> existing
->>> -	 *  nouveau_pmops_suspend() behavior, which already does
->>> -	 *  udelay(200) right after pci_set_power_state(...,
->>> pci_d3hot). In
->>> -	 *  ->shutdown() we’re allowed to sleep, so I used
->>> usleep_range()
->>> -	 *  instead of a busy-wait udelay().
->>> -	 */
->>> -	usleep_range(200, 400);
->>> -}
->>> -
->>>  static int
->>>  nouveau_pmops_freeze(struct device *dev)
->>>  {
->>> @@ -1480,7 +1449,6 @@ nouveau_drm_pci_driver = {
->>>  	.id_table = nouveau_drm_pci_table,
->>>  	.probe = nouveau_drm_probe,
->>>  	.remove = nouveau_drm_remove,
->>> -	.shutdown = nouveau_drm_shutdown,
->>>  	.driver.pm = &nouveau_pm_ops,
->>>  };
->>>  
+Since the MT7921 Bluetooth firmware was updated to build
+20260224111243 (mediatek/BT_RAM_CODE_MT7961_1_2_hdr.bin, shipped in
+Ubuntu linux-firmware 20260319.git217ca6e4), the Bluetooth USB function
+on my laptop regularly disconnects from the bus and never comes back.
+hci0 disappears until the machine is rebooted. Wi-Fi on the same chip
+(mt7921e) keeps working.
 
+
+With the previous firmware (build 20240219111427) on the same kernel,
+the device occasionally disconnected but always re-enumerated within
+about a second.
+
+
+Hardware: ASUS TUF F15 FX506HC, MediaTek MT7921
+Bluetooth: USB 13d3:3563 (btusb/btmtk), usb 3-14
+Wi-Fi: PCIe 14c3:7961 (mt7921e)
+Kernel: Ubuntu 7.0.0-44-generic (also seen on 7.0.0-38)
+BlueZ: 5.85
+Cmdline: quiet splash pcie_aspm=off rfkill.default_state=1
+asus_wmi.fnlock_default=0
+
+
+Log of the most recent occurrence (A2DP headset streaming, no SCO
+traffic, no earlier errors in this boot):
+
+
+08:38:26.599 usb 3-14: USB disconnect, device number 5
+08:38:27.700 usb usb3-port14: Cannot enable. Maybe the USB cable is bad?
+08:38:28.652 usb usb3-port14: Cannot enable. Maybe the USB cable is bad?
+08:38:28.652 usb usb3-port14: attempt power cycle
+08:38:29.604 usb usb3-port14: Cannot enable. Maybe the USB cable is bad?
+08:38:30.399 usb 3-14: new full-speed USB device number 11 using xhci_hcd
+08:38:30.399 usb 3-14: Device not responding to setup address.
+08:38:30.604 usb 3-14: Device not responding to setup address.
+08:38:30.812 usb 3-14: device not accepting address 11, error -71
+08:38:30.812 usb 3-14: WARN: invalid context state for evaluate context command.
+08:38:30.812 usb usb3-port14: unable to enumerate USB device
+
+
+The device normally enumerates as high-speed; after the drop it comes
+back as full-speed and fails addressing.
+
+
+Per-boot history from the journal (same machine):
+
+
+Period Kernel BT fw build Boots Disconnects Unrecoverable
+23 Sep - 1 Oct 7.0.0-34 20240219111427 14 1 0
+1 Oct - 4 Oct 7.0.0-38 20240219111427 6 5 0
+4 Oct - 11 Oct 7.0.0-38 20260224111243 11 29 5
+
+
+Further unrecoverable losses on 3 Dec and 5 Dec with 7.0.0-44. The
+kernel was unchanged across the firmware switch on 4 Oct, so I suspect
+the firmware, possibly combined with how btmtk/xhci handle the reset.
+
+
+I can test patches, an older/newer firmware blob or a mainline kernel.
+Full logs are available on request.
+
+
+Downstream report: https://bugs.launchpad.net/ubuntu/+source/linux/+bug/2170483 
+
+
+Thanks,
+Presiyan Kostov
