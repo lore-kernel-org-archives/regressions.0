@@ -1,109 +1,60 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.219.45
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=79.135.106.101
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796481727;
-	b=VoPDZmGhpJdpX1poDfrm9rwH4PHVmD3SFJeu48Bp/sIY6Q9rCUFtdLSOZLwVfsf8K2Ft
-	 AdjFIcfuf0r16YfGk39wwQcSk5RK0a3yGR/8W4ecZvz4++T2cgphyLbdgGWB8EwH4CINq
-	 Iu0MShWiFyHX2SBQFGTQ62JrqF6ytq4RnssVX7BanHF0yzBEGbCDxbXqP5/mU31QPOO6e
-	 3hqP0hylPygUB5HWpOS9NM4qDUIWQjXJHO7e9ZrNxV9375zZ2J8NrLdrxRccFQKMnQ251
-	 QNDbg3oa5vP0ukvhe9NFMVMr2LtiqkRKNQr2yKaUtOwne49mW6ImUb/oIaHAuHQHYCg==
+	t=1796486581;
+	b=a3yoxSLmLY/D6MtLGClox30mVHXk0Etun47pdZXHbR+5XQ88gg4atH2nRhyO59g0OI0t
+	 rq7pl3rYJrXRGAS0SGQAxUZVyCUMgFmE9XRtTwOs2jvha9kInALhPBjnOR91m4kUoMJkv
+	 yhWFY8SwztvlPo9sERzfBTPYbYlN5ZS9PmPFhwN3gy9bf1EeP0rrrFF7f8OgtSN/u4i7n
+	 ngaX/Pp9zVigeQJ4sw58UPa6fuyzhZsfYRxJxjMSqEV3FpLhPlKsSrZNJ79e0SmukjQQn
+	 BE55OC5of2vGd2jQAS+pgm3OfRtctIYKJxZ3K9XOhbaUPEHUAgY5ZbfC2wOwI+N5vdw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796481727;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
-	 MIME-Version:Content-Transfer-Encoding;
-	bh=iWAX0Cw7ULx4ddpW0Wq5ynezdbhVyktgb14R2qSZHPA=;
-	b=TOZ4r3YJnQTl+b0+M7Ak4CRzJWOsn4maHVJVV31VOfNNWfZeea4D4qmjZaDNHDyIN6hu
-	 xbEbPSOIRghXoIddB5LJE5uba04wZWEOCRC5eS8J8GKv7EukeZasTuvuQg1aRC15nntf8
-	 gaehVDTMBmBi78p+A4HfXaNXQHrMegv1pBBMYYYyPL02VGPABEuTYZla3eAxjJoYZBG0U
-	 dvoYrxw9JxLGSTXP2BE6fd1LylnX80GLdvuUrqDth9aeHuQCJnvCP4dP0K9RW+kVE6h23
-	 XDEa27UN8W8iz5PQSK8KSataPc86CiBX14ElwOZTnOoe9ikc/uIkhOZoROIZ51W0H3Q==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796486581;
+	h=DMARC-Filter:DKIM-Signature:Date:To:From:Cc:Subject:Message-ID:
+	 In-Reply-To:References:Feedback-ID:X-Pm-Message-ID:MIME-Version:
+	 Content-Type:Content-Transfer-Encoding;
+	bh=6+1ol3xS4jhmlbJ1D2FyO4An/OGSahNKr5kl3v64chU=;
+	b=jc30cgUkpcfjrjQNDe8+ysC0kMTOTjWBsU5PeLEilCDtdb+NNt+6lWKfIysLrMp24KFK
+	 OJdo6fq0u0zTH4bi3HtRJBO/4uyz5zmncg5UsLyBC2hqVscMpahdoQWmbOTdXSoUzle5o
+	 9wFRlwdabVLlZhpkcz9OGo8naz/+MT266ll34lB9cywAr98xnJrNUnZll5x3C3jTVxnNz
+	 zlcNs2Ps7+4Noj0J0WpqoX8aM0HHvLTrwFoXpxkFrvq1d80+hvnvhEqO2Z+OVFO4M1YqM
+	 RpyiNXLm3US83lCTkJ8g3tVknKSDF+QuNJzXRAU6gmjsqCm6QFopVFM/0k1yXD87cKA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=none header.from=thinkoid.org;
-	spf=none smtp.mailfrom=thinkoid.org;
-	dkim=pass header.d=thinkoid-org.20260707.gappssmtp.com header.i=@thinkoid-org.20260707.gappssmtp.com header.a=rsa-sha256 header.s=20260707 header.b=CABfSKM2;
-	arc=none smtp.remote-ip=209.85.219.45
-Received: from mail-qv1-f45.google.com (mail-qv1-f45.google.com [209.85.219.45])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	dmarc=pass header.from=protonmail.com;
+	spf=pass smtp.mailfrom=protonmail.com;
+	dkim=pass header.d=protonmail.com header.i=@protonmail.com header.a=rsa-sha256 header.s=protonmail3 header.b=iatYVIbt;
+	arc=none smtp.remote-ip=79.135.106.101
+Received: from mail-106101.protonmail.ch (mail-106101.protonmail.ch [79.135.106.101])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8607F606A322
-	for <regressions@lists.linux.dev>; Sat,  5 Dec 2026 14:42:06 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 8607F606A322
-Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=thinkoid.org
-Authentication-Results: smtp.subspace.kernel.org; spf=none smtp.mailfrom=thinkoid.org
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 24805606A322;
+	Sat,  5 Dec 2026 16:02:59 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 24805606A322
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=protonmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=protonmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=thinkoid-org.20260707.gappssmtp.com header.i=@thinkoid-org.20260707.gappssmtp.com header.a=rsa-sha256 header.s=20260707 header.b=CABfSKM2
-Received: by mail-qv1-f45.google.com with SMTP id 6a1803df08f44-9214032a2fdso17176786d6.0
-        for <regressions@lists.linux.dev>; Sat, 05 Dec 2026 06:42:06 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=thinkoid-org.20260707.gappssmtp.com; s=20260707; t=1796481725; x=1797086525; darn=lists.linux.dev;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=iWAX0Cw7ULx4ddpW0Wq5ynezdbhVyktgb14R2qSZHPA=;
-        b=CABfSKM2eFPAOakyAfZoI8SXD7YaSmmplKIQwyTblbdxAvCcEBKZjNUYU486tkgpPI
-         tlxSdGZcK8UYJNvKFi6PSjJ6l7gwEBwsQuBcJ1UfD2UIBMGZeTh7ZegTN2qYrclGrYrE
-         epNrfXLmvjlyklXbdI2a38LoG+rHhO2uhXMNiXXqEYIU5+q9utGz+OZazViXnrtfDMWg
-         f4u1p1iZn4FMLazYLvSWz6EYRwp9rEdYb0HoHlwCIu/ruUOwYaojTRwVZkIcmRoVz6we
-         7bt7u6KbxXM3436mWJ+DL2SqvS7ghKkqWh+gIL3s2OyR+4fWPsviXJCPwZ200OzTNty2
-         o7DA==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796481725; x=1797086525;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
-         :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=iWAX0Cw7ULx4ddpW0Wq5ynezdbhVyktgb14R2qSZHPA=;
-        b=zBoFWCdPvaDk2KIHHGxLYNO3oqmsOWxsySSkFfOg7MQ/4w/05GMdl0iYsEsByo1yow
-         FlKAHmQpGkbbzUGnZA5tcHBTdOPaFSGARuw8ysST+qcoU4Tntn/Fu0HH37bzTIR88G4I
-         86RbZXfmfgP6AWKilrHIS0sSsuvX11tOXSl2XmDekxhh4xwR1uVbM/pyPNk3olNUmBMD
-         73FMT8CuuXA6sGh6f+gfLss/6CN93mKPiuMonf2HQrA/djPMAIK3/hVJlV0ld2D2hXL/
-         TuIl2O//LuiQ8vQvyW3j+SEnVDLi6hQWL2nIfz+l9TnvB1POKOLOFPfQaFytGLoHsLKI
-         BFaA==
-X-Forwarded-Encrypted: i=1; AL+hErEsv37eZy5Pz5Hy9flOFXX07K+vSiE0pOX99iTEpUithABcy0bZwwe8K+09hY2twG5C1M/IdIj7opwdsg==@lists.linux.dev
-X-Gm-Message-State: AB4q+uGwxiglVQfJHr+rdbBXaoiSeF6vwdT7HK4V9UTNvlT82eC8fYya
-	vuy+RG2YxWElUakxANrpIFcswqQfR+mpZn1EpIWi2cbF2dm0EWhXxfu6410oOwyRMkU=
-X-Gm-Gg: AZFdTZfVFXsqQMxF/cdXzS56/BZTWNgFTbGRQ6ybJ5Qk8TtTWtzZrDoWuBNgEgp9MwI
-	ftwN0nIeoXwYaFRUrFPhB5dSlDN8FICZinGqMngicEVEwCGa/eHcBClYMSBEPSmYuTey9MowTYu
-	sSVzEnxvKnea+jgG+BMxe64kVLySabS4Xm76ZrLw6QeCxBZ54NxdsLl6MSSrE+VZMD2sTi83FiY
-	aMEB3gdRHy1qRRU7NHT4CsEGugFqEr7/rs1I6KgU4k4cbSjBwgVonQEBmXhQhLx2GjuoGCN7fTR
-	xKOMV/kOjxKoQiinQ+xZhRb9MKhnO6j09zRyWgPUk88KbGCrYnw9l1TiMcKgGT0TJaUgaRdvlCG
-	9pwQHgxOjOBPE3F8MhyOXa5UrqeeXqmjhmmY6JNduRhP1yTdAUiZaxz0TH0oITwdSg1axU92YEL
-	xLpjNX6HlcDswnYPYnK2yfTExKg7PieI24tttsZpxPdvhAxBNjs/a+cWAB+o9Kb/JvkKfQtO9AS
-	0yPe1YY2AJE5wY4xHTJOnlZ/n4O+5sVd9rJdOY/G6iO1HircqVUDxQ5A1yojlAq2XjWo2v6Ila8
-	Apwyeg==
-X-Received: by 2002:ad4:5c44:0:b0:921:39bc:92a0 with SMTP id 6a1803df08f44-921e23b9c15mr81552856d6.5.1796481725402;
-        Sat, 05 Dec 2026 06:42:05 -0800 (PST)
-Received: from armok ([2605:a601:9b7d:cc00::4])
-        by smtp.gmail.com with ESMTPSA id 6a1803df08f44-921e04e2de8sm47436766d6.3.2026.12.05.06.42.04
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Sat, 05 Dec 2026 06:42:05 -0800 (PST)
-From: Liviu Nicoara <lnicoara@thinkoid.org>
-To: Burke Cates <burke.cates@gmail.com>,
-	Thorsten Leemhuis <regressions@leemhuis.info>,
-	Simona Vetter <simona@ffwll.ch>,
-	David Airlie <airlied@gmail.com>
-Cc: Abhinav Kumar <abhinav.kumar@linux.dev>,
-	Dmitry Baryshkov <dmitry.baryshkov@oss.qualcomm.com>,
-	robin.clark@oss.qualcomm.com,
-	Yongxing Mou <yongxing.mou@oss.qualcomm.com>,
-	Jessica Zhang <jesszhan0024@gmail.com>,
-	Sean Paul <sean@poorly.run>,
-	Marijn Suijten <marijn.suijten@somainline.org>,
-	Dmitry Baryshkov <lumag@kernel.org>,
-	Xilin Wu <sophon@radxa.com>,
-	Gianfranco Mariotti <gianfranco.mariotti94@gmail.com>,
-	linux-arm-msm@vger.kernel.org,
-	dri-devel@lists.freedesktop.org,
-	freedreno@lists.freedesktop.org,
-	linux-kernel@vger.kernel.org,
-	regressions@lists.linux.dev
-Subject: Re: [PATCH] drm/msm/dp: skip the link teardown after a failed enable
-Date: Sat,  5 Dec 2026 09:41:57 -0500
-Message-ID: <20261205144157.25843-1-lnicoara@thinkoid.org>
-X-Mailer: git-send-email 2.56.0
-In-Reply-To: <564c699b-394e-4111-b603-004be2e415e9@gmail.com>
-References: <564c699b-394e-4111-b603-004be2e415e9@gmail.com>
+	dkim=pass (2048-bit key) header.d=protonmail.com header.i=@protonmail.com header.a=rsa-sha256 header.s=protonmail3 header.b=iatYVIbt
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=protonmail.com;
+	s=protonmail3; t=1796486577; x=1796745777;
+	bh=6+1ol3xS4jhmlbJ1D2FyO4An/OGSahNKr5kl3v64chU=;
+	h=Date:To:From:Cc:Subject:Message-ID:In-Reply-To:References:
+	 Feedback-ID:From:To:Cc:Date:Subject:Reply-To:Feedback-ID:
+	 Message-ID:BIMI-Selector;
+	b=iatYVIbtqXw/ILdOoYFn9MiKP7BIAs5iZROdekpwwP/ydNYvMgtDnoMXSlA7tjGFw
+	 bKSw2W7rb7HE4rbOyU2PXyRS3ujJCjZMWCwrg/W0nkCtsXjqtcWlK+lxf6hjOjsEhD
+	 La5u8Dz3YIXsl+4OkgMZmLuCdgBfRkgWwAXI+6PZo6H8YkTGa2C/Qy0RaWTO9HxSSz
+	 5GBKPNUn/DTMxQUzRlyEn/UEmK3VqK1db4sqpnRjbcG3ihJuXaQHNeVJUoIk+1cgMx
+	 6+7IZ2K3hOiSEwoyssHzKsbQ1ypzQg2Pm/98Hvjm6HaTuiYF9Z37uSupHbeEo2OKgn
+	 EL/3v2jGxSRpg==
+Date: Sat, 05 Dec 2026 16:02:51 +0000
+To: Laurence Oberman <loberman@redhat.com>
+From: 70sp <70sp@protonmail.com>
+Cc: Bart Van Assche <bvanassche@acm.org>, Lu Baolu <baolu.lu@linux.intel.com>, Jason Gunthorpe <jgg@ziepe.ca>, Joerg Roedel <joro@8bytes.org>, Thorsten Leemhuis <regressions@leemhuis.info>, Tobias Laas <tobias.laas@posteo.de>, Damien Le Moal <dlemoal@kernel.org>, Jens Axboe <axboe@kernel.dk>, regressions@lists.linux.dev, linux-block@vger.kernel.org, linux-ide@vger.kernel.org, iommu@lists.linux.dev, linux-kernel@vger.kernel.org, David Woodhouse <dwmw2@infradead.org>, Will Deacon <will@kernel.org>, Niklas Cassel <cassel@kernel.org>
+Subject: Re: [REGRESSION] DMAR fault by Intel H97 SATA controller since "block: Increase BLK_DEF_MAX_SECTORS_CAP" (6.17-rc1)
+Message-ID: <W7tPZgBkVdajIuNGLZlpdxHu07nV9RkrT3dJ5e_xacl2WZ3bcBXQvfTaVNCZwfB8yWcct_aJBmYcogu8_dpgxVvoRFKEZ9Fm7moanuCd4TE=@protonmail.com>
+In-Reply-To: <0Fo0X0ZiGX46GnFyYjv0tHPnkSnYbA-mgSd7NaLk-FRqf2Qm5hjzXXU03DmrkV7D8bs5wwx94kiBQhsCug6jyU55_E67FmolcnGcfVe_mm0=@protonmail.com>
+References: <5ad27a97aafbc08a8702d5b90d09cd59@posteo.de> <2adaf0ef9e1a2fa18590f7d8dbf203c0f7de2be7.camel@redhat.com> <uJluFNYGCCrdvnYT3MatN_4Om8UczTJX_dzxumJxyCAC7F-Ubrekb7LPwlRxhCW0J91UBf-TqeRoJQfgYIYBRvMsPmE-Qs1eAg5zbDP0s58=@protonmail.com> <0edb9525-5068-42e6-b6c3-a1dcebcbcea7@acm.org> <f323c3d62265dfe90fa71514028af4d35f6e2420.camel@redhat.com> <e_efhbm0Vxq0FxO3-QqPkyhGrjzTvBDYmUOsGgmebVSyd0qsXXxYFXwC9sSjRAP06gcpsttHunBLtc0Mmt0cIjEI_0sDXL61lnxHhmuaxWs=@protonmail.com> <l7ImnFzOgVkMzGhZoxCBcI1dAbMnO2NlsstuK-4sh3CyOpWhWAC1RqFIr4CW82iTy3FZe2r1k4EFFtecv5PClmy_mvh10vI9W_W5Z5p-jlo=@protonmail.com> <0318408a-20b8-4237-85b2-e522883f5436@acm.org> <988593f8f1fd0936d145895ed06b2de34f63225c.camel@redhat.com> <0Fo0X0ZiGX46GnFyYjv0tHPnkSnYbA-mgSd7NaLk-FRqf2Qm5hjzXXU03DmrkV7D8bs5wwx94kiBQhsCug6jyU55_E67FmolcnGcfVe_mm0=@protonmail.com>
+Feedback-ID: 144929603:user:proton
+X-Pm-Message-ID: 0f945ff1d24e53b01bf183bc7ffe2742220d0fc6
 X-Mailing-List: regressions@lists.linux.dev
 List-Id: <regressions.lists.linux.dev>
 List-Post: <mailto:regressions@lists.linux.dev>
@@ -113,21 +64,34 @@ List-Unsubscribe: <mailto:regressions+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:regressions+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
 
-On Fri, 4 Dec 2026 00:58:15 -0800, Burke Cates wrote:
-> A Tested-by would help if you find the time.
+On Saturday, December 5th, 2026 at 1:12 PM, 70sp <70sp@protonmail.com> wrot=
+e:
 
-I am now carrying this 9-line patch on top of v7.4-rc5 on the Dell XPS
-13 9345 (X1E80100) as my daily kernel. Normal boots, external DP
-modesets, and hot-unplug/replug cycles work without regression, but the
-organic disp_cc_mdss_dptx1_link_clk -16 failure is intermittent and has
-not reproduced yet on the patched kernel, so the !power_on path has not
-been exercised yet.
+> Hello,
+>=20
+> Just a quick update from me. Broadwell might also be affected. It has som=
+e sort of workaround for iGPUs and I'll try to dig up more information abou=
+t it.
+>=20
+> I found the completely same paragraph in both documentations:
+> Intel VT-d superpage: support of Intel VT-d superpage (2 MB, 1 GB) for th=
+e default Intel VT-d engine (that covers all devices except IGD)
+> IGD Intel VT-d engine does not support superpage and BIOS should disable =
+superpage in default Intel VT-d engine when iGFX is enabled.
+>=20
+> Haswell:
+> Page 43
+> https://cdrdv2-public.intel.com/328897/4th-gen-core-family-desktop-vol-1-=
+datasheet.pdf
+>=20
+> Broadwell:
+> Page 43
+> https://m.media-amazon.com/images/I/B1coNJwn%2BlS.pdf
 
-No Tested-by yet on the failure path, and please do not hold anything
-waiting on me; I will follow up with a Tested-by once ctrl_link -16
-hits organically and survives post_disable.
-
-Thanks,
-Liviu
+I've found that this exactly same paragraph is actually present at least fr=
+om Ivy Bridge to Rocket Lake. We know that the issue is definitely not pres=
+ent on some of these CPUs. I am a little confused. Will continue looking in=
+to this.
