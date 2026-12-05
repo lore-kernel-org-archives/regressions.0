@@ -1,84 +1,98 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.175
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.214.173
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796428746;
-	b=eEW4j+Sg8MQAy2EyCveuhS5vmrry5qCVCZbWORBYB0ijlFTwdPx5AfY+PjU2dWpE80LR
-	 Wqma/SbZuphRwnXF+KnYMPRktiIWsD7ZaSuec/P8dqB1FFzXVXsq9mpuaRw9VlFPdq/TA
-	 PtxiUNljZ5ITh0SE+mToSxRQS5PKG8/XprdXVsbOmZv0UamyMll324jWYJp+lDBLkZT1A
-	 eKHVCC0gQoYv5tyeC9Mz36pk5JsxHuWOK69MctUk2lndFLVaf/Oa+8fB4WEL+w9VPv1rr
-	 /n2Sj7IYSH2K5uPcwW0a6CgPJF4ITegXSJtTK8w8cdMDPE5y+R1SDKEcWNpqnt8sMug==
+	t=1796433040;
+	b=k7ZZzU/3HFvulgOeEHtG1VUw4SIzE9/WaJlDorKsqcPVzoUUt+VDIV7hq4SxyR2fp6aj
+	 rtXpPM0surWifFIYiC/V+RnkMN2WTL+t+lEV7AUrDfgr2HX0WYAUdFSUMCfrDHycTsmNN
+	 pxcGmLn4ACX18TZXEUgLK4bdSMp1lfEAUH3zC47HCWzl+lFTuAXyxRUDNZmn7EqRJ7pMP
+	 XL56dkgxB7R9X8dxW09beFu4qZvF8SKh7Gk4I7VwELt4NZYTc4W/aEeZCRGkMM+bzg71T
+	 wq7ByzUq5p/18p3J6LuGVXEQgllgEA7JwCw1f+eO+jarYOIMf1kznpGaBjFrgZoJOog==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796428746;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796433040;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:Content-Type:
-	 MIME-Version:Content-Transfer-Encoding:Subject:From:To:Cc:Reply-To:
-	 Date:Message-ID;
-	bh=AT5Pa6u5emQTcRvJA9W9J4YlSlvID51/6mtRnIxJRZs=;
-	b=mocX2vmmwgKy5WDaYkbi2Hx0nQRLa+g8gldHAfrpQuzNegmWsAN/xx6XbV8TsSX5/T85
-	 WrrELE9GUYeBPZT6DAS5CdXpG1YR5ucqte75ybnqE5P9TJOT43N5iubWdfjJFu+r7NU2O
-	 9USESkCoMCC/BBny7JLcrs5mw9Y9kxyTf3Voe+/mm6uwwiO9h/ioC6TAJxmSteKG2pp22
-	 kW1g0bnWKY82XmCg1a5UKfkkCEcuD1hJdBnt+4Agxv4pAQ7z4mlMw5fNrzjfjQkkA+F0S
-	 nX0fE/FQDvN3jM6A9fyrLvtMAG+TpKJjDKuBYZ6e9vwy2gIlEP+DJPdQAKWHDSImZGQ==
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 Date:From:To:Subject:Message-ID:References:MIME-Version:Content-Type:
+	 Content-Disposition:In-Reply-To;
+	bh=079t/sXHhwtf+Nbw8XU92KGDZU2j/PHhf27kONMG9Tg=;
+	b=hJX/vkFOpMsac82Nx9WPMHKKWH2UDpSJ76rAxnlHuAGu5HksmQz+M1IQzhYcTKPGXrTW
+	 n/rpLr9Stwup9s2FIUJrjw6vUNjheb9VghE0BpcST/bqygzBrFNWXf5TK3unprKQ9ypOz
+	 za9J+DWqhuGP6v/WJhNYnIdEBU2aEDyGCDo4hWhlh8nm5up7V9nwjOOHeSWYdjz6eZriF
+	 OYl0By8l2uw4p+DdWk8w7qhyslZxOWEQINySMA1cNzyq51xcD+lkGY+tDrhsECVCTns2t
+	 HWHTt+58RCubLKsngUlHjAQici8p1rNUh5Wh+w4uoruJN1Ygz4fY1oVhbExiRb0t7Aw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=kernelci.org;
-	spf=pass smtp.mailfrom=kernelci.org;
-	dkim=pass header.d=kernelci.org header.i=@kernelci.org header.a=rsa-sha256 header.s=google header.b=fCGHSwZA;
-	arc=none smtp.remote-ip=74.125.82.175
-Received: from mail-dy1-f175.google.com (mail-dy1-f175.google.com [74.125.82.175])
+	dmarc=pass header.from=morsemicro.com;
+	spf=pass smtp.mailfrom=morsemicro.com;
+	dkim=pass header.d=morsemicro-com.20260707.gappssmtp.com header.i=@morsemicro-com.20260707.gappssmtp.com header.a=rsa-sha256 header.s=20260707 header.b=ms0N9RUx;
+	arc=none smtp.remote-ip=209.85.214.173
+Received: from mail-pl1-f173.google.com (mail-pl1-f173.google.com [209.85.214.173])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AA716606A322
-	for <regressions@lists.linux.dev>; Fri,  4 Dec 2026 23:59:05 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org AA716606A322
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=kernelci.org
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=kernelci.org
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6416D606A337
+	for <regressions@lists.linux.dev>; Sat,  5 Dec 2026 01:10:40 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 6416D606A337
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=morsemicro.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=morsemicro.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=kernelci.org header.i=@kernelci.org header.a=rsa-sha256 header.s=google header.b=fCGHSwZA
-Received: by mail-dy1-f175.google.com with SMTP id 5a478bee46e88-386ab9ab619so2457297eec.1
-        for <regressions@lists.linux.dev>; Fri, 04 Dec 2026 15:59:05 -0800 (PST)
+	dkim=pass (2048-bit key, unprotected) header.d=morsemicro-com.20260707.gappssmtp.com header.i=@morsemicro-com.20260707.gappssmtp.com header.a=rsa-sha256 header.s=20260707 header.b=ms0N9RUx
+Received: by mail-pl1-f173.google.com with SMTP id d9443c01a7336-2f03eeda984so9493685ad.2
+        for <regressions@lists.linux.dev>; Fri, 04 Dec 2026 17:10:40 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=kernelci.org; s=google; t=1796428745; x=1797033545; darn=lists.linux.dev;
-        h=message-id:date:reply-to:cc:to:from:subject
-         :content-transfer-encoding:mime-version:content-type:from:to:cc
-         :subject:date:message-id:reply-to:content-type;
-        bh=AT5Pa6u5emQTcRvJA9W9J4YlSlvID51/6mtRnIxJRZs=;
-        b=fCGHSwZAmKGzBwu7V7D1Bah9tW3xbj91RXWoAJtA+PkdSx22t9WvEX6ZTJfnsdFVQN
-         p8+TXxb/pIspFw+fHirK2oe8na8D/sITNEpDRakq3i6sfiVOwY3SdyUCUmH2axJnNmc3
-         qzkN0mv5HiVX9PlmyIJWxXao9jW43qwNp5+I5eWgm33m3R+Om/7PuKMmLeMERmHQAMGQ
-         RSrcj/UZCOfDVf2adotQXTQTtvCCz35ooTQ/NDbhTUT0PJ7Va3Ao09DQaNzDOtZLbxlV
-         +PsV8jbwhsNLcesWCuWDPc95H0dMTSDv7+bhKzWdJucfKobaq37LzMo5nk4gN8xTSmmI
-         /afQ==
+        d=morsemicro-com.20260707.gappssmtp.com; s=20260707; t=1796433039; x=1797037839; darn=lists.linux.dev;
+        h=in-reply-to:content-disposition:content-type:mime-version
+         :references:message-id:subject:to:from:date:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=079t/sXHhwtf+Nbw8XU92KGDZU2j/PHhf27kONMG9Tg=;
+        b=ms0N9RUx0zLqAV8cw2xC91eRTYPcbCRuDyP2xrhydZ1bXRXwS3CRLZLFawoRByx+/y
+         85ptamkdSgiWhAJhmRjcqSah5iIvXVVTj9PVfRVKaZGElI8WVsEtv4ElR4zj+SlDQ4wd
+         VVMHPFIMXNyHWRSw9rw0QXf1JIuSDIrE6Uvi5rmR8yPf5GTWB/91/5GQkGvRArXHb9qc
+         r9EDgF9byVJbLoBK8lJg24Njn/hufc7qngcq0PO+4QSSsJ/OehUoOt03Z95oY9JPORL3
+         fvaAr9e0gpxVDykGAvO08UePteg1r7nhlx4ikkMfcviLKfw30ZzbTYmbRrzYJ/01jh3X
+         PPtA==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796428745; x=1797033545;
-        h=message-id:date:reply-to:cc:to:from:subject
-         :content-transfer-encoding:mime-version:content-type:x-gm-gg
+        d=1e100.net; s=20260707; t=1796433039; x=1797037839;
+        h=in-reply-to:content-disposition:content-type:mime-version
+         :references:message-id:subject:to:from:date:x-gm-gg
          :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=AT5Pa6u5emQTcRvJA9W9J4YlSlvID51/6mtRnIxJRZs=;
-        b=WOTfVR5Kw0ySHXa2++7+2t91aQh20/troQl7WExd3N+oeMTiTwRObfnsndo0Vp3haX
-         ZQHCRp+vezGVvUegUVDZTMBJ4c2Os8YhIIvsb+fz0EQmdME0THoRMEpajppa0xnXKGf5
-         RHmln6LNxyjDAgC+IEoDb1XPbcHCjkrESDOlrR+PuVQzvW1I20YZUgvkKkyboQpP5hGZ
-         blp3IKTtOu4wYBDHrXzYtKjuMwlWS7HYruRIPUUo4qATo/tzXX2FdTYI9PzMb1OnUZPu
-         JEcVTUYC+4MpPXNBxnmNDGdsm3QC9Xzeh9kCM5/BMS7Zepd+XXBwxjioWd+5eqA0XF+m
-         uIJA==
-X-Gm-Message-State: AB4q+uGbe4HBvmcVN4ZByko7s1qGCm8eRScBMZu/BtI9rAwAR7MN7M/k
-	zCq0iv9Bdi6zCxrL9SZBog5F0lk+q7P5NdgEfVTemA5aMEM+3ay4PVUDTxBTzOhaWxk=
-X-Gm-Gg: AZFdTZcdaKJk5kEm7S0IXt6j+rtEEICIcrszPh6GuJQhi2FOpwy/0dH0JP/T0xd6Y3c
-	fBM4iI112Eghf3+kc5rJ4WduBcLa2YP3sG6YW0r2Cz7qagMBUwbM1Pyuix0H9G+BRCR/qL/yac/
-	iMkFr7JvhAeoaWyqvpMXgXpmvx2xTsUBNjYIPuJtaPBqXC1k4pnXAtIKL8KpjtvHQuLBBEqUi7P
-	59CbebKiZ4qyanf2C9fISbZB34ayjmQ3c7AXX+EARX4fAhif1QvhXMgYOFhMLITQOwOoxC98hds
-	4za71JdAvvNA1Oaz5wkHopdxVQlhRygajtHIs5rntQwSfA2HxflnxiHb3RkgmHZuZCtoGWttYQo
-	/VKox8aJMz+MhFA4bkiV8DCwHtNzBG/oBoIbjw2PrI0RnYZtidgiBAkpHBfOlybPT+tK21w2gCy
-	/WV/86BQPiG/OGZIxAFPBVyVRGHmAj8qZOZfiEqtfsk59mEBIzuKto/G2DHy2jPIP5DehXzI1eF
-	TFEMavIpZVynnsnreHkb48MTQ8+IaOgV6s0Edxqa7Tn2V1P7dDSqEqg/3ZweZUTpMB/p1KA/H8f
-	z/22gskNd/pxK53cXr4e4dk=
-X-Received: by 2002:a05:7301:7d0d:b0:387:217d:98d with SMTP id 5a478bee46e88-38752151bfdmr3172205eec.32.1796428744646;
-        Fri, 04 Dec 2026 15:59:04 -0800 (PST)
-Received: from 52d83ede7c60 ([20.38.40.137])
-        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-3875207ac8csm13204765eec.2.2026.12.04.15.59.04
+        bh=079t/sXHhwtf+Nbw8XU92KGDZU2j/PHhf27kONMG9Tg=;
+        b=2O/alZosZSKIJYpYcSwPjAPvoZTUvqpEw1euEIMPfezS24BEkKMy3Lo/ihld0mWSxf
+         +lVdAKFfPKaRSL5ags1O/KTxeVUjLwdeIyYFd3BqwXKBwH+KA/uaoa0Ck4KWTI/z9DmK
+         yO3RuPk7oCVlXWetRK98xF5YU/fXTKCR6IeYj63mhNHTSBCBnwmC4cngOeBu6tCP/9Jp
+         KCpjsr2uO+VARmbfAzd82gGxgbg120Wmcpi7LWfexWy0S1yapV0Z6bpq5Wb+ANRH0KNs
+         UpXyd9AsmZXMUDa8W3D3jUURAPW/3k66Wh+RcJ/yeO8EOj3L99sZLXPyUOUco0rYTT4k
+         yz8w==
+X-Forwarded-Encrypted: i=1; AL+hErF1JVInaDIzDo+IwEXFEsCis5Xhf7PFKT17HW4POPnuId7EVGl9Edohex4Od1io6GMZ9niBk3pazxul8w==@lists.linux.dev
+X-Gm-Message-State: AB4q+uGOBtjCdvX/ToRBsQ3rz+34zEHOtNdMkwNBwxKf88TbN52nb0ih
+	zDd5nbXVT7qoT0h0jW/0cRSNAGq21nNuKa8CaCvPx9wRcVjP4NpTvxOxyzE8w25eYc4=
+X-Gm-Gg: AZFdTZeHxlH/Qiv52uK/Fxmt81D8qLB3lSoLsYj7t11zDxmEgSMEYIJ/HVt9qYHCi1O
+	y2lnQG8FgwtW6iICQM8JtuQuNtNPJjwo1ppygTQr97sxuLmD2xofw4uMgeTkru1B8amoLh5Rn6k
+	Negd0xJGCS1GyAv+MSFfv/Pph9gf5SX0qXt++48RMMnYK7OpdQPDLC+XJIJIYE5MdawApJeYoQU
+	gSO6JZV3sxurz+7x1b2OJjV4wNWB/t898vO/1qiH6GH2fHTdg9qqqbw9mzb8OxmVQCCVlYSmswC
+	qIuZyi2OMUTRfJWhj4btxrVQgGdVOnvzFYewHcQbs0JhgttOG09qC+Jn8QTl+cgpq6yck95iN7U
+	QhgoHRTl7xJDXEBN9I4jZTDddQgV39PWSV2miA+ASNARuXuDLyO/GyUEsr6YUoCxyGillpDj3kG
+	WOkzw7xxms9n6gKwU7PxyUdLZ7y1cQKkszB/OBu40ZUuNra/ZnCiaysKUMFvsfCNA/XscpmvFDF
+	MAtxwSH6OrD25k/iDdpHG11fMP62j/JB1n2RZWCDe03/Ar0XuIG6Izp0Ib9bINI7LnVgCL/NnSE
+	I0SUcopNwAoCghYFhqzC377R3lcJ+2cazofwNowgzLIFKDyc0tDX1iTncbhGtwfNWMg=
+X-Received: by 2002:a17:90b:514d:b0:3ab:189b:6981 with SMTP id 98e67ed59e1d1-3b5e0653933mr3214193a91.48.1796433039524;
+        Fri, 04 Dec 2026 17:10:39 -0800 (PST)
+Received: from localhost ([60.227.218.91])
+        by smtp.gmail.com with ESMTPSA id d2e1a72fcca58-8de0f109dbdsm2580086b3a.8.2026.12.04.17.10.38
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Fri, 04 Dec 2026 15:59:04 -0800 (PST)
-Content-Type: text/plain; charset="utf-8"
+        Fri, 04 Dec 2026 17:10:39 -0800 (PST)
+Date: Sat, 5 Dec 2026 12:10:35 +1100
+From: Lachlan Hodges <lachlan.hodges@morsemicro.com>
+To: Ping-Ke Shih <pkshih@realtek.com>, 
+	"Berg, Benjamin" <benjamin.berg@intel.com>, "johannes@sipsolutions.net" <johannes@sipsolutions.net>, 
+	"linux-wireless@vger.kernel.org" <linux-wireless@vger.kernel.org>, "regressions@lists.linux.dev" <regressions@lists.linux.dev>
+Subject: Re: [PATCH REGRESSION] wifi: mac80211: also accept RX frames
+ reported on channel center frequency
+Message-ID: <zsq2bsm3eh6smxuamusv6mpzairu4yyi6asmd6pa7sgc5i6mva@yeyzsziyivlq>
+References: <20261203-wifi-breakage-7-4-rc1-v1-1-c11ca35ceb89@gmail.com>
+ <20fe63dbc68274d02d05c229989f0aa6a2c72b34.camel@intel.com>
+ <axHSkgKqLqbhSANJ@toolbx>
+ <3c4332c6cffd404e8547f0b7153a2b93@realtek.com>
+ <cthpnf7eytq6mqn74cp3mbokjh3a2mekkgjit6dpxijjx2ffsh@uj575wpaiwns>
+ <axKoZWGo4WU7Nfw2@toolbx>
 X-Mailing-List: regressions@lists.linux.dev
 List-Id: <regressions.lists.linux.dev>
 List-Post: <mailto:regressions@lists.linux.dev>
@@ -88,57 +102,35 @@ List-Unsubscribe: <mailto:regressions+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:regressions+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 7bit
-Subject: [REGRESSION] mainline/master: (build)Error in
- /tmp/kci/kernel_build/python/parallel-perf.py.mypy_log (Bu...
-From: KernelCI bot <bot@kernelci.org>
-To: kernelci-results@groups.io
-Cc: regressions@lists.linux.dev, broonie@kernel.org
-Reply-To: kernelci@lists.linux.dev
-Date: Fri, 04 Dec 2026 23:59:04 -0000
-Message-ID: <179642874371.608835.11538435914421459315@kernelci.org>
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <axKoZWGo4WU7Nfw2@toolbx>
 
-Cc from: regression/mainline.yaml
+On Fri, Dec 04, 2026 at 01:57:38PM +0200, Catalin Iacob wrote:
+> On Fri, Dec 04, 2026 at 03:08:31PM +1100, Lachlan Hodges wrote:
+> > FWIW if you are going to make this change, please use the KHz helpers
+> > to ensure freq_offset is accounted for (ieee80211_channel_to_khz
+> > and ieee80211_rx_status_to_khz) such as in [1] (that patch is only
+> > in -next so it will probably conflict)
+> > 
+> > lachlan
+> > 
+> > [1] https://lore.kernel.org/linux-wireless/20261028044118.1422069-2-lachlan.hodges@morsemicro.com/
+> 
+> I see thanks. I have a new version locally incorporating those helpers,
+> just tested it and it still works. I'm not posting it yet to not spam
+> with patches while there's an ongoing discussion of whether to change
+> the driver or relax the check.
+> 
+> A question Lachlan: your patch in wireless-next does not change
+> ieee80211_link_from_freq() which still has:
+> if (freq == conf->def.chan->center_freq)
+> without the helpers. Is that intentional or an oversight?
 
-New build issue found on mainline/master:
+That is intentional since fundamentally it doesnt make a difference
+so it could just go via -next. Obviously for correctness sake
+we still wanna use the helpers, especially in the future when we add
+support for other regulatory domains, but for now it is not too
+important.
 
----
-Error in /tmp/kci/kernel_build/python/parallel-perf.py.mypy_log (Build:92) [logspec:kbuild,kbuild.other]
----
-
-Log excerpt:
-=====================================================
-make[3]: *** [Build:92: /tmp/kci/kernel_build/python/parallel-perf.py.mypy_log] Error 1
-
-=====================================================
-
-When fixing this issue, please attribute this report according to the
-patch submission rules:
-
-Reported-by: kernelci.org bot <bot@kernelci.org>
-Link: https://lore.kernel.org/all/179642874371.608835.11538435914421459315@kernelci.org/
-
-For complete logs and details about the environment used, see the issue
-on the KernelCI dashboard:
-
-- dashboard: https://d.kernelci.org/i/maestro:24f2c421a72a7027ce27fdb12525947d5b2c085f
-- giturl: https://git.kernel.org/pub/scm/linux/kernel/git/torvalds/linux.git
-- commit HEAD:  c3500c5ef648855b0063e763d3847688fe68711d
-
-# Builds where the incident occurred:
-
-## defconfig+lab-setup+perf+perf-arm64 on (arm64):
-- compiler: gcc-14
-- config: None
-- dashboard: https://d.kernelci.org/build/maestro:6b133a131849c4b872a8d7b3
-
-#regzbot introduced: d06ce6f1eb5eeffd4ebcfde345dc34a98131d106..c3500c5ef648855b0063e763d3847688fe68711d
-#regzbot link: https://d.kernelci.org/i/maestro:24f2c421a72a7027ce27fdb12525947d5b2c085f
-
-#kernelci issue maestro:24f2c421a72a7027ce27fdb12525947d5b2c085f
-
---
-This is an experimental report format. Please send feedback in!
-Talk to us at kernelci@lists.linux.dev
-
-Made with love by the KernelCI team - https://kernelci.org
+lachlan
