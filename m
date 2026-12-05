@@ -1,82 +1,60 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=34.2.86.21
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=109.224.244.26
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796458867;
-	b=SvQW6ILZ/eRbU6AVXavBP+5tVF4SaYAvmnGqUNFwqExkPkwel64qfYSi6KyLjdC/snF+
-	 yoaIy8+AEEUw2kkRzHG2yAYATIpOVxSUznaXTgM3FZfKysKetbsz1JhXOsiLfWZYd4k1q
-	 EUOJ8Wyai+ggxVk/698m1GmAilMp6sdAmUy3mTaOWrMkusRbGG5z2QGKBebdj30ebeDrl
-	 u4MuMWBoTiPphQoPS3oJTKOkDOKCxLZ+DXDtxpMVTqzzBepMiVAbn/edQmvtOsxajgJUw
-	 gyGWT56tkz7MR5kH/MMK+Zop5qZMgWzNY7njonnoquCGdYCg7tLsZQNXMfHPlzIWH8w==
+	t=1796472750;
+	b=i8DdNimxvapx1OVNOfcGPhEbTnzH7q1WOACoCQkzrJPHiWFOa7hqbJjRB0JDFyjY88qM
+	 ZQkeJNwGKxv7QYUY6RAC1R6cs0zQCt+YJU2hVH2pjfdmwB6xmE9l12F5o+4O7yARH6d15
+	 YQCHX84EbnB8affSm/PCCfVNocIPsV/iRR1E9ebO5mK3RXYUqFfKadWC96qEVGid0QwXR
+	 zG2URzk9wDAdmU7bsyeiP2UDuRen3arBMtLnQz9r0mouo4ZygMrq0iXHABNXap8YG1qTJ
+	 hddeZL5xAK+jZF2AiUtWBEKGylk22+G4m575m2KNVBskrYvPA48iTWPiO4nhDhf0yvg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796458867;
-	h=DMARC-Filter:DKIM-Signature:X-SONIC-DKIM-SIGN:X-YMail-OSG:X-Sonic-MF:
-	 X-Sonic-ID:Received:Date:From:To:Cc:Message-ID:References:Subject:
-	 MIME-Version:Content-Type:Content-Transfer-Encoding:X-Mailer;
-	bh=ExHQDe7orY6ufhHR08TVIDCqHRWNq0kCKYkPS0dlZv4=;
-	b=3i8MHg92JLf39rrxsYpcSzKaiaOhF46EhCPp5RIp/crCA2ukQy5r/EKS4XIn7YrTijGG
-	 vh4dinl8V+dled9zg4EJZSpGv1t+xCzLsEhIHU+8x25AHUbFi4b66Fd62GDge16c2KYIe
-	 52tV2g3Veek6W8eqsdNkUnHPjTV11M7ec9nG3vX5SxrBFCmHx8rWjh4cGPImdto+7Rrgf
-	 q9WjhFyunLZMqGWKhG3g3kBju4q2G5F+toMIuAkG0V1BFRb7Ntqqzb5UGS/6LAbpmIl+1
-	 LfsO9goC39NbuX8lKUKejIGST8VjizScLmeQPm1gF8W7e3oQvGjtmI0syuQeoGkAF6A==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796472750;
+	h=DMARC-Filter:DKIM-Signature:Date:To:From:Cc:Subject:Message-ID:
+	 In-Reply-To:References:Feedback-ID:X-Pm-Message-ID:MIME-Version:
+	 Content-Type:Content-Transfer-Encoding;
+	bh=u1gslz3VYqjc94ogGKh9tz5lZsYEyzPBM61dZkhBmgE=;
+	b=TH3GZEBTFYnSLIwJF+KPy1M29CQIPcHGMWYyqcCsWD5VQYyFSed5PQQIqh0FORIop78+
+	 zIpQvLSupAcimibY8EFFsOHcKpR691K+A7iFxN2YVi9RtSZpiPjtyUieWmXOPVgqpK58s
+	 3tnUFegAGs1z7ZEJbJJYC+oDdu6wcpuNrqNepmwFmVTSi87Cc2WxeOyHLssfK1pcZAprs
+	 Nr4UBrTA71D88385ZNsSDg4gD/Rep6SAdLUy0HPRGGHInEVA/lBkTgAc732PnwfmWvqjx
+	 Dbe3iRPB11GtU4/WHFlx1EH2fr/xLyYpYkWEtDZYiK4qZyCSbIEyT1GymZ9ibFHbf1g==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=yahoo.com;
-	spf=pass smtp.mailfrom=yahoo.com;
-	dkim=pass header.d=yahoo.com header.i=@yahoo.com header.a=rsa-sha256 header.s=s2048 header.b=sGQHLQks;
-	arc=none smtp.remote-ip=34.2.86.21
-Received: from sonic.asd.mail.yahoo.com (sonic-euwe4-0022.asd.mail.yahoo.com [34.2.86.21])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	dmarc=pass header.from=protonmail.com;
+	spf=pass smtp.mailfrom=protonmail.com;
+	dkim=pass header.d=protonmail.com header.i=@protonmail.com header.a=rsa-sha256 header.s=protonmail3 header.b=g11T4ru9;
+	arc=none smtp.remote-ip=109.224.244.26
+Received: from mail-24426.protonmail.ch (mail-24426.protonmail.ch [109.224.244.26])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5FB5F606A685
-	for <regressions@lists.linux.dev>; Sat,  5 Dec 2026 08:21:06 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 5FB5F606A685
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=yahoo.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=yahoo.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EC1B9606A330
+	for <regressions@lists.linux.dev>; Sat,  5 Dec 2026 12:12:28 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org EC1B9606A330
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=protonmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=protonmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=yahoo.com header.i=@yahoo.com header.a=rsa-sha256 header.s=s2048 header.b=sGQHLQks
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=yahoo.com; s=s2048; t=1796458864; bh=ExHQDe7orY6ufhHR08TVIDCqHRWNq0kCKYkPS0dlZv4=; h=Date:From:To:Cc:References:Subject:Content-Type:From:Subject:Reply-To:Content-Type; b=sGQHLQksNrDxX1tv9SjMOnOk6WMSleL2LXOECMOByIU4izpbfkzGOVne09ptINBgSZj6pW6IRscyWAGmrmUiCNqp5ixLFINctt71LXewwxwDqfTQJ9nsXyfZ136IFepgDT8K4RO6/9PS39GozpwHu170C+/o7A/4J61BABAv90E6LnTWw2e44yxorDDCHF5epS3jAcpggrHb81Ybqa1Fs50exsbxjJPnQGKIaS1ROP9eXUERD+PXZug0Doww4mvDM+qLcM6fxrWO9kR8LfybQ5i1zXp8oAXgn+2iVNetC5Q0LN4WTkXfzF1Q9vr/VyqxpSfXjwMLiMklXDlHFoh2kg==
-X-SONIC-DKIM-SIGN: v=1; a=rsa-sha256; c=relaxed/relaxed; d=yahoo.com; s=s2048; t=1796458864; bh=N9K2FxOkO4aakWSjBWwc/Ux3KiiU6yIKR6Jb77YTeyA=; h=X-Sonic-MF:Date:From:To:Subject:From:Subject; b=RqYLqCr/QnBjy4mcru+VNCKfcLdGGMX/UfwkjR/Ykq7Nq3JGTzVc7Rkq/sW/Q0HQIVSwO3cITaQ+doGXsdgggJACSxS74/BmKAUI/F0KOsca5ih1J47s5qjXVsGzYy2aUq1cIXtihOATHSihfNC0jikcvA0JvXHqeopJvOW3ZVPDkOnBbaVB2uJoUFqqAb+6uQJc4TP7rIauSEElJbx6d676fzSqb7smO0i53/FKN0AST1mOCU+Hon+d8uOUc9fyxIiZzhip++FOYu5wgpE1ptK/UooPMfJ73QBMnup3cLzYJcap3bXt/HFJp8A7c4NucKtZAQuIdncZvWqy19AyyQ==
-X-YMail-OSG: Bo025UAVM1khZKTy3u39IWB9HGNLigmE7jJbG86CFnSUXjd8KYt3Q1.XhTl1EtR
- N5mNDlPCa.Zs70r3JXVtYORTO8f40ZCgM34_PI2Zgh9nJConnid_2sEbwHCch_QEVomUx83Imo3J
- 8ZD48YXmylj1MFcCDXIsolHH79LEAf9e2q7uouEbxRwtFISMYI.HLAzp3jV2hhRM6m9DuJ1kv8nS
- BTP4R5xlY0z1idx2iFueGisoRulm8uQtxXimiwQs.AqZieTfFb7S9CrdAE.hGtu_BXaK6tR5Q5f2
- uD.DECQ.ofEzPBZWwB3J3u6aGqBrjIQzPMUgBN7XXIBzHSZTD_6PV7nyGvmPoJWAYZhSFLEEEnRo
- ye9JcIpp9s9AMe1vPlzM.Tma3e5CdjzEIqtLza0zDEFrpMtmsZAC5ALqBXqRyZRv1MOpzVx_3Ww_
- Vv7hx9yywD8MOgbdLHmQgO3vpavQVMXKk_orUfI9pe5HlZ4g1.XCNqIUrjCpk9fjQOqCJC7RtfCB
- 2531wGJgqu0v3FlY2srfw3QUUwNe78xPh9ckvZe0p4zgjVq2kLrOpA52j_wTOx5eomv8G.CB_gW2
- NJXnLZZfh0BR472LVKxBFVkql2iTwhS5UkqTHCcuxDbBZ9Afa_L5BBt5vXQUqhIcJAYHaruTwF0x
- .ILKxbGkmscS8D8vFSfG6SQjz1uJw7FLRwVXeSl8nDHGr0gBOdS0r9ESZ3h0tEyrk52Vsxz6h8Pr
- 1FIJUdG74Pu71S5jjDXig7gTo3JiiGoMLPq3SaN9A030Qhlc1LVpMRl82iZGjiv17mFQZ2x.KgrV
- pTpp.sNlVkmoZxMvRYp2sqWGUOacuhQ8A3w4bhUwYa34BVIBYZVO9rJjdcqxfAIlkeh9Qhok090u
- EMh7J9QGlQaVteIW.bfFJoh.PETivMK_P7.3eteL_OJ_c8XVqMQAYlQBIz1k0rcLriN6.YIRiPH2
- PnYdbiwD1zsKMG11g2DufitDQckc4_3oYij68kzv_rZnEivZ49Qp2sH638Ajz1HDjcX8FwWVCXUe
- sbDrFFji09l.w5o5FL1msiuEfU5PoGS8P2LJrL2P08a31NqGRJTO8v7HsY2kJ9OTa0z_4iIn6j2V
- DUVYkajGCekywIl537QEHT4kV1PGdFjSFVu9I0JJV8UmWUE69vMzENb7qkYRu4Ek3zH._bm7Snpm
- t6iIRPKyaC12UsVqsMsMNhjc.2XGK.4Y2yvni20yvtp7tcUbM07NpL0p6ozTEBm_lb2mFxIDIWP_
- 27RS1LAfbEEzguDMNG0diHWELUsHU3KxUziHmkak8vht7chwPRSHscK.gFmB1Ak4HkNITKK4WzYk
- 2vDRGQg8oLFmk28MRUu_ps7EQGjuLaDFjhUgquPv4LZhCVgBdrpoSdKvOukMe02OXPH472u3v9I.
- KRvLhwwm4wFZB3HEQZ88uagHmyjo0GfO.bd9LkkA.lyU70jIBB12Ljwy20te_QNcuptEaM9ZPQnx
- eFOEVGv9rUj.HaqQyDyeIZjGqaWaK88T7OBrSB0sAf1hMBjaBXQuKx1sf.qXVfE8A_5iS3Z23pGs
- wmvHdUUvJQ73c00cIVH9qM3SqHRW13Bv2EM_EvhfGYlDr1pAZWcKCYcylwMGXVgdYGTA2zqwkehU
- HHtKd7TvOecaJFcOXHSkgb1o11um7.e5ELqNzTvjEg64MAItADoMRrJB6kSYMUQbZGZTVNcS3YAN
- VCO9Tj3SNUNc7WwY7VdDdoLW.mwaCQ7u9TqRe6o44CxYhFdjI0CHOK1fzjBMNSpnCgXLu2dIL3Mi
- QjURwfDpNKX1OHxtxL6kqZ6nozobOJcLlCyDihLuUByWWrVnVsDy2nBiXeZC_KXjqBLx3xW.wd3k
- D4llBjvJxzFcTVjC_sGlNgoKf8jbFQEXbwTapZd_2W9RWZ2DpC3tuF_CeqVx6mzkkls8xzjwnmnl
- Lw54HxFn.ijH1AecRWmLm1T56_du_wv1HZ8TH7Hd9JQ0rE_pIoiafY6t5cTc82szQTXQhFBCCuuR
- 5jRlpdXTuJuYzkA_4aaURUDWtWusZ2tRfE8jsl5sMKXzqLWZ74gxkbUzX0KC17Hhl3gOSLKkD
-X-Sonic-MF: <preso_man@yahoo.com>
-X-Sonic-ID: d29ff99b-6c85-4bf8-a871-bcda32800c22
-Received: from sonic.gate.mail.ne1.yahoo.com by mail-asdoutdeli-p-cin-euwe4-prod-sonicconsumer-svc-102 with HTTP; Sat, 5 Dec 2026 08:21:04 +0000
-Date: Sat, 5 Dec 2026 08:20:56 +0000 (UTC)
-From: Presiyan Kostov <preso_man@yahoo.com>
-To: "linux-bluetooth@vger.kernel.org" <linux-bluetooth@vger.kernel.org>
-Cc: 
-	"linux-mediatek@lists.infradead.org" <linux-mediatek@lists.infradead.org>, 
-	"linux-firmware@kernel.org" <linux-firmware@kernel.org>, 
-	"regressions@lists.linux.dev" <regressions@lists.linux.dev>
-Message-ID: <1667259847.243881.1796458856195@mail.yahoo.com>
-References: <1667259847.243881.1796458856195.ref@mail.yahoo.com>
-Subject: [REGRESSION] Bluetooth: btmtk: MT7921 (13d3:3563) drops off USB and
- cannot re-enumerate (-71) with BT fw 20260224111243
+	dkim=pass (2048-bit key, unprotected) header.d=protonmail.com header.i=@protonmail.com header.a=rsa-sha256 header.s=protonmail3 header.b=g11T4ru9
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=protonmail.com;
+	s=protonmail3; t=1796472745; x=1796731945;
+	bh=u1gslz3VYqjc94ogGKh9tz5lZsYEyzPBM61dZkhBmgE=;
+	h=Date:To:From:Cc:Subject:Message-ID:In-Reply-To:References:
+	 Feedback-ID:From:To:Cc:Date:Subject:Reply-To:Feedback-ID:
+	 Message-ID:BIMI-Selector;
+	b=g11T4ru9JCcZdlPlQg0cwpbWidDsZ8o61prRmecer/sNxT/7oeVtnQcVIw+6GvQ7C
+	 nmvzZnggDPwCayuoeP10ngiwo5t++qgNjMzoUc/gWIV8+ZQvdqXOSf/SVWDadbOfuJ
+	 253dM18SjFsBCPpcp7lDsGs+ISh1YgiUWdwgxY/LmaaJy4lH66ntAVUiON9N6NaHHd
+	 fsu9U7vq5BVXG51MNWW01deJsWRJEE7qLAw+NeOtoXGy7+7cKC8fWtY7+ia8Gcqyia
+	 /g4BiS4KhB7UHLU8HhqoW2Vq3laeI1732TF7owPig0UOSGztaTo0YjVcjmmWhOoyEi
+	 drjyvlXEDFz5A==
+Date: Sat, 05 Dec 2026 12:12:19 +0000
+To: Laurence Oberman <loberman@redhat.com>
+From: 70sp <70sp@protonmail.com>
+Cc: Bart Van Assche <bvanassche@acm.org>, Lu Baolu <baolu.lu@linux.intel.com>, Jason Gunthorpe <jgg@ziepe.ca>, Joerg Roedel <joro@8bytes.org>, Thorsten Leemhuis <regressions@leemhuis.info>, Tobias Laas <tobias.laas@posteo.de>, Damien Le Moal <dlemoal@kernel.org>, Jens Axboe <axboe@kernel.dk>, regressions@lists.linux.dev, linux-block@vger.kernel.org, linux-ide@vger.kernel.org, iommu@lists.linux.dev, linux-kernel@vger.kernel.org, David Woodhouse <dwmw2@infradead.org>, Will Deacon <will@kernel.org>, Niklas Cassel <cassel@kernel.org>
+Subject: Re: [REGRESSION] DMAR fault by Intel H97 SATA controller since "block: Increase BLK_DEF_MAX_SECTORS_CAP" (6.17-rc1)
+Message-ID: <0Fo0X0ZiGX46GnFyYjv0tHPnkSnYbA-mgSd7NaLk-FRqf2Qm5hjzXXU03DmrkV7D8bs5wwx94kiBQhsCug6jyU55_E67FmolcnGcfVe_mm0=@protonmail.com>
+In-Reply-To: <988593f8f1fd0936d145895ed06b2de34f63225c.camel@redhat.com>
+References: <5ad27a97aafbc08a8702d5b90d09cd59@posteo.de> <2adaf0ef9e1a2fa18590f7d8dbf203c0f7de2be7.camel@redhat.com> <uJluFNYGCCrdvnYT3MatN_4Om8UczTJX_dzxumJxyCAC7F-Ubrekb7LPwlRxhCW0J91UBf-TqeRoJQfgYIYBRvMsPmE-Qs1eAg5zbDP0s58=@protonmail.com> <0edb9525-5068-42e6-b6c3-a1dcebcbcea7@acm.org> <f323c3d62265dfe90fa71514028af4d35f6e2420.camel@redhat.com> <e_efhbm0Vxq0FxO3-QqPkyhGrjzTvBDYmUOsGgmebVSyd0qsXXxYFXwC9sSjRAP06gcpsttHunBLtc0Mmt0cIjEI_0sDXL61lnxHhmuaxWs=@protonmail.com> <l7ImnFzOgVkMzGhZoxCBcI1dAbMnO2NlsstuK-4sh3CyOpWhWAC1RqFIr4CW82iTy3FZe2r1k4EFFtecv5PClmy_mvh10vI9W_W5Z5p-jlo=@protonmail.com> <0318408a-20b8-4237-85b2-e522883f5436@acm.org> <988593f8f1fd0936d145895ed06b2de34f63225c.camel@redhat.com>
+Feedback-ID: 144929603:user:proton
+X-Pm-Message-ID: cc0e2c46b49ca4b01e57734c4436a1d0f105b220
 X-Mailing-List: regressions@lists.linux.dev
 List-Id: <regressions.lists.linux.dev>
 List-Post: <mailto:regressions@lists.linux.dev>
@@ -86,76 +64,26 @@ List-Unsubscribe: <mailto:regressions+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:regressions+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 7bit
-X-Mailer: WebService/1.1.27159 YMailCLDNovation
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
 
-Hi,
+Hello,
 
+Just a quick update from me. Broadwell might also be affected. It has some =
+sort of workaround for iGPUs and I'll try to dig up more information about =
+it.
 
-Since the MT7921 Bluetooth firmware was updated to build
-20260224111243 (mediatek/BT_RAM_CODE_MT7961_1_2_hdr.bin, shipped in
-Ubuntu linux-firmware 20260319.git217ca6e4), the Bluetooth USB function
-on my laptop regularly disconnects from the bus and never comes back.
-hci0 disappears until the machine is rebooted. Wi-Fi on the same chip
-(mt7921e) keeps working.
+I found the completely same paragraph in both documentations:
+Intel VT-d superpage: support of Intel VT-d superpage (2 MB, 1 GB) for the =
+default Intel VT-d engine (that covers all devices except IGD)
+IGD Intel VT-d engine does not support superpage and BIOS should disable su=
+perpage in default Intel VT-d engine when iGFX is enabled.
 
+Haswell:
+Page 43
+https://cdrdv2-public.intel.com/328897/4th-gen-core-family-desktop-vol-1-da=
+tasheet.pdf
 
-With the previous firmware (build 20240219111427) on the same kernel,
-the device occasionally disconnected but always re-enumerated within
-about a second.
-
-
-Hardware: ASUS TUF F15 FX506HC, MediaTek MT7921
-Bluetooth: USB 13d3:3563 (btusb/btmtk), usb 3-14
-Wi-Fi: PCIe 14c3:7961 (mt7921e)
-Kernel: Ubuntu 7.0.0-44-generic (also seen on 7.0.0-38)
-BlueZ: 5.85
-Cmdline: quiet splash pcie_aspm=off rfkill.default_state=1
-asus_wmi.fnlock_default=0
-
-
-Log of the most recent occurrence (A2DP headset streaming, no SCO
-traffic, no earlier errors in this boot):
-
-
-08:38:26.599 usb 3-14: USB disconnect, device number 5
-08:38:27.700 usb usb3-port14: Cannot enable. Maybe the USB cable is bad?
-08:38:28.652 usb usb3-port14: Cannot enable. Maybe the USB cable is bad?
-08:38:28.652 usb usb3-port14: attempt power cycle
-08:38:29.604 usb usb3-port14: Cannot enable. Maybe the USB cable is bad?
-08:38:30.399 usb 3-14: new full-speed USB device number 11 using xhci_hcd
-08:38:30.399 usb 3-14: Device not responding to setup address.
-08:38:30.604 usb 3-14: Device not responding to setup address.
-08:38:30.812 usb 3-14: device not accepting address 11, error -71
-08:38:30.812 usb 3-14: WARN: invalid context state for evaluate context command.
-08:38:30.812 usb usb3-port14: unable to enumerate USB device
-
-
-The device normally enumerates as high-speed; after the drop it comes
-back as full-speed and fails addressing.
-
-
-Per-boot history from the journal (same machine):
-
-
-Period Kernel BT fw build Boots Disconnects Unrecoverable
-23 Sep - 1 Oct 7.0.0-34 20240219111427 14 1 0
-1 Oct - 4 Oct 7.0.0-38 20240219111427 6 5 0
-4 Oct - 11 Oct 7.0.0-38 20260224111243 11 29 5
-
-
-Further unrecoverable losses on 3 Dec and 5 Dec with 7.0.0-44. The
-kernel was unchanged across the firmware switch on 4 Oct, so I suspect
-the firmware, possibly combined with how btmtk/xhci handle the reset.
-
-
-I can test patches, an older/newer firmware blob or a mainline kernel.
-Full logs are available on request.
-
-
-Downstream report: https://bugs.launchpad.net/ubuntu/+source/linux/+bug/2170483 
-
-
-Thanks,
-Presiyan Kostov
+Broadwell:
+Page 43
+https://m.media-amazon.com/images/I/B1coNJwn%2BlS.pdf
