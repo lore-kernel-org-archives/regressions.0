@@ -1,53 +1,80 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=217.148.134.188
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=212.11.79.129
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796509828;
-	b=pwntpXWJhOdFCVzvA0ODB0cB9Xekz0IZQBti9/cMo2M8fQtdTmdpRc5CT+CQXyIYSnRq
-	 pCaNLoEjQUlukKjgGm+xbajrGuYYvXRMytBvMRKgCwWyGRx7N+YrH1QHhCTCE0nuSSkVC
-	 gh8tKby7pVl6VYK3X/oyuypNAgWUzriEq+AgMunSmd1+snOYHNbGRTwy3Ps33tUeHVjqm
-	 NI6TLQzz9lFRX7p4zx8AOmeprgVUHDYC4/6+6rxyyNlgOFjNB/6O2eHyejeK3/72vxA0K
-	 XOugYtGdAOSoyasmXY30DV0AMPJl2gOodx9o7qSbsDFsDtmSLk4PTj3hf+drA+8LUzA==
+	t=1796511222;
+	b=Zidn21AKXY5UeHILklSSOpGxLn/YvwTo+qtcEgoWlzdD0h80qXWLszCcWX01BWQSV6/a
+	 7R4iE9kWr6SUziUcsmgh7rspjOu5s+rO24mflnQK0qL0fmgAVT/IWLKqXPmhXoNZvhNLj
+	 vJgkl0HmJ078XRSSQM7b13WPMvuvCFu4q/qZu20cyuID4/XeEvVJFQkI/uh8Wb90Yd9Yh
+	 RqBfTZN2VVWA0MnTzIPx8ISolUDdFXJPjCTmalpn7zEWWjRs2qXrGzUMmUnOlq4soIet6
+	 1xWkIw2POD9GGPeOQOAIkoDrQy/HXB9dDfjBdRyz44MQTqE7S2OU0jfdCzGWeKQcTTw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796509828;
-	h=DMARC-Filter:From:DKIM-Signature:X-MS-Reactions:Message-Id:
-	 Content-Type:MIME-Version:Subject:Date:In-Reply-To:Cc:To:References;
-	bh=tfkXnOIb4AXh4UrPZ5po0GUkItVh72HspLgrIrnywtQ=;
-	b=dp4cWjQhIERzEUL0VwVBHjm4SUkMuJwlJ7DXLEL5CgBi54ophq9J2UMMkal/WHfY5ilc
-	 wFyypZNtVkcKQ+AXL8e71r2t4k1DhQS6lTP45v+16lcKicdf3teahNcvGGm36Bu0mgIaI
-	 UOuLe7o9X4ucfeJxXEmFPy3ojZFNKWsueViFCwZeSwPw23f9QzLh7l2eLL8EJ7Z9/FDKb
-	 QwOJY8xm2QpXXN3ixgvwHuVym9TAZOV7wjUvQ8KneMs8be9uesBr7+1c7hXw0uDQSq3Dh
-	 tKG8eEybfxoMHjgQvnwCDL8Hfc1eru4xSreTfK1fNANr2Vu9e/1KyCA760G0I2hqHjw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796511222;
+	h=DMARC-Filter:DKIM-Signature:DKIM-Signature:X-Mailer-Info:Subject:
+	 From:To:Cc:Date:Received:Message-ID:X-MailerSend-RecipientID:
+	 Feedback-ID:X-MailerSend-MessageID:In-Reply-To:References:Reply-To:
+	 MIME-Version:Content-Type:Content-Transfer-Encoding;
+	bh=OB9Zm28BTwYIaQSsGGmc9ugCM75XWsn8YyMfqSY6GoA=;
+	b=osXNox5ome1RYQMEZB4szyccS2VbrzZbj9itQkSOObdMSQE/FgGMdiY6DxsE+n5l1oUy
+	 jX2VzDJn3tgvx/CRkB6W7lWRnDgikWMFRVl6ltq7VmjZvM8O6xoTLqWSTeOrCphxbJ3m0
+	 MvbMR+SEJwnkA1zldqYLzA+Pp8sbupEn7aV8DBbIxhK3mqtuKhrGMHx4bVJOdCMwnjImD
+	 9fG0krVJ96YpJeNePlZqLKJuO72MoGdYZMoJYOyDbOF7QlbHu+uA5b3Ja+czCAF6ROvgE
+	 dMseHfATFAlTy1vjIa6NLO5gv5RgKG8Rr7frOwwA2DjtFhA92oEoVBpLb3RplVn+eng==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=beerstra.org;
-	spf=fail smtp.mailfrom=beerstra.org;
-	dkim=pass header.d=beerstra.org header.i=@beerstra.org header.a=rsa-sha256 header.s=mail header.b=es4MNyZ8;
-	arc=none smtp.remote-ip=217.148.134.188
-Received: from mail.beerstra.org (mail.beerstra.org [217.148.134.188])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	dmarc=pass header.from=hatchling.org;
+	spf=pass smtp.mailfrom=mta.hatchling.org;
+	dkim=pass header.d=hatchling.org header.i=@hatchling.org header.a=rsa-sha256 header.s=mlsend2 header.b="8HavBs/f";
+	dkim=pass header.d=mailersend.net header.i=@mailersend.net header.a=rsa-sha256 header.s=ms1 header.b=H1QdGZUc;
+	arc=none smtp.remote-ip=212.11.79.129
+Received: from mail129.mailersend.net (mail129.mailersend.net [212.11.79.129])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EDD97606A32F
-	for <regressions@lists.linux.dev>; Sat,  5 Dec 2026 22:30:25 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org EDD97606A32F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=beerstra.org
-Authentication-Results: smtp.subspace.kernel.org; spf=fail smtp.mailfrom=beerstra.org
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id F1D9E606A334
+	for <regressions@lists.linux.dev>; Sat,  5 Dec 2026 22:53:41 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org F1D9E606A334
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=hatchling.org
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=mta.hatchling.org
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=beerstra.org header.i=@beerstra.org header.a=rsa-sha256 header.s=mail header.b=es4MNyZ8
-From: Jeroen Beerstra <jeroen@beerstra.org>
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=beerstra.org;
-	s=mail; t=1796509818;
-	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
-	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
-	 in-reply-to:in-reply-to:references:references;
-	bh=tfkXnOIb4AXh4UrPZ5po0GUkItVh72HspLgrIrnywtQ=;
-	b=es4MNyZ8X9qWdBUWKryvoSnMLQYpGWgsxObmOeDzvj8UUEWe0tdc+3BlACtGukdU3fVVrG
-	dkB7X44LDJBDCrwcz45JtJsQIh3p5etTSWr3w2TheccI8AMVz/TEtWZrT0R6GqhoPlyUyR
-	xAbmFeA8DMSTj2ASGQjTA0ma41LM+PBjbhKTdnLzfaEExjMgrO49BP0kX9FnhGhBkrSS5H
-	8d/uOYsMFKVUimAOWa77t0HsFghCfPQ2Ee6fSw+SAnjmiaKTLaOH0qu6gSF4UvfRP0M/qL
-	5p2laLNweM9/UkfIoFR+BY08GWOUnogLA9Lt0th1YincVW7zC1tRvc08GcwP9A==
-X-MS-Reactions: disallow
-Message-Id: <33652FC5-C83F-44F1-9339-E8DFCC417953@beerstra.org>
-Content-Type: multipart/mixed;
-	boundary="Apple-Mail=_362C3C19-732F-4C5B-B660-24105C728981"
+	dkim=pass (1024-bit key, unprotected) header.d=hatchling.org header.i=@hatchling.org header.a=rsa-sha256 header.s=mlsend2 header.b=8HavBs/f;
+	dkim=pass (2048-bit key) header.d=mailersend.net header.i=@mailersend.net header.a=rsa-sha256 header.s=ms1 header.b=H1QdGZUc
+DKIM-Signature: a=rsa-sha256; bh=OB9Zm28BTwYIaQSsGGmc9ugCM75XWsn8YyMfqSY6GoA=;
+ c=relaxed/relaxed; d=hatchling.org;
+ h=DKIM-Signature:X-Mailer-Info:Subject:From:To:Cc:Date:Received:Message-ID:X-MailerSend-RecipientID:Feedback-ID:X-MailerSend-MessageID:In-Reply-To:References:Reply-To:MIME-Version:Content-Type:Content-Transfer-Encoding;
+ s=mlsend2; t=1796511215; v=1;
+ b=8HavBs/ffcqv3A5DUC1iiygjmZUZ+b8B01arpRZR/wbTlOn8Fcy4rJDKsIHGRp+kMtS0jmV+
+ f1AAYsxk/Ba8TywClNlu4JnmYMV4NZEQgBuxWnMclZ97x52wrVExBDDSieNXdXnTxNx5q5RfhD5
+ tzjo+IguaY89jXjl1YEWcupQ=
+DKIM-Signature: a=rsa-sha256; bh=OB9Zm28BTwYIaQSsGGmc9ugCM75XWsn8YyMfqSY6GoA=;
+ c=relaxed/relaxed; d=mailersend.net;
+ h=X-Mailer-Info:Subject:From:To:Cc:Date:Received:Message-ID:X-MailerSend-RecipientID:Feedback-ID:X-MailerSend-MessageID:In-Reply-To:References:Reply-To:MIME-Version:Content-Type:Content-Transfer-Encoding;
+ s=ms1; t=1796511215; v=1;
+ b=H1QdGZUc2yCJxMdVcs0GsXMC56YZuMTeg5drgyEPGhZOYCr0AUSRlVWULj7nhJhKY7UsfAa6
+ PDY8Q3zIHoD1uivP0X7GuulcTaFKtfnzRMoKOSWeyl11JjCnzuuXFJMuTTq/nwyBkM6lhgM7g55
+ BUNYKrLLu0YlHoNNVWcIjqohuV335eirSlRpF5X1xjVzhot5Llb+dE4WoHaZ2JRf46GHJisl6XM
+ ajRkz8OIOoFptBts0gNyRd9U632NDmMqWyjEgdb2pTWqvdOxf4cjHYqSo5gJHqgsd9EpyHNR0zC
+ FAxDNJf4X/xzXGaZXBrEu0anUteuuINyaMhGk5sI3ndPg==
+X-Mailer-Info: 10.AZlZWY1xGd.AZlZWY1xGd0MTN5UzN.yV2ZyV2czl2buNHQsl2c0NnLslmb1
+ hnLkVmd.gNiFDN5IjY4MmZiJTOhFmNwImMiFmNiZ2K0MTN5UzN....
+Subject: Re: [regression] WOF compressed files broken in ntfs3 since 7.0-rc1;
+ fixes exists, but are ignored
+From: Senjin <senjin@hatchling.org>
+To: Thorsten Leemhuis <regressions@leemhuis.info>
+Cc: Konstantin Komarov <almaz.alexandrovich@paragon-software.com>,
+ Linus Torvalds <torvalds@linux-foundation.org>,
+ ntfs3@lists.linux.dev,
+ linux-kernel@vger.kernel.org,
+ Marcin Mennemann <marcin@mennemann.net>,
+ linux-fsdevel@vger.kernel.org,
+ regressions@lists.linux.dev,
+ Christian Brauner <brauner@kernel.org>
+Date: 05 Dec 2026 22:53:35 -0000
+Received: from 10.8.6.187 by 10.132.0.99 with http; 05 Dec 2026 22:53:35 +0000
+Message-ID: <6b1495ef2acb3de3cb336b4d@mailersend.net>
+X-MailerSend-RecipientID: 6b1495ef2acb3de3cb336b4d;6b1492b8cfb29aa60b2ba6bf;r9084zv9678gw63d
+Feedback-ID: r9084zv9678gw63d:MailerSend
+X-MailerSend-MessageID: 6b1495efb64cfe4a8189b502
+In-Reply-To: <43983966-5807-4267-a81d-02e9fea2d7fc@leemhuis.info>
+References: <43983966-5807-4267-a81d-02e9fea2d7fc@leemhuis.info>
+Reply-To: senjin@hatchling.org
 X-Mailing-List: regressions@lists.linux.dev
 List-Id: <regressions.lists.linux.dev>
 List-Post: <mailto:regressions@lists.linux.dev>
@@ -57,168 +84,30 @@ List-Unsubscribe: <mailto:regressions+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:regressions+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-Subject: Re: [REGRESSION] Suspected amdgpu graphics regression on Ryzen 9
- 7950X since 6.18.58
-Date: Sat, 5 Dec 2026 23:30:07 +0100
-In-Reply-To: <729A37E1-250D-469B-B89D-E24DFA4CABE6@beerstra.org>
-Cc: stable@vger.kernel.org,
- regressions@lists.linux.dev
-To: amd-gfx@lists.freedesktop.org
-References: <729A37E1-250D-469B-B89D-E24DFA4CABE6@beerstra.org>
-
-
---Apple-Mail=_362C3C19-732F-4C5B-B660-24105C728981
+Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: quoted-printable
-Content-Type: text/plain;
-	charset=utf-8
 
-It turned out 6.18.57 is also good.
+(Resending as plain text, my first reply was rejected by the lists
+for containing HTML. Sorry for the duplicate.)
 
-I did a git bisect, good was defined as:
-    =E2=80=A2=20
-Able to boot into run level 5 with gem
-    =E2=80=A2 Able to start a GNOME 40 session
-    =E2=80=A2 Able to reboot the system cleanly form GNOME
-    =E2=80=A2 Able to start and run a Windows 11 kvm/qemu guest with the =
-NVIDIA card in passthrough mode via vfio
-    =E2=80=A2 Able to cleanly power off the Windows 11 cvm/qemu guest =
-from within Windows
-    =E2=80=A2 Able to start the Windows 11 guest again after that
-Bad as anything else.
+Hi Thorsten, all,
 
-According to git bisect the first offending commit is:
+Thanks for picking this up. Marcin's patch is the better fix of the
+two: it is smaller, handles the case in ntfs_llseek() by falling back
+to generic_file_llseek_size() as before the regression, and also
+covers deduplicated files, which mine does not. Please consider my
+patch [1] superseded by his.
 
-commit 4b963fddf470fc55838349bdca5e86e816e68df0 (HEAD)
-Author: Long Li <leo.lilong@huawei.com>
-Date:   Tue Mar 17 09:51:54 2026 +0800
+I tested it on 7.3.7 against WOF compressed files on an NTFS data
+volume: without a fix SEEK_DATA returns -ENXIO and cp produces
+all-zero copies; with Marcin's patch SEEK_DATA/SEEK_HOLE return 0 and
+i_size, and cp copies match a plain read byte for byte. A regular
+uncompressed file behaves the same either way.
 
-    xfs: factor out xfs_attr3_leaf_init
-        [ Upstream commit e65bb55d7f8c2041c8fdb73cd29b0b4cad4ed847 ]
-        Factor out wrapper xfs_attr3_leaf_init function, which exported =
-for
-    external use.
-        Reviewed-by: Darrick J. Wong <djwong@kernel.org>
-    Signed-off-by: Long Li <leo.lilong@huawei.com>
-    Signed-off-by: Carlos Maiolino <cem@kernel.org>
-    Stable-dep-of: b854e1c4eff3 ("xfs: close crash window in attr =
-dabtree inactivation")
-    Signed-off-by: Sasha Levin <sashal@kernel.org>
+Tested-by: Senjin <senjin@hatchling.org>
 
- fs/xfs/libxfs/xfs_attr_leaf.c | 22 ++++++++++++++++++++++
- fs/xfs/libxfs/xfs_attr_leaf.h |  3 +++
- 2 files changed, 25 insertions(+)
+[1] https://lore.kernel.org/ntfs3/6adc95fc26efdd1658b01fc5@mailersend.ne=
+t/
 
-Logs are attached. Furthermore I verified that this particular problem =
-does not seem to exist on 7.4-rc5 which was current at the time I ran =
-these tests.
-
-If more information is required I am willing to provide that. I realize =
-this problem is probably very specific and not very common but it has =
-been bugging me for some time now and these days it is just a matter of =
-time before some critical CVE appears that would leave me vurnable and =
-unable to update now.
-
-
---Apple-Mail=_362C3C19-732F-4C5B-B660-24105C728981
-Content-Disposition: attachment;
-	filename=bisect-6.18.57-6.18.58.log
-Content-Type: application/octet-stream;
-	x-unix-mode=0644;
-	name="bisect-6.18.57-6.18.58.log"
-Content-Transfer-Encoding: 7bit
-
-# bad: [2926d88bb7fc4608fd942453d929c39e4e5ec006] Linux 6.18.58
-# good: [2ff600d29ee478d0a8d46ef8a58afb5e038fe692] Linux 6.18.57
-git bisect start 'v6.18.58' 'v6.18.57'
-# good: [d12c834b97c36e89fdfc0684a869c802c620a076] scsi: ufs: core: Move an assignment in ufshcd_mcq_process_cqe()
-git bisect good d12c834b97c36e89fdfc0684a869c802c620a076
-# bad: [7e54ed8a780c8151350c073f3a91ca1da52c11b0] mm/damon/core: cancel damos_walk() before damon_ctx->kdamond reset
-git bisect bad 7e54ed8a780c8151350c073f3a91ca1da52c11b0
-# good: [7d6fd507464821220a40a0e55f53cda862cc15bb] fat: stop reading directory entries past the end-of-directory marker
-git bisect good 7d6fd507464821220a40a0e55f53cda862cc15bb
-# good: [50144efd23ad9f939aed83ecbc83d4a12c8b9a79] xfs: factor out xfs_attr3_node_entry_remove
-git bisect good 50144efd23ad9f939aed83ecbc83d4a12c8b9a79
-# bad: [7ea3850b9ce005e70f502b308edb2d99ca074ed3] xfs: close crash window in attr dabtree inactivation
-git bisect bad 7ea3850b9ce005e70f502b308edb2d99ca074ed3
-# good: [4b963fddf470fc55838349bdca5e86e816e68df0] xfs: factor out xfs_attr3_leaf_init
-git bisect good 4b963fddf470fc55838349bdca5e86e816e68df0
-# first bad commit: [7ea3850b9ce005e70f502b308edb2d99ca074ed3] xfs: close crash window in attr dabtree inactivation
-
---Apple-Mail=_362C3C19-732F-4C5B-B660-24105C728981
-Content-Transfer-Encoding: quoted-printable
-Content-Type: text/plain;
-	charset=utf-8
-
-
-
-Regards,
-
-Jeroen Beerstra
-
-> Op 17 nov 2026, om 13:46 heeft Jeroen Beerstra <jeroen@beerstra.org> =
-het volgende geschreven:
->=20
-> I am experiencing graphics problems on AlmaLinux 9 using the
-> integrated graphics of an AMD Ryzen 9 7950X.
->=20
-> Last known good: Linux 6.18.56
-> First known bad: Linux 6.18.58
-> Still affected: Linux 6.18.63
->=20
-> The symptoms vary between affected versions:
->=20
-> I first noticed a hard lockup when I powered off my Windows 11 kvm =
-session where graphics are rendered to a dedicated Nvidia RTX 5080.
-> So the first suspect was either the Nvidia hardware or kvm/qemu. Later =
-the problem got worse and I was unable to boot into run level 5 where my =
-onboard AMD graphics for my Ryzen 9 7950X gets activated. At some point =
-it appeared my system even needed a cold boot to get in a usable state =
-as there were hardware errors unrelated to the graphics at booted that =
-prevented the boot to continue that disappeared after a complete power =
-off. I think this was with 6.18.59 and 6.18.60 but not completely sure. =
-Currently with 6.18.63 the problem is: hard lockup when I power off my =
-Windows 11 kvm/qemu session with the RTX 5080 in passthrough mode and =
-hard lockup when I end my Gnome session in Linux that uses the onboard =
-AMD graphics, so my primary suspect is the amd driver. Because of the =
-hard lockups nothing gets logged, but I=E2=80=99m sure there are ways =
-around that.
->=20
-> Steps to reproduce:
->=20
->    =E2=80=A2 Boot into run level 5 on AMD graphics
->    =E2=80=A2 Reboot
->    =E2=80=A2 Lockup
->=20
-> I currently use 6.18.56, which does not exhibit the problem.
->=20
-> These kernels are built using rpmbuild from unmodified upstream
-> sources, without additional source patches. The RPM spec is based
-> on ELRepo's spec, with local changes for Secure Boot signing.
-> Secure Boot is enabled.
->=20
-> I haven=E2=80=99t changed the kernel config or firmware in between.
-> My setup is:
->    =E2=80=A2 AlmaLinux 9
->    =E2=80=A2 A custom build 6.18 kernel with secure boot but without =
-patches or other modifications
->    =E2=80=A2 I have kernel modules via dkms for: zfs, nvidia and =
-anbox. However the nvidia modules are currently completely disabled at =
-boot.
->    =E2=80=A2 System has 128GB RAM, a Ryzen 9 7950X and Nvidia RTX =
-5080. On the Linux side I run the standard Gnome that comes with =
-AlmaLinux 9: 40 on the onboard graphics for the 7950X and at the same =
-time Windows 11 via kvm/qemu on the RTX 5080.
->=20
-> Willing to provide further details if required or perform further =
-debugging.
->=20
->=20
-> #regzbot introduced: v6.18.56..v6.18.58
->=20
-> PS second attempt, didn=E2=80=99t ment to send a HTML message :(=20
->=20
-> Kind regards,
-> Jeroen Beerstra
-
-
---Apple-Mail=_362C3C19-732F-4C5B-B660-24105C728981--
+Thanks,
+Senjin
