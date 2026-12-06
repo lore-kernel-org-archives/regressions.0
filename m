@@ -1,63 +1,111 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=194.97.212.12
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=103.168.172.146
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796571574;
-	b=mojAs7701hjTCMlBXItZ+MUppVOD75ll+97QYm12O6o86R9sc36Pez2w4sJ7RATL7JYR
-	 oGndKgwYQlX9zws83iDCa0QBlmsDpfw/ACIOND8GJlUPjTekGzBMHxO0Fd0doyAj2cFAH
-	 1DDCAPnERTeNwYlSwi2QVipVp/yn3O9QzRez1hWSGuvWE1LGtoi7t9BCI1lHkBozcfue+
-	 Jj6ad1/g/Z6XT6sEEye1WUmL/DAVwqpQafYZy/OFMr4wI4+yic1gSCRTYpXhpl8d5FHDh
-	 owoOhoRpV0HkOMWzyK6nPqmW4eD2hTQXq1lP8wty03Vc8KV3RXqC6lw3xO5IM+YDxeQ==
+	t=1796590893;
+	b=zw5OmL+ZzHg3yLV3UQ5nNGWlOEubY8KAewwdhOTZOXrDBoQ4g+DDeqLP+Jx8qfzEdNef
+	 VG1LSCy30GeGKha4fVj47RlH6MyuObRhnCBztH7ekgy4+V2/9U4GYALdSQztvAVgQfUsH
+	 yh5Jv5gj5jAxG5AgVUpbaZP53W6JHqnVUQQ5uWJzPXKLxBooYDPqH3//72WFj66zYC/Zu
+	 4KWavonLc0nST5LOyIm5CRI2a1BoulTSTRv+NSBVbPfb6PGJBrvapaMz3OQWkoB5L+Qpx
+	 f7juPNEDmgSIUok4DVlNfsrWOtxQP7qPbjva4E2uv+IKiLniNxVdj1Zi/cDtkr1qbsQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796571574;
-	h=DMARC-Filter:Received:DKIM-Signature:Received:Message-ID:Date:
-	 MIME-Version:User-Agent:Reply-To:Subject:Content-Language:To:Cc:
-	 References:From:Autocrypt:In-Reply-To:Content-Type:X-FN-MUUID:
-	 X-Scan-TS;
-	bh=Jdt+EG7pRu16PqbUA6R+JBjn2K1ZyPh2qYvrVXRFzjA=;
-	b=Jq4RKIzzJcUyAOhwxO4Xx1JGt8UD4pVPCRb2JOKjvNG+WDRrtOH809yVgaT7+MzRa0gd
-	 NplMAGLT7bxw7ILoETInWRhCwvi2N0ppDdF+emBbQtwcKeUNmIbIB+HWGpS8RHPfmvEOg
-	 2b/owGyeHly2mX7JvHXzOujSqkdjRthqaIBrnFVjIHz9VYQMk1GaiCg6Rag5Oe94yToq2
-	 o/vrjQjpRwfjaPjOtuS0QKAPv1HPYDjffrzhrrj3ffS0FPdMHLdK94nFmupLuRKQa2wWK
-	 pFjAa7uFSIHyj3nm86JckjeIoiEjLmuWdw4K2o4uzb0cCT+KOXmnlMgFqFGpJJk8FRg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796590893;
+	h=DMARC-Filter:Received:Received:DKIM-Signature:DKIM-Signature:
+	 X-DKIM2-Info:DKIM2-Signature:X-DKIM2-Info:Message-Instance:
+	 X-ME-Sender:X-ME-Proxy-Cause:X-ME-Proxy:Feedback-ID:Received:X-Mailer:
+	 MIME-Version:X-ThreadId:Date:From:To:Cc:Message-Id:In-Reply-To:
+	 References:Subject:Content-Type:Content-Transfer-Encoding;
+	bh=7xzzNfQJ30QAlcIyHpYn728vy0uS123WsrI9A0LlDFY=;
+	b=W6fNwonzj7W4rmxG1H5/sVmk2oFcMkx2t/GwlIWx8f8Ou/S/MY1Rs/0S+s/oF3hmZGxP
+	 8K8x2Pp9yDRADvTOFSxoRpyBrd8qD4UpxPjvXToz2OYFBeZl9dFVrbiIrPeNXeX3tDb1v
+	 /dB6nsQm68BZhSJ7dSSuLZRKHTF2YObRYVtOcR7LjXnttNSHuPm6RjOxrnM3N96jn0Mzb
+	 r9lKlOKaOAd0v+f++/6tNw8S5aVKewU4GikdfyqsXXl6ylGtZYTO5bxZB/HNjjHyhzitB
+	 aLdC8K9wcblp14RReLaZe3R5zKwfviqqfvFMBg3PdnJTmWnDVt4Md3uxPBH8ZLx6h+A==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=freenet.de;
-	spf=pass smtp.mailfrom=freenet.de;
-	dkim=pass header.d=freenet.de header.i=@freenet.de header.a=rsa-sha256 header.s=mjaymdexmjqk header.b=aDgoSe8u;
-	arc=none smtp.remote-ip=194.97.212.12
-Received: from mout.freenet.de (mout.freenet.de [194.97.212.12])
+	dmarc=pass header.from=fastmail.com;
+	spf=pass smtp.mailfrom=fastmail.com;
+	dkim=pass header.d=fastmail.com header.i=@fastmail.com header.a=rsa-sha256 header.s=fm1 header.b=PO0kIdQg;
+	dkim=pass header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm1 header.b=Y27Qup3i;
+	arc=none smtp.remote-ip=103.168.172.146
+Received: from fout-a3-smtp.messagingengine.com (fout-a3-smtp.messagingengine.com [103.168.172.146])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange ECDHE (prime256v1) server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 685BE606A31F;
-	Sun,  6 Dec 2026 15:39:33 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 685BE606A31F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=freenet.de
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=freenet.de
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1A248606A322
+	for <regressions@lists.linux.dev>; Sun,  6 Dec 2026 21:01:31 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 1A248606A322
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=fastmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=fastmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=freenet.de header.i=@freenet.de header.a=rsa-sha256 header.s=mjaymdexmjqk header.b=aDgoSe8u
-Received: from [2001:748:400:1319::5] (helo=sub7.mail.fnrz.de)
-	by mout6.mail.fnrz.de with esmtpa (ID hraschke@freenet.de) (port 25) (Exim 4.98.2 #2)
-	id 1xaEKn-0000000DxjY-2Bib;
-	Sun, 06 Dec 2026 16:39:29 +0100
-DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed; d=freenet.de;
-	s=mjaymdexmjqk; h=Content-Type:In-Reply-To:From:References:Cc:To:Subject:
-	Reply-To:MIME-Version:Date:Message-ID:Sender:Content-Transfer-Encoding:
-	Content-ID:Content-Description:Resent-Date:Resent-From:Resent-Sender:
-	Resent-To:Resent-Cc:Resent-Message-ID;
-	bh=Jdt+EG7pRu16PqbUA6R+JBjn2K1ZyPh2qYvrVXRFzjA=; b=aDgoSe8usXpo3rvkaFxoHUv9A2
-	l4bfwDCsEFM/G7IBf5MvHn5vpcGYDpni9+nKBaRnAxaLyL07tYWlp8OYHNo2Mh6H3+Uh8jeOB4jdG
-	SZiZ52nHRumBdZRKvGymchAFgdHgOvifTtW0vvHl+no4Sn2r8xQaq0deJOAuYG3Y0KcAjy7+RuYi6
-	aPj2Lwvfukd1VXdYdKYawBfgI4mpqyyUFM/67jD5A0H3ZDsTARcvvua3KGqtJBDlfEnTAn8yjfamF
-	yg36A2/PfwkvJZhCeTiI1Y2Y90GLSvuwYTpg5wYHciKNEKgf7RlQ91ztwT8u9oIc/FJK1UP6leAp0
-	abNgEQnA==;
-Authentication-Results: freenet.de;
-	iprev=pass (ip-109-41-112-111.web.vodafone.de) smtp.remote-ip=109.41.112.111;
-	auth=pass (PLAIN) smtp.auth=hraschke@freenet.de
-Received: from ip-109-41-112-111.web.vodafone.de ([109.41.112.111]:44646 helo=[192.168.178.20])
-	by sub7.mail.fnrz.de with esmtpsa (ID hraschke@freenet.de) (TLS1.3:ECDHE_X25519__RSA_PSS_RSAE_SHA256__AES_128_GCM:128) (port 587) (Exim 4.98.2 #2)
-	id 1xaEKm-00000006Zxu-2QjW;
-	Sun, 06 Dec 2026 16:39:29 +0100
-Message-ID: <325fceef-eeca-4280-99e6-d8833df299a0@freenet.de>
-Date: Sun, 6 Dec 2026 16:39:24 +0100
+	dkim=pass (2048-bit key, unprotected) header.d=fastmail.com header.i=@fastmail.com header.a=rsa-sha256 header.s=fm1 header.b=PO0kIdQg;
+	dkim=pass (2048-bit key, unprotected) header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm1 header.b=Y27Qup3i
+Received: from phl-compute-08.internal (phl-compute-08.internal [10.202.2.48])
+	by mailfout.phl.internal (Postfix) with ESMTP id 31B99EC0331
+	for <regressions@lists.linux.dev>; Sun,  6 Dec 2026 16:01:31 -0500 (EST)
+Received: from phl-imap-03 ([10.202.2.93])
+  by phl-compute-08.internal (MEProxy); Sun, 06 Dec 2026 16:01:31 -0500
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=fastmail.com; h=
+	cc:cc:content-transfer-encoding:content-type:content-type:date
+	:date:from:from:in-reply-to:in-reply-to:message-id:mime-version
+	:references:reply-to:subject:subject:to:to; s=fm1; t=1796590891;
+	 x=1796677291; bh=7xzzNfQJ30QAlcIyHpYn728vy0uS123WsrI9A0LlDFY=; b=
+	PO0kIdQgxAjIdmW1NansMOhafzAQqRvzxtt3L7FTIJKSx5ek6Ewgo1wmVIMOu6CW
+	NC0YSJpr2FB/MkV9+CKYQXg60Qutpu0YhPk1aEjwleDjml0soMGrPKdyWco78rMp
+	GR1HB3+tQlwBekL6RGymHhISFRqoottOqAHtAtz7/0uEZ2GpSKOP2X73U4fESraI
+	55zLWzdMM51TNeJybR77k46QP0SwD7sYxY4LAwN9fz1G+tX00og8Y66kcthMc4cq
+	/Ui/te7f85sdvNppuEtX0g/PIoU89ZHCAsdAmDFvkTwKy9NS6+pZhw6Kh8H6hCBH
+	ZviC5k9I9nRVxXuDuXdYVw==
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=
+	messagingengine.com; h=cc:cc:content-transfer-encoding
+	:content-type:content-type:date:date:feedback-id:feedback-id
+	:from:from:in-reply-to:in-reply-to:message-id:mime-version
+	:references:reply-to:subject:subject:to:to:x-me-proxy
+	:x-me-sender:x-me-sender:x-sasl-enc; s=fm1; t=1796590891; x=
+	1796677291; bh=7xzzNfQJ30QAlcIyHpYn728vy0uS123WsrI9A0LlDFY=; b=Y
+	27Qup3i6tyO9eTSHxQuHEGHGf5UxfXxFl+Y55e1pBy7OBo2q53znfnWcl5Czsv6r
+	rEki4rwPMIsNFVMPcksR0gNVVx35KWGdcjnWZ6HhWLjp7deWk2ggIDoHE1vApMvE
+	ABBvrlKa0RHMuJd+y6nJDcC+bx8zCiiNjWjHu9qBUuhcQeW1seVRX3j3oDOFw/Ge
+	uE+3E7Tcl0Ip5v7Ypsbh7JUxiKAMQyAXvNR8i3bvjiG3ZnqZzI8UtTpMHxi4FHIp
+	yvGlAwnFBlSIWH3YnRkwIXmibBfZBkQ6xoxgfbQzk/9LYh/V4b3LFifM9KOAihKA
+	HnFmDNzH7+R5lgkIyCGgA==
+X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
+	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
+	action=sign d=fastmail.com a=rsa-sha256;
+DKIM2-Signature: i=1; m=1; t=1796590891; d=fastmail.com;
+	mf=PGNyaXN0aWFucGFjaGVjb0BmYXN0bWFpbC5jb20+;
+	rt=PHJlZ3Jlc3Npb25zQGxpc3RzLmxpbnV4LmRldj4=;
+	s=fm1:rsa-sha256:QnEk2GHJ7mIuhy79eCdqSD3w8gZ6hDw3Es32nWpbrXWLnxi
+	uAYwq046XrQfZvUNaj7JAMDSgpO4cIGlPaI2Prvcl/cJFAmU7KQXbrDoPGVUjLgx
+	oShz/C3imy6hhTGeBhuL1tq51dWcWt1W7bAJvgDWv+vgsuXDPwH8SwvpWdQFaKsc
+	Yj9lEgOXMsckSGwyV5wXGDCRJct8dKczB/vd0kp9pqssdIZO54sMP70sLzyBe5m6
+	/JT0BJCYCi9ngExWV+Y/Hi/3vOfCG2In5GmLwzoKVJsXnPn7bMpsy158+MFXVxCy
+	rzOqvbr5ipMnDaeYdWw+c2doXwGF6H7IL1kMKYg==;
+X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
+	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
+	action=mi-m=1; hc=12;
+	hn=cc,content-transfer-encoding,content-type,date,feedback-id,
+	from,in-reply-to,message-id,mime-version,references,subject,to;
+Message-Instance: m=1; h=sha256:I0Mqoh8zMb01/Hlj1NvJKEoIfBYIu7EbKDlqFb0TyIo=:Gj+wi8D4w9V6zL/147S52W+3PzhLymNx8RQknwvffs8=;
+X-ME-Sender: <xms:Kc0Va8Et8UniLDS077ST8iVK1n0OyZtSaDHECqHuxPXj4otakFT2uw>
+    <xme:Kc0VawK1RpKBdaCa_uda99kzucqpiFvu1DPC182ePDxSoe9kez4f_-hwjSVnkVLe5
+    7iRAi1C6O4pJfNAFCMUIuhANG-MKwgHwailqxHG-dHLbaGVdfJ8bUVZ>
+X-ME-Proxy-Cause: dmFkZTGqU9ueYdDEoXqH0uPQ8xLzrG+3icmjNIsTDT3pIjDlEQgfagbv+2+FZgk2XVESUw
+    WvEs2Eko8F6RbZDy4FCQ6QMUsULtHa3xPqEY+GX3BS4GZ3ov1Z9rBHYUn2Pa+o5Ej0Dwlj
+    eRRP7VxKHDR3wxJdeLHx+7gmpCpIjLTEnVmoxdS62d/f6viZ0WjLpTwI0qw4iC7TozvX3l
+    lpJlBMeQPNllJW/h9SaCdUk/cXVZbJIh2jTpp6iNPNl8NzPpoeJyxDrQk3oe9YSKKWCIdF
+    +V8LHggRD/35ap24NAKPG1vjvKCUPN5IBOuNPqcQf0M7F03d8mJmQFf3D9o63yc/A490JD
+    Sg+5njo0ijKgX9qcF53ML8ZQl1zWOVmQVAmnlER91BzTfT5JCjvfnPmRFhvjdnlb8Lgpz/
+    FyETRc86p4lXU4q0ce4Pvb563oFiN3aVll8Cehovl56+ZofCG7usstFbtuimnyG8iP4YlP
+    l4I4Ar3n4GqDhH4IYW8BM0/mzhxMgjZ3XHqRSP6GYU1rDssm28pKnz7d0OVDqcdI2wLl1/
+    H9GrAgwRHU/XdS8Sjc+pN7qscMa2Ovu+IbE9Ej/EXTrGE+pS09zZcwEr75XhqWFjaalag0
+    OaQJUzIVI8Mw1BBJpt9AgElqIB+Xo4uXeVvOdkZrkSZ1+NHIoGk5GTKpYhuw
+X-ME-Proxy: <xmx:Kc0Va8WFz27DqkCim1G_12ibmrh1zdXwRWMvn63nDvPpRKs6D_TVbQ>
+    <xmx:Ks0Va0Tm7GWgfaaPGTOYS8Ps78BCh1KVZhXjAUUgVDr-xxCZtUGOGg>
+    <xmx:Ks0Va5Bw5kKM2kuwmfXLi9-XG3xMFrfMfepYXlFXieewQwtRvX9jaw>
+    <xmx:Ks0Va8uUf1pZwuk877z6iuMdXcIoc1fsDGxGiqr5fWs-43OmUAWiWg>
+    <xmx:K80VaxT1MmXSkxQUObEDOOZSd6cY3rfAqSlMHMUje1j6MVyT1fXOvKtI>
+Feedback-ID: i3a0e4abe:Fastmail
+Received: by mailuser.phl.internal (Postfix, from userid 501)
+	id CBEA418E006C; Sun,  6 Dec 2026 16:01:29 -0500 (EST)
+X-Mailer: MessagingEngine.com Webmail Interface
 X-Mailing-List: regressions@lists.linux.dev
 List-Id: <regressions.lists.linux.dev>
 List-Post: <mailto:regressions@lists.linux.dev>
@@ -67,364 +115,244 @@ List-Unsubscribe: <mailto:regressions+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:regressions+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Reply-To: hrprv@freenet.de
-Subject: Re: [PATCH 7.3 338/742] drm/i915/cdclk: Ignore SWF18 in SKL CDCLK
- sanitization
-Content-Language: de-DE
-To: "Barry K. Nathan" <barryn@pobox.com>,
- Greg Kroah-Hartman <gregkh@linuxfoundation.org>, stable@vger.kernel.org
-Cc: patches@lists.linux.dev, =?UTF-8?B?VmlsbGUgU3lyasOkbMOk?=
- <ville.syrjala@linux.intel.com>, Mika Kahola <mika.kahola@intel.com>,
- Joonas Lahtinen <joonas.lahtinen@linux.intel.com>,
- regressions@lists.linux.dev
-References: <20261204100635.034361255@linuxfoundation.org>
- <20261204100644.028448534@linuxfoundation.org>
- <1909629e-0e1e-4642-93b1-1996459f7616@pobox.com>
-From: "h.raschke" <hraschke@freenet.de>
-Autocrypt: addr=hraschke@freenet.de; keydata=
- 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
- enBkuYbi4WcN/fiwEsdKKQ==
-In-Reply-To: <1909629e-0e1e-4642-93b1-1996459f7616@pobox.com>
-Content-Type: multipart/signed; micalg=pgp-sha256;
- protocol="application/pgp-signature";
- boundary="------------ObRcWgNjy9viyXu5cd0KXLY8"
-X-FN-MUUID: 179657156877735B22451AO
-X-Scan-TS: Sun, 06 Dec 2026 16:39:28 +0100
+X-ThreadId: A1-x0njZ8fEZ
+Date: Sun, 06 Dec 2026 15:01:09 -0600
+From: "Cristian Pacheco" <cristianpacheco@fastmail.com>
+To: jb.tsai@mediatek.com
+Cc: 
+ "linux-mediatek@lists.infradead.org" <linux-mediatek@lists.infradead.org>,
+ "linux-firmware@kernel.org" <linux-firmware@kernel.org>,
+ "regressions@lists.linux.dev" <regressions@lists.linux.dev>,
+ "nbd@nbd.name" <nbd@nbd.name>,
+ "linux-wireless@vger.kernel.org" <linux-wireless@vger.kernel.org>,
+ Cristian <cristianpacheco@protonmail.com>,
+ "lorenzo@kernel.org" <lorenzo@kernel.org>,
+ "Thorsten Leemhuis" <regressions@leemhuis.info>,
+ "sean.wang@mediatek.com" <sean.wang@mediatek.com>,
+ "shayne.chen@mediatek.com" <shayne.chen@mediatek.com>,
+ "ryder.lee@mediatek.com" <ryder.lee@mediatek.com>,
+ "Mario Limonciello" <mario.limonciello@amd.com>
+Message-Id: <1a76b229-4db3-44d7-a95b-966c70c5552d@app.fastmail.com>
+In-Reply-To: <def5e9e5-e3f8-41ff-ae79-82d022cdebb7@app.fastmail.com>
+References: 
+ <hH7Nnr6W9EhCwq2SF8HddxIKbaTLK4eC9IaTwiKyOGg6QZ9PPPNgQNJw2HVjwHgePGwsG8WLU86CW0XdP-j1aO6-T7jbtNk9Ge5mktmNxsI=@protonmail.com>
+ <1478cfe8-f70f-4c65-b3e0-800e2d04d384@leemhuis.info>
+ <92810cdd-200d-4a93-874d-a3fb227617d5@app.fastmail.com>
+ <2359851e-c153-4ac0-bc1c-94cddf2cb1a2@leemhuis.info>
+ <0ef5750f-d5e2-4428-9401-df4867096ca7@amd.com>
+ <def5e9e5-e3f8-41ff-ae79-82d022cdebb7@app.fastmail.com>
+Subject: Re: [REGRESSION] mt7925e: TX broken on 6 GHz (no DHCP) with linux-firmware
+ 20261124 on 7.3.x; fine on 6.18 LTS
+Content-Type: text/plain
+Content-Transfer-Encoding: 7bit
 
-This is an OpenPGP/MIME signed message (RFC 4880 and 3156)
---------------ObRcWgNjy9viyXu5cd0KXLY8
-Content-Type: multipart/mixed; boundary="------------wx7YPGrIhx6m9YJEYT3FxsjY";
- protected-headers="v1"; hp="clear"
-Message-ID: <325fceef-eeca-4280-99e6-d8833df299a0@freenet.de>
-Date: Sun, 6 Dec 2026 16:39:24 +0100
-MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Reply-To: hrprv@freenet.de
-Subject: Re: [PATCH 7.3 338/742] drm/i915/cdclk: Ignore SWF18 in SKL CDCLK
- sanitization
-Content-Language: de-DE
-To: "Barry K. Nathan" <barryn@pobox.com>,
- Greg Kroah-Hartman <gregkh@linuxfoundation.org>, stable@vger.kernel.org
-Cc: patches@lists.linux.dev, =?UTF-8?B?VmlsbGUgU3lyasOkbMOk?=
- <ville.syrjala@linux.intel.com>, Mika Kahola <mika.kahola@intel.com>,
- Joonas Lahtinen <joonas.lahtinen@linux.intel.com>,
- regressions@lists.linux.dev
-References: <20261204100635.034361255@linuxfoundation.org>
- <20261204100644.028448534@linuxfoundation.org>
- <1909629e-0e1e-4642-93b1-1996459f7616@pobox.com>
-From: "h.raschke" <hraschke@freenet.de>
-Autocrypt: addr=hraschke@freenet.de; keydata=
- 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
- enBkuYbi4WcN/fiwEsdKKQ==
-In-Reply-To: <1909629e-0e1e-4642-93b1-1996459f7616@pobox.com>
+Adding JB Tsai, who signs off the MediaTek firmware robot submissions
+for MT7925. JB, could you take a look at the revert request above?
 
---------------wx7YPGrIhx6m9YJEYT3FxsjY
-Content-Type: text/plain; charset=UTF-8; format=flowed
-Content-Transfer-Encoding: base64
+One more data point: 15110556 is still broken on 7.3.7-arch1-1 (the
+driver logged Build Time 20261126112940a / 20261126113102). On 6 GHz
+(6135 MHz, 160 MHz) it associates and completes the 4-way handshake,
+but DHCP times out after 45 seconds. This happened on two attempts in
+a row. An authentication attempt on the other AP (6375 MHz) was
+aborted after 5 seconds. 7.3.7 has no mt76 changes compared to 7.3.6.
 
-U2FtZSBoZXJlOg0KDQpJbnRlbChSKSBDb3JlKFRNKSBpNy02NjUwVSBDUFUgQCAyLjIwR0h6
-DQpERUxMIExhdGl0dWRlIDc0ODANCg0KQnVpbHQgdmFuaWxsYSA3LjMuOCB1bmRlciBhcmNo
-IGxpbnV4IHRoaXMgbW9ybmluZyBhbmQgbm93IHJlc3VtZSBmcm9tIHMzIA0KYXMgd2VsbCBh
-cyByZXBsdWdnaW5nIHRoZSB0aGUgV0QxNSBkb2NrIGFyZSBmYWlsaW5nIDEwMCUgcmVwcm9k
-dWNpYmxlIHdpdGg6DQoNCi0tLS0tLS0tLS0tLVsgY3V0IGhlcmUgXS0tLS0tLS0tLS0tLSBb
-IDc3LjY3NzIwMF0gaTkxNSAwMDAwOjAwOjAyLjA6IA0KW2RybV0gZHJtX1dBUk5fT04oKHZh
-bCAmICgoMSA8PCAoKDApICogNiArIDUpKSB8ICgxIDw8ICgoMCkgKiA2ICsgNCkpIHwgDQoo
-MSA8PCAoKDApICogNikpKSkgIT0gKDEgPDwgKCgwKSAqIDYpKSkgWyA3Ny42NzcyMDRdIFdB
-Uk5JTkc6IA0KZHJpdmVycy9ncHUvZHJtL2k5MTUvZGlzcGxheS9pbnRlbF9jZGNsay5jOjk4
-MiBhdCANCnNrbF9nZXRfY2RjbGsrMHgyMDIvMHgyZTAsIENQVSMzOiBrd29ya2VyL3UxNjox
-Ny81MTYwIFsgNzcuNjc3MjE2XSANCk1vZHVsZXMgbGlua2VkIGluOiBzbmRfaGRhX2NvZGVj
-X2ludGVsaGRtaSBzbmRfaGRhX2NvZGVjX2hkbWkgDQpzbmRfY3RsX2xlZCBzbmRfaGRhX2Nv
-ZGVjX2FsYzI2OSBzbmRfaGRhX3Njb2RlY19jb21wb25lbnQgDQpzbmRfaGRhX2NvZGVjX3Jl
-YWx0ZWtfbGliIHNuZF9oZGFfY29kZWNfZ2VuZXJpYyBzbmRfaGRhX2ludGVsIA0Kc25kX2lu
-dGVsX2RzcGNmZyBzbmRfaGRhX2NvZGVjIHNuZF9od2RlcCBzbmRfaGRhX2NvcmUgc25kX3Bj
-bSBzbmRfdGltZXIgDQpzbmQgc291bmRjb3JlIFsgNzcuNjc3MjQyXSBDUFU6IDMgVUlEOiAw
-IFBJRDogNTE2MCBDb21tOiBrd29ya2VyL3UxNjoxNyANClRhaW50ZWQ6IEcgVSA3LjMuOC0x
-LW1pY3JvNjQgIzEgUFJFRU1QVChsYXp5KSANCjJmNzgwNjBhNzg0Yzc4MGM1Njk1MGYxMTVj
-MWIyOTliNTYzYjgwNjggWyA3Ny42NzcyNDldIFRhaW50ZWQ6IFtVXT1VU0VSIA0KWyA3Ny42
-NzcyNTFdIEhhcmR3YXJlIG5hbWU6IERlbGwgSW5jLiBMYXRpdHVkZSA3NDgwLzAwRjZEMywg
-QklPUyAxLjQxLjMgDQowMi8wOS8yMDI1IFsgNzcuNjc3MjUzXSBXb3JrcXVldWU6IGFzeW5j
-IGFzeW5jX3J1bl9lbnRyeV9mbiBbIDc3LjY3NzI2MF0gDQpSSVA6IDAwMTA6c2tsX2dldF9j
-ZGNsaysweDIwZi8weDJlMCBbIDc3LjY3NzI2NV0gQ29kZTogNDggOGIgN2YgMDggNGMgOGIg
-DQo2NyA1MCA0ZCA4NSBlNCAwZiA4NCBiZCAwMCAwMCAwMCBlOCA5NSA0ZiAxNCAwMCA0OCA4
-ZCAzZCA3ZSA1MCA2NSAwMSA0OCANCmM3IGMxIDE4IGRlIDEzIDk0IDRjIDg5IGUyIDQ4IDg5
-IGM2IDw2Nz4gNDggMGYgYjkgM2EgOGIgNTMgMDQgZTkgNjUgZmYgDQpmZiBmZiAzZCAwMCAw
-MCAwMCAwOCAwZiA4NCA5ZiAwMCBbIDc3LjY3NzI2OF0gUlNQOiAwMDAwOmZmZmY5ZmRhNDQ4
-M2ZkMTAgDQpFRkxBR1M6IDAwMDEwMjg2IFsgNzcuNjc3MjczXSBSQVg6IGZmZmZmZmZmOTQy
-MGMwYTYgUkJYOiANCmZmZmY5ZmRhMDEzOWUxOTAgUkNYOiBmZmZmZmZmZjk0MTNkZTE4IFsg
-NzcuNjc3Mjc1XSBSRFg6IA0KZmZmZjlmZGEwMTExNjNlMCBSU0k6IGZmZmZmZmZmOTQyMGMw
-YTYgUkRJOiBmZmZmZmZmZjk0NTc5MDQwIFsgDQo3Ny42NzcyNzhdIFJCUDogZmZmZjlmZGEw
-MTM5ZTAwMCBSMDg6IDAwMDAwMDExZWQ4ZWMyMDAgUjA5OiANCjAwMDAwMDAwMDAwMDg0YWMg
-WyA3Ny42NzcyODBdIFIxMDogZmZmZjlmZGEwMDkyMDA0MCBSMTE6IA0KZmZmZjlmZGRkOTdl
-YTAwMCBSMTI6IGZmZmY5ZmRhMDExMTYzZTAgWyA3Ny42NzcyODJdIFIxMzogDQpmZmZmOWZk
-YTAwMDY5YzAwIFIxNDogZmZmZmZmZmY5MmNiZWEzMCBSMTU6IDAwMDAwMDAwMDAwMDAwMDAg
-WyANCjc3LjY3NzI4NV0gRlM6IDAwMDAwMDAwMDAwMDAwMDAoMDAwMCkgR1M6ZmZmZjlmZGRk
-OTg2YTAwMCgwMDAwKSANCmtubEdTOjAwMDAwMDAwMDAwMDAwMDAgWyA3Ny42NzcyODhdIENT
-OiAwMDEwIERTOiAwMDAwIEVTOiAwMDAwIENSMDogDQowMDAwMDAwMDgwMDUwMDMzIFsgNzcu
-Njc3MjkxXSBDUjI6IDAwMDAwMDAwMDAwMDAwMDAgQ1IzOiANCjAwMDAwMDAyOGFjMmMwMDEg
-Q1I0OiAwMDAwMDAwMDAwMzcwNmIwIFsgNzcuNjc3Mjk0XSBDYWxsIFRyYWNlOiBbIA0KNzcu
-Njc3Mjk3XSA8VEFTSz4gWyA3Ny42NzcyOTldIGludGVsX3VwZGF0ZV9jZGNsaysweDFlLzB4
-YTAgWyA3Ny42NzczMDZdIA0KaW50ZWxfY2RjbGtfaW5pdF9odysweDFkZC8weDczMCBbIDc3
-LjY3NzMxMV0gPyANCl9fcGZ4X3BjaV9wbV9yZXN1bWVfZWFybHkrMHgxMC8weDEwIFsgNzcu
-Njc3MzE2XSANCl9faW50ZWxfZGlzcGxheV9wb3dlcl9pbml0X2h3KzB4Mzk4LzB4NmQwIFsg
-NzcuNjc3MzIxXSANCmludGVsX2Rpc3BsYXlfcG93ZXJfcmVzdW1lX2Vhcmx5KzB4MTlmLzB4
-MjEwIFsgNzcuNjc3MzI1XSA/IA0KX19wZnhfcGNpX3BtX3Jlc3VtZV9lYXJseSsweDEwLzB4
-MTAgWyA3Ny42NzczMjldIA0KaTkxNV9kcm1fcmVzdW1lX2Vhcmx5KzB4NTQvMHg3MCBbIDc3
-LjY3NzMzM10gDQpkZXZpY2VfcmVzdW1lX2Vhcmx5KzB4MTNmLzB4MmYwIFsgNzcuNjc3MzQw
-XSANCmFzeW5jX3Jlc3VtZV9lYXJseSsweDE4LzB4MzAgWyA3Ny42NzczNDVdIGFzeW5jX3J1
-bl9lbnRyeV9mbisweDJkLzB4MTUwIA0KWyA3Ny42NzczNDldIHByb2Nlc3Nfb25lX3dvcmsr
-MHgxY2QvMHgzMTAgWyA3Ny42NzczNTVdIA0Kd29ya2VyX3RocmVhZCsweDE5Yy8weDJmMCBb
-IDc3LjY3NzM1OV0gPyBfX3BmeF93b3JrZXJfdGhyZWFkKzB4MTAvMHgxMCBbIA0KNzcuNjc3
-MzYzXSBrdGhyZWFkKzB4Y2YvMHgxMDAgWyA3Ny42NzczNzBdID8gX19wZnhfa3RocmVhZCsw
-eDEwLzB4MTAgWyANCjc3LjY3NzM3Nl0gcmV0X2Zyb21fZm9yaysweDE2YS8weDIzMCBbIDc3
-LjY3NzM4MV0gPyANCl9fcGZ4X2t0aHJlYWQrMHgxMC8weDEwIFsgNzcuNjc3Mzg2XSByZXRf
-ZnJvbV9mb3JrX2FzbSsweDFhLzB4MzAgWyANCjc3LjY3NzM5M10gPC9UQVNLPiBbIDc3LjY3
-NzM5NV0gLS0tWyBlbmQgdHJhY2UgMDAwMDAwMDAwMDAwMDAwMCBdLS0tDQoNCkJlc3QNCkhv
-bGdlcg0KDQpBbSAwNi4xMi4yNiB1bSAxMDoyNyBzY2hyaWViIEJhcnJ5IEsuIE5hdGhhbjoN
-Cj4gT24gMTIvNC8yNiAyOjAzIEFNLCBHcmVnIEtyb2FoLUhhcnRtYW4gd3JvdGU6DQo+PiA3
-LjMtc3RhYmxlIHJldmlldyBwYXRjaC7CoCBJZiBhbnlvbmUgaGFzIGFueSBvYmplY3Rpb25z
-LCBwbGVhc2UgbGV0IG1lIA0KPj4ga25vdy4NCj4+DQo+PiAtLS0tLS0tLS0tLS0tLS0tLS0N
-Cj4+DQo+PiBGcm9tOiBWaWxsZSBTeXJqw6Rsw6QgPHZpbGxlLnN5cmphbGFAbGludXguaW50
-ZWwuY29tPg0KPj4NCj4+IGNvbW1pdCA5ZTdhOTI5NWM5MGUyOGUxYmI2ZTg4Yjc2YWFhOTE4
-MzkyNjYzNTJiIHVwc3RyZWFtLg0KPj4NCj4+IEN1cnJlbnRseSBvbiBTS0wvZGVyaXZhdGl2
-ZXMgd2UgYXJlIGNoZWNraW5nIHdoZXRoZXINCj4+IHRoZSBWQklPUy9HT1AgcHJvZ3JhbW1l
-ZCB0aGUgU1dGMTggc2NyYXRjaCByZWdpc3Rlcg0KPj4gYXBwcm9wcmlhdGVseS4gU1dGMTgg
-aXMgd2hlcmUgdGhlIFZCSU9TL0dPUCBzaG91bGQNCj4+IHN0dWZmIHNvbWUgaW5mb3JtYXRp
-b24gYWJvdXQgd2hhdCBvdXRwdXRzIGl0IGVuYWJsZWQuDQo+PiBBIHJlbGF0ZWQgcmVnaXN0
-ZXIgU1dGMDYgaXMgd2hlcmUgdGhlIFZCSU9TL0dPUCBpcw0KPj4gc3VwcG9zZWQgdG8gc3R1
-ZmYgdGhlIG1heGltdW0gQ0RDTEsgZnJlcXVlbmN5Lg0KPj4NCj4+IEkgdGhpbmsgb25seSBT
-V0YwNiBpcyByZWFsbHkgdXNlZCBieSB0aGUgV2luZG93cw0KPj4gZHJpdmVyIChhbmQgZXZl
-biB0aGF0IG9ubHkgdXAgdG8gYW5kIGluY2x1ZGluZyBBREwpLA0KPj4gdGhlIG90aGVyIHN0
-dWZmIGl0IGRvZXNuJ3QgZXZlbiBsb29rIGF0Lg0KPj4NCj4+IEFwcGFyZW50bHkgYXQgbGVh
-c3Qgc29tZSBjb3JlYm9vdCBiYXNlZCBzeXN0ZW1zDQo+PiBkb24ndCBzZXQgdGhlc2Ugc2Ny
-YXRjaCByZWdpc3RlcnMgdXAgYXQgYWxsLg0KPj4gU1dGMTggbm90IGJlaW5nIHBvcHVsYXRl
-ZCBsZWFkcyB1cyB0byByZXByb2dyYW0gdGhlDQo+PiBDRENMSyBQTEwgZHVyaW5nIGRyaXZl
-ciBpbml0aWFsaXphdGlvbiwgd2hpbGUgdGhlDQo+PiBkaXNwbGF5IHBpcGVzIGFyZSBzdGls
-bCBwb3RlbnRpYWxseSBhY3RpdmUuIFdlIGFsc28NCj4+IHNldCBDRENMSyB0byBpdHMgbWlu
-aW11bSBmcmVxdWVuY3ksIHVuZGVyIHRoZQ0KPj4gYXNzdW1wdGlvbiB0aGF0IG5vdGhpbmcg
-YWN0dWFsbHkgbmVlZHMgYSBoaWdoZXINCj4+IENEQ0xLIGZyZXF1ZW5jeSB3aGVuIGl0IGhh
-c24ndCBldmVuIGJlZW4gY29ycmVjdGx5DQo+PiBpbml0aWFsaXplZC4NCj4+DQo+PiBEdWUg
-dG8gc29tZSBvdGhlciBjaGFuZ2VzIGluIHRoZSBjb2RlIHdlIG1heSBubyBsb25nZXINCj4+
-IGZvcmNlIGEgZnVsbCBDRENMSyByZWNhbGN1bGF0aW9uIGFuZCByZXByb2dyYW1taW5nIHVw
-b24NCj4+IHRoZSBmaXJzdCBhdG9taWMgY29tbWl0LCBzbyBDRENMSyBjYW4gcmVtYWluIGF0
-IGENCj4+IHBvdGVudGlhbGx5IHRvbyBsb3cgYSBmcmVxdWVuY3kgaW5kZWZpbml0ZWx5Lg0K
-Pj4NCj4+IFRvIGZpeCB0aGlzIGxldCdzIGp1c3Qgc3RvcCBsb29raW5nIGF0IFNXRjE4IGNv
-bXBsZXRlbHkuDQo+PiBXZSBkb24ndCBsb29rIGF0IHRoYXQgcmVnaXN0ZXIgb24gYW55IG90
-aGVyIHBsYXRmb3JtIGVpdGhlciwNCj4+IGFuZCBuZWl0aGVyIGRvZXMgV2luZG93cyBmcm9t
-IHdoYXQgSSBjYW4gc2VlLiBXZSBhbHNvIGRvIGFuDQo+PiBhY3R1YWwgcmVhZG91dCBvZiB0
-aGUgQ0RDTEsgc3RhdGUgZnJvbSB0aGUgaGFyZHdhcmUNCj4+IHNvIHdlIHNob3VsZCBiZSBh
-YmxlIHRvIHNwb3QgaWYgYW55dGhpbmcgaXMgd3JvbmcNCj4+IGVub3VnaCB0byBuZWVkIHJl
-cHJvZ3JhbW1pbmcuDQo+Pg0KPj4gdjI6IFJld3JpdGUgdGhlIGNvbW1pdCBtZXNzYWdlIHRv
-IG1peCB1cCBTV0YwNiB2cy4gU1dGMTgNCj4+DQo+PiBDYzogc3RhYmxlQHZnZXIua2VybmVs
-Lm9yZw0KPj4gRml4ZXM6IGJhOTFiOWVlY2I0NyAoImRybS9pOTE1L2NkY2xrOiBEZWNvdXBs
-ZSBjZGNsayBmcm9tIA0KPj4gc3RhdGUtPm1vZGVzZXQiKQ0KPj4gQ2xvc2VzOiANCj4+IGh0
-dHBzOi8vZ2l0bGFiLmZyZWVkZXNrdG9wLm9yZy9kcm0vaTkxNS9rZXJuZWwvLS93b3JrX2l0
-ZW1zLzE2NTk1DQo+PiBDbG9zZXM6IA0KPj4gaHR0cHM6Ly9naXRsYWIuZnJlZWRlc2t0b3Au
-b3JnL2RybS9pOTE1L2tlcm5lbC8tL3dvcmtfaXRlbXMvMTc0MjMNCj4+IFNpZ25lZC1vZmYt
-Ynk6IFZpbGxlIFN5cmrDpGzDpCA8dmlsbGUuc3lyamFsYUBsaW51eC5pbnRlbC5jb20+DQo+
-PiBMaW5rOiANCj4+IGh0dHBzOi8vcGF0Y2gubXNnaWQubGluay8yMDI2MTEwNTEyNDczNy4y
-NDQ1Ni0xLXZpbGxlLnN5cmphbGFAbGludXguaW50ZWwuY29tDQo+PiBSZXZpZXdlZC1ieTog
-TWlrYSBLYWhvbGEgPG1pa2Eua2Fob2xhQGludGVsLmNvbT4NCj4+IChjaGVycnkgcGlja2Vk
-IGZyb20gY29tbWl0IGE2ZTk3NjdjYTJlMzUzMjc3YWEwNmQ0Yzc5NjA5M2VmNzFhMTkxYjYp
-DQo+PiBTaWduZWQtb2ZmLWJ5OiBKb29uYXMgTGFodGluZW4gPGpvb25hcy5sYWh0aW5lbkBs
-aW51eC5pbnRlbC5jb20+DQo+PiBTaWduZWQtb2ZmLWJ5OiBHcmVnIEtyb2FoLUhhcnRtYW4g
-PGdyZWdraEBsaW51eGZvdW5kYXRpb24ub3JnPg0KPj4gLS0tDQo+PiDCoCBkcml2ZXJzL2dw
-dS9kcm0vaTkxNS9kaXNwbGF5L2ludGVsX2NkY2xrLmMgfMKgwqAgMTMgKy0tLS0tLS0tLS0t
-LQ0KPj4gwqAgMSBmaWxlIGNoYW5nZWQsIDEgaW5zZXJ0aW9uKCspLCAxMiBkZWxldGlvbnMo
-LSkNCj4+DQo+PiAtLS0gYS9kcml2ZXJzL2dwdS9kcm0vaTkxNS9kaXNwbGF5L2ludGVsX2Nk
-Y2xrLmMNCj4+ICsrKyBiL2RyaXZlcnMvZ3B1L2RybS9pOTE1L2Rpc3BsYXkvaW50ZWxfY2Rj
-bGsuYw0KPj4gQEAgLTEyMjksMTggKzEyMjksNyBAQCBzdGF0aWMgdm9pZCBza2xfc2V0X2Nk
-Y2xrKHN0cnVjdCBpbnRlbF9kDQo+PiDCoCDCoCBzdGF0aWMgdm9pZCBza2xfc2FuaXRpemVf
-Y2RjbGsoc3RydWN0IGludGVsX2Rpc3BsYXkgKmRpc3BsYXkpDQo+PiDCoCB7DQo+PiAtwqDC
-oMKgIHUzMiBjZGN0bCwgZXhwZWN0ZWQsIHN3ZjE4Ow0KPj4gLQ0KPj4gLcKgwqDCoCAvKg0K
-Pj4gLcKgwqDCoMKgICogY2hlY2sgaWYgdGhlIHByZS1vcyBpbml0aWFsaXplZCB0aGUgZGlz
-cGxheQ0KPj4gLcKgwqDCoMKgICogVGhlcmUgaXMgU1dGMTggc2NyYXRjaHBhZCByZWdpc3Rl
-ciBkZWZpbmVkIHdoaWNoIGlzIHNldCBieSB0aGUNCj4+IC3CoMKgwqDCoCAqIHByZS1vcyB3
-aGljaCBjYW4gYmUgdXNlZCBieSB0aGUgT1MgZHJpdmVycyB0byBjaGVjayB0aGUgc3RhdHVz
-DQo+PiAtwqDCoMKgwqAgKi8NCj4+IC3CoMKgwqAgc3dmMTggPSBpbnRlbF9kZV9yZWFkKGRp
-c3BsYXksIFNXRl9JTEsoMHgxOCkpOw0KPj4gLcKgwqDCoCBpZiAoKHN3ZjE4ICYgMHgwMEZG
-RkZGRikgPT0gMCkgew0KPj4gLcKgwqDCoMKgwqDCoMKgIGRybV9kYmdfa21zKGRpc3BsYXkt
-PmRybSwgIlNhbml0aXppbmcgQ0RDTEsgZHVlIHRvIFNXRjE4IA0KPj4gMHgleFxuIiwgc3dm
-MTgpOw0KPj4gLcKgwqDCoMKgwqDCoMKgIGdvdG8gc2FuaXRpemU7DQo+PiAtwqDCoMKgIH0N
-Cj4+ICvCoMKgwqAgdTMyIGNkY3RsLCBleHBlY3RlZDsNCj4+IMKgIMKgwqDCoMKgwqAgaW50
-ZWxfdXBkYXRlX2NkY2xrKGRpc3BsYXkpOw0KPj4gwqDCoMKgwqDCoCBpbnRlbF9jZGNsa19k
-dW1wX2NvbmZpZyhkaXNwbGF5LCAmZGlzcGxheS0+Y2RjbGsuaHcsICJDdXJyZW50IA0KPj4g
-Q0RDTEsiKTsNCj4gT24gbXkgTGVub3ZvIFRoaW5rUGFkIFQxNCBHZW4gMSB3aXRoIGFuIElu
-dGVsIENvcmUgaTUtMTAzMTBVLCBJIGdldCB0aGUNCj4gZm9sbG93aW5nIHNwbGF0IHdpdGgg
-Ny4zLjgtcmMxIG9yIDcuMy44IGZpbmFsIGV2ZXJ5IHRpbWUgdGhlIHN5c3RlbSB3YWtlcw0K
-PiB1cCBmcm9tIHNsZWVwICgxMDAlIHJlcHJvZHVjaWJsZSk6DQo+DQo+IFvCoMKgIDQ2LjUw
-NTc2MF0gQUNQSTogUE06IFdha2luZyB1cCBmcm9tIHN5c3RlbSBzbGVlcCBzdGF0ZSBTMw0K
-PiBbwqDCoCA0Ni41ODQ2MTVdIEFDUEk6IEVDOiBpbnRlcnJ1cHQgdW5ibG9ja2VkDQo+IFvC
-oMKgIDQ2LjgxNjMzMl0gLS0tLS0tLS0tLS0tWyBjdXQgaGVyZSBdLS0tLS0tLS0tLS0tDQo+
-IFvCoMKgIDQ2LjgxNjMzOF0gaTkxNSAwMDAwOjAwOjAyLjA6IFtkcm1dIGRybV9XQVJOX09O
-KCh2YWwgJiAoKDEgPDwgKCgwKSANCj4gKiA2ICsgNSkpIHwgKDEgPDwgKCgwKSAqIDYgKyA0
-KSkgfCAoMSA8PCAoKDApICogNikpKSkgIT0gKDEgPDwgKCgwKSAqIA0KPiA2KSkpDQo+IFvC
-oMKgIDQ2LjgxNjM0M10gV0FSTklORzogZHJpdmVycy9ncHUvZHJtL2k5MTUvZGlzcGxheS9p
-bnRlbF9jZGNsay5jOjk4MiANCj4gYXQgc2tsX2dldF9jZGNsaysweDI2OS8weDM0MCBbaTkx
-NV0sIENQVSMxOiBrd29ya2VyL3UzMjoxMy8zMTExDQo+IFvCoMKgIDQ2LjgxNjcyNF0gTW9k
-dWxlcyBsaW5rZWQgaW46IHFydHIgYmluZm10X21pc2MgbmxzX2FzY2lpIG5sc19jcDQzNyAN
-Cj4gdmZhdCBmYXQgaW50ZWxfcmFwbF9tc3IgaW50ZWxfdW5jb3JlX2ZyZXF1ZW5jeSANCj4g
-aW50ZWxfdW5jb3JlX2ZyZXF1ZW5jeV9jb21tb24gaW50ZWxfcG1jX2NvcmVfcGx0ZHJ2IGlu
-dGVsX3BtY19jb3JlIA0KPiBwbXRfdGVsZW1ldHJ5IHBtdF9kaXNjb3ZlcnkgcG10X2NsYXNz
-IGludGVsX3BtY19zc3JhbV90ZWxlbWV0cnkgDQo+IGludGVsX3BtY19wd3JtX3RlbGVtZXRy
-eSBpbnRlbF92c2VjIG1laV9weHAgeDg2X3BrZ190ZW1wX3RoZXJtYWwgDQo+IG1laV93ZHQg
-bWVpX2hkY3AgaW50ZWxfcG93ZXJjbGFtcCB4dHMgY3RzIA0KPiBwcm9jZXNzb3JfdGhlcm1h
-bF9kZXZpY2VfcGNpX2xlZ2FjeSBjb3JldGVtcCBpbnRlbF9zb2NfZHRzX2lvc2YgDQo+IHBy
-b2Nlc3Nvcl90aGVybWFsX2RldmljZSBhZXNuaV9pbnRlbCBwcm9jZXNzb3JfdGhlcm1hbF93
-dF9oaW50IA0KPiBnZjEyOG11bCBwbGF0Zm9ybV90ZW1wZXJhdHVyZV9jb250cm9sIHByb2Nl
-c3Nvcl90aGVybWFsX3NvY19zbGlkZXIgDQo+IHJhcGwgcHJvY2Vzc29yX3RoZXJtYWxfcmZp
-bSBpbnRlbF9jc3RhdGUgcHJvY2Vzc29yX3RoZXJtYWxfcmFwbCANCj4gaW50ZWxfcmFwbF9j
-b21tb24gcHJvY2Vzc29yX3RoZXJtYWxfd3RfcmVxIHRoaW5rcGFkX2FjcGkgaW50ZWxfdW5j
-b3JlIA0KPiBtZWlfbWUgcm1pX3NtYnVzIHByb2Nlc3Nvcl90aGVybWFsX3Bvd2VyX2Zsb29y
-IHRoaW5rX2xtaSBwY3Nwa3IgDQo+IGZpcm13YXJlX2F0dHJpYnV0ZXNfY2xhc3MgaW50ZWxf
-d21pX3RodW5kZXJib2x0IHdtaV9ibW9mIG52cmFtIA0KPiBybWlfY29yZSBtZWkgcnRzeF9w
-Y2kgcHJvY2Vzc29yX3RoZXJtYWxfbWJveCBpbnRlbF9wY2hfdGhlcm1hbCBqb3lkZXYgDQo+
-IGludDM0MDNfdGhlcm1hbCBzcGFyc2Vfa2V5bWFwIGFjIGJhdHRlcnkgcGxhdGZvcm1fcHJv
-ZmlsZSANCj4gaW50MzQweF90aGVybWFsX3pvbmUgaW50MzQwMF90aGVybWFsIGFjcGlfcGFk
-IGJ1dHRvbiBhY3BpX3RoZXJtYWxfcmVsIA0KPiBldmRldiBtc3IgaTJjX2Rldg0KPiBbwqDC
-oCA0Ni44MTY4MTZdwqAgZWZpX3BzdG9yZSBjb25maWdmcyBhdXRvZnM0IGhpZF9tdWx0aXRv
-dWNoIGhpZF9nZW5lcmljIA0KPiB1c2JoaWQgaGlkIGk5MTUgaTJjX2FsZ29fYml0IGlUQ09f
-d2R0IGRybV9idWRkeSBlZTEwMDQgaW50ZWxfcG1jX2J4dCANCj4gZHJtX2Rpc3BsYXlfaGVs
-cGVyIHVjc2lfYWNwaSB0eXBlY191Y3NpIHBzbW91c2UgZTEwMDBlIHhoY2lfcGNpIGNlYyAN
-Cj4gcm9sZXMgdmlkZW8gaTJjX2k4MDEgeGhjaV9oY2Qgc2VyaW9fcmF3IHR5cGVjIGkyY19z
-bWJ1cyB0dG0gDQo+IGludGVsX29jX3dkdCB3bWkgd2F0Y2hkb2cgZWZpdmFyZnMNCj4gW8Kg
-wqAgNDYuODE2ODU1XSBDUFU6IDEgVUlEOiAwIFBJRDogMzExMSBDb21tOiBrd29ya2VyL3Uz
-MjoxMyBOb3QgDQo+IHRhaW50ZWQgNy4zLjggIzIgUFJFRU1QVChmdWxsKQ0KPiBbwqDCoCA0
-Ni44MTY4NjJdIEhhcmR3YXJlIG5hbWU6IExFTk9WTyAyMFMxUzZENzAwLzIwUzFTNkQ3MDAs
-IEJJT1MgDQo+IE4yWEVUNDZXICgxLjM2ICkgMDYvMDIvMjAyNg0KPiBbwqDCoCA0Ni44MTY4
-NjVdIFdvcmtxdWV1ZTogYXN5bmMgYXN5bmNfcnVuX2VudHJ5X2ZuDQo+IFvCoMKgIDQ2Ljgx
-Njg3Ml0gUklQOiAwMDEwOnNrbF9nZXRfY2RjbGsrMHgyNzMvMHgzNDAgW2k5MTVdDQo+IFvC
-oMKgIDQ2LjgxNzE2MV0gQ29kZTogNDggOGIgN2YgMDggNGMgOGIgNjcgNTAgNGQgODUgZTQg
-MGYgODQgYTcgMDAgMDAgDQo+IDAwIGU4IGUxIDBmIDFmIGRhIDQ4IDg5IGM2IDQ4IDhkIDNk
-IGY3IDg1IGExIGZmIDQ4IGM3IGMxIDcwIDM1IGE1IGMwIA0KPiA0YyA4OSBlMiA8Njc+IDQ4
-IDBmIGI5IDNhIGU5IDJmIGZmIGZmIGZmIDNkIDAwIDAwIDAwIDA4IDBmIDg0IDkzIDAwIDAw
-IA0KPiAwMCA3Nw0KPiBbwqDCoCA0Ni44MTcxNjVdIFJTUDogMDAwMDpmZmZmY2VmOGM0Y2Ez
-Y2U4IEVGTEFHUzogMDAwMTAyNDYNCj4gW8KgwqAgNDYuODE3MTcwXSBSQVg6IGZmZmZmZmZm
-YzBhODcxMWUgUkJYOiBmZmZmOGI1YzgxZTg4MTkwIFJDWDogDQo+IGZmZmZmZmZmYzBhNTM1
-NzANCj4gW8KgwqAgNDYuODE3MTczXSBSRFg6IGZmZmY4YjViYzExMjVmYTAgUlNJOiBmZmZm
-ZmZmZmMwYTg3MTFlIFJESTogDQo+IGZmZmZmZmZmYzA2ZDBkZTANCj4gW8KgwqAgNDYuODE3
-MTc1XSBSQlA6IGZmZmY4YjVjODFlODgwMDAgUjA4OiAwMDAwMDAwMDAwMDAwMDAwIFIwOTog
-DQo+IDAwMDAwMDAwMDAwMDAwMDANCj4gW8KgwqAgNDYuODE3MTc3XSBSMTA6IDAwMDAwMDAw
-MDAwMDAwMDAgUjExOiAwMDAwMDAwMDAwMDAwMDAwIFIxMjogDQo+IGZmZmY4YjViYzExMjVm
-YTANCj4gW8KgwqAgNDYuODE3MTgwXSBSMTM6IDAwMDAwMDAwMDAwMDAwMDAgUjE0OiBmZmZm
-OGI1YmNiNjNmMzAwIFIxNTogDQo+IDAwMDAwMDAwMDAwMDAwMDANCj4gW8KgwqAgNDYuODE3
-MTgyXSBGUzrCoCAwMDAwMDAwMDAwMDAwMDAwKDAwMDApIEdTOmZmZmY4YjYzNTAzOGEwMDAo
-MDAwMCkgDQo+IGtubEdTOjAwMDAwMDAwMDAwMDAwMDANCj4gW8KgwqAgNDYuODE3MTg2XSBD
-UzrCoCAwMDEwIERTOiAwMDAwIEVTOiAwMDAwIENSMDogMDAwMDAwMDA4MDA1MDAzMw0KPiBb
-wqDCoCA0Ni44MTcxODldIENSMjogMDAwMDAwMDAwMDAwMDAwMCBDUjM6IDAwMDAwMDA0YjYw
-MTYwMDEgQ1I0OiANCj4gMDAwMDAwMDAwMDM3MDZmMA0KPiBbwqDCoCA0Ni44MTcxOTFdIENh
-bGwgVHJhY2U6DQo+IFvCoMKgIDQ2LjgxNzE5NV3CoCA8VEFTSz4NCj4gW8KgwqAgNDYuODE3
-MTk5XcKgIGludGVsX3VwZGF0ZV9jZGNsaysweDE5LzB4ODAgW2k5MTVdDQo+IFvCoMKgIDQ2
-LjgxNzQ4NV3CoCBpbnRlbF9jZGNsa19pbml0X2h3KzB4MWY4LzB4NmMwIFtpOTE1XQ0KPiBb
-wqDCoCA0Ni44MTc3NjhdwqAgX19pbnRlbF9kaXNwbGF5X3Bvd2VyX2luaXRfaHcrMHgzZGQv
-MHg2OTAgW2k5MTVdDQo+IFvCoMKgIDQ2LjgxODA1N13CoCBpbnRlbF9kaXNwbGF5X3Bvd2Vy
-X3Jlc3VtZV9lYXJseSsweDE3Ny8weDFlMCBbaTkxNV0NCj4gW8KgwqAgNDYuODE4MzMzXcKg
-IGk5MTVfZHJtX3Jlc3VtZV9lYXJseSsweDU0LzB4NzAgW2k5MTVdDQo+IFvCoMKgIDQ2Ljgx
-ODU1Ml3CoCA/IHBjaV9sZWdhY3lfc3VzcGVuZCsweGQwLzB4ZDANCj4gW8KgwqAgNDYuODE4
-NTU5XcKgIGRwbV9ydW5fY2FsbGJhY2srMHgzYi8weGIwDQo+IFvCoMKgIDQ2LjgxODU2OV3C
-oCBkZXZpY2VfcmVzdW1lX2Vhcmx5KzB4NzMvMHgxZjANCj4gW8KgwqAgNDYuODE4NTc2XcKg
-IGFzeW5jX3Jlc3VtZV9lYXJseSsweDE4LzB4MzANCj4gW8KgwqAgNDYuODE4NTgyXcKgIGFz
-eW5jX3J1bl9lbnRyeV9mbisweDI5LzB4MTQwDQo+IFvCoMKgIDQ2LjgxODU4Nl3CoCBwcm9j
-ZXNzX29uZV93b3JrKzB4MWJiLzB4MmYwDQo+IFvCoMKgIDQ2LjgxODU5Ml3CoCB3b3JrZXJf
-dGhyZWFkKzB4MTllLzB4MzEwDQo+IFvCoMKgIDQ2LjgxODU5N13CoCA/IHJlc2N1ZXJfdGhy
-ZWFkKzB4NTkwLzB4NTkwDQo+IFvCoMKgIDQ2LjgxODYwMV3CoCBrdGhyZWFkKzB4Y2YvMHgx
-MDANCj4gW8KgwqAgNDYuODE4NjA3XcKgID8ga3RocmVhZHNfb25saW5lX2NwdSsweDEwLzB4
-MTANCj4gW8KgwqAgNDYuODE4NjE0XcKgIHJldF9mcm9tX2ZvcmsrMHgyYTYvMHgzMjANCj4g
-W8KgwqAgNDYuODE4NjE5XcKgID8ga3RocmVhZHNfb25saW5lX2NwdSsweDEwLzB4MTANCj4g
-W8KgwqAgNDYuODE4NjI1XcKgIHJldF9mcm9tX2ZvcmtfYXNtKzB4MTEvMHgyMA0KPiBbwqDC
-oCA0Ni44MTg2MzFdwqAgPC9UQVNLPg0KPiBbwqDCoCA0Ni44MTg2MzNdIC0tLVsgZW5kIHRy
-YWNlIDAwMDAwMDAwMDAwMDAwMDAgXS0tLQ0KPg0KPiBnaXQgYmlzZWN0IHNheXM6DQo+ICMg
-Zmlyc3QgYmFkIGNvbW1pdDogWzM5ZmRjOTRlY2VkNmY0MmZkMjVjMjFlNzM0NDAxMjI2MmRj
-NzQzYzJdIA0KPiBkcm0vaTkxNS9jZGNsazogSWdub3JlIFNXRjE4IGluIFNLTCBDRENMSyBz
-YW5pdGl6YXRpb24NCj4NCj4gV2hlbiBJIHJldmVydCB0aGlzIHBhdGNoIG9uIDcuMy44LCB0
-aGUgc3BsYXQgbm8gbG9uZ2VyIGhhcHBlbnMuDQo+DQo+IFRoZSBzcGxhdCBhbHNvIGhhcHBl
-bnMgb24gNy40LXJjNSBhbmQgb24gbWFpbmxpbmUgYXMgb2YgY29tbWl0DQo+IGQxNGQwMGE1
-ZmVhMWVlMjU0MGJlNmEyMjM4MzE0YjdiYTFlNDFmODYgKHRoZSBsYXRlc3QgYXMgb2YgdGhp
-cyB3cml0aW5nKS4NCj4NCj4gSWYgdGhlcmUncyBhbnkgb3RoZXIgaW5mb3JtYXRpb24gSSBu
-ZWVkIHRvIHByb3ZpZGUsIHBsZWFzZSBsZXQgbWUga25vdy4NCg0KX19fX19fX19fX19fX19f
-X19fX19fX19fX19fX19fX19fX19fX19fX19fX19fX19fXw0KDQpEaWVzZSBFbWFpbCBpc3Qg
-T3BlblBHUCBzaWduaWVydC4NCg0KDQoNCg==
+Thanks,
+Cristian Pacheco
 
---------------wx7YPGrIhx6m9YJEYT3FxsjY--
 
---------------ObRcWgNjy9viyXu5cd0KXLY8
-Content-Type: application/pgp-signature; name="OpenPGP_signature.asc"
-Content-Description: OpenPGP digital signature
-Content-Disposition: attachment; filename="OpenPGP_signature.asc"
-
------BEGIN PGP SIGNATURE-----
-
-wsD5BAABCAAjFiEEzSQbz8nCL+9z+wbykx40uCg/nzUFAmsVga0FAwAAAAAACgkQkx40uCg/nzXw
-ZAwAqGPbnE6tlvHWnld/VNCYwkIeZtXCC/e6FjIg50Tq7+qvnjuFiukrcdFxWLwLdATUxuvLHkPn
-JnpsVsnZaKPKy0i794EsMvXR9/jyIl7A8uqSMWV1fM+Umc0hYK0QqefgUU/RefZZkD+rtxlDSmPE
-VLjXeaQ8oUP5ICdM+v1Enb13yXA6DsSxGkFS3RnglnvDrw2lg6LfZ9JDjWd7k1Ms/iZegbHvO7gL
-dUseAjtvD1hJgQRrEhii93gL6Kv9Sojmcu2wwTEyTJDU0Sa0YqJZAitAVDqHs41IrYwgXFytIDa4
-iwzjjPJMPIiVn0qxKnrZdWM/HW/lihfG1qoMzEVueBGuEyXc76Nkv8Q1RKaibuaanXGDeJ0dpgdu
-odfQi9NWGfXMlLMQDbOxz/jWYt9vgPw4EcszhZatdh0Ogq+w0KxODRAyDyz/Y9aOfuoxFfNVj33o
-e5b494xL24cs/y8pvXrffB19Cow/3cpja9f1bO2KOkU4/5P8yTRPynX4PM60
-=KAgM
------END PGP SIGNATURE-----
-
---------------ObRcWgNjy9viyXu5cd0KXLY8--
+On Fri, Dec 4, 2026, at 12:17 PM, Cristian Pacheco wrote:
+> In-Reply-To: <0ef5750f-d5e2-4428-9401-df4867096ca7@amd.com>
+> Subject: Re: [REGRESSION] mt7925e: TX broken on 6 GHz (no DHCP) with 
+> linux-firmware 20261124 on 7.3.x; fine on 6.18 LTS
+>
+> On 12/4/26 08:22, Mario Limonciello wrote:
+>> I didn't do any commits.  I accepted pull requests from the robot from
+>> Mediatek requested firmware changes.
+>>
+>> If a revert is needed and Mediatek agrees; send a PR with a revert.
+>
+> Thanks, Mario, that makes sense.
+>
+> Sean, Ryder, Shayne: do you agree to a revert? Because main now also
+> has 15110556 (which is still broken), the revert would put both files
+> back to the 3c11e660 blobs (20260813113015a / 20260813113118), which
+> work with both 6.18 and 7.3. I will prepare the merge request and post
+> the link here. An Acked-by from MediaTek on it would be enough for it
+> to be merged.
+>
+> If you would rather fix this on the firmware or driver side, I can help
+> with that too. 6.18.65 works with the new firmware and 7.3.x does not,
+> so the driver change that matters is somewhere between those two
+> versions. I can bisect the kernel with the new firmware to find it if
+> that would be useful, or test a new firmware build.
+>
+> Thanks,
+> Cristian Pacheco
+>
+>
+> On Fri, Dec 4, 2026, at 8:22 AM, Mario Limonciello wrote:
+>> On 12/4/26 01:40, Thorsten Leemhuis wrote:
+>>> On 12/2/26 21:46, Cristian Pacheco wrote:
+>>>> In-Reply-To: <1478cfe8-f70f-4c65-b3e0-800e2d04d384@leemhuis.info>
+>>>> Subject: Re: [REGRESSION] mt7925e: TX broken on 6 GHz (no DHCP) with linux-firmware 20261124 on 7.3.x; fine on 6.18 LTS
+>>>>
+>>>> On 12/2/26 11:34, Thorsten Leemhuis wrote:
+>>>>> Thx for the report. In case there is no reply here soon, please report
+>>>>> an issue in https://gitlab.com/kernel-firmware/linux-firmware and ask
+>>>>> for a revert while describing the problem, as this from what I should
+>>>>> not happen, as explained in
+>>>>> Documentation/driver-api/firmware/firmware-usage-guidelines.rst.
+>>>>
+>>>> Thanks, Thorsten. Issues appear to be disabled on that project: there
+>>>> is no Issues entry, and /-/issues/new returns 404 even when logged in.
+>>> Ohh, that must have changed recently, as I think the path I outlined
+>>> worked a few months ago for two other reverts (or I'm confused). Anyway,
+>>> no problem, in that case lets get Mario into the loop:
+>>> 
+>>> Mario did some of the most recent commits, can tell us what the right
+>>> approach is, or maybe even directly take care of the revert.
+>>
+>> Hi,
+>>
+>> I didn't do any commits.  I accepted pull requests from the robot from 
+>> Mediatek requested firmware changes.
+>>
+>> If a revert is needed and Mediatek agrees; send a PR with a revert.
+>>
+>> Thanks,>
+>>> Ciao, Thorsten
+>>> 
+>>>> Two updates:
+>>>>
+>>>> 1. Culprit commit in linux-firmware
+>>>>
+>>>>     Last good: 3c11e660d3a8 ("linux-firmware: update firmware for MT7925
+>>>>     WiFi device"), versions 20260813113015a / 20260813113118, in tag
+>>>>     20261019.
+>>>>
+>>>>     First bad: 5a3f625f2e9d ("linux-firmware: update firmware for MT7925
+>>>>     WiFi device"), versions 20261016232915a / 20261016233029, first
+>>>>     shipped in tag 20261124.
+>>>>
+>>>>     The versions match exactly what the driver logs in the good and bad
+>>>>     cases.
+>>>>
+>>>> 2. The newer firmware in main (15110556531b, versions 20261126112940a /
+>>>>     20261126113102, merged 2026-12-01, not tagged yet) is still broken.
+>>>>
+>>>>     Tested on 7.3.6-arch1-2 by placing both files in /lib/firmware/updates
+>>>>     (the driver logged Build Time 20261126112940a / 20261126113102):
+>>>>
+>>>>     6 GHz, 6375 MHz, 160 MHz, signal -34 dBm:
+>>>>       tx packets 33 / tx retries 196 / tx failed 14
+>>>>       tx bitrate alternates between 6.0 and 216.1 MBit/s (EHT-MCS 2 NSS 1)
+>>>>       no DHCP lease
+>>>>     5 GHz, 5785 MHz, signal -31 dBm:
+>>>>       tx bitrate 103.2 MBit/s 40MHz EHT-MCS 4 EHT-NSS 1
+>>>>       tx packets 27 / tx retries 85 / tx failed 0
+>>>>
+>>>>     The 5 GHz rate is slightly better than with 5a3f625f, but 6 GHz is
+>>>>     still unusable.
+>>>>
+>>>>     For comparison, same kernel and AP with 3c11e660:
+>>>>       6 GHz: 2882.3 MBit/s 160MHz EHT-MCS 13 NSS 2, 222 tx / 12 retries / 0 failed
+>>>>
+>>>> JB, Sean, Ryder, Shayne: could you please revert 5a3f625f in
+>>>> linux-firmware until a firmware that works with current mainline is
+>>>> available? Alternatively, let me know if there is a driver change for
+>>>> 7.3.x that the new firmware needs. I am happy to test patches or new
+>>>> firmware builds.
+>>>>
+>>>> Thanks,
+>>>> Cristian Pacheco
+>>>>
+>>>>
+>>>> On Wed, Dec 2, 2026, at 4:34 AM, Thorsten Leemhuis wrote:
+>>>>> On 12/1/26 04:09, Cristian wrote:>
+>>>>>> After updating linux-firmware (MediaTek) from 20261019 to 20261124, my
+>>>>>> MT7925 can no longer transmit reliably: on 6 GHz it associates and
+>>>>>> completes the 4-way handshake but never gets an IP (almost every TX frame
+>>>>>> is retried/fails), and on 5 GHz TX rate collapses to MCS0/1 NSS1 with
+>>>>>> heavy retries. Downgrading only the firmware fixes it on the same
+>>>>>> kernels. The same new firmware works fine with the 6.18 LTS driver.
+>>>>>
+>>>>> Thx for the report. In case there is no reply here soon, please report
+>>>>> and issue in https://gitlab.com/kernel-firmware/linux-firmware and ask
+>>>>> for a revert while  describing the problem, as this from what I should
+>>>>> not happen, as explained in
+>>>>> Documentation/driver-api/firmware/firmware-usage-guidelines.rst.
+>>>>>
+>>>>> Ciao, Thorsten
+>>>>>> Hardware / software
+>>>>>> -------------------
+>>>>>>    Laptop:    Lenovo ThinkPad T16 Gen 4 (21QQCTO1WW), BIOS R2XET35W (1.15)
+>>>>>>    Device:    c2:00.0 MEDIATEK Corp. MT7925 802.11be 160MHz 2x2 PCIe
+>>>>>>               [Filogic 360] [14c3:7925], subsystem Lenovo [17aa:e025]
+>>>>>>    Driver:    mt7925e
+>>>>>>    Distro:    Arch Linux
+>>>>>>    Userspace: NetworkManager 1.58.1, wpa_supplicant 2.12
+>>>>>>    Regdomain: MX (6 GHz LPI, 12 dBm)
+>>>>>>    AP:        Ubiquiti U7 Pro, fw 8.8.14, 6 GHz 160 MHz (ch 37 and ch 85),
+>>>>>>               WPA3-SAE, MLO off, 802.11r off. Other 6 GHz clients
+>>>>>>               (WiFi 6E and WiFi 7) work fine on the same APs.
+>>>>>>
+>>>>>> Firmware versions (as reported by the driver)
+>>>>>> ---------------------------------------------
+>>>>>>    linux-firmware 20261019 (good):
+>>>>>>      HW/SW Version: 0x8a108a10, Build Time: 20260813113015a
+>>>>>>      WM Firmware Version: ____000000, Build Time: 20260813113118
+>>>>>>    linux-firmware 20261124 (bad):
+>>>>>>      HW/SW Version: 0x8a108a10, Build Time: 20261016232915a
+>>>>>>      WM Firmware Version: ____000000, Build Time: 20261016233029
+>>>>>>
+>>>>>>    Files: mediatek/mt7925/WIFI_MT7925_PATCH_MCU_1_1_hdr.bin,
+>>>>>>           mediatek/mt7925/WIFI_RAM_CODE_MT7925_1_1.bin
+>>>>>>
+>>>>>> Test matrix (6 GHz, same AP, same location, signal -44 dBm)
+>>>>>> -----------------------------------------------------------
+>>>>>>    kernel           firmware   result
+>>>>>>    7.3.5-arch1-1    20261019   OK
+>>>>>>    7.3.5-arch1-1    20261124   BROKEN
+>>>>>>    7.3.6-arch1-2    20261019   OK
+>>>>>>    7.3.6-arch1-2    20261124   BROKEN
+>>>>>>    6.18.65 (LTS)    20261124   OK
+>>>>>>
+>>>>>> Broken case (7.3.6 + fw 20261124), 6 GHz, 6375 MHz, 160 MHz:
+>>>>>>    signal: -44 dBm
+>>>>>>    tx packets: 21   tx retries: 210   tx failed: 15
+>>>>>>    tx bitrate: 6.0 MBit/s   rx bitrate: 6.0 MBit/s
+>>>>>>    NetworkManager stuck in "getting IP configuration".
+>>>>>>    Packet capture on wlan0: DHCP Discover/Request frames are sent,
+>>>>>>    zero DHCP replies and zero incoming ARP. (Same numbers on 7.3.5.)
+>>>>>>
+>>>>>> Broken case, 5 GHz (control, 5785 MHz):
+>>>>>>    Association and DHCP succeed, but TX is degraded:
+>>>>>>    7.3.6: tx bitrate 17.2 MBit/s 40MHz EHT-MCS 0 EHT-NSS 1,
+>>>>>>           rx bitrate 1080.6 MBit/s 80MHz EHT-MCS 10 EHT-NSS 2,
+>>>>>>           tx packets 53 / tx retries 305 / tx failed 7
+>>>>>>    7.3.5: tx bitrate 34.4 MBit/s 40MHz EHT-MCS 1 EHT-NSS 1,
+>>>>>>           tx packets 45 / tx retries 247 / tx failed 4, RTT up to ~1 s
+>>>>>>
+>>>>>> Good case (7.3.6 + fw 20261019), 6 GHz, 6135 MHz, 160 MHz:
+>>>>>>    tx/rx bitrate: 2401.9 MBit/s 160MHz EHT-MCS 11 EHT-NSS 2
+>>>>>>    tx failed: 0, ping to gateway 0% loss, ~3 ms
+>>>>>> Good case (7.3.5 + fw 20261019), 6 GHz, 6375 MHz:
+>>>>>>    tx bitrate: 2882.3 MBit/s 160MHz EHT-MCS 13 EHT-NSS 2
+>>>>>>    tx packets 45 / tx retries 29 / tx failed 0
+>>>>>> Good case (6.18.65 LTS + fw 20261124), 6 GHz, 6375 MHz:
+>>>>>>    tx bitrate: 2882 MBit/s EHT-MCS 13, tx packets 25 / tx retries 2
+>>>>>>
+>>>>>> Since the receive side works and only TX is affected, and since the
+>>>>>> 6.18 driver copes with the new firmware while the 7.3.x driver does not,
+>>>>>> this looks like an incompatibility between the 20261124 firmware and the
+>>>>>> mt7925 driver in recent mainline (possibly TX power / rate control,
+>>>>>> given that 6 GHz LPI at 12 dBm fails completely while 5 GHz degrades).
+>>>>>>
+>>>>>> Full logs (iw link, station dump, kernel firmware lines) and the DHCP
+>>>>>> packet captures are available on request.
+>>>>>>
+>>>>>> #regzbot introduced: linux-firmware 20261019..20261124
+>>>>>>
+>>>>>> Thanks,
+>>>>>> Cristian Pacheco
+>>>
