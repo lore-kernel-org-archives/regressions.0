@@ -1,60 +1,98 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=79.135.106.98
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796569619;
-	b=H0uWaMy9upbRuhM6Pjw35Kj++djfzSd0XuyMxYWAQgzCQW5tEm+anJMHjWyJX+ZwPrWl
-	 Zms/thLfUShKYm1hZS+p7WNHCzz3nxc9XALzFVMkJ2RKGxWsr7dx3nxPPs5j4PLLd8h10
-	 sLRgRk80Ycb4P/5WTGeCQYtkIWVdMDQC6e0lD5VzgaIQgsrDPtY24hqimUVGDfEPkceW9
-	 GZZ+grsd18UdEl6KT1fjkBLv9cjS7QfaeyukKPMTn6PnHwolV9ILZkPHfJbOWqDSHPZus
-	 PYch8ePbwzTsLpA0haryCjQiyTfTCC+hOpU+hY8bz6NXZc9GcABFEQk8fKEwrMmuWeA==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796569619;
-	h=DMARC-Filter:DKIM-Signature:Date:To:From:Cc:Subject:Message-ID:
-	 In-Reply-To:References:Feedback-ID:X-Pm-Message-ID:MIME-Version:
-	 Content-Type:Content-Transfer-Encoding;
-	bh=XSXVCS6uJKtzkl7QzmbG/QCa3T6JgTWJ7a1DmW6P3T0=;
-	b=algEyH89t3nhjTvkJAtHlIGidwNfZkSihV7DdiNsXg0+9GEu3TT45DyB27hVG31lazi+
-	 S2jfuDj3MaaGw+0UCcrq1xTYZO9b1Boy9CB2OzvjO0PdBPJO7/6KeipHN3VVQjmZ4+WoJ
-	 AKyGtZ6yLZTy9kN4paZsDTh2KMHK9I2X0ZVNFt9J0qnuDIq6zns5H/Gjk/49GTytILsd7
-	 wbQbF4jWS7z7KzTfe5UtIJJIoIyga3P4tuWO+Bv8zej4P+XUcF9NK1u3+m0S993eqCUjc
-	 5ORkTFyc8Lqlqdpy+0w2zOMB937mCijdmrXeF+d6xiAbF7u9f/rHfqtRxysuLW6eGWw==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=protonmail.com;
-	spf=pass smtp.mailfrom=protonmail.com;
-	dkim=pass header.d=protonmail.com header.i=@protonmail.com header.a=rsa-sha256 header.s=protonmail3 header.b=Q14YN3yE;
-	arc=none smtp.remote-ip=79.135.106.98
-Received: from mail-10698.protonmail.ch (mail-10698.protonmail.ch [79.135.106.98])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.160.178
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1796570036;
+	b=SMV2oypVV0N5ahxIjEFIq9wuz4butmaWXL8MMQpeX7RuT3+ZbeSBhC+QB59/akb6X3IE
+	 xXMxAgkeaQbkxZW7liAWVMGwVD5ubJCSxjJoDQEnEJ4P5Nm8sdstk69/+lkngop3b0iIW
+	 QDu/7R3K9FZLyfWyp+hmKnDNKRZjLGee6SmKizqfmD3FUB+96t/eXygQWdh3MXMKCn2zZ
+	 S9qtp+6dE6VOQRCm5jB0OrJeDFA/LI8Z2n4NpyxsUg+AIBTsFpeMKBONBTROjxSWFfGDA
+	 O80RZSJBTrhpic7HFedBFpqpV8zxDiwxgPKowqZVr4RXpx/SWROPIMG5ZzVykKmvylw==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796570036;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
+	 MIME-Version:From:Date:X-Gm-Features:Message-ID:Subject:To:Cc:
+	 Content-Type;
+	bh=/ngCU5xOLNM8XayBuA0kaY8+07eKPo1JVYUhZcXy4sI=;
+	b=VjvZwhsRewZhLsP+GiZtDK8MForkIozRS5BG95DF5hZiIW9E1/Tvz0TBrUhoPnPLyQY3
+	 db/4MoA2AvfPmj9qLhe5RGXgoHzs9aZwd5pzQbZAmsdS8k1Dn7urEmEsIFkcFroTPCHib
+	 M89eTYLDZAQhR09o43CSP54wOBLFJik881pM0YyZoSzGdM2Mv+LAAseY+gfwDFSqJKwdm
+	 NBXAzqqPLoHsP9mMc7k8Nc8ZVlDuyV/eapomUIHIJGgHjTULxikWuENlowPvX+ojcTpS1
+	 kTlnElfz2nKWsu8qndFvRNcNUd5kezjM5Ye25s+rxaChAD8x2fpQGugmmpNugSVyjzg==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=CrPzmujd;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.160.178
+Received: from mail-qt1-f178.google.com (mail-qt1-f178.google.com [209.85.160.178])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 42135606A321
-	for <regressions@lists.linux.dev>; Sun,  6 Dec 2026 15:06:58 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 42135606A321
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=protonmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=protonmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A3E5F606A31F
+	for <regressions@lists.linux.dev>; Sun,  6 Dec 2026 15:13:55 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A3E5F606A31F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=protonmail.com header.i=@protonmail.com header.a=rsa-sha256 header.s=protonmail3 header.b=Q14YN3yE
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=protonmail.com;
-	s=protonmail3; t=1796569615; x=1796828815;
-	bh=XSXVCS6uJKtzkl7QzmbG/QCa3T6JgTWJ7a1DmW6P3T0=;
-	h=Date:To:From:Cc:Subject:Message-ID:In-Reply-To:References:
-	 Feedback-ID:From:To:Cc:Date:Subject:Reply-To:Feedback-ID:
-	 Message-ID:BIMI-Selector;
-	b=Q14YN3yEj+T/i/lH+2YhXspntIvGd70G5FpA/NIPRKug9D6Z1zIxshbbRnkQrw9ia
-	 +eXgtI9BoT2Jiy74DcIPoSNeudYiQoUSLpGjnEwTbOHzJw20dXcrARQFNuH72X7dJx
-	 B+Gfmz5pMecHkCYZT5D4hmMNW0/zPq7U4nHiM10bq2vGddFjYQQSm/v9T/W/FBQu4a
-	 lW/uFfUnpMY1o8sDggtclwBuA0iyZ4yMwfoN2LZmyJyC13MZwGw24I827zz3F6Kti8
-	 sNj9SXiOz/FRt8njlvhha/E66qt9FI5guuzLkwD9JBYdYdVCF7CSpE5hy2sw07Fy3R
-	 NYi6zbfT4NqEQ==
-Date: Sun, 06 Dec 2026 15:06:49 +0000
-To: Laurence Oberman <loberman@redhat.com>
-From: 70sp <70sp@protonmail.com>
-Cc: Tobias Laas <tobias.laas@posteo.de>, Thorsten Leemhuis <regressions@leemhuis.info>, Baolu Lu <baolu.lu@linux.dev>, Bart Van Assche <bvanassche@acm.org>, Lu Baolu <baolu.lu@linux.intel.com>, Jason Gunthorpe <jgg@ziepe.ca>, Joerg Roedel <joro@8bytes.org>, Damien Le Moal <dlemoal@kernel.org>, Jens Axboe <axboe@kernel.dk>, regressions@lists.linux.dev, linux-block@vger.kernel.org, linux-ide@vger.kernel.org, iommu@lists.linux.dev, linux-kernel@vger.kernel.org, David Woodhouse <dwmw2@infradead.org>, Will Deacon <will@kernel.org>, Niklas Cassel <cassel@kernel.org>, Johnathan Chan <johnathanc@novasilicon.dev>
-Subject: Re: [REGRESSION] DMAR fault by Intel H97 SATA controller since "block: Increase BLK_DEF_MAX_SECTORS_CAP" (6.17-rc1)
-Message-ID: <-BEhKIOJnG7bGM6taIjvSstdtZyw1Tp4dMnqk1Ty20XoPE0HjoXgquXF-P0Q7O79Lroa15yOIFrZoP-arqnVStBku4oaHh5gEdDpouUbUEM=@protonmail.com>
-In-Reply-To: <f870897aa128c1dcd38d35d01833469ea87262f9.camel@redhat.com>
-References: <5ad27a97aafbc08a8702d5b90d09cd59@posteo.de> <uJluFNYGCCrdvnYT3MatN_4Om8UczTJX_dzxumJxyCAC7F-Ubrekb7LPwlRxhCW0J91UBf-TqeRoJQfgYIYBRvMsPmE-Qs1eAg5zbDP0s58=@protonmail.com> <0edb9525-5068-42e6-b6c3-a1dcebcbcea7@acm.org> <672d7d54-a485-4e5b-9d5e-d2fd87fe292f@linux.dev> <a02184bb-5ca2-4d3a-a7c8-9a55d1f18f16@leemhuis.info> <82B1AB2F-EC1F-4A79-B791-9C14FAFD6F62@posteo.de> <b60754d048d6eea9bcf8efcbc17fa3b822a374e5.camel@redhat.com> <8be5db5c24af59ff7f83a1b9de978953@posteo.de> <f870897aa128c1dcd38d35d01833469ea87262f9.camel@redhat.com>
-Feedback-ID: 144929603:user:proton
-X-Pm-Message-ID: aee5c7eaaa14a43442e4d2db0cd2b0c27f9970ce
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=CrPzmujd
+Received: by mail-qt1-f178.google.com with SMTP id d75a77b69052e-55d2b4a99d4so25829861cf.1
+        for <regressions@lists.linux.dev>; Sun, 06 Dec 2026 07:13:55 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1796570035; cv=none;
+        d=google.com; s=arc-20260327;
+        b=c3yPKQzUKyUG/FjKNuK962Z1pOw6wCR4pNEKrDRCzW4fECSJ0Twbpj4ja+xLbnU72H
+         eIn5Ih83uUF4oolSwLt8kfP019x6bCQ/bedU2kD4xMDT6M1hqbok9al/mMFzf2PIO4Mi
+         vofFRNBZqvbCqkb2knFh6sJ5cv3Prte8/rXHZQq+K0mCcgsxYWwfgP1i6H9DsnUbQ+HU
+         8gYoxa2vgQ6CfnJ5D90ut5ZDVis9lBRqO1sIzFJ5QMvEa4O/pez6LGUlARu/cOToBhFQ
+         UPhUCony1M9dtnk9ZJd8FfyY5s9NwlHnqYW8K5PSee0CgsTxgeLHKycx3t4EFRhTY4IK
+         Zqpg==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
+        h=cc:to:subject:message-id:date:from:mime-version:dkim-signature;
+        bh=/ngCU5xOLNM8XayBuA0kaY8+07eKPo1JVYUhZcXy4sI=;
+        fh=XqxlO08nT7iR4zUjoun/gR8+XzViIkEUwNUlvKzhqwg=;
+        b=UG1wfkEDsI6x9Zwri+rCJ/IPEedqTlGETbCgo+ob7A1gkAZ0EV5et8KN9u0yAmUb7t
+         vLIwP1PG5yl9pbQWTkM2Z899aASj3cg/R363LNwIhc95M/aCA2uIHUc9b4F0q75B+XX6
+         Nzi+Sa6MHM9oNOLMczd7CILAiV1LTW/LfGKUSmUgxjLhU1DHQkPindDwRy6rC50koBoE
+         pJ/e0o+jfPGcnh5MZdVTD27slqMQVbSHGHIoWfa26ChvqDKgcb1cPb0KeU9tL2qF0XNX
+         75eSM7vYJtffdA1TD+sJCQ/GdwjEONNuvG/HZ/p8Y6IEixK9j3NNA8Wq0WLcPsXwr4FW
+         O3pw==;
+        darn=lists.linux.dev
+ARC-Authentication-Results: i=1; mx.google.com; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1796570035; x=1797174835; darn=lists.linux.dev;
+        h=content-type:cc:to:subject:message-id:date:from:mime-version:from
+         :to:cc:subject:date:message-id:reply-to:content-type;
+        bh=/ngCU5xOLNM8XayBuA0kaY8+07eKPo1JVYUhZcXy4sI=;
+        b=CrPzmujdqMM71HR5VSa6aTpUesQ5AMK0Vin5xBr3v2ygCGybL3fB+oeGz4iPEyLhlC
+         a2La7c+CNImLTfcKZp3nKVVWvaV6415HyLERN+YJR1Y+oaj7O0GPfnUb0k2gFIJrHIe0
+         hzOH7ohd3H9MDqKW3YK1J/4K1Uf3bSd69R1om0EpaNPONUM4kS0ElCDlQWYRzuSRpPoD
+         MfZEf7TbYAIxMknTgeyHjs5u0PSwrnRjkNi/3Tm0jijv4/zjqlvSUkNPO+uAOYT7v9nB
+         7HtlWlGDVLUVawOHGtHF3Wex2TZBqhr9oLn+fhvRPcSzBS/t8zLlh9wfEaTDo22daxB2
+         83Ug==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796570035; x=1797174835;
+        h=content-type:cc:to:subject:message-id:date:from:mime-version
+         :x-gm-gg:x-gm-message-state:from:to:cc:subject:date:message-id
+         :reply-to:content-type;
+        bh=/ngCU5xOLNM8XayBuA0kaY8+07eKPo1JVYUhZcXy4sI=;
+        b=HQMixOPgZumsup46oNb2XH0ilQ68zEvYHooZWimxs3q5yXNyiNjyxV+OPvHTxEkkUD
+         hCaGxCUIdVDX7TMcOoy/ii39zdBzJeJ2q+UdIf70YCqNyHO4r1Ee22JPgzOgS6XjDVfr
+         xayHUgdZE/Cv7dtG6552wNqlvpfTB2DpbFhz8ihiVdzBPufGLf/PsGBOM4DGeKhxyk09
+         XATlkEAM/QhcRodTRMcN8gaBivegy57xhKFTz9DA/FEtoiMMo67jSZaEYRH+SXMzq9xj
+         xAoIQIQgvfb6VTok3rAQf4HjpihuP4Ziim5SqKuznqjvGXGIspFgBYJvohNgmUKVCYdf
+         uvdQ==
+X-Forwarded-Encrypted: i=1; AL+hErE92wZMbSL9jXOQ/yLIP2NCkPF8MWHgFydrB8+lPMC6eLNRV3OjuzC0gRkFy0hyz+XJ/7tLvRfXwQGSHw==@lists.linux.dev
+X-Gm-Message-State: APuU4Z9WSot9oczaT6cKSnPa6JUlCTPgcsS8CWejdTejczZwNvD+tYKq
+	PjE3MuriirDt+vYBe05TtIj4lcxBQ5w27mqjjbpj4WZfFzg8k9v7iWQL+dYO5I4xg8Xgujl2N6f
+	i3Qz68vIGSFUgN9zfPe8DG+U3pwspwHU=
+X-Gm-Gg: AZFdTZeAlmeZ/ooprj1e/ekW9GjICoREMQFg+XdCs2L8yDWyW0V4+z4hKjn+QNk6f5P
+	7YS3gpB0zx8Q3jjDoBeu+BGNwsBBBctmy/j+qmYDWh1q1GGEwisLB0rWjgll7K+tNynw/aV7/4Y
+	7dlrfcPrOexbSToFv6iQo+Gt1tdnowSphcssSn18fjXBE7rQz/oFSdZTSPy782Z1NLOdmqv3MU9
+	FtiygoLjgJmpcNPFswn9jcKO6jlj+TPIY3cwiNly8dO5MqD1wS/gKjcf08F1sVNXTQ/Ok4YacTX
+	vKX7kD6Hwge5QuSXVn75X2lNOw14K5vlIrC/xu0uVlVPtHdEY2V7w2HdtXbt+64+5em1JMFHc3u
+	UBAEV+zurcUBWVIGLP9uTtb3/8KRxHwdj/SXS5ZRcfcHFaWjJtaV/J0ErbQcp09o2gc5EGDETOd
+	8DQTRw65FmAHuYVTUelA==
+X-Received: by 2002:a05:622a:5e0c:b0:533:972d:ff91 with SMTP id
+ d75a77b69052e-55e3895bf9emr113567881cf.26.1796570034554; Sun, 06 Dec 2026
+ 07:13:54 -0800 (PST)
 X-Mailing-List: regressions@lists.linux.dev
 List-Id: <regressions.lists.linux.dev>
 List-Post: <mailto:regressions@lists.linux.dev>
@@ -64,80 +102,54 @@ List-Unsubscribe: <mailto:regressions+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:regressions+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+From: ukw2d <kromerx@gmail.com>
+Date: Sun, 6 Dec 2026 18:13:43 +0300
+X-Gm-Features: Aa3M54oYmKV12ZkKTBR-4FxY1wUHTsbvLfUWhq6rnsmUeYFio1z8WHkrrqL-ULY
+Message-ID: <CA+hdmUN2TB8N2aOyZ7fk-q58ON79+W=k6zFkOpg0mHWsM6DNKg@mail.gmail.com>
+Subject: Re: [PATCH v6 3/3] drm/xe: Implement Wa_22016122933
+To: talesam@gmail.com
+Cc: matthew.brost@intel.com, thomas.hellstrom@linux.intel.com, 
+	rodrigo.vivi@intel.com, daniele.ceraolospurio@intel.com, 
+	jani.nikula@intel.com, julia.filipchuk@intel.com, stuart.summers@intel.com, 
+	Navon John Lukose <navonjohnlukose@gmail.com>, intel-xe@lists.freedesktop.org, 
+	dri-devel@lists.freedesktop.org, regressions@lists.linux.dev, 
+	stable@vger.kernel.org
+Content-Type: text/plain; charset="UTF-8"
 
-On Sunday, December 6th, 2026 at 3:25 PM, Laurence Oberman <loberman@redhat=
-.com> wrote:
-> Hi Tobias, =C5=A0imon,
->=20
-> Thanks Tobias, that settles the scope: with the iGPU disabled the
-> BIOS drops the igfx DRHD, the remaining unit keeps the same SLLPS, and
-> superpages work. So the quirk only needs to apply while the iGPU is
-> enabled, which both Bart's versions already do.
->=20
-> =C5=A0imon, regarding the datasheet paragraph appearing from Ivy Bridge t=
-o
-> Rocket Lake: one possible explanation is that the requirement only
-> matters when the igfx VT-d engine itself lacks superpage support, and
-> that differs across generations. On Tobias's Haswell the igfx DRHD
-> reports SLLPS =3D 0 (cap c0000020660462). On my Coffee Lake (i7-8700)
-> the igfx DRHD (dmar0, scope 0000:00:02.0 only) reports SLLPS =3D 2M|1G
-> (cap 1c0000c40660462), and the platform is not affected. If that
-> holds, only generations where the igfx engine lacks superpages and the
-> BIOS left them enabled on the default engine would show the problem.
-> dmar cap lines from an Ivy Bridge or Broadwell system with the iGPU
-> enabled would confirm or refute this.
->=20
-> That is also the case for Bart's v2 checking the capabilities rather
-> than CPU or device IDs: it covers any generation with that combination
-> and skips the rest. For what it's worth, I tested v2 on v7.4-rc5 on
-> the Coffee Lake system: it does not trigger, superpages stay in use
-> (2 MiB leaf PDEs confirmed via domain_translation_struct), and there
-> are no DMAR or ATA errors.
->=20
-> Tobias, on the PCI fixup approach: I don't think running earlier
-> makes a functional difference, since intel_iommu_superpage is only
-> consulted when paging domains are allocated, after intel_iommu_init().
-> The capability check also cannot run from a header fixup: the DRHD
-> device scopes are populated by dmar_dev_scope_init(), which walks the
-> PCI devices after enumeration, so they are not available while the
-> header fixups run. The ID list is precise for Haswell, but would miss
-> other generations if their igfx engines also report SLLPS =3D 0. Small
-> thing: two lines in your diff end with a stray backslash after the
-> comment (0x0A1B and 0x0A1E).
->=20
-> Lu, either approach fixes Tobias's system; it's your call which you
-> prefer.
->=20
-> Regards,
-> Laurence
+Hi Tales,
 
-Hello Tobias and Laurence,
+This patch makes every s2idle resume on my Arrow Lake laptop (Arc Pro
+130T/140T, 8086:7d51, GuC 70.53.0) about 2.1 s slower. The time is
+spent in xe_guc_ads_populate() for the media GT, which per the
+function_graph tracer takes ~2.08 s on each resume:
 
-I think the issue with the documentation is that they just copy-pasted it. =
-The paragraph says "The processor supports the following added new Intel VT=
--d features", which is straight up wrong when the paragraph is the same for=
- 10 years.
+  $ 2075722 us } /* xe_guc_ads_populate [xe] */
+  $ 2096977 us } /* xe_guc_upload [xe] */
+  $ 2145782 us } /* xe_gt_resume [xe] */
 
-I like the solution from Tobias because it should contain (hopefully) all a=
-ffected CPUs. From what I managed to find, it should be all types of Haswel=
-l CPUs and it looks like Tobias listed them all. Otherwise it's very readab=
-le and easily quirkable.
+None of the functions it calls takes 50 ms or more, so it looks like the
+memset/fill of the ADS through the new uncached CPU mapping, not a wait
+on the hardware.
 
-I found that all generations before Haswell (Ivy bridge and older) don't su=
-pport superpages at all and generations newer than Haswell (Broadwell and n=
-ewer) support superpages on both the iGPU VT-d unit and the default VT-d un=
-it. Haswell seems to be the only special one.
+xe pci_pm_resume, vanilla kernels, 3 resumes each:
 
-I had a solution in mind that would be universal, since the code is current=
-ly written in a way that doesn't work with different size superpages on dif=
-ferent VT-d units. It would check SLLPS on all DMAR units and if their capa=
-bilities wouldn't match, then it would disable superpages. I can't work on =
-this issue fast enough so I'll just let it be. If anybody thinks this might=
- be better I can make it though.
+  v7.3 311-314 ms
+  v7.3.7 2420-2432 ms
+  v7.3.7 + revert c760e6b0cb7c 315-325 ms
 
-Thanks to everybody.
+The stable backport (c760e6b0cb7c) is in 7.3.y since v7.3.4, so stable
+users see this too.
 
-Best regards,
-=C5=A0imon Posp=C3=ADchal
+Your commit message says a CPU-WC mapping was equally effective against
+the stale G2H reads. That might avoid the slow ADS writes. I'm happy to
+test patches on this machine.
+
+Details, logs and trace:
+https://gitlab.freedesktop.org/drm/xe/kernel/-/work_items/9921
+
+#regzbot introduced: d5b0bf3f37f1
+#regzbot title: drm/xe: s2idle resume ~2.1 s slower on ARL since
+Wa_22016122933 (uncached ADS)
+#regzbot link: https://gitlab.freedesktop.org/drm/xe/kernel/-/work_items/9921
+
+Thanks, Vlad
