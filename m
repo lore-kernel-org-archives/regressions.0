@@ -1,51 +1,122 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=94.155.49.184
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=205.220.168.131
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796555807;
-	b=Uydd+P3ZVFHGh9n8QRn5UD95oChwp6f2pzulv5/9wsn0HmO3HLSfbDh+BtSli/NQBQSh
-	 up+ajHDP01sFXU92xL59jyOivkb/jDogq2kYCC4Cm4a5FlCexntrds1CWWQThGE5anWnv
-	 20WJIVkThFKUmE1by9c0zfjP6Q2dwvnVBodneGkbBYS1X3SN0gP/n9bea7xpRO23MOgcG
-	 WDt5Ms37O5j/BYEDyPWv7YOwVC4GXbObSyn48XYugdzcj9C13FwljDMFRtJSaOTlPa4yt
-	 PRldv2nB8EZ5XxDhzIPzX00TCMC4OmXpbq4q3X8P0TANg9l48kDXi2uoyk7Y8fb/J/w==
+	t=1796556061;
+	b=e2jGAwZ1yTn565eNWUx8mYOdF9Cs6L7t29lN88e3tTlTEVjcg8OD9v41+o/QabD45EIc
+	 ABxnI5cOsGQAxb7Uq72iRAqcXWKohiItBU/G0QKcxjQ0EVSPexxawZgA34rM4mEkOuAMu
+	 u/cMvtObgScmdmkX/XheGwLYJO5ko8HVqpRv9Cg7wkLIKaeM78RNy4hxJzFfnZh9jXyeg
+	 4INavQTowH04dkGMZRMa1z44IiF0+HPgi8g+3XpR34SOymrhpPnY8VSb6OOpgIYDtD6tU
+	 gifyl/6cWuLfuXGobf8HXfeaCGdoRQjZQ8AsODv/uiSxdIuJT9e88uIdgv0lMH238ig==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796555807;
-	h=DMARC-Filter:Message-ID:DKIM-Signature:Date:MIME-Version:
-	 Content-Language:From:To:Cc:Subject:Content-Type:
-	 Content-Transfer-Encoding;
-	bh=uhMnD5Yjw1IFRWG+gW9p9ORNPFH6rp6lPTz14ja0E58=;
-	b=nNEVD3w8paD+4mwbPM3crQ33ifvdFMeqw1CWO1s39QsW6DMB7imtRnhrFg5OC+iUKykG
-	 av2QUOXSPGoA05fXsU7hA8F1CanHcWllZ5NxLZ769c8eWcihwiJ2j6sMQlUonNSRtW1y5
-	 H/VQFTh0kCiwCAx2oIHz8S7H6Tjo5K4XxJa1EFKB6djl7KhrJ2lQrLYw2ymlcbiZbLVXG
-	 W43SRtAbt4+SqQh9xWY6xtDoSBmYlG5ChSbDJhzb/xvp4N5mISRayyQXdQYRToZymY4k2
-	 wJauAaVtO34Qvi8hLxJd21Iqu+M8m9mjT7LdZgAV1JqUZxucxMcSitjr9myzYhVUDaA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796556061;
+	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:
+	 DKIM-Signature:X-Google-DKIM-Signature:X-Forwarded-Encrypted:
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:X-Received:Received:Date:From:
+	 To:Cc:Subject:Message-ID:References:MIME-Version:Content-Type:
+	 Content-Disposition:In-Reply-To:X-Proofpoint-Spam-Info:
+	 X-Proofpoint-Spam-Details-Enc:X-Proofpoint-GUID:X-Authority-Analysis:
+	 X-Proofpoint-ORIG-GUID:X-Proofpoint-Virus-Version:
+	 X-Proofpoint-Spam-Details;
+	bh=+YZeQAC0NVNWovddawwewapL46k2aw2LR+W71iNWLTg=;
+	b=h9hXmM6ZM7R6vzd9F8IkK3geXJCsHcWiENNXB4hMBjWfmnKXdut4HVqyI9BQVV3iZ7VV
+	 LGBWxov7yTkzJYW6nU2fZRc5GVlaWxgp2n9OC5QqKyJvnV6r1Pe7FXrahASJmEJM05POw
+	 Nz07cQF7iogpU20oup+bCS77hjPgar/p+XejCJF/zc2DksfqClRIL8m2EwLt6YOhdMd1t
+	 8TEfk3oKkH9nzOHPjAlB4pPOroYqbOIkdD71/YxBdPtbSeoHKYqB3+5hzaoMg4P0gbPUI
+	 JXb0EzvYwuOsOiBfGOIo0BIfTdj3XuL6h4lSqs1U+vfLa0UcmBFfTqFg2UQhtZMAsRw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=omnilinx.com;
-	spf=pass smtp.mailfrom=omnilinx.com;
-	dkim=pass header.d=omnilinx.com header.i=@omnilinx.com header.a=rsa-sha256 header.s=dkim header.b="QB/L7ucf";
-	arc=none smtp.remote-ip=94.155.49.184
-Received: from mail.omnilinx.com (mail.omnilinx.com [94.155.49.184])
+	dmarc=pass header.from=oss.qualcomm.com;
+	spf=pass smtp.mailfrom=oss.qualcomm.com;
+	dkim=pass header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=LbqYhZw6;
+	dkim=pass header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=WY4euOjV;
+	arc=none smtp.remote-ip=205.220.168.131
+Received: from mx0a-0031df01.pphosted.com (mx0a-0031df01.pphosted.com [205.220.168.131])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 79D74606A31F
-	for <regressions@lists.linux.dev>; Sun,  6 Dec 2026 11:16:46 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 79D74606A31F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=omnilinx.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=omnilinx.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 69A10606A322
+	for <regressions@lists.linux.dev>; Sun,  6 Dec 2026 11:21:01 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 69A10606A322
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=oss.qualcomm.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=oss.qualcomm.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=omnilinx.com header.i=@omnilinx.com header.a=rsa-sha256 header.s=dkim header.b=QB/L7ucf
-Message-ID: <2f27a3df-d4c0-4f8e-ab88-9e180ed3f01e@omnilinx.com>
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=omnilinx.com;
-	s=dkim; t=1796555797;
-	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
-	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
-	 content-transfer-encoding:content-transfer-encoding;
-	bh=uhMnD5Yjw1IFRWG+gW9p9ORNPFH6rp6lPTz14ja0E58=;
-	b=QB/L7ucfjd8erFcFHf8S0UgTdbG52k3PIFb0QvPSuss/4JeKFqG4IY9SbQw+OIQbsERGoS
-	Sim/ncxXgpjec8skiBJY/rofdrowKvD170NuiVlLhkppHk3rOYlwy2nrLCMt4UtfoVZMmt
-	j076Ew+EgutF12cTOvQQpdTf7mUV6D0IpVFqot2tkDhda12xDMGpws3SW+4tNPh112owkB
-	S3m1iQY9KgHKKErOVAzUBUdpoU+DD+PTsXSAPGs6rBMEvSE3iMfwuf5nVr8fTP5I6wBMz6
-	kd17a8EXlP4ZhmxCGG7tNKR0JNG+TzMjxXtWTlibu6bhK1XkxVwd2KjLqGPF0g==
-Date: Sun, 6 Dec 2026 13:16:36 +0200
+	dkim=pass (2048-bit key) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=LbqYhZw6;
+	dkim=pass (2048-bit key) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=WY4euOjV
+Received: from pps.filterd (m0279866.ppops.net [127.0.0.1])
+	by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6B6AKxbR3529322
+	for <regressions@lists.linux.dev>; Sun, 6 Dec 2026 11:21:00 GMT
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qualcomm.com; h=
+	cc:content-type:date:from:in-reply-to:message-id:mime-version
+	:references:subject:to; s=qcppdkim1; bh=+YZeQAC0NVNWovddawwewapL
+	46k2aw2LR+W71iNWLTg=; b=LbqYhZw6WEGSxbWC55/DTZGTSfCjGWHJwtdw4vFH
+	s6zpI+WxXJSYajI8jVt72ljvkO0jereusqTPuBoPy4+byATMv56w/JHVbCF/b7E6
+	6dSM3hhin0WgbmAawmVKYlKf+Xb8pHJybU6xe6ivzHt1S/hcRElHJLoa2tttiOzb
+	FW9bN3NEtJjumShe4ZF9b3UQmQTxXTL7VsBLq4hFxq+jiAyp+6EPfyzVN4zShxj5
+	jzrqgAtuaRNT+FxssdCllv6OLn3naoNEI3Fprm0XFPw6mMpZCLKDVrGKdQ1vyjkL
+	A8XAOD2Hi5NLwQB8snziI/T9w2yFcFlPi12qO+sDhCRzww==
+Received: from mail-qk1-f198.google.com (mail-qk1-f198.google.com [209.85.222.198])
+	by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4jcbw8bctj-1
+	(version=TLSv1.3 cipher=TLS_AES_128_GCM_SHA256 bits=128 verify=NOT)
+	for <regressions@lists.linux.dev>; Sun, 06 Dec 2026 11:21:00 +0000 (GMT)
+Received: by mail-qk1-f198.google.com with SMTP id af79cd13be357-94975041698so808194785a.0
+        for <regressions@lists.linux.dev>; Sun, 06 Dec 2026 03:21:00 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=oss.qualcomm.com; s=google; t=1796556060; x=1797160860; darn=lists.linux.dev;
+        h=in-reply-to:content-disposition:content-type:mime-version
+         :references:message-id:subject:cc:to:from:date:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=+YZeQAC0NVNWovddawwewapL46k2aw2LR+W71iNWLTg=;
+        b=WY4euOjVLoi4fJ1DiKqBeeX/5OCCx4NOPUhitESJmk/vIWNMNvHE3e/yi64FuBfEf/
+         NeUfQ0W9XiKK+f3JhRXUTR9vz7klLjV+l0P+OS+Tk/5NVyJF2Ip0m/hq+wtQeTwPtWuY
+         gKq/pcRiXbd6pioCkWoH+J6VmMWwhBOgUVLXpe/Easox+dSJ8Ltcx9v0jZxQef08BOcQ
+         E3wr55v3AxBE2mBqB7d+sNf8iZGoZRyDFtlUxfbWxFue1R90m/YSzMk4GJtFORgixWrX
+         ZOUP3x14cmLOhpEjwdMPKRyGCv6BPvYzm1A7q1Qs3QhusXy78WsH1SBJDVc25oNQ6+c3
+         2irQ==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796556060; x=1797160860;
+        h=in-reply-to:content-disposition:content-type:mime-version
+         :references:message-id:subject:cc:to:from:date:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=+YZeQAC0NVNWovddawwewapL46k2aw2LR+W71iNWLTg=;
+        b=Zg4wKqI6kSv38wMnBweBXnqalkffmYTetzsBe6yZtgLrNQipFrIlPcPKQ7O1I+qkXI
+         i/KobAmQ6aAhqmEFUD9El+aqPeQVPGxQSTnA97EkeuMVvCAUkuP19FlDf53JUAzqDcsZ
+         WvVcnDVhqH/TKZC+4DBAY2U4xqW+jSrH76zcjOCxyjVS+g4y49eAhtVysiksJFGHQgfG
+         PV6gAvmT5r25QLz2VgGkhW3DElMzFhgUjLgYwHfJ4eDWJTKP7AydrUKxvzbbfNLwUUT8
+         IIKUeIK3WI8fUlAdxwF+xz0LfjUV7gmf+a7xTiJLkG3L44H9EjeHp7G5SeijwQbs/zo9
+         jngQ==
+X-Forwarded-Encrypted: i=1; AL+hErHjpxiPtD4COgj9J7fFpQAYHxb5HzDnvVLcQrYMXEnxN4scaaLzoaFNkDMG4845wXsJnp/mN2Vz1bimlw==@lists.linux.dev
+X-Gm-Message-State: APuU4Z84fCie/m9yf6BjPuFPui7P+A9bzqsevaGj+B+UJ3aaGFpKqkeV
+	syDVhqo6s4ks2McV8cyiMqXhgCSXveVEC5RIYbIJTJUbNHyypubhef1qVT9oZu/GT4lzBkFrewQ
+	CwBRHY2NbQ96jbIm9bXJ0pNf6a1U/bs+NScw5BJj78QlpcQ+fWCjt7Q8fOfeDxULACQ==
+X-Gm-Gg: AZFdTZfcBUMNiSCbRCJ7ucb5nRg41XbzoM0mIdUHZNJ5gUSgUbKLVEYVM4aQ/BR7z6d
+	iX1IQEMzZtrqx8g7yvKR0PQhaJrDzuroLZkDVJpfZQPhzpgg9CiFY2E2xAP/YtPvecIbdpqPMu/
+	SC/FkXtOfgA4tTz+R8FtsDK/V/iTiUEu8XroU8+k6p3CWOby2jD7VxmyWdvEYjd9qzvBa+4kSRb
+	Pbra0Bi14cnHGMWm7esslNyyzxSDFrOfnrOY5JI8DfyDio65mcnE6GigbGuqJoeXoWOine45am3
+	Ek6Vdb7zzL83rr3iyYqZ0Bs1zQU5eh1i000ReMJAHUWc7hZIdAe9+vTHACuHh6ZyH1tsYASUiAL
+	TSv+H1PEp8mZixvHgvMdCKs80ezw6Cn8uUDN9tGmH7ke/pDNTykur3bkvmN6XNFUL3s7koFlMyv
+	SPf8rlkrJR9yLrGChchRX7guqdGCz2QmM9Nn5qgndwg5mD0XQiVtOQVeOIQU1n
+X-Received: by 2002:a05:620a:261d:b0:949:7058:dbcb with SMTP id af79cd13be357-94a7228f934mr1674795385a.14.1796556059633;
+        Sun, 06 Dec 2026 03:20:59 -0800 (PST)
+X-Received: by 2002:a05:620a:261d:b0:949:7058:dbcb with SMTP id af79cd13be357-94a7228f934mr1674792785a.14.1796556059134;
+        Sun, 06 Dec 2026 03:20:59 -0800 (PST)
+Received: from umbar.lan (2001-14ba-a073-af00-264b-feff-fe8b-be8a.rev.dnainternet.fi. [2001:14ba:a073:af00:264b:feff:fe8b:be8a])
+        by smtp.gmail.com with ESMTPSA id 38308e7fff4ca-3b0037deb88sm26877741fa.36.2026.12.06.03.20.56
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Sun, 06 Dec 2026 03:20:56 -0800 (PST)
+Date: Sun, 6 Dec 2026 13:20:55 +0200
+From: Dmitry Baryshkov <dmitry.baryshkov@oss.qualcomm.com>
+To: Burke Cates <burke.cates@gmail.com>
+Cc: robin.clark@oss.qualcomm.com, Dmitry Baryshkov <lumag@kernel.org>,
+        Abhinav Kumar <abhinav.kumar@linux.dev>,
+        Yongxing Mou <yongxing.mou@oss.qualcomm.com>,
+        Jessica Zhang <jesszhan0024@gmail.com>, Sean Paul <sean@poorly.run>,
+        Marijn Suijten <marijn.suijten@somainline.org>,
+        David Airlie <airlied@gmail.com>, Simona Vetter <simona@ffwll.ch>,
+        Xilin Wu <sophon@radxa.com>, linux-arm-msm@vger.kernel.org,
+        dri-devel@lists.freedesktop.org, freedreno@lists.freedesktop.org,
+        linux-kernel@vger.kernel.org, regressions@lists.linux.dev
+Subject: Re: [PATCH] drm/msm/dp: skip the link teardown after a failed enable
+Message-ID: <5q53k4tfz6c3mk5sn3yx4euv6eprp42olmv4cnwgw3n4v2dnke@toqmayttlpke>
+References: <20261104072048.3486286-1-burke.cates@gmail.com>
 X-Mailing-List: regressions@lists.linux.dev
 List-Id: <regressions.lists.linux.dev>
 List-Post: <mailto:regressions@lists.linux.dev>
@@ -55,100 +126,63 @@ List-Unsubscribe: <mailto:regressions+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:regressions+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-Content-Language: en-US
-From: Presiyan Kostov <pkostov@omnilinx.com>
-To: linux-bluetooth@vger.kernel.org
-Cc: linux-mediatek@lists.infradead.org, linux-firmware@kernel.org,
- regressions@lists.linux.dev
-Subject: [REGRESSION] Bluetooth: btmtk: MT7921 (13d3:3563) drops off USB and
- cannot re-enumerate (-71) with BT fw 20260224111243
-Content-Type: text/plain; charset=UTF-8; format=flowed
-Content-Transfer-Encoding: 8bit
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <20261104072048.3486286-1-burke.cates@gmail.com>
+X-Proofpoint-Spam-Info: AW1haW4tMjYxMjA2MDAzNiBTYWx0ZWRfX68OgBxI50YTK
+ VxJwlT3PC0lZ//v5B6sJSg7qXFxMVCjiBHyZQmCaB9ubksicCZTCJaAR/D5JczCNKpG+idSm8cK
+ maDPO1X9dOX4PROh0x7IyqAgjPhW8TM=
+X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjA2MDAzNiBTYWx0ZWRfX3cJR7VI3M2JJ
+ bIMdUPMm4AX0A4pQ6SekdpXpYz58A5ZTAWMCYjurcp0yyMjrBy03nYr7ZeIWkCI9v3rdyxhksx8
+ uh9xczPEQSc1ifYRWZvvZj+5OSnlatZmEWmDTE7G/96jkD6DkEkEmxT+64K9mRc+kBlC1IqF07h
+ Co4kM1nGXUdXBrv8GG/vsTETuL+3Kpe5+SAe3oauv3XYQh0kwUFrICzQoQ8F4PSlQuUH7yBR3C4
+ 2TQnFfykcjX9az6GG51Rq2Iyef/gF3vrfXNdTjt5brK3pmQPlf+caDOwBooDIgdS7PMNQugilTa
+ x+IGAFzalHHWsK8xsqCyurpp0PVPEWVwo+R9Pgt4tqTm02RdJY5Db5Xjb3t3pl6QoGcq9l5j5fw
+ bzQFWEWFM6y/4t/tLaTa526ItdcLkZUyAJNsdrNOtjYruiijPdF9yDPQJd+OhmQxKcIwRE/YoPM
+ eKM6+XJYUJmsb7B4fAg==
+X-Proofpoint-GUID: _WUTT9_sw1hyPYJnufYzUSwotXii4QNC
+X-Authority-Analysis: v=2.4 cv=b7cncdGx c=1 sm=1 tr=0 ts=6b15451c cx=c_pps
+ a=qKBjSQ1v91RyAK45QCPf5w==:117 a=xqWC_Br6kY4A:10 a=kj9zAlcOel0A:10
+ a=pUM-KoujPXoA:10 a=s4-Qcg_JpJYA:10 a=VkNPw1HP01LnGYTKEx00:22
+ a=u7WPNUs3qKkmUXheDGA7:22 a=YMgV9FUhrdKAYTUUvYB2:22 a=pGLkceISAAAA:8
+ a=EUspDBNiAAAA:8 a=xoDiPwRwF060LkpGa4EA:9 a=CjuIK1q_8ugA:10
+ a=NFOGd7dJGGMPyQGDc5-O:22
+X-Proofpoint-ORIG-GUID: _WUTT9_sw1hyPYJnufYzUSwotXii4QNC
+X-Proofpoint-Virus-Version: vendor=baseguard
+ engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
+ definitions=2026-12-06_03,2026-12-03_04,2025-10-01_01
+X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
+ phishscore=0 priorityscore=1501 impostorscore=0 malwarescore=0 adultscore=0
+ spamscore=0 bulkscore=0 clxscore=1011 lowpriorityscore=0 suspectscore=0
+ classifier=typeunknown authscore=0 authtc= authcc= route=outbound adjust=0
+ reason=mlx scancount=1 engine=8.22.0-2612040000 definitions=main-2612060036
 
-Hi,
+On Tue, Nov 03, 2026 at 11:20:48PM -0800, Burke Cates wrote:
+> Commit 1bda647ce61b ("drm/msm/dp: move link-level teardown from
+> display_disable to display_unprepare") moved msm_dp_ctrl_off_link() and
+> the PHY exit into msm_dp_display_unprepare(). Unlike
+> msm_dp_display_disable(), that function does not check power_on.
+> 
+> When link training fails, msm_dp_ctrl_on_link() has already turned the
+> link clocks and the PHY off, and .atomic_enable() returns with power_on
+> still false. The next disable now runs msm_dp_ctrl_off_link() anyway,
+> which writes REG_DP_MAINLINK_CTRL and pulses DP_SW_RESET with the link
+> clocks off. On an ASUS Zenbook A16 (Glymur, eDP) the SoC then resets.
+> 
+> Skip the link teardown when power_on is false, as before that commit,
+> but still drop the runtime PM reference.
+> 
+> Tested on the A16 by forcing link training to fail and then blanking
+> the display: the SoC reset 2/2 times without this patch and 0/3 with
+> it.
+> 
+> Fixes: 1bda647ce61b ("drm/msm/dp: move link-level teardown from display_disable to display_unprepare")
+> Signed-off-by: Burke Cates <burke.cates@gmail.com>
+> ---
 
-Since the MT7921 Bluetooth firmware was updated to build
-20260224111243 (mediatek/BT_RAM_CODE_MT7961_1_2_hdr.bin, shipped in
-Ubuntu linux-firmware 20260319.git217ca6e4), the Bluetooth USB function
-on my laptop regularly disconnects from the bus and never comes back.
-hci0 disappears until the machine is rebooted. Wi-Fi on the same chip
-(mt7921e) keeps working.
+Reviewed-by: Dmitry Baryshkov <dmitry.baryshkov@oss.qualcomm.com>
 
-With the previous firmware (build 20240219111427) on the same kernel,
-the device occasionally disconnected but always re-enumerated within
-about a second.
 
-Hardware: ASUS TUF F15 FX506HC, MediaTek MT7921
-   Bluetooth: USB 13d3:3563 (btusb/btmtk), usb 3-14
-   Wi-Fi:     PCIe 14c3:7961 (mt7921e)
-Kernel:    Ubuntu 7.0.0-44-generic (also seen on 7.0.0-38)
-BlueZ:     5.85
-Cmdline:   quiet splash pcie_aspm=off rfkill.default_state=1
-            asus_wmi.fnlock_default=0
-
-It happens both with and without Bluetooth traffic. Two recent
-examples:
-
-1) 2026-12-05, A2DP headset streaming, no SCO errors in this boot.
-    A single disconnect, then the port cannot be enabled:
-
-   08:38:26.599 usb 3-14: USB disconnect, device number 5
-   08:38:27.700 usb usb3-port14: Cannot enable. Maybe the USB cable is bad?
-   08:38:28.652 usb usb3-port14: attempt power cycle
-   08:38:29.604 usb usb3-port14: Cannot enable. Maybe the USB cable is bad?
-   08:38:30.399 usb 3-14: new full-speed USB device number 11 using xhci_hcd
-   08:38:30.399 usb 3-14: Device not responding to setup address.
-   08:38:30.812 usb 3-14: device not accepting address 11, error -71
-   08:38:30.812 usb 3-14: WARN: invalid context state for evaluate 
-context command.
-   08:38:30.812 usb usb3-port14: unable to enumerate USB device
-
-2) 2026-12-06, no Bluetooth device connected at all, 26 minutes after
-    boot. A disconnect at 06:11:35 recovered within 0.5 s. At 06:28 the
-    device went through several connect/disconnect cycles before it was
-    lost:
-
-   06:28:25.852 usb 3-14: USB disconnect, device number 8
-   06:28:26.578 usb 3-14: new high-speed USB device number 9 using xhci_hcd
-   06:28:26.709 Bluetooth: hci0: HW/SW Version: 0x008a008a, Build Time: 
-20260224111243
-   06:28:26.724 usb 3-14: USB disconnect, device number 9
-   06:28:26.831 Bluetooth: hci0: Failed to write uhw reg(-19)
-   06:28:27.947 usb 3-14: new high-speed USB device number 10 using xhci_hcd
-   06:28:28.206 Bluetooth: hci0: Device setup in 126685 usecs
-   06:28:28.446 usb 3-14: USB disconnect, device number 10
-   06:28:29.535 usb usb3-port14: Cannot enable. Maybe the USB cable is bad?
-   06:28:30.330 usb 3-14: new full-speed USB device number 12 using xhci_hcd
-   06:28:30.442 usb usb3-port14: attempt power cycle
-   06:28:30.820 usb 3-14: new high-speed USB device number 13 using xhci_hcd
-   06:28:30.965 Bluetooth: hci0: Device setup in 126536 usecs
-   06:28:31.695 usb 3-14: USB disconnect, device number 13
-   06:28:32.783 usb usb3-port14: Cannot enable. Maybe the USB cable is bad?
-   06:28:33.735 usb usb3-port14: attempt power cycle
-   06:28:35.703 usb usb3-port14: Cannot enable. Maybe the USB cable is bad?
-   06:28:35.703 usb usb3-port14: unable to enumerate USB device
-
-In both cases the firmware loads and setup completes, but the device
-drops off the bus again. Each time it comes back it falls to
-full-speed, until the port cannot be enabled at all.
-
-Per-boot history from the journal (same machine):
-
-   Period          Kernel     BT fw build     Boots  Disconnects 
-Unrecoverable
-   23 Sep - 1 Oct  7.0.0-34   20240219111427  14     1            0
-   1 Oct - 4 Oct   7.0.0-38   20240219111427  6      5            0
-   4 Oct - 11 Oct  7.0.0-38   20260224111243  11     29           5
-
-With 7.0.0-44 there were further unrecoverable losses on 3, 5 and 6
-Dec. The kernel was the same before and after the firmware switch on
-4 Oct, so I suspect the firmware, possibly combined with how btmtk/xhci
-handle the reset.
-
-I can test patches, an older/newer firmware blob or a mainline kernel.
-Full logs are available on request.
-
-Downstream report: https://bugs.launchpad.net/bugs/2170483
-
-Thanks,
-Presiyan Kostov
+-- 
+With best wishes
+Dmitry
