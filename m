@@ -1,70 +1,106 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=188.68.63.102
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.175
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796636167;
-	b=aycjCCdiXELYKyPi5MFr9RQt4au+9DZ6KewKzJIK077Iw0fuJhUmBR+7tDg3Ev9VVcXo
-	 MQJmH6NAvwQxK7UwtihF+Eh2veQLW+C6/dQJ7Lp+Tb9FzGagk3XrNsNhiElAxWyQS52vJ
-	 VkXYRh137qf8Am/Wv9FENUigCUpwVqmJSOhRsllt1oQjBH/VApTdmoMdR9tz70adoADOD
-	 EFmATJk486kLaurZFAhqYlU/Jh3DdkHWpdenxGyYB3E0sfqDbEUOtimLuNQM/DCdAyRvb
-	 MyhgQ/MzFB1YkHPzW5fSX1Xu1YqBLkkCOP2QkLm0HR+gsEk6yi/vlSRR0hrfD1S43pQ==
+	t=1796638774;
+	b=fkQMt+A49rFHEF4hHAmYNq07SsGJBHxWD7/6IcTCUDKMrR4zsdNWXNW8XSCpP4a0L3sN
+	 T58mGeNx/iA+nezyp4AR+2573nPz6z0/MNKCi+svVmjcQuN1uw0YMX+XxTE4ClX9AGEq+
+	 1lK7herMjTLavkJDwGjf3yGTYNJhahr+gHmKv8AbUjByBPK1R7oqNt/P1uE6H+Fb0QKeu
+	 ayl1oiYovzRZJ9AhVkbrRrVveYspxER983hOPzP5AmWUVTRpi1v3LwSN66hHtzn8u4uO8
+	 mbyISLKhQiKTzpYgJwtij1D4OBYryayvLbzmRmuo7i+Abxwl21AuxKz7FyNI+0n2wfQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796636167;
-	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:Received:
-	 Received-SPF:Message-ID:Date:MIME-Version:User-Agent:Subject:To:Cc:
-	 References:From:Content-Language:In-Reply-To:Content-Type:
-	 Content-Transfer-Encoding:X-PPP-Message-ID:X-Rspamd-Server:
-	 X-Rspamd-Queue-Id:X-NC-CID;
-	bh=h3FGKxK7U4QNyl4mat17X1x34ayeLu0afCodzzuBBUA=;
-	b=0X1euhbkB/TuFdK4TwZ37gHzuhc+9a10PrNq+xoNdGTQLx59cP+c8mBQrzUAsN3BqORY
-	 +GthrrNTn2T7UVJVDcNKkmFOE/yHGk7+4PiWgHvkcLX9hV/eJ0e1QZZw9v1GP4Alli9zj
-	 Ym3g6HwHcJbtxTK2Vq6TdllXaiYGBupQNXboKgwjlOvaNBlGq9JJGsuNIrsuS3ZkTfM28
-	 NdHWdUPVUetCkNj9fY5NlLz0sUcZwkqxMkges3oenBn0fJDVNUakVu6kkwdHmhX77nQhY
-	 QQz3+xSW/zziB5pYd7rvDBhpYbToexSd3K6dHUktl34DU63vsqCZqhhXxKVSYDY99oA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796638774;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
+	 MIME-Version:Content-Transfer-Encoding;
+	bh=wA6k6oLb3OBstWE7dIHEpUGrN2+WQ5hF7TRT2NJ20Xk=;
+	b=GV6WGdn45O7YB5rE6J5J6pUJUHyo/CZ70lRQ0ESJ+LFPK+ZLALbsx8HUBHMJYXOCxUyt
+	 IM8amIcq1lM5014rv6zmQkSPbanHzJ0VnaxSOyn1VoBY0DoxbbrGYqvtbVY2hw9LKKtkU
+	 TL3uniOzKne8lWCBEXs050GPRhLQYmnMGE3UyRbabD5jug9qswA2QEjoF9pOFV1c8N1SF
+	 +xVcLILOCgyAN7h5TCvpxofMSoIY76rlE+h9iPcv2jcAe7J1RpxStC0n1SvCs/En+i2Ec
+	 asQA+gqbvyMZkHML/vCgTyVH+3/Yy8Yx2N67AYH4/Y0Rb4bnvl7np8PLGRE0lU4IWqg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=leemhuis.info;
-	spf=pass smtp.mailfrom=leemhuis.info;
-	dkim=pass header.d=leemhuis.info header.i=@leemhuis.info header.a=rsa-sha256 header.s=key2 header.b=SUMxcx8T;
-	arc=none smtp.remote-ip=188.68.63.102
-Received: from relay.yourmailgateway.de (relay.yourmailgateway.de [188.68.63.102])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b="yZMkL8/T";
+	arc=none smtp.remote-ip=74.125.82.175
+Received: from mail-dy1-f175.google.com (mail-dy1-f175.google.com [74.125.82.175])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D4CF8606A31F
-	for <regressions@lists.linux.dev>; Mon,  7 Dec 2026 09:36:01 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D4CF8606A31F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=leemhuis.info
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=leemhuis.info
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BDB7A606A31F
+	for <regressions@lists.linux.dev>; Mon,  7 Dec 2026 10:19:33 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org BDB7A606A31F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=leemhuis.info header.i=@leemhuis.info header.a=rsa-sha256 header.s=key2 header.b=SUMxcx8T
-Received: from mors-relay-2502.netcup.net (localhost [127.0.0.1])
-	by mors-relay-2502.netcup.net (Postfix) with ESMTPS id 4jjcRF4VGZz6TlW;
-	Mon,  7 Dec 2026 10:35:53 +0100 (CET)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=leemhuis.info;
-	s=key2; t=1796636153;
-	bh=IOjovLgPJZ2LNgN/QSG6TnzansbpvspyPP5TZqiF1zs=;
-	h=Date:Subject:To:Cc:References:From:In-Reply-To:From;
-	b=SUMxcx8TBg3kRHM/xJRI8Na1nH8rS0YD46Ls9/er7Y9ksG9hAjhnrnPKElOdSSUMo
-	 tM6HKhUrVePwCL/cIakFpcf3n7jlHzv30wbP/KtrOYJ8WfcvZFTJxtuh75yhS/KTqn
-	 7acRkpXgnmRxXtElECaP1wdMBt/uT0Qd30c5tN2fIoXOYsJ+J7Ac16h88kzIIAkX8l
-	 JgBUli/QI618EZyuvYUXjqNuqBwx2dHs26OK1/lgfSogm1rXBz2Fgo43AEH9bpcFk1
-	 1JHtcn+BLmstSlX5qBbL/THYZaPmc1kL3gTqP0NbDCXgRmMwCbfjIm8SJWBWHQrLJA
-	 ucyjftIHgsxOw==
-Received: from policy02-mors.netcup.net (unknown [46.38.225.35])
-	by mors-relay-2502.netcup.net (Postfix) with ESMTPS id 4jjcRF3g0Wz4yVM;
-	Mon,  7 Dec 2026 10:35:53 +0100 (CET)
-Received: from mxe9fb.netcup.net (unknown [10.243.12.53])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange ECDHE (P-256) server-signature RSA-PSS (2048 bits) server-digest SHA256)
-	(No client certificate requested)
-	by policy02-mors.netcup.net (Postfix) with ESMTPS id 4jjcRD4Hx6z8svZ;
-	Mon,  7 Dec 2026 10:35:52 +0100 (CET)
-Received: from [IPV6:2a02:8108:8984:1d00:a0cf:1912:4be:477f] (unknown [IPv6:2a02:8108:8984:1d00:a0cf:1912:4be:477f])
-	by mxe9fb.netcup.net (Postfix) with ESMTPSA id 8DB215F9ED;
-	Mon,  7 Dec 2026 10:35:36 +0100 (CET)
-Authentication-Results: mxe9fb;
-        spf=pass (sender IP is 2a02:8108:8984:1d00:a0cf:1912:4be:477f) smtp.mailfrom=regressions@leemhuis.info smtp.helo=[IPV6:2a02:8108:8984:1d00:a0cf:1912:4be:477f]
-Received-SPF: pass (mxe9fb: connection is authenticated)
-Message-ID: <9831f184-7a57-4c99-8871-79f555389f24@leemhuis.info>
-Date: Mon, 7 Dec 2026 10:35:34 +0100
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=yZMkL8/T
+Received: by mail-dy1-f175.google.com with SMTP id 5a478bee46e88-33c10faf6easo436892eec.0
+        for <regressions@lists.linux.dev>; Mon, 07 Dec 2026 02:19:33 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1796638773; x=1797243573; darn=lists.linux.dev;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=wA6k6oLb3OBstWE7dIHEpUGrN2+WQ5hF7TRT2NJ20Xk=;
+        b=yZMkL8/Tha1c3hC88VWhNs9InbW7X3ICpSbwhtex66lDs0TOyqnfx7Zfd2H167eM9K
+         MwrwHlVAC2qNtGSgupUH2u5cWuwtgEd/haTNMKTa0Y1RNFXd5xLnSU5ndRedBMFSKbjw
+         DAFrMdazX0AINcynsiWBmK+n8Usa19stB44R6DUw9c1X//ih5e9f0HT2AgQAirkR7AyQ
+         p20IFy8sYkHB5voaTbH8qHkpIP5w6t+wfOu2uYSu7gzcFUYtRK1YE0Md+o7w/g6zWTud
+         6FRoH4a3YtCZIbO6W/c+iX+aFJgmYlx+sm0F0r8PWiOezSE31eH7a/3BHtwWit/AUSOJ
+         Dasw==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796638773; x=1797243573;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
+         :to:cc:subject:date:message-id:reply-to:content-type;
+        bh=wA6k6oLb3OBstWE7dIHEpUGrN2+WQ5hF7TRT2NJ20Xk=;
+        b=bLtd5TCc08OAVJHLg5GfiCcmemgDwJE8gtPA3Y5XUQr4Ns7JDPvr4GRU/oLHcg9E2g
+         YjrFCMW6V1JXfuH10DFDLtcFFFK3muptgn/z/IcE6FKC8axgHPYWZBNox2wxq/nEAtj3
+         8Hgt37iNuk+Rm1VxrXbyA9pJtF9BeGFv/P09hSKcxOmGqmaXiw/RJQWOA55er+1SNYIt
+         ANLmO+1cUTAD+7tiMCCdqEDPZpvrPTLxG3WFNTbj2ijC6/0/IPm5yNUdP6Jdk/IXGpqv
+         FTvdlAgBi0aUs8n5SvcUFZP1oKrWFTKqvSP9Ii3oHEbglhEnmrw4YsHj+SjzUD3qj2SI
+         HQ+Q==
+X-Forwarded-Encrypted: i=1; AL+hErHYhvs/O1VF+wAcSQqm3SHtyffvOJV2qgnWqjzLrY1KzvnNUhK/ycDN5f8QmOSHZ1pFg8hRbLSfc2JzJw==@lists.linux.dev
+X-Gm-Message-State: APuU4Z/VARtOHzuKAxPYTeltQkSmSGc7bGdtefVQnm+lrlXR0/0qQZAS
+	i6ylq4sjByRCBFShsYluPbFBC6fxHDJhF5zQf6q95P//fisEhE3HjdJFN4wQd+2lcNw=
+X-Gm-Gg: AZFdTZfFMfe402n4NzZSa7ni072WAu+MMadPpwDt2VPC+C7pp7Cqs6UMPohry0X621N
+	PkQ8VEu0qCLh3Rk0fQ4G8Jc0N0XQ/UYhmktwek3X0d/HV3MT0nmSOlHqrlfF0IFXM1cRRgQJ1Bt
+	c0nEVDdPEIDTZTLrbR6lpRC/1YaHXpOpB7/PpY1vfXSV7UDptB3jwqB1TcVri96/XDZGuKVYe8f
+	eLXdNMQWLa/xdFcuuvDQdk+ItDxTtIstuIUj6hzfqirXx6JSW0Kfl1YgU6CFzh0stGQ7sLgzhab
+	jChdRjq8cQK6yjzh/IQJDZ3Zr36UgX3SF7pw/Sum797/855ef99MlJmA27z19kEpZUC0DfxfLvQ
+	PywsvgpYKOgjUk+0FWQddkGfupjGktLAbxJzkEOBtrRdAUYCWIJaLHth7MKFLLR2Q6J7IHjFUHQ
+	3IEmXPb23QlZPNTwlQFm/nuFiTTZiYt4f7GwsDwrMVa5Up3wgUpLbw2ZPQ5MHEwWhD0t9KW297U
+	rjtMQMUpfc9AFMQPtL0bOZr7YV/OLPO7IhEx6iSBgjRaMLqc4kIu3GbEg25Ph0ZXyBrQFHIs7Hz
+	0rJ5oPnwCiATx2ChhjD/DV6OMPEeSmC87EGuDOeqAeQ3fgQ0IZs9vTxcoTeo+0OttlPBLrxSWGw
+	/O7jejjmzVt+e+G1wryeeH21NFCFNLOhhL+VQf+33+/2ZAu+vuK3Rx5yBdEKw0XstTX/3RzmRhP
+	DIUpFTsIjaDHvZ93s3njD+gY5HA++G66/08VGqwIOtwpciy5FkVuOGqcEBJNVD+8fAg8qNNgBZO
+	fGY0GiVYf8w68XXaqDXvFLk
+X-Received: by 2002:a05:7300:4718:b0:36d:5fbc:8c8d with SMTP id 5a478bee46e88-38760710baamr11040160eec.2.1796638772691;
+        Mon, 07 Dec 2026 02:19:32 -0800 (PST)
+Received: from cachyos-aura ([2409:40f3:1440:6287:3548:2f5:38c6:3cfb])
+        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-387521bb842sm39615587eec.15.2026.12.07.02.19.24
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Mon, 07 Dec 2026 02:19:32 -0800 (PST)
+From: Navon John Lukose <navonjohnlukose@gmail.com>
+To: ukw2d <kromerx@gmail.com>,
+	=?UTF-8?q?Tales=20A=2E=20Mendon=C3=A7a?= <talesam@gmail.com>
+Cc: Matthew Brost <matthew.brost@intel.com>,
+	=?UTF-8?q?Thomas=20Hellstr=C3=B6m?= <thomas.hellstrom@linux.intel.com>,
+	Rodrigo Vivi <rodrigo.vivi@intel.com>,
+	Daniele Ceraolo Spurio <daniele.ceraolospurio@intel.com>,
+	jani.nikula@intel.com,
+	julia.filipchuk@intel.com,
+	stuart.summers@intel.com,
+	intel-xe@lists.freedesktop.org,
+	dri-devel@lists.freedesktop.org,
+	regressions@lists.linux.dev,
+	stable@vger.kernel.org
+Subject: Re: [PATCH v6 3/3] drm/xe: Implement Wa_22016122933
+Date: Mon,  7 Dec 2026 15:49:20 +0530
+Message-ID: <20261207101920.1266774-1-navonjohnlukose@gmail.com>
+X-Mailer: git-send-email 2.56.1
+In-Reply-To: <CA+hdmUN2TB8N2aOyZ7fk-q58ON79+W=k6zFkOpg0mHWsM6DNKg@mail.gmail.com>
+References: <CA+hdmUN2TB8N2aOyZ7fk-q58ON79+W=k6zFkOpg0mHWsM6DNKg@mail.gmail.com>
 X-Mailing-List: regressions@lists.linux.dev
 List-Id: <regressions.lists.linux.dev>
 List-Post: <mailto:regressions@lists.linux.dev>
@@ -74,49 +110,25 @@ List-Unsubscribe: <mailto:regressions+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:regressions+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [REGRESSION] md/raid10: far-layout member left with stale data
- after bitmap re-add (6.11+, 6.12.y, 6.18.y)
-To: Eric Hagberg <ehagberg@janestreet.com>, linux-raid@vger.kernel.org,
- Song Liu <song@kernel.org>, Yu Kuai <yukuai@fygo.io>
-Cc: Li Nan <magiclinan@didiglobal.com>, Xiao Ni <xiao@kernel.org>,
- stable@vger.kernel.org, regressions@lists.linux.dev
-References: <20261130193139.1401044-1-ehagberg@janestreet.com>
-From: Thorsten Leemhuis <regressions@leemhuis.info>
-Content-Language: de-DE, en-US
-In-Reply-To: <20261130193139.1401044-1-ehagberg@janestreet.com>
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 7bit
-X-PPP-Message-ID: <179663613713.1582021.8847888696680562239@mxe9fb.netcup.net>
-X-Rspamd-Server: rspamd-worker-8404
-X-Rspamd-Queue-Id: 8DB215F9ED
-X-NC-CID: TGHoLj0LUZz9O1CwJx4ygHODVY2e8F+AduczRyNa0dlqqVIjk7c=
+Content-Transfer-Encoding: 8bit
 
-On 11/30/26 20:31, Eric Hagberg wrote:
->
-> On 6.12.y and 6.18.y, re-adding a member to a RAID10 array with the far
-> layout and an internal bitmap can complete "successfully" ([UU]) while
-> the re-added member still holds stale data for regions written while it
-> was absent. 6.1.y is not affected. This was seen on 2-disk
-> far=2 arrays (NVMe, internal bitmap, 64 MiB bitmap chunk) after a member
-> dropped out and came back; filesystems on the arrays were corrupted and
-> "check" reported non-zero mismatch_cnt.
+Hi Vlad,
 
-Thx for the report.
+That variant is already posted as a follow-up to d5b0bf3f37f1:
 
-> [...]
-> Questions:
-> 
-> 1. Does this analysis look right to you?
-> 2. What is the preferred fix for 6.12.y and 6.18.y: backporting
->    7435b73f05fb together with the patches it depends on, or a smaller
->    targeted fix?
-This is not my area or expertise, but as nobody afaics replied so far
-let me give it a shot FWIW:
+https://lore.kernel.org/all/20261003222145.67240-1-navonjohnlukose@gmail.com/
 
-Usually the stable team prefers to stay close to mainline, so they
-likely prefer "backporting 7435b73f05fb together with the patches it
-depends on". But note the "usually" and "likely": if that would mean
-huge changes then the other option will likely be preferred.
+It adds XE_BO_FLAG_FORCE_WC next to NEEDS_UC for the workaround buffers,
+so the CPU mapping is write-combined while the GGTT side stays uncached.
+On Tales's 7d51 it took resume from 2.43-2.97 s to 0.39-0.40 s, and he
+gave it his Reviewed-by and Tested-by. No maintainer has replied yet and
+Intel CI has not run on it.
 
-Ciao, Thorsten
+It applies to 7.3.y (I carry it on 7.3.5). If it brings your resume back
+to ~0.3 s, a Tested-by on that thread would help.
+
+#regzbot monitor: https://lore.kernel.org/all/20261003222145.67240-1-navonjohnlukose@gmail.com/
+#regzbot fix: drm/xe: Map Wa_22016122933 buffers WC on the CPU side
+
+Thanks,
+Navon
