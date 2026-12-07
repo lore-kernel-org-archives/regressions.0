@@ -1,103 +1,62 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.51
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=159.69.200.6
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796672879;
-	b=VwiuiTbaAHNcONGGEIEiDLneGRfYvSd4g+0Ndsz6f+vpreDrZqCk+U/XXB66Frg5nXjG
-	 MiyvN+xTbXXSZuvH/VqzXS2NYwEapcLS74sz08+He5Pkr/XfKkLFP2AlwCL1gTJHgYkjW
-	 4YPMVi22exOjYWCoTbGONH2/i1wLN4JauDX/eeVx8p4sVLAW+RATLLyw3kSx2e8Zsjl6j
-	 vss6n2k8ujcMDXcG53HCjurwR1OB5eSptm/WeIdlj937BhGvdOv/P4ExL8pxD3pm//hH0
-	 8TidMEFIdW5bHiawbC58MxL3vHlxbt18nyKmpUhiOxXfnIPxmjY4EKBDWxT9Ws5pZJA==
+	t=1796676210;
+	b=o+InCKD5AONza8arL0hgk5CU0o4RNljLxB1QfuNehVrypqh36vU7DxKaCo8qSc7uxT6A
+	 Cf4LH8A9koL39jA2VsYCtluLyFb5q0GBYbreqd9cSSlEbL+X82/qAERGWLa/PpX4ka6Vw
+	 Al9XA8XIHw7yphWCM55ckn4u6N8GpDQoRl9+E0A2cnAO8DkCSzx6I2a+7A9RUaRpyr5IQ
+	 aW1CqdKE7wvNuVI8uEu6Vym8n7kPhp6xpnPMjGnqvD6Gu4aFUaGYfel6qZG143X6O1Y5/
+	 dA+xBr0sLeC+Q2a8pS/ko6yr0I3YDfTkvjUYk8yE7ZrNc57PZG45jWJoXMplV+aw29w==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796672879;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 Date:From:To:Cc:Subject:Message-ID:Mail-Followup-To:References:
-	 MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=R9Z2oSu+unHcEOWECKqMlbu2VHivhX7vHUXo5v14S1Y=;
-	b=Rs9KJlyuA4fvDkhVCJRhxwNAvdOyPxuZzjS3AzmVXkSGYO+PbuvnKrIQGLakOhHfDhV9
-	 P6qMv/3nXssru9pdHmkjHd0PbMCF5DH8KS8fN/YlHZ+5LXjSDt70fKqVA62a/JVfdaF+J
-	 P5Bp1l+PlkkQIENkY7ryBffKM/urE8IrunqTxUltvXMiKnU1vo+MYUlBvlQB9cuhfZ2vo
-	 yK1izfHXPoD29HWdEuBU//wCMQYtjsvyZtPhCcogUijDyeJNyzHIAEMLG5P1TUaL6HGQk
-	 lBM2jYeScNjTePpz9mvo9/vNgiNztNJ0NA7qlclB1Vt/Kz5Vtlat9JPD/zgDZu9k0pQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796676210;
+	h=DMARC-Filter:DKIM-Signature:Received:From:To:Cc:Subject:Date:
+	 Message-ID:X-Mailer:MIME-Version:Content-Type:
+	 Content-Transfer-Encoding;
+	bh=NMKNM2EhLdsTVtS6/rp4bGtDa3n8bQIMpE2cHnpKLRs=;
+	b=YCzWQGHwUoVfCUG6Kn357XiRnmqoE6yi1iiWCwEMobAY8CHAr2Po/+OVM4jG02jfDGbl
+	 h9qicDeN0lzm1pFpRNN9AUdIEmuzR/AUacij8DTZqtTFJNmMmTtdB3JRcdsVQuZ0c6GQD
+	 YP1EDiiLJZyFCXOjSz6GdiyZm/XLuToNYuLBz0fYgboq9j8Hw9zH7XlJMfk8BoFF9Wr5p
+	 Y0fRHkcXw1Bz6Qegl2gK/OHbnQ9mq36YSYrFbtqMKNs7DWIBDo/3OcnaOh7HjuxvtzLBH
+	 wbY6V1hWYHC0m0KuqEioawY398XRN7EyMuPzxhwrcXblIcUQHUks++CHJJv4lwi+x3A==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=gEr0NM9Y;
-	arc=none smtp.remote-ip=209.85.221.51
-Received: from mail-wr1-f51.google.com (mail-wr1-f51.google.com [209.85.221.51])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dmarc=pass header.from=kernkonzept.com;
+	spf=pass smtp.mailfrom=kernkonzept.com;
+	dkim=pass header.d=kernkonzept.com header.i=@kernkonzept.com header.a=rsa-sha256 header.s=mx1 header.b=UkBvHqkZ;
+	arc=none smtp.remote-ip=159.69.200.6
+Received: from mx.kernkonzept.com (kk1.kernkonzept.com [159.69.200.6])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange ECDHE (prime256v1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 08A97606A31C
-	for <regressions@lists.linux.dev>; Mon,  7 Dec 2026 19:47:58 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 08A97606A31C
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 36F71606A685;
+	Mon,  7 Dec 2026 20:43:26 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 36F71606A685
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=kernkonzept.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=kernkonzept.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=gEr0NM9Y
-Received: by mail-wr1-f51.google.com with SMTP id ffacd0b85a97d-48e3b22e971so1829394f8f.0
-        for <regressions@lists.linux.dev>; Mon, 07 Dec 2026 11:47:58 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796672877; x=1797277677; darn=lists.linux.dev;
-        h=in-reply-to:content-disposition:content-type:mime-version
-         :references:mail-followup-to:message-id:subject:cc:to:from:date:from
-         :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=R9Z2oSu+unHcEOWECKqMlbu2VHivhX7vHUXo5v14S1Y=;
-        b=gEr0NM9YdhJytQjZraD0WvsOOhSK5oBS5Hd5jDV1S3VbfpGa8YHGkMAVVQbnxBDkOL
-         gucuTWJY6f9SQUEkDWMNHMHak9RbDBUFIQaZTWkVe7m9shvsn1sD2pJo6+fee6i6cKyq
-         B1DO8WQyH1eIdLYi52bzXGISBNHCeSx0ltrRgsKoiXrnBFJS+jbuSKhTrzU0NvOHrBOs
-         fD8vZJ5Y2O4HND3hqigkQwJTnhRhKvGDNCi9rjpdkktmVZDdlyigeXSVXpbFJzRlko6a
-         U+lxEMNe76+VyM5SBlctNMrbnoJyRm9j6DXYqg+iJhn8SW7w529btEd3jxrQWBT9OTD5
-         YOpQ==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796672877; x=1797277677;
-        h=in-reply-to:content-disposition:content-type:mime-version
-         :references:mail-followup-to:message-id:subject:cc:to:from:date
-         :x-gm-gg:x-gm-message-state:from:to:cc:subject:date:message-id
-         :reply-to:content-type;
-        bh=R9Z2oSu+unHcEOWECKqMlbu2VHivhX7vHUXo5v14S1Y=;
-        b=WXdYsLeK2pcWsYPhp2R6N6q3sh6lrIieCfpoC+hyGYcdY1sdfATm4yDsDB7U6+r+qw
-         p4QhlzL7jrhgmZuhUGlgJpTA1UPRWyliE90woUlKMi2im5V5YaclBZutpoE/X8ulbUCU
-         4ehe9131ycsi+6xir7DS+t8AXFXBOK41ofUaYLNgApkwZop0xbQ5+B8+Mn6po+GCnOa8
-         JTS+QbIq8nU9lkeg7CecBZ12mUloxZgVAjusZJ4/j0Z9+NULSxcihFSW6/ZpB2MyLVDf
-         G69UdX2f7VUAsKivqUP1m2+86dWxIbbqIxCYSY5LGfRqUlnMZCypkRsmcvjFoNwQoR1Y
-         91Pw==
-X-Forwarded-Encrypted: i=1; AL+hErFpSgwMXjtjQKN4l02h3FJah+Inwu3aHJMaAy/NDTgMs1HHx8KWWrv7ngxn73F1YsfWNd1j7eznWHQbIA==@lists.linux.dev
-X-Gm-Message-State: AB4q+uE6yLQDv/N9GDgLWF5LAjJF+ScSAA/ImfxGCA7IV6sCKv6NqTUB
-	/ArNqdz7Yvs8Llc4eoAxEZlKrRo28zlJB/SVvUr9KLY0fBrHvRcMoN6n
-X-Gm-Gg: AZFdTZcpSFmOe6U9sM6uIfRmDyAuDaoRmo+XADwVKxMgAKwPpqJuSbkhfCy6vxwrVJJ
-	Vo/gKu9NkkrB0ZE3edAlQzQkBNxat0rLlXwcHPpz++r9mN0qxEuAxx5L4Q1jrux18715KfpBSQc
-	CsF74PrF3f8uLBqjuk87s2kYmkTBtCG2Akq5FUyffMqWDZ1kLfFOJUSLb2TfRoK37HAd/+4afVU
-	09zDVEE5LLbh6xwdnqX3IMqFp5GztTA4X8apzTNA4WkHyIfAJnTk9EZ8Ig4tKTtZi4VDk9XE7+p
-	vqUmF4D3jxfE1h9+1qShzTUN7q5yWUgQxXuIgd14Dh5vAb3RGz/Vd29jcuk3eo+/E5KGFgC58fX
-	/B6EtRUBlEBE6+1I/AVR4oFCO3ayEnAHBzv76A0J/GyWRTFmptp1+Bny8XCsG+4XOvbbhCExc1I
-	Ao5CZX3MsKFZC/z6jd5uJFwIcTKr29ippklsiw1jhZPH9sZaO/o0hS56CXWM/Mf7Mz5cghgm1k3
-	GdZ4/lzZy5A+NAut1IfHOuIM7bSVMZpVQWHIOPhl/IkdUw/oFif2VapuvzobvhwEZfAHsi+hsAw
-	9ZfpEAxbCDa+marv//lNc/iqJ0U/7Ingk3rWDNmcbUUS+ZCB+RM=
-X-Received: by 2002:a05:6000:2310:b0:4a9:4dfa:c150 with SMTP id ffacd0b85a97d-4d1ea1d5f3amr24336337f8f.33.1796672877199;
-        Mon, 07 Dec 2026 11:47:57 -0800 (PST)
-Received: from localhost ([94.53.77.213])
-        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4d1724ad3a5sm32968116f8f.9.2026.12.07.11.47.56
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Mon, 07 Dec 2026 11:47:56 -0800 (PST)
-Date: Mon, 7 Dec 2026 21:53:18 +0200
-From: Catalin Iacob <iacobcatalin@gmail.com>
-To: Ping-Ke Shih <pkshih@realtek.com>
-Cc: "Berg, Benjamin" <benjamin.berg@intel.com>, 
-	"linux-wireless@vger.kernel.org" <linux-wireless@vger.kernel.org>, "johannes@sipsolutions.net" <johannes@sipsolutions.net>, 
-	"regressions@lists.linux.dev" <regressions@lists.linux.dev>
-Subject: Re: [PATCH REGRESSION] wifi: mac80211: also accept RX frames
- reported on channel center frequency
-Message-ID: <axcLSo-CXfALstC1@toolbx>
-Mail-Followup-To: Ping-Ke Shih <pkshih@realtek.com>, 
-	"Berg, Benjamin" <benjamin.berg@intel.com>, 
-	"linux-wireless@vger.kernel.org" <linux-wireless@vger.kernel.org>, "johannes@sipsolutions.net" <johannes@sipsolutions.net>, 
-	"regressions@lists.linux.dev" <regressions@lists.linux.dev>
-References: <20261203-wifi-breakage-7-4-rc1-v1-1-c11ca35ceb89@gmail.com>
- <20fe63dbc68274d02d05c229989f0aa6a2c72b34.camel@intel.com>
- <axHSkgKqLqbhSANJ@toolbx>
- <3c4332c6cffd404e8547f0b7153a2b93@realtek.com>
- <e618dce9c12c58ed3540cf22ec6b921f24d93557.camel@intel.com>
- <56cea3c7ecbf443893b4ba40d0afd6c9@realtek.com>
+	dkim=pass (2048-bit key, unprotected) header.d=kernkonzept.com header.i=@kernkonzept.com header.a=rsa-sha256 header.s=mx1 header.b=UkBvHqkZ
+DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
+	d=kernkonzept.com; s=mx1; h=Content-Transfer-Encoding:Content-Type:
+	MIME-Version:Message-ID:Date:Subject:Cc:To:From:References:In-Reply-To:
+	Reply-To:Content-ID:Content-Description;
+	bh=NMKNM2EhLdsTVtS6/rp4bGtDa3n8bQIMpE2cHnpKLRs=; b=UkBvHqkZX8IakqNanIMI17QTWa
+	was83tk0vIZUR03iMy8flXH/qIW87dWS0zj9HxLaTG7LJUx8CW2uCtyvUTfcfn99AwJZakH/1hWRB
+	EqMmC7pRV1rMg7sGM+eaW4zruuvjDQKy8p9g4QIbk2wWZvOw0w8VR/esVQYzubgcA08vbb2zR7xpq
+	bdez+eMqze0r/96REWSgmdd+o6tde9dpcAOGQtE2QcSSCwPl7OJMAObeaZoX3jhFKbDqf5Pxe78d4
+	P+r72ExbjQLWS3/w+6FZ7YvDjrsoKO8F0Fwil84OWIyLNuyOvhHIwl8mJU44P2t6uv84JEDFWAYWV
+	rO2WDBxQ==;
+Received: from pd9fe9894.dip0.t-ipconnect.de ([217.254.152.148] helo=iris.dd1.int.kernkonzept.com)
+	by mx.kernkonzept.com with esmtpsa (TLS1.3:ECDHE_X25519__RSA_PSS_RSAE_SHA256__AES_256_GCM:256) (Exim 4.98.2)
+	id 1xafYM-00000003CPT-2t6v;
+	Mon, 07 Dec 2026 21:43:18 +0100
+From: =?UTF-8?q?Christian=20P=C3=B6tzsch?= <christian.poetzsch@kernkonzept.com>
+To: "Rafael J. Wysocki" <rafael@kernel.org>
+Cc: linux-acpi@vger.kernel.org,
+	linux-usb@vger.kernel.org,
+	regressions@lists.linux.dev,
+	stable@vger.kernel.org
+Subject: [REGRESSION] 6.12.119+: USB-A ports on ThinkPad T480 lose power, EC.PUBS power resource left off
+Date: Mon,  7 Dec 2026 21:40:20 +0100
+Message-ID: <20261207204041.9687-1-christian.poetzsch@kernkonzept.com>
+X-Mailer: git-send-email 2.47.3
 X-Mailing-List: regressions@lists.linux.dev
 List-Id: <regressions.lists.linux.dev>
 List-Post: <mailto:regressions@lists.linux.dev>
@@ -107,42 +66,77 @@ List-Unsubscribe: <mailto:regressions+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:regressions+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <56cea3c7ecbf443893b4ba40d0afd6c9@realtek.com>
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 8bit
 
-On Mon, Dec 07, 2026 at 07:17:31AM +0000, Ping-Ke Shih wrote:
-> Berg, Benjamin <benjamin.berg@intel.com> wrote:
-> > One would be to just not report the information for data frames. The
-> > link_sta will be set and mac80211 just double checks that the
-> > information is consistent.
-> > 
-> > The other could be to simply rewrite it in the driver. That should be
-> > pretty easy to do, at least if we know that the frame was not received
-> > during some off-channel operation.
-> 
-> Thanks for the hints, which I sent following a patch [1]. 
-> 
-> The rtw89 should report frequency of primary channel for all chips,
-> and we are preparing new firmware to eliminate the gap. 
-> 
-> Catalin, could you give it a test?
-> 
-> [1] https://lore.kernel.org/linux-wireless/20261207071006.45778-1-pkshih@realtek.com/T/#u
+Hi,
 
-Tested it on top of the same wireless tree commit as my patches were
-against, with my patches not included of course. It works.
+since 6.12.119 the USB-A ports of my ThinkPad T480 (20L50000GE, BIOS
+1.56, EC 1.22) lose their 5V supply. 6.12.118 works, 6.12.121 (latest
+6.12.y) is still broken. Kernels are the Debian trixie builds
+6.12.118+deb13-amd64 and 6.12.121+deb13-amd64. Mainline not tested yet.
 
-Thanks all for the quick turnaround time. Sorry for reporting it late in
-the cycle.
+Symptoms on 6.12.121:
+- As soon as a USB-C power source (the Lenovo charger or a dock) is
+  connected, both USB-A ports on the PCH xHCI (8086:9d2f, 00:14.0) stop
+  working: devices do not enumerate and a phone does not charge.
+- The kernel logs nothing at all, no connect, no error.
+- The ports stay dead after the charger is removed, until a full
+  power-off.
+- In the BIOS setup screen both ports supply power.
 
-> > 
-> > That said, one could relax the check.
-> 
-> Not sure if other drivers have similar problems... 
+The xHCI's ACPI companion uses PUBS for D0-D2 and wake (DSDT excerpt,
+PUBS is the only power resource it references):
 
-For the maintainers, would be nice to get one of the patches in before
-7.4 final. I guess the localized driver change makes more sense, maybe
-paired with something in the log when the mac80211 check kicks in to
-help with future reports if similar issues exist in other drivers.
+    Name (_PR0, Package (0x01) { \_SB.PCI0.LPCB.EC.PUBS })
+    Name (_PR1, Package (0x01) { \_SB.PCI0.LPCB.EC.PUBS })
+    Name (_PR2, Package (0x01) { \_SB.PCI0.LPCB.EC.PUBS })
+    Name (_PRW, Package (0x03) { 0x6D, 0x03, \_SB.PCI0.LPCB.EC.PUBS })
 
+    PowerResource (PUBS, 0x03, 0x0000)
+    {
+        Method (_STA, 0, NotSerialized)
+        {
+            If (\H8DR) { Local0 = HUBS }
+            Else { Local0 = (\RBEC (0x3B) & 0x10) }
+            ...
+
+sysfs on 6.12.118:
+
+    \_SB_.PCI0.LPCB.EC__.PUBS in_use=1
+    \_SB_.PCI0.XHC_ state=D0 real=D0
+
+sysfs on 6.12.121 (on battery and with the charger connected, also
+after writing "on" to /sys/bus/pci/devices/0000:00:14.0/power/control):
+
+    \_SB_.PCI0.LPCB.EC__.PUBS in_use=0
+    \_SB_.PCI0.XHC_ state=D3hot real=D3hot
+
+Evaluating \_SB.PCI0.LPCB.EC.PUBS._ON with acpi_call on 6.12.121
+brings both ports back immediately, also with the charger or the dock
+connected.
+
+Reverting these two commits on top of 6.12.121 restores the 6.12.118
+state:
+
+  5b9a6f177d60 ACPI: PM: Avoid initializing power management for
+               absent devices
+               (upstream b91ad39f29ce, 6.12.121, fixes the one below)
+  4c20b872f666 ACPI: scan: Stop calling acpi_bus_init_power() early
+               (upstream 2f4ddf2bd1ba, 6.12.119)
+
+    \_SB_.PCI0.LPCB.EC__.PUBS in_use=1
+    \_SB_.PCI0.XHC_ state=D0 real=D0
+
+and both USB-A ports keep working with the dock connected.
+
+Before 2f4ddf2bd1ba, the extra reference described in its commit
+message seems to have kept PUBS on permanently on this machine. Now
+the xHCI companion is in D3hot, PUBS has no user, it is turned off,
+and the EC cuts the port power once external power is connected.
+
+Thx
+C. Pötzsch
+
+#regzbot introduced: 2f4ddf2bd1ba
+#regzbot title: ACPI: ThinkPad T480 USB-A ports lose power, EC.PUBS power resource left off
