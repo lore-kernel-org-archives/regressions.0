@@ -1,75 +1,73 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=188.68.63.102
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=90.155.92.199
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796646205;
-	b=kEO41x7TUAfbKRnySvqyqpO5Om8CrfqXKXjeBgwjk9u8UydY7N+qNTr+CAa0BANiFBkr
-	 27oAOK+AHOG8s6m42LN2X7U1nLbG4/TCjLeMxsHwGW8dIx3bi3APyO4GCU6D4fobZemtf
-	 McqE8kKkxensyIjQY3BTkBhYn9nygxSuliHC0CXqt6ISFejrjEHg7ZeCIb/REeMHQY2th
-	 OuU3yGrtrw9kZH6U7g8HUQsqqZCRde7JB4A+XcP2zY4fE5RRFqBE8vuhV/Jxl7YWpVJSk
-	 9K7BUqk0j+75myEWmUpQIK3c2v9D67CZNVto2IuwLxHhpSlRMV/lwfCKPuBjmz6SZpA==
+	t=1796654837;
+	b=Qa1ICKNKIxXgBplx0e6NVQs2v9Ntg+4l2vzIaNwF8fK47d9iHsGjC2GkclR5sTjiF1/m
+	 NFUZEtdDcydEyiWjoaAkQI6v1Q8wG0RVzj/IIWEdHHkn4rkU5cZEWw9+Lvir968v96m/M
+	 77olIsQZ4uUZzqXhQ7a4nFJIIc1cBswOfI+uWvcAM2RAlGFo8Z63Z2sX9DHtefMNemHpw
+	 2Ec0BIvAN8TSLyKhU2QLdHS9Gi/bocKLrb65PwozXhTQi3LVmiMeFIXNUJoFGM1ftKsMD
+	 EW1RMSCTdS1PpYDpqic5UIE+BYaN/iwaC2cSKoYH0iGGQ443lnld8NLtIZQEXrM51HA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796646205;
-	h=DMARC-Filter:Received:DKIM-Signature:Received:X-Virus-Scanned:
-	 X-Spam-Flag:X-Spam-Score:X-Spam-Level:X-Spam-Status:Received:Received:
-	 Received-SPF:Message-ID:Date:MIME-Version:User-Agent:Subject:To:Cc:
-	 References:From:Content-Language:In-Reply-To:Content-Type:
-	 Content-Transfer-Encoding:X-PPP-Message-ID:X-Rspamd-Server:
-	 X-Rspamd-Queue-Id:X-NC-CID;
-	bh=b1DfDj4By8J4wVBcVPv2KEppk7F4ehv2RMeyNrET28w=;
-	b=Wyvd2rWk8r9MaKdLf70V8OZiXND3dT9/++Eqi5V3/R0mdp+EPOpIpPPr7E5F+VZvZM3K
-	 Dj4xjK2458oz9moQKeG4wQVWzxj23+nw/CqPJkD3y5zN8DNV7SCu+ZJLzoj77rnzlyvTB
-	 FaFPWsWtQ/jwe25l6K7kh278Us5/G+Ir8j6zS+/hKyomOTMkolzBiyTRCUgD1bVGsbh0a
-	 ZMJ7C9wxC7PirlXai2f2rRuA/pboi9ap3OG6UN+VUyia/xscUz25p9Dw7oPWkWmU6lFXs
-	 oas+YKOjiyy+ybWQ2+Wd6aYmIRExjMGUimx6SMpcKlUN5qTBSg4lgAGkd1rwzwcTTuw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796654837;
+	h=DMARC-Filter:DKIM-Signature:Received:Received:Date:From:To:Cc:
+	 Subject:Message-ID:References:MIME-Version:Content-Type:
+	 Content-Disposition:In-Reply-To;
+	bh=l7Tafd5BjZsfIHGHk/qqSgDWDs7iBxCPfUlEetdDZbE=;
+	b=JFfSbLsXHrOasF0srORLqixpAF5bHFOEJzNgWaodyTZB2+lbGU1yymCOpD5vN/eRLBzE
+	 vtb8Gxw1PVqe696RKUv0bRStGZaq6ahWIb9Fgm3LUBvuGad/eSWFik3sM9Y/+2MVy4HEq
+	 QXEd6k+Ro8zfeGnAKIsq65DyO+iBxT9YmHCggpQSdL9JNq3GLERCnfHskUe61sDYRdgEe
+	 zS5ThLKoZjolq0zvLiuNdLCdkSCAvVyqLOFOib0WDq2UZKQ7yKoFR0ot6E3iac0BTlJmd
+	 UNA+5T+OKnw7r2VUmq3lkOpXM42w3JLQ14uup9RNAQBJY/aekxlhe/JCrqbqpIyejPw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=leemhuis.info;
-	spf=pass smtp.mailfrom=leemhuis.info;
-	dkim=pass header.d=leemhuis.info header.i=@leemhuis.info header.a=rsa-sha256 header.s=key2 header.b=LVXUUOgR;
-	arc=none smtp.remote-ip=188.68.63.102
-Received: from relay.yourmailgateway.de (relay.yourmailgateway.de [188.68.63.102])
+	dmarc=pass header.from=infradead.org;
+	spf=pass smtp.mailfrom=infradead.org;
+	dkim=pass header.d=infradead.org header.i=@infradead.org header.a=rsa-sha256 header.s=desiato.20200630 header.b=CpIsRffX;
+	arc=none smtp.remote-ip=90.155.92.199
+Received: from desiato.infradead.org (desiato.infradead.org [90.155.92.199])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 89227606A31D
-	for <regressions@lists.linux.dev>; Mon,  7 Dec 2026 12:23:23 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 89227606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=leemhuis.info
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=leemhuis.info
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A7166606A337;
+	Mon,  7 Dec 2026 14:47:16 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A7166606A337
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=infradead.org
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=infradead.org
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=leemhuis.info header.i=@leemhuis.info header.a=rsa-sha256 header.s=key2 header.b=LVXUUOgR
-Received: from mors-relay-2502.netcup.net (localhost [127.0.0.1])
-	by mors-relay-2502.netcup.net (Postfix) with ESMTPS id 4jjh7w0Lhxz6JKf;
-	Mon,  7 Dec 2026 13:22:52 +0100 (CET)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=leemhuis.info;
-	s=key2; t=1796646172;
-	bh=AUy5nohrUUYZ0HxLbGD6YC/baUDj7HxX+jkZ7j1rmcI=;
-	h=Date:Subject:To:Cc:References:From:In-Reply-To:From;
-	b=LVXUUOgRQvwRuJE0kRaEO+waERgROKBA2gf5HmJQintkHoBoQLus6tF5/NynJX9/L
-	 w/uC468EJctDg3XIF6eAHDE5LPb/xo/EbZWSms9/aHqtQCAKWNNa4joslVQyayUYky
-	 09CiyHvqDffDnAQ3Qskb6wqJaW+cPI/x4jwfnmC/liUJEhhNqjnYhKi3FTmRyJqr3i
-	 kbTukMhcfEd+AnUm64xg4CbYmq4vA6Hrm+8P5Ifj/xhBfQvpnd1samBRmPAc78H5L8
-	 QD3bDfwvJGLdv/3My22roIMleg6QXOEaNrjZfI+Xgnjjmxt+fFvT8MtgAPiwygNmdy
-	 dlUwx6TncjbDQ==
-Received: from policy01-mors.netcup.net (unknown [46.38.225.35])
-	by mors-relay-2502.netcup.net (Postfix) with ESMTPS id 4jjh7v6Yy2z4ydb;
-	Mon,  7 Dec 2026 13:22:51 +0100 (CET)
-X-Virus-Scanned: Debian amavisd-new at policy01-mors.netcup.net
-X-Spam-Flag: NO
-X-Spam-Score: -2.898
-X-Spam-Level: 
-Received: from mxe9fb.netcup.net (unknown [10.243.12.53])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange ECDHE (P-256) server-signature RSA-PSS (2048 bits) server-digest SHA256)
-	(No client certificate requested)
-	by policy01-mors.netcup.net (Postfix) with ESMTPS id 4jjh7v1fbqz8tZM;
-	Mon,  7 Dec 2026 13:22:51 +0100 (CET)
-Received: from [IPV6:2a02:8108:8984:1d00:a0cf:1912:4be:477f] (unknown [IPv6:2a02:8108:8984:1d00:a0cf:1912:4be:477f])
-	by mxe9fb.netcup.net (Postfix) with ESMTPSA id 6CB645FC45;
-	Mon,  7 Dec 2026 13:22:25 +0100 (CET)
-Authentication-Results: mxe9fb;
-        spf=pass (sender IP is 2a02:8108:8984:1d00:a0cf:1912:4be:477f) smtp.mailfrom=regressions@leemhuis.info smtp.helo=[IPV6:2a02:8108:8984:1d00:a0cf:1912:4be:477f]
-Received-SPF: pass (mxe9fb: connection is authenticated)
-Message-ID: <ec10832f-c21d-4e57-a848-af2a625097ac@leemhuis.info>
-Date: Mon, 7 Dec 2026 13:22:24 +0100
+	dkim=pass (2048-bit key) header.d=infradead.org header.i=@infradead.org header.a=rsa-sha256 header.s=desiato.20200630 header.b=CpIsRffX
+DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
+	d=infradead.org; s=desiato.20200630; h=In-Reply-To:Content-Type:MIME-Version:
+	References:Message-ID:Subject:Cc:To:From:Date:Sender:Reply-To:
+	Content-Transfer-Encoding:Content-ID:Content-Description;
+	bh=l7Tafd5BjZsfIHGHk/qqSgDWDs7iBxCPfUlEetdDZbE=; b=CpIsRffXAubzVaenDlXYucHqNb
+	g2CeIFpLn+xVNV+uwreLzAqBBZmfGi4/NbQCAg3arFaCpm9USMQcy0ynMp4jSBrX8dRuqJajZxhQY
+	Wn0jzeBp1Ki7xqBgVoJVpF/n3Y9GnCoY6dyWNUDVkrH0UfYfII7TMMRVQxOQ1c2m66m3nY3iFezS0
+	gqbp6/e6XOwDen1UvNH85JCHhcs2O70xSR8tWV216vX5b3yo5bQnUr5GpLTG9LBT+J61HOAXOW1D8
+	/IYhuxQa6V2AUgjTpQAWAHwEOZoqxmMy+iWoocMV54bq2r4zEJF+bKlZeodiNN1Z0TiJeyXl7E48x
+	VEFksRbw==;
+Received: from 77-249-17-252.cable.dynamic.v4.ziggo.nl ([77.249.17.252] helo=noisy.programming.kicks-ass.net)
+	by desiato.infradead.org with esmtpsa (Exim 4.100.1 #2 (Red Hat Linux))
+	id 1xaZzd-0000000GVGR-4Aut;
+	Mon, 07 Dec 2026 14:47:09 +0000
+Received: by noisy.programming.kicks-ass.net (Postfix, from userid 1000)
+	id 4207D3001E4; Mon, 07 Dec 2026 15:47:04 +0100 (CET)
+Date: Mon, 7 Dec 2026 15:47:04 +0100
+From: Peter Zijlstra <peterz@infradead.org>
+To: Thorsten Leemhuis <regressions@leemhuis.info>
+Cc: K Prateek Nayak <kprateek.nayak@amd.com>,
+	Mihail Mihov <mihovmihailp@gmail.com>, mingo@kernel.org,
+	longman@redhat.com, chenridong@huaweicloud.com,
+	juri.lelli@redhat.com, vincent.guittot@linaro.org,
+	dietmar.eggemann@arm.com, rostedt@goodmis.org, bsegall@google.com,
+	mgorman@suse.de, vschneid@redhat.com, tj@kernel.org,
+	hannes@cmpxchg.org, mkoutny@suse.com, cgroups@vger.kernel.org,
+	linux-kernel@vger.kernel.org, jstultz@google.com,
+	qyousef@layalina.io, regressions@lists.linux.dev
+Subject: Re: [REGRESSION] core scheduling latency with idle load
+Message-ID: <20261207144704.GR2668564@noisy.programming.kicks-ass.net>
+References: <20260605105513.354837583@infradead.org>
+ <20260605124052.227463677@infradead.org>
+ <avt_mdiPQ5gwAisa@lima-fedora>
+ <add0d6ee-c28d-4274-b8d1-58638abac47a@amd.com>
+ <741c53b8-b0bf-4d5f-9cbf-3a94fd5b6abe@leemhuis.info>
 X-Mailing-List: regressions@lists.linux.dev
 List-Id: <regressions.lists.linux.dev>
 List-Post: <mailto:regressions@lists.linux.dev>
@@ -79,107 +77,39 @@ List-Unsubscribe: <mailto:regressions+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:regressions+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH] media: em28xx: fix list corruption on disconnect of
- dual-TS devices
-To: Leontii Maksimov <leontii.maksimov@tuta.com>,
- Mauro Carvalho Chehab <mchehab@kernel.org>
-Cc: linux-media@vger.kernel.org, stable@vger.kernel.org,
- Linux kernel regressions list <regressions@lists.linux.dev>
-References: <20261207-em28xx-fix-v1-1-aa6c332ed31d@tuta.com>
-From: Thorsten Leemhuis <regressions@leemhuis.info>
-Content-Language: de-DE, en-US
-In-Reply-To: <20261207-em28xx-fix-v1-1-aa6c332ed31d@tuta.com>
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 7bit
-X-PPP-Message-ID: <179664614577.1917997.7170254930684258761@mxe9fb.netcup.net>
-X-Rspamd-Server: rspamd-worker-8404
-X-Rspamd-Queue-Id: 6CB645FC45
-X-NC-CID: ipGFc625h+zBoI3++Uwq7RGjOOSDdD1dbcXNKgA4GulQ3Ol5gGs=
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <741c53b8-b0bf-4d5f-9cbf-3a94fd5b6abe@leemhuis.info>
 
-On 12/7/26 03:21, Leontii Maksimov wrote:
-> em28xx_close_extension() unconditionally removes dev->dev_next->devlist
-> from em28xx_devlist, but the secondary device of a dual-TS board is not
-> on that list. em28xx_init_extension() links only the primary device,
-> and since commit 95f76f51937f ("media: em28xx: defer audio-only
-> extension registration") no other path links the secondary either.
+On Mon, Dec 07, 2026 at 01:14:21PM +0100, Thorsten Leemhuis wrote:
+> On 11/17/26 11:22, K Prateek Nayak wrote:
+> > On 11/17/2026 3:52 AM, Mihail Mihov wrote:
+> >> On Fri, Jun 05, 2026 at 02:40:20PM +0200, Peter Zijlstra wrote:
+> >>> @@ -14893,30 +14803,8 @@ bool cfs_prio_less(const struct task_str
+> >> [...]
+> >>> -     se_fi_update(sea, rq->core->core_forceidle_seq, in_fi);
+> >>> -     se_fi_update(seb, rq->core->core_forceidle_seq, in_fi);
+> >>
+> >> In case it helps: adding these two calls back on v7.3.4 brought the
+> >> cookie p99 back to 55 us.
+> > 
+> > I can confirm I see skipped cfs_rq->zero_vruntime_fi updates for root from
+> > cfs_prio_less() which would have previously bumped up the zero_vruntime_fi
+> > at common ancestor.
+> > 
+> >> I don't know whether that is the right thing
+> >> to do, only that it changes this result.
+> > 
+> > It might be since cfs_prio_less() would have compared the zero_vruntime_fi
+> > at common ancestor but now, everything is driven at root cfs_rq.
+> > 
+> > That said, perhaps se_fi_update() could itself be optimized now with
+> > flattened pick. Could you try below changes a try:
+> > 
+> >   (Prepared on top of v7.4-rc3; Lightly tested)
+> 
+> Prateek, Mihail: was this ever applied or solved in a different way? I
+> nopticed that there were changes that address bugs in the culprit for
+> this regression, but from a quick look they look different. Ciao, Thorsten
 
-Isn't this fixing the same bug that b0bb9a4fe0d3fc ("media: em28xx: fix
-NULL pointer dereference on disconnect of dual-TS devices")
-[next-20261112] already fixed?
-
-And BTW:
-
-@Mauro: looks like it would be good to mainline b0bb9a4fe0d3fc rather
-sooner than later, even is this fixing something else: there were quite
-a few reports about the problem that commit fixed, so I assume it should
-go into 7.4, unless Linus stance expressed here changed:
-https://lore.kernel.org/all/CAHk-=wis_qQy4oDNynNKi5b7Qhosmxtoj1jxo5wmB6SRUwQUBQ@mail.gmail.com/
-
-Ciao, Thorsten
-
-> The secondary is created by em28xx_duplicate_dev() with kmemdup() of
-> the primary, at a time when the primary is not linked yet, so its
-> devlist node is all zeroes. Disconnecting any dual-TS device therefore
-> calls list_del() on a node whose next and prev pointers are NULL.
-> 
-> With CONFIG_DEBUG_LIST=y this is caught and the kernel hits a BUG:
-> 
->   em28xx 1-1:0.13: Identified as Hauppauge WinTV-dualHD DVB (card=99)
->   ...
->   em28xx 1-1:0.13: Disconnecting em28xx #1
->   em28xx 1-1:0.13: Disconnecting em28xx
->   list_del corruption, ff1100003fbf8250->next is NULL
->   kernel BUG at lib/list_debug.c:52!
->   RIP: 0010:__list_del_entry_valid_or_report+0xf2/0x200
->   Call Trace:
->    em28xx_close_extension+0x147/0x460
->    em28xx_usb_disconnect+0x1a0/0x5b0
-> 
-> Without CONFIG_DEBUG_LIST the same disconnect ends in a general
-> protection fault in em28xx_close_extension().
-> 
-> Initialize the secondary's devlist node in em28xx_duplicate_dev(), so
-> that it is a valid empty list entry instead of a copy of the primary's
-> node. Removing it in em28xx_close_extension() is then harmless when the
-> secondary was never linked, and still unlinks it in trees where the
-> audio-only path links the secondary, which is the case the offending
-> commit addressed.
-> 
-> Found with syzkaller USB fuzzing, using an AI-assisted loop to triage
-> the fuzzer reports. The crash was then reproduced and analysed by hand.
-> 
-> Fixes: 826915b6b65e ("media: em28xx: fix use-after-free of dev_next->devlist on disconnect")
-> Cc: stable@vger.kernel.org
-> Signed-off-by: Leontii Maksimov <leontii.maksimov@tuta.com>
-> ---
->  drivers/media/usb/em28xx/em28xx-cards.c | 7 +++++++
->  1 file changed, 7 insertions(+)
-> 
-> diff --git a/drivers/media/usb/em28xx/em28xx-cards.c b/drivers/media/usb/em28xx/em28xx-cards.c
-> index 1d4f30cba8..c40cf3efe8 100644
-> --- a/drivers/media/usb/em28xx/em28xx-cards.c
-> +++ b/drivers/media/usb/em28xx/em28xx-cards.c
-> @@ -4024,6 +4024,13 @@ static int em28xx_duplicate_dev(struct em28xx *dev)
->  	sec_dev->devno = nr;
->  	snprintf(sec_dev->name, 28, "em28xx #%d", nr);
->  	sec_dev->dev_next = NULL;
-> +	/*
-> +	 * kmemdup() copied the primary's list node, which is not linked yet.
-> +	 * The secondary is reached through dev->dev_next and is not added to
-> +	 * em28xx_devlist, so give it a valid empty node that
-> +	 * em28xx_close_extension() can safely unlink.
-> +	 */
-> +	INIT_LIST_HEAD(&sec_dev->devlist);
->  	dev->dev_next = sec_dev;
->  	return 0;
->  }
-> 
-> ---
-> base-commit: 292ac9b693fa0ccb541abb54c60a8507507ce364
-> change-id: 20261207-em28xx-fix-20a2b8c4b5dc
-> 
-> Best regards,
-> --  
-> Leontii Maksimov <leontii.maksimov@tuta.com>
-
+It has not; Prateek, can you write a proper Changelog to go with it?
