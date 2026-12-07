@@ -1,102 +1,87 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.53.16
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796631905;
-	b=EfPkX2GNvRkTzmMrr/IhgvsZirXpYCx3vm6hm+kvAMZ7Hmo7Kmiy/SytBVdmA5E56s/R
-	 YRMED/Ng3Cl+UGG6CTJs3xJstvScLaqRpccplUKbYaspsy5XLkH+hMOGe6EH+lx/zIHSF
-	 M2OlXzHMg8VWvZqGoeOnMJoiYGcc1PzzaloxZM+fUtGPUtKkeb6Sk0FsU1x7zolNig6Fo
-	 jC0hJANAIQd/Nz9N5ngS0Qm6V2Dk/WcWaIkyYj/e6dbg/AmNS6bgZLNLvPkcGHZzMlu2v
-	 c1FVz58g3fz6Ia3LUFxjMq41ZYeNG/GbK0ERn0M32kq2xUY7NRFLn/u28B/gAwJ+mDQ==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796631905;
-	h=DMARC-Filter:DKIM-Signature:Received:Received:Message-ID:Date:
-	 User-Agent:Subject:To:Cc:References:Content-Language:From:In-Reply-To:
-	 Content-Type:Content-Transfer-Encoding:X-ClientProxiedBy:MIME-Version:
-	 X-MS-PublicTrafficType:X-MS-TrafficTypeDiagnostic:
-	 X-MS-Office365-Filtering-Correlation-Id:X-MS-Exchange-SenderADCheck:
-	 X-MS-Exchange-AntiSpam-Relay:X-Microsoft-Antispam:
-	 X-Microsoft-Antispam-Message-Info:X-Forefront-Antispam-Report:
-	 X-MS-Exchange-AntiSpam-MessageData-ChunkCount:
-	 X-MS-Exchange-AntiSpam-MessageData-0:X-OriginatorOrg:
-	 X-MS-Exchange-CrossTenant-Network-Message-Id:
-	 X-MS-Exchange-CrossTenant-AuthSource:X-MS-Exchange-CrossTenant-AuthAs:
-	 X-MS-Exchange-CrossTenant-OriginalArrivalTime:
-	 X-MS-Exchange-CrossTenant-FromEntityHeader:
-	 X-MS-Exchange-CrossTenant-Id:X-MS-Exchange-CrossTenant-MailboxType:
-	 X-MS-Exchange-CrossTenant-UserPrincipalName:
-	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
-	bh=lcyvK9faYukGgBALsY8vjJkCZaJ/2NalY15JZAhFqc8=;
-	b=wtgX9akGdyx7X1Z6I/JQZhn2eO9Hg7h11mhmSMQY1YLdZcHIPXL4OjVdtjqt9fTxvFNP
-	 ZJ/uwvbojR2NrUStKg8OrJ6DB2jEJyxlX5G5uraRee3B0T4kW58eyqXu3w2+9Dxzv/k0Y
-	 agwPm/zF8qEAszUo3NzszSCQ0cqLs06JmVNHN8TugFI+DvRaoGK8NWGTEKxqspo+oFFZr
-	 /S+nzmX86YYOOuiCW1ErP4XzP6PUwWAjroW89cSOk4zVQxA/fqJW0BooZLHR+uC1tjL50
-	 FH58KmDzpEsX07fqqSouUIDQzRAaf40QwZE59QXNz0N2wBm5X1ICmVEKqp3HWKuCYeg==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=amd.com;
-	spf=fail smtp.mailfrom=amd.com;
-	dkim=pass header.d=amd.com header.i=@amd.com header.a=rsa-sha256 header.s=selector1 header.b=eiPGo0uZ;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.53.16
-Received: from BL0PR03CU003.outbound.protection.outlook.com (mail-eastusazon11012016.outbound.protection.outlook.com [52.101.53.16])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=198.175.65.15
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1796635956;
+	b=Faxwc3L+iGEhPArbmUz4HE/RQtateRKnXxWvh9lotqGvMvdFfV23Mo8TxgeaOpcC8Poh
+	 6QF1yk/kaVK7A7jU5Way5LPEismvjg2/C1mI2OpfFwBkqtT1uwAsJwsKdfQvFLPFe0IyZ
+	 kQiy3XS/rq5mDxGKTwPCVc2m6WPk8stQKTwGHJo+CHHYVA6R27SdO1wadTZWJe2MHav/r
+	 khve38d2hyqru6VPJxuuCXfIw/x8N3YtQNWPuvwtrDT/rKB+ztyNHj8PJ3xZZJm0DYXgx
+	 5TL3gI34zoP3rAFKn3qML6EA2pjaB4GHKXaTeoBD0Nt1QD9KMv7Yodn9cqwpVeyjsgg==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796635956;
+	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
+	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
+	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Date:From:To:Cc:
+	 Subject:Message-ID:References:MIME-Version:Content-Type:
+	 Content-Disposition:In-Reply-To:Organization;
+	bh=mH25J0iSLwjMrbfSHl3dgmc2+Hymu2+20VMSRF38tyg=;
+	b=vYtuN6B/bW+FqXTujAxUmJgTJaZr2MjpdJFoTUdLxChAPPLu1IZDdI+oZB6inV1hE+az
+	 lfKTaTZpSHulLYJSjjS5YqkFgKiMEtoCBt8rtN/MpPcrm1rfTybfd8gDyEXsn/1tPYxW+
+	 XG1Khlw/x5UE5RbFnZ7qFoMiZDiu+7Gdi2OEAY+uZbKGTL6005ALmgBPHEuPegokp+/iF
+	 ZKYmc2ds+I1E2n+Nrl81ZkhVsObfqTPwZi8zJ2wyjAoA0OoKQlfVwS8YRrrWHjNWeGv6V
+	 UdvifHlkYnitx7AB+4fiod7V/Og6f8izZc8CAIMucAEOmGyfFxdWoab+UhNjNIwb92g==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=linux.intel.com;
+	spf=pass smtp.mailfrom=linux.intel.com;
+	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=LUMEHfhE;
+	arc=none smtp.remote-ip=198.175.65.15
+Received: from mgamail.intel.com (mgamail.intel.com [198.175.65.15])
+	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E208F606A31D
-	for <regressions@lists.linux.dev>; Mon,  7 Dec 2026 08:25:03 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E208F606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=amd.com
-Authentication-Results: smtp.subspace.kernel.org; spf=fail smtp.mailfrom=amd.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1E725606A33D
+	for <regressions@lists.linux.dev>; Mon,  7 Dec 2026 09:32:35 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 1E725606A33D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.intel.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.intel.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=amd.com header.i=@amd.com header.a=rsa-sha256 header.s=selector1 header.b=eiPGo0uZ
-ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=mUelcMOOi1/oAK/sKVFLAGlgtxzFZuE5tKhboClpzUt/dCBJTIhrbQC0TZ5kFFVuzZ0Vi2SB9DsWD0aAfSvZTjtXmeWzCul0f2dEpR/3PcuWc0JmAozPEfrTKFtnkdu4tqdXX07k0lCZWKJ93hkwfobWSqkSFfLG/okkT7ronCnPZwUj1NOkbiGQoSuSQfsoQ1TOE7jmVuwpipZdl3gFrDMxDnQ7v7U0b9QroUjJTtnNouhMINDgJ7GTr13Ji9ULpfJCgpNA9MfW5Ka3aOh3rY0lgGKkLdmWTlRh8EOm5eTP+VGEckc8tMmOPL3oWQ5wzR9Q+SywI42P6CK1dBr8YQ==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
- s=arcselector10001;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=lcyvK9faYukGgBALsY8vjJkCZaJ/2NalY15JZAhFqc8=;
- b=btHt1leQREoyV8/ds/m1dQZwpDNcUWVLKp6REg40N4DmzUgIqZbtk9DdVzN9AjYsvBL/P5JLlDK3ljxCWwLF8XiuCKpnLP0bTsxe7jcPqwJVmkQFwQriNtiGTn6fyfkJro38SUZ3F5BMUMpBIc8JyEuLbvY5N5EDj6WPpnSmn8dIEx7zgevQn56DYjefxSFjvK5t1BPwTxuZJ1Q8owgOaoPupsrFirbx+V2iyZyNX7w6ncc3FSGXWRagw64Hspuumg6v9BIeygrDBPIIkpTbedLXT7yH2VWHtu8dnynIXhsaBGaRh27qngE3L1wIPnVum4dP9NFDsZ5kqw4zpgvX+Q==
-ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
- smtp.mailfrom=amd.com; dmarc=pass action=none header.from=amd.com; dkim=pass
- header.d=amd.com; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=amd.com; s=selector1;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
- bh=lcyvK9faYukGgBALsY8vjJkCZaJ/2NalY15JZAhFqc8=;
- b=eiPGo0uZgp86XovvMXPyQ4VMh4gyxP3Q1bkSvedKD4s6cyNtdekFHYcvAHGFhrjREmOmHF1wJGz7O8l8Zj9Ti6EFUO6Vt8uZmBdyyLb1mKIM2baLG79Eb03ygzBpkWW9VtcsJWsfZhGH+iqpTNBvylvBpXTyicxQpy0AtD5wE2k=
-Authentication-Results: mx.microsoft.com 1; dkim=none (message not signed)
- header.d=none;dmarc=none action=none header.from=amd.com;
-Received: from PH7PR12MB5685.namprd12.prod.outlook.com (2603:10b6:510:13c::22)
- by CY3PR12MB9579.namprd12.prod.outlook.com (2603:10b6:930:10a::8) with
- Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.688.15; Mon, 7 Dec
- 2026 08:25:00 +0000
-Received: from PH7PR12MB5685.namprd12.prod.outlook.com
- ([fe80::ce69:cfae:774d:a65c]) by PH7PR12MB5685.namprd12.prod.outlook.com
- ([fe80::ce69:cfae:774d:a65c%3]) with mapi id 15.21.0688.013; Mon, 7 Dec 2026
- 08:25:00 +0000
-Message-ID: <c07206c0-bf5c-459a-b4e1-529dc9ca1cf2@amd.com>
-Date: Mon, 7 Dec 2026 09:24:54 +0100
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH] Revert "drm/ttm/pool: Try harder for beneficial orders"
-To: Rogerio Lucas <rogeriolucas@gmail.com>,
- Natalie Vock <nat@pixelcluster.dev>,
- Arun Pravin <arunpravin.paneerselvam@amd.com>,
- Matthew Brost <matthew.brost@intel.com>
-Cc: Huang Rui <ray.huang@amd.com>, Matthew Auld <matthew.auld@intel.com>,
- =?UTF-8?Q?Thomas_Hellstr=C3=B6m?= <thomas.hellstrom@linux.intel.com>,
- Alex Deucher <alexander.deucher@amd.com>,
- Maarten Lankhorst <maarten.lankhorst@linux.intel.com>,
- Maxime Ripard <mripard@kernel.org>, Thomas Zimmermann <tzimmermann@suse.de>,
- dri-devel@lists.freedesktop.org, amd-gfx@lists.freedesktop.org,
- intel-xe@lists.freedesktop.org, regressions@lists.linux.dev,
- stable@vger.kernel.org
-References: <20261205024457.1581691-1-rogeriolucas@gmail.com>
- <20261205024457.1581691-2-rogeriolucas@gmail.com>
-Content-Language: en-US
-From: =?UTF-8?Q?Christian_K=C3=B6nig?= <christian.koenig@amd.com>
-In-Reply-To: <20261205024457.1581691-2-rogeriolucas@gmail.com>
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 8bit
-X-ClientProxiedBy: FR3P281CA0062.DEUP281.PROD.OUTLOOK.COM
- (2603:10a6:d10:4b::11) To PH7PR12MB5685.namprd12.prod.outlook.com
- (2603:10b6:510:13c::22)
+	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=LUMEHfhE
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
+  t=1796635956; x=1828171956;
+  h=date:from:to:cc:subject:message-id:references:
+   mime-version:in-reply-to;
+  bh=mH25J0iSLwjMrbfSHl3dgmc2+Hymu2+20VMSRF38tyg=;
+  b=LUMEHfhExczRn2vQMKlNFoHMCrlcFMNGV0pvv+aQ6LV0VFvRWJdNsJ2q
+   b44N/Uv2P0S8p4q/om+0mxHuzgZFbdPySktdVvPJOt2U6/RqNzFEPY8+v
+   LzlYRTd+F86/dTjuiIPkaPFcKgfga+bMYD6SyO9ndpas+euqaDlR/1TmG
+   wfB7oPTUD3zsrodARFhjXIKlehn7HjmtgsjH6cOhB0kU3T286jPpN9kjo
+   0FW4H7JJ5y0V6suFTg0xDwE1Eg3WKhRK3fH9eEGRrdtYHSfgkLX331D2K
+   +oO6P527d4GO9ONnB4e6CZ0aQn5NL6CF3AX7oHsR1VZrx8JK+xwIMAPvW
+   w==;
+X-CSE-ConnectionGUID: kEwqtKzUSCKcFe3i/TVjVg==
+X-CSE-MsgGUID: 2XuZNPnIQ6ms/o3ZXkDUqA==
+X-IronPort-AV: E=McAfee;i="6800,10657,11988"; a="5546911"
+X-IronPort-AV: E=Sophos;i="6.29,83,1794902400"; 
+   d="scan'208";a="5546911"
+Received: from fmviesa010.fm.intel.com ([10.60.135.150])
+  by orvoesa107.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 07 Dec 2026 01:32:35 -0800
+X-CSE-ConnectionGUID: tSVSo6TmQ163Z4oAMR48zw==
+X-CSE-MsgGUID: gTo01eWYQ4W0OkLgnwdBWQ==
+X-ExtLoop1: 1
+X-IronPort-AV: E=Sophos;i="6.29,83,1794902400"; 
+   d="scan'208";a="15235702"
+Received: from carterle-desk.ger.corp.intel.com (HELO localhost) ([10.245.245.251])
+  by smtpauth.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 07 Dec 2026 01:32:33 -0800
+Date: Mon, 7 Dec 2026 11:32:31 +0200
+From: Andy Shevchenko <andriy.shevchenko@linux.intel.com>
+To: Javier MV <javiermv@gmail.com>
+Cc: correctmost <cmlists@sent.com>,
+	Mika Westerberg <mika.westerberg@linux.intel.com>,
+	dmaengine@vger.kernel.org, regressions@lists.linux.dev,
+	vkoul@kernel.org, linux-i2c@vger.kernel.org,
+	linux-gpio@vger.kernel.org
+Subject: Re: [REGRESSION][BISECTED] Lenovo IdeaPad touchpad does not work
+ when idma64 is present in initramfs
+Message-ID: <axZ9L7RaWLgN6yt8@ashevche-desk.local>
+References: <20260204123107.GN2275908@black.igk.intel.com>
+ <5ed53c66-69e9-45e1-9b89-e3d555ff412c@app.fastmail.com>
+ <aYNHeqYYa9ixrksM@smile.fi.intel.com>
+ <e7a0d992-ed5c-4435-b567-e0b873360a48@app.fastmail.com>
+ <72c71247-8b54-4820-b25d-34f659e7f957@app.fastmail.com>
+ <20260204153402.GR2275908@black.igk.intel.com>
+ <0d13a547-5f4c-4d5b-83e2-3530469d36c1@app.fastmail.com>
+ <20260205103129.GT2275908@black.igk.intel.com>
+ <1654dd48-c86b-4756-82cf-d1fec5732d60@app.fastmail.com>
+ <179648820320.14288.1822100622136732138@gmail.com>
 X-Mailing-List: regressions@lists.linux.dev
 List-Id: <regressions.lists.linux.dev>
 List-Post: <mailto:regressions@lists.linux.dev>
@@ -106,132 +91,154 @@ List-Unsubscribe: <mailto:regressions+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:regressions+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-X-MS-PublicTrafficType: Email
-X-MS-TrafficTypeDiagnostic: PH7PR12MB5685:EE_|CY3PR12MB9579:EE_
-X-MS-Office365-Filtering-Correlation-Id: 3f43c01d-691d-4727-ce1a-08df543b9595
-X-MS-Exchange-SenderADCheck: 1
-X-MS-Exchange-AntiSpam-Relay: 0
-X-Microsoft-Antispam:
-	BCL:0;ARA:13230040|1800799024|376014|7416014|366016|23010399003|22082099003|18002099003|10067099003|261102123227099003|56012099006|261026140227099003|261026121527099003|261028144727099003|261022105027099003|261021123027099003|261021121427099003|261009221227099003|261009223327099003|261009221727099003|261009220027099003|261009223027099003|11063799006|4143699003;
-X-Microsoft-Antispam-Message-Info:
-	faMTfpoY/VeLpkMUziRR8g2Z5V94MzqLSXmtn9yxLCg36f9q+yhzCbE1aa+4JXvzMfZt5jCnWHUo1hUQJztJ1aUj3wgPSMFw8b3kMM/TxYjYj7V4zQ27P2X5buA2QR6de9vIZLIT//OIGikmNhyVfVOO5B3+r5ST+tjpbnX1gCPQIhYEZMPMZuNwTx42ZIq5iwGCeIsIrHj+nWnCWGGGYjb8N1w91HDruMJm3QyKNNeevHsW05U2H0ZtN5KNu08R/7gHa9QWSewk8co84cRWBhZFPxdCg3vYUOECiEqCak4kfA4In/uqKtf2sp0a5PSaxze+m2efeb2wwiYEEpy3V5trWAMacBA0thc1AXnnvvFpMLHPLU+9lpJUkAKv7hKx3EdLNgQnFmTcTW9KFrslZZ3iVW3xclCclTpCaOOuab/Dd0hLxlh7FgcVUNGu6KG35NSAer1evAP9duCDDCB/SMyYCM9r84eFKjteVI8KGm0FmbIQY40tZ2a0+8cpjGcbCBRRXzaTbRHo3Tpvofu8k9EBB67odBXH4wJ7j6bhmEMkKqucSS1AwYKmxv5ffI/Q5IDoY1DU7ti3fwvfkSn+mBQw9Vej4n3svi/0Ac6mgsMnvFii1Tb2stgyU2D5qE4nqEBXwquI4/cud3XYyy+zSQP5V+z+6lc/Fn8mh8SN9aY=
-X-Forefront-Antispam-Report:
-	CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:PH7PR12MB5685.namprd12.prod.outlook.com;PTR:;CAT:NONE;SFS:(13230040)(1800799024)(376014)(7416014)(366016)(23010399003)(22082099003)(18002099003)(10067099003)(261102123227099003)(56012099006)(261026140227099003)(261026121527099003)(261028144727099003)(261022105027099003)(261021123027099003)(261021121427099003)(261009221227099003)(261009223327099003)(261009221727099003)(261009220027099003)(261009223027099003)(11063799006)(4143699003);DIR:OUT;SFP:1101;
-X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
-X-MS-Exchange-AntiSpam-MessageData-0:
-	=?utf-8?B?SmJqclYrc3BEaytmMDY2cDJIblhZRlhLNGxPMFR6TjVqRjJLTlJ2eGdtUUp4?=
- =?utf-8?B?VDJqU05JVTc2RUdsUlJkWTdHcjhlSEd6cmVnTHRIMGphZFBlZHVjUWpFK2s0?=
- =?utf-8?B?RkxhU2Z4YWdPUHdBSjRqMmFuaklFa3Y4cWdzdVhuVXVLV2tRdFQzbVpHL1Va?=
- =?utf-8?B?aEZrS1FtcFA5MEU5SFZhVEFCdTVrWEthalJqYmtGd3Z3SklhWDgvWjdhWjRu?=
- =?utf-8?B?ckhORTBBUjhWZHZFZ1F5MTg2TjhaM1dNUFNpZklkenJEczBnZlF5dERSaWVm?=
- =?utf-8?B?YkRVTUtiNUplU2JLei9CQ0RxdHdoM0hvOEduQzhsMkQ2MlBkdC9jVzBjRm9s?=
- =?utf-8?B?U25IVzZ1bkJ4aDA2c3pTeEJ3RmpkbVByWExNUDZHRGdBTnZqZ1RkN1NVcUMz?=
- =?utf-8?B?MzNuY1h3RzdTSFFlRkUrVzBldnNLRkdUZ0NtZkVlemduWGVRK2hEWVgxbEJZ?=
- =?utf-8?B?eC9UOGdjaFJyVXVyVEM2U2JHQzFId1JObmpxNHF6bmEzS2dMeUJQMk95MEdv?=
- =?utf-8?B?WC9ZNzZkcTJSZ3lUSjJBNGpDeHdIL1hqMzVzSDBva2tqc1h1azZ3alp0NVpE?=
- =?utf-8?B?V3pJSXNUY0NGUUtGWEFkQndFd3p0dWVPR2s5ZndPOTVJRFVXWURndStjZUhJ?=
- =?utf-8?B?T0dNVnVHejE0UVVlbUpaTkllNEZrMmJKQSs4SUZwK1NINEdvMkwwTURlTG5u?=
- =?utf-8?B?RnNzWU1lV0dVeHVLd2g0TjYyU2J3QWRtcWhuMXJwSTlnYjFqTUpWR1d0RDRm?=
- =?utf-8?B?cU81UnVDeFIvMHM1Nm44d2J1YlN2aXZmUlM4aFdVUDUzSFd4cUNPY2NtVjEv?=
- =?utf-8?B?eWkyMVo5cEpkUG93b1BxSG5IWmJncE5XTFdFTEVuMGRuQmY2NHJBL0tRdi9H?=
- =?utf-8?B?Nk0xSEZFeW45L1BRcmlFWWloS0wrRW9BSk1RWHRMVzhwWm9uNWl3cDB6SWdK?=
- =?utf-8?B?UG03MWh3SENvTFRwWXVmUUM3ZXY0L1h5MzhWOFo2VFRnYVZFeWFqQlYrb1p1?=
- =?utf-8?B?YlBZckE0MXdHMHU4NUxTTkI3MGsyZ1ZSVFMwVXJBOGtKYUZlTkRwYTlrd0pI?=
- =?utf-8?B?V09vdVVRbGdvK1JVVjVLQmw4UEhkSWE3d0x4SDR5SHR2OW5rei9aL1VwRmNZ?=
- =?utf-8?B?ZnRKZE5Gc0NWNFhQdThQaGhYcTRJL3l4ZDNON1pFK0VzYXhDUzIyemdsUlFp?=
- =?utf-8?B?ZU5Xc1J1OThMd3E2Z200NWQvVnlKdVo1QlZPSStBNkVtaUVUY29uTU9yRGNp?=
- =?utf-8?B?dFdTN283NXdSNWpwampsZ24rMUVIOXAwYk9yeXlBdEU2cXdVOUhFajkzYXpL?=
- =?utf-8?B?SDRUNmtvVzNGZy9LKzVHMHdoUlFQODlsM2QxSnRVRnNRWmk5b0xWM2VlcmVq?=
- =?utf-8?B?NENPdnJNMVRIeDlieUdTV1VIL29BOUJ4cUh0UGZhb0NVSFFFaHRYTVNjSytq?=
- =?utf-8?B?dHhJWEcrclM0ZkhDaHlUWTlQVHZQSDgybWdCU2VDdUZITjk1NjZQVkZRTWxr?=
- =?utf-8?B?eTdOZ0J3UGdrQTUyazF6ajg0U2c3UUxqZE9IbXowWXJZd0VQU2ZBT3ZueUw5?=
- =?utf-8?B?bjdVYVVIY0c5NGwrNzY3WmxyQk5zdEdhRWxLVmF0VXJnYngrSmZFUjB6QXoz?=
- =?utf-8?B?ZkRPSWo3TXRodmJQYmpGTlhScDlBeWJNMzZpaGFNL1REM1lzeFpLemo5OVQ2?=
- =?utf-8?B?WDNpRHEzdTFGUTNaYUQ4clVMcmpaM3hld2crZU5GUVd4Tkd6Y1lTUDhUbEoy?=
- =?utf-8?B?T0VwZTYxWEdtdk9EQWFXS2ZvL0JGUTU1b1FRaVhsYVVZZ3VrZFFVRUJ6NEhU?=
- =?utf-8?B?M1ZsamFxQmxYelFHZWZ2ZHpmZFphU3lRVCtFRDlwUnRZZW9FNHZYbmg2WmFB?=
- =?utf-8?B?Uy92d0dQYmhjZ3J0WEZ6enIweTY0UnY0VXNmUzNSSVA2QndTZ05GckRUVEND?=
- =?utf-8?B?RC8zYnBFOXh0cmdJTDhBZmNHdUhWSEJkVG5heDB0aTBxejE4OXp6QlBWRi9w?=
- =?utf-8?B?VnZqWTR0SzlJOWc4bDYxTE8wRmRRR2UyNlh4K2hsczRnRFpOS2JwaEV0emY5?=
- =?utf-8?B?UlpFUUg0S2E3eWM4TXladDAxNVUxbVdwUUg5V0h1UFZRNW5IL213THFCeXZo?=
- =?utf-8?B?b2gvSGlROCtTc3RBTXZUQ1hqOGhPcURrcUpJVWNFU0dKUkEzR0E3YmoxOGdT?=
- =?utf-8?B?eGo5aWhLSnFXalQ1VkZuZkRXT3VLT0s3c2p1RS9HMzdKdGROQUxuUVNCeVdW?=
- =?utf-8?B?cHpJdW1JYmNxck94Nzdvc25vZG9oMzU1Z2NyYkRCYzVXeUxsRkorK2xTU0tG?=
- =?utf-8?Q?cnyqqs9ci5enuFTNVU?=
-X-OriginatorOrg: amd.com
-X-MS-Exchange-CrossTenant-Network-Message-Id: 3f43c01d-691d-4727-ce1a-08df543b9595
-X-MS-Exchange-CrossTenant-AuthSource: PH7PR12MB5685.namprd12.prod.outlook.com
-X-MS-Exchange-CrossTenant-AuthAs: Internal
-X-MS-Exchange-CrossTenant-OriginalArrivalTime: 07 Dec 2026 08:25:00.2800
- (UTC)
-X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
-X-MS-Exchange-CrossTenant-Id: 3dd8961f-e488-4e60-8e11-a82d994e183d
-X-MS-Exchange-CrossTenant-MailboxType: HOSTED
-X-MS-Exchange-CrossTenant-UserPrincipalName: lOLnDdkoMb0qWzs2FqP3lWMcU26DwjlEqPWOapq0LuKZMwxHOTjllc6Pvd1KXvV6
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: CY3PR12MB9579
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <179648820320.14288.1822100622136732138@gmail.com>
+Organization: Intel Finland Oy - BIC 0357606-4 - c/o Alberga Business Park, 6
+ krs, Bertel Jungin Aukio 5, 02600 Espoo
 
-On 12/5/26 03:44, Rogerio Lucas wrote:
-> This reverts commit dd8dde5745eaf7509d5565d539d0c0bf4148bfe7.
+On Sat, Dec 05, 2026 at 01:30:03PM -0300, Javier MV wrote:
+> Hi,
 > 
-> With __GFP_RETRY_MAYFAIL instead of __GFP_NORETRY, an allocation at the
-> beneficial order no longer fails fast when compaction cannot form a
-> block. It enters direct reclaim and the reclaim/compaction retry loops,
-> for every chunk of every new BO.
-> 
-> amdgpu sets the beneficial order to 2 MiB, and on APUs most BOs are
-> system memory. On a Radeon 610M with fragmented memory, the compositor
-> enters direct reclaim at order 9 from amdgpu_gem_create_ioctl(), and the
-> cursor and window switching stall. Seen on distribution kernels, with
-> kwin_wayland and plasmashell on 7.3-rc4 and with gnome-shell on 7.3.5:
-> 87 direct reclaims in 15 s, all order 9 with gfp_flags 0x386dc2, the
-> gnome-shell cgroup spending up to 514 ms of each second stalled on
-> memory with its main thread running in reclaim and compaction rather
-> than blocked.
-> 
-> With one page pinned per pageblock on 7.3-rc6, 64 order-9 allocations
-> with the TTM flags took 12 ms at the median and up to 321 ms with this
-> commit, against 0.1 ms without it. Each run reclaimed about 280 MiB
-> directly, pushed about 0.4 GiB to swap, and the retries got one 2 MiB
-> page in 128 attempts.
+> I hit the same problem on another machine: a Lenovo ThinkBook 14 G4 IAP
+> (type 21DH, Alder Lake-P, FocalTech FTCS0038 touchpad), with the latest
+> BIOS (JFCN51WW), kernel 7.3.7 and mkinitcpio 42. I think I found what
+> drives IRQ 27: the firmware leaves the touchpad's interrupt pad routed
+> straight to IO-APIC line 27, the LPSS I2C controller's line, and that
+> line reads as asserted while the touchpad sits idle. Details below.
 
-Clear NAK from my side. This is perfectly intended behavior for amdgpu.
+Thank you very much! This indeed sounds like a very plausible explanation.
 
-Regards,
-Christian.
+> 1. Pad 82 as found at boot
+> 
+> The touchpad's interrupt is GPIO 135 of INTC1055:00, pad 82 (I2C3_SCL).
+> The firmware locks only its TX side ("LOCKED tx"), so the kernel can
+> still reconfigure it. I booted with modprobe.blacklist=i2c_hid_acpi
+> and read /sys/kernel/debug/pinctrl/INTC1055:00/pins before and after
+> "modprobe i2c_hid_acpi":
+> 
+>                            at boot       after i2c_hid_acpi binds
+>   PADCFG0                  0x80100102    0x80800102
+>   GPIROUTIOXAPIC (bit 20)  1             0
+>   RXINV (bit 23)           0             1
+>   PADCFG1                  0x0000301b    0x0000281b
+>   INTSEL                   27            27
+> 
+> So pad 82 is routed directly to IO-APIC line 27 when Linux takes over;
+> I assume the firmware leaves it that way. That is the line of the LPSS
+> I2C controller (00:15.0, shared by idma64.0 and
+> i2c_designware.0). No other PCI device is on that line. The routing is
+> only cleared when i2c_hid_acpi binds: i2c_acpi_get_irq() ->
+> irq_set_irq_type() -> intel_gpio_irq_type(), which clears bit 20 and
+> sets RXINV. The firmware routes two unused pads the same way (84 -> 29,
+> 116 -> 61).
+> 
+> 2. The idle line is what drives the storm
+> 
+> To read the pad while the storm was still going, I booted with
+> "modprobe.blacklist=i2c_hid_acpi noirqdebug", so IRQ 27 was never
+> disabled. It kept firing at ~18,000 interrupts/s. During the storm, pad
+> 82 read PADCFG0 = 0x80100102: still routed to the IO-APIC, RXINV = 0,
+> and GPIORXSTATE (bit 1) = 1. The line was high, i.e. idle for an
+> active-low interrupt: the touchpad was not holding it low. Loading
+> i2c_hid_acpi then stopped the storm at once (the IRQ 27 count froze),
+> and the touchpad got its first interrupt on its own GPIO IRQ.
+> 
+> So an idle touchpad on this pad is enough to keep IRQ 27 asserted. My
+> reading of why: _PRT routes INTA of 00:15.0 straight to GSI 27, so the
+> line is level-triggered, active-low. Going by coreboot's Intel GPIO
+> code, a pad routed to the IO-APIC must send an active-high signal into
+> the ITSS, which inverts it for an active-low line. With RXINV = 0, the
+> idle-high line arrives as asserted. I couldn't read the ITSS polarity
+> registers to confirm that last step (they read as all ones from
+> /dev/mem).
+> 
+> 3. Why it depends on load order
+> 
+> The storm starts when idma64 requests IRQ 27 and unmasks it, and it ends
+> when i2c_hid_acpi binds and clears the routing. Whether the kernel
+> disables the line depends on how long that window is. Before
+> 9140ce47872b, idma64 claimed every interrupt, so the line was never
+> disabled whatever the window.
+> 
+>   - Failing boot (mkinitcpio 42): intel_lpss/idma64 load from the
+>     initramfs at ~1.31 s, pinctrl_tigerlake and i2c_hid_acpi from disk
+>     at ~2.92 s and ~3.00 s. IRQ 27 is disabled at 2.98 s, after ~100,000
+>     interrupts: the routing is cleared ~20 ms too late.
+>   - intel_lpss kept out of the initramfs: everything loads from disk,
+>     ~40 ms apart: ~2,400 interrupts, far below the ~100,000 that make
+>     the kernel disable the line. The touchpad works.
+>   - pinctrl_tigerlake and i2c_hid_acpi added to the initramfs as well:
+>     idma64 probes at 1.321 s and i2c_hid_acpi binds at ~1.326 s. IRQ 27
+>     is never disabled, and the touchpad works and is ready at ~1.5 s.
+>     That's what I run now.
+> 
+> This may also explain correctmost's "Test 2" (i2c-hid modules in the
+> initramfs, touchpad still failing): if the Intel pinctrl driver for that
+> platform wasn't in the initramfs too, I believe i2c_hid_acpi defers its
+> probe until the GPIO controller shows up, and the routing is cleared
+> late anyway.
+> 
+> 4. Possible directions, and questions
+> 
+> I can see a few ways to deal with this, but I don't know this code well
+> enough to judge which one is right:
+> 
+>   - In the Intel pinctrl driver: clear the direct IO-APIC routing of
+>     pads that ACPI declares as GpioInt earlier, e.g. when the GPIO
+>     controller probes, instead of waiting for the consumer driver to
+>     bind. I don't know whether some platforms rely on that routing on
+>     purpose (this firmware also routes two unused pads that way).
 
+But we parse the GpioInt() at the platform device instantiation, I don't
+remember when for this case, but it might be that pin control simply has no
+such information at the probe time.
+
+>   - The same, limited by DMI to affected models, if a general change is
+>     too risky.
+
+Maybe. But it's already quite a long list of the machines and in some cases
+the IOxAPIC RTE is not #27.
+
+>   - Leave the kernel alone and have distributions load the pinctrl
+>     driver and i2c_hid_acpi together with intel_lpss. It works here, but
+>     it depends on timing and on every distro getting it right.
+
+Sounds like a workaround and not a solution.
+
+A missed one:
+
+ - Push OEM to fix the BIOS (unrealistic, I think)
+
+> If you'd like me to work on any of these, please point me in a
+> direction: I'm happy to write and test a patch, or to try anything you
+> send on this machine.
 > 
-> Fixes: dd8dde5745ea ("drm/ttm/pool: Try harder for beneficial orders")
-> Cc: stable@vger.kernel.org # v7.3+
-> Cc: Matthew Brost <matthew.brost@intel.com>
-> Cc: Christian Koenig <christian.koenig@amd.com>
-> Cc: Huang Rui <ray.huang@amd.com>
-> Cc: Matthew Auld <matthew.auld@intel.com>
-> Cc: Thomas Hellström <thomas.hellstrom@linux.intel.com>
-> Cc: Alex Deucher <alexander.deucher@amd.com>
-> Cc: dri-devel@lists.freedesktop.org
-> Cc: amd-gfx@lists.freedesktop.org
-> Signed-off-by: Rogerio Lucas <rogeriolucas@gmail.com>
-> ---
->  drivers/gpu/drm/ttm/ttm_pool.c | 5 -----
->  1 file changed, 5 deletions(-)
+> correctmost: could you check whether your touchpad's pad is routed the
+> same way? With i2c_hid_acpi blacklisted, bit 20 of its PADCFG0 in
+> /sys/kernel/debug/pinctrl/<your GPIO controller>/pins would be set.
 > 
-> diff --git a/drivers/gpu/drm/ttm/ttm_pool.c b/drivers/gpu/drm/ttm/ttm_pool.c
-> index 1bf37023..48a7d5b6 100644
-> --- a/drivers/gpu/drm/ttm/ttm_pool.c
-> +++ b/drivers/gpu/drm/ttm/ttm_pool.c
-> @@ -183,11 +183,6 @@ static struct page *ttm_pool_alloc_page(struct ttm_pool *pool, gfp_t gfp_flags,
->         if (order && beneficial_order && order != beneficial_order)
->                 gfp_flags &= ~__GFP_RECLAIM;
+> Two things I couldn't verify, in case someone knows or can find out:
+> whether the ITSS inverts IRQ 27, which would make the idle line read
+> as asserted, and whether the firmware routes pad 82 to the IO-APIC on
+> purpose.
+
+You can add apic=debug to the kernel command line and check the flags.
+
+> Attached (xz):
+>   - dmesg-fail.txt: failing boot, initcall_debug ignore_loglevel
+>   - pins-during-storm.txt: INTC1055 pins during the storm, as found
+>     at boot
+>   - pins-after-i2c-hid.txt: the same after i2c_hid_acpi binds
 > 
-> -       if (beneficial_order && order == beneficial_order) {
-> -               gfp_flags &= ~__GFP_NORETRY;
-> -               gfp_flags |= __GFP_RETRY_MAYFAIL;
-> -       }
-> -
->         if (!ttm_pool_uses_dma_alloc(pool)) {
->                 p = alloc_pages_node(pool->nid, gfp_flags, order);
->                 if (p) {
-> --
-> 2.56.1
+> I also have initcall_debug logs of a working boot with intel_lpss loaded
+> late, and of the current setup (pinctrl and i2c_hid_acpi in the
+> initramfs), if useful.
 > 
+> Thanks for all the work you already put into this thread.
+
+-- 
+With Best Regards,
+Andy Shevchenko
+
 
