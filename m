@@ -1,87 +1,70 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=198.175.65.15
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=188.68.63.102
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796635956;
-	b=Faxwc3L+iGEhPArbmUz4HE/RQtateRKnXxWvh9lotqGvMvdFfV23Mo8TxgeaOpcC8Poh
-	 6QF1yk/kaVK7A7jU5Way5LPEismvjg2/C1mI2OpfFwBkqtT1uwAsJwsKdfQvFLPFe0IyZ
-	 kQiy3XS/rq5mDxGKTwPCVc2m6WPk8stQKTwGHJo+CHHYVA6R27SdO1wadTZWJe2MHav/r
-	 khve38d2hyqru6VPJxuuCXfIw/x8N3YtQNWPuvwtrDT/rKB+ztyNHj8PJ3xZZJm0DYXgx
-	 5TL3gI34zoP3rAFKn3qML6EA2pjaB4GHKXaTeoBD0Nt1QD9KMv7Yodn9cqwpVeyjsgg==
+	t=1796636167;
+	b=aycjCCdiXELYKyPi5MFr9RQt4au+9DZ6KewKzJIK077Iw0fuJhUmBR+7tDg3Ev9VVcXo
+	 MQJmH6NAvwQxK7UwtihF+Eh2veQLW+C6/dQJ7Lp+Tb9FzGagk3XrNsNhiElAxWyQS52vJ
+	 VkXYRh137qf8Am/Wv9FENUigCUpwVqmJSOhRsllt1oQjBH/VApTdmoMdR9tz70adoADOD
+	 EFmATJk486kLaurZFAhqYlU/Jh3DdkHWpdenxGyYB3E0sfqDbEUOtimLuNQM/DCdAyRvb
+	 MyhgQ/MzFB1YkHPzW5fSX1Xu1YqBLkkCOP2QkLm0HR+gsEk6yi/vlSRR0hrfD1S43pQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796635956;
-	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
-	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
-	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Date:From:To:Cc:
-	 Subject:Message-ID:References:MIME-Version:Content-Type:
-	 Content-Disposition:In-Reply-To:Organization;
-	bh=mH25J0iSLwjMrbfSHl3dgmc2+Hymu2+20VMSRF38tyg=;
-	b=vYtuN6B/bW+FqXTujAxUmJgTJaZr2MjpdJFoTUdLxChAPPLu1IZDdI+oZB6inV1hE+az
-	 lfKTaTZpSHulLYJSjjS5YqkFgKiMEtoCBt8rtN/MpPcrm1rfTybfd8gDyEXsn/1tPYxW+
-	 XG1Khlw/x5UE5RbFnZ7qFoMiZDiu+7Gdi2OEAY+uZbKGTL6005ALmgBPHEuPegokp+/iF
-	 ZKYmc2ds+I1E2n+Nrl81ZkhVsObfqTPwZi8zJ2wyjAoA0OoKQlfVwS8YRrrWHjNWeGv6V
-	 UdvifHlkYnitx7AB+4fiod7V/Og6f8izZc8CAIMucAEOmGyfFxdWoab+UhNjNIwb92g==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796636167;
+	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:Received:
+	 Received-SPF:Message-ID:Date:MIME-Version:User-Agent:Subject:To:Cc:
+	 References:From:Content-Language:In-Reply-To:Content-Type:
+	 Content-Transfer-Encoding:X-PPP-Message-ID:X-Rspamd-Server:
+	 X-Rspamd-Queue-Id:X-NC-CID;
+	bh=h3FGKxK7U4QNyl4mat17X1x34ayeLu0afCodzzuBBUA=;
+	b=0X1euhbkB/TuFdK4TwZ37gHzuhc+9a10PrNq+xoNdGTQLx59cP+c8mBQrzUAsN3BqORY
+	 +GthrrNTn2T7UVJVDcNKkmFOE/yHGk7+4PiWgHvkcLX9hV/eJ0e1QZZw9v1GP4Alli9zj
+	 Ym3g6HwHcJbtxTK2Vq6TdllXaiYGBupQNXboKgwjlOvaNBlGq9JJGsuNIrsuS3ZkTfM28
+	 NdHWdUPVUetCkNj9fY5NlLz0sUcZwkqxMkges3oenBn0fJDVNUakVu6kkwdHmhX77nQhY
+	 QQz3+xSW/zziB5pYd7rvDBhpYbToexSd3K6dHUktl34DU63vsqCZqhhXxKVSYDY99oA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linux.intel.com;
-	spf=pass smtp.mailfrom=linux.intel.com;
-	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=LUMEHfhE;
-	arc=none smtp.remote-ip=198.175.65.15
-Received: from mgamail.intel.com (mgamail.intel.com [198.175.65.15])
-	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
+	dmarc=pass header.from=leemhuis.info;
+	spf=pass smtp.mailfrom=leemhuis.info;
+	dkim=pass header.d=leemhuis.info header.i=@leemhuis.info header.a=rsa-sha256 header.s=key2 header.b=SUMxcx8T;
+	arc=none smtp.remote-ip=188.68.63.102
+Received: from relay.yourmailgateway.de (relay.yourmailgateway.de [188.68.63.102])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1E725606A33D
-	for <regressions@lists.linux.dev>; Mon,  7 Dec 2026 09:32:35 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 1E725606A33D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.intel.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.intel.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D4CF8606A31F
+	for <regressions@lists.linux.dev>; Mon,  7 Dec 2026 09:36:01 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D4CF8606A31F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=leemhuis.info
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=leemhuis.info
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=LUMEHfhE
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
-  t=1796635956; x=1828171956;
-  h=date:from:to:cc:subject:message-id:references:
-   mime-version:in-reply-to;
-  bh=mH25J0iSLwjMrbfSHl3dgmc2+Hymu2+20VMSRF38tyg=;
-  b=LUMEHfhExczRn2vQMKlNFoHMCrlcFMNGV0pvv+aQ6LV0VFvRWJdNsJ2q
-   b44N/Uv2P0S8p4q/om+0mxHuzgZFbdPySktdVvPJOt2U6/RqNzFEPY8+v
-   LzlYRTd+F86/dTjuiIPkaPFcKgfga+bMYD6SyO9ndpas+euqaDlR/1TmG
-   wfB7oPTUD3zsrodARFhjXIKlehn7HjmtgsjH6cOhB0kU3T286jPpN9kjo
-   0FW4H7JJ5y0V6suFTg0xDwE1Eg3WKhRK3fH9eEGRrdtYHSfgkLX331D2K
-   +oO6P527d4GO9ONnB4e6CZ0aQn5NL6CF3AX7oHsR1VZrx8JK+xwIMAPvW
-   w==;
-X-CSE-ConnectionGUID: kEwqtKzUSCKcFe3i/TVjVg==
-X-CSE-MsgGUID: 2XuZNPnIQ6ms/o3ZXkDUqA==
-X-IronPort-AV: E=McAfee;i="6800,10657,11988"; a="5546911"
-X-IronPort-AV: E=Sophos;i="6.29,83,1794902400"; 
-   d="scan'208";a="5546911"
-Received: from fmviesa010.fm.intel.com ([10.60.135.150])
-  by orvoesa107.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 07 Dec 2026 01:32:35 -0800
-X-CSE-ConnectionGUID: tSVSo6TmQ163Z4oAMR48zw==
-X-CSE-MsgGUID: gTo01eWYQ4W0OkLgnwdBWQ==
-X-ExtLoop1: 1
-X-IronPort-AV: E=Sophos;i="6.29,83,1794902400"; 
-   d="scan'208";a="15235702"
-Received: from carterle-desk.ger.corp.intel.com (HELO localhost) ([10.245.245.251])
-  by smtpauth.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 07 Dec 2026 01:32:33 -0800
-Date: Mon, 7 Dec 2026 11:32:31 +0200
-From: Andy Shevchenko <andriy.shevchenko@linux.intel.com>
-To: Javier MV <javiermv@gmail.com>
-Cc: correctmost <cmlists@sent.com>,
-	Mika Westerberg <mika.westerberg@linux.intel.com>,
-	dmaengine@vger.kernel.org, regressions@lists.linux.dev,
-	vkoul@kernel.org, linux-i2c@vger.kernel.org,
-	linux-gpio@vger.kernel.org
-Subject: Re: [REGRESSION][BISECTED] Lenovo IdeaPad touchpad does not work
- when idma64 is present in initramfs
-Message-ID: <axZ9L7RaWLgN6yt8@ashevche-desk.local>
-References: <20260204123107.GN2275908@black.igk.intel.com>
- <5ed53c66-69e9-45e1-9b89-e3d555ff412c@app.fastmail.com>
- <aYNHeqYYa9ixrksM@smile.fi.intel.com>
- <e7a0d992-ed5c-4435-b567-e0b873360a48@app.fastmail.com>
- <72c71247-8b54-4820-b25d-34f659e7f957@app.fastmail.com>
- <20260204153402.GR2275908@black.igk.intel.com>
- <0d13a547-5f4c-4d5b-83e2-3530469d36c1@app.fastmail.com>
- <20260205103129.GT2275908@black.igk.intel.com>
- <1654dd48-c86b-4756-82cf-d1fec5732d60@app.fastmail.com>
- <179648820320.14288.1822100622136732138@gmail.com>
+	dkim=pass (2048-bit key, unprotected) header.d=leemhuis.info header.i=@leemhuis.info header.a=rsa-sha256 header.s=key2 header.b=SUMxcx8T
+Received: from mors-relay-2502.netcup.net (localhost [127.0.0.1])
+	by mors-relay-2502.netcup.net (Postfix) with ESMTPS id 4jjcRF4VGZz6TlW;
+	Mon,  7 Dec 2026 10:35:53 +0100 (CET)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=leemhuis.info;
+	s=key2; t=1796636153;
+	bh=IOjovLgPJZ2LNgN/QSG6TnzansbpvspyPP5TZqiF1zs=;
+	h=Date:Subject:To:Cc:References:From:In-Reply-To:From;
+	b=SUMxcx8TBg3kRHM/xJRI8Na1nH8rS0YD46Ls9/er7Y9ksG9hAjhnrnPKElOdSSUMo
+	 tM6HKhUrVePwCL/cIakFpcf3n7jlHzv30wbP/KtrOYJ8WfcvZFTJxtuh75yhS/KTqn
+	 7acRkpXgnmRxXtElECaP1wdMBt/uT0Qd30c5tN2fIoXOYsJ+J7Ac16h88kzIIAkX8l
+	 JgBUli/QI618EZyuvYUXjqNuqBwx2dHs26OK1/lgfSogm1rXBz2Fgo43AEH9bpcFk1
+	 1JHtcn+BLmstSlX5qBbL/THYZaPmc1kL3gTqP0NbDCXgRmMwCbfjIm8SJWBWHQrLJA
+	 ucyjftIHgsxOw==
+Received: from policy02-mors.netcup.net (unknown [46.38.225.35])
+	by mors-relay-2502.netcup.net (Postfix) with ESMTPS id 4jjcRF3g0Wz4yVM;
+	Mon,  7 Dec 2026 10:35:53 +0100 (CET)
+Received: from mxe9fb.netcup.net (unknown [10.243.12.53])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange ECDHE (P-256) server-signature RSA-PSS (2048 bits) server-digest SHA256)
+	(No client certificate requested)
+	by policy02-mors.netcup.net (Postfix) with ESMTPS id 4jjcRD4Hx6z8svZ;
+	Mon,  7 Dec 2026 10:35:52 +0100 (CET)
+Received: from [IPV6:2a02:8108:8984:1d00:a0cf:1912:4be:477f] (unknown [IPv6:2a02:8108:8984:1d00:a0cf:1912:4be:477f])
+	by mxe9fb.netcup.net (Postfix) with ESMTPSA id 8DB215F9ED;
+	Mon,  7 Dec 2026 10:35:36 +0100 (CET)
+Authentication-Results: mxe9fb;
+        spf=pass (sender IP is 2a02:8108:8984:1d00:a0cf:1912:4be:477f) smtp.mailfrom=regressions@leemhuis.info smtp.helo=[IPV6:2a02:8108:8984:1d00:a0cf:1912:4be:477f]
+Received-SPF: pass (mxe9fb: connection is authenticated)
+Message-ID: <9831f184-7a57-4c99-8871-79f555389f24@leemhuis.info>
+Date: Mon, 7 Dec 2026 10:35:34 +0100
 X-Mailing-List: regressions@lists.linux.dev
 List-Id: <regressions.lists.linux.dev>
 List-Post: <mailto:regressions@lists.linux.dev>
@@ -91,154 +74,49 @@ List-Unsubscribe: <mailto:regressions+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:regressions+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <179648820320.14288.1822100622136732138@gmail.com>
-Organization: Intel Finland Oy - BIC 0357606-4 - c/o Alberga Business Park, 6
- krs, Bertel Jungin Aukio 5, 02600 Espoo
+User-Agent: Mozilla Thunderbird
+Subject: Re: [REGRESSION] md/raid10: far-layout member left with stale data
+ after bitmap re-add (6.11+, 6.12.y, 6.18.y)
+To: Eric Hagberg <ehagberg@janestreet.com>, linux-raid@vger.kernel.org,
+ Song Liu <song@kernel.org>, Yu Kuai <yukuai@fygo.io>
+Cc: Li Nan <magiclinan@didiglobal.com>, Xiao Ni <xiao@kernel.org>,
+ stable@vger.kernel.org, regressions@lists.linux.dev
+References: <20261130193139.1401044-1-ehagberg@janestreet.com>
+From: Thorsten Leemhuis <regressions@leemhuis.info>
+Content-Language: de-DE, en-US
+In-Reply-To: <20261130193139.1401044-1-ehagberg@janestreet.com>
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 7bit
+X-PPP-Message-ID: <179663613713.1582021.8847888696680562239@mxe9fb.netcup.net>
+X-Rspamd-Server: rspamd-worker-8404
+X-Rspamd-Queue-Id: 8DB215F9ED
+X-NC-CID: TGHoLj0LUZz9O1CwJx4ygHODVY2e8F+AduczRyNa0dlqqVIjk7c=
 
-On Sat, Dec 05, 2026 at 01:30:03PM -0300, Javier MV wrote:
-> Hi,
-> 
-> I hit the same problem on another machine: a Lenovo ThinkBook 14 G4 IAP
-> (type 21DH, Alder Lake-P, FocalTech FTCS0038 touchpad), with the latest
-> BIOS (JFCN51WW), kernel 7.3.7 and mkinitcpio 42. I think I found what
-> drives IRQ 27: the firmware leaves the touchpad's interrupt pad routed
-> straight to IO-APIC line 27, the LPSS I2C controller's line, and that
-> line reads as asserted while the touchpad sits idle. Details below.
+On 11/30/26 20:31, Eric Hagberg wrote:
+>
+> On 6.12.y and 6.18.y, re-adding a member to a RAID10 array with the far
+> layout and an internal bitmap can complete "successfully" ([UU]) while
+> the re-added member still holds stale data for regions written while it
+> was absent. 6.1.y is not affected. This was seen on 2-disk
+> far=2 arrays (NVMe, internal bitmap, 64 MiB bitmap chunk) after a member
+> dropped out and came back; filesystems on the arrays were corrupted and
+> "check" reported non-zero mismatch_cnt.
 
-Thank you very much! This indeed sounds like a very plausible explanation.
+Thx for the report.
 
-> 1. Pad 82 as found at boot
+> [...]
+> Questions:
 > 
-> The touchpad's interrupt is GPIO 135 of INTC1055:00, pad 82 (I2C3_SCL).
-> The firmware locks only its TX side ("LOCKED tx"), so the kernel can
-> still reconfigure it. I booted with modprobe.blacklist=i2c_hid_acpi
-> and read /sys/kernel/debug/pinctrl/INTC1055:00/pins before and after
-> "modprobe i2c_hid_acpi":
-> 
->                            at boot       after i2c_hid_acpi binds
->   PADCFG0                  0x80100102    0x80800102
->   GPIROUTIOXAPIC (bit 20)  1             0
->   RXINV (bit 23)           0             1
->   PADCFG1                  0x0000301b    0x0000281b
->   INTSEL                   27            27
-> 
-> So pad 82 is routed directly to IO-APIC line 27 when Linux takes over;
-> I assume the firmware leaves it that way. That is the line of the LPSS
-> I2C controller (00:15.0, shared by idma64.0 and
-> i2c_designware.0). No other PCI device is on that line. The routing is
-> only cleared when i2c_hid_acpi binds: i2c_acpi_get_irq() ->
-> irq_set_irq_type() -> intel_gpio_irq_type(), which clears bit 20 and
-> sets RXINV. The firmware routes two unused pads the same way (84 -> 29,
-> 116 -> 61).
-> 
-> 2. The idle line is what drives the storm
-> 
-> To read the pad while the storm was still going, I booted with
-> "modprobe.blacklist=i2c_hid_acpi noirqdebug", so IRQ 27 was never
-> disabled. It kept firing at ~18,000 interrupts/s. During the storm, pad
-> 82 read PADCFG0 = 0x80100102: still routed to the IO-APIC, RXINV = 0,
-> and GPIORXSTATE (bit 1) = 1. The line was high, i.e. idle for an
-> active-low interrupt: the touchpad was not holding it low. Loading
-> i2c_hid_acpi then stopped the storm at once (the IRQ 27 count froze),
-> and the touchpad got its first interrupt on its own GPIO IRQ.
-> 
-> So an idle touchpad on this pad is enough to keep IRQ 27 asserted. My
-> reading of why: _PRT routes INTA of 00:15.0 straight to GSI 27, so the
-> line is level-triggered, active-low. Going by coreboot's Intel GPIO
-> code, a pad routed to the IO-APIC must send an active-high signal into
-> the ITSS, which inverts it for an active-low line. With RXINV = 0, the
-> idle-high line arrives as asserted. I couldn't read the ITSS polarity
-> registers to confirm that last step (they read as all ones from
-> /dev/mem).
-> 
-> 3. Why it depends on load order
-> 
-> The storm starts when idma64 requests IRQ 27 and unmasks it, and it ends
-> when i2c_hid_acpi binds and clears the routing. Whether the kernel
-> disables the line depends on how long that window is. Before
-> 9140ce47872b, idma64 claimed every interrupt, so the line was never
-> disabled whatever the window.
-> 
->   - Failing boot (mkinitcpio 42): intel_lpss/idma64 load from the
->     initramfs at ~1.31 s, pinctrl_tigerlake and i2c_hid_acpi from disk
->     at ~2.92 s and ~3.00 s. IRQ 27 is disabled at 2.98 s, after ~100,000
->     interrupts: the routing is cleared ~20 ms too late.
->   - intel_lpss kept out of the initramfs: everything loads from disk,
->     ~40 ms apart: ~2,400 interrupts, far below the ~100,000 that make
->     the kernel disable the line. The touchpad works.
->   - pinctrl_tigerlake and i2c_hid_acpi added to the initramfs as well:
->     idma64 probes at 1.321 s and i2c_hid_acpi binds at ~1.326 s. IRQ 27
->     is never disabled, and the touchpad works and is ready at ~1.5 s.
->     That's what I run now.
-> 
-> This may also explain correctmost's "Test 2" (i2c-hid modules in the
-> initramfs, touchpad still failing): if the Intel pinctrl driver for that
-> platform wasn't in the initramfs too, I believe i2c_hid_acpi defers its
-> probe until the GPIO controller shows up, and the routing is cleared
-> late anyway.
-> 
-> 4. Possible directions, and questions
-> 
-> I can see a few ways to deal with this, but I don't know this code well
-> enough to judge which one is right:
-> 
->   - In the Intel pinctrl driver: clear the direct IO-APIC routing of
->     pads that ACPI declares as GpioInt earlier, e.g. when the GPIO
->     controller probes, instead of waiting for the consumer driver to
->     bind. I don't know whether some platforms rely on that routing on
->     purpose (this firmware also routes two unused pads that way).
+> 1. Does this analysis look right to you?
+> 2. What is the preferred fix for 6.12.y and 6.18.y: backporting
+>    7435b73f05fb together with the patches it depends on, or a smaller
+>    targeted fix?
+This is not my area or expertise, but as nobody afaics replied so far
+let me give it a shot FWIW:
 
-But we parse the GpioInt() at the platform device instantiation, I don't
-remember when for this case, but it might be that pin control simply has no
-such information at the probe time.
+Usually the stable team prefers to stay close to mainline, so they
+likely prefer "backporting 7435b73f05fb together with the patches it
+depends on". But note the "usually" and "likely": if that would mean
+huge changes then the other option will likely be preferred.
 
->   - The same, limited by DMI to affected models, if a general change is
->     too risky.
-
-Maybe. But it's already quite a long list of the machines and in some cases
-the IOxAPIC RTE is not #27.
-
->   - Leave the kernel alone and have distributions load the pinctrl
->     driver and i2c_hid_acpi together with intel_lpss. It works here, but
->     it depends on timing and on every distro getting it right.
-
-Sounds like a workaround and not a solution.
-
-A missed one:
-
- - Push OEM to fix the BIOS (unrealistic, I think)
-
-> If you'd like me to work on any of these, please point me in a
-> direction: I'm happy to write and test a patch, or to try anything you
-> send on this machine.
-> 
-> correctmost: could you check whether your touchpad's pad is routed the
-> same way? With i2c_hid_acpi blacklisted, bit 20 of its PADCFG0 in
-> /sys/kernel/debug/pinctrl/<your GPIO controller>/pins would be set.
-> 
-> Two things I couldn't verify, in case someone knows or can find out:
-> whether the ITSS inverts IRQ 27, which would make the idle line read
-> as asserted, and whether the firmware routes pad 82 to the IO-APIC on
-> purpose.
-
-You can add apic=debug to the kernel command line and check the flags.
-
-> Attached (xz):
->   - dmesg-fail.txt: failing boot, initcall_debug ignore_loglevel
->   - pins-during-storm.txt: INTC1055 pins during the storm, as found
->     at boot
->   - pins-after-i2c-hid.txt: the same after i2c_hid_acpi binds
-> 
-> I also have initcall_debug logs of a working boot with intel_lpss loaded
-> late, and of the current setup (pinctrl and i2c_hid_acpi in the
-> initramfs), if useful.
-> 
-> Thanks for all the work you already put into this thread.
-
--- 
-With Best Regards,
-Andy Shevchenko
-
-
+Ciao, Thorsten
