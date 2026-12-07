@@ -1,86 +1,55 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.52
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796678260;
-	b=GUYQeLEEpA96vMJY3iWbfOMAjXYUQAIo8AjN0YzzrZBT2knAYdfTX2HvdQxlh3+SmxLJ
-	 gNLitCsof2jDsF4qL0RS5c2UNtPMPEfy5RG6ak11gGJVYn9wDf4CeiInM1iMNvVyj+5en
-	 914pqEYkNPshw/LkzhfGrb4vcc5TinQcg8kFsH/pjO7ZcIp+vZGQMvgULU7LwhRINnugo
-	 MlCjPjiHieI7J+J3vGygFJuWfkf/x52su7KwNWrxP6q6wHtVjdUwzCzzIIol2PoBcLlqS
-	 aEK3SXYc8hUVhTE/4Cdk+snaItcqL8hBQxJghMw5EJK5O2KrZEJLIgAOM0S4EfOHMzw==
+	t=1796678676;
+	b=FzRmzoe7RQf4YvmVXLAxBvu9g9gx33C8qux5dcCrg3Aezh6W5Lba0qgDneTBWYJnIYTp
+	 zt6OHyPx4bGcxDXlroYKRayUdJtoc4A9WnC9CD/FKkz2RCwpkTWnFpZgC3voRf8yJjPAm
+	 S4ElvxyOD1QROMx7/FQWXBPPheYndSe6V6N8pWOzsOcxi4DM+Kn0IbfOamiEoZyOKjx8+
+	 FC2OHIm+EY1WL59W+tEIVoov3dFwfWvNUlPzpKnLHbalscaZozsFOTGDMQKn1bbyRzvmY
+	 5VPmn7r1rIBsKwxRteV+NHtzfW8ztvyxPW0VveR7TiK3dy1qZxpKhRBzHBNgZoz360g==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796678260;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 Message-ID:Date:MIME-Version:User-Agent:Subject:To:Cc:References:
-	 Content-Language:From:In-Reply-To:Content-Type:
-	 Content-Transfer-Encoding;
-	bh=HYU+EdL7riEFnnvIJW+6NlMBGiOGR+x86nAG4bc0H5E=;
-	b=D9Fruq2C4za9r+OrBRUrLRzARE2m9fSBwwGjBSCHOemVGCQS4RrZDzweO/+PdeScsJX/
-	 6d0ez3Vjz885XtJD/OLER0wLiRgqx0xiWehaKeVstOGz9xSRKoHlr2sw7itj+pOBUnP7a
-	 1wCRU2RH8e/FNR2vwEOQldnmwx0wD116fOzaf8GA9D8jNatTa/PK2ijCFsrGBLu3OWCfl
-	 I5gihVUozYipvcHKKslHp4WvqjGmapvSEJ088S4dSIhBgqMY5HkZHyYeU2N+Z5na4Pjo/
-	 /d57XdqKtnHHk7UfzHIswiEctTtxzIxuNkUFAOMWKcXrGplBlzr2PSlR6SYZdW4wBYg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796678676;
+	h=Received:DKIM-Signature:Received:X-Forwarded-Encrypted:
+	 X-Gm-Message-State:X-Received:MIME-Version:References:In-Reply-To:
+	 From:Date:X-Gmail-Original-Message-ID:X-Gm-Features:Message-ID:
+	 Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
+	bh=AzEFqHWMpCQhfbKM04sBABG0tQMatXVyPEWyxTvd8SE=;
+	b=AQj13vZeuonnqZUwzvGLXjsUguoemas3d7+c2dAZpObi0FijsSzRVQ1ulT9Jsi4rHfMs
+	 f+qwDj6W3gjbNsW4lay45U5PyxGe4AcpnIfDfuliDt7GeVUpVa3cBFBa1+NMJzHzmYkpB
+	 6juRH+W0dwL4Ej4+w0N0XWYi4fFQ6sFCz6ION39bB1LXKJzB4rDX2xyc1PNOp8iFr3uO4
+	 JuhCQIcDquOCLglDeh+roIxAaUXIF3Q3Wighm68mMrasherkR5QvkAxKVz/xndbzMrkjD
+	 C/SshF0y7Qsefu2kKwMYHPnMRhebk/em9ww8VBXksErjTO5twH9mixBIMohR6qJ7ULA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=method-b.uk;
-	spf=pass smtp.mailfrom=method-b.uk;
-	dkim=pass header.d=method-b.uk header.i=@method-b.uk header.a=rsa-sha256 header.s=google header.b=LQ7SxjFi;
-	arc=none smtp.remote-ip=209.85.221.52
-Received: from mail-wr1-f52.google.com (mail-wr1-f52.google.com [209.85.221.52])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=mZTBTgO8;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 86F41606A32F
-	for <regressions@lists.linux.dev>; Mon,  7 Dec 2026 21:17:40 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 86F41606A32F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=method-b.uk
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=method-b.uk
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7762B606A333
+	for <regressions@lists.linux.dev>; Mon,  7 Dec 2026 21:24:36 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=method-b.uk header.i=@method-b.uk header.a=rsa-sha256 header.s=google header.b=LQ7SxjFi
-Received: by mail-wr1-f52.google.com with SMTP id ffacd0b85a97d-4c4b8e58cfeso3166972f8f.3
-        for <regressions@lists.linux.dev>; Mon, 07 Dec 2026 13:17:40 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=method-b.uk; s=google; t=1796678259; x=1797283059; darn=lists.linux.dev;
-        h=content-transfer-encoding:content-type:in-reply-to:from
-         :content-language:references:cc:to:subject:user-agent:mime-version
-         :date:message-id:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=HYU+EdL7riEFnnvIJW+6NlMBGiOGR+x86nAG4bc0H5E=;
-        b=LQ7SxjFiwhGcBnWHCju+SwmtZkp6f3i9ImqrNHKwdd+71jKf+mDmyoUNnv6luo4gIz
-         Ccvk7AxfXjUk8/Ab/PRsZxzpbNiXVfAPRqmVwTPprnqg3658XYcck+SO7KaJ7kRTTikG
-         I4l13d6y0X9stIK3xQXRUP1797bIWU/OUxfAc=
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796678259; x=1797283059;
-        h=content-transfer-encoding:content-type:in-reply-to:from
-         :content-language:references:cc:to:subject:user-agent:mime-version
-         :date:message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=HYU+EdL7riEFnnvIJW+6NlMBGiOGR+x86nAG4bc0H5E=;
-        b=aVCZ+al1Hn13r5a53cqgOYmRgWjm0Q2oNqZEYeJ9vxh/ND/O2oeuyVCR8MaORF7D60
-         FjE5hemSvQNRlj7zaA+X7yAt6pdUPlp0inCHWAENNjh1BUduhOT45noeiH3nXNWX/U3N
-         +8dfn23+Pn3GLg/KBELUXieWPakxxh6iN8rAsbqehPKFwIkpY7Pcitqun5P9HHPSD/U6
-         hMewWHK3gK/KM7PDbI0CG98dxzc+3vB9+/RkFYmUUY+zO9CbVGcQp5fDSkxJ6YyBUiND
-         9dkSKZbPWKSifkkah/A+jpQLdk5UfP+fANMYlYurcvXYTEP4nGRfidh0HBz0PKyyAmNN
-         UYPQ==
-X-Forwarded-Encrypted: i=1; AL+hErFN/8P+C9U1FANPvWfIm6h1VgqtfasGHIhAlj9SbDD0RgXGqWqtovb+cSq1IVa5wBa0BQtgo8XV5y/WhQ==@lists.linux.dev
-X-Gm-Message-State: AB4q+uGHSn/5cMeAEUMgSlGOmkUgLX+R8+zgb8QCva3wyOYiz7YIi3ck
-	YN5XhV+t9YvshWjtzXmFccTMSOmdPrETd8fYENM/mWnQykKZxFUW8sbQNl87biMhMTU=
-X-Gm-Gg: AZFdTZff+wLtVPENLEa39hXycmrUs9ZYFXr/ziE5lL9DXGEw+Pr9tmUXGRrmJFhpSkj
-	ZR9dLrb2CcBQbdy5u6DIKrGO5tuOx5V/nUwKcFx3/dxKOYMP4EB9QXioM5+RnqnTbg89jIUxcYO
-	rMJSSCdlhdGdcRzj8HesoeabLxgSgAyc4BXVc0nLgpLIVnWj/tErBEQGrDm+1IK6+Tx/lxD11K5
-	fYzmm5DYnxo8GxPoZwiAz/JZ80K6SpMp2W7QzsO8vg0g6t6Dn7vhUCU5CWqyFamYW3rcgIUpny1
-	uLO7GA7d1WxwyTl3lsaPs503bbCpQIW0Dn+2HT9yZWqQkZz9o75WTOydkdBAlnZX6ZI/d1M9eUT
-	ODfi/bJtAaE31w/1ukT+2gfmpgyKm4p1EcoNV7Mfmw6d3qj4hAT6RKnWCo6RK6p/sClvXE8+QB7
-	pPYdq2r7WbHfXG+L/AU2Ybg7fNDdqq8cyksm0hkqD75oqWPJVri5X1r5mLkvvOdiDGphzCOCSNc
-	Np/AxMXbxt3hQ2bUSYA3ASZWPtmGgv/TA3uie9c+KYjyG4tLJZn81nvlnFD4S++Bxg+E/70IzqZ
-	9CcLp3H4OMPOLzjTSLazvwaQMznfkjhi06jNoJ2n0ZWjobfL71YfcW4RBi52cLb6bHNEJfMy8ID
-	phfvN/J5yEKdOGgs9e22ArWzPx+OKsViQuq57F3W1Ttg=
-X-Received: by 2002:a05:6000:29ca:b0:4cd:b144:5cfc with SMTP id ffacd0b85a97d-4d1ea1d5f47mr17887915f8f.33.1796678258794;
-        Mon, 07 Dec 2026 13:17:38 -0800 (PST)
-Received: from [192.168.1.182] ([193.9.15.111])
-        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4dc5e609a9csm4866170f8f.58.2026.12.07.13.17.37
-        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
-        Mon, 07 Dec 2026 13:17:38 -0800 (PST)
-Message-ID: <9e81be06-d779-47c4-8058-85ec4da66688@method-b.uk>
-Date: Mon, 7 Dec 2026 21:17:43 +0000
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=mZTBTgO8
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 308011F00A07
+	for <regressions@lists.linux.dev>; Mon,  7 Dec 2026 21:24:36 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796678676;
+	bh=AzEFqHWMpCQhfbKM04sBABG0tQMatXVyPEWyxTvd8SE=;
+	h=References:In-Reply-To:From:Date:Subject:To:Cc;
+	b=mZTBTgO8CzY1F+PSCu5z1hfAtOYlzwZ5dcqaVEt9gORiYWN2YHq3t89Z1em2Oqr09
+	 qR8GhlpTlIFfHoM6YDkjEmwmk5pwxZ+MptPI+2jfdQEnrz8+s0UsWq6Rd+VSCb9hfj
+	 mGxvU+V7epw4ZSnVCZbRcxvzaF/p1/Uh6pWZHwEBzTC5mJZJAVXfoIDmcueg0CrfLc
+	 lt2A/H0LWGrFie8e4RXJNgiBP7YbsadIG8co6OmZXDdMb9muwRAM5nKSNXpR0tnCmQ
+	 8EmRFln9ss1pcdcZkawC6Ngkq+hx56gqxpW44Ptjm5M0+0bj7GFYqkzZ7jVtZWsytT
+	 X3oEgStGKaZ9A==
+Received: by mail-lf1-f44.google.com with SMTP id 2adb3069b0e04-5c3a2facce9so800561e87.2
+        for <regressions@lists.linux.dev>; Mon, 07 Dec 2026 13:24:36 -0800 (PST)
+X-Forwarded-Encrypted: i=1; AL+hErFN0kju+W8Lqklb3cWadSbyKyCuO+6O+CBEiW1vNQxFTrTVnUQZeg4oiNNBXVHH2rA03JWdQKInO+4qLg==@lists.linux.dev
+X-Gm-Message-State: AB4q+uG8Fk0pt0AyMzcdr9V9RQU7TQm/OmGvEAfjEW0H5hdewnIjmUxH
+	g6c011kaqR0wQTbGThX21N7PSPFQFxh7WRBtJ4v6MQvhfnDjiEfi/mT/50XBJFuaULo/I3oGsFP
+	DXcrGrDrBsOalAifdouA53UExLkDYx2o=
+X-Received: by 2002:a05:6512:308c:b0:5c3:8271:7387 with SMTP id
+ 2adb3069b0e04-5c38617e067mr3041162e87.39.1796678674556; Mon, 07 Dec 2026
+ 13:24:34 -0800 (PST)
 X-Mailing-List: regressions@lists.linux.dev
 List-Id: <regressions.lists.linux.dev>
 List-Post: <mailto:regressions@lists.linux.dev>
@@ -90,75 +59,97 @@ List-Unsubscribe: <mailto:regressions+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:regressions+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH] 9p: fix data corruption with writeback caching during
- concurrent stat
-To: Thorsten Leemhuis <regressions@leemhuis.info>,
- Dominique Martinet <asmadeus@codewreck.org>
-Cc: David Howells <dhowells@redhat.com>, Pierre Barre <pierre@barre.sh>,
- ericvh@kernel.org, lucho@ionkov.net, linux_oss@crudebyte.com,
- v9fs@lists.linux.dev, linux-kernel@vger.kernel.org,
- Linux kernel regressions list <regressions@lists.linux.dev>
-References: <20251227083751.715152-1-pierre@barre.sh>
- <1667424.1771432276@warthog.procyon.org.uk>
- <e2c960ca-7b29-45e1-b650-849fc357f8b0@method-b.uk>
- <av2r8RSBGsPlDPPG@codewreck.org>
- <e1ebced6-011d-497e-88c2-349fa5e2a54f@leemhuis.info>
-Content-Language: en-US
-From: Michael Mulqueen <mike@method-b.uk>
-In-Reply-To: <e1ebced6-011d-497e-88c2-349fa5e2a54f@leemhuis.info>
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 7bit
+References: <20261207204041.9687-1-christian.poetzsch@kernkonzept.com>
+In-Reply-To: <20261207204041.9687-1-christian.poetzsch@kernkonzept.com>
+From: "Rafael J. Wysocki (Intel)" <rafael@kernel.org>
+Date: Mon, 7 Dec 2026 22:24:22 +0100
+X-Gmail-Original-Message-ID: <CAJZ5v0htQdbmWBXgVsNeH3urtDsirtYVXxcn8CWxysz_0B+96Q@mail.gmail.com>
+X-Gm-Features: Aa3M54pmTslfFE541vOAoXdRzcBYcojrbtqZb8W8ZekbTZ3ocsNEpt2EA4N1pjY
+Message-ID: <CAJZ5v0htQdbmWBXgVsNeH3urtDsirtYVXxcn8CWxysz_0B+96Q@mail.gmail.com>
+Subject: Re: [REGRESSION] 6.12.119+: USB-A ports on ThinkPad T480 lose power,
+ EC.PUBS power resource left off
+To: =?UTF-8?Q?Christian_P=C3=B6tzsch?= <christian.poetzsch@kernkonzept.com>
+Cc: "Rafael J. Wysocki" <rafael@kernel.org>, linux-acpi@vger.kernel.org, 
+	linux-usb@vger.kernel.org, regressions@lists.linux.dev, 
+	stable@vger.kernel.org
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
 
-Hi Thorsten and Dominique,
+On Mon, Dec 7, 2026 at 9:43=E2=80=AFPM Christian P=C3=B6tzsch
+<christian.poetzsch@kernkonzept.com> wrote:
+>
+> Hi,
+>
+> since 6.12.119 the USB-A ports of my ThinkPad T480 (20L50000GE, BIOS
+> 1.56, EC 1.22) lose their 5V supply. 6.12.118 works, 6.12.121 (latest
+> 6.12.y) is still broken. Kernels are the Debian trixie builds
+> 6.12.118+deb13-amd64 and 6.12.121+deb13-amd64. Mainline not tested yet.
+>
+> Symptoms on 6.12.121:
+> - As soon as a USB-C power source (the Lenovo charger or a dock) is
+>   connected, both USB-A ports on the PCH xHCI (8086:9d2f, 00:14.0) stop
+>   working: devices do not enumerate and a phone does not charge.
+> - The kernel logs nothing at all, no connect, no error.
+> - The ports stay dead after the charger is removed, until a full
+>   power-off.
+> - In the BIOS setup screen both ports supply power.
+>
+> The xHCI's ACPI companion uses PUBS for D0-D2 and wake (DSDT excerpt,
+> PUBS is the only power resource it references):
+>
+>     Name (_PR0, Package (0x01) { \_SB.PCI0.LPCB.EC.PUBS })
+>     Name (_PR1, Package (0x01) { \_SB.PCI0.LPCB.EC.PUBS })
+>     Name (_PR2, Package (0x01) { \_SB.PCI0.LPCB.EC.PUBS })
+>     Name (_PRW, Package (0x03) { 0x6D, 0x03, \_SB.PCI0.LPCB.EC.PUBS })
+>
+>     PowerResource (PUBS, 0x03, 0x0000)
+>     {
+>         Method (_STA, 0, NotSerialized)
+>         {
+>             If (\H8DR) { Local0 =3D HUBS }
+>             Else { Local0 =3D (\RBEC (0x3B) & 0x10) }
+>             ...
+>
+> sysfs on 6.12.118:
+>
+>     \_SB_.PCI0.LPCB.EC__.PUBS in_use=3D1
+>     \_SB_.PCI0.XHC_ state=3DD0 real=3DD0
+>
+> sysfs on 6.12.121 (on battery and with the charger connected, also
+> after writing "on" to /sys/bus/pci/devices/0000:00:14.0/power/control):
+>
+>     \_SB_.PCI0.LPCB.EC__.PUBS in_use=3D0
+>     \_SB_.PCI0.XHC_ state=3DD3hot real=3DD3hot
+>
+> Evaluating \_SB.PCI0.LPCB.EC.PUBS._ON with acpi_call on 6.12.121
+> brings both ports back immediately, also with the charger or the dock
+> connected.
 
-On Mon, 7 Dec 2026 at 11:23, Thorsten Leemhuis wrote:
+So something is amiss because the power resource should be turned on
+when the xHCI is resumed.
 
-> Michael, Dominique below mentioned that it was helpful if you could
-> post the forwarded patch from David (and I guess ideally with a
-> tested-by). Could you do that maybe?
+> Reverting these two commits on top of 6.12.121 restores the 6.12.118
+> state:
+>
+>   5b9a6f177d60 ACPI: PM: Avoid initializing power management for
+>                absent devices
+>                (upstream b91ad39f29ce, 6.12.121, fixes the one below)
+>   4c20b872f666 ACPI: scan: Stop calling acpi_bus_init_power() early
+>                (upstream 2f4ddf2bd1ba, 6.12.119)
+>
+>     \_SB_.PCI0.LPCB.EC__.PUBS in_use=3D1
+>     \_SB_.PCI0.XHC_ state=3DD0 real=3DD0
+>
+> and both USB-A ports keep working with the dock connected.
+>
+> Before 2f4ddf2bd1ba, the extra reference described in its commit
+> message seems to have kept PUBS on permanently on this machine. Now
+> the xHCI companion is in D3hot, PUBS has no user, it is turned off,
+> and the EC cuts the port power once external power is connected.
 
-Thanks for the nudge, I got part way through digging into this more
-thoroughly, it all got rather more complicated and then I got busy with
-other things.
+Keeping the power resource always on should not be necessary for
+things to work though.
 
-I have found another facet of this bug that leads to an unrecoverable
-hang - it has existed since v6.8 and still does in mainline. I can't
-come up with a real world workload that would trigger this hang, but I
-presume you'll still want to fix since any local user with write
-permissions could use it as a DoS on the mount. Is it OK to post
-details and a reproducer for this on the public list? David's patch
-does not resolve the preexisting hang. The good news is that Pierre's
-v2 patch seems to solve the hang as well as the corruption - possibly
-worth reconsidering that approach?
-
-I've found two ways that David's patch can oops (original and my
-minimal rebase):
-
-1. NULL pointer dereference in v9fs_vfs_getattr_dotl() - every stat on
-   cache=loose, only on unmount on other modes.
-2. NULL folio in netfs write collection - occurs in same conditions as
-   the hang I mentioned
-
-The 1st oops is simple enough to fix. Would it still be helpful for me
-to submit David's patch with the rebase and a fix for the 1st oops? I'm
-not sure where to start with fixing the hang or the 2nd oops.
-
-On Wed, 18 Nov 2026 at 13:45, Dominique Martinet wrote:
-
-> I expect this isn't making more noise because applications
-> generally don't stat what they're doing but also that cache modes aren't
-> default so probably aren't used all that much...
-
-Agreed. The project I'm working on is a development sandbox, and it
-turns out that all sorts of dev tooling makes assumptions that break
-without the behaviour that cache=mmap unlocks, so I'm probably stressing
-the lightly trodden paths.  But for the record, this can be triggered
-in more realistic ways, my reproducer only does it that way to make
-it simple and reliably reproducible. You can trigger this bug with a
-mount-side O_APPEND writer process and a mount-side tail -f (polling as
-it does by default on 9p). SQLite can trigger this as a single process
-because it stats itself a lot.
-
-Cheers,
-Mike
+Please send a dmesg boot log from 6.12.121 on this system with
+dyndbg=3D"file device_pm.c +p; file glue.c +p" in the kernel command
+line.
