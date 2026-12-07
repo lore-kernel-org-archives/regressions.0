@@ -1,60 +1,61 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=79.135.106.101
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796659277;
-	b=jX0gnDv0/MDBQKFI/BIilaJ1QA3ru4VA3LgIRRT6QG8M6s9eCZMNcI9nhcBYxsWorYHB
-	 rHzqnH4bk+6nhA2NN0vZJOYCx9My/003KvjzFFljyZ5GkrXqDAl4A77ecjEbSeSbq443O
-	 Fcm6JnAX36L8qcWj2xjhS4TfnKNi+/tsiT+cPepqZl2Zwt1Ft/wKRke1lYejBC0Y40akf
-	 Y8fzpbnTRGpBJs+fxswgAX77V9tV4saN4n5fIjiHa/IUlgOnPQSEzdBozW9NbIkU6xOlC
-	 dqKCCVJZSj27qCs8+fBf3DPmNRJJh4Bz049R67BS79APmkAWFPlIXX/E3bKsbL1y1qA==
+	t=1796663362;
+	b=XFZGwArVz57WNx4JSZxdl05RdLyvy02ZX6y8rT7hIStfttIWl6IX225fS9k7Bs8KwGcM
+	 JROnPxuHo3mXX++fwL7N9gBns7mQ9HPpxss0O0yBudSZk5hh0t9c6gRLTjW3R5RahKZxQ
+	 co9zCz1p8oUABab1m/oI9q8GllCsK+0P7aZJCgAcppI3ybJ1/Ww6T2zHP0PHdhELCjTFQ
+	 zM4WlG8u+yFc9uJeBTbDfdM6JqzTo6HFw4xu1M4EP5tWdyFmnXqVlA7wBqH1hWUilJB9/
+	 KhxQX6xR9RNDA74uZ6MNbfF9T/qeGMCx9N+obVhMnIVEGEPDKFfE7zh98cYO0Dg9jjA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796659277;
-	h=DMARC-Filter:DKIM-Signature:Date:To:From:Cc:Subject:Message-ID:
-	 In-Reply-To:References:Feedback-ID:X-Pm-Message-ID:MIME-Version:
-	 Content-Type:Content-Transfer-Encoding;
-	bh=agyswj0mc6U7Eq6a/j4Q9QD/pgH7kqW5DH3PXj/9WDk=;
-	b=n+3otMvB3/cBdnuul2wmzxZ6P9aeY0SZKk/ZajgoViIYLB2VQdG4jw0O7huvHyDbbqtP
-	 Y5c4ZTzlSp72UyoYTYnzCY1x0+vSLf8+a9zWpX/YbICCQQyQYeq2E4gi+z4hapYPo6X85
-	 NjutPhYVlgSmZPqvLTS2FevPv1oGaYi+pvjGsulfysvWwfflDFkh9FaU5nuUNQkH9n0dT
-	 JyzgPOU8h3LrC0hzVYOT5V12w2z5IG1WWbgbNqaO2c7kpgsdQl322WVuTWrWBaP4zAqYO
-	 WGAu1Ce9o61y7ye47O2VwP65GPGj4inHm/CgbWLjbDCRawby/CTHankN5kLxgbPNoLA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796663362;
+	h=Received:DKIM-Signature:From:To:Cc:In-Reply-To:References:Subject:
+	 Message-Id:Date:MIME-Version:Content-Type:Content-Transfer-Encoding:
+	 X-Mailer:X-Developer-Signature:X-Developer-Key;
+	bh=HLlF8r4Snasr7sUsefiRmvePDr2wTVImYfsoBZyGaq4=;
+	b=BlmQwDqcb6iV4mdEU9IsezhRmM3lWjkjcv/k8rVkXGEZ0nqEGcDqEC12Obh8ccUafnI0
+	 J0i/DywFHcbNQ46Zgy8zOJMvEQGGu6tR9Zy+G5ilWBnFUeTs9MaJOyFwyKd+jDg8ggL6F
+	 DAFY15EwVpXI0X3j3iNcXwMRgr1q7WPvVL8P3viD82/40SBFISwGk8Q6RmpZG+e/uAhK6
+	 VSYM4kalzgNQ3SqWwMx63jpw/qwl3U9lN8emBgBe5vAZvteLJGJCGwgm9fDA7fRqk7iZf
+	 w6tyGz8IWOtRobjckFEjjHMBqglEoJ71Qm+J87tTE/80HGgXGYTeVuP1TnFblQW1UsA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=protonmail.com;
-	spf=pass smtp.mailfrom=protonmail.com;
-	dkim=pass header.d=protonmail.com header.i=@protonmail.com header.a=rsa-sha256 header.s=protonmail3 header.b=XDPh2n2X;
-	arc=none smtp.remote-ip=79.135.106.101
-Received: from mail-106101.protonmail.ch (mail-106101.protonmail.ch [79.135.106.101])
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="G/im5HYK";
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E18D8606A33A
-	for <regressions@lists.linux.dev>; Mon,  7 Dec 2026 16:01:16 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E18D8606A33A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=protonmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=protonmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E92F3606A31D;
+	Mon,  7 Dec 2026 17:09:21 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=protonmail.com header.i=@protonmail.com header.a=rsa-sha256 header.s=protonmail3 header.b=XDPh2n2X
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=protonmail.com;
-	s=protonmail3; t=1796659273; x=1796918473;
-	bh=agyswj0mc6U7Eq6a/j4Q9QD/pgH7kqW5DH3PXj/9WDk=;
-	h=Date:To:From:Cc:Subject:Message-ID:In-Reply-To:References:
-	 Feedback-ID:From:To:Cc:Date:Subject:Reply-To:Feedback-ID:
-	 Message-ID:BIMI-Selector;
-	b=XDPh2n2XpOEnKAz8sGbm2sB8+UuAQ/oHrVbDi3y0YpiDaXC/PU9ug/eLm4gf7gKgo
-	 6JWQEk++YK5qhobnlMqcOo7kuDUMS4NAMcS8aPSL6g8qClvCfWJI1oRCURc1CZGW3i
-	 N10BMQyX/LmGo+vNkdiY3JTzLUwZnZd70+QhM6duA6JXdmDuEO9+hF12Xc386o2QoI
-	 zVLh+pQT6f4AIXBeaYYR+h7dAP0b4SII5cvI5kcumkWK9zvZBRd47r+QjRX689P+VE
-	 iE89CYvat4N58DHjKcImAF/SwK/wW6NMKKXu3rf+7w3XEe+FUrJ/z+5+KGDsYh6eBW
-	 QaadDMzXpZBcg==
-Date: Mon, 07 Dec 2026 16:01:07 +0000
-To: Laurence Oberman <loberman@redhat.com>
-From: 70sp <70sp@protonmail.com>
-Cc: Tobias Laas <tobias.laas@posteo.de>, Thorsten Leemhuis <regressions@leemhuis.info>, Baolu Lu <baolu.lu@linux.dev>, Bart Van Assche <bvanassche@acm.org>, Lu Baolu <baolu.lu@linux.intel.com>, Jason Gunthorpe <jgg@ziepe.ca>, Joerg Roedel <joro@8bytes.org>, Damien Le Moal <dlemoal@kernel.org>, Jens Axboe <axboe@kernel.dk>, regressions@lists.linux.dev, linux-block@vger.kernel.org, linux-ide@vger.kernel.org, iommu@lists.linux.dev, linux-kernel@vger.kernel.org, David Woodhouse <dwmw2@infradead.org>, Will Deacon <will@kernel.org>, Niklas Cassel <cassel@kernel.org>, Johnathan Chan <johnathanc@novasilicon.dev>
-Subject: Re: [REGRESSION] DMAR fault by Intel H97 SATA controller since "block: Increase BLK_DEF_MAX_SECTORS_CAP" (6.17-rc1)
-Message-ID: <mEStaAe060mxlGEykVSPwUbNwvKyYIPJ1D_SaA8YJFSAP7sWV_o7pt7bKjk_-s_y6gMHdbq8u6dECQjigRASsktL8lvxWep5syPEIkfuXoA=@protonmail.com>
-In-Reply-To: <24bdde86205142ec5e6b08546a12c297e311126a.camel@redhat.com>
-References: <5ad27a97aafbc08a8702d5b90d09cd59@posteo.de> <672d7d54-a485-4e5b-9d5e-d2fd87fe292f@linux.dev> <a02184bb-5ca2-4d3a-a7c8-9a55d1f18f16@leemhuis.info> <82B1AB2F-EC1F-4A79-B791-9C14FAFD6F62@posteo.de> <b60754d048d6eea9bcf8efcbc17fa3b822a374e5.camel@redhat.com> <8be5db5c24af59ff7f83a1b9de978953@posteo.de> <f870897aa128c1dcd38d35d01833469ea87262f9.camel@redhat.com> <2DB1AA7A-ED46-4E7B-83CC-3DE5483D0DFB@posteo.de> <24bdde86205142ec5e6b08546a12c297e311126a.camel@redhat.com>
-Feedback-ID: 144929603:user:proton
-X-Pm-Message-ID: 8b84b569244aca92bf481379221dfb56bf097f83
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=G/im5HYK
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 34CA21F0093B;
+	Mon,  7 Dec 2026 17:09:19 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796663361;
+	bh=HLlF8r4Snasr7sUsefiRmvePDr2wTVImYfsoBZyGaq4=;
+	h=From:To:Cc:In-Reply-To:References:Subject:Date;
+	b=G/im5HYKvCbH5Zr6zCAKh0upC0CmHrl/C6SSNJt9wEQ4gXpZF2iMewE2dcK/Oj9Sa
+	 I+VaVt8l2ZHDhZF+NXKZanwC/bs1D9BDAF3aaTCLiy9Ebq5M2Eh376ddbOT6BEg+PA
+	 vohjfBDrcO9ja1YQxc82s4fJ2nu6BIQTEcG9nHI1GQiQcv/RuiDTJiezC/IdQ/KKvI
+	 Utf147ITmw1ELYpEIOANp5+7DXyvZC4qLsCryD3hU9E6MELQRvQjB3+yGOBGVXXtH+
+	 iXLseNX+aQc+kIrD08zyt3Vr3ar189o6nlt66OVRRXhqGthAvI64Naj+z1jvmKa9yl
+	 zqBtEYTR9xEwQ==
+From: Mark Brown <broonie@kernel.org>
+To: Liam Girdwood <lgirdwood@gmail.com>, linux-sound@vger.kernel.org, 
+ Lee Mann <leepaulmann@gmail.com>
+Cc: Baojun Xu <baojun.xu@ti.com>, Shenghao Ding <shenghao-ding@ti.com>, 
+ Niranjan H Y <niranjan.hy@ti.com>, Waldemar Hamm <waldemarhamm@gmail.com>, 
+ Thorsten Leemhuis <regressions@leemhuis.info>, regressions@lists.linux.dev, 
+ Antoine Monnet <antoine@montane.tech>, 
+ Andrey Golovko <andrey.golovko@gmail.com>, 
+ Pierre-Louis Bossart <pierre-louis.bossart@linux.dev>, 
+ Matthew Schwartz <matthew.schwartz@linux.dev>, linux-kernel@vger.kernel.org
+In-Reply-To: <20261203221826.32755-1-leepaulmann@gmail.com>
+References: <20261203221826.32755-1-leepaulmann@gmail.com>
+Subject: Re: [PATCH v3] ASoC: tas2783-sdw: restore the stereo split when no
+ SDCA function data
+Message-Id: <179665822814.222727.7558352039745699204.b4-ty@b4>
+Date: Mon, 07 Dec 2026 15:43:48 +0000
 X-Mailing-List: regressions@lists.linux.dev
 List-Id: <regressions.lists.linux.dev>
 List-Post: <mailto:regressions@lists.linux.dev>
@@ -64,62 +65,46 @@ List-Unsubscribe: <mailto:regressions+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:regressions+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
+X-Mailer: b4 0.17-dev
+X-Developer-Signature: v=1; a=openpgp-sha256; l=1154; i=broonie@kernel.org;
+ h=from:subject:message-id; bh=EXwW3M3reLgJipHJiPwkXMEkjIZoqD/h2Qjzp1/XfFE=;
+ b=owGbwMvMwCWm/754w+YLFp2Mp9WSGLLFXtiWbYjfLrotmfPlfB61zOCr209ZHooI7bG7bJtfe
+ tBYecabjlIWBjEuBlkxRZa4LO6X9SWv1/AdXNgGM4eVCWQIAxenAExEJ4jhf9h5QQ29tMtSOhv7
+ l/ZGud56fSuM78mnhVaeXW5OKzdwGTMydOjzeGi7rju1pHXmhDIfh4x5K2u7lzUt2vUl8hfvGq8
+ cZgA=
+X-Developer-Key: i=broonie@kernel.org; a=openpgp;
+ fpr=3F2568AAC26998F9E813A1C5C3F436CA30F5D8EB
 
-> Hi Tobias and others
->=20
-> Thanks for bisecting it, that matches the Fixes: c376a3456d8b tag in
-> Bart's patches. The hang at a98db518dde2 looks like an intermediate
-> state within that series rather than a separate problem.
->=20
-> To try to summarize where this stands, as I read the thread:
->=20
->   - Root cause: on Haswell with the iGPU enabled, the igfx DRHD has
->     no superpage support but the BIOS leaves CAP.SLLPS set on the
->     default DRHD. Since c376a3456d8b (v6.13) superpages are no longer
->     masked across DRHDs, and since 9b8b84879d4a (v6.17) block I/O
->     produces 2 MiB mappings by default, which exposes it.
->   - Scope: only with the iGPU enabled (Tobias's test with the iGPU
->     disabled is clean).
->   - Workaround: intel_iommu=3Don,sp_off.
->   - Fix: a quirk disabling superpages in that configuration. There
->     are three variants on the list (Bart's capability check,
->     Johnathan's/Tobias's PCI fixup by device ID, =C5=A0imon's), all of
->     which fix Tobias's system.
->=20
-> Remaining steps, as I see them:
->=20
->   1. Lu: pick the preferred variant.
->   2. =C5=A0imon or Bart (Lu asked =C5=A0imon to repost formally): post it=
- as a
->      proper [PATCH] with Fixes: c376a3456d8b, Cc: stable, and the
->      Reported-by/Closes tags for both reports.
->   3. Tobias: confirm the final version on the Haswell system.
->=20
-> I'll check the final version is a no-op on my Coffee Lake system
-> when it's posted, and pick it up for our downstream backports once
-> merged. Otherwise I'll step back and leave the rest to the IOMMU
-> folks.
->=20
-> Regards,
-> Laurence
+On Thu, 03 Dec 2026 22:18:26 +0000, Lee Mann wrote:
+> ASoC: tas2783-sdw: restore the stereo split when no SDCA function data
 
-Hello,
+Applied to
 
-Tobias should post it formally since he made the final touches. If he doesn=
-'t want to, I'll be happy to do it. I would feel like stealing his and Jona=
-than's work if I did so otherwise.
+   https://git.kernel.org/pub/scm/linux/kernel/git/broonie/sound.git for-7.4
 
-Honestly this issue is so dragged (my regression thread is the oldest and i=
-t's like 8 months old) that we don't really need any more confirmations. If=
- the patch works on Tobias's system (I cannot test on mine right now), just=
- send it. It either gets approved or rejected. The patch is very simple and=
- definitely better than what I generated (which was approved by Lu).
+Thanks!
 
-Please, Tobias, if it works, go for it.
+[1/1] ASoC: tas2783-sdw: restore the stereo split when no SDCA function data
+      https://git.kernel.org/broonie/sound/c/5310547c148b
 
-Thank you.
+All being well this means that it will be integrated into the linux-next
+tree (usually sometime in the next 24 hours) and sent to Linus during
+the next merge window (or sooner if it is a bug fix), however if
+problems are discovered then the patch may be dropped or reverted.
 
-Best Regards,
-=C5=A0imon Posp=C3=ADchal
+You may get further e-mails resulting from automated or manual testing
+and review of the tree, please engage with people reporting problems and
+send followup patches addressing any issues that are reported if needed.
+
+If any updates are required or you are submitting further changes they
+should be sent as incremental updates against current git, existing
+patches will not be replaced.
+
+Please add any relevant lists and maintainers to the CCs when replying
+to this mail.
+
+Thanks,
+Mark
+
