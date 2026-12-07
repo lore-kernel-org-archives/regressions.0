@@ -1,61 +1,70 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=188.68.63.102
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796663362;
-	b=XFZGwArVz57WNx4JSZxdl05RdLyvy02ZX6y8rT7hIStfttIWl6IX225fS9k7Bs8KwGcM
-	 JROnPxuHo3mXX++fwL7N9gBns7mQ9HPpxss0O0yBudSZk5hh0t9c6gRLTjW3R5RahKZxQ
-	 co9zCz1p8oUABab1m/oI9q8GllCsK+0P7aZJCgAcppI3ybJ1/Ww6T2zHP0PHdhELCjTFQ
-	 zM4WlG8u+yFc9uJeBTbDfdM6JqzTo6HFw4xu1M4EP5tWdyFmnXqVlA7wBqH1hWUilJB9/
-	 KhxQX6xR9RNDA74uZ6MNbfF9T/qeGMCx9N+obVhMnIVEGEPDKFfE7zh98cYO0Dg9jjA==
+	t=1796669093;
+	b=MD4M0osE1DqLUYUzmmB6k3P1Lc7Ko7k7rYlsgQeIeYqX12kNV9d0e5tRTh9S/eUEFCWb
+	 EiwyJXU+WRcWziMYHg6HE2Mt5I//y0JQ2itB8Qu+1xA2zeaXc+Dk6ha5QqVFmxIsPOu+T
+	 C2N9RsnF+vHX16ojhINiPS21RuZHh7wX4YOIw59z6h65hXZJRit6rTeiZUb58hn0itH+2
+	 O20PdmbW+a0KX6ipaIoZjK7n/5rVx+leMJ1uSnE6b/gSft2eohxjr4kJPGFsDBVxGPIQJ
+	 dybvEiEFUJ6XYwOrhdt3Ki6lI44ghimDdLEST3N8WFn5iv5CzUrgjiW0bh/lFsQ93xA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796663362;
-	h=Received:DKIM-Signature:From:To:Cc:In-Reply-To:References:Subject:
-	 Message-Id:Date:MIME-Version:Content-Type:Content-Transfer-Encoding:
-	 X-Mailer:X-Developer-Signature:X-Developer-Key;
-	bh=HLlF8r4Snasr7sUsefiRmvePDr2wTVImYfsoBZyGaq4=;
-	b=BlmQwDqcb6iV4mdEU9IsezhRmM3lWjkjcv/k8rVkXGEZ0nqEGcDqEC12Obh8ccUafnI0
-	 J0i/DywFHcbNQ46Zgy8zOJMvEQGGu6tR9Zy+G5ilWBnFUeTs9MaJOyFwyKd+jDg8ggL6F
-	 DAFY15EwVpXI0X3j3iNcXwMRgr1q7WPvVL8P3viD82/40SBFISwGk8Q6RmpZG+e/uAhK6
-	 VSYM4kalzgNQ3SqWwMx63jpw/qwl3U9lN8emBgBe5vAZvteLJGJCGwgm9fDA7fRqk7iZf
-	 w6tyGz8IWOtRobjckFEjjHMBqglEoJ71Qm+J87tTE/80HGgXGYTeVuP1TnFblQW1UsA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796669093;
+	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:Received:
+	 Received-SPF:Message-ID:Date:MIME-Version:User-Agent:Subject:From:To:
+	 References:Content-Language:In-Reply-To:Content-Type:
+	 Content-Transfer-Encoding:X-PPP-Message-ID:X-Rspamd-Server:
+	 X-Rspamd-Queue-Id:X-NC-CID;
+	bh=gYgfnGpk67eapEJReHvEhLbnByaaMWXwnXNg8Iaujp0=;
+	b=ak/BsCEBCJ0i10VkPtyK3NJ0A5Mk06XIos3aelXHbuu3n9x+K9SlgELSFO35ocB+3oo3
+	 cUfCXRJDt5rH2AV315fxnFBNyosQrr1o9Vn6EGrBxosW+LQ2ed99Ol+dYzdyc+VgYcxJQ
+	 WvHzuL0S3gE9q6XSjcpN7OSiAB7a7pjmrfha6xj1hxwhqYhKk4hlqedz/orxv/5oWolE8
+	 Z9TwgjUC1vSTauJ9jjqUxbNwAH4SQjgNzF8eItHa2GvwaxKGB6EZsA9pDtvU4pHXLw8bD
+	 KdG3bWOSx/VYg3JtpB2GL2p4/VvDFTt0m4/FVOIAwYkq50AZ1rpJGKXcotHrWZJ3n1A==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="G/im5HYK";
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=pass header.from=leemhuis.info;
+	spf=pass smtp.mailfrom=leemhuis.info;
+	dkim=pass header.d=leemhuis.info header.i=@leemhuis.info header.a=rsa-sha256 header.s=key2 header.b=BHpLIWbi;
+	arc=none smtp.remote-ip=188.68.63.102
+Received: from relay.yourmailgateway.de (relay.yourmailgateway.de [188.68.63.102])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E92F3606A31D;
-	Mon,  7 Dec 2026 17:09:21 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7B50F606A333
+	for <regressions@lists.linux.dev>; Mon,  7 Dec 2026 18:44:52 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 7B50F606A333
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=leemhuis.info
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=leemhuis.info
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=G/im5HYK
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 34CA21F0093B;
-	Mon,  7 Dec 2026 17:09:19 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796663361;
-	bh=HLlF8r4Snasr7sUsefiRmvePDr2wTVImYfsoBZyGaq4=;
-	h=From:To:Cc:In-Reply-To:References:Subject:Date;
-	b=G/im5HYKvCbH5Zr6zCAKh0upC0CmHrl/C6SSNJt9wEQ4gXpZF2iMewE2dcK/Oj9Sa
-	 I+VaVt8l2ZHDhZF+NXKZanwC/bs1D9BDAF3aaTCLiy9Ebq5M2Eh376ddbOT6BEg+PA
-	 vohjfBDrcO9ja1YQxc82s4fJ2nu6BIQTEcG9nHI1GQiQcv/RuiDTJiezC/IdQ/KKvI
-	 Utf147ITmw1ELYpEIOANp5+7DXyvZC4qLsCryD3hU9E6MELQRvQjB3+yGOBGVXXtH+
-	 iXLseNX+aQc+kIrD08zyt3Vr3ar189o6nlt66OVRRXhqGthAvI64Naj+z1jvmKa9yl
-	 zqBtEYTR9xEwQ==
-From: Mark Brown <broonie@kernel.org>
-To: Liam Girdwood <lgirdwood@gmail.com>, linux-sound@vger.kernel.org, 
- Lee Mann <leepaulmann@gmail.com>
-Cc: Baojun Xu <baojun.xu@ti.com>, Shenghao Ding <shenghao-ding@ti.com>, 
- Niranjan H Y <niranjan.hy@ti.com>, Waldemar Hamm <waldemarhamm@gmail.com>, 
- Thorsten Leemhuis <regressions@leemhuis.info>, regressions@lists.linux.dev, 
- Antoine Monnet <antoine@montane.tech>, 
- Andrey Golovko <andrey.golovko@gmail.com>, 
- Pierre-Louis Bossart <pierre-louis.bossart@linux.dev>, 
- Matthew Schwartz <matthew.schwartz@linux.dev>, linux-kernel@vger.kernel.org
-In-Reply-To: <20261203221826.32755-1-leepaulmann@gmail.com>
-References: <20261203221826.32755-1-leepaulmann@gmail.com>
-Subject: Re: [PATCH v3] ASoC: tas2783-sdw: restore the stereo split when no
- SDCA function data
-Message-Id: <179665822814.222727.7558352039745699204.b4-ty@b4>
-Date: Mon, 07 Dec 2026 15:43:48 +0000
+	dkim=pass (2048-bit key, unprotected) header.d=leemhuis.info header.i=@leemhuis.info header.a=rsa-sha256 header.s=key2 header.b=BHpLIWbi
+Received: from mors-relay-2502.netcup.net (localhost [127.0.0.1])
+	by mors-relay-2502.netcup.net (Postfix) with ESMTPS id 4jjrcf1Xldz6X1K
+	for <regressions@lists.linux.dev>; Mon,  7 Dec 2026 19:44:50 +0100 (CET)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=leemhuis.info;
+	s=key2; t=1796669090;
+	bh=gYgfnGpk67eapEJReHvEhLbnByaaMWXwnXNg8Iaujp0=;
+	h=Date:Subject:From:To:References:In-Reply-To:From;
+	b=BHpLIWbiO/MteI069Tzu0n0UBFfJwY/g1R7TiSH5wHUSX4Vzc3j3+85RdPcVdLGAl
+	 NaV2UCDq4HFkzzk5y85I0Rgv73KnLbuDTjhNeIfSpraEdHo6UNEfJmjvrAL1QIYltP
+	 M2T2KlBsGhMrpnwdMjo0ikZ/Xzp4kxS++EKrkS1VY+ssPyhW6cPUjDneJ91sU+pSZC
+	 /fBtQnQ4SXGSQ7heqOFnzHLhi6bo8Kv/iz080YVVnndSA11YzFq0dVCsFgrZT1xKud
+	 23yVdqfeRYCLRNEDWzuHKt5YqJhYcLhFjZH2pXXx5wMG41vLobcVmDBWdDLNsnJYTZ
+	 u3Z+h9ZVf6b1g==
+Received: from policy02-mors.netcup.net (unknown [46.38.225.35])
+	by mors-relay-2502.netcup.net (Postfix) with ESMTPS id 4jjrcf0kZZz4yhW
+	for <regressions@lists.linux.dev>; Mon,  7 Dec 2026 19:44:50 +0100 (CET)
+Received: from mxe9fb.netcup.net (unknown [10.243.12.53])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange ECDHE (P-256) server-signature RSA-PSS (2048 bits) server-digest SHA256)
+	(No client certificate requested)
+	by policy02-mors.netcup.net (Postfix) with ESMTPS id 4jjrcd64Rgz8svJ
+	for <regressions@lists.linux.dev>; Mon,  7 Dec 2026 19:44:49 +0100 (CET)
+Received: from [IPV6:2a02:8108:8984:1d00:a0cf:1912:4be:477f] (unknown [IPv6:2a02:8108:8984:1d00:a0cf:1912:4be:477f])
+	by mxe9fb.netcup.net (Postfix) with ESMTPSA id 106E15F9B7
+	for <regressions@lists.linux.dev>; Mon,  7 Dec 2026 19:44:45 +0100 (CET)
+Authentication-Results: mxe9fb;
+        spf=pass (sender IP is 2a02:8108:8984:1d00:a0cf:1912:4be:477f) smtp.mailfrom=regressions@leemhuis.info smtp.helo=[IPV6:2a02:8108:8984:1d00:a0cf:1912:4be:477f]
+Received-SPF: pass (mxe9fb: connection is authenticated)
+Message-ID: <e1e5bf55-8067-4446-93dc-b8b3b8158080@leemhuis.info>
+Date: Mon, 7 Dec 2026 19:44:43 +0100
 X-Mailing-List: regressions@lists.linux.dev
 List-Id: <regressions.lists.linux.dev>
 List-Post: <mailto:regressions@lists.linux.dev>
@@ -65,46 +74,53 @@ List-Unsubscribe: <mailto:regressions+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:regressions+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
+User-Agent: Mozilla Thunderbird
+Subject: Re: Thread for updating minor properties of tracked regressions
+ [consider ignoring it!]
+From: Thorsten Leemhuis <regressions@leemhuis.info>
+To: Linux kernel regressions list <regressions@lists.linux.dev>
+References: <fb0c84ab-5407-4a17-bbe7-832d8c4a51da@leemhuis.info>
+Content-Language: de-DE, en-US
+In-Reply-To: <fb0c84ab-5407-4a17-bbe7-832d8c4a51da@leemhuis.info>
+Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 7bit
-X-Mailer: b4 0.17-dev
-X-Developer-Signature: v=1; a=openpgp-sha256; l=1154; i=broonie@kernel.org;
- h=from:subject:message-id; bh=EXwW3M3reLgJipHJiPwkXMEkjIZoqD/h2Qjzp1/XfFE=;
- b=owGbwMvMwCWm/754w+YLFp2Mp9WSGLLFXtiWbYjfLrotmfPlfB61zOCr209ZHooI7bG7bJtfe
- tBYecabjlIWBjEuBlkxRZa4LO6X9SWv1/AdXNgGM4eVCWQIAxenAExEJ4jhf9h5QQ29tMtSOhv7
- l/ZGud56fSuM78mnhVaeXW5OKzdwGTMydOjzeGi7rju1pHXmhDIfh4x5K2u7lzUt2vUl8hfvGq8
- cZgA=
-X-Developer-Key: i=broonie@kernel.org; a=openpgp;
- fpr=3F2568AAC26998F9E813A1C5C3F436CA30F5D8EB
+X-PPP-Message-ID: <179666908525.89147.8643435438581244219@mxe9fb.netcup.net>
+X-Rspamd-Server: rspamd-worker-8404
+X-Rspamd-Queue-Id: 106E15F9B7
+X-NC-CID: 2Ao1t5PZ2lKglEFkenOfMA1DkONC501duLkFE5egsf4lmq/LvBw=
 
-On Thu, 03 Dec 2026 22:18:26 +0000, Lee Mann wrote:
-> ASoC: tas2783-sdw: restore the stereo split when no SDCA function data
 
-Applied to
 
-   https://git.kernel.org/pub/scm/linux/kernel/git/broonie/sound.git for-7.4
+On 3/9/24 11:18, Thorsten Leemhuis wrote:
+> Hi! This is the start of a thread I'll use for updating minor properties
+> of regressions tracked by regzbot. Consider telling your mailer to
+> ignore this thread, the replies are unlikely to be of relevance for you,
+> but done here to ensure a public paper trail.
 
-Thanks!
+#regzbot report:
+https://lore.kernel.org/dri-devel/CAO7JX3mskTrStdbiLGAoCAfvTEYiuGF-1_nFvvGhZ4WyG8nHyA@mail.gmail.com/
+#regzbot fix: 107c75e12f1ae2
 
-[1/1] ASoC: tas2783-sdw: restore the stereo split when no SDCA function data
-      https://git.kernel.org/broonie/sound/c/5310547c148b
+#regzbot report:
+https://lore.kernel.org/all/179619168710.49678.17788537403657229665@lamco.io/
+#regzbot introduced: 9036bd0efcb6
+#regzbot title: PCI: xe complains about not enough MMIO resources for SR-IOV
+#regzbot fix: PCI: Fix composite resource sizing
 
-All being well this means that it will be integrated into the linux-next
-tree (usually sometime in the next 24 hours) and sent to Linus during
-the next merge window (or sooner if it is a bug fix), however if
-problems are discovered then the patch may be dropped or reverted.
+#regzbot report:
+https://gitlab.freedesktop.org/drm/i915/kernel/-/work_items/17997
+#regzbot introduced: 9e7a9295c90e28
+#regzbot title: drm: i915: WARNING when system wakes
+up from sleep
+#regzbot fix: drm/i915/cdclk: Ignore the DPLL0 override bit on
+SKL/derivatives
 
-You may get further e-mails resulting from automated or manual testing
-and review of the tree, please engage with people reporting problems and
-send followup patches addressing any issues that are reported if needed.
+#regzbot report:
+https://lore.kernel.org/stable/20261201180905.2170289-1-jbaron@akamai.com/
+#regzbot fix: 0f4a57e44c243b
 
-If any updates are required or you are submitting further changes they
-should be sent as incremental updates against current git, existing
-patches will not be replaced.
+#regzbot report:
+https://lore.kernel.org/linux-wireless/20261203-wifi-breakage-7-4-rc1-v1-1-c11ca35ceb89@gmail.com/
+#regzbot title: wifi: mac80211: wifi stopped worrking with an 5GHz AP
 
-Please add any relevant lists and maintainers to the CCs when replying
-to this mail.
-
-Thanks,
-Mark
 
