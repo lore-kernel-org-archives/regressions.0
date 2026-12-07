@@ -1,54 +1,137 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=159.69.200.6
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796682574;
-	b=D/q7BxLSwDsq6HKChTE8O5kzqKXgY+iSpO1UYHcvsb3VpNNiOczzHOE3CiXhynjPXlvE
-	 iBDW0rHGhpkQnWBCldFrsfzqdo/EXh8pcnpEVp0ZWnDvHLJFoGBYl1lJayITxNcwJg9Rw
-	 COdecoenx+99MJyjjAJ1BkhrBXttb2Y7V4Djzn5kGe9YQWfuqrzQt316/sPSYn2eRdkOk
-	 n1Y+8TCFLjxq6qI0MvTEwb4h89OwAH7NesMlGZIeUvYI30lqarv+ysHJO5lLONMvPbW/k
-	 L+m+OODouZmpKLnqkqYyWS2lJWzHDuPVgw5BnqROuzoPYia5m2GCP+b2ynZl8aiNhfg==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796682574;
-	h=DMARC-Filter:DKIM-Signature:Received:Message-ID:Date:MIME-Version:
-	 User-Agent:Subject:To:Cc:References:Content-Language:From:Autocrypt:
-	 In-Reply-To:Content-Type:Content-Transfer-Encoding;
-	bh=/uWVGxR5A/4o3UTVllrgNobHjmNL5OwLOxBZz3ks8bQ=;
-	b=C5aAJeO/q1iDoCSxtaFK+XdgAIlIaJTUEggodK/GzhD8osqCybCdgVjC/VqpxvJ2CCyQ
-	 oSYJ0UpZe4a+NmXaVR84WFfiOASjMsiS9iFHUN38j1iFrctt/S76iWr5KIv3FqQU5W9hB
-	 Jg3RwO1rUkgxZuZQo5MfRTEule0U5wODR+MQb7ETNPoFYGS/NDlz21ml5g6xXuJYsKO16
-	 fy5sTQ5hmatVfONj3kMGArnKOmSp/SKiokF6Tywz2r1wo6cgZwl16zE1EVQ39P+pgalws
-	 g++m2N20FVRyf92A92xtHVGcUdsj/wzt/xNDarjrgI4RYCzAJ1Y8/8m7A95hpXjKW1Q==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=kernkonzept.com;
-	spf=pass smtp.mailfrom=kernkonzept.com;
-	dkim=pass header.d=kernkonzept.com header.i=@kernkonzept.com header.a=rsa-sha256 header.s=mx1 header.b=g1wAwptl;
-	arc=none smtp.remote-ip=159.69.200.6
-Received: from mx.kernkonzept.com (kk1.kernkonzept.com [159.69.200.6])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange ECDHE (prime256v1) server-signature ECDSA (prime256v1) server-digest SHA256)
+Authentication-Results: smtp.subspace.kernel.org; arc=fail smtp.remote-ip=192.198.163.11
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=fail;
+	t=1796687669;
+	b=culFRRf7UhE//XNgEQ+aBmnBafAO9LjsjKlO0IznTGAFEAf+k0scHktVhyWa/ezcQC+P
+	 j8baL+oixv/YzraP5dVmh2TbktOTE8oaQWHw5xCNup8cGm0h5DrjH0LGLgPnIxKWGGpxH
+	 QSbhbuxAH6tZ2FpDWDTJJgPAs6ThigiSj4szNEL14RRj9s9vsO1LiBGRGDM3ACx21N/Xp
+	 tj16+8WBdqBP8DyI+mGmwjcJr4QU6SYxMFvgk9Sq2JpCv0yKFYiuhq/xHTXklYxAaCw6y
+	 AkHt7Lyq/wFO6tsWWxF0y7ywEnSJ5d2ajPMPyyXIXKDRgz0gbQJxhMtNG2XIPkEnrGw==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796687669;
+	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
+	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
+	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Received:Received:
+	 Received:Received:Received:Date:From:To:CC:Subject:Message-ID:
+	 References:Content-Type:Content-Disposition:Content-Transfer-Encoding:
+	 In-Reply-To:X-ClientProxiedBy:MIME-Version:X-MS-PublicTrafficType:
+	 X-MS-TrafficTypeDiagnostic:X-MS-Office365-Filtering-Correlation-Id:
+	 X-MS-Exchange-SenderADCheck:X-MS-Exchange-AntiSpam-Relay:
+	 X-Microsoft-Antispam:X-Microsoft-Antispam-Message-Info:
+	 X-Forefront-Antispam-Report:
+	 X-MS-Exchange-AntiSpam-MessageData-ChunkCount:
+	 X-MS-Exchange-AntiSpam-MessageData-0:X-Exchange-RoutingPolicyChecked:
+	 X-MS-Exchange-CrossTenant-Network-Message-Id:
+	 X-MS-Exchange-CrossTenant-AuthSource:X-MS-Exchange-CrossTenant-AuthAs:
+	 X-MS-Exchange-CrossTenant-OriginalArrivalTime:
+	 X-MS-Exchange-CrossTenant-FromEntityHeader:
+	 X-MS-Exchange-CrossTenant-Id:X-MS-Exchange-CrossTenant-MailboxType:
+	 X-MS-Exchange-CrossTenant-UserPrincipalName:
+	 X-MS-Exchange-Transport-CrossTenantHeadersStamped:X-OriginatorOrg;
+	bh=1wuvxJmQI6IKmc7xBQ2O9Eb0yu7URfOQ2pEfbKbKPPI=;
+	b=rsZZYo3CixvWBcAIYnpZxCJeAnyNHERKGW1DXCUVJBNPmtuldYnPKjiF/MMAJ7248W81
+	 qYDyQmC9A3tCstQXzRSjvZJyVIxpGUL2F/W/3wq6Qu5hoTj1rA/9t3F99wrriraU4RkUp
+	 VSD9S6836SipLjt4Dtwn/TgOfF1llWYNETvpCamf2f++Uc7kVPUrj51l00IKe8YQT4sH9
+	 0NXCJvMKH/C4W2oETAYCM7IaDjuo6Z1xBX5CEaeNe+DlBQSrY0r7iowQr4ti4uLfC1UX/
+	 MU/cNgggKdxa5xnhcW+u3JWyrOIdLHGPVEDaBM94bxLNmaRZoWa7EqmtQqJCqkiwFbA==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=intel.com;
+	spf=pass smtp.mailfrom=intel.com;
+	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b="RUZMMzA/";
+	arc=fail smtp.remote-ip=192.198.163.11
+Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.11])
+	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 32110606A338;
-	Mon,  7 Dec 2026 22:29:32 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 32110606A338
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=kernkonzept.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=kernkonzept.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A43AD606A32D
+	for <regressions@lists.linux.dev>; Mon,  7 Dec 2026 23:54:28 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A43AD606A32D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=intel.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=intel.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=kernkonzept.com header.i=@kernkonzept.com header.a=rsa-sha256 header.s=mx1 header.b=g1wAwptl
-DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
-	d=kernkonzept.com; s=mx1; h=Content-Transfer-Encoding:Content-Type:
-	In-Reply-To:From:References:Cc:To:Subject:MIME-Version:Date:Message-ID:
-	Reply-To:Content-ID:Content-Description;
-	bh=/uWVGxR5A/4o3UTVllrgNobHjmNL5OwLOxBZz3ks8bQ=; b=g1wAwptlNoI7CAMTNbcLk8W2Bd
-	dDQfQpuczKFGj+WEiOI5abQBaPJWD2SP3UCc1uE5iS7jVdqXWnz8iRD54lFoAJRU89OwCubzlKtwF
-	1rhwlPR1ma3N8GBjUyggTb0gjaUy26KncK3NlxMDjujDUhiCFyxI3WQXcp5J6dppXOYu5NP0wULDS
-	lI7EfOPTtMUXQIyon8K/JMAZbL266ckFRotkbEz25SjjAL07tFW70H4Qfb1ofY1UGQaovrZbRbDmd
-	ATZ0TOoB7SCB258woqvWtKojxc6drxHIXXXifbw3nAO2qZOKvSWgpUEq8r5yHbEXlLNOx61owi1bT
-	VGuV8qiw==;
-Received: from pd9fe9894.dip0.t-ipconnect.de ([217.254.152.148] helo=[192.168.2.26])
-	by mx.kernkonzept.com with esmtpsa (TLS1.3:ECDHE_X25519__RSA_PSS_RSAE_SHA256__AES_128_GCM:128) (Exim 4.98.2)
-	id 1xahD7-00000003FJ3-3waO;
-	Mon, 07 Dec 2026 23:29:30 +0100
-Message-ID: <fba8404d-d967-41b3-8b11-36a6daa0b40b@kernkonzept.com>
-Date: Mon, 7 Dec 2026 23:29:27 +0100
+	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=RUZMMzA/
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
+  t=1796687669; x=1828223669;
+  h=date:from:to:cc:subject:message-id:references:
+   content-transfer-encoding:in-reply-to:mime-version;
+  bh=1wuvxJmQI6IKmc7xBQ2O9Eb0yu7URfOQ2pEfbKbKPPI=;
+  b=RUZMMzA/1fTUlfoE1Un8hwBCCJctPQja1fEBdID/uBrUIjZybLOdwVLm
+   7sxNUIbsc5uaQbz+Hu5dvWYIhN28A03CCuL20eQYDA/h20gL2cnDvwBm1
+   VLIsxACDeCjFjrZ2NRFjWFNh8sxmBLRE/gNcasRr5oVwKrpeqdQGluyg1
+   2ADq9XJPAUBKQpuIxUDovepPWOJn2inxzYGr4aG6day4vxunJ0n5zEIxn
+   PsO22R0R7wU/2egOQFwXkHTlXpj/+/vT6qAD+NY0plMOe/hVD6pAba5zZ
+   37YJ71eP7UtHT7h/PWSpEguuuS7E5bWnGA21v5HLTUgMcBAfNQksyKNJE
+   g==;
+X-CSE-ConnectionGUID: Yj7cKyyORjeBpCciCeXd2Q==
+X-CSE-MsgGUID: UXP6D2HtQF6zmaQMgOcbyQ==
+X-IronPort-AV: E=McAfee;i="6800,10657,11989"; a="5523144"
+X-IronPort-AV: E=Sophos;i="6.29,84,1794902400"; 
+   d="scan'208";a="5523144"
+Received: from fmviesa002.fm.intel.com ([10.60.135.142])
+  by fmvoesa105.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 07 Dec 2026 15:54:28 -0800
+X-CSE-ConnectionGUID: x4O98ydlQCGqdste5q+sAA==
+X-CSE-MsgGUID: Z7znYN9QReW7V636NdK48w==
+X-ExtLoop1: 1
+X-IronPort-AV: E=Sophos;i="6.29,84,1794902400"; 
+   d="scan'208";a="15107206"
+Received: from orsmsx901.amr.corp.intel.com ([10.22.229.23])
+  by fmviesa002.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 07 Dec 2026 15:54:27 -0800
+Received: from ORSMSX903.amr.corp.intel.com (10.22.229.25) by
+ ORSMSX901.amr.corp.intel.com (10.22.229.23) with Microsoft SMTP Server
+ (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
+ 15.2.2562.57; Mon, 7 Dec 2026 15:54:27 -0800
+Received: from ORSEDG901.ED.cps.intel.com (10.7.248.11) by
+ ORSMSX903.amr.corp.intel.com (10.22.229.25) with Microsoft SMTP Server
+ (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
+ 15.2.2562.57 via Frontend Transport; Mon, 7 Dec 2026 15:54:27 -0800
+Received: from CY3PR05CU001.outbound.protection.outlook.com (40.93.201.7) by
+ edgegateway.intel.com (134.134.137.111) with Microsoft SMTP Server
+ (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
+ 15.2.2562.57; Mon, 7 Dec 2026 15:54:26 -0800
+ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
+ b=o0a566DKP3EHsZ8ioClxYt+6zacX++zZXqVM2xDE5gXojxPDiFgMQPondxjzU0M1rd1q0kOt/nw0qjBrPCePHwUYwgjV6MA2xWBiN8lgRCZDtW1SKvYepz0H+3QEo2sCdVq+fmziofsErIwRUdmVYrhVnb1Sr1mgQu3qzMRVLEZPVIiBfGU0+A/PyGgPPBbNWjT0vhDtuAaU++Q05KyfGxxvta178ZP9wJLP7ck8lrrEZER1QuGDHbJtme1lcU6bXh/3nDeKxttdI6bUkb2J+22YtIJBPSgrB5hwfTIRKYTv8WD3hnsKIGEevqQoVQ4fvXrt2f2g/ounru5l4gmDuA==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
+ s=arcselector10001;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
+ bh=8YEI9uAezOjsNPIhV2HL+en1vr2Gj2PdKMZSQbuJxMk=;
+ b=PO5U9RQv14DLgGMknZL1AtnijMOa9rwRVT+tH+fDhiRrMlhqY5Kj4jQzAw/uBzmfKkC22To52q6uP5OfHRkbVgJVoLpNSsiVlaEXEtEgOXgzO65sQcEb0Mn+1SLl99RBBX55liIv15YIOD5blq4w10nrdBYluG/LGgwJIcgmwcKuGNqXdYd8M7sXW0jmo/ARK0Rh+M3dVvkXQiZRxrt7qAVFIt9be1TVWIM0rChkgCt9fJGxTs3GYHSQNI8g5YcXWMep+VOiwkTFXCXTZv6jDyMyOJDVCBnTw6DSPTRP/HOb4IfeYJrF0/7o5UU1T3a13gNzHeitGIZULvbRZcnaPA==
+ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
+ smtp.mailfrom=intel.com; dmarc=pass action=none header.from=intel.com;
+ dkim=pass header.d=intel.com; arc=none
+Authentication-Results: mx.microsoft.com 1; dkim=none (message not signed)
+ header.d=none;dmarc=none action=none header.from=intel.com;
+Received: from CO1PR11MB4787.namprd11.prod.outlook.com (2603:10b6:303:95::23)
+ by FT1PR11MB981990.namprd11.prod.outlook.com (2603:10b6:170:36::16) with
+ Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.688.15; Mon, 7 Dec
+ 2026 23:54:24 +0000
+Received: from CO1PR11MB4787.namprd11.prod.outlook.com
+ ([fe80::e7eb:a872:53d1:21fd]) by CO1PR11MB4787.namprd11.prod.outlook.com
+ ([fe80::e7eb:a872:53d1:21fd%4]) with mapi id 15.21.0709.005; Mon, 7 Dec 2026
+ 23:54:24 +0000
+Date: Mon, 7 Dec 2026 15:54:21 -0800
+From: Matthew Brost <matthew.brost@intel.com>
+To: Christian =?iso-8859-1?Q?K=F6nig?= <christian.koenig@amd.com>
+CC: Rogerio Lucas <rogeriolucas@gmail.com>, Natalie Vock
+	<nat@pixelcluster.dev>, Arun Pravin <arunpravin.paneerselvam@amd.com>, "Huang
+ Rui" <ray.huang@amd.com>, Matthew Auld <matthew.auld@intel.com>, Thomas
+ =?iso-8859-1?Q?Hellstr=F6m?= <thomas.hellstrom@linux.intel.com>, Alex Deucher
+	<alexander.deucher@amd.com>, Maarten Lankhorst
+	<maarten.lankhorst@linux.intel.com>, Maxime Ripard <mripard@kernel.org>,
+	Thomas Zimmermann <tzimmermann@suse.de>, <dri-devel@lists.freedesktop.org>,
+	<amd-gfx@lists.freedesktop.org>, <intel-xe@lists.freedesktop.org>,
+	<regressions@lists.linux.dev>, <stable@vger.kernel.org>
+Subject: Re: [PATCH] Revert "drm/ttm/pool: Try harder for beneficial orders"
+Message-ID: <axdHLT36cCyl7AND@gsse-cloud1.jf.intel.com>
+References: <20261205024457.1581691-1-rogeriolucas@gmail.com>
+ <20261205024457.1581691-2-rogeriolucas@gmail.com>
+ <c07206c0-bf5c-459a-b4e1-529dc9ca1cf2@amd.com>
+Content-Type: text/plain; charset=iso-8859-1
+Content-Disposition: inline
+Content-Transfer-Encoding: 8bit
+In-Reply-To: <c07206c0-bf5c-459a-b4e1-529dc9ca1cf2@amd.com>
+X-ClientProxiedBy: MW4PR03CA0114.namprd03.prod.outlook.com
+ (2603:10b6:303:b7::29) To CO1PR11MB4787.namprd11.prod.outlook.com
+ (2603:10b6:303:95::23)
 X-Mailing-List: regressions@lists.linux.dev
 List-Id: <regressions.lists.linux.dev>
 List-Post: <mailto:regressions@lists.linux.dev>
@@ -58,123 +141,139 @@ List-Unsubscribe: <mailto:regressions+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:regressions+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [REGRESSION] 6.12.119+: USB-A ports on ThinkPad T480 lose power,
- EC.PUBS power resource left off
-To: Augusto Caringi <acaringi@redhat.com>
-Cc: linux-acpi@vger.kernel.org, linux-usb@vger.kernel.org, rafael@kernel.org,
- mika.westerberg@linux.intel.com, sashal@kernel.org,
- regressions@lists.linux.dev, stable@vger.kernel.org
-References: <20261207204041.9687-1-christian.poetzsch@kernkonzept.com>
- <20261207221953.212882-1-acaringi@redhat.com>
-Content-Language: en-US
-From: =?UTF-8?Q?Christian_P=C3=B6tzsch?= <christian.poetzsch@kernkonzept.com>
-Autocrypt: addr=christian.poetzsch@kernkonzept.com; keydata=
- xsFNBGO+lL4BEADvVOBlrqgAywiCFI4ib96Azgiwa8AQiY5zh3flASjoPNkrhb7Piq51ULVQ
- 32v9GuUqqJ5LqhJ3nigDhnCfy1XMLrGeidZ0+WVUDcjTQtyXrUtFHYEPw7WysT7gcBAD0OpY
- aqq1Sb7iSt8ldpPIxy1QSbJRC4LMwRby5m4hry7VVxrwzSzRlFtT6KP89QV230hOBjk0xfHe
- 7EyHF0oicgZWM4BIE2zpVmQz+oQMmQxdz7Tld5ctPMFqemGZ/gxfsGXpdc9gZ1bAhJ08XdV7
- yltXDnN2mx3iU5DiyE9N50t1YcMiKsq6QjA/VDb2A+4C7tSEUr4JMXZfPGRYWS9gdc19010z
- co9yiePysAwC8C66k0CDhcCr2BDprqze+psvgOc6y4bhGuMwdVg08A0ykXDBRNOfj6RRG8jl
- OasnzttHOaZcZFMUZsM5f4Mbb2GqXFHRGMNn1D1595HH/lgnjFTLBDCSxI10jJUpG00hHaZG
- sRE1cFhXyXVw//OyOk89D3nylbM9oTSuF+pwvLHjtCzQJnmOWvl5EKQPzWL6IeD7PetuNmfG
- KMMHjOzQpwi5HPYSgcnawDdFnDYkBQU9pacgZHDF9v0g0WyOkxyrpPd5k4f4ELxPRp3b+6Ik
- D/e8qARDX9CVpuV9s8YGdyoVzCoIy6t242oyf0gPhDZoAjQoBwARAQABzTdDaHJpc3RpYW4g
- UMO2dHpzY2ggPGNocmlzdGlhbi5wb2V0enNjaEBrZXJua29uemVwdC5jb20+wsGOBBMBCgA4
- FiEEfBdKi2Mou/zrTV2fH0HKfDw9zhcFAmO+lL4CGwMFCwkIBwIGFQoJCAsCBBYCAwECHgEC
- F4AACgkQH0HKfDw9zhcktw/+N7gIWIogmWkLSWB9lb3OKe/oTrlGAw4nLfwiREwUSMxHYlXD
- gAe4N0LO1F8RJUOeMAWRFc9ZOqSDbQ6R9K5ABXN7mX6e/AdMlgAyC90FxQB39SUxkKgnYmYB
- AxwAQAv9Yw0FGHUYoGhUSI4m6a4up3E9iT7yoov7+26X+kdAnVNtSOJCV+MzqqCpYhP2bDtx
- Ix/Y0cMJRSm0ZxFxUgF+6cXJzFh/f1AQzSr0oP2DWMpkylyGopeGYNp8fbulLoe1JS3EOcMe
- xmv0eF3SVK/J2viHaVKzJgnbg1R2ATOEQh6yHEwcpnsrrLQzzqhmfizrZtYqB/4zhRvzEPLG
- XnQP/0L3++gcFJBfuWT1Xicp7nSRBn4HyGNjKgHdwV/119TL3Qw6Rr8638ZP7LFciEjhtY+t
- gVPtufUzZUJwImZoRzua/naxDmfwBYzqiW0bP60T1Obw/kAZWcb2hNovD2BApBjg31Htdfx/
- H2ssIcmWjfL+zHFu7lUr9ASyZ1mifDCkZYzrrheiOuizwqxuaMSVv4rpwfe3Ii0xdv3zkaSJ
- N7It6geCnVBH9wtBlp7y2BRnX5AUIWFHqYttX2lsH78+qf+pzBVTxtDr+ayxV/XLLqNiGm2n
- mVATVKbFoWy05RApM6BNWS7pf88Ur1Y++0kPM0iw7VoqkCPUKGcfDmpKZuXOwU0EY76UvgEQ
- ALPwrZWdELTuMZpdPxRHXAd5TDBr2sLAx8dJDTeL4LgaPdobEFvPG1UOa9qWLij3K1XP0z43
- W1xQjYhcMmLmXTLiBAP6jTkMcmEdUAHO1AbaxwniZnUD+unVsY9V08rAITuA97TGJgsP59jR
- S6lsMighksWeKS6iG56C7r+EjywWU3z7LPUTuUbr361KDCWG1ZNupT0WG2118yaJSHkpJtl5
- Hjp9Fl0aprM3wwgsfMtbuY0ClM8V+68VLpjiqUO4o7emRpNm0x5idb3FFblAQ6XtuSS/vJ4s
- 4PeMxUz6h0oc/C6Gq7JWz4v8bciEPtvbbS7gOR2mRajOiO6M3TaIqvFW7QqtUQjy5Ak/S01m
- 2g9tpo7yOzLfE34rpmGAHRgnrJ+UC91Yd+v/nrQyyne/l+OMpmxyNqGMt+WxnlQP68ze4zR+
- T5YdyXEoqB438WZWg/17MpjnwlAJ49mVV/zTCF8jfiDcwTsrc1dQ5hky/fUyM0fbvlFr9TTi
- cpCsfqLfArlJdEXMf6HtodsyQ/ICib2Qczmzkm3xRBQTOzMDH4XZuiMkNLpeUaoF7Vd6wHOf
- ZLON/IL5dGpeOKfIBCTUD47rNUL2g8rPgrqjgvETVwMq62g4P/t0NwdPphkpWDcxMUfHOBaM
- uh/YESWe7e5B2dY+adewbr0vR1fu2Xbnz89fABEBAAHCwXYEGAEKACAWIQR8F0qLYyi7/OtN
- XZ8fQcp8PD3OFwUCY76UvgIbDAAKCRAfQcp8PD3OF7dPD/9uBkB0/++aEeoVCK7IWi2keVXD
- od/rE/IgDTv3+TlFcGU2RvKkXoI0YKbkixYOZUL04hzZjUBXVBGHwugdUmIBGApMgmu9W/vT
- WEmOsGbxx4BsgrgCKQIHzShUQy9GU6WgzZwo6qsoJ3BO7nroxwjGSZm1bZYqmeXSbCEl1dPP
- j4cdFxyeLPII5B4OZtX5QRkmmSycevYldFWi3/r3uJbs6ewxoNJUWTvxQjzqbfdtJJlYOiGx
- 9KY+Gbq9J0I/g1ZE/mV4nmNeSroqp9cczjqNpQ0aPCNv5fpbJ/bkfoXJ+y6uC/83nwr6bH2Z
- pGf/ZPwrt5ObPTCUp2vYN9mofFA5K1LGVyLk4u1OnNat8CJv0yCUeM9p+VxvecgkhX2CiQV5
- Zj3pqsxW+PuzUDbTtqtiSz/BBkqtvVmYl8BrMSqmJgNVQAJbGlmom7LxkOeETc1Fy4oeIhJh
- MJSkC6NtmEhVs1z5NtxV3u1qzWp+04pMGUoQ+fCr+3PEuHhNSmuajmvSXOKDHItTZq+yJL2L
- kCip7ctJCSnUy/Z4bmYSL9ByJyoXavBkvgKJtxkuLmofN7+M9M2Bet1+ovf/OMl8wmoQYTF1
- pRSDMY9QKJ8t7R7NdJwed8TiScweaJXLDeclK5sDl56+gdAXb+XA6xsEmqv2qySRekIk8vtG
- T5WSo993xA==
-In-Reply-To: <20261207221953.212882-1-acaringi@redhat.com>
-Content-Type: text/plain; charset=UTF-8; format=flowed
-Content-Transfer-Encoding: 8bit
+X-MS-PublicTrafficType: Email
+X-MS-TrafficTypeDiagnostic: CO1PR11MB4787:EE_|FT1PR11MB981990:EE_
+X-MS-Office365-Filtering-Correlation-Id: 75fddbb9-2bbd-4809-1b6a-08df54bd6b6f
+X-MS-Exchange-SenderADCheck: 1
+X-MS-Exchange-AntiSpam-Relay: 0
+X-Microsoft-Antispam: BCL:0;ARA:13230040|23010399003|366016|7416014|376014|1800799024|11063799006|4143699003|261009223027099003|261009221727099003|261009221227099003|261009220027099003|261009223327099003|261021121427099003|261021123027099003|18002099003|22082099003|56012099006|261102123227099003|261026140227099003|261026121527099003|261022075727099003|261028144727099003|261022105027099003|10067099003;
+X-Microsoft-Antispam-Message-Info: Pr5/gKtgNw7acJb7kEYZGN5p8Untx4LnfnShwbGYcDu/uuWcyNvPVNObexCaYqJbFNrbzv7hBJJL0/Tz8WyHICRHRwMGIW7e+SHPHf6+n2ZKiatIvPQ9i1BFmGcaU/N2b8NFlWnNTrwYGJxpxyKQrX99CbaMxh9iG5hVKUxhogxFZBZiquQYcbqEhvUSCKXwRy45smUJJPAfGxP15/MT29G02JxNJfwixMI3lV4ZO6NrNkNtjINokWJ1o3vtBeFoaiQt8bb84aLXcGBVvsf04Hbq1f1gVEAb511UYCn3XQh27wLdPYu6cNQfuclQ5rbVJaph0E+YvbYysIdobwvtHfbF5Wy0bCrpjxqfI9t4S3WK52pqO9DGobv44Zlk1PrnpupH48/Pj5+38JHqgszUi3dCWgzCqIOzj32NmnvSBJteaodVqwJyShpirDg/DIenAQZlO5m+tOnDe3ZTIukXcAl/chwGz0q//gaw5lDkvt3ZowH55kD9CLgO655PzCkJ+A/nkqPEVfFkMh6uH4yX5WhoMMfcGZeyPUDG7a7kSjkiOtaODEo57pWqEvPyXJjL99SOsN7owA18Ubwa8OV+bnUzrWQpeUhPUyudgIuvOVijX6vNqfpduf9I5t6bAlrN
+X-Forefront-Antispam-Report: CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:CO1PR11MB4787.namprd11.prod.outlook.com;PTR:;CAT:NONE;SFS:(13230040)(23010399003)(366016)(7416014)(376014)(1800799024)(11063799006)(4143699003)(261009223027099003)(261009221727099003)(261009221227099003)(261009220027099003)(261009223327099003)(261021121427099003)(261021123027099003)(18002099003)(22082099003)(56012099006)(261102123227099003)(261026140227099003)(261026121527099003)(261022075727099003)(261028144727099003)(261022105027099003)(10067099003);DIR:OUT;SFP:1101;
+X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
+X-MS-Exchange-AntiSpam-MessageData-0: =?iso-8859-1?Q?fIkUg0I8sWp7tNUPmfuwjDVWsJ/Qf+JUWR9aQThpHsBc0XfYOANuYdr1TZ?=
+ =?iso-8859-1?Q?LRNI5DfZGBk19WrYsLjmzm6HANT/JSgEiE3yaToE6BsZ2FM+YE4aEFGonL?=
+ =?iso-8859-1?Q?VBXPhkqHJ9TWVrUrLs88KvZtTwnCXhe8LdWNCVr/6FJ739Nf7vhSm1SeMk?=
+ =?iso-8859-1?Q?OE1J3N/5o3plhPHppOXW7/yf+uouwoJu2c+vBET0Bix8V+XcbZA8aRz1Wg?=
+ =?iso-8859-1?Q?yIWj8fKEW1xH5t/MNtzqWaXKRQO1Umr8IcFxlsO64KyxBu+DZivQ4UT3wl?=
+ =?iso-8859-1?Q?EFEAqAXpObKTQ5ID5CzSWSyuBfgsbpk5H8zlwkHMTLfmwO0oSbbWp93zuu?=
+ =?iso-8859-1?Q?FAkA+uUYF6cUrK89GoxVhaDc29SKdbRVyF6e3j1pPRkD/3Zm/GAEwhOlCT?=
+ =?iso-8859-1?Q?bL4JIgNByVPvEcBaNxVfXS5NZ1mYA8F3uPs5t4kTAJkZ8SBYffzy1jh85u?=
+ =?iso-8859-1?Q?o42JwdRVf/OrktxKtxub2Z9YcKB+1BYdyUUQpr9JF84b4jnEKCaxTKGidL?=
+ =?iso-8859-1?Q?+P0H/cRamFMsNCwC1f5gROljD7qDWvqM/nwh7pwNuyiFeJSdXnnb1sbmMC?=
+ =?iso-8859-1?Q?9WDERmVrG/Jv+0QmsJ4/C4WnenyNGwi6oXQgs5m1Wp8BctYOpWvhctMsAv?=
+ =?iso-8859-1?Q?G74OD0Sol93IR4D0ElpY3iqBJh6lj7R83HQoRk8E7fRuwEg3ax8I398Hba?=
+ =?iso-8859-1?Q?fWq1YBi4NNjEOfZb0y/X2IphXuFGUFH9P9Vvm4y2PNWh1oRXKx7gG4ulGZ?=
+ =?iso-8859-1?Q?+oREDBi5zXSlhCAvsCb49mWdG3sDX8pC3t1V+I6oA+Z0aovOwaY4XG6oxb?=
+ =?iso-8859-1?Q?Fvdsy4cxujihgstaK9nqf7p1UBFhuxVt3YFJMj1yWfnCQtUjlBOmJWZPo0?=
+ =?iso-8859-1?Q?lEff+2MBQxNdx7A352MF8Mzh3xxkoCZel5f3tLHfpVDC1FZa1FQtTaeqfg?=
+ =?iso-8859-1?Q?7xvZJZV0/gV3FLjnuzOga1Y3AVcwjnNJWV2axMQdfPYE3TdQm++B1y/4G/?=
+ =?iso-8859-1?Q?Yqr8Ll/OGCER+jR2jXJDl3xeJvvwuiayRGXmEDhocm0Hv+fizvhwU998PM?=
+ =?iso-8859-1?Q?NZikTCjqaAsqo1cS6/IVMxD0hFxLOJeHOgn+1L3+So+FztiAD/vdInOevN?=
+ =?iso-8859-1?Q?Cofgl2C3N34XiIpnLupWidFxhIfAFZ9U/kMI61ePqaGKncvzJ5z8cu8PQ5?=
+ =?iso-8859-1?Q?nJfQ451zJ5o2iXPX6L47oLS/SZ1P7QNYCyPS9cxbr1hQvhCUNIiQlZSbfK?=
+ =?iso-8859-1?Q?8YC7r7/pWfKVhhzSWvezA2j5wpp0KTzhHOjiwxVeCon86jaNi8pd9t7AA+?=
+ =?iso-8859-1?Q?XxzWZwruVDLBaHocaUeZA3yVpaFhCQ3Rv4vqKOwmWlEvrvquLz65E/gn5k?=
+ =?iso-8859-1?Q?y8tzkw/aC9NUUvdsmX7D84qBmtniIvOklA37d0/lXH/Z5DMo5Zhc9xkbEQ?=
+ =?iso-8859-1?Q?duYBFr3oE55mv4QZ1aFyGeT85tu/f2m/Wt3Ho2K/dybLUfukLjoFyMA3y+?=
+ =?iso-8859-1?Q?PaxmzGimKPm2G53KYIFjOCO830lKpT973GBSFwtJcOnl9Svjxms559AUQp?=
+ =?iso-8859-1?Q?/fm5XIIecUiSlc8J3EqA23v2RnFPvuRCV1Bvnk09NKilO+7XIKx8nSykl8?=
+ =?iso-8859-1?Q?9FSrvcPV94X+N19LhlPhlOWotxPeng57VQr+WpGkEM7XzJUlq5l+gyRtBA?=
+ =?iso-8859-1?Q?spViBITKpKbECbmZAg+IjPn7ehgNgzjf94Ei2m+PFB5bTl6oSF4te1M86z?=
+ =?iso-8859-1?Q?Y7xZq0+blOXTdZLGWmA24QlMxqprveK0oqHxjIgTt5HACUejUo5NdCEtRl?=
+ =?iso-8859-1?Q?BKdOaRp8SQ=3D=3D?=
+X-Exchange-RoutingPolicyChecked: ivsNhiDcMf0siV/SbBBL9Ud4HA7AlIcNttIQNgZL3xHzAmIT5DOh0zi12h8wl8JvPRyTA3ojXlZja9KZxHMlhnHJ0jYs9oMFHzc8NH8ynn8l0G0swbqrraEMI1hyP69d4f9RM9QU937Jyke1ErhLAFx/6+kgk3pbRg0Hd/hn9PYbo9iSGfxnbd3/9v57IrRWYzRHsPwPhsc1fLTLYW/P0RQEeSxXV64W7JBw6ianDJr4qKEBy4b/LqdpnKGOJQlaAvQ4Nbn4CVEBv5SrsLfuvpKow1/jm2yeanbdAuv4dE22p0OfT9zIjWmbEvDOFzXqPAYTI2MgDJsZWu//VdD6Cw==
+X-MS-Exchange-CrossTenant-Network-Message-Id: 75fddbb9-2bbd-4809-1b6a-08df54bd6b6f
+X-MS-Exchange-CrossTenant-AuthSource: CO1PR11MB4787.namprd11.prod.outlook.com
+X-MS-Exchange-CrossTenant-AuthAs: Internal
+X-MS-Exchange-CrossTenant-OriginalArrivalTime: 07 Dec 2026 23:54:24.2259
+ (UTC)
+X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
+X-MS-Exchange-CrossTenant-Id: 46c98d88-e344-4ed4-8496-4ed7712e255d
+X-MS-Exchange-CrossTenant-MailboxType: HOSTED
+X-MS-Exchange-CrossTenant-UserPrincipalName: dc0tEW/au/ui6dS5cr1vUEvCEidaNgaNC7MP5M9QLuw/QDSVf/tDm+6cjiPigbm5/gSVDVw/WaN5+6S0vPuMEw==
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: FT1PR11MB981990
+X-OriginatorOrg: intel.com
 
-Hi,
-
-and there is another one on a T470: https://bugs.debian.org/cgi-bin/bugreport.cgi?bug=1156709
-
-Thx
-Christian
-
-On 12/7/26 11:19 PM, Augusto Caringi wrote:
-> On Mon, Dec 07, 2026 at 09:43:41PM +0100, Christian Pötzsch wrote:
->> since 6.12.119 the USB-A ports of my ThinkPad T480 [...] lose their 5V
->> supply. [...] Reverting these two commits on top of 6.12.121 restores
->> the 6.12.118 state:
->>
->>    5b9a6f177d60 ACPI: PM: Avoid initializing power management for absent devices
->>                 (upstream b91ad39f29ce)
->>    4c20b872f666 ACPI: scan: Stop calling acpi_bus_init_power() early
->>                 (upstream 2f4ddf2bd1ba)
+On Mon, Dec 07, 2026 at 09:24:54AM +0100, Christian K�nig wrote:
+> On 12/5/26 03:44, Rogerio Lucas wrote:
+> > This reverts commit dd8dde5745eaf7509d5565d539d0c0bf4148bfe7.
+> > 
+> > With __GFP_RETRY_MAYFAIL instead of __GFP_NORETRY, an allocation at the
+> > beneficial order no longer fails fast when compaction cannot form a
+> > block. It enters direct reclaim and the reclaim/compaction retry loops,
+> > for every chunk of every new BO.
+> > 
+> > amdgpu sets the beneficial order to 2 MiB, and on APUs most BOs are
+> > system memory. On a Radeon 610M with fragmented memory, the compositor
+> > enters direct reclaim at order 9 from amdgpu_gem_create_ioctl(), and the
+> > cursor and window switching stall. Seen on distribution kernels, with
+> > kwin_wayland and plasmashell on 7.3-rc4 and with gnome-shell on 7.3.5:
+> > 87 direct reclaims in 15 s, all order 9 with gfp_flags 0x386dc2, the
+> > gnome-shell cgroup spending up to 514 ms of each second stalled on
+> > memory with its main thread running in reclaim and compaction rather
+> > than blocked.
+> > 
+> > With one page pinned per pageblock on 7.3-rc6, 64 order-9 allocations
+> > with the TTM flags took 12 ms at the median and up to 321 ms with this
+> > commit, against 0.1 ms without it. Each run reclaimed about 280 MiB
+> > directly, pushed about 0.4 GiB to swap, and the retries got one 2 MiB
+> > page in 128 attempts.
 > 
-> We have a related report in Fedora that appears to be the same class of
-> regression, but on a different subsystem and stable tree:
-> 
->    https://bugzilla.redhat.com/show_bug.cgi?id=2592640
-> 
-> Machine:  NERPA ALOSO I342-14MB165202G (Intel Core i3-1215U, Alder Lake)
-> Device:   SYNA3602:00 (Synaptics I2C HID touchpad, 36B6:C001)
-> Driver:   i2c_hid_acpi + i2c_designware
-> Kernel:   7.3.8-300.fc45.x86_64
-> 
-> The touchpad fails to probe on 3 out of 4 boots with:
-> 
->    i2c_designware i2c_designware.0: controller timed out
->    i2c_hid_acpi i2c-SYNA3602:00: reading report descriptor failed
->    i2c_hid_acpi i2c-SYNA3602:00: can't add hid device: -110
-> 
-> The relevant power resource is \_SB_.PC00.I2C0.PXTC.  Manually
-> rebinding the driver via sysfs after boot restores the touchpad until
-> the next reboot.
-> 
-> In the 7.3.y stable tree the commit that introduced the regression is:
-> 
->    29f3bb41bb31 ACPI: PM: Avoid initializing power management for
->                 absent devices
->                 [ Upstream commit b91ad39f29ce ]
-> 
-> One key difference from Christian's report: 2f4ddf2bd1ba ("ACPI: scan:
-> Stop calling acpi_bus_init_power() early") has been in the 7.3.y tree
-> since v7.3-rc2.  Kernel 7.3.6 — which carries 2f4ddf2bd1ba but not
-> b91ad39f29ce — works correctly on the NERPA machine.
-> 
-> Happy to ask the Fedora reporter to collect the dyndbg boot log you
-> requested (dyndbg="file device_pm.c +p; file glue.c +p") if that would
-> help diagnose the 7.3.y case.
+> Clear NAK from my side. This is perfectly intended behavior for amdgpu.
 > 
 
--- 
-http://www.kernkonzept.com
----
+I will say we have seen this on some Googlebook products based on Intel
+devices, which is the entire motivation behind this large TTM/Xe series
+[1]. This series should provide all the necessary TTM hooks for AMDGPU
+to implement a defragmenter similar to Xe's, which I highly recommend.
+Doing so allows reclaim to be moved entirely out of the foreground path
+(i.e., page flips will not be missed due to reclaim activity). In the
+background, memory that is not ideally placed can then be iteratively
+shuffled around, with reclaim entered in a way that avoids impacting
+page-flip deadlines.
 
-Kernkonzept GmbH.  Sitz: Dresden.  Amtsgericht Dresden, HRB 31129.
-Geschäftsführer: Dr.-Ing. Michael Hohmuth
+With that, I don't think a revert here is the right solution.
 
+Matt
+
+[1] https://patchwork.freedesktop.org/series/180217/ 
+
+> Regards,
+> Christian.
+> 
+> > 
+> > Fixes: dd8dde5745ea ("drm/ttm/pool: Try harder for beneficial orders")
+> > Cc: stable@vger.kernel.org # v7.3+
+> > Cc: Matthew Brost <matthew.brost@intel.com>
+> > Cc: Christian Koenig <christian.koenig@amd.com>
+> > Cc: Huang Rui <ray.huang@amd.com>
+> > Cc: Matthew Auld <matthew.auld@intel.com>
+> > Cc: Thomas Hellstr�m <thomas.hellstrom@linux.intel.com>
+> > Cc: Alex Deucher <alexander.deucher@amd.com>
+> > Cc: dri-devel@lists.freedesktop.org
+> > Cc: amd-gfx@lists.freedesktop.org
+> > Signed-off-by: Rogerio Lucas <rogeriolucas@gmail.com>
+> > ---
+> >  drivers/gpu/drm/ttm/ttm_pool.c | 5 -----
+> >  1 file changed, 5 deletions(-)
+> > 
+> > diff --git a/drivers/gpu/drm/ttm/ttm_pool.c b/drivers/gpu/drm/ttm/ttm_pool.c
+> > index 1bf37023..48a7d5b6 100644
+> > --- a/drivers/gpu/drm/ttm/ttm_pool.c
+> > +++ b/drivers/gpu/drm/ttm/ttm_pool.c
+> > @@ -183,11 +183,6 @@ static struct page *ttm_pool_alloc_page(struct ttm_pool *pool, gfp_t gfp_flags,
+> >         if (order && beneficial_order && order != beneficial_order)
+> >                 gfp_flags &= ~__GFP_RECLAIM;
+> > 
+> > -       if (beneficial_order && order == beneficial_order) {
+> > -               gfp_flags &= ~__GFP_NORETRY;
+> > -               gfp_flags |= __GFP_RETRY_MAYFAIL;
+> > -       }
+> > -
+> >         if (!ttm_pool_uses_dma_alloc(pool)) {
+> >                 p = alloc_pages_node(pool->nid, gfp_flags, order);
+> >                 if (p) {
+> > --
+> > 2.56.1
+> > 
+> 
