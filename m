@@ -1,70 +1,116 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=188.68.63.102
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796669093;
-	b=MD4M0osE1DqLUYUzmmB6k3P1Lc7Ko7k7rYlsgQeIeYqX12kNV9d0e5tRTh9S/eUEFCWb
-	 EiwyJXU+WRcWziMYHg6HE2Mt5I//y0JQ2itB8Qu+1xA2zeaXc+Dk6ha5QqVFmxIsPOu+T
-	 C2N9RsnF+vHX16ojhINiPS21RuZHh7wX4YOIw59z6h65hXZJRit6rTeiZUb58hn0itH+2
-	 O20PdmbW+a0KX6ipaIoZjK7n/5rVx+leMJ1uSnE6b/gSft2eohxjr4kJPGFsDBVxGPIQJ
-	 dybvEiEFUJ6XYwOrhdt3Ki6lI44ghimDdLEST3N8WFn5iv5CzUrgjiW0bh/lFsQ93xA==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796669093;
-	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:Received:
-	 Received-SPF:Message-ID:Date:MIME-Version:User-Agent:Subject:From:To:
-	 References:Content-Language:In-Reply-To:Content-Type:
-	 Content-Transfer-Encoding:X-PPP-Message-ID:X-Rspamd-Server:
-	 X-Rspamd-Queue-Id:X-NC-CID;
-	bh=gYgfnGpk67eapEJReHvEhLbnByaaMWXwnXNg8Iaujp0=;
-	b=ak/BsCEBCJ0i10VkPtyK3NJ0A5Mk06XIos3aelXHbuu3n9x+K9SlgELSFO35ocB+3oo3
-	 cUfCXRJDt5rH2AV315fxnFBNyosQrr1o9Vn6EGrBxosW+LQ2ed99Ol+dYzdyc+VgYcxJQ
-	 WvHzuL0S3gE9q6XSjcpN7OSiAB7a7pjmrfha6xj1hxwhqYhKk4hlqedz/orxv/5oWolE8
-	 Z9TwgjUC1vSTauJ9jjqUxbNwAH4SQjgNzF8eItHa2GvwaxKGB6EZsA9pDtvU4pHXLw8bD
-	 KdG3bWOSx/VYg3JtpB2GL2p4/VvDFTt0m4/FVOIAwYkq50AZ1rpJGKXcotHrWZJ3n1A==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=leemhuis.info;
-	spf=pass smtp.mailfrom=leemhuis.info;
-	dkim=pass header.d=leemhuis.info header.i=@leemhuis.info header.a=rsa-sha256 header.s=key2 header.b=BHpLIWbi;
-	arc=none smtp.remote-ip=188.68.63.102
-Received: from relay.yourmailgateway.de (relay.yourmailgateway.de [188.68.63.102])
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=64.215.233.18
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1796671330;
+	b=dhSb5VrKlxGs5tmw/S4enxLY87VvoMQxPuPbdGrhlyvbC580Hn6GADvuZKltRMdJOJyG
+	 4HJUo0zNTFN2LAmJitOspIqnaGPKm//nkXzxL1xJvko64BulEJbfTbt3a5KqZsEG+DM08
+	 gpv+YWkShZOkhZAYbfNlaOjLGcrepD2Pn0Tpp6WCFZAZAvvXx/Qj0MHsFMHlvWdg77j+e
+	 njx6gwuZcoliY8nr9TfwaOKDOudA0kjn5fyrXH8PrHlhjsxBv2AyNNoq14xFffYiA6bMS
+	 Th15M5aOHeUUCj8plSwiLRBmrFZms1TXV9KuqTVlZa+xJ4E9LoYdgefHioIGGaWciwA==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796671330;
+	h=DMARC-Filter:Received:Received:DKIM-Signature:DKIM-Signature:
+	 X-Google-DKIM-Signature:X-Forwarded-Encrypted:X-Gm-Message-State:
+	 X-Gm-Gg:X-Received:X-Received:MIME-Version:References:In-Reply-To:
+	 From:Date:X-Gm-Features:Message-ID:Subject:To:Cc:Content-Type:
+	 Content-Transfer-Encoding;
+	bh=VW+8PxVTq4aPg4xO2Sm+CKRs3RKR/wzQGmaghvt5FOQ=;
+	b=ZMeR9j9DT/2NIZdlrx2MeH/HX9uTAgEaD+DyOxfIFvjbfx82eNT/ZRg4A/5slk50MTco
+	 xLxGolpwnN1z2Bj2FKutWMD6ohm4GL9QxjWBQSJkhhfxJa6QJNqD7nmSUYz6Ph18uCNbB
+	 bX5qq8o3+edt4ftFVm1qjLfcs8mDXBTz5uArFcNz7gy81dCMxuAla0wSYl6NwheZyRrCu
+	 mHed/NHr0p6G44B4plT+q9fe9nQXgc0Dy7kjSeQHbxkM6+o2irWMBpd23b4sdHm6PzhDe
+	 8EiTrHIr9mz5aLMLTJxKuy7fjHI1ttc7STzff2QquW87/nXr5b6xgQ9NoZdFKEVL1TQ==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=janestreet.com;
+	spf=pass smtp.mailfrom=janestreet.com;
+	dkim=pass header.d=janestreet.com header.i=@janestreet.com header.a=rsa-sha256 header.s=waixah header.b=y+ZBs8DO;
+	dkim=pass header.d=janestreet.com header.i=@janestreet.com header.a=rsa-sha256 header.s=google header.b=jRdvEXtP;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=64.215.233.18
+Received: from mxout5.mail.janestreet.com (mxout5.mail.janestreet.com [64.215.233.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7B50F606A333
-	for <regressions@lists.linux.dev>; Mon,  7 Dec 2026 18:44:52 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 7B50F606A333
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=leemhuis.info
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=leemhuis.info
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 33003606A32D
+	for <regressions@lists.linux.dev>; Mon,  7 Dec 2026 19:22:10 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 33003606A32D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=janestreet.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=janestreet.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=leemhuis.info header.i=@leemhuis.info header.a=rsa-sha256 header.s=key2 header.b=BHpLIWbi
-Received: from mors-relay-2502.netcup.net (localhost [127.0.0.1])
-	by mors-relay-2502.netcup.net (Postfix) with ESMTPS id 4jjrcf1Xldz6X1K
-	for <regressions@lists.linux.dev>; Mon,  7 Dec 2026 19:44:50 +0100 (CET)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=leemhuis.info;
-	s=key2; t=1796669090;
-	bh=gYgfnGpk67eapEJReHvEhLbnByaaMWXwnXNg8Iaujp0=;
-	h=Date:Subject:From:To:References:In-Reply-To:From;
-	b=BHpLIWbiO/MteI069Tzu0n0UBFfJwY/g1R7TiSH5wHUSX4Vzc3j3+85RdPcVdLGAl
-	 NaV2UCDq4HFkzzk5y85I0Rgv73KnLbuDTjhNeIfSpraEdHo6UNEfJmjvrAL1QIYltP
-	 M2T2KlBsGhMrpnwdMjo0ikZ/Xzp4kxS++EKrkS1VY+ssPyhW6cPUjDneJ91sU+pSZC
-	 /fBtQnQ4SXGSQ7heqOFnzHLhi6bo8Kv/iz080YVVnndSA11YzFq0dVCsFgrZT1xKud
-	 23yVdqfeRYCLRNEDWzuHKt5YqJhYcLhFjZH2pXXx5wMG41vLobcVmDBWdDLNsnJYTZ
-	 u3Z+h9ZVf6b1g==
-Received: from policy02-mors.netcup.net (unknown [46.38.225.35])
-	by mors-relay-2502.netcup.net (Postfix) with ESMTPS id 4jjrcf0kZZz4yhW
-	for <regressions@lists.linux.dev>; Mon,  7 Dec 2026 19:44:50 +0100 (CET)
-Received: from mxe9fb.netcup.net (unknown [10.243.12.53])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange ECDHE (P-256) server-signature RSA-PSS (2048 bits) server-digest SHA256)
-	(No client certificate requested)
-	by policy02-mors.netcup.net (Postfix) with ESMTPS id 4jjrcd64Rgz8svJ
-	for <regressions@lists.linux.dev>; Mon,  7 Dec 2026 19:44:49 +0100 (CET)
-Received: from [IPV6:2a02:8108:8984:1d00:a0cf:1912:4be:477f] (unknown [IPv6:2a02:8108:8984:1d00:a0cf:1912:4be:477f])
-	by mxe9fb.netcup.net (Postfix) with ESMTPSA id 106E15F9B7
-	for <regressions@lists.linux.dev>; Mon,  7 Dec 2026 19:44:45 +0100 (CET)
-Authentication-Results: mxe9fb;
-        spf=pass (sender IP is 2a02:8108:8984:1d00:a0cf:1912:4be:477f) smtp.mailfrom=regressions@leemhuis.info smtp.helo=[IPV6:2a02:8108:8984:1d00:a0cf:1912:4be:477f]
-Received-SPF: pass (mxe9fb: connection is authenticated)
-Message-ID: <e1e5bf55-8067-4446-93dc-b8b3b8158080@leemhuis.info>
-Date: Mon, 7 Dec 2026 19:44:43 +0100
+	dkim=pass (2048-bit key) header.d=janestreet.com header.i=@janestreet.com header.a=rsa-sha256 header.s=waixah header.b=y+ZBs8DO;
+	dkim=pass (1024-bit key) header.d=janestreet.com header.i=@janestreet.com header.a=rsa-sha256 header.s=google header.b=jRdvEXtP
+Received: from mail-ej1-f70.google.com ([209.85.218.70])
+ 	by mxgoog2.mail.janestreet.com with esmtps (TLS1.3:TLS_AES_128_GCM_SHA256:128)
+ 	(Exim 4.100.3)
+ 	id 1xaeHj-00000006L8g-0DNV
+ 	for regressions@lists.linux.dev;
+ 	Mon, 07 Dec 2026 14:22:03 -0500
+Received: by mail-ej1-f70.google.com with SMTP id a640c23a62f3a-c5499e2b4a4so155362066b.3
+         for <regressions@lists.linux.dev>; Mon, 07 Dec 2026 11:22:02 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1796671322; cv=none;
+         d=google.com; s=arc-20260327;
+         b=dS4QiWKhEjXRXU0PGDn7Hw6P4//A3punHnQa9lXIHgIcIExu/8IcnjLa0d2NoMJFi6
+          sJJvhkrxQXt15fHiYFCGaWke2ihNehRWnKA447L4gjeRT1fhcDbcHLXgntnaywF/RpUX
+          sLgkwLFAC95J5Th56bvBY8sW+KiNjIAnMihCjZhJGCmCGV1I2ffSnp+4HKksCX0pSdEJ
+          dCiAYLxSTOHmw4qN1GxLv4mBoOsuTNsiDvvjI173AYbC7H/IPqjJcArjei61Wj5q1uKr
+          iFMmWe9LYmSy7+nO4BLm+S6uDHL38GPlz26WJTMx4nC6IbzI278iYi3cWXd4vhIoAEkU
+          fgrA==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
+         h=content-transfer-encoding:cc:to:subject:message-id:date:from
+          :in-reply-to:references:mime-version:dkim-signature;
+         bh=VW+8PxVTq4aPg4xO2Sm+CKRs3RKR/wzQGmaghvt5FOQ=;
+         fh=U22ui5kIZPT+G/Pw56ur7cjHKChYXNtxlCi4aiM1zKU=;
+         b=jZbMgUo5m60TONhT0FVCy5s6f/Cq4vpMuJsTk0xpz8JQTPMm9rqyB3z6tfM6AE9qnk
+          OYm0dhWisNJ9gXd1nKamqIAQBAZkB2FOsXVFgfgKT29zfvEyBBuuiDC76fY6lfV9jd6s
+          1wMBPqZkXCMy57ZCsPIpXuT9gBVnA951D0ac0nppucPEfunjtuyveSJST57lYPxazGuN
+          K7kCvrnk9cbs50miQC4trNrWVc1GTEIcu0eRDbqC8ogU0yVzbPcQGC3Z7qEGnHxHVNcV
+          9/3q5QGEGjpndHGHGpZeITNzNpDIl39VOzX4BaH6ailSWwc7NpzdNQNxGVAGeuQw3Od9
+          8Y9Q==;
+         darn=lists.linux.dev
+ARC-Authentication-Results: i=1; mx.google.com; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=janestreet.com;
+  s=waixah; t=1796671323;
+  bh=VW+8PxVTq4aPg4xO2Sm+CKRs3RKR/wzQGmaghvt5FOQ=;
+  h=References:In-Reply-To:From:Date:Subject:To:Cc;
+  b=y+ZBs8DO3NWm0WMxBPdrk8lCwJcXPz67UNMMcZzkdFnTJD3xtk2T53oBwgBF/ra5z
+  i3w9x9HhIXmlOVEZkXDq+wQo1X2U8Fjkwrhyf6o3aA5+prv0VU7zpaIPqo4S2yAh8F
+  hndrnOqjN8RrIMuHUGm5pXRb4iv5zLsZRy8e64yrj7aHW6OWEX9PtBotcO8uNNBkeo
+  J+B7xU7iIX//cCSTGlgKtCLXuSDMX6iOlzpr9ziBrIH6M185/NWTKBaJKacl3nICFW
+  QEf1TalB26kUly7JWD9j6DKO1TwKLScP4zvUYjn6RNWh1Ra9T5rNzwtQsQTJ8F1qT7
+  Twg8I+hBUYSMg==
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+         d=janestreet.com; s=google; t=1796671322; x=1797276122; darn=lists.linux.dev;
+         h=content-transfer-encoding:content-type:cc:to:subject:message-id
+          :date:from:in-reply-to:references:mime-version:from:to:cc:subject
+          :date:message-id:reply-to:content-type;
+         bh=VW+8PxVTq4aPg4xO2Sm+CKRs3RKR/wzQGmaghvt5FOQ=;
+         b=jRdvEXtPOvRmQAu23TjT6epRHbx/P7HqDpfn+dvXLXusIWY8G9Lh+6ZeZfWyoJAPlx
+          YVIdaOtcwRabeMDuXAFLb/Apt3GJuCl4WK5iCoGC8tzdP/OltllpQcPp5xtsjxgOkidY
+          aQkohR2Sfl7b8+eIV4imGCadntFzBwk1hW1/A=
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+         d=1e100.net; s=20260707; t=1796671322; x=1797276122;
+         h=content-transfer-encoding:content-type:cc:to:subject:message-id
+          :date:from:in-reply-to:references:mime-version:x-gm-gg
+          :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+          :content-type;
+         bh=VW+8PxVTq4aPg4xO2Sm+CKRs3RKR/wzQGmaghvt5FOQ=;
+         b=vbBfqLLOmT10fURHregx79n9KE6lpZ7QFRR6lWwc5Ev0vJ2SGFDnOKLdmvoAh5obpU
+          wGbDeDeAJ7FGK/21Emg0mDtZzI5CeCSwIltzsj2lCFOd1+9LzNM6/CcWNLma1NPWNRM5
+          R7HdKntSZyV9vMhtZLZTZ7IpFHkeJvLMjL2RGdVCqe4h/U0QzRsXjNvSxXAFYlAXPCKc
+          nAArocNwumj9OxjV+gcrCdNriCjqBuQZt+hw+Ckkqft7ZmMhZqocl8/P4EVWPtu7tnzn
+          W4S0+cR5/+sXao29v5bbAYcVwX+1ie+sFRoC+D6D/yfCdbxtfBqoBo743hYkn/dpiYjS
+          ODfA==
+X-Forwarded-Encrypted: i=1; AL+hErHdDXD1h4l1nfLAcw3q9jQVtuphzafDUG1r54CLlKPFnUnpQ46pHqu1IADMBzAqLlRatcYi0/vLYuqJLA==@lists.linux.dev
+X-Gm-Message-State: APuU4Z+RnbdGVXK+GXXqb9MqE5N+/LFuneIs35Sr18Tmk3x+N/P197Du
+ 	0xMbFA6kiQD1kPkvzRUoQnkWr7uWukpc5D20JQfwqJcFbxjbw5kOlp41jJbPxZUxoVbH/wXjdw3
+ 	eEvLPxTyy8wy4SpluC6x4fsZ+IAN5+ARcyKSaswjDM+Ez4PnJZVE4PqBNOSQ52iyuKt2agUOhWh
+ 	KBrYaxNx7XRsHfwybDsvhNuMQ/x4o0+99A4m8hig==
+X-Gm-Gg: AZFdTZcA8oOuR2M9SEDkTUEtLY44sYz/sLdgQ3SewptnWYg93kvbsUXH90BivD0d772
+ 	rePX9bJmEy1V1/qoQWiVfGkdD/HrtPWEiyycJQnrmLXXCilKL2+e55TwS0ZrjRBdsXWFkXW9CQx
+ 	NVD5Z5lX41yUkF4LWQAwVHw9IkI+u56JdG8xxFBdUfyZgzCza2NPFmMvv6
+X-Received: by 2002:a17:907:7289:b0:c4d:28ba:f221 with SMTP id a640c23a62f3a-c52624d20a6mr728675766b.42.1796671322134;
+         Mon, 07 Dec 2026 11:22:02 -0800 (PST)
+X-Received: by 2002:a17:907:7289:b0:c4d:28ba:f221 with SMTP id
+  a640c23a62f3a-c52624d20a6mr728675066b.42.1796671321855; Mon, 07 Dec 2026
+  11:22:01 -0800 (PST)
 X-Mailing-List: regressions@lists.linux.dev
 List-Id: <regressions.lists.linux.dev>
 List-Post: <mailto:regressions@lists.linux.dev>
@@ -74,53 +120,40 @@ List-Unsubscribe: <mailto:regressions+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:regressions+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: Thread for updating minor properties of tracked regressions
- [consider ignoring it!]
-From: Thorsten Leemhuis <regressions@leemhuis.info>
-To: Linux kernel regressions list <regressions@lists.linux.dev>
-References: <fb0c84ab-5407-4a17-bbe7-832d8c4a51da@leemhuis.info>
-Content-Language: de-DE, en-US
-In-Reply-To: <fb0c84ab-5407-4a17-bbe7-832d8c4a51da@leemhuis.info>
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 7bit
-X-PPP-Message-ID: <179666908525.89147.8643435438581244219@mxe9fb.netcup.net>
-X-Rspamd-Server: rspamd-worker-8404
-X-Rspamd-Queue-Id: 106E15F9B7
-X-NC-CID: 2Ao1t5PZ2lKglEFkenOfMA1DkONC501duLkFE5egsf4lmq/LvBw=
+References: <20261130193139.1401044-1-ehagberg@janestreet.com> <9831f184-7a57-4c99-8871-79f555389f24@leemhuis.info>
+In-Reply-To: <9831f184-7a57-4c99-8871-79f555389f24@leemhuis.info>
+From: Eric Hagberg <ehagberg@janestreet.com>
+Date: Mon, 7 Dec 2026 14:21:50 -0500
+X-Gm-Features: Aa3M54o42sBIIQy7LiFJVS7gaL-u_qKl2jECDciqXuEDzDSjyXvWFVyReymu51Q
+Message-ID: <CAAH4uRDndufn49akadOF7Mx_NyOUM5N_WFMTnW+s6St-Oe0WDQ@mail.gmail.com>
+Subject: Re: [REGRESSION] md/raid10: far-layout member left with stale data
+  after bitmap re-add (6.11+, 6.12.y, 6.18.y)
+To: Thorsten Leemhuis <regressions@leemhuis.info>
+Cc: linux-raid@vger.kernel.org, Song Liu <song@kernel.org>, Yu Kuai <yukuai@fygo.io>, 
+ 	Li Nan <magiclinan@didiglobal.com>, Xiao Ni <xiao@kernel.org>, stable@vger.kernel.org, 
+ 	regressions@lists.linux.dev
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
 
+On Mon, Dec 7, 2026 at 4:35=E2=80=AFAM Thorsten Leemhuis
+<regressions@leemhuis.info> wrote:
+> Usually the stable team prefers to stay close to mainline, so they
+> likely prefer "backporting 7435b73f05fb together with the patches it
+> depends on". But note the "usually" and "likely": if that would mean
+> huge changes then the other option will likely be preferred.
 
+Thanks, Thorsten.
 
-On 3/9/24 11:18, Thorsten Leemhuis wrote:
-> Hi! This is the start of a thread I'll use for updating minor properties
-> of regressions tracked by regzbot. Consider telling your mailer to
-> ignore this thread, the replies are unlikely to be of relevance for you,
-> but done here to ensure a public paper trail.
+That is what we plan. While testing the backport we found that
+7435b73f05fb alone makes interrupted recovery worse on 6.12.y and
+6.18.y, and that mainline has related bugs. We posted three mainline
+fixes, written by Jason Chu, on Friday:
 
-#regzbot report:
-https://lore.kernel.org/dri-devel/CAO7JX3mskTrStdbiLGAoCAfvTEYiuGF-1_nFvvGhZ4WyG8nHyA@mail.gmail.com/
-#regzbot fix: 107c75e12f1ae2
+https://lore.kernel.org/linux-raid/20261204174621.3475573-1-ehagberg@janest=
+reet.com/
 
-#regzbot report:
-https://lore.kernel.org/all/179619168710.49678.17788537403657229665@lamco.io/
-#regzbot introduced: 9036bd0efcb6
-#regzbot title: PCI: xe complains about not enough MMIO resources for SR-IOV
-#regzbot fix: PCI: Fix composite resource sizing
+Once they are merged we will send 6.12.y and 6.18.y backports of
+7435b73f05fb together with them. Both are tested on bare metal.
 
-#regzbot report:
-https://gitlab.freedesktop.org/drm/i915/kernel/-/work_items/17997
-#regzbot introduced: 9e7a9295c90e28
-#regzbot title: drm: i915: WARNING when system wakes
-up from sleep
-#regzbot fix: drm/i915/cdclk: Ignore the DPLL0 override bit on
-SKL/derivatives
-
-#regzbot report:
-https://lore.kernel.org/stable/20261201180905.2170289-1-jbaron@akamai.com/
-#regzbot fix: 0f4a57e44c243b
-
-#regzbot report:
-https://lore.kernel.org/linux-wireless/20261203-wifi-breakage-7-4-rc1-v1-1-c11ca35ceb89@gmail.com/
-#regzbot title: wifi: mac80211: wifi stopped worrking with an 5GHz AP
-
-
+Thanks,
+-Eric
