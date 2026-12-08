@@ -1,70 +1,101 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=194.59.206.189
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796736228;
-	b=0OUeqqIQ5LfUQzTueeZNgG16Ufi2gDUFiOiMT3WwYU44HclS8Be1ZKKinsiMd4ubL5hN
-	 3t+DrKhvRdrYLta94BqkaeqcPFdAFmgYAIZ1xWo9qS3ETVAhnsrSt5kafNnVzi18T+T8W
-	 V04QtYKVni3zLo2EE/Rxf0Q1cgvTSiUpG1QcTZ3cxaaVIpCyRtQ4luIHQizyv8uJ5Ct/S
-	 NgFlHb9b7XxxWHET7jQwUOR1qIMBR+hEn1vaGYGhflGGX+LXPqfkFSXaX0GoytRDcP6yK
-	 UEiQVu7L3EHJ/+hDoNivhi4HNhMtHMjep93Ro/syJZ1keYK3GM22V6JrHweZ2zn8mWw==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796736228;
-	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:Received:
-	 Received-SPF:Message-ID:Date:MIME-Version:User-Agent:From:Subject:To:
-	 References:Content-Language:In-Reply-To:Content-Type:
-	 Content-Transfer-Encoding:X-PPP-Message-ID:X-Rspamd-Server:
-	 X-Rspamd-Queue-Id:X-NC-CID;
-	bh=G8tAOsskpVRBTPTZS9uUILeYn2wHwifoYKEF5fW6LCI=;
-	b=vY0ganqqnCbuTkeMsJFgT1VT3ciP+4H4qjkPSE1n2Zta1XdDOB8dCB0YLqZHTe1WtHZL
-	 IuBFSyHmc3UdpYJdtCYFubZzRNZOXmGmiGWUdOrjPIx8f+Omo5vi0d4ThZ5wX5q5ytAwy
-	 /M5ILQDSv+kU6jq9kIna8U3RZqnOk7hD3ka3nf4TRKjq2Qz2gB2SC5jn9OfXxAXl0FROr
-	 HcG3PgkD22cnzfMMYq39fTNE+jQ521LErf6KeSlxk492wyYkQ3SKdAmPHnImKRR46Tq+4
-	 Fu1Vn2kyGhedXD6cplZOyz8+aU8LdDtKnFkcDtKDX7X3mHosTeXQ08ia4KPnNgO8gZg==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=leemhuis.info;
-	spf=pass smtp.mailfrom=leemhuis.info;
-	dkim=pass header.d=leemhuis.info header.i=@leemhuis.info header.a=rsa-sha256 header.s=key2 header.b=jmO1pldZ;
-	arc=none smtp.remote-ip=194.59.206.189
-Received: from relay.yourmailgateway.de (relay.yourmailgateway.de [194.59.206.189])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.167.53
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1796736386;
+	b=t4ZKC9nvqGJaZ+32mOjPkG7iPrhdVfnOTDbqpfrX1uiA6ZAt44f8dDE3urjbKoUDGGKD
+	 sTmkowte/B40zRrXNs/sdhBDRTc54HScZ5i4KVuhENLsytk3xP5Nxa5QFbCRV/hHSbSO8
+	 8JVgPiOLs0R7swkIhqiolqPZAw60jtZRAmj90/GfonuP+lLJIn/UF6TTquAL3Hi/Hiqoh
+	 v64lBj9cvUTUFLB1t1ZtXHyxdUhvzryJbrqRvPTqgk7SEqmh0jO6+nEaI8EWji0l9wNZH
+	 cidLSw0yRi6H2/glYbDDCEMnJ0f28DWtV6zlro8JkmSgEdu0TlPd2EWVAax3+BidawA==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796736386;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
+	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
+	 Message-ID:Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
+	bh=4khDG5+KY+UR+DAJ/W4fAAsr+gIGfhyvrVOAJCACFhA=;
+	b=ybt5Y/KPh5kptY4qf87PkaMowCfidECkzQjQEnD85u9nj2T1B3nB/hPz1Nk9o9iBMbop
+	 zjbABhAkio6R+TIUwFiXSnQlr4a1IrhYYubDWkB34YgMZKdfE4X22QOj9og+O8j03Ormx
+	 IiNJADOmFM6MZKrNESyLWMjB3hiBvSHwsCAMp+o36rmOTPThNU8nugLj6DKa2+uAdxAPk
+	 J1C6oftBI5cI12yjz5TI0EVsVAN0DUEEG3rdNB1gI1wAuOOrbrJem49D0OnzBkczK32wx
+	 Yv2/C+Ph7StL6d5ceNR3SUoqOMprJLZfZ0ql1uakc6BUdHH05Ezvt+hrfsgtn+HQbzA==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=P60JIN9m;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.167.53
+Received: from mail-lf1-f53.google.com (mail-lf1-f53.google.com [209.85.167.53])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 492F2606A33C
-	for <regressions@lists.linux.dev>; Tue,  8 Dec 2026 13:23:48 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 492F2606A33C
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=leemhuis.info
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=leemhuis.info
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 25923606A32F
+	for <regressions@lists.linux.dev>; Tue,  8 Dec 2026 13:26:25 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 25923606A32F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=leemhuis.info header.i=@leemhuis.info header.a=rsa-sha256 header.s=key2 header.b=jmO1pldZ
-Received: from relay02-mors.netcup.net (localhost [127.0.0.1])
-	by relay02-mors.netcup.net (Postfix) with ESMTPS id 4jkKRK1twKz4LMt
-	for <regressions@lists.linux.dev>; Tue,  8 Dec 2026 14:23:25 +0100 (CET)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=leemhuis.info;
-	s=key2; t=1796736205;
-	bh=G8tAOsskpVRBTPTZS9uUILeYn2wHwifoYKEF5fW6LCI=;
-	h=Date:From:Subject:To:References:In-Reply-To:From;
-	b=jmO1pldZtn1Vzmo0PKF0/4nFbdDPMW7CeMDHadXnRHk4PjVPiurm+LGxZ5Lpp1uVj
-	 kdWWY9JxSdk6fAciXSVM2f/fl6AGKYHLNfxzbRVYxzLHR2yZExsy7VVPE7WotAoOtr
-	 X/jI8YblC/gdYvx0Zgnf8OQwAsIUdxnApDC/+plAnJ79j6ERCO5bCpul542j0X/RxK
-	 6h/0QcXFPii3hctbGjlztupi604wX3ytGGkE13RDNVEJijG1lUtWCa9QRW+FPM6FMs
-	 kGtsd5yKGOBAchxUrFlF1AYQXp8CisZhoqmxBqwlpviItR0Phs2gB4ntN5gJRLjARf
-	 Y+/B0cgA5WKVQ==
-Received: from policy02-mors.netcup.net (unknown [46.38.225.35])
-	by relay02-mors.netcup.net (Postfix) with ESMTPS id 4jkKRK1BPzz7ylr
-	for <regressions@lists.linux.dev>; Tue,  8 Dec 2026 14:23:25 +0100 (CET)
-Received: from mxe9fb.netcup.net (unknown [10.243.12.53])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange ECDHE (P-256) server-signature RSA-PSS (2048 bits) server-digest SHA256)
-	(No client certificate requested)
-	by policy02-mors.netcup.net (Postfix) with ESMTPS id 4jkKRJ6qjpz8svk
-	for <regressions@lists.linux.dev>; Tue,  8 Dec 2026 14:23:24 +0100 (CET)
-Received: from [IPV6:2a02:8108:8984:1d00:a0cf:1912:4be:477f] (unknown [IPv6:2a02:8108:8984:1d00:a0cf:1912:4be:477f])
-	by mxe9fb.netcup.net (Postfix) with ESMTPSA id D53AA5FA80
-	for <regressions@lists.linux.dev>; Tue,  8 Dec 2026 14:23:12 +0100 (CET)
-Authentication-Results: mxe9fb;
-        spf=pass (sender IP is 2a02:8108:8984:1d00:a0cf:1912:4be:477f) smtp.mailfrom=regressions@leemhuis.info smtp.helo=[IPV6:2a02:8108:8984:1d00:a0cf:1912:4be:477f]
-Received-SPF: pass (mxe9fb: connection is authenticated)
-Message-ID: <997861d0-b36e-46b3-82ac-c707c0047edf@leemhuis.info>
-Date: Tue, 8 Dec 2026 14:23:12 +0100
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=P60JIN9m
+Received: by mail-lf1-f53.google.com with SMTP id 2adb3069b0e04-5c39c3bb0d3so1741452e87.2
+        for <regressions@lists.linux.dev>; Tue, 08 Dec 2026 05:26:25 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1796736384; cv=none;
+        d=google.com; s=arc-20260327;
+        b=YNuczy8AuKUCQCXKOGBUHmYgxexSWOtVkEtek+RbH1tCV+V0unjE431yp8jP0BFeh6
+         9CXDW/6X/Vg9a6aaAxx2npHpDXQDyIjn6pInz6WQIqUEX3kuHSObaHesLgR1sSRUXhgW
+         GVbPvwCCJ1Ib0wlE+ZKio8YFbhnnfqyFM1EMeRPVmXhPtxgN4eelel+fy8u4AG98Kyuo
+         eHnMQSnQqEFw8eN+TmBP5ZZ1cSWekJDCiVYBSwyQ5YDkz1266HbPjBpyG81ZPK1LKBwn
+         HTKavRDB+lZlXVVQ+03HfQaOf0o/OFx5pom1/3KQJJdJ+Xscqw2K51/y+YM6A5qKsUco
+         U6gQ==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
+        h=content-transfer-encoding:cc:to:subject:message-id:date:from
+         :in-reply-to:references:mime-version:dkim-signature;
+        bh=4khDG5+KY+UR+DAJ/W4fAAsr+gIGfhyvrVOAJCACFhA=;
+        fh=GOTyeezkny4JyKtY5Q0n6eOMTfVpdBuo6nQzpucM6Ig=;
+        b=iK8kG2Uz+1H/CZukhxMOM7ExJgtJMIhJd8JESBOj7zVzMWP4AAwEW6o3+IBbS0Ywwb
+         0rsYFsDswn3Y29hhGEy39kPci5kNyOpdbrbnuS3Y8C/v9SFrWUuIol/rg+fu/iYcPb8N
+         cB4CqJTnvVB1gp6B8InWV7cF9L2d+8Ma2At6CC0Ip/ne/kj934nCzejY76szj5ZGFl5m
+         iNKTU1+DoHXNR8Q1cjVH//JVltfrbcOHr0wsAqnmLUiiU0mmr4ORo+dGrJyv2RRW7OyT
+         WBWfklcPM4DmdVnA6zmM/gnk7bbo/LIjIyKfD1xIsmD2VCgJJUnydQkdDttuhvHyaqir
+         35DQ==;
+        darn=lists.linux.dev
+ARC-Authentication-Results: i=1; mx.google.com; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1796736384; x=1797341184; darn=lists.linux.dev;
+        h=content-transfer-encoding:content-type:cc:to:subject:message-id
+         :date:from:in-reply-to:references:mime-version:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=4khDG5+KY+UR+DAJ/W4fAAsr+gIGfhyvrVOAJCACFhA=;
+        b=P60JIN9mBoKrynw+sFR4ur7G/+y6zxfkC31134Zi5Xj6kgRa0XObptbJn6kimDlz2k
+         qt6/BEqc3g2upH1Pj7KapKCbFPhHs0ITcL+zhVmLa82AOjWDG9Ir7ZDWP5Uz6FrhX2gM
+         OdmCv1eOfYGkv1jYtxr02mluz9ZpgAEEZgaHbYRFE1z7hqjSmZLJ0glHuQHLhn3cTsKm
+         fYrNTBkd4i5mgTDXqka12xz5lwbOOTPfD4JmfpKt2dtn3ei3VUnAPwnu/yr0uVcATfQd
+         f8WE8nsEQ58cxrYQ1eVQFSdhCpGeN1+g0nz8lIwNbVW9H9M7sKOJ9/5fLGIhKfgm61uD
+         hPJg==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796736384; x=1797341184;
+        h=content-transfer-encoding:content-type:cc:to:subject:message-id
+         :date:from:in-reply-to:references:mime-version:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=4khDG5+KY+UR+DAJ/W4fAAsr+gIGfhyvrVOAJCACFhA=;
+        b=mXS/yJDrWSug9UxEgWzwx659SeWGomVnkY6tMDmr18jUmHgqJeAoEBRWTigPoEzNXV
+         oPRokayl1qwMSk5mLQZwRu56iesO2faLVQR2C9C+rdzFQ0iKxPo5HjWod5vbNY7rxY/Z
+         GRoszB5TLx6He7MsTihs6CnTn3r1YsgbR6EAQZ2ULCcUpWIdtCL3B+EoGrN94Dm9558D
+         ynNXiFCGT58LRjgb7gUJg3du8yPff8g8P3f39pAAMdcVXRkaPklMlhiODlHGeWpm8gGC
+         HxBFsBISU6jJ3PBE7tGU4b6tquAR6b8Uxd0twE3oRPbiclTRTfu52k1JulAXTNx3MTWQ
+         yESQ==
+X-Forwarded-Encrypted: i=1; AL+hErF6W9hhwmBlZJ47/gSQUnfTzJRVtn/qXAMNftyPkbrPeWhCF/kNpoVaHywTzF6roZgbk7Pi34tw8o9E8g==@lists.linux.dev
+X-Gm-Message-State: AB4q+uGCNIHkELU54MZdiWa1wvFgGTfU2v9sHd+OD+Pt9YyEL8WZz6hv
+	meE0CwGGvjHYSyu0vmPbkLQFSzfjMEJ4ZjONEEUv/GXw2+NY3bk0Ac87WVEnTFQPr87YvvkTfq+
+	WeQlel6ANJyfSTieZSUxOUDnb/xO/+sQWiNcGgEQ=
+X-Gm-Gg: AZFdTZcaSxLS31ke2SsJJHKvUbltkcY/wThkm3hIk4AOHd+cTUPn2fLZU2bztwvDiLB
+	h6YRH2/mlXhlpV8eM9ZgJMJ1/OD92VvizInwbXklF3K9JjrV+mcnzuoowfqGvH2/HksIPmLRMIQ
+	aTxNpAMnjDN8BIqcnZcUMXzxdsYSgOtsU/shpW0cGQUGvQff2E+3QCncvv+qGHblXvpiaj4nr9G
+	+/NHb2At7hODiBjU8wXUowa2wiQ3MoTMGKmltdK2fxQmn9UyTTW2vU6g6BExnig+tiQr5XXtMee
+	Sbzc+TqwIpJRxOjcORnhjFCCyH9gV4pfZ4iKu8VzBp6BVLoM9l3gGZ5hj0EFyMUnA95ZOrn24Il
+	4BjdpJqBosHogjLdbDyFzKygRVBweN+h7iCoxmZzt+EC7yfdPcqCPAg/cgxDDWwbPQccMngWTvi
+	UMPxc4mif+0QiL0CIb6+mngn325FFj61cFNUWKZCEw0bGMNNA7
+X-Received: by 2002:a05:6512:3b1f:b0:5c3:a326:5e80 with SMTP id
+ 2adb3069b0e04-5c3a32660admr1516790e87.4.1796736383904; Tue, 08 Dec 2026
+ 05:26:23 -0800 (PST)
 X-Mailing-List: regressions@lists.linux.dev
 List-Id: <regressions.lists.linux.dev>
 List-Post: <mailto:regressions@lists.linux.dev>
@@ -74,72 +105,146 @@ List-Unsubscribe: <mailto:regressions+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:regressions+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-From: Thorsten Leemhuis <regressions@leemhuis.info>
-Subject: Re: Thread for updating minor properties of tracked regressions
- [consider ignoring it!]
-To: Linux kernel regressions list <regressions@lists.linux.dev>
-References: <fb0c84ab-5407-4a17-bbe7-832d8c4a51da@leemhuis.info>
-Content-Language: de-DE, en-US
-In-Reply-To: <fb0c84ab-5407-4a17-bbe7-832d8c4a51da@leemhuis.info>
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 7bit
-X-PPP-Message-ID: 
- <179673619304.2508565.11083072775369566541@mxe9fb.netcup.net>
-X-Rspamd-Server: rspamd-worker-8404
-X-Rspamd-Queue-Id: D53AA5FA80
-X-NC-CID: 7LZVbJ/n1fKGCDL66dzKofzadjGMdwJyjwkuYQ6+XmnUX74JUwI=
+References: <CAJr6hDSfRsU7vT3qyO-EzWLQAiFTet6VTrAJDY8F2E8Ur4dkww@mail.gmail.com>
+ <684bd175-9a20-4f7e-bc28-dacdc902978d@leemhuis.info>
+In-Reply-To: <684bd175-9a20-4f7e-bc28-dacdc902978d@leemhuis.info>
+From: Matthias Bertschy <matthias.bertschy@gmail.com>
+Date: Tue, 8 Dec 2026 14:26:12 +0100
+X-Gm-Features: Aa3M54rMARFsHDc_WqCl1MIQe1aO5SWD-kmYVLjcsJvnC2qU-ybpG6BNc6nQ-tk
+Message-ID: <CAJr6hDSyq1wEnnB4wZDWsXk+Sv4ea52DRo2-EuGx7Ydso6rzrg@mail.gmail.com>
+Subject: Re: [REGRESSION] 7.1.y: BPF programs on syscall enter tracepoints
+ only run on CPUs with a perf event
+To: Thorsten Leemhuis <regressions@leemhuis.info>
+Cc: stable@vger.kernel.org, Steven Rostedt <rostedt@goodmis.org>, 
+	Greg Kroah-Hartman <gregkh@linuxfoundation.org>, Mykyta Yatsenko <yatsenko@meta.com>, 
+	linux-trace-kernel@vger.kernel.org, bpf@vger.kernel.org, 
+	regressions@lists.linux.dev
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
 
+You're right, sorry for the noise. I hit this on a distribution kernel
+(Parrot, 7.1.13-based) and only checked that 7.1.y upstream carries the
+same code, not that 7.1.y is still maintained. Mainline and the
+maintained stable/longterm trees order the BPF call before the
+hlist_empty() check, so they are not affected.
 
+I'll report it to the distribution instead.
 
-On 3/9/24 11:18, Thorsten Leemhuis wrote:
-> Hi! This is the start of a thread I'll use for updating minor properties
-> of regressions tracked by regzbot. Consider telling your mailer to
-> ignore this thread, the replies are unlikely to be of relevance for you,
-> but done here to ensure a public paper trail.
+#regzbot resolved: only in EOL 7.1.y; reported to the distribution
 
-#regzbot report:
-https://lore.kernel.org/all/20261207204041.9687-1-christian.poetzsch@kernkonzept.com/
-#regzbot dup:
-https://lore.kernel.org/all/CAC0=j05ND84d_Fe_FoFcKGVSK=oE07rBr7nQPnLSQWpb0bPmKQ@mail.gmail.com/
-
-#regzbot report: https://gitlab.freedesktop.org/drm/amd/-/work_items/6263
-#regzbot introduced: 924dda024f3b
-#regzbot title: drm/amdgpu: first compute job after S4 resume hangs
-
-#regzbot report:
-https://lore.kernel.org/regressions/179589234320.273234.15340882774679334017@kernelci.org/
-#regzbot dup:
-https://lore.kernel.org/regressions/179580954555.221446.8765451637967038515@kernelci.org/
-#regzbot dup:
-https://lore.kernel.org/regressions/179591034358.284355.6200921531953760761@kernelci.org/
-#regzbot dup:
-https://lore.kernel.org/regressions/179623794408.488375.11376087660546252777@kernelci.org/
-#regzbot introduced: b3e9c396d0ac
-
-#regzbot report:
-https://lore.kernel.org/stable/20261207-em28xx-fix-v1-1-aa6c332ed31d@tuta.com/
-#regzbot dup:
-https://lore.kernel.org/lkml/CAK8Z4SCRhWcbL5i6NgwiLWDCX48YbMfcJ_%2BnFrGxKMZiN1vG3w@mail.gmail.com/
-
-#regzbot report:
-https://lore.kernel.org/lkml/20261025122411.14550-1-marcin@mennemann.net/
-#regzbot dup:
-https://lore.kernel.org/ntfs3/6adc95fc26efdd1658b01fc5@mailersend.net/
-#regzbot dup:
-https://lore.kernel.org/all/43983966-5807-4267-a81d-02e9fea2d7fc@leemhuis.info/
-
-#regzbot report:
-https://lore.kernel.org/platform-driver-x86/GVXPR03MB115256CD467A5B914F417057EB74F2@GVXPR03MB11525.eurprd03.prod.outlook.com/
-#regzbot introduced: dcabd63cd12c11
-#regzbot dup:
-https://lore.kernel.org/all/20261025073406.10085-1-nonameblank007@gmail.com/
-
-#regzbot report:
-https://lore.kernel.org/lkml/581128204058725416570264.8152.2026119193410@darioackermann.ch/
-#regzbot dup:
-https://lore.kernel.org/regressions/630330232567670562275469.6204.202611921938@darioackermann.ch/
-
-#regzbot report:
-https://lore.kernel.org/regressions/308d8c8a-263b-4576-980b-f89cd9a9afe5@leemhuis.info/
-#regzbot resolve: fixed squashed into the original patch
+On Tue, Dec 8, 2026 at 2:21=E2=80=AFPM Thorsten Leemhuis
+<regressions@leemhuis.info> wrote:
+>
+> On 12/8/26 13:58, Matthias Bertschy wrote:
+> >
+> > Since v7.1.6, a BPF program attached to a syscall enter tracepoint
+> > (PERF_TYPE_TRACEPOINT + PERF_EVENT_IOC_SET_BPF) no longer runs for
+> > syscalls on CPUs where that tracepoint has no perf event, when the
+> > syscall's enter event reads user memory (execve, openat, ...).
+> >
+> > Tools that attach through perf_event_open(pid=3D-1, cpu=3D0), as
+> > cilium/ebpf does for every tracepoint, now see these syscalls only on
+> > CPU 0. The exit tracepoints are not affected.
+> >
+> > #regzbot introduced: be94a3a77e7e
+> >
+> > Cause
+> > -----
+> >
+> > The 7.1.y backport of 2c2b322acdcc ("tracing: perf: Fix stale head for
+> > perf syscall tracing"), be94a3a77e7e, added this to perf_syscall_enter(=
+),
+> > inside the "if (mayfault)" block:
+>
+> Help me out here please, as I seem to miss something: why do you care
+> about 7.1.y? It's EOL upstream for months now. If you are using a
+> downstream vendor kernel based on it, you have to report the problem to
+> the vendor.
+>
+> Ciao, Thorsten
+>
+> > /* The above may have caused a migration */
+> > head =3D this_cpu_ptr(sys_data->enter_event->perf_events);
+> > if (hlist_empty(head))
+> > return;
+> >
+> > In mainline the same check comes after the BPF program has run:
+> > 57918341dd19 ("bpf: Add sleepable support for classic tracepoint
+> > programs") had already moved perf_call_bpf_enter() in front of every
+> > hlist_empty() check. linux-7.1.y does not have 57918341dd19, so the
+> > new early return skips perf_call_bpf_enter() whenever the current CPU
+> > has no perf event for the tracepoint, even though a BPF program is
+> > attached (valid_prog_array is true).
+> >
+> > perf_syscall_exit() has no such block, so exit programs still run on
+> > every CPU.
+> >
+> > I checked perf_syscall_enter() in the published trees:
+> >
+> >   mainline, v6.19, v7.0, v7.1               OK
+> >   linux-7.1.y v7.1.1 .. v7.1.5              OK
+> >   linux-7.1.y v7.1.6 .. head (v7.1.13)      broken
+> >   linux-7.0.y, 6.19.y, 6.18.y, 6.12.y, 6.6.y   OK (no backport there)
+> >
+> > Reproducer
+> > ----------
+> >
+> > The attached tp_cpu_repro.c (no libbpf, no clang) loads two tracepoint
+> > programs that each increment a per-CPU counter. It attaches them to
+> > syscalls/sys_enter_execve and syscalls/sys_exit_execve with
+> > perf_event_open(pid=3D-1, cpu=3D<C>), runs 50 execve() of /bin/true pin=
+ned
+> > to each CPU and prints both counters per CPU.
+> >
+> >   $ cc -O2 -Wall -o tp_cpu_repro tp_cpu_repro.c
+> >   $ sudo ./tp_cpu_repro 0 50
+> >   kernel 7.1.13+parrot7-amd64, 24 CPUs, perf event opened on cpu 0, 50
+> > execve per CPU
+> >   cpu      enter     exit
+> >   0           50       50
+> >   1            0       50   <-- enter missed
+> >   2            0       50   <-- enter missed
+> >   [... same for CPUs 3-22 ...]
+> >   23           0       50   <-- enter missed
+> >   BUG: enter program missed execs on 23 of 24 CPUs
+> >
+> > With the perf event on CPU 7 instead, the enter program runs on CPU 7
+> > only. CPU 0 also counts in my run, because another tool on that host
+> > holds a perf event on the same tracepoint on CPU 0.
+> >
+> > Opening one more perf event on sys_enter_execve, with no BPF program,
+> > on CPU 5 (EXTRA_CPU=3D5) makes the enter program run on CPU 5 as well:
+> >
+> >   $ sudo EXTRA_CPU=3D5 ./tp_cpu_repro 7 50
+> >   cpu      enter     exit
+> >   0           50       50
+> >   5           50       50
+> >   7           50       50
+> >   (0 on every other CPU)
+> >
+> > The expected result, and what I would expect from v7.1.5, is
+> > enter =3D=3D exit =3D=3D 50 on every CPU. Note: I have not booted v7.1.=
+5
+> > myself. That comes from reading the source of each tag.
+> >
+> > Impact
+> > ------
+> >
+> > Inspektor Gadget records exec arguments at sys_enter_execve to detect
+> > new containers through its fanotify container hook. On affected kernels
+> > that only works when the runtime's "runc create" happens to run on
+> > CPU 0, so most new containers go undetected, and nothing reports the
+> > loss. Every tool that keeps state from a syscall enter tracepoint (exec
+> > and open tracers, for example) loses events from the other CPUs the
+> > same way.
+> >
+> > Possible fixes
+> > --------------
+> >
+> > Either drop the early return from the mayfault block in 7.1.y, keeping
+> > the existing "if (!valid_prog_array && hlist_empty(head))" check after
+> > it, or backport 57918341dd19 before be94a3a77e7e, as in mainline.
+> >
+> > Thanks,
+> > Matthias Bertschy
+>
