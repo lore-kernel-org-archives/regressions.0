@@ -1,87 +1,55 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=192.198.163.16
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796756696;
-	b=tCFnSEQqYySitN2AcLGrLKxrg31eon0r5VPeOfenwnhPRdfvaiusYkdaLzgo06JVwFVS
-	 vt9ZxXf2mhydbnc4fGXAdZ5As4MUz3WmbippH3TmXWh+LWFXjwtpuyUfP/krRlJY2X8KU
-	 5GwqKI5n4OcOYU+Vvqi5WHvZhRNj1BvzEqiPDcUNf02HZzLJFYh4H4Lic9WidgsLeVS9U
-	 qmTs4xfq92SdCvrymSM38C36BqQevUqoWAVuNNAxJW2p958RVGaoj+z9ponbEGEZUV5K/
-	 o7Bl2ItABtD0K3CZC8DVJqzLjCn2vlr8kC+TYY/1N8S8CYhvRxyPjmh5tIJcUWrWDDQ==
+	t=1796757597;
+	b=JVcwY0cOc8kkvtBu8pWmfacv2gBSaEytJReLUvz9DIReT3eOq2t7ac0ucY83/l7ift8V
+	 rCkg5pLruj4d/yGuZZInMVDCZEZXlwwx4XUx4lpW+wg9d+v7sLOB/WYs1TzCW5FEXGcHX
+	 /pDqB/z8hbQWqpHrC6Nqp6QXV3YrRjP21H2VeCle/AgbaezBWvtYHIHphU7HOqB5d9CfF
+	 SGjsKtplanjs3ysLs5S498+LheQvTxjuommWAD9slmo/D99rghnqVlZew2BmcpWFdFrbR
+	 EcatBaG8jekSYwaoLRqWQCTBXATFETk8giLqB8YD5oiklQn4NM0+gPUg+ag73Yx8ZYg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796756696;
-	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
-	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
-	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Date:From:To:Cc:
-	 Subject:Message-ID:References:MIME-Version:Content-Type:
-	 Content-Disposition:In-Reply-To:Organization;
-	bh=8c3tMNaD9K2fLkaoYpbDDbyOpaYrygNGYAEtCypVHzA=;
-	b=1+94Q7EGiii0/WDOlbyDApJ6OLmTUc/Uv7BZgl0Y0312t/o7sCkM+WU1lMWfqSBl+9ZD
-	 OdF4hZvQULCtBRL2FulROkc+GaeQDvGEq2VRQx2wywJd2YB+JQQcOO46RnP+HvQb0tO38
-	 IrFSiAHPxNZ1l87WoW+axqtxoYY6Iuyx1Qdag2NUGeQBrk15CLUwLxAmOhOW8a9OWF8H6
-	 fj29Ha1YSvZIi2ihFxxZKl9LzlaYTa96mYy4DFa18DxWGQkixmDIJpK8BfJVUvT1j4YDs
-	 0NKYwemUa+rpbJiSFGTpigAXHlFUnFvY4PFgty2S286uU/NQray6crPOQgmVDX+3Aqg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796757597;
+	h=Received:DKIM-Signature:Received:X-Forwarded-Encrypted:
+	 X-Gm-Message-State:X-Received:MIME-Version:References:In-Reply-To:
+	 From:Date:X-Gmail-Original-Message-ID:X-Gm-Features:Message-ID:
+	 Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
+	bh=1qPgh1Jl/TD0+twv1sQTlQtKgUlE5+kx55ITDFeplkE=;
+	b=H+7KzI957M1Fyd/P8m3rXoI8eo5tSMVamprU6cLZYs0BB7k3RZbRE7RXBGsnEgEOoK/j
+	 YOg3BeccSkxBw7ruR50q9cLreLxSQxgcJ8t1Obkm8xX/IJSbIYr1+zVXltHtciMSqrbLH
+	 Yt+l++20D1kqMSiHUjTAC8DiCbzfGRUtCs79EAIirtqAYttoV+fCT9S623SHggYKnRr6e
+	 7e2n/tKMLgufBjM/6v8cdCCUKmXHYNeLC32JvReXbT8tA+hmsTubjRnInuyz471XKHEe7
+	 eVhJ94tspU8T65gI8W1mP/xTN1zeiZgeBHVcerjqrdjYyuWQmNAtakGQTkTj763AVYQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linux.intel.com;
-	spf=pass smtp.mailfrom=linux.intel.com;
-	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=UKULJ9VA;
-	arc=none smtp.remote-ip=192.198.163.16
-Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.16])
-	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=UvxRDhlj;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7D577606A336
-	for <regressions@lists.linux.dev>; Tue,  8 Dec 2026 19:04:55 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 7D577606A336
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.intel.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.intel.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 79CD9606A333
+	for <regressions@lists.linux.dev>; Tue,  8 Dec 2026 19:19:57 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=UKULJ9VA
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
-  t=1796756696; x=1828292696;
-  h=date:from:to:cc:subject:message-id:references:
-   mime-version:in-reply-to;
-  bh=8c3tMNaD9K2fLkaoYpbDDbyOpaYrygNGYAEtCypVHzA=;
-  b=UKULJ9VAzS8nhS5EUgH1XnNfgLHrBHRqCSnjLgMGLclpNl9VhVWjIiPh
-   X+xf2sBekEl/JfcSqKAJS8izwdBUVw2daal9ExT+Q49IdExrZCw03NZ7h
-   xXkRUXxsTSTwre10Ma1MmbQc/AVqdu/eq2wGLMvox+LURVEfKO/sVdBHN
-   MRPvMyHHNJZ/UJETCVuYhuuSHcO4IVm6Il/6N1yDVmqLCzL+o6OAT0VP9
-   Aqu2oioG1CtvDc5i5loNVmc2BhAACX1MjEwK6HuNVzDhpNNrMOa6BUCkX
-   PpffIUoNe2x+InuYmyWZ9lSyD07A5LauYcgXnEmhpqFM9nWqyUCXTxk5s
-   A==;
-X-CSE-ConnectionGUID: Wn1Enmb9SdKwi7ikBGj46g==
-X-CSE-MsgGUID: TpMM8UoqS026IJafG0Uz3Q==
-X-IronPort-AV: E=McAfee;i="6800,10657,11990"; a="5722075"
-X-IronPort-AV: E=Sophos;i="6.29,85,1794902400"; 
-   d="scan'208";a="5722075"
-Received: from orviesa006.jf.intel.com ([10.64.159.146])
-  by fmvoesa110.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 08 Dec 2026 11:04:55 -0800
-X-CSE-ConnectionGUID: z346gPPFTaGSlGIAJ84weA==
-X-CSE-MsgGUID: KBgCX5fORC2CHe8L7MLkHA==
-X-ExtLoop1: 1
-X-IronPort-AV: E=Sophos;i="6.29,85,1794902400"; 
-   d="scan'208";a="15005757"
-Received: from ettammin-mobl2.ger.corp.intel.com (HELO localhost) ([10.245.244.199])
-  by smtpauth.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 08 Dec 2026 11:04:51 -0800
-Date: Tue, 8 Dec 2026 21:04:50 +0200
-From: Andy Shevchenko <andriy.shevchenko@linux.intel.com>
-To: Javier MV <javiermv@gmail.com>
-Cc: correctmost <cmlists@sent.com>,
-	Mika Westerberg <mika.westerberg@linux.intel.com>,
-	dmaengine@vger.kernel.org, regressions@lists.linux.dev,
-	vkoul@kernel.org, linux-i2c@vger.kernel.org,
-	linux-gpio@vger.kernel.org
-Subject: Re: [REGRESSION][BISECTED] Lenovo IdeaPad touchpad does not work
- when idma64 is present in initramfs
-Message-ID: <axhU0upicWj833pC@ashevche-desk.local>
-References: <aYNHeqYYa9ixrksM@smile.fi.intel.com>
- <e7a0d992-ed5c-4435-b567-e0b873360a48@app.fastmail.com>
- <72c71247-8b54-4820-b25d-34f659e7f957@app.fastmail.com>
- <20260204153402.GR2275908@black.igk.intel.com>
- <0d13a547-5f4c-4d5b-83e2-3530469d36c1@app.fastmail.com>
- <20260205103129.GT2275908@black.igk.intel.com>
- <1654dd48-c86b-4756-82cf-d1fec5732d60@app.fastmail.com>
- <179648820320.14288.1822100622136732138@gmail.com>
- <axZ9L7RaWLgN6yt8@ashevche-desk.local>
- <179675379010.7778.4448134525128150564@gmail.com>
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=UvxRDhlj
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 1A3D91F00A11
+	for <regressions@lists.linux.dev>; Tue,  8 Dec 2026 19:19:57 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796757597;
+	bh=1qPgh1Jl/TD0+twv1sQTlQtKgUlE5+kx55ITDFeplkE=;
+	h=References:In-Reply-To:From:Date:Subject:To:Cc;
+	b=UvxRDhljBtJMpDXrm1sba/rYnQ4bLKDbu/rJ8Y9dtl7FEhl0W+aynoeUjRW4c1bMQ
+	 KarIWJJNZ41sGvStQUR1xPx07xPXRqg8g+M9Wezdxh0Rmo5wOwVl35gkpSud8BYFK+
+	 k41zQeimjQ/YaL9M4m7gwGx/Q06U44bBvgZYUEKfc9pfCX9YRsBbdYJDNJo5hsd+IE
+	 dCQmYNhMz0I2+4+fhAntqRj3NJuStxuVJzkZeu1ucFXholhkEl88PkfgpZLlqZCsEe
+	 ZlSFy5utoRxtkHbwbRGShAD8B6q7CjP0DIHfygAfoB1ijrR8LKXI7k74I1j9yJYMLw
+	 H1Euw9USzA17w==
+Received: by mail-lf1-f49.google.com with SMTP id 2adb3069b0e04-5c3a2d841cdso87057e87.2
+        for <regressions@lists.linux.dev>; Tue, 08 Dec 2026 11:19:57 -0800 (PST)
+X-Forwarded-Encrypted: i=1; AL+hErHeTscFKJahHazzIFd3LsXyoltQwEJuOFJ6S5ASLEgdLwaCFrwM1qkj76NEisNgt6hdfH7q7EmZTf9ibw==@lists.linux.dev
+X-Gm-Message-State: AB4q+uFlafb2uK5g6oFCyoeCmZVSCW6m0Qr5rjcloTReWH5w8anTJZ0w
+	II5zdyhUs/ZQszoh95/4dqh82hB2Igm3A3kDL8c4Uh6l9OiHVkQKGvjJLlpE5s+SZ1eWY8f9VNY
+	ahxctE4l9ujG/CZFuzLOq+pCtP+4jvhs=
+X-Received: by 2002:a05:6512:308b:b0:5c3:a0f1:c37 with SMTP id
+ 2adb3069b0e04-5c3b4c7742fmr66778e87.50.1796757595454; Tue, 08 Dec 2026
+ 11:19:55 -0800 (PST)
 X-Mailing-List: regressions@lists.linux.dev
 List-Id: <regressions.lists.linux.dev>
 List-Post: <mailto:regressions@lists.linux.dev>
@@ -91,78 +59,195 @@ List-Unsubscribe: <mailto:regressions+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:regressions+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <179675379010.7778.4448134525128150564@gmail.com>
-Organization: Intel Finland Oy - BIC 0357606-4 - c/o Alberga Business Park, 6
- krs, Bertel Jungin Aukio 5, 02600 Espoo
+References: <20261207204041.9687-1-christian.poetzsch@kernkonzept.com>
+ <20261207221953.212882-1-acaringi@redhat.com> <fba8404d-d967-41b3-8b11-36a6daa0b40b@kernkonzept.com>
+ <CAJZ5v0gNZKoACHVHn2C-48fW-iHaSCY7brecgA=m4Z-AoahJdQ@mail.gmail.com> <88a0962f-de01-4531-ba1a-859abe13f7eb@kernkonzept.com>
+In-Reply-To: <88a0962f-de01-4531-ba1a-859abe13f7eb@kernkonzept.com>
+From: "Rafael J. Wysocki (Intel)" <rafael@kernel.org>
+Date: Tue, 8 Dec 2026 20:19:43 +0100
+X-Gmail-Original-Message-ID: <CAJZ5v0jWJev99c7XEZfJ9owsLdaPAfKGsqfCaRw7ptF=e1zyFQ@mail.gmail.com>
+X-Gm-Features: Aa3M54qpQxtzLOudG7rQXRaX_euVbKg9JVJlA_bBA8iQxP9qDkpIN0wsULT1fi4
+Message-ID: <CAJZ5v0jWJev99c7XEZfJ9owsLdaPAfKGsqfCaRw7ptF=e1zyFQ@mail.gmail.com>
+Subject: Re: [REGRESSION] 6.12.119+: USB-A ports on ThinkPad T480 lose power,
+ EC.PUBS power resource left off
+To: =?UTF-8?Q?Christian_P=C3=B6tzsch?= <christian.poetzsch@kernkonzept.com>, 
+	sashal@kernel.org
+Cc: Augusto Caringi <acaringi@redhat.com>, linux-acpi@vger.kernel.org, 
+	linux-usb@vger.kernel.org, mika.westerberg@linux.intel.com, 
+	regressions@lists.linux.dev, stable@vger.kernel.org
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
 
-On Tue, Dec 08, 2026 at 03:16:30PM -0300, Javier MV wrote:
-> On Mon, Dec 07, 2026 at 11:32:31AM +0200, Andy Shevchenko wrote:
-> > On Sat, Dec 05, 2026 at 01:30:03PM -0300, Javier MV wrote:
-> > > Two things I couldn't verify, in case someone knows or can find out:
-> > > whether the ITSS inverts IRQ 27, which would make the idle line read
-> > > as asserted, and whether the firmware routes pad 82 to the IO-APIC on
-> > > purpose.
+Hi,
+
+On Tue, Dec 8, 2026 at 6:11=E2=80=AFPM Christian P=C3=B6tzsch
+<christian.poetzsch@kernkonzept.com> wrote:
+>
+> Hi Rafael,
+>
+> I did all 3 tests. I always booted on battery and connected the dock with=
+ power after I logged into gnome.
+> For mainline I used 7.4-rc6. With this kernel I also don't see any proble=
+m anymore. Attaching an usb stick
+> on any of the two usb ports worked just fine.
+
+Thanks for the info and the logs.
+
+The reason why 6.12.118 works and 6.12.121 fails on this machine is
+related to the sharing of a power resource between power states (_PR0,
+_PR1, _PR2) and wakeup (_PRW) because acpi_power_wakeup_list_init()
+causes the power resources in the wakeup list to be turned off if they
+are not otherwise reference-counted.
+
+Namely, in 6.12.118 the initial power state of \_SB_.PCI0.XHC_ is
+determined before initializing wakeup and it is D0 because the power
+resource is "on" to start with.  The power resource is then
+reference-counted and when acpi_power_wakeup_list_init() runs, it sees
+that reference and does not turn off the power resource.
+
+In 6.12.121, the initial power state of \_SB_.PCI0.XHC_ is determined
+after initializing wakeup, so when acpi_power_wakeup_list_init() runs,
+it sees that the power resource is not used (no references to it are
+held) and turns it off.
+
+In 7.4-rc6 (and the latest 6.18.y AFAICS), the power resource will be
+turned back on when pci_pm_init() runs which doesn't happen in 6.12.y.
+
+So my recommendation would be to drop
+
+5b9a6f177d60 ACPI: PM: Avoid initializing power management for
+               absent devices
+               (upstream b91ad39f29ce, 6.12.121, fixes the one below)
+  4c20b872f666 ACPI: scan: Stop calling acpi_bus_init_power() early
+               (upstream 2f4ddf2bd1ba, 6.12.119)
+
+from 6.12.y because they in fact depend on the mainline behavior not
+present there.
+
+Of course, the on -> off -> on changes of the power resource related
+to acpi_power_wakeup_list_init() can be avoided in general, but that
+would require some work which is kind of too late for the end of the
+7.4 cycle, so I'd rather defer it to the next cycle.
+
+When this is done, it should be possible to add the wakeup power
+resource list handling adjustment to 6.12.y and restore the two
+commits above to it on top of that.
+
+Thanks,
+Rafael
+
+
+> On 12/8/26 3:52 PM, Rafael J. Wysocki (Intel) wrote:
+> > On Mon, Dec 7, 2026 at 11:29=E2=80=AFPM Christian P=C3=B6tzsch
+> > <christian.poetzsch@kernkonzept.com> wrote:
+> >>
+> >> Hi,
+> >>
+> >> and there is another one on a T470: https://bugs.debian.org/cgi-bin/bu=
+greport.cgi?bug=3D1156709
 > >
-> > You can add apic=debug to the kernel command line and check the flags.
-> 
-> Thanks, I did:
-> 
->   IOAPIC[0]: Preconfigured routing entry (2-27 -> IRQ 27 Level:1 ActiveLow:1)
-> 
-> The IO-APIC treats a low line 27 as asserted. With RXINV = 0 on pad 82
-> and the touchpad's line idle high, the line can only read as asserted
-> if the ITSS inverts it, so that step is consistent, even though I still
-> can't read the ITSS bit itself.
-> 
-> > A missed one:
+> > That's a very similar platform though and I'm starting to suspect that
+> > the issue may be specific to the 6.12.y stable series.
 > >
-> >  - Push OEM to fix the BIOS (unrealistic, I think)
-> 
-> I gave it a try anyway. So far I know of three Lenovo product lines
-> with this storm on IRQ 27, each with its own BIOS:
-> 
->   - ThinkBook 14 G4 IAP (21DH), BIOS JFCN51WW, Alder Lake-P, FocalTech
->   - IdeaPad Slim 5 16IRU9 (83FW), BIOS PFCN14WW, Raptor Lake, ELAN
->     (correctmost's)
->   - XiaoXin 14 IAH8 (83BF), BIOS LACN42WW, Alder Lake-P, ELAN
->     (runzi.wang's report in this thread, 2026-06-27)
-> 
-> The changelogs of the later releases (up to JFCN51WW, PFCN19WW and
-> LACN44WW) don't mention the touchpad, I2C or GPIO. I asked Lenovo on
-> their forum to clear GPIROUTIOXAPIC on the touchpad's interrupt pad,
-> and asked affected users to post their model and BIOS version there:
-> 
-> https://forums.lenovo.com/t5/Other-Linux-Discussions/I2C-touchpad-fails-on-Linux-irq-27-nobody-cared/m-p/10056794
-> 
-> runzi.wang reported that acpi_osi=Linux fixes it on the XiaoXin. On
-> the ThinkBook it changes nothing: pad 82 still reads 0x80100102 at boot
-> and IRQ 27 is still disabled.
-> 
-> > >   - The same, limited by DMI to affected models, if a general change is
-> > >     too risky.
+> > Would it be practical to try the newest 6.18.y kernel or the newest
+> > mainline -rc on one of the affected machines?  Especially trying the
+> > latest mainline -rc might speed up the investigation considerably.
 > >
-> > Maybe. But it's already quite a long list of the machines and in some
-> > cases the IOxAPIC RTE is not #27.
-> 
-> If Lenovo doesn't act, would a DMI quirk be acceptable as a stopgap? If
-> so, where would you want it, and what data per machine should I collect
-> from the people who report?
-> 
-> One caveat on any fix in pinctrl-intel at probe time: on Arch-based
-> distributions pinctrl_tigerlake is a module loaded from disk. In my
-> failing boot it probed at 2.917 s and IRQ 27 was disabled at 2.980 s,
-> so the routing would be cleared only ~60 ms before the line is
-> disabled. It would only beat the storm reliably with the pinctrl driver
-> in the initramfs or built in.
-
-Hmm... This doesn't sound like a nice solution, but it might be the last resort.
-Nevertheless, I have one idea to test. Would you able to build a custom kernel
-with some patches I cook and give a try in different scenarios?
-
--- 
-With Best Regards,
-Andy Shevchenko
-
-
+> > Anyway, it follows from the log that you have two XHCI controllers,
+> > one corresponding to \_SB_.PCI0.XHC_ (0000:00:14.0) and one
+> > corresponding to \_SB_.PCI0.RP09.PXSX.TBDU.XHC_ (0000:3c:00.0).
+> >
+> > The first one apparently starts in D3hot and never transitions to D0
+> > at the ACPI level.  The other one starts in D0 and goes between it and
+> > D3hot both ways a few times.
+> >
+> > What probably happens is that on the 0000:00:14.0, the PCI config
+> > space reads power state D0 to start with and it never
+> > runtime-suspends, so the power resource is "off" all the time.  Note
+> > that the later kernels would attempt to put it into D0 during PCI PM
+> > initialization which would activate the power resource, but 6.12.y
+> > don't do that.
+> >
+> > It is unclear to me why it worked before (upstream) commit
+> > 2f4ddf2bd1ba TBH.  If \_SB_.PCI0.XHC_ starts in D3hot, the power
+> > resource is initially off.  Turning it on would require another user
+> > that for some reason is skipped after 2f4ddf2bd1ba.
+> >
+> > I think it would help if you could send dmesg output with dyndbg=3D"fil=
+e
+> > device_pm.c +p; file scan.c +p; file power.c +p" from both the failing
+> > 6.12.121 and the working 6.12.118.
+> >
+> >> On 12/7/26 11:19 PM, Augusto Caringi wrote:
+> >>> On Mon, Dec 07, 2026 at 09:43:41PM +0100, Christian P=C3=B6tzsch wrot=
+e:
+> >>>> since 6.12.119 the USB-A ports of my ThinkPad T480 [...] lose their =
+5V
+> >>>> supply. [...] Reverting these two commits on top of 6.12.121 restore=
+s
+> >>>> the 6.12.118 state:
+> >>>>
+> >>>>     5b9a6f177d60 ACPI: PM: Avoid initializing power management for a=
+bsent devices
+> >>>>                  (upstream b91ad39f29ce)
+> >>>>     4c20b872f666 ACPI: scan: Stop calling acpi_bus_init_power() earl=
+y
+> >>>>                  (upstream 2f4ddf2bd1ba)
+> >>>
+> >>> We have a related report in Fedora that appears to be the same class =
+of
+> >>> regression, but on a different subsystem and stable tree:
+> >>>
+> >>>     https://bugzilla.redhat.com/show_bug.cgi?id=3D2592640
+> >>>
+> >>> Machine:  NERPA ALOSO I342-14MB165202G (Intel Core i3-1215U, Alder La=
+ke)
+> >>> Device:   SYNA3602:00 (Synaptics I2C HID touchpad, 36B6:C001)
+> >>> Driver:   i2c_hid_acpi + i2c_designware
+> >>> Kernel:   7.3.8-300.fc45.x86_64
+> >>>
+> >>> The touchpad fails to probe on 3 out of 4 boots with:
+> >>>
+> >>>     i2c_designware i2c_designware.0: controller timed out
+> >>>     i2c_hid_acpi i2c-SYNA3602:00: reading report descriptor failed
+> >>>     i2c_hid_acpi i2c-SYNA3602:00: can't add hid device: -110
+> >>>
+> >>> The relevant power resource is \_SB_.PC00.I2C0.PXTC.  Manually
+> >>> rebinding the driver via sysfs after boot restores the touchpad until
+> >>> the next reboot.
+> >>>
+> >>> In the 7.3.y stable tree the commit that introduced the regression is=
+:
+> >>>
+> >>>     29f3bb41bb31 ACPI: PM: Avoid initializing power management for
+> >>>                  absent devices
+> >>>                  [ Upstream commit b91ad39f29ce ]
+> >>>
+> >>> One key difference from Christian's report: 2f4ddf2bd1ba ("ACPI: scan=
+:
+> >>> Stop calling acpi_bus_init_power() early") has been in the 7.3.y tree
+> >>> since v7.3-rc2.  Kernel 7.3.6 =E2=80=94 which carries 2f4ddf2bd1ba bu=
+t not
+> >>> b91ad39f29ce =E2=80=94 works correctly on the NERPA machine.
+> >>>
+> >>> Happy to ask the Fedora reporter to collect the dyndbg boot log you
+> >>> requested (dyndbg=3D"file device_pm.c +p; file glue.c +p") if that wo=
+uld
+> >>> help diagnose the 7.3.y case.
+> >>>
+> >>
+> >> --
+> >> http://www.kernkonzept.com
+> >> ---
+> >>
+> >> Kernkonzept GmbH.  Sitz: Dresden.  Amtsgericht Dresden, HRB 31129.
+> >> Gesch=C3=A4ftsf=C3=BChrer: Dr.-Ing. Michael Hohmuth
+> >>
+> >>
+>
+> --
+> http://www.kernkonzept.com
+> ---
+>
+> Kernkonzept GmbH.  Sitz: Dresden.  Amtsgericht Dresden, HRB 31129.
+> Gesch=C3=A4ftsf=C3=BChrer: Dr.-Ing. Michael Hohmuth
