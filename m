@@ -1,68 +1,111 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=217.70.190.124
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=202.12.124.149
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796689445;
-	b=ZOwEw/LPJd6dINCEWQI7hZoZ81FmUbQjDmOYFk1cOqifkMFpElKj/t3viayUfgGxEg34
-	 VwwCzJgxMumVhX1Dn9us2r15O1y5SfXr5Ix2oJBnbyDHGmknQTuM8NCtqQZ0PtSl4dPY8
-	 Q1fDPilbWdPlBI2wnGY64+TCEG5EmS1ag7rGmYgFUL0+5lYdiVgNela6MxTlBEDUdV6Pc
-	 RvPjjMuRk8VEhDLaKkMPI2mPqUwN1QjF15HDO5bgKpG/dlSnq2xEOYFzLx7kZiox1WGk5
-	 +WLSQrI/R5s+4MYdw3F+HqMfrV6bCjat3ej2Nc5iEZvqib00E5puXSzq/HbUtU3qsmg==
+	t=1796698475;
+	b=EGCGtKuiUKBY0v7apdjnR8zFZVEHDNdzCElTwJmznJ4z9tn6TEjT6CvRQ9+vaAl+UlNF
+	 bJKeMyk1B4IrJ1N2T7O/U5Jxbc/6SLvTgjBbbovxn2njzmBkwiRGlyQOILJW14GEaoPvl
+	 97dWTjNDxO5pIj2i9x2Kl1vaA1Z3ca15IlIvU4fwmh27qBjCmhA4dQ/bVCs+RW301k3rH
+	 uBcKineey3twf5on5GtiXIXzDrHiRjXCfnxryMK1wUE2Zh5V3P/b/yQIwySAyqfTDtxUE
+	 VcVJ6NX1pj7glQIcA8wagEIlDzNtXCtk2PHHSdpMf6iJLqEKd8RN0tX03k1gxSag/aA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796689445;
-	h=DMARC-Filter:DKIM-Signature:Received:Date:From:To:Cc:Subject:
-	 Message-ID:References:MIME-Version:Content-Type:Content-Disposition:
-	 In-Reply-To:X-Spam-Status:X-Spam-Checker-Version;
-	bh=AG8oZHVvuu6Xb0K48XELfwXvZLvIE8/3OVoS/eYdBj4=;
-	b=pD85koeBwJaYgJWbmbjK7wikFg0/rCsAFHxXpscQRi+Kw9LiydRIwJO9Lpq3jAT4VDyc
-	 o0MEaCga1vUwv3wUnrCFDa/0UKvAc1NBJZKjIUgPdq1CKhICoRmpJyi6xSuJrecDhZLjR
-	 aRDHdqeVm+DGM4xGzrfVaYneU5yJfRO9YPv+rysrfksZyNQitG/KpSx7Qe/JozIoucxV4
-	 RDDEWcaABqh3Zz6g1uTNiIEJWVZ1p6gFN3Py9fHQXbSRIfQDB/gL+K6x1Z5mq17b3rOx6
-	 W1nfwmiQPwV8F72ZwUZTmEfOcE/8IOt8N28z5V7ARWl9O0CKZYeVY5YLz3m6fgVBuSg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796698475;
+	h=DMARC-Filter:Received:Received:DKIM-Signature:DKIM-Signature:
+	 X-DKIM2-Info:DKIM2-Signature:X-DKIM2-Info:Message-Instance:
+	 X-ME-Sender:X-ME-Proxy-Cause:X-ME-Proxy:Feedback-ID:Received:X-Mailer:
+	 MIME-Version:X-ThreadId:Date:From:To:Cc:Message-Id:In-Reply-To:
+	 References:Subject:Content-Type:Content-Transfer-Encoding;
+	bh=P12en6PHvZzMz0rGBGt0/q5nmh4t9jkT5QgVM2nIpVU=;
+	b=2Mzl+2RapaGhvGl8VoF88Kf+NAPNCNyrQLX7+WyG7CeAcx8+/6Tt/Fsrh4eYgdgriCD/
+	 GePRAR5gaf5d8JZ7+SwoKlbrYY1iOBm8rNl1puDszcgZqSxHxILhN04NMuXK++LIy4Nb0
+	 9QnMakk0BNpLxyPOyhJZGCJsy3VZzn+8KY2LorePrRj3bmsQdJJzWDh7GJYbUcB4pQFt6
+	 vOxZHb7FgTF83D0gdOltqaz3hBd5ntLTQfkHDg7kxYW9+qwsZZ39C/21Or+IrJ3exSbAz
+	 iCbLKzOHKopJx2KNkJN0XW4s0IDNe9qpaKmUeLXYksZyZVj6x0Ros5XUTyylewJGBcQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=none header.from=netfilter.org;
-	spf=pass smtp.mailfrom=netfilter.org;
-	dkim=pass header.d=netfilter.org header.i=@netfilter.org header.a=rsa-sha256 header.s=2025 header.b=OclKDzHZ;
-	arc=none smtp.remote-ip=217.70.190.124
-Received: from mail.netfilter.org (mail.netfilter.org [217.70.190.124])
+	dmarc=pass header.from=novasilicon.dev;
+	spf=pass smtp.mailfrom=novasilicon.dev;
+	dkim=pass header.d=novasilicon.dev header.i=@novasilicon.dev header.a=rsa-sha256 header.s=fm3 header.b=ipSYs1WN;
+	dkim=pass header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm1 header.b=LF2iOJkz;
+	arc=none smtp.remote-ip=202.12.124.149
+Received: from fout-b6-smtp.messagingengine.com (fout-b6-smtp.messagingengine.com [202.12.124.149])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with UTF8SMTPS id 3EE96606A31D
-	for <regressions@lists.linux.dev>; Tue,  8 Dec 2026 00:24:04 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 3EE96606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=netfilter.org
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=netfilter.org
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6F610606A31D
+	for <regressions@lists.linux.dev>; Tue,  8 Dec 2026 02:54:34 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 6F610606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=novasilicon.dev
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=novasilicon.dev
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=netfilter.org header.i=@netfilter.org header.a=rsa-sha256 header.s=2025 header.b=OclKDzHZ
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=netfilter.org;
-	s=2025; t=1796689442;
-	bh=AG8oZHVvuu6Xb0K48XELfwXvZLvIE8/3OVoS/eYdBj4=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To:From;
-	b=OclKDzHZOeitGFpk2xKrhbRY7pOIIYomw3hqARP4Bc9iJaDerwi5W0TpkBNBquKNo
-	 8xYfftZzJcxEtt83tcpZneM00Ev3eN6r+LFARuqxrrfHV8UcYrP8wBw0+Z2F/GHI6p
-	 +K17yINOR9b1UpJh/EFCDmhvbUKWcN77buDfV/hTsHU19Yja2jcsK7EvL91cstcYBs
-	 uGx2FIKQzggvs47YEt+N0o3kOyb51B6McCraoFwvrHSH26ae8okxjKcLwPo6pxXTp0
-	 o7ryfweVHbmz7QhJbAFQEPv79arKWucJmQCIquNPIT8OFe5+GoAG76fQ6fAaFuWz2Y
-	 k7hYP06Zvuo1g==
-Received: from netfilter.org (mail-agni [217.70.190.124])
-	by mail.netfilter.org (Postfix) with UTF8SMTPSA id DB77D60074;
-	Tue,  8 Dec 2026 01:24:01 +0100 (CET)
-Date: Tue, 8 Dec 2026 01:23:59 +0100
-From: Pablo Neira Ayuso <pablo@netfilter.org>
-To: John <shffr@protonmail.com>
-Cc: "netfilter-devel@vger.kernel.org" <netfilter-devel@vger.kernel.org>,
-	Florian Westphal <fw@strlen.de>, Phil Sutter <phil@nwl.cc>,
-	"coreteam@netfilter.org" <coreteam@netfilter.org>,
-	"netdev@vger.kernel.org" <netdev@vger.kernel.org>,
-	"regressions@lists.linux.dev" <regressions@lists.linux.dev>
-Subject: Re: [REGRESSION] netfilter: flowtable: XMIT_NEIGH flows sent to
- 00:00:00:00:00:00 once the next hop's neighbour entry is gone
-Message-ID: <axdOH_SjgPcmz-Ts@chamomile>
-References: <MAEpYNlWKRd7lM0j62YlEZ97Ux1h5AyjSuFRm4Lxk2Q6haeDGTKqX8lpDRZ8slvBu6qA7Bbt18zpr9fyF_jArrEemTgRqzqluxmsGH7UcFk=@protonmail.com>
- <avSIBUcLH4kZyISX@chamomile>
- <avTngTkNKE5ApQW8@chamomile>
- <LCJrB-Fde--T9NiYx2QfFb-X-9W-vsYYmtmrHwIKuKgM8enKRWF2DYypz2_zJKSKQBMUdb9sS6xMEfPihv1YO2FLjX1OUN-Td3Hq1eAdLgw=@protonmail.com>
- <av-RdjXsq4IXsnMg@chamomile>
- <mnTRsDnjFGwkaEs2TyBhSVGORGNjDv2jpYzwr8fY9E3xMMohO6nE5PDALNhJYrjPVDAfxziY2rjCLBNeJ5zs7vRg-6LyTC56Ypk4TKStDKg=@protonmail.com>
+	dkim=pass (2048-bit key, unprotected) header.d=novasilicon.dev header.i=@novasilicon.dev header.a=rsa-sha256 header.s=fm3 header.b=ipSYs1WN;
+	dkim=pass (2048-bit key, unprotected) header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm1 header.b=LF2iOJkz
+Received: from phl-compute-03.internal (phl-compute-03.internal [10.202.2.43])
+	by mailfout.stl.internal (Postfix) with ESMTP id DA5AF1D00260
+	for <regressions@lists.linux.dev>; Mon,  7 Dec 2026 21:54:33 -0500 (EST)
+Received: from phl-imap-09 ([10.202.2.99])
+  by phl-compute-03.internal (MEProxy); Mon, 07 Dec 2026 21:54:33 -0500
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=novasilicon.dev;
+	 h=cc:cc:content-transfer-encoding:content-type:content-type
+	:date:date:from:from:in-reply-to:in-reply-to:message-id
+	:mime-version:references:reply-to:subject:subject:to:to; s=fm3;
+	 t=1796698472; x=1796784872; bh=P12en6PHvZzMz0rGBGt0/q5nmh4t9jkT
+	5QgVM2nIpVU=; b=ipSYs1WN4VMQAVsMVrjmip9scoANheiex3RArZ52WexO2yfT
+	yIzHjuuHPMOuNQALVsOYxhvNgf/DKrD3OapzTxDzjc8dDiNRzFvyG+4DdNFGJqm4
+	F3Biiz+Z4AyM9pBzK5T6UXiB5oXD5JH4CcNIeIPorkv8KJWOJqJtc/DIXUS2HeOb
+	uLQsStkjljyGIYpc2JvEPr9qHItBAdyitiO0w8ZgxQ87w2cbWvEvuXuOrTos2R8n
+	/Cw1YIPXZu1aPvIFKgHs5JXU7vu4OxOvGmlZJjyDU2HBjPQdjbhjI3sKLS3y5dZv
+	df9qy19Cj68a+WU7OC1t/pg/CL6h5nNtjB6RfQ==
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=
+	messagingengine.com; h=cc:cc:content-transfer-encoding
+	:content-type:content-type:date:date:feedback-id:feedback-id
+	:from:from:in-reply-to:in-reply-to:message-id:mime-version
+	:references:reply-to:subject:subject:to:to:x-me-proxy
+	:x-me-sender:x-me-sender:x-sasl-enc; s=fm1; t=1796698472; x=
+	1796784872; bh=P12en6PHvZzMz0rGBGt0/q5nmh4t9jkT5QgVM2nIpVU=; b=L
+	F2iOJkzWMeombZfA9Kz3SBY420rhJZKAz0LgbbIIKd7vqEF+o9OkDcL9TZZHieq6
+	N+M74Ev4zMW1YP/KtYgOF9k7sw99LlEfZ9AMCUg+mxSg/xbdPGRiDLv8GIrhzQ64
+	c0qBG177FXXMZcCem7TG5KUmKtBooRlguKeXf3mETF0N8mzqbs014K2J7qh2BK5k
+	jgQHCN1FZdgNTJGZTydToJ1o2gupxYKcY9vgoehfobz579YJofG+gqcQq/VCwzQe
+	tOohgre6QHRKgFTNJQ6YdZM3KrlFMDcsRzj5UdjxP6E51gfzRRMdjcirRVDTHnX5
+	4c0Q09jm8v67Pdi9Vv3Zw==
+X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
+	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
+	action=sign d=novasilicon.dev a=rsa-sha256;
+DKIM2-Signature: i=1; m=1; t=1796698472; d=novasilicon.dev;
+	mf=PGpvaG5hdGhhbmNAbm92YXNpbGljb24uZGV2Pg==;
+	rt=PHJlZ3Jlc3Npb25zQGxpc3RzLmxpbnV4LmRldj4=;
+	s=fm3:rsa-sha256:dypvbFRahSi9dK/pE+Q80q++oPWMtuHFWyVsjtyDMzyRiQl
+	v7uFZpCTYBghHZoqjMl4i3QfsZWggL5G1f/LkV14mcMKKio+8PPIkwfCRX+3hEiD
+	qaeGruqrSUfD04V77dXj+pRff1tPrRbPWlIWW0vlzrjLNsati9UHa4dN0GSBbQ6d
+	EgIH3g75OW8RXGF08vikN9gnjnMHPcTuLKxbTbeRo+5h+CYvBDnCtLjsq42jRwop
+	yhY1lRNg9b22TJ4IpV4KUCR8blKs49Q0QBElGBFtse49fZwApKgMzDam9hAEx/S8
+	Gw3mlxF5IQWhqe94XgWE8HaZeyQlJvh4QFJGJVg==;
+X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
+	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
+	action=mi-m=1; hc=12;
+	hn=cc,content-transfer-encoding,content-type,date,feedback-id,
+	from,in-reply-to,message-id,mime-version,references,subject,to;
+Message-Instance: m=1; h=sha256:ucWBkrIEbpGE9X172OCjN6/BV1oM+pgj5JAt40M3e8g=:CDafEs5rHDGV5auftYo4EgBdMBA3z/qahAEOC5yeQyA=;
+X-ME-Sender: <xms:ZnEXa6AtEAycWd9rQtoul_JY_oVm3wTxiRnqZV8XfWvhYQTc_koONg>
+    <xme:ZnEXa_UA8FYYDP2tsbACfv-QmcdCD9glX6BmmsE7Lu3AZ2vYfI4TN9EpicbZ9XmhM
+    6_IVyPNZkFtBEJ8XtZr5UMG4rdZM8AZjJH2mU-reCyMFm2HpD5wscI1>
+X-ME-Proxy-Cause: dmFkZTE5TuW1LZsv02zXCNKcLVv+mQc2LgBirIlKEFcKqqvCX3gaQA+VfHEU8ip9IbTByE
+    kMxOpI7bxVe+/UCpiqDtpN8tz0ymhJBKKWzzAGgJPAOblulbIlhOt/Z/8XFz3L75+gYqDC
+    TZCc1YgT/jkbpEdfWPl3VMu8CPZFVKlOJD1y7fDkiHARVtH30kHv5JNUmtLdYcicJqM7Bf
+    JAsmNxMEgqnPOCJRlftu7AgXWvh2z2fgRj35qqDDtAK0/t63IyGbd3LiWoqG6Q4JcdATV6
+    ZaaBCCyrJOX3aAQMZNoS4gwAvN1pj4Gj7bm5f4mAqFoOcL5vMg9rvyei8WqDL3z0ffHXG4
+    DMD6cI6fWdL0J+SVLghsNSXulAy9y7ocYivDYPNZUOAhij2YIvTRPt+ABUcHGapj90Rkzt
+    fBIHoX5TpShAXkV15Iw8Z5EarS4RZ2JCEmfKYli+zj7EguHmqj4subHZfAASvK85Zp4REX
+    ewfx9oBd2GkQaKjUsIwUk2IOf5gFczaOtj4Z0ySFeWkks1Q5TZi1eLiD/yp6pqSDi59T8h
+    6Txe6TMxLor3nKmUsjxIYoNoJkscjmfCzuKGnrJS6b8hTcLd4KzY+fPcsRBtDNkKPRCG/a
+    wV3lk98WV6E6mNxV1XIjgKJ7vMwnBVvkiR2siECSsTExFDvEFqvWYT22dcxw
+X-ME-Proxy: <xmx:ZnEXa7hAMxYvaoxu3N2M0TcXtHheV-Q4yYkwbPrkqu8HxcSAuZfs0g>
+    <xmx:ZnEXaz4tm5Xyc9GBhkUoP5XIcEf6dLs7XYWqnwgX39Afzph4MBaXBQ>
+    <xmx:ZnEXa2ne858Ie6F8aMav6c0pi-9Mc6ROi6W-shBWZ03qWuheAPNOng>
+    <xmx:ZnEXa8Py5p4ubr1DlhkrgWi63In4UK_tgjIY2H3rRFedp8uaCmpzwQ>
+    <xmx:aHEXa5wSba9_S4OeWfEgYDfOmuhbcqQyahc8LM7jYlrATU-3en2Jp9tp>
+Feedback-ID: i6dae4aba:Fastmail
+Received: by mailuser.phl.internal (Postfix, from userid 501)
+	id C55803020086; Mon,  7 Dec 2026 21:54:30 -0500 (EST)
+X-Mailer: MessagingEngine.com Webmail Interface
 X-Mailing-List: regressions@lists.linux.dev
 List-Id: <regressions.lists.linux.dev>
 List-Post: <mailto:regressions@lists.linux.dev>
@@ -72,69 +115,142 @@ List-Unsubscribe: <mailto:regressions+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:regressions+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
+X-ThreadId: AzhAA40iDbGw
+Date: Mon, 07 Dec 2026 21:54:10 -0500
+From: "Johnathan Chan" <johnathanc@novasilicon.dev>
+To: 70sp <70sp@protonmail.com>, "Laurence Oberman" <loberman@redhat.com>,
+ tobias.laas@posteo.de
+Cc: "Thorsten Leemhuis" <regressions@leemhuis.info>,
+ "Baolu Lu" <baolu.lu@linux.dev>, "Bart Van Assche" <bvanassche@acm.org>,
+ "Lu Baolu" <baolu.lu@linux.intel.com>, "Jason Gunthorpe" <jgg@ziepe.ca>,
+ "Joerg Roedel" <joro@8bytes.org>, "Damien Le Moal" <dlemoal@kernel.org>,
+ "Jens Axboe" <axboe@kernel.dk>, regressions@lists.linux.dev,
+ linux-block@vger.kernel.org, linux-ide@vger.kernel.org,
+ iommu@lists.linux.dev, linux-kernel@vger.kernel.org,
+ "David Woodhouse" <dwmw2@infradead.org>, "Will Deacon" <will@kernel.org>,
+ "Niklas Cassel" <cassel@kernel.org>
+Message-Id: <7ba600ae-656b-4bb8-af69-cf28c022b1e1@slotpi09m36>
+In-Reply-To: 
+ <mEStaAe060mxlGEykVSPwUbNwvKyYIPJ1D_SaA8YJFSAP7sWV_o7pt7bKjk_-s_y6gMHdbq8u6dECQjigRASsktL8lvxWep5syPEIkfuXoA=@protonmail.com>
+References: <5ad27a97aafbc08a8702d5b90d09cd59@posteo.de>
+ <672d7d54-a485-4e5b-9d5e-d2fd87fe292f@linux.dev>
+ <a02184bb-5ca2-4d3a-a7c8-9a55d1f18f16@leemhuis.info>
+ <82B1AB2F-EC1F-4A79-B791-9C14FAFD6F62@posteo.de>
+ <b60754d048d6eea9bcf8efcbc17fa3b822a374e5.camel@redhat.com>
+ <8be5db5c24af59ff7f83a1b9de978953@posteo.de>
+ <f870897aa128c1dcd38d35d01833469ea87262f9.camel@redhat.com>
+ <2DB1AA7A-ED46-4E7B-83CC-3DE5483D0DFB@posteo.de>
+ <24bdde86205142ec5e6b08546a12c297e311126a.camel@redhat.com>
+ <mEStaAe060mxlGEykVSPwUbNwvKyYIPJ1D_SaA8YJFSAP7sWV_o7pt7bKjk_-s_y6gMHdbq8u6dECQjigRASsktL8lvxWep5syPEIkfuXoA=@protonmail.com>
+Subject: Re: [REGRESSION] DMAR fault by Intel H97 SATA controller since "block:
+ Increase BLK_DEF_MAX_SECTORS_CAP" (6.17-rc1)
 Content-Type: text/plain; charset=utf-8
-Content-Disposition: inline
-In-Reply-To: <mnTRsDnjFGwkaEs2TyBhSVGORGNjDv2jpYzwr8fY9E3xMMohO6nE5PDALNhJYrjPVDAfxziY2rjCLBNeJ5zs7vRg-6LyTC56Ypk4TKStDKg=@protonmail.com>
+Content-Transfer-Encoding: quoted-printable
 
-Hi,
+On 07.12.2026 16:01, =C5=A0imon Posp=C3=ADchal wrote:
+> Tobias should post it formally since he made the final touches. If he
+> doesn't want to, I'll be happy to do it.
 
-Series addressing this issue:
+Hi all,
 
-https://lore.kernel.org/netfilter-devel/20261208000308.2146430-1-pablo@netfilter.org/T/
+Thanks everyone for pushing this forward, and Tobias especially for
+the testing and the bisect.
 
-I will target nf-next, this is large for nf.git at this stage.
+Tobias, I agree: please go ahead and post it, and treat my earlier
+patch as superseded by yours.
 
-Tested with your reproducer.
+=C5=A0imon, thanks for offering. If Tobias would rather not send it, I'm
+also happy to post it as a v2 with his ID list and the corrected
+Fixes: tag, with Tobias as Co-developed-by (Tobias, I'd need your
+Signed-off-by then). Whichever of us Tobias prefers is fine with me.
 
-On Fri, Nov 20, 2026 at 12:30:34PM +0000, John wrote:
-> Thanks for the series. I tested v4 on 7.4-rc3 with the same two
-> tests as in my earlier mail, IPv4 and IPv6, and no packets were
-> lost. In the GC test the entries went from STALE through PROBE
-> back to REACHABLE for the whole run and were never deleted.
-> 
-> v4 adds a new problem for flows that leave the router through a
-> tunnel device, which plain rc3 handles correctly. I put a GRE or
-> WireGuard tunnel between the router and the server, with the
-> tunnel device and the client's veth in the flowtable, and sent
-> one UDP datagram per second for 60 s. On plain rc3 the flow is
-> offloaded once and stays offloaded. With v4 the flowtable GC
-> tears it down within 0.2 s of every offload and the next packet
-> offloads it again, 53 to 55 times in 60 s. Each datagram from the
-> server arrived after a teardown, so 59 of the 60 took the classic
-> path, against 5 on plain rc3. Nothing was lost, so the cost is
-> the classic path and the churn.
-> 
-> As far as I can tell nf_flow_dst_check_gc() returns false for the
-> direction out through the tunnel, because the neighbour on that
-> device fails the addr_len != ETH_ALEN check (GRE has 4, WireGuard
-> 0). nft_dev_fill_forward_path() already treats such devices as
-> non-Ethernet and offloads them with a zero h_dest, so perhaps the
-> GC check should skip them the same way.
-> 
-> A 6.18.y backport probably also needs 871df5007eda, since 6.18.y
-> still offloads a flow when the next hop is unresolved.
-> 
-> John
-> 
-> 
-> -------- Original Message --------
-> On Friday, 11/20/26 at 01:17 Pablo Neira Ayuso <pablo@netfilter.org> wrote:
-> On Thu, Nov 12, 2026 at 09:08:27AM +0000, John wrote:
-> > Hi Pablo, Thorsten,
-> >
-> > Thorsten: I first saw this on 6.18.60 and have reproduced it on
-> > 6.18.62 and v7.4-rc2. 6.18.63 has the same nf_flow_table_ip.c.
-> > b5964aac51e0 came into 6.18.y with 6.18.45, the release named in
-> > the thread you linked.
-> >
-> > Pablo: on 7.4-rc2 your patch stops the black hole, but as you
-> > noticed, one packet is still lost each time the next hop's entry
-> > goes away, which with neighbour GC happens about every 75 s on a
-> > long-lived flow. 6.18.44, before b5964aac51e0, lost nothing in
-> > the same tests. On 6.18.y the patch only works together with
-> > 871df5007eda.
-> 
-> For the record, I posted these series to address this issue:
-> 
-> https://lore.kernel.org/netfilter-devel/20261119090736.3342541-1-pablo@netfilter.org/T/
-> 
+Tobias, your bisect also shows that my Fixes: tag was wrong. It
+should be c376a3456d8b ("iommu/vt-d: Remove domain_update_iommu_cap()"),
+as Bart's patches already have. That commit removed the recomputation
+that limited a domain's superpage level to what all DMAR units
+support. The changelog of my patch also blames 7c204426b818, so that
+paragraph needs the same correction if you reuse it.
+
+Since your version builds on mine, you're welcome to add these above
+your own Signed-off-by:
+
+    Co-developed-by: Johnathan Chan <johnathanc@novasilicon.dev>
+    Signed-off-by: Johnathan Chan <johnathanc@novasilicon.dev>
+
+but I'm happy either way. If you keep my code or changelog text,
+please carry over the Assisted-by: LLM tag from my patch too.
+
+In case they're useful, here are two other reports of the same 0x0c
+fault (HD Audio on an ASRock Z97 board, and a dGPU plus AHCI SSD on a
+Crystal Well MacBook Pro):
+
+    https://bugs.debian.org/1112627 (archived, no fix)
+    https://github.com/omacom/omarchy/issues/12550 (open)
+
+Once it's posted I'll test it on my i5-4690K (Z97, iGPU 8086:0412
+enabled, AHCI) and reply with a Tested-by.
+
+Thanks,
+Johnathan
+
+On 2026-12-07T16:01:07Z, 70sp wrote:
+>> Hi Tobias and others
+>>=20
+>> Thanks for bisecting it, that matches the Fixes: c376a3456d8b tag in
+>> Bart's patches. The hang at a98db518dde2 looks like an intermediate
+>> state within that series rather than a separate problem.
+>>=20
+>> To try to summarize where this stands, as I read the thread:
+>>=20
+>>   - Root cause: on Haswell with the iGPU enabled, the igfx DRHD has
+>>     no superpage support but the BIOS leaves CAP.SLLPS set on the
+>>     default DRHD. Since c376a3456d8b (v6.13) superpages are no longer
+>>     masked across DRHDs, and since 9b8b84879d4a (v6.17) block I/O
+>>     produces 2 MiB mappings by default, which exposes it.
+>>   - Scope: only with the iGPU enabled (Tobias's test with the iGPU
+>>     disabled is clean).
+>>   - Workaround: intel_iommu=3Don,sp_off.
+>>   - Fix: a quirk disabling superpages in that configuration. There
+>>     are three variants on the list (Bart's capability check,
+>>     Johnathan's/Tobias's PCI fixup by device ID, =C5=A0imon's), all of
+>>     which fix Tobias's system.
+>>=20
+>> Remaining steps, as I see them:
+>>=20
+>>   1. Lu: pick the preferred variant.
+>>   2. =C5=A0imon or Bart (Lu asked =C5=A0imon to repost formally): pos=
+t it as a
+>>      proper [PATCH] with Fixes: c376a3456d8b, Cc: stable, and the
+>>      Reported-by/Closes tags for both reports.
+>>   3. Tobias: confirm the final version on the Haswell system.
+>>=20
+>> I'll check the final version is a no-op on my Coffee Lake system
+>> when it's posted, and pick it up for our downstream backports once
+>> merged. Otherwise I'll step back and leave the rest to the IOMMU
+>> folks.
+>>=20
+>> Regards,
+>> Laurence
+>
+> Hello,
+>
+> Tobias should post it formally since he made the final touches. If he=20
+> doesn't want to, I'll be happy to do it. I would feel like stealing hi=
+s=20
+> and Jonathan's work if I did so otherwise.
+>
+> Honestly this issue is so dragged (my regression thread is the oldest=20
+> and it's like 8 months old) that we don't really need any more=20
+> confirmations. If the patch works on Tobias's system (I cannot test on=20
+> mine right now), just send it. It either gets approved or rejected. Th=
+e=20
+> patch is very simple and definitely better than what I generated (whic=
+h=20
+> was approved by Lu).
+>
+> Please, Tobias, if it works, go for it.
+>
+> Thank you.
+>
+> Best Regards,
+> =C5=A0imon Posp=C3=ADchal
