@@ -1,89 +1,62 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.215.169
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=57.103.78.141
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796747668;
-	b=sWLm9uVzr8h2eqhcgPuZMO/3Ga9vp9YoYyEIsm08EvzOGwNw2c+UfpHsxOmIvKZ1ftO9
-	 DyZlDelN/pzWVsjmlUBMKmmlUQpodJt7rtnxT13Q/fyXH3IciegS/8q0/ZrBzVjKrOMZC
-	 Fk+SfR5wp5JDfvq/Hm8DN/4muIT0/Uckj+ZxLtPAhwmmdfJxPWmhM1SL1LCtoAP40EEhD
-	 eGL0Afw+LneRrasOmpWYJC5bKysAGxRnC8RQUap6YAlNklGIL++qfGuEQA1VNXNOBx/HK
-	 aB5Rj2g1oEh7UBZXN2vVRpeATkIvmAk7xpm4G4902oCcCmqC4SbTTTJ1j0mwa0b+8nA==
+	t=1796748972;
+	b=qYJ2a/stasVgFOe7SC1elaYrVjSJDh1fo4Cf5FXwCREJFmH27lSy/sjY0P4O5Q4ytJmG
+	 OtZ2ZARYn2tjrQRiAv0UyOUPburqgOlfsuGnNDKeZUIybo1GLM1nFra7ppVwEKTgrPXEU
+	 3QlOiMiAlJCb2CGVSHbdDkdyfL9gnmx6hicN88l1M5yC+4h/AEKkPBG0lJ7ijyM1Wobla
+	 qEaeuIJg9SPBKI0P5XacZMztDHC/zrxxVgFipVztzt+LBy27L4MBwpJ8gdnyYRQnNzvPR
+	 b8bnjR5ArkHXs/RT9h6kjj6dahZN0UoIZbQHn5oz8bTigv9grIUMZVP4KCfMYGguh2A==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796747668;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 Message-ID:Date:MIME-Version:User-Agent:Subject:To:Cc:References:
-	 Content-Language:From:In-Reply-To:Content-Type:
-	 Content-Transfer-Encoding;
-	bh=i7+AHdhxmccpMk5uWp8bV2g3X7+29DuxXALkXMBypo0=;
-	b=QlXDJqjBgu6Xvz8x1YfHpbxaPUTpOIdo0QnPTav3NPcGnQ7+GliXuYuIdX9uMKwLMX02
-	 nuzbE7la/olDXvGadmp+72ohqil7isrvJrVYqdy/CarkPkspJSNmQL4xy9teW1yi2hKLs
-	 6pzdmx+IzYfsuEecPA9LCP+kKSwKvyEoAbZJhh/nGsEpgTCFWqbVeK0ZTMnYtUFc2mBnA
-	 HRpgm+AzIXOftJjHBNRE46stoM1uR/l7x4T4YlN0bOHEB0VqconvlemnnKQEjm9ovDZi/
-	 eFeDNw/21R5dxgKwJ69btjjA9QMFY1HAC3YYPntMbBSRVZb3RzJ61f4M43BKl47ddLA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796748972;
+	h=DMARC-Filter:Received:X-ICL-RepId:Dkim-Signature:Received:From:To:Cc:
+	 Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
+	 Content-Transfer-Encoding:X-Authority-Info-Out:
+	 X-Proofpoint-Spam-Details-Enc:X-Proofpoint-ORIG-GUID:
+	 X-Proofpoint-Spam-Info:X-Proofpoint-GUID:X-JNJ;
+	bh=0qnFMipgywnZEA3FkUu/UdicY9X4S23oT+bMtrAs5xw=;
+	b=0/M5r8aiEU3lIzC1jvTEAfCNm8PULnmHMfF47IvaAqEcmQhT9NAlg9mcvyr3TM90+SDR
+	 7V4txAZpPA3Nph2xRpe/CForOwpqbnW3tZ76tPYPYPGzfHjwvgFChwusol6pnNMOr63nT
+	 RU7Hj95H8EIcTt59cevyAkSmiD645HZDShMnNQnsC32xuvld9vrCwf/KVqGuwyc/iFprR
+	 obhv6SMSx1qPrpWlxlv2F6YUomadNG1JZ0zFYqqNHwXrqmPPoccXionjhJ2u/DqzAFBPH
+	 0qR/zKMJTAZdubGH+/HxCd5QA1j1BBlWTzDNWY7xd3VIGL+mVqNdH0jyLe4K5ihCzWw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=NrFM+qUF;
-	arc=none smtp.remote-ip=209.85.215.169
-Received: from mail-pg1-f169.google.com (mail-pg1-f169.google.com [209.85.215.169])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	dmarc=pass header.from=icloud.com;
+	spf=pass smtp.mailfrom=icloud.com;
+	dkim=pass header.d=icloud.com header.i=@icloud.com header.a=rsa-sha256 header.s=1a1hai header.b=U65wzxj8;
+	arc=none smtp.remote-ip=57.103.78.141
+Received: from outbound.st.icloud.com (st-2004c-snip4-11.eps.apple.com [57.103.78.141])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DE585606A31D
-	for <regressions@lists.linux.dev>; Tue,  8 Dec 2026 16:34:27 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org DE585606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5CB19606A330
+	for <regressions@lists.linux.dev>; Tue,  8 Dec 2026 16:56:12 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 5CB19606A330
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=icloud.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=icloud.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=NrFM+qUF
-Received: by mail-pg1-f169.google.com with SMTP id 41be03b00d2f7-ce150734d53so1109384a12.0
-        for <regressions@lists.linux.dev>; Tue, 08 Dec 2026 08:34:27 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796747667; x=1797352467; darn=lists.linux.dev;
-        h=content-transfer-encoding:content-type:in-reply-to:from
-         :content-language:references:cc:to:subject:user-agent:mime-version
-         :date:message-id:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=i7+AHdhxmccpMk5uWp8bV2g3X7+29DuxXALkXMBypo0=;
-        b=NrFM+qUF8jrDqsec/a+Ti5bMgtuI4Rer0XiVKPkW6bkjllbifMm97hBdf1E0qw3DGz
-         C7IMzy424kTmm4MW7BsclGsU7syjD02YWprbqnnE4JjHJ2W1vnJndxN+CLUo6Tip2Zkc
-         GEFbqM3fN3C8+Bq358skidlVd+Oq18+pUpVcX8g65IrbcRRLyLYx0DOQYMJsuwTUHTS1
-         +vFKSNmLw9IJYN/mIEuF7Ald79w+jzpIZCmKGl0PHgIEpAGjRol19eFM3og8GPEnYOoU
-         qGbpLSargMPk974ibpY7aJEclpxdyfzUJ7myUWB7n67Xvt0960X5oWXonLqOoaZssQyj
-         9hWw==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796747667; x=1797352467;
-        h=content-transfer-encoding:content-type:in-reply-to:from
-         :content-language:references:cc:to:subject:user-agent:mime-version
-         :date:message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=i7+AHdhxmccpMk5uWp8bV2g3X7+29DuxXALkXMBypo0=;
-        b=YWK1ancLWLtOu3qRYwuDuvSw4VXJUsIKFY3+giwTshKv0/wPjOL5BtkHJkTZBP/Mht
-         x8uRzYzZFBA9yin+IahvXcC+c1k6OD2NqKH/RcbFkLtVBxspOBckz7ydf5CQf0uAPYzG
-         1byjne4pE1CvYSBnd6nQCywYy2eGnLE1Sz0+xiSUZvaSeTcgZaxcLxl6CqNKNsNjAZHe
-         hNGrMiggN+wyb9HenGdZASI1BtAbK9bTw4dcA34UzJkq5mC3Drc5yuJFUYmykfW9lP1E
-         HMtjQn5qH4tqK0dPbC4CwRw/EOGVVFvB6FLhKNKbtyeargQx0i9dUv/qMxa7qP8zOSvZ
-         M9CA==
-X-Forwarded-Encrypted: i=1; AL+hErH0TtYTSscBXdQ17g3/4qPIqmm/vs0g/y0uI3Lo0AKSduA0lYTPjwzofIuMddjQTAzCGDFHEKJgVevyGA==@lists.linux.dev
-X-Gm-Message-State: APuU4Z99h+l72IDP0LEF3uHkY6r6l9vm6R+hPsbwxOQ/bsMv6Je/AMKn
-	zQil+c+tFYJzo5/KLDQN7YuflG53bOABPk8J18PMwA7BKe3IqCSwsfTJ
-X-Gm-Gg: AZFdTZdXPxUf2q8Y7oO05/CKRXUOaJq9w5yYMt5+oh+db0t51IOoPx4hG+uqb/gXDmt
-	whbQU3ZQOPK1F/ddFc5rWqrSU1/rB/3Py9ts+TSFdS7VKP4igAOcF+9zNeByNBrCledMMvcEFN8
-	SoNahX5pP3zpj73tTc9EODmzWGiCCDZJlIwEuQik1DzT6WTfUHCapjmwmg3rnnI52yeIuGckffj
-	yP5G50r+Ry+PHBCpUw3Lqq3z5aCcSlKRI1SR1u/tZjW6WWPg+TP6tqi2aU/gjbVxOG55am0whhP
-	k2KJSBMg76MpGlTe+P0ABvuu/6I6djCOMra/2KXgtOwrUyG3N5XbCP8icSVj9Q/yXvyT8PR8AY6
-	frq0Yz794rcD3p/MQ++UyT+aysAtGkz+NoiIYNsNrhOLHBdeAwRpONAVXYilYNKUkkRidbpuHlw
-	6IWZdNnTMfXVesrNmflpF9IaR1q0til+E8cnyAO56JSAuVoW1qSCKVmW5qBvnPbMQkLjj6UVl7n
-	bUINw9HSHdvH54ZhI0IkGY3Zr1AToOrCRauP3sOxLyjOcH7Hk9OKCTqlvsZezTa7UParHXhv4vW
-	tqv+eDBIXPVFAtqdV0u2v6wjn3K7pR7AmVVp8aIcN1NZpCDBjqT3cOlla9DPuI2tJLsqjEMN8LM
-	SX5bbY14=
-X-Received: by 2002:a05:6372:a748:b0:3e2:a849:64c0 with SMTP id adf61e73a8af0-41562726ea9mr13001852637.51.1796747667371;
-        Tue, 08 Dec 2026 08:34:27 -0800 (PST)
-Received: from ?IPV6:2409:40e2:16a:5f25:7670:e158:8f0e:4a44? ([2409:40e2:16a:5f25:7670:e158:8f0e:4a44])
-        by smtp.gmail.com with ESMTPSA id 41be03b00d2f7-ce169618699sm1166674a12.1.2026.12.08.08.34.23
-        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
-        Tue, 08 Dec 2026 08:34:26 -0800 (PST)
-Message-ID: <1fdde115-4f70-434e-a58c-3e2bf89c1d6b@gmail.com>
-Date: Tue, 8 Dec 2026 22:04:20 +0530
+	dkim=pass (2048-bit key) header.d=icloud.com header.i=@icloud.com header.a=rsa-sha256 header.s=1a1hai header.b=U65wzxj8
+Received: from outbound.st.icloud.com (unknown [127.0.0.2])
+	by p00-icloudmta-asmtp-us-east-1a-60-percent-7 (Postfix) with ESMTPS id 5A3781800187;
+	Tue, 08 Dec 2026 16:56:10 +0000 (UTC)
+X-ICL-RepId: 01a25695-8935-747a-85e7-c3903ff514f0
+Dkim-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=icloud.com; s=1a1hai; t=1796748971; x=1828284971; bh=0qnFMipgywnZEA3FkUu/UdicY9X4S23oT+bMtrAs5xw=; h=From:To:Subject:Date:Message-ID:MIME-Version:x-icloud-hme; b=U65wzxj8eL6VzfJr0SyfpeHJnwBgLyyK8ENjtCcoWsvpuC0BZMFt36c31AS5y4VZmziresK00AYJ7bvC57ESMZRHFRh7apE0GmJJuL1zrQ4sDCXUJ6MFCX07snb6ZHapJ020id+6CFZctmYMEf2e23Kp5LTtfjHD1Fs15pnIccB3ssNbDB4HyVnMHsOY+lBrrUp8kQ1nAbS51BFXIie1leAeJP3H8gmuU9YdercZ0ZED/iAjUhYpG9pHSA/8ra4QXBQ1TTefsQozwQfmG1D3t3/J6o8B7JXRlh0z1Lk5/d2OB5D+p0Bf/HhVN9ULz3sL8Un5aHO45+gsIRabA0QieA==
+Received: from fedora (unknown [17.156.216.30])
+	by p00-icloudmta-asmtp-us-east-1a-60-percent-7 (Postfix) with ESMTPSA id 6602E18000A1;
+	Tue, 08 Dec 2026 16:56:07 +0000 (UTC)
+From: "Yuxiang (Kurath) Ji" <kurath0307@icloud.com>
+To: Eric Yun Lin Chiang <ericyunlinchiang@gmail.com>
+Cc: joannelkoong@gmail.com,
+	miklos@szeredi.hu,
+	fuse-devel@lists.linux.dev,
+	regressions@lists.linux.dev,
+	linux-kernel@vger.kernel.org,
+	jlayton@kernel.org
+Subject: Re: [PATCH] fuse: keep a write-back error of the data for fsync and close in setattr
+Date: Wed,  9 Dec 2026 00:55:58 +0800
+Message-ID: <20261208165558.1427443-1-kurath0307@icloud.com>
+X-Mailer: git-send-email 2.56.1
+In-Reply-To: <20261208062027.3156547-1-ericyunlinchiang@gmail.com>
+References: <20261201100323.2958149-1-kurath0307@icloud.com> <20261201101031.2981145-1-kurath0307@icloud.com> <20261208062027.3156547-1-ericyunlinchiang@gmail.com>
 X-Mailing-List: regressions@lists.linux.dev
 List-Id: <regressions.lists.linux.dev>
 List-Post: <mailto:regressions@lists.linux.dev>
@@ -93,68 +66,70 @@ List-Unsubscribe: <mailto:regressions+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:regressions+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [REGRESSION] platform/x86: hp-wmi: Victus 15-fb0xxx (8A3D) stuck
- at 400 MHz on battery since 7.3
-To: Slex <alex22_7@hotmail.com>, Radhey Kalra <radheykalra901@gmail.com>,
- Thorsten Leemhuis <regressions@leemhuis.info>,
- =?UTF-8?Q?Ilpo_J=C3=A4rvinen?= <ilpo.jarvinen@linux.intel.com>,
- Hans de Goede <hansg@kernel.org>
-Cc: platform-driver-x86@vger.kernel.org, regressions@lists.linux.dev
-References: <GVXPR03MB115256CD467A5B914F417057EB74F2@GVXPR03MB11525.eurprd03.prod.outlook.com>
- <15abbd5c-beaa-4b24-9e97-975f3bd5e1b7@leemhuis.info>
- <7b3c1ec7-eff3-4d41-b6ef-aee10d326031@gmail.com>
- <cb7e4987-05c6-448f-98e0-f27e4d0385c1@leemhuis.info>
- <6a3ffdf7-a3af-4662-8709-a8c4d6691844@gmail.com>
- <CAJ5VyXL_ymiDXsBs5kkGQw1A18eV2R+ovv=ecWeC7HUym9N_ig@mail.gmail.com>
- <CAJ5VyXL_ymiDXsBs5kkGQw1A18eV2R+ovv=ecWeC7HUym9N_ig@mail.gmail.com>
- <GVXPR03MB11525F8A852CF9A81AB02256FB7562@GVXPR03MB11525.eurprd03.prod.outlook.com>
-Content-Language: en-US
-From: Sourav Nayak <nonameblank007@gmail.com>
-In-Reply-To: <GVXPR03MB11525F8A852CF9A81AB02256FB7562@GVXPR03MB11525.eurprd03.prod.outlook.com>
-Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
+X-Authority-Info-Out: v=2.4 cv=VsC2kO2n c=1 sm=1 tr=0 ts=6b1836ab
+ cx=c_apl:c_pps:t_out a=oyWFxbOnq+dmhQrAPgaJYA==:117
+ a=oyWFxbOnq+dmhQrAPgaJYA==:17 a=KCK4-79IMmdzQhB2:21 a=pUM-KoujPXoA:10
+ a=x7bEGLp0ZPQA:10 a=O1aR1u3RWL4A:10 a=VkNPw1HP01LnGYTKEx00:22
+ a=EYaFdmsEC1CjpenOt5ir:22 a=DQNyVv6Damu5ko3fWwIu:22 a=pGLkceISAAAA:8
+ a=MtM47DeC89P6btRkr24A:9
+X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjA4MDA2MCBTYWx0ZWRfXzQFPgstgmBPX
+ wkpW+Q36f//kVuIsgEJDShsUUbJmqU+F9crwk4mAY+8Y0GeWADabHz/IpHEgC77dUNPklJE5Pwo
+ rtZCKcijX/EWAlPD/S2kR/W33ucUIQLaeB3E/UBixj05TSi4mQNvGUXzUlJczmj3bBiAkDHOJ5S
+ ijxgfBhxsRH4TZEnyN9gaHyNTh45xN3y/mwQPhZkqcTEhosZ9WvCBlr3npm9NTyJVTwbp+xWC9h
+ wOWsDtda20wEHcHYRD8UYp6H+KqQ7JzE2C2qxBs+GTQIlAxMhstKUHtSZ95K+o6G9vrna6PcP+R
+ M9w94lDEcEBjULJiktSmkbabE/IHkH09F7K+jmYmGLx5tsmOYClU1xdoZVRB5g=
+X-Proofpoint-ORIG-GUID: NNPAotuhMuD4kMl2Qpb3Kiv9b3mDo-OI
+X-Proofpoint-Spam-Info: AW1haW4tMjYxMjA4MDA2MCBTYWx0ZWRfX5AbB9/uLhtbQ
+ aUidg4nuNCtHWWqGKcvnc6loWyIfLVOQzfHFM3ZKnRvjvikWYhG0oWW2HHYYU2LZ33pl69sD6J+
+ IzKcKWrC7D/EIUkIKhg26I51cXxhf5E=
+X-Proofpoint-GUID: NNPAotuhMuD4kMl2Qpb3Kiv9b3mDo-OI
+X-JNJ: AAAAAAAB9b+QAz1EKm1MewX8fSwiBMXXnh2SrUMoZAtEC7VKR1Kk4to/5yZzhr9X3RVe8I
+ 8JbAIwBASvQOHxwZwcy7iqwi3Lq9FR1FrtknW+lgto0XWg8Z+cswvJntPdsoIthNS8eXiW
+ tebsHz+Hf5g4xbI3KthyH6nIxJiv88ayPlU9PZLTB56pfb8LQzFqc2S3Doo4Fn+Eu0WV4i
+ NTqTAGs/wzrIS8EL57O/6bOvI1Hgcg9K5Qd9IWY0QdTV4xTpOwLDqeeTNsDHUkGbC/6j1p
+ 6b9V5yV+f8I5978O7yRv4roSU0fNbOZCessF9cZqH9JcnrQvs3BfJhQWvb9pq1BW5dgv7Z
+ k45/PRplhrYBIWaZhIcxV0m6bsCkcwDh/U1wFxvGrYEGj0V6xokC74disXP0Gz3o3/toYD
+ 4eysLWDiHb+GCc2cIIN/XlA03NgQ/QcwA7XOvxkhyEQeK/8jnpBiz5HKDO0bYcQDIkedJS
+ l/e7jPXfs+UN6zxpiRfqWuiL3lcB7DxmcKg4FRmjxz2ewi8FUo8YxMHcOiH3Lm7+Lart0S
+ 74giN8tTW09t5qYA2WkPvAwtrMQ+AW9pE//3b/wxA3c9HUoFWk/szVPRHFMkpbogFhrpDH
+ jGsrs2APyxiCNnH6j3FrQwllQuDS6UJnupJFH9QJlA6X7ZgteJiUSex0LST1rOh8unrbjD
+ F8uEeeKRYnFGc1Fk4WHc83EVLC/jut3swmXJOLBptdwYl678FfFy9PrzkKsi2MWLSHWWWa
+ CV+HEUDdzlItGmNLKPizT+pCMZmVA7ZrZ+0cXVEX2jKxuQxtDZKIqNgkBXtKNDfOO1RiGa
+ jAZRGYgOqGP2FB5ivw1vitilsxuHqNLZCg7YZQYpcGymQVqdtN36+dBy0AD9P9GGVTkcSs
+ zgAFRHJfU5eBqaz+xbaMx7Ctb5BjR+9R20RF4s2Ma54JWyRt4ITXvYcmjr+HFQmguWKJVc
+ /egSlQAP1SHU/jyjXzoZQaxzU3gXIFrSrrUmcJgdwTD4wfruqO7NgWEKAAC3zKBupxf1Of
+ bUlHlJEp8wmv0a3owuxjKZsJgeior39K4AoO2kpEV36w+qqqZlmYspkG9M9UkrDiTaODSs
+ Q+9tsjVG4hMlXqt+lFsF1LhYv8BqMkc9kQRHmNsZ6SMIG6F//HTVkm41tVcMPsGnddi5yE
+ n95Vts3ODJkwWIBwJ2TXpjSgEM+YCCvGTbrlWlH67HsmzEXwUWH6H321YdL67jsnxXqD+I
+ mSCt+OqyItEHg/sn+V03Nx//sKcfi/dZu7BHqeHuzGRrSRCil1C6ayoI0TIkEt5m4bNBXI
+ yr3JIFYyr+YO5c5fQKdP0K
 
+On Tue, Dec 08, 2026 at 02:20:27PM +0800, Eric Yun Lin Chiang wrote:
+> I tested this on v7.4-rc6 in QEMU, TCG only (no KVM, no real
+> hardware): x86_64 (q35) and 32-bit ARM (ast2600-evb, Cortex-A7).
+[...]
+> Tested-by: Eric Yun Lin Chiang <ericyunlinchiang@gmail.com>
 
-On 12/8/26 9:45 PM, Slex wrote:
->
-> On AC, reading EC offset 0x95 through ec_sys (read only) after each
-> step:
->
-> - stock module, platform_profile low-power, balanced and performance:
-> 0x00, 0x00 and 0x01;
->
-> - patched module (the three patches) loaded with the EC at 0x01, as
-> the stock module had left it in "performance": platform_profile reads
-> "low-power", and 0x95 is 0x03. Loaded again after "balanced"
-> (0x00): the same, "low-power" and 0x03;
->
-> - with the patched module, writing low-power, balanced and performance
-> gives 0x03, 0x00 and 0x01. 
->
-Hey Slex,
+Thank you for testing it.
 
-Thanks for testing, I have same board (8A3D) from your testing it seems
-to be working correctly,
-If there is any issue do report.
+> One observation the patch does not claim to cover: after the same
+> 1 MiB write, at least two other calls still take the error from close()
+[...]
+> By my reading both calls reach
+> filemap_write_and_wait_range() via fuse_writeback_range(), which
+> clears AS_ENOSPC as write_inode_now() does in setattr.
 
-> So the patched module does not misread the profile: it sets low-power
-> itself on every load. As far as I can see, hp_wmi_bios_setup() calls
-> hp_wmi_hwmon_init() before thermal_profile_setup(), and with v4 2/2 the
-> PWM_MODE_AUTO case of hp_wmi_apply_fan_settings(), which
-> hp_wmi_hwmon_init() runs, calls
-> platform_profile_victus_s_set_ec(active_platform_profile) while
-> active_platform_profile is still 0, PLATFORM_PROFILE_LOW_POWER. That
-> writes 0x03, and thermal_profile_setup() then reads 0x03 back as the
-> current profile. I have not checked what happens on resume. 
+I see the same for copy_file_range(), with the written file as the
+source and as the destination, after a 1 MiB write to a test server
+and a 16 KiB write to fuse-overlayfs, both with the write-back cache:
+close() returned the error after it in every run on 6.1 and 6.15, and
+0 in every run from 6.16 on.  I did not try fallocate() with
+FALLOC_FL_PUNCH_HOLE.
 
-Please do, i may revise it if required. Also judging from statement do
-you mean it stays in user set platform profile even after reboot or gets
-stuck after unplug then a replug of charger and reboot in low-power?
-Do elaborate a bit, also do check if any other software like tlp are
-being used.
+Miklos, Joanne: unless you prefer the check in fuse_flush() that Eric
+asks about, I can send a v2 that also leaves the error on the mapping
+in fuse_writeback_range(), so that close() reports it after these
+calls as it did before 0c58a97f919c.
 
-Thanks, 
-Sourav
-
-
+Yuxiang
