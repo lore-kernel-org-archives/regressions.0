@@ -1,104 +1,74 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.57.33
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796718962;
-	b=C7iV0/YNfhIqX6e42hJWWrAEuqvkWMfAK19nrykTqiE0tomravDCRHYhgddsuHIy44UW
-	 y3bk6imQmuuePZhZrLVttFTpmEKhU8zPP4VYbicPBoe3tRKEBfFBYMEAVurDTs2dhdiPX
-	 5/fQ+w8jOCQGQ6v8hpNQU4EsSrKMMo+zPAFJhw9Mw18gLQqqJasigSAYJrJVqlpOehhog
-	 31dM2MOUiZM3k1/c4huTL+E0/HXyzPfR3dWwtmB66ar0/Sw8wGZW1hVjwWfXKEM2gapBC
-	 8KEYocp8tIpU05xofYCxoqcy71yEQ7Qh0NRZ017KVK7qXeCO7Kb/utBTCpDdcH3a1yQ==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796718962;
-	h=DMARC-Filter:DKIM-Signature:Received:Received:Message-ID:Date:
-	 User-Agent:Subject:To:Cc:References:Content-Language:From:In-Reply-To:
-	 Content-Type:Content-Transfer-Encoding:X-ClientProxiedBy:MIME-Version:
-	 X-MS-PublicTrafficType:X-MS-TrafficTypeDiagnostic:
-	 X-MS-Office365-Filtering-Correlation-Id:X-MS-Exchange-SenderADCheck:
-	 X-MS-Exchange-AntiSpam-Relay:X-Microsoft-Antispam:
-	 X-Microsoft-Antispam-Message-Info:X-Forefront-Antispam-Report:
-	 X-MS-Exchange-AntiSpam-MessageData-ChunkCount:
-	 X-MS-Exchange-AntiSpam-MessageData-0:X-OriginatorOrg:
-	 X-MS-Exchange-CrossTenant-Network-Message-Id:
-	 X-MS-Exchange-CrossTenant-AuthSource:X-MS-Exchange-CrossTenant-AuthAs:
-	 X-MS-Exchange-CrossTenant-OriginalArrivalTime:
-	 X-MS-Exchange-CrossTenant-FromEntityHeader:
-	 X-MS-Exchange-CrossTenant-Id:X-MS-Exchange-CrossTenant-MailboxType:
-	 X-MS-Exchange-CrossTenant-UserPrincipalName:
-	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
-	bh=lAx5iXfeZ3ZNXiLuwDtsxkZBd0nPXAXO1EBrOjUOeRU=;
-	b=0vhPTBbIgQek6eCvhXoqauRbdv/1qOH59FUpr+MIgazBo1w2DJajLaJnt1MLdkbSM5Kt
-	 Dg7QskDFLjsXDqo7FFufilPem88tkqJaoBcfYmbIjJFpDw5gmp9Xt89OUKanFIr9/lqo9
-	 Xh3oyvGvpZRRs3jRis52HEcrTCgkstDr7EOK+AHl1Jz3T85qFUeH2gCTJj31zv/2Ob4YR
-	 so06GuLNsLzb7V9IoxGGx0lCtfjT4JD9pyQ6RVtC+fZxmmSq4WqorxiVdG7C//ppFp4rh
-	 qF2IRRnCbl7oSOiReX594DGn35ASqUMK8luhgkZx3Vy6cvanVjLW4tncyF8O4rXeOqA==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=amd.com;
-	spf=fail smtp.mailfrom=amd.com;
-	dkim=pass header.d=amd.com header.i=@amd.com header.a=rsa-sha256 header.s=selector1 header.b="uAmya/Nv";
-	arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.57.33
-Received: from BN8PR05CU002.outbound.protection.outlook.com (mail-eastus2azon11011033.outbound.protection.outlook.com [52.101.57.33])
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=188.68.61.107
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1796719973;
+	b=m29zTp5ccBOfYbVaY3hyV1jTBhNHLgvQ1ntGfoq2epBPxH+Q9gUJoaKbkboll/3w8UyI
+	 ojdO1NjZELiyBSIfcKyvTL4dUYdNNqeGuvziy7Cy48ONHUyHMgnI7LWt/XLC2Y6fwByqM
+	 NgzxYH6buWEJttWx849pe79LQj07DIbJIG0pviQKv3SsOl0DccZiAsQ1mwfak9ZIGIoOK
+	 bRf1dW8ceGNKcRyFKLCE80cLVP3sBy0sq768IEtZD1Bug9V4xMg4FPSm2zsUg+YHMkN2R
+	 DMY0NNzHsBNaM2lxIL3jTBtclUDuXcX2wIN0EvIOhtr0Dp2wupWnJh1M4sAXxd8WUUA==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796719973;
+	h=DMARC-Filter:Received:DKIM-Signature:Received:X-Virus-Scanned:
+	 X-Spam-Flag:X-Spam-Score:X-Spam-Level:X-Spam-Status:Received:Received:
+	 Received-SPF:Message-ID:Date:MIME-Version:User-Agent:Subject:To:Cc:
+	 References:From:Content-Language:In-Reply-To:Content-Type:
+	 Content-Transfer-Encoding:X-PPP-Message-ID:X-NC-CID;
+	bh=vuXW8BPmkfLPOacoE+LANY94erdIJ6ssGXKo6z2WmfY=;
+	b=J1BpUSaADC5PbiHoGl8zTtgmYLPx5l+DzU4u7mz6ZyIwPClUHyhU47GE9BHoQmNFN8AQ
+	 3lboLPi9wtOVmUwPbQeLVNdOXr5NUUwKKa4R/MCYkUgcNrQaXx7ESmpjMaoM1cq8fYWn3
+	 joe666O8YzwNMdJnJsfvYUn5YvKisYpsptN1m4dtcZRmk2gJznrRP9I/CzV/L53XKUUVg
+	 M20VrOZXXntH+SvjpCAReQWTD3iSgmS79CkaxtepjM0txpE4Ulp5YUb1T3vHGETGWW5G0
+	 RwLxat1gHPstd2JjQ/9EnhwBlAZ1uoBhyacI36ncD6SuJKGN7RYYcrzveNwBCje+3cw==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=leemhuis.info;
+	spf=pass smtp.mailfrom=leemhuis.info;
+	dkim=pass header.d=leemhuis.info header.i=@leemhuis.info header.a=rsa-sha256 header.s=key2 header.b=mCTpSjjQ;
+	arc=none smtp.remote-ip=188.68.61.107
+Received: from relay.yourmailgateway.de (relay.yourmailgateway.de [188.68.61.107])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 85FB8606A69C
-	for <regressions@lists.linux.dev>; Tue,  8 Dec 2026 08:35:59 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 85FB8606A69C
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=amd.com
-Authentication-Results: smtp.subspace.kernel.org; spf=fail smtp.mailfrom=amd.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id F10F5606A32F
+	for <regressions@lists.linux.dev>; Tue,  8 Dec 2026 08:52:51 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org F10F5606A32F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=leemhuis.info
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=leemhuis.info
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=amd.com header.i=@amd.com header.a=rsa-sha256 header.s=selector1 header.b=uAmya/Nv
-ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=ATLrpY8F08yMZSp2xO0aSFLCPkTigRDf+yuK2ibV+sWb+aJLdZ1n7Js7POww7FZCpflYLWdnyRA8fs0sb3mZ6WxnD0wS2mLhWtPk5NpaSywXOp/D9YWHQspjVLaMrMtrkfXB6IHQys807stdb10RsMUZp5f557HxTX+irC4Zf+1aq3RlQm1fl8by7gJpTZExJ7xF5Q/j+rBV/ZQhCjjfw8MceSVo2XigI/7umcLdr+mrgdWRHT/nEkQMVS0rAKzQRcs6uNJ4YVd4/qi37M+vGiaEb4tkD++tcQ+JQtULuBX90cowoyMRsxwBLgOGmcTxFBq2QypHGzrMrTCaanIZPQ==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
- s=arcselector10001;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=lAx5iXfeZ3ZNXiLuwDtsxkZBd0nPXAXO1EBrOjUOeRU=;
- b=KCCqd7NfL9TOGgYrVHWTGwOhc+C6h96DzEj0J08nUDmMSw3MsBgot7TuH4OywDOT2qG8r8UfFs8bJhp0eYaV9xGmErDLs+Gux7U+U3YC6IyGV16daLSMWtx8LTKM3/iHd7RhMF0FMGGCdHmv/emareADQmJiMoiA1vhAzE/dhB3NHhsF3gAkbj+5KM7McEygTiUrNaLWxlkKyHPC/YPXNCi5PlpFywZoZCls4QE/B9vGB3xSQNbv7MMNVuCkESUScfqXN9wL4/V1Qij0gQGm1zA4rkqAHRUf5k597zAoGFt1SBTaJTtZdw9iYlVz35aLhSvV9HBKVAGb3eKOPinuJA==
-ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
- smtp.mailfrom=amd.com; dmarc=pass action=none header.from=amd.com; dkim=pass
- header.d=amd.com; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=amd.com; s=selector1;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
- bh=lAx5iXfeZ3ZNXiLuwDtsxkZBd0nPXAXO1EBrOjUOeRU=;
- b=uAmya/Nv8avVDpi4H+/aqJbnGslxjMCQJhm2b3rTBBAWnPM9z3EETZBsYdmFYrki159JX40vHg/q0FMtlxG7/ue3/OMbIFycL3UXkO5YCaFNB1p1ovtsZa9W9hb5c8qzkb0knXzqji80PSkkRdp7JFkkveq7n9YAGoD++Vcgm+Q=
-Authentication-Results: mx.microsoft.com 1; dkim=none (message not signed)
- header.d=none;dmarc=none action=none header.from=amd.com;
-Received: from PH7PR12MB5685.namprd12.prod.outlook.com (2603:10b6:510:13c::22)
- by LV8PR12MB9205.namprd12.prod.outlook.com (2603:10b6:408:191::21) with
- Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.688.15; Tue, 8 Dec
- 2026 08:35:54 +0000
-Received: from PH7PR12MB5685.namprd12.prod.outlook.com
- ([fe80::ce69:cfae:774d:a65c]) by PH7PR12MB5685.namprd12.prod.outlook.com
- ([fe80::ce69:cfae:774d:a65c%3]) with mapi id 15.21.0688.013; Tue, 8 Dec 2026
- 08:35:53 +0000
-Message-ID: <5b549efb-577e-4721-aab9-d66b565b6077@amd.com>
-Date: Tue, 8 Dec 2026 09:35:46 +0100
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH] Revert "drm/ttm/pool: Try harder for beneficial orders"
-To: Matthew Brost <matthew.brost@intel.com>
-Cc: Rogerio Lucas <rogeriolucas@gmail.com>,
- Natalie Vock <nat@pixelcluster.dev>,
- Arun Pravin <arunpravin.paneerselvam@amd.com>, Huang Rui
- <ray.huang@amd.com>, Matthew Auld <matthew.auld@intel.com>,
- =?UTF-8?Q?Thomas_Hellstr=C3=B6m?= <thomas.hellstrom@linux.intel.com>,
- Alex Deucher <alexander.deucher@amd.com>,
- Maarten Lankhorst <maarten.lankhorst@linux.intel.com>,
- Maxime Ripard <mripard@kernel.org>, Thomas Zimmermann <tzimmermann@suse.de>,
- dri-devel@lists.freedesktop.org, amd-gfx@lists.freedesktop.org,
- intel-xe@lists.freedesktop.org, regressions@lists.linux.dev,
- stable@vger.kernel.org
-References: <20261205024457.1581691-1-rogeriolucas@gmail.com>
- <20261205024457.1581691-2-rogeriolucas@gmail.com>
- <c07206c0-bf5c-459a-b4e1-529dc9ca1cf2@amd.com>
- <axdHLT36cCyl7AND@gsse-cloud1.jf.intel.com>
-Content-Language: en-US
-From: =?UTF-8?Q?Christian_K=C3=B6nig?= <christian.koenig@amd.com>
-In-Reply-To: <axdHLT36cCyl7AND@gsse-cloud1.jf.intel.com>
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 8bit
-X-ClientProxiedBy: FR2P281CA0114.DEUP281.PROD.OUTLOOK.COM
- (2603:10a6:d10:9d::6) To PH7PR12MB5685.namprd12.prod.outlook.com
- (2603:10b6:510:13c::22)
+	dkim=pass (2048-bit key, unprotected) header.d=leemhuis.info header.i=@leemhuis.info header.a=rsa-sha256 header.s=key2 header.b=mCTpSjjQ
+Received: from mors-relay-8405.netcup.net (localhost [127.0.0.1])
+	by mors-relay-8405.netcup.net (Postfix) with ESMTPS id 4jkCR60C7xz7FQv;
+	Tue,  8 Dec 2026 09:52:50 +0100 (CET)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=leemhuis.info;
+	s=key2; t=1796719970;
+	bh=OQmJwbk46cDn+q/RBnxp/1z7gJfTZVqKGJ3ltRNc/3g=;
+	h=Date:Subject:To:Cc:References:From:In-Reply-To:From;
+	b=mCTpSjjQbta7gg7FbN8/ISbzK5YPmKBurKE3bdywl6AK8ex8Zm1i2+ALx5diKk40f
+	 dZwAH+GP3zfjGFEB+vGbfmDxGb2tgulbW7538JnijVim2xzaHd6c2/1e8Mb+UYgnqO
+	 S4U8nhwwE2uCEcARcb5JTSD3alCrU0XH8w7WlAIBqV1xzQs3F7jjgmDungkgL+JmCk
+	 DkYjFe7y22iD1hndkxQTLMM9ZQt1RPok6XYriaKKP9P7N7hEZLvOOXM05lJUHgReUk
+	 Y0B5dfVIyEpGR7bGjFeaPXEyzm7ZFu1shdcvWA9VtY3IJEDKzC77CNyN1l1Dekb1Wk
+	 XS97zHSNVuYtg==
+Received: from policy01-mors.netcup.net (unknown [46.38.225.35])
+	by mors-relay-8405.netcup.net (Postfix) with ESMTPS id 4jkCR56c2Hz7FQ3;
+	Tue,  8 Dec 2026 09:52:49 +0100 (CET)
+X-Virus-Scanned: Debian amavisd-new at policy01-mors.netcup.net
+X-Spam-Flag: NO
+X-Spam-Score: -2.901
+X-Spam-Level: 
+Received: from mxe9fb.netcup.net (unknown [10.243.12.53])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange ECDHE (P-256) server-signature RSA-PSS (2048 bits) server-digest SHA256)
+	(No client certificate requested)
+	by policy01-mors.netcup.net (Postfix) with ESMTPS id 4jkCR33PsLz8vKK;
+	Tue,  8 Dec 2026 09:52:47 +0100 (CET)
+Received: from [IPV6:2a02:8108:8984:1d00:a0cf:1912:4be:477f] (unknown [IPv6:2a02:8108:8984:1d00:a0cf:1912:4be:477f])
+	by mxe9fb.netcup.net (Postfix) with ESMTPSA id 81BC05F8B3;
+	Tue,  8 Dec 2026 09:52:02 +0100 (CET)
+Authentication-Results: mxe9fb;
+        spf=pass (sender IP is 2a02:8108:8984:1d00:a0cf:1912:4be:477f) smtp.mailfrom=regressions@leemhuis.info smtp.helo=[IPV6:2a02:8108:8984:1d00:a0cf:1912:4be:477f]
+Received-SPF: pass (mxe9fb: connection is authenticated)
+Message-ID: <15abbd5c-beaa-4b24-9e97-975f3bd5e1b7@leemhuis.info>
+Date: Tue, 8 Dec 2026 09:52:01 +0100
 X-Mailing-List: regressions@lists.linux.dev
 List-Id: <regressions.lists.linux.dev>
 List-Post: <mailto:regressions@lists.linux.dev>
@@ -108,162 +78,88 @@ List-Unsubscribe: <mailto:regressions+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:regressions+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-X-MS-PublicTrafficType: Email
-X-MS-TrafficTypeDiagnostic: PH7PR12MB5685:EE_|LV8PR12MB9205:EE_
-X-MS-Office365-Filtering-Correlation-Id: 38a0266d-c8ff-4561-ca61-08df550645a2
-X-MS-Exchange-SenderADCheck: 1
-X-MS-Exchange-AntiSpam-Relay: 0
-X-Microsoft-Antispam:
-	BCL:0;ARA:13230040|23010399003|366016|7416014|1800799024|376014|11063799006|4143699003|18002099003|22082099003|261026140227099003|261026121527099003|261028144727099003|56012099006|261022075727099003|261021123027099003|261021121427099003|261022105027099003|261009221727099003|261009223327099003|261009220027099003|261009223027099003|261009221227099003|261102123227099003|10067099003;
-X-Microsoft-Antispam-Message-Info:
-	SlMRVTHWOOnRE4sGnXDlYai2VIGC8hae74Rvin0bM47mdAUodmQ94BGAuWUG2fMGLCjrLXe9NpLxtqNe7vQC2d04zkyNzqz3FcXBLS/akoFTWA0FkWcoG1n9jBkuv7V33JmmwIuQm3YL4sNjmB03DihNb8gQNcAbqzb30+2yAxkt8Kg+Ngkrig+HPAsriunt9Jg+y/VOQGDlNekj9CGTSNVxAZzCtS0DvGA0Gv+hKwAhHyW3mdx/thDmuEzYZkZnLTZJFoh5oWIjq+DZ2CqE9AQes50qK68zJLaxk0VJukIsAK52w7Ptc8+s6w7LhcOMlksIaTO4Uv6jC0jv+uE+ts6BeG8KSbl2WJFEk+VKkpKpP6n3drOL/bjZfX9dpuuZF0/gQAWWZOuTErZdIf5I2o9SVpBp5OS9VHkV28oUE4xFb902amndcCNYw5fdBuJpWqBQOen4hm6g1YXtkM9h+0JwdXzoEvj/wIP/445+AkXTFZ+ycbbJSPHuvRelPxN40owwPKWnk+JJ4mrch//ONSHIAzPEQsAsdG2JWifmASy3HU4Pxbvd4ZH3pr74YAkQEncyg6vcgoQf2lZD9mRFnMA1AdJGpgd8qXkmkkVlJ9Ol1lBgg3+TJs5CQzCEO/u4
-X-Forefront-Antispam-Report:
-	CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:PH7PR12MB5685.namprd12.prod.outlook.com;PTR:;CAT:NONE;SFS:(13230040)(23010399003)(366016)(7416014)(1800799024)(376014)(11063799006)(4143699003)(18002099003)(22082099003)(261026140227099003)(261026121527099003)(261028144727099003)(56012099006)(261022075727099003)(261021123027099003)(261021121427099003)(261022105027099003)(261009221727099003)(261009223327099003)(261009220027099003)(261009223027099003)(261009221227099003)(261102123227099003)(10067099003);DIR:OUT;SFP:1101;
-X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
-X-MS-Exchange-AntiSpam-MessageData-0:
-	=?utf-8?B?OEE0Y2V6OXVUeFFSTUtzRndqVHBYSlpHV3BiUWEyc292TXpjNElmeFgwM1Ju?=
- =?utf-8?B?eXMxeldJbHh0dGR1eERvSlFRcUpKMldveklMMDkwWmVrU0k0UkZIY2ZDeExh?=
- =?utf-8?B?dzFkTUFJMmJ6YkVKOXpQYUdMa1FoWXpXaWpvek9nV3R0VjJXWDNreThaMllp?=
- =?utf-8?B?WFN0RkxxalV3ZVpYbFk3bXpPZ0F5dGFnbk5IWWdCWjZoSFR0YW5VMkFDWURO?=
- =?utf-8?B?KzQ2Y29PK0F2akRkeVo1NnBwbnNqaFBMZmh4REcxRmhPRE9jZVBUKzU0Sk1m?=
- =?utf-8?B?L1MvdFV0a3NBZ3VRa21YWXdRVS9hWEVLUXFhZmxUZnNUNlFlU3ljMkNCZWFI?=
- =?utf-8?B?aVpHMjZXVi9BTElCc1NCY0ZoSXVONHo2OGxLY2UvTXRzZ2R1eFFQMWdBbmlV?=
- =?utf-8?B?WWtLTkxGSnRqbEFrRFkrYmRUcGxZV2o3VTAxVjFMUVYyWndVVS8xanZpRVho?=
- =?utf-8?B?cFpiR28zNkxRazRkaFpDRlhmNllPUWFqYjQxVDlac3gweXFXMEJKZVdJM1Nv?=
- =?utf-8?B?Y0tmam53bWUvbHNrYS9mTHNvMUgyQ3ZzMWdIQ3VUYlZlc21ua3U5eU15S2VP?=
- =?utf-8?B?MEkrN0crSEhQWkRjNGNNdmZkblgyV3RzY01lTHZRZ3YxZFJSRTljRlkzR3RM?=
- =?utf-8?B?a3BaR3JCWmdNRVBVTHdEWGsvNHJLd2pnNk90SFF1OUtxY21sSUlraFFnZU5U?=
- =?utf-8?B?UUg0NTBQTzY5T3lJb1dTejEwN2RURHUrdG8yVk9ZOU9JNDFoMStuRXR5QURv?=
- =?utf-8?B?d2Y1dm1WOUo0a0NoMWZHUG03THVNRjNjM3RIcnRzLzZLcVVZd3JCQitKcE14?=
- =?utf-8?B?ZEE1ZXFtS0p3SHhhZy85QTgyQ0Yzdy83bmk1M1F0cEVXSzVBSGRkd3k1YU5y?=
- =?utf-8?B?V0VuenFxeGdrS1hJWkxiWE9ZcEJoTE1nUVFjTnErMEwxaERNdUNWZUFiZEdP?=
- =?utf-8?B?K04yUEdzYmNObmsrVWZuaTBvYzR1dEtESDNrNFZRMk1DRWRLeHMxZnpOT0Z5?=
- =?utf-8?B?KzFoU2lvMjRNTzZOKzJrczFseVVXTSt2MzBqREQ0cnVTNjlUeUtWc29pTDMv?=
- =?utf-8?B?c055QVZONXRyeEluOUNZWFd0RFd0b0xHOVVKUzlJeU5hUXFHTnpUNFkxVGpZ?=
- =?utf-8?B?YVJVOGpMN28rWlZoR2tTRWU4b2hFUlJLUnk3NjNvZ1BRMURPV2RQTXYzdDJT?=
- =?utf-8?B?YTlzMkZhaEdnS2VuNFV2OUNsWCtxRHc2a3FuRE15aE5sb1cyRno5TmJrbTFP?=
- =?utf-8?B?S3lLaTlLMW1VZE5UalRlSDBISkU4d3cwRjNZRWt6WXdvd1RXZ015OEoxWUFm?=
- =?utf-8?B?dlV4NVpXWmVjWG9nWjgzak1aa2dHdnpUQ1BreEI2MWg0anhUOGQ1eThQOVRY?=
- =?utf-8?B?TFV1QzNaa2xpZ2QrYUYreVJSSE1rczVkaTZKa3ZYTVZrRGVzQXFKMmdPWHRQ?=
- =?utf-8?B?WkpSMlA3ZDg0eU45dituZ1RTaklrM2pkRkIwTFhEZWI4UDFGM20vZWRNSnF6?=
- =?utf-8?B?OUJsK3duL1VGendaaEt6MStLdDlHR1dIYkxpaGRMMjZPNHFvUmpkTUNMby9P?=
- =?utf-8?B?QWFiNUJmdlFWQWR6NkI5T2Y1Uk1WeHMxOXNhdDBIeWR2OGo3ZDVQMExPN3ha?=
- =?utf-8?B?UHNBQVErVzd4YjVxNE83VFdPdVpOVVdORUVBOGcxc2ZOQzVDbEZxWk1MQ2RV?=
- =?utf-8?B?VG5WRzJNSlpvbnp4TmV3Tm9EOGFwQ09OM3IyRVRjUFIwcUVMRXg3a3RoL2ph?=
- =?utf-8?B?VXNSTEUxcFlGMW5NNFpwZ2M5aURTQmJud2xMQThFTDN2aDFmYkN0Nkd0Mnd5?=
- =?utf-8?B?YmNrUjZXTGZwajRQMmpjSzNmSkNOWG13V0tSbU9HcGpzRzRTcnVuV29ZUzVH?=
- =?utf-8?B?Nmt6bnFUNEdtUzhYZkRWaVFwOUdqbzlXNnM1RHorU1lRcmJCMUdjbzJobDJm?=
- =?utf-8?B?MElURGhMNkxQVjRtRFZlL3RQZFQxZFhpQkZ5ZXRBdVNqVXBvdWVjK1g2T3I1?=
- =?utf-8?B?MjVsQkVBMlN4TkJtWXhWcGF2VUova0VzNCtnSUhGQTFYR2phYUlSZ1A1Umt4?=
- =?utf-8?B?RW5XQmthUm9HMGZZeDIxQ1pBNFRqcHRGLzRjaTBVMlNNMVRGYzlYK2FnYU5q?=
- =?utf-8?B?MDBsWjNxS2RSQkNCQlJnMzRWU2pnc3VwME82M2pNRkNGM2had1RSNWl3YlRh?=
- =?utf-8?B?SWtHRDB5bTVTWEdOU01lcVRXMmRCTkd0SW1ISTdhNVcrTGU0aE40OGlBTDNi?=
- =?utf-8?B?L2Vhci9rdDdBREljZzduS3B1dStFR1E0WUpwaXBobDdYODNrdWNqOGkraEFn?=
- =?utf-8?Q?GumVwhb4Wb8gtZJoSr?=
-X-OriginatorOrg: amd.com
-X-MS-Exchange-CrossTenant-Network-Message-Id: 38a0266d-c8ff-4561-ca61-08df550645a2
-X-MS-Exchange-CrossTenant-AuthSource: PH7PR12MB5685.namprd12.prod.outlook.com
-X-MS-Exchange-CrossTenant-AuthAs: Internal
-X-MS-Exchange-CrossTenant-OriginalArrivalTime: 08 Dec 2026 08:35:53.8363
- (UTC)
-X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
-X-MS-Exchange-CrossTenant-Id: 3dd8961f-e488-4e60-8e11-a82d994e183d
-X-MS-Exchange-CrossTenant-MailboxType: HOSTED
-X-MS-Exchange-CrossTenant-UserPrincipalName: MBATmuK0RtQzYvWVhRzcOKsBZ1O7s0gcebVRTnPtuegs4VWnkpkUbLdEqjrgQJ9+
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: LV8PR12MB9205
+User-Agent: Mozilla Thunderbird
+Subject: Re: [REGRESSION] platform/x86: hp-wmi: Victus 15-fb0xxx (8A3D) stuck
+ at 400 MHz on battery since 7.3
+To: Slex <alex22_7@hotmail.com>, =?UTF-8?Q?Ilpo_J=C3=A4rvinen?=
+ <ilpo.jarvinen@linux.intel.com>, Hans de Goede <hansg@kernel.org>
+Cc: platform-driver-x86@vger.kernel.org, regressions@lists.linux.dev,
+ Radhey Kalra <radheykalra901@gmail.com>,
+ Sourav Nayak <nonameblank007@gmail.com>
+References: 
+ <GVXPR03MB115256CD467A5B914F417057EB74F2@GVXPR03MB11525.eurprd03.prod.outlook.com>
+From: Thorsten Leemhuis <regressions@leemhuis.info>
+Content-Language: de-DE, en-US
+In-Reply-To: 
+ <GVXPR03MB115256CD467A5B914F417057EB74F2@GVXPR03MB11525.eurprd03.prod.outlook.com>
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 8bit
+X-PPP-Message-ID: <179671992295.1672154.5507403397522659525@mxe9fb.netcup.net>
+X-NC-CID: vmG20eGHi5cbI3mp4AM218c5TWpym4O3k9QZ5FyLmoEnME/zi9Q=
 
-On 12/8/26 00:54, Matthew Brost wrote:
-> On Mon, Dec 07, 2026 at 09:24:54AM +0100, Christian König wrote:
->> On 12/5/26 03:44, Rogerio Lucas wrote:
->>> This reverts commit dd8dde5745eaf7509d5565d539d0c0bf4148bfe7.
->>>
->>> With __GFP_RETRY_MAYFAIL instead of __GFP_NORETRY, an allocation at the
->>> beneficial order no longer fails fast when compaction cannot form a
->>> block. It enters direct reclaim and the reclaim/compaction retry loops,
->>> for every chunk of every new BO.
->>>
->>> amdgpu sets the beneficial order to 2 MiB, and on APUs most BOs are
->>> system memory. On a Radeon 610M with fragmented memory, the compositor
->>> enters direct reclaim at order 9 from amdgpu_gem_create_ioctl(), and the
->>> cursor and window switching stall. Seen on distribution kernels, with
->>> kwin_wayland and plasmashell on 7.3-rc4 and with gnome-shell on 7.3.5:
->>> 87 direct reclaims in 15 s, all order 9 with gfp_flags 0x386dc2, the
->>> gnome-shell cgroup spending up to 514 ms of each second stalled on
->>> memory with its main thread running in reclaim and compaction rather
->>> than blocked.
->>>
->>> With one page pinned per pageblock on 7.3-rc6, 64 order-9 allocations
->>> with the TTM flags took 12 ms at the median and up to 321 ms with this
->>> commit, against 0.1 ms without it. Each run reclaimed about 280 MiB
->>> directly, pushed about 0.4 GiB to swap, and the retries got one 2 MiB
->>> page in 128 attempts.
->>
->> Clear NAK from my side. This is perfectly intended behavior for amdgpu.
->>
+On 11/29/26 17:52, Slex wrote:
 > 
-> I will say we have seen this on some Googlebook products based on Intel
-> devices, which is the entire motivation behind this large TTM/Xe series
-> [1]. This series should provide all the necessary TTM hooks for AMDGPU
-> to implement a defragmenter similar to Xe's, which I highly recommend.
-> Doing so allows reclaim to be moved entirely out of the foreground path
-> (i.e., page flips will not be missed due to reclaim activity). In the
-> background, memory that is not ideally placed can then be iteratively
-> shuffled around, with reclaim entered in a way that avoids impacting
-> page-flip deadlines.
+> since 7.3, on a Victus by HP Gaming Laptop 15-fb0xxx (board 8A3D,
+> Ryzen 5 5600H, BIOS F.22, EC 35.48), unplugging the charger while the
+> platform profile is "performance" leaves every core at 399 MHz, under
+> full load too, until the charger is plugged in again.  7.2.9 and
+> 7.1.13 never did it on this machine.  Kernel: 7.3.4 (Manjaro 7.3.4-3).
+
+Not my area of expertise, but that sounds like something Sourav Nayak
+tried to address with the patch "platform/x86: hp-wmi: fix power limit
+failure for Victus 15-fb0xxx (8A3D)":
+https://lore.kernel.org/all/20261025073406.10085-1-nonameblank007@gmail.com/
+
+Could you give it a try (unless somebody soon shows up and telling us
+that I got this completely wrong)?
+
+Ciao, Thorsten
+
+> The board came into hp_wmi_feature_boards[] with victus_s_board_params
+> in Radhey Kalra's series "platform/x86: hp-wmi: Add Victus 15-fb0xxx
+> ..." (v10, 2026-06-15), applied on 2026-07-01 to review-ilpo-next as
+> 385bf4f87b05, 9ed0f2562f9a and 5417f92a1d46 (3/3 adds the 8A3D entry).
+> Its first version kept 8A3D off the Victus S thermal-profile path; the
+> series' tests do not mention running on battery or unplugging the
+> charger.
 > 
-> With that, I don't think a revert here is the right solution.
-
-Yeah essentially I think we need to move this out of the drivers into common functionality.
-
-But saying that I absolutely don't like the approach XE is taking here.
-
-We need to push the pressure down into the core memory management and not start defragmenting allocations in the driver.
-
-Regards,
-Christian.
-
+> On an AC event, victus_s_powersource_event() sends
+> HPWMI_SET_POWER_LIMITS_QUERY (0x29) with PL1 = PL2 =
+> HP_POWER_LIMIT_DEFAULT (0) when the cached profile is PERFORMANCE.
+> This firmware answers with an error:
 > 
-> Matt
+>   hp_wmi: query 0x29 returned error 0x29
+>   hp_wmi: Failed to actualize power limits: 41
 > 
-> [1] https://patchwork.freedesktop.org/series/180217/ 
+> Measured on the same boot, one sample per second of all cores'
+> scaling_cur_freq, under 12 busy loops (amd-pstate-epp, governor
+> performance, EPP performance, scaling_min_freq 1108930):
 > 
->> Regards,
->> Christian.
->>
->>>
->>> Fixes: dd8dde5745ea ("drm/ttm/pool: Try harder for beneficial orders")
->>> Cc: stable@vger.kernel.org # v7.3+
->>> Cc: Matthew Brost <matthew.brost@intel.com>
->>> Cc: Christian Koenig <christian.koenig@amd.com>
->>> Cc: Huang Rui <ray.huang@amd.com>
->>> Cc: Matthew Auld <matthew.auld@intel.com>
->>> Cc: Thomas Hellström <thomas.hellstrom@linux.intel.com>
->>> Cc: Alex Deucher <alexander.deucher@amd.com>
->>> Cc: dri-devel@lists.freedesktop.org
->>> Cc: amd-gfx@lists.freedesktop.org
->>> Signed-off-by: Rogerio Lucas <rogeriolucas@gmail.com>
->>> ---
->>>  drivers/gpu/drm/ttm/ttm_pool.c | 5 -----
->>>  1 file changed, 5 deletions(-)
->>>
->>> diff --git a/drivers/gpu/drm/ttm/ttm_pool.c b/drivers/gpu/drm/ttm/ttm_pool.c
->>> index 1bf37023..48a7d5b6 100644
->>> --- a/drivers/gpu/drm/ttm/ttm_pool.c
->>> +++ b/drivers/gpu/drm/ttm/ttm_pool.c
->>> @@ -183,11 +183,6 @@ static struct page *ttm_pool_alloc_page(struct ttm_pool *pool, gfp_t gfp_flags,
->>>         if (order && beneficial_order && order != beneficial_order)
->>>                 gfp_flags &= ~__GFP_RECLAIM;
->>>
->>> -       if (beneficial_order && order == beneficial_order) {
->>> -               gfp_flags &= ~__GFP_NORETRY;
->>> -               gfp_flags |= __GFP_RETRY_MAYFAIL;
->>> -       }
->>> -
->>>         if (!ttm_pool_uses_dma_alloc(pool)) {
->>>                 p = alloc_pages_node(pool->nid, gfp_flags, order);
->>>                 if (p) {
->>> --
->>> 2.56.1
->>>
->>
+> - unplugged in performance: 399/399/399 MHz (min/avg/max) through
+>   30 s of load, ~16 W from the battery, the two lines above in the
+>   log.  Writing "performance" to platform_profile on battery and
+>   holding the load does not bring it back; plugging the charger in
+>   does.
+> 
+> - unplugged in balanced (no 0x29 request is sent): 3.7 GHz on every
+>   core through 20 s of load, ~83 W from the battery, nothing in the
+>   log.  Done twice, the second time with TLP keeping "balanced" on AC.
+> 
+> The 0x29 request with 0/0 itself seems to leave this firmware's limits
+> at their minimum, whatever it returns.  An OMEN Transcend 14 (8C58)
+> user of an out-of-tree module reported the same request leaving
+> PL1/PL2 at 0 W:
+> https://github.com/OmenLinux/omen-rgb-keyboard/pull/24
+> 
+> As far as I can see, mainline still maps 8A3D to victus_s_board_params
+> and still sends the request, and I found no report of this.
+> 
+> Workaround here: never be in "performance" at an AC change (with TLP:
+> PLATFORM_PROFILE_ON_PRF="balanced").  Possible fixes: do not send the
+> power-limit request on 8A3D (or on boards whose firmware rejects query
+> 0x29), or stop sending it after the first error.
+> 
+> I can test patches on this machine.
+> 
+> Thanks
 
