@@ -1,49 +1,89 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=217.140.110.172
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.210.178
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796759197;
-	b=bqV+J+KTgriWB7soOnV0SPyc0LaGhu7PopOPDx4yF8mn+0oOf5F72xf3XddBEil75SVe
-	 8NHsNyFD8UcnHsrQjN0Ijen4+VSryvHvmnuSKMq/4eJNTbk011HjLIVgNuQ6cuS9uo1EV
-	 +6Lk3WfDjZ62BRNdKKjnE6AiqNajaUzaRfwt5/tua0sqqFXpIu+qTon7cw7hrFXGy93DZ
-	 1fHmwzm+yMB/J4tu6ZHecH9CaZo+2LURvNw0pOl1cox+qv1QZSReSwnS43D4c8uY6iOT1
-	 7SAc0Ak8P/tbhzv7coGu2I79ml3upRK3DGfASkmvVje0H/xw5Ey6HwOe2Rr8/V+1c+Q==
+	t=1796759613;
+	b=gv/a8B0YZ7hHZVWBBv9rOvZGAC1N9fbSO9CJhdY/zR+Yxtmus3qA762EXklFOfdXEsIH
+	 S2zpITFiSk1NeUzP1Yf1DU2bpCmOA4N2CQgWZY5wFMpPGu/ysmEfM1RYe0K6dMMz2XB0G
+	 urukTLMcScVJa+HupJRWIgDHskMqlRWvq7ocG4dgZkBH6RERQHg14n9+EKX/E5NF+2GY3
+	 x78gKuN/2Q6d6xdr86/OnK79q3W3R4CfF/Qm8PdieZouPTerS3hjPpsd9MLylCmWIsWaw
+	 oM1pPvXSCJkpNc+Wz9iF5QrQ67uazFfYF7/eTol7F5cdnbcp+TdzKNu6Jfc1J0eXe/Q==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796759197;
-	h=DMARC-Filter:Received:Received:DKIM-Signature:Message-ID:Date:
-	 MIME-Version:User-Agent:Subject:To:Cc:References:From:
-	 Content-Language:In-Reply-To:Content-Type:Content-Transfer-Encoding;
-	bh=11Y59W8MNmOZT8T+u6JIFE0jFTn6Ejd4brRGtWP1Jj8=;
-	b=BJ2MgFKcsemH1tCRLBgq1pUlQ/zN5c1QRVhqK/W/HYzjt+/4GB8W3ghq5JkEjG750zHU
-	 tPQP15YV23LzbriDR45j19aV1iDVab1TkVokqW71oyrI5SOsvy4IKs6LYaC1+yhqznOvF
-	 Q/NfGUOPG5NZgBcQ8/HmG2BXgBnYgYtAC9whvk1xNxoZJzssrnSk97kM2+fn9SqhqSCmx
-	 ZUeDw8xsPDrhlQunOJqQrYvG/W6u0iEzPmJuDyXJgAWdC+So+Foi1KMea01cLhcvTo8qK
-	 Q0s3jOmVcss4DA17Iw4quoycLjPGCxAF+Bx9KSw5Hkqklpfr7YZmurIy63DwTCPxlaQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796759613;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 Message-ID:Date:MIME-Version:User-Agent:Subject:To:Cc:References:
+	 Content-Language:From:In-Reply-To:Content-Type:
+	 Content-Transfer-Encoding;
+	bh=BdcMF88/wHbc+runpFhpWKBAE//K/XkHxh+CYXvBawM=;
+	b=vdc5whsC9HHWU7pJMQe469euzlkgGf1l0daNiDhOQFzijczIY1/HHZJh+RoxeVTm5orD
+	 z/5/7IMFA/GDwAUlDPWITjoJ8enyuhtfXnaQUgGdFB7SG2ZroUwoRx6kto4hESibdwpTS
+	 hsATTQgJMafuI2m/pk7immiNZYBVkDTjvzt5UeJ+AC/PCe0qHJWrVKu1VbuVpnrTOCKN0
+	 pcHfVpvuV6Ay7YEBPl7TIhEodEDghA0ZAvMak/4Shypit2FuiTc6DanUolnPhOTAg8Nes
+	 +5qFNG65nCdYq53BiZs4s8bmomxq82R06uosRSrjuIu5dAaFrjkrXLFTcC11J1/PwFQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=arm.com;
-	spf=pass smtp.mailfrom=arm.com;
-	dkim=pass header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b="X9C2Zva/";
-	arc=none smtp.remote-ip=217.140.110.172
-Received: from foss.arm.com (foss.arm.com [217.140.110.172])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id B6C0B606A31D;
-	Tue,  8 Dec 2026 19:46:36 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B6C0B606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=arm.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=arm.com
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=DyMshVFN;
+	arc=none smtp.remote-ip=209.85.210.178
+Received: from mail-pf1-f178.google.com (mail-pf1-f178.google.com [209.85.210.178])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	(No client certificate requested)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A7B77606A68A
+	for <regressions@lists.linux.dev>; Tue,  8 Dec 2026 19:53:30 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A7B77606A68A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b=X9C2Zva/
-Received: from usa-sjc-imap-foss1.foss.arm.com (unknown [10.121.207.14])
-	by usa-sjc-mx-foss1.foss.arm.com (Postfix) with ESMTP id 338EB1476;
-	Tue,  8 Dec 2026 11:46:33 -0800 (PST)
-Received: from [10.57.91.164] (unknown [10.57.91.164])
-	by usa-sjc-imap-foss1.foss.arm.com (Postfix) with ESMTPSA id 5EC0A3F632;
-	Tue,  8 Dec 2026 11:46:34 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=simple/simple; d=arm.com; s=foss;
-	t=1796759195; bh=2xgPllevxds09BxF1zjJhDbBMpMvwnjX/VvAJetbjRk=;
-	h=Date:Subject:To:Cc:References:From:In-Reply-To:From;
-	b=X9C2Zva/y+fflloGOhTsMAbu0MApd/jjO4KrUEUYNWSM0r5GO9InxmB0ahgc5ttVZ
-	 PlsqS6DfypawnmJlwD4AQCMDvxVlCmmYvzmr8pnjxf2nhY+2uE6hB94ZLdAZ4ta7Yq
-	 7m77QqCKdLM76FfvLcvp/wVqcWMheHVmIKv/7Clc=
-Message-ID: <84d6edb4-b85c-405d-b22c-693d4ea5451a@arm.com>
-Date: Tue, 8 Dec 2026 19:46:31 +0000
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=DyMshVFN
+Received: by mail-pf1-f178.google.com with SMTP id d2e1a72fcca58-8e0aee413c2so104980b3a.2
+        for <regressions@lists.linux.dev>; Tue, 08 Dec 2026 11:53:30 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1796759610; x=1797364410; darn=lists.linux.dev;
+        h=content-transfer-encoding:content-type:in-reply-to:from
+         :content-language:references:cc:to:subject:user-agent:mime-version
+         :date:message-id:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=BdcMF88/wHbc+runpFhpWKBAE//K/XkHxh+CYXvBawM=;
+        b=DyMshVFNFh646T/+wqfe8YoLEtk7FPZWojPzpaJEbQ7TpH75zq/JtrOlk8zSobdcSI
+         k6zlwitfDdFrzz0F6u419neAiuTQFopXZwNBAz3pqc/gcO+bixa4x/ERzz7F5Jax3cvG
+         nme54avSaoT3kPxYDzjv7wzbaySMKaNOe/n2nT4X66WXILfmohCxJJtOtFPItN2asfRv
+         EOFmnbUV3B6Zrmhz9SEg4WJUNpvE/xjyEn0l60gA7UCJpdun9ezjBoeOQFe+qilbKBjm
+         fVVaOzfFNukpbFtbsbDTmMVu3BhBOMcNejMs05YAFMG7/UVwIpMuV8E/tHCcgn71P8Ty
+         5Y7Q==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796759610; x=1797364410;
+        h=content-transfer-encoding:content-type:in-reply-to:from
+         :content-language:references:cc:to:subject:user-agent:mime-version
+         :date:message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=BdcMF88/wHbc+runpFhpWKBAE//K/XkHxh+CYXvBawM=;
+        b=WiJH/A6aHYRxNK91JAxxlvylyAOV1mekZdjh8S5ywqwvMF6/TrVbEZnR2kbe9ib8Eu
+         lkG+1mabCQDhBpGZW3QPA83z0P/l/cemoH41mVbmrnfjeEC5O3fekmnqs4M38l7cep/9
+         V+9xhK+EzWEloiY2rcoMqQhHNVJ1g0mLopFL1pWx3aCf9FObnRIkpiAtmpiwZI2aKWE4
+         gDKSnNdYZKorrrA9eZdfnmr7jz5a1MwWUmVqwQghtLEqODoDtOZZ41UfP/Th+HIJ7ZWw
+         gm/0RXi6u9xrtoQWa3GIdwQCjGOHW9dQ4MIhq3+V8PT5NYnRtHohOtcW9j047Kl8FKzG
+         d5Qg==
+X-Forwarded-Encrypted: i=1; AL+hErHM4hrJ9V1eQmeA1qYlQ1ZmaxAyhCVkCC8lXH6Y2GRg4Xfwv0Q0A4FNuy9IJ+Ck2HFjkpqJ0ezVqSeZBg==@lists.linux.dev
+X-Gm-Message-State: AB4q+uHVsKd2ipwdl5TjHKhuw11UzCGZmSw/fJ4TTiyDV8k/GNAk18+k
+	FyZcazWEyg/+swz9hndy+dgrzZYrcErdGewVS4lbpsIjlzfEFwyxma7K
+X-Gm-Gg: AZFdTZf1pT8CNN7Usn10Qu8l2ToxvSAr6iDWSbHLbpf0qEPSPJetfwYDP8WljYUdCxm
+	odfcZvxXmzBtsuVsuyOT4Xrz6id7qBNhVZFCYDY6ZpkF3MtDJVjBDOp+QVA3tR4pAjaqM+Rk1/v
+	D9MfCLVZ9tCaK1wNFyXA4ugBKfvNPNvx5hcYxDYcLRaRK7gT4YR59V7q2bjlqmyXELFozajpFKp
+	tUsq799Y+estD3XtCGpwdZBW45taUmM69BZ1XiftjdLLLSMtGsXFlfYvsDiQxn5pMWDST7kkL3n
+	wNbjCxVVNRoctTa2LU+0TCY6ZefNWxbstd1kfeve0Z8HNcH92WMHSXPS1+tnou2oGNIV//VOSzg
+	2UhJBMNcsU7bzHN4wA89TJBMQYATDmtFq6iP/oaCOZVsLZpWc3DVum5cdksaUw0Ch1zrvXEbOlt
+	Zh5q3GVXGFKHS68+3v8bltUXnjDZSbxFmgtVLBoWhAFRdI3eJdsjf3Jpv43ilkrs2CGxBCg5lXM
+	gAtGVImMasKwu/DWZooykqPmdOFo0lCu6N8vhi/TgvaNo9VVNG/d6NYBJ6SqGKUtyYNuwf+WkwZ
+	u2CKslA+UjZnZtxxTcgryuyp7EypJM6+9MRGO2h4ORcu1h3xR/3VR+9NTUtUhdwh1JSiiMgEW8a
+	uxEOX98Y=
+X-Received: by 2002:a17:90b:4a11:b0:3b4:f260:72de with SMTP id 98e67ed59e1d1-3b86f393c20mr669578a91.64.1796759609953;
+        Tue, 08 Dec 2026 11:53:29 -0800 (PST)
+Received: from ?IPV6:2409:40e2:16a:5f25:7670:e158:8f0e:4a44? ([2409:40e2:16a:5f25:7670:e158:8f0e:4a44])
+        by smtp.gmail.com with ESMTPSA id 41be03b00d2f7-ce17475cfd8sm100651a12.29.2026.12.08.11.53.26
+        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
+        Tue, 08 Dec 2026 11:53:29 -0800 (PST)
+Message-ID: <0f7db3db-e52c-456e-a7dc-e4081a590284@gmail.com>
+Date: Wed, 9 Dec 2026 01:23:24 +0530
 X-Mailing-List: regressions@lists.linux.dev
 List-Id: <regressions.lists.linux.dev>
 List-Post: <mailto:regressions@lists.linux.dev>
@@ -54,189 +94,114 @@ List-Owner: <mailto:regressions+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
 User-Agent: Mozilla Thunderbird
-Subject: Re: iommu/vt-d: data corruption, AHCI gets IOVAs inside its RMRR (HP
- Gen8)
-To: Pe3k <pe3cek@gmail.com>, Baolu Lu <baolu.lu@linux.intel.com>
-Cc: iommu@lists.linux.dev, David Woodhouse <dwmw2@infradead.org>,
- Joerg Roedel <joro@8bytes.org>, Will Deacon <will@kernel.org>,
- Damien Le Moal <dlemoal@kernel.org>, Niklas Cassel <cassel@kernel.org>,
- regressions@lists.linux.dev, Jerry Snitselaar <jsnitsel@redhat.com>
-References: <CAGvcwsDdKSZe0reeuT0eQabaSbM6+KAfwFimxiqhvKrjD2nQeg@mail.gmail.com>
- <3304e166-c2e6-4bda-bc75-46ca73f836e1@linux.intel.com>
- <CAGvcwsDMECLevqiy5iY2LOpPAoFknYVp+bJ+HDX8YemdzeUJCA@mail.gmail.com>
- <CAGvcwsBkQbYmHpMGHT3oRYKZDs+5VBJRFK9YJOGDJxh9WCtmZw@mail.gmail.com>
-From: Robin Murphy <robin.murphy@arm.com>
-Content-Language: en-GB
-In-Reply-To: <CAGvcwsBkQbYmHpMGHT3oRYKZDs+5VBJRFK9YJOGDJxh9WCtmZw@mail.gmail.com>
-Content-Type: text/plain; charset=UTF-8; format=flowed
+Subject: Re: [REGRESSION] platform/x86: hp-wmi: Victus 15-fb0xxx (8A3D) stuck
+ at 400 MHz on battery since 7.3
+To: Slex <alex22_7@hotmail.com>, Radhey Kalra <radheykalra901@gmail.com>,
+ Thorsten Leemhuis <regressions@leemhuis.info>,
+ =?UTF-8?Q?Ilpo_J=C3=A4rvinen?= <ilpo.jarvinen@linux.intel.com>,
+ Hans de Goede <hansg@kernel.org>
+Cc: platform-driver-x86@vger.kernel.org, regressions@lists.linux.dev
+References: <GVXPR03MB115256CD467A5B914F417057EB74F2@GVXPR03MB11525.eurprd03.prod.outlook.com>
+ <15abbd5c-beaa-4b24-9e97-975f3bd5e1b7@leemhuis.info>
+ <7b3c1ec7-eff3-4d41-b6ef-aee10d326031@gmail.com>
+ <cb7e4987-05c6-448f-98e0-f27e4d0385c1@leemhuis.info>
+ <6a3ffdf7-a3af-4662-8709-a8c4d6691844@gmail.com>
+ <CAJ5VyXL_ymiDXsBs5kkGQw1A18eV2R+ovv=ecWeC7HUym9N_ig@mail.gmail.com>
+ <GVXPR03MB11525F8A852CF9A81AB02256FB7562@GVXPR03MB11525.eurprd03.prod.outlook.com>
+ <1fdde115-4f70-434e-a58c-3e2bf89c1d6b@gmail.com>
+ <1fdde115-4f70-434e-a58c-3e2bf89c1d6b@gmail.com>
+ <GVXPR03MB11525569FC01F3EC3F6C4C885B7562@GVXPR03MB11525.eurprd03.prod.outlook.com>
+Content-Language: en-US
+From: Sourav Nayak <nonameblank007@gmail.com>
+In-Reply-To: <GVXPR03MB11525569FC01F3EC3F6C4C885B7562@GVXPR03MB11525.eurprd03.prod.outlook.com>
+Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-On 2026-12-08 5:20 pm, Pe3k wrote:
-> Hi Baolu, Robin,
-> 
-> A gentle ping on this one. The one-line change in iommu_dma_init_domain()
-> (Jerry's 2024 patch, Cc'd now) fixed the silent data corruption on my
-> Gen8, as reported on 27 Nov; I have not seen a patch posted since.
-> 
-> Is there a direction you would accept? If Robin's late-joiner concern is
-> the blocker, would it be enough to reserve the regions only while the
-> domain has no mappings yet, and to warn (or refuse the attach) when a
-> device with reserved regions joins a domain that is already in use?
 
-Yeah, the trouble is that "already in use" turns out to be quite hard to 
-reliably determine at the domain level without some kind of flag or 
-refcount that then keeps undesirably serialising users long after it's 
-stopped being meaningful.
+On 12/8/26 10:54 PM, Slex wrote:
+> I mean the module's load alone, with no charger event and no reboot:
+> with the stock module in "performance" (0x95 = 0x01), rmmod hp_wmi,
+> insmod the patched one, and two seconds later platform_profile reads
+> "low-power" and 0x95 is 0x03. The same from "balanced" (0x00). It
+> happens on every load of the patched module, so at boot too. 
 
-As I think I've said at least once before on one of these threads, the 
-real problem is that iommu_dma_init_domain() is still a relic of when 
-iommu-dma was a helper library for arch code... There's an awkward mix 
-of per-domain and per-client-device stuff in there that wants to be 
-carefully untangled (e.g. I think iommu_dma_init_options() might really 
-be domain scope even though it's looking up in a device?) so that it can 
-now be tied in to the appropriate points of the current 
-iommu_setup_default_domain() flow. At that point we should finally be in 
-a position to know whether we are in the deferred setup path via 
-bus_set_iommu(), or the hotplug/notifier path, although looking at the 
-latter, I thought we warned when hotplugging a device with RESV_DIRECT 
-into an existing domain where they may conflict, but apparently not :/
+Hey Slex,
+
+Thanks for elaborating and tracking it down. I have confirmed this
+behavior on my end.
+
+It makes complete sense, because hp_wmi_hwmon_init() runs before
+thermal_profile_setup(), active_platform_profile is still 0 when
+PWM__MODE_AUTO runs on load, It writes 0x3 (PLATFORM_PROFILE_LOW_POWER)
+to 0x95 EC offset before thermal_profile_setup() reads back.
+
+Could you and Radhey test this change on your setups and confirm if it
+preserves the existing profile across module load? Once confirmed, I
+will send out v5 with this fix.
+
+Try this modification on 7.3 kernel with before 3 patches:
+
+---
+ drivers/platform/x86/hp/hp-wmi.c | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/drivers/platform/x86/hp/hp-wmi.c
+b/drivers/platform/x86/hp/hp-wmi.c
+index d9a51406aea8..7d2dddeedb41 100644
+--- a/drivers/platform/x86/hp/hp-wmi.c
++++ b/drivers/platform/x86/hp/hp-wmi.c
+@@ -2838,6 +2838,8 @@ static int __init hp_wmi_bios_setup(struct
+platform_device *device)
+             hp_wmi_rfkill2_setup(device);
+     }
+ 
++    thermal_profile_setup(device);
++    
+     err = hp_wmi_hwmon_init();
+ 
+     if (err < 0)
+@@ -2847,8 +2849,6 @@ static int __init hp_wmi_bios_setup(struct
+platform_device *device)
+     if (err)
+         return err;
+ 
+-    thermal_profile_setup(device);
+-
+     return 0;
+ }
+
+I have also confirmed this fix doesn't interfere with 7.3-rc-6, That
+added hp_wmi_charge_control_setup() in hp_wmi_bios_setup().
+
+>
+> TLP 1.11 is installed, and nothing else of the kind (no
+> power-profiles-daemon). It runs at boot and on a power source change,
+> and keeps "balanced" on AC here; nothing ran between the insmod and the
+> read. At boot, though, TLP sets its profile after hp_wmi has loaded,
+> so after a reboot one sees TLP's choice and not the module's write.
+> That may be why it looks right on your 8A3D, if something sets the
+> profile there too.
+>
+> Resume, with the patched module and TLP disabled for the test
+> (TLP_ENABLE=0), on AC:
+>
+> - "performance", 0x95 = 0x01 before suspend; after resume
+> platform_profile still reads "performance", but 0x95 is 0x00;
+>
+> - "balanced", 0x00 before and after.
+>
+> So the EC comes back from suspend at its default, and nothing puts the
+> profile back: hp_wmi_resume_handler() refreshes the switches and rfkill
+> only. I tried it with the patched module only, but the resume handler
+> is the same in the stock one. With TLP enabled, its resume hook
+> re-applies its own settings. 
+>
+It seems resume issue is not directly related to just 8A3D and affecting
+others as well (I'm considering this pre-existing issue separate from 8A3D).
 
 Thanks,
-Robin.
 
-> 
-> The spare machine is still set up, so I can test any patch within a day
-> or two.
-> 
-> Thanks,
-> Peter
-> 
-> On Fri, Nov 27, 2026 at 11:13 AM Pe3k <pe3cek@gmail.com> wrote:
->>
->> added regressions@lists.linux.dev
->> removed linux-ide@vger.kernel.org
->>
->> Hi Baolu,
->>
->> Thanks, that is the same bug, and Renato's analysis matches what I see.
->> In case you missed it in the other branch of this thread: I bisected it
->> to c588072bba6b ("iommu/vt-d: Convert intel iommu driver to the iommu
->> ops"). Its parent c062db039f40 is clean, and so is 5.10. Before that
->> commit, VT-d reserved the RMRRs in the IOVA space itself.
->>
->> I tested the one-line change on the spare Gen8: v7.4-rc4 plus
->>
->> - return 0;
->> + return iova_reserve_iommu_regions(dev, domain);
->>
->> in the already-initialised branch of iommu_dma_init_domain(). Same
->> setup as before: intel_iommu=on, translated default domain (group 10 is
->> DMA-FQ with 00:1f.0 and 00:1f.2), 6 parallel copies of a 10 GiB file,
->> and an iommu:map trace filtered to 0xf1f7e000-0xf1f94fff.
->>
->>    v7.4-rc4 + patch, two boots: clean both times. 0 of 6 copies bad,
->>        no DMAR errors, no failed ATA commands, no WARN, and the trace
->>        shows no mapping inside the RMRR.
->>    v7.4-rc4 unpatched, same machine and load: 1 of 6 copies bad (8 MiB
->>        of zeros), 64 failed commands with "Emask 0x40 (internal error)"
->>        (40 READ, 24 WRITE FPDMA QUEUED), and the trace shows
->>        iova=0xf1f7e000 size=0 from iommu_dma_map_sg <= ata_qc_issue.
->>
->> So the change fixes this machine. I know Robin's concern from the 2024
->> thread (Jerry Snitselaar's patch, same change), that a device may join
->> after the domain is already in use, when reserve_iova() is no longer
->> safe. This test does not cover that case. On this machine both
->> functions are added to the group in bus_iommu_probe(), before any of
->> them has DMA ops or a driver.
->>
->> I can test further patches on this machine.
->>
->> Thanks,
->> Peter
->>
->> On Fri, Nov 27, 2026 at 6:38 AM Baolu Lu <baolu.lu@linux.intel.com> wrote:
->>>
->>> On 11/25/26 02:08, Pe3k wrote:
->>>> Hi,
->>>>
->>>> On the HP ProLiant MicroServer Gen8 (Xeon E3-1265L V2, C204, BIOS J06
->>>> 04/04/2019) the AHCI controller is handed IOVAs inside an RMRR that the
->>>> firmware declares for it. With the default translated DMA domain this
->>>> corrupts disk data on every boot under write load. iommu=pt avoids it.
->>>> Seen on two machines of this model, on 6.12.118, 7.3.4 and 7.4-rc4.
->>>>
->>>> Topology
->>>> --------
->>>> 00:1f.0 ISA bridge [8086:1c54] and 00:1f.2 AHCI [8086:1c02] share IOMMU
->>>> group 10 (DMA-FQ), probed in that order. The group's reserved_regions
->>>> include "0xf1f7e000 0xf1f94fff direct". The DMAR RMRRs covering that
->>>> range list 00:1f.2 in their device scope, but not 00:1f.0.
->>>>
->>>> 6.12.118 (default cmdline)
->>>> --------------------------
->>>> Once per boot, ~20 min into sustained writes, 23 errors (21 + 2):
->>>>
->>>>     DMAR: ERROR: DMA PTE for vPFN 0xf1f80 already set (to f1f80003 not 167119001)
->>>>
->>>> from AHCI writeback (ata_qc_issue -> iommu_dma_map_sg). Each one is a
->>>> 4 KiB page that reaches the disk with wrong content: mostly zeros, some
->>>> with firmware data from the RMRR. No I/O error is reported.
->>>>
->>>> 7.3.4 and 7.4-rc4 (default cmdline)
->>>> -----------------------------------
->>>> No DMAR errors. Instead 64-84 writes per boot fail before reaching the
->>>> device:
->>>>
->>>>     ata2.00: failed command: WRITE FPDMA QUEUED
->>>>     ... res 40/00:00:00:00:00/00:00:00:00:00/00 Emask 0x40 (internal error)
->>>>
->>>> followed by I/O errors and 4-8 MiB of zeros in written files. In one
->>>> 7.3.4 run the machine also took an NMI (iLO: "Unrecoverable System
->>>> Error (NMI)"). An iommu:map trace filtered to the RMRR shows the cause:
->>>>
->>>>     map: IOMMU: iova=0x00000000f1f7e000 - 0x00000000f1f7e000
->>>> paddr=0x00000001c94d6000 size=0
->>>>      => iommu_map_nosync <= iommu_map_sg <= iommu_dma_map_sg
->>>>      <= dma_map_sg_attrs <= ata_qc_issue
->>>>
->>>> With iommu=pt both 6.12 and 7.3.4 run clean.
->>>>
->>>> Suspected cause (not verified in the source)
->>>> --------------------------------------------
->>>> The domain's IOVA reservations seem to come from the device that
->>>> initialises it (00:1f.0, no RMRR). When 00:1f.2 joins the domain, its
->>>> RMRRs are identity-mapped but never reserved in the IOVA allocator.
->>>>
->>>> Reproducer
->>>> ----------
->>>> Fresh boot, ext4 on an AHCI disk, 6 parallel cp of a 10 GiB random
->>>> file, sync, drop_caches, compare hashes. Fails within ~25 minutes.
->>>>
->>>> I can test patches on a spare machine of this model. Full logs, the
->>>> DMAR table and traces are available on request.
->>>>
->>>> I used Claude Code to run the tests, analyse the
->>>> logs and draft this report. The results and logs are from my own
->>>> machines, and I have reviewed the report.
->>>
->>> This seems to have been root-caused in this thread:
->>>
->>> https://lore.kernel.org/linux-iommu/02b201dd5ea3$02b88430$08298c90$@machelett.com/
->>>
->>> A fix patch has also been posted:
->>>
->>> https://lkml.iu.edu/2411.1/00575.html
->>>
->>> Perhaps you could give that patch a try?
->>>
->>> Thanks,
->>> baolu
->>
->>
->>
->> --
-> 
-> 
-> 
-> --
+Sourav
+
+
 
