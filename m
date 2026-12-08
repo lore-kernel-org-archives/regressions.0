@@ -1,111 +1,73 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.218.49
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796763466;
-	b=hzVxgw2AE9fhlb+JvOGF2tO5YytxYMtVpOyO53FXs+b/6OftSsU76X8AeYjp8hO9OgwC
-	 JIGQq7bhuTBQOj5teqakRkY3twWMCym63GOzAUdFZaniD1LFZS7deF+CBI41hisDMXxZ7
-	 kUTO6ROkC+21ksavZ8kAfDLWs4Ht+K8KlSCI1ffiRwuzfOYEq7KbfDdyYaw/oKTpZVNz0
-	 4AttbBa9vJM/9AaaviHwsXxiMikqtRhPSIKJ3oGmlqHALw6YhXDifHzBo0TO6xuBKNuJI
-	 vDpxW0a+SG41OEi3sMe6f2+8lrJCrOIcHk/hYyijP8cFBQ3+IKDjB9tovxPtux+BAkA==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796763466;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 In-Reply-To:References:MIME-Version:From:Date:X-Gm-Features:
-	 Message-ID:Subject:To:Cc:Content-Type;
-	bh=uNZE5FTR6QRtluxOcNdByjC6daWzpnnxRn/9UumnHwE=;
-	b=f+JZAqSpQyuy5yMrtyseKO1ve9c4sl37a7lfoUaZXZnEZI5ngZn46QNE0CAJY8wtYUmu
-	 XDhupm8Q8s+nhL78CqZ2QDaQWF+TExyQJx15RRVnmrhxA+GiBG3QheMJlT5Zm11EVo+Ch
-	 kEja8sUMxrvqnymwVdFCUszJ3skSoWQsnQu3Xb8z/qY9wUJhleT1I8iTGLzFSjUiLAsDh
-	 12XnH9Zp2RZUjBORbS4cSegO/LgEN5jyn+h639s7H57RdolP76YfEJCcNrsyLRzVpRFVa
-	 tePLR7p4AhuYtiOJFc+CmzEKdhmcRKftqdobAlSkk4tfzDQSscnLM8dEYCAxWdRv46w==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=lB1YLpBV;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.218.49
-Received: from mail-ej1-f49.google.com (mail-ej1-f49.google.com [209.85.218.49])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=62.210.214.84
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1796764511;
+	b=l7vTDSoyp6enFF5561BMHTWv1GedQGmemAjvLIzs0mZw/Iwki3iuUiIbkWlkj8oTRmCk
+	 KtKukNdkvFn4O1OwL6AKrl05XWb0JhPGB0GVOVpDLfUNMdLFML5XNMFzmYEzQv4rcYhEj
+	 oEAIk9J1DkiNSec1V74HgRudaGNEiqRWgGH+jepWxVx+FJqdfxEL/+O/2p7+B5GTi/x0G
+	 Z8GPfEdMYGt9gW7vewSDJUCgkcAWleQwx32LK1kOyUIqefKi3/sPvx/A51vc+xITuhdv9
+	 ukbphuOez6RYj2g1K4TI8+kSpG7X7i7pv+wlOkzEoXSs6Qnvfv3WNK/TWpQYcvAVhMA==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796764511;
+	h=DMARC-Filter:Received:DKIM-Signature:Received:Date:From:To:Cc:
+	 Subject:Message-ID:References:MIME-Version:Content-Type:
+	 Content-Disposition:In-Reply-To;
+	bh=0mmw/PebDwmy8NW2Q/Nbf196p735EUIQk5Psz/o+G44=;
+	b=z1tWK4+UEZEJcd9Bwei/5ALp93mEh33Aii2HL+4w2kPTWy5qtQVkYZ7Q4CsmjQON7Dff
+	 YXrTInGFYtKYNGK3KVNagPmNCjH6/8yEvsPP9W8kwdOAi2YhKHlfUlqsNF/ydVpfcn1Lt
+	 ImcNynt1nhVdJxNo+O8kefHkk9v4hQRNsFc9UPF+kDZNWD9Hnfn5QvVOB83/ydZ3QUApx
+	 G1ywrSgJh3PSDCILNvNfdNsII2X0zMUlKX2ccVzkyEO7ipI7Dsp2Spc4GQE2GVwhkA86+
+	 +rmGikiDGeGIhjzLFljtAwc/a8a+F4ZRsBR+d5sJkjOyARuVitsfb4ElasC6HGsxzWg==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=codewreck.org;
+	spf=pass smtp.mailfrom=codewreck.org;
+	dkim=pass header.d=codewreck.org header.i=@codewreck.org header.a=rsa-sha256 header.s=2 header.b=xljyU1Ew;
+	arc=none smtp.remote-ip=62.210.214.84
+Received: from submarine.notk.org (submarine.notk.org [62.210.214.84])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9B182606A31D
-	for <regressions@lists.linux.dev>; Tue,  8 Dec 2026 20:57:45 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 9B182606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CFF1E606A32D;
+	Tue,  8 Dec 2026 21:15:08 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org CFF1E606A32D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=codewreck.org
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=codewreck.org
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=lB1YLpBV
-Received: by mail-ej1-f49.google.com with SMTP id a640c23a62f3a-c530a7692bcso8323566b.2
-        for <regressions@lists.linux.dev>; Tue, 08 Dec 2026 12:57:45 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1796763464; cv=none;
-        d=google.com; s=arc-20260327;
-        b=JwVuZn3uOTfFdnjCVvZ9WK+H6Q84T4FnRxdUu8F68xGfuwqlV1NTvP/xMBnJNxM8wc
-         2XdPfiOeJRSNbklPsMnHMDXOxCdWjxxFjmjMzStrG6l8kRFDmj0cVboO9k+fbUjEGugY
-         LEDc5BBRPACYAfv7w+cfhvmFKgqTEGZHlx1vlbg8tYyuAYlYLnKQtY4pv1K1fwuVt9Nn
-         5fB4f29LxQ//Fx8K5hxKSxEQBqqjBvc+zbD8w0VWiXMrdKmaKwmSaSoGM65LKSukZH2X
-         3goi12Qogrlwb9O+zQ4K69Xcb68oN5JCVWx5/aTcppyP6jNrYIHWwoRfoL/8SyK4F+g3
-         2MEQ==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
-        h=cc:to:subject:message-id:date:from:mime-version:references
-         :in-reply-to:dkim-signature;
-        bh=uNZE5FTR6QRtluxOcNdByjC6daWzpnnxRn/9UumnHwE=;
-        fh=ZF447Rjvre+JVkaduemL8WIMdYyJ8VbKXdUVhgoAoDo=;
-        b=fyFSU/BHWuIhIRGdYrGt4jpagdT4MLNmSkOHyoW8avW3hjmJXQaGrmTiiyObMg1yQ6
-         RgT+UA8oiyiOZTfy5ixQTdx2A209xfdfM61pVwRB6SbdXjk399PNScE9PAzt3GXEsnss
-         fxqiKEGSnMFzjaQG2BJn4s1EfaQOWaKZzbSSqYEJFftf555RHwtX/1jkfuKaV6weZTka
-         zbPmD12B3xAQgAIKudG44KUt/JMTBHqs8mIPoCeBYwTnAXeLOICGVWVonDZtpZXERiQF
-         OlCzbuCK50Q5Go7q8YXIibJ297kt/oDVoTh65eEgaEMSIs5Njo7Dh+4CKNaOQWTvhyTj
-         lKNA==;
-        darn=lists.linux.dev
-ARC-Authentication-Results: i=1; mx.google.com; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796763464; x=1797368264; darn=lists.linux.dev;
-        h=content-type:cc:to:subject:message-id:date:from:mime-version
-         :references:in-reply-to:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=uNZE5FTR6QRtluxOcNdByjC6daWzpnnxRn/9UumnHwE=;
-        b=lB1YLpBVylIE42557DfHytFf3VGA+IVBk7eZQGRlvIyd2XBcPvnPD9aYQ7ZhEAOvjB
-         rtwguPF3aBUdeLGOWmMJR3fH3igbZiI3G6C4PRQYG0OxTO/sJw2JiMlcHJqGGM9dRthg
-         LP2XoYwUkb56iq6lzkKUeMLPbRvGQlsxnrHaANoBmDhQ9ANM6uTo1sqt+3tvO+JSYprP
-         QHet77kWVCN0U8oAHd8Hz5xlIF+TL2HXl1TfpR3x4t82Vy4r7eDkB2fOfkWcFjwNs+wT
-         7j3mBfs0DEeCT7YFzioKp7mTMfxe+WkdlYcES1i9zvP1Z/COfszQPkLyeCvCXt3OPdNE
-         dVPQ==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796763464; x=1797368264;
-        h=content-type:cc:to:subject:message-id:date:from:mime-version
-         :references:in-reply-to:x-gm-gg:x-gm-message-state:from:to:cc
-         :subject:date:message-id:reply-to:content-type;
-        bh=uNZE5FTR6QRtluxOcNdByjC6daWzpnnxRn/9UumnHwE=;
-        b=m+8A1K9cDnaxbB8nsPPaT7Q232U82t6UPkSWcGttGa6piuqQUemZBquKqLGP8q5iA/
-         EesxkNmW/eEaMbSRwW9uOzMlv7hgjOeYPDsBI0mwbs0cGq2vmJRtaRUomrfWOC21413h
-         cRj2WVLCto79RLQ2I6CSD/+v0Kg8NXS4CC2DOMZSqVa2xTyEPHtWKv6XAAFo/wg0wt5d
-         8/x368QfuxcgmhfWZtwrnfJSsmQgjM8VG9yHJ5mV4WtwJlmhCD/W1QYg5q2dtKIeDbsd
-         4ZxARTN8+ksDnNil2yyXVDIX21ibYK7osXD8CrwQ6CK/Dns1ZwAxZCGnw0H80EbI75Bt
-         romA==
-X-Forwarded-Encrypted: i=1; AL+hErFTM+kYxVxunCX7TBCRQCjPmR2OLYUU271S/u5ctvFlzi8G68MQ1IXVhceswrLuPkFw+78LxUy+rD4RVw==@lists.linux.dev
-X-Gm-Message-State: APuU4Z+Wk3Zz5n4XP0ztW0giRR74gleFswa5imzqQPsp/jYdvqPlNFaA
-	XPzzvP4QwJbHRcETL4tJXhBniFdE+PTKCGFf1adJ1GQCx8P4OMoAyBj4hQfxa+SImLqyoJB499d
-	/kNDNxUUKKAGPSrJPAQ0JeJTyyjXVclM=
-X-Gm-Gg: AZFdTZdgaMr6D35f6uBbQe7Tbe/9/FL/Im6500vhBmmyCNPFsTW+1uKBwY8Zfi/IdU3
-	kXWhETArapXUi3jhamcq0LosMp+uQEF/CuC3ZfmZehgekZFXwkp9QIdm64uZ0NnW2FB9fvmbWhA
-	nzYSupQZ7DeQTgrZSLZuvYkxTjmlkwe67OFN3eFpVYrEuLZPyXmuF9cKME0+6g02a7KTOCNzh9X
-	UwrxCHPrkXZL4rDKLri05FrEJp6Ow9HucCE881moIqMF/9V8NNzOv5KlAkv+135XnL2V+x3Zvz5
-	+9O07TPTPySYCCja5UJ46JAnHM/4SzLI+v2THXs45bjKyCphEra3ToFemF0oB5A+D7bwTbw/Drb
-	cAWGXLSdj5TWEbpDqmfWSKfQdKFQ8aDTHKLf9BVZhvnZ7fQJhxk6MWFyZZbz3JFw+VXmEVlqc0Q
-	MyQJT+4Mev889MOBbGWANWYTSr0edbjnJMhqFAUyeNW8RWNvTHJxi+gql0CJQ2GQ==
-X-Received: by 2002:a17:906:9f8e:b0:c55:84b3:c731 with SMTP id
- a640c23a62f3a-c5595f7b18bmr55799666b.17.1796763463872; Tue, 08 Dec 2026
- 12:57:43 -0800 (PST)
-Received: from 313336824172 named unknown by gmailapi.google.com with
- HTTPREST; Tue, 8 Dec 2026 12:57:43 -0800
-In-Reply-To: <0f7db3db-e52c-456e-a7dc-e4081a590284@gmail.com>
-References: <GVXPR03MB115256CD467A5B914F417057EB74F2@GVXPR03MB11525.eurprd03.prod.outlook.com>
- <15abbd5c-beaa-4b24-9e97-975f3bd5e1b7@leemhuis.info> <7b3c1ec7-eff3-4d41-b6ef-aee10d326031@gmail.com>
- <cb7e4987-05c6-448f-98e0-f27e4d0385c1@leemhuis.info> <6a3ffdf7-a3af-4662-8709-a8c4d6691844@gmail.com>
- <CAJ5VyXL_ymiDXsBs5kkGQw1A18eV2R+ovv=ecWeC7HUym9N_ig@mail.gmail.com>
- <GVXPR03MB11525F8A852CF9A81AB02256FB7562@GVXPR03MB11525.eurprd03.prod.outlook.com>
- <1fdde115-4f70-434e-a58c-3e2bf89c1d6b@gmail.com> <1fdde115-4f70-434e-a58c-3e2bf89c1d6b@gmail.com>
- <GVXPR03MB11525569FC01F3EC3F6C4C885B7562@GVXPR03MB11525.eurprd03.prod.outlook.com>
- <0f7db3db-e52c-456e-a7dc-e4081a590284@gmail.com>
+	dkim=pass (2048-bit key) header.d=codewreck.org header.i=@codewreck.org header.a=rsa-sha256 header.s=2 header.b=xljyU1Ew
+Received: from gaia.codewreck.org (localhost [127.0.0.1])
+	by submarine.notk.org (Postfix) with ESMTPS id EB7AF14C2D6;
+	Tue,  8 Dec 2026 22:14:56 +0100 (CET)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=codewreck.org;
+	s=2; t=1796764499;
+	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
+	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
+	 in-reply-to:in-reply-to:references:references;
+	bh=0mmw/PebDwmy8NW2Q/Nbf196p735EUIQk5Psz/o+G44=;
+	b=xljyU1EwZzopsipdaNk7IMDP+6ZMQOLg5by/bxY5fhJgu6+lHP1uXDUyAWFGuSEU3lTwxm
+	6/+CiJbIJI+2qoqQfn+x0dueSo3xDcF+4pk8EhFxOzaIMvcTTZFIn+lCUSNzG7DkEcc9G5
+	X1r8TLz12Ldc0BXa01rURvKfNAXa65F0n8vqpO5JPbvWwaE6qGhuTQXU0fcszgqFPomlMb
+	pw9gkwevx1qT9qhPBTvHcWdt04rqHusqB6H4c3m0f6ABT3zuAVd0n42k4NtYNtxmNGkd4B
+	kqgAoe0iSYKw/zRf5sD+8tQGJKkbgrIyHsBXEhne/w/uS1RBYSIhwa+sBjBG1g==
+Received: from localhost (gaia.codewreck.org [local])
+	by gaia.codewreck.org (OpenSMTPD) with ESMTPA id 51b24794;
+	Tue, 8 Dec 2026 21:14:55 +0000 (UTC)
+Date: Wed, 9 Dec 2026 06:14:40 +0900
+From: Dominique Martinet <asmadeus@codewreck.org>
+To: Michael Mulqueen <mike@method-b.uk>,
+	David Howells <dhowells@redhat.com>
+Cc: Thorsten Leemhuis <regressions@leemhuis.info>,
+	Pierre Barre <pierre@barre.sh>, ericvh@kernel.org, lucho@ionkov.net,
+	linux_oss@crudebyte.com, v9fs@lists.linux.dev,
+	linux-kernel@vger.kernel.org,
+	Linux kernel regressions list <regressions@lists.linux.dev>
+Subject: Re: [PATCH] 9p: fix data corruption with writeback caching during
+ concurrent stat
+Message-ID: <axhzQFYqapjVVEUZ@codewreck.org>
+References: <20251227083751.715152-1-pierre@barre.sh>
+ <1667424.1771432276@warthog.procyon.org.uk>
+ <e2c960ca-7b29-45e1-b650-849fc357f8b0@method-b.uk>
+ <av2r8RSBGsPlDPPG@codewreck.org>
+ <e1ebced6-011d-497e-88c2-349fa5e2a54f@leemhuis.info>
+ <9e81be06-d779-47c4-8058-85ec4da66688@method-b.uk>
 X-Mailing-List: regressions@lists.linux.dev
 List-Id: <regressions.lists.linux.dev>
 List-Post: <mailto:regressions@lists.linux.dev>
@@ -115,46 +77,65 @@ List-Unsubscribe: <mailto:regressions+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:regressions+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-From: Radhey Kalra <radheykalra901@gmail.com>
-Date: Tue, 8 Dec 2026 12:57:43 -0800
-X-Gm-Features: Aa3M54rwujBImpksuEn5PwKnBeWPZQD9m0FDTYXP-48carRHsa3kgXSoakaxuFM
-Message-ID: <CAJ5VyXKg=pxR=vDPZJhPMpTmZY47ec8tD+_4=Ku3XyZ7vqVneA@mail.gmail.com>
-Subject: Re: [REGRESSION] platform/x86: hp-wmi: Victus 15-fb0xxx (8A3D) stuck
- at 400 MHz on battery since 7.3
-To: nonameblank007@gmail.com, alex22_7@hotmail.com, regressions@leemhuis.info, 
-	ilpo.jarvinen@linux.intel.com, hansg@kernel.org
-Cc: platform-driver-x86@vger.kernel.org, regressions@lists.linux.dev
-Content-Type: text/plain; charset="UTF-8"
+Content-Type: text/plain; charset=utf-8
+Content-Disposition: inline
+In-Reply-To: <9e81be06-d779-47c4-8058-85ec4da66688@method-b.uk>
 
-On Wed, 9 Dec 2026 01:23:24 +0530, Sourav Nayak wrote:
-> Could you and Radhey test this change on your setups and confirm if
-> it preserves the existing profile across module load?
+Thank you both!
 
-Tested, and moving thermal_profile_setup() before hp_wmi_hwmon_init()
-preserves the profile on my 8A3D.
+Michael Mulqueen wrote on Mon, Dec 07, 2026 at 09:17:43PM +0000:
+> I have found another facet of this bug that leads to an unrecoverable
+> hang - it has existed since v6.8 and still does in mainline. I can't
+> come up with a real world workload that would trigger this hang, but I
+> presume you'll still want to fix since any local user with write
+> permissions could use it as a DoS on the mount. Is it OK to post
+> details and a reproducer for this on the public list? David's patch
 
-Setup: Victus 15-fb0xxx (8A3D), BIOS F.22, Ryzen 5 5600H,
-7.3.8 (CachyOS), AC only (no battery). Built v7.3.8 hp-wmi.c
-out-of-tree with v4 1/2, v4 2/2, and the 2026-10-25 power-limit
-patch, loaded via rmmod/insmod. power-profiles-daemon was stopped
-and TLP is not in use.
+I still unfortunately don't have time for 9p, but as far as I'm
+concerned hangs can be made public - if you have multiple users any user
+with read permission can corrupt data just by stat()ing something that's
+being writen to with such a cached mount, I consider that worse than a
+hang (despite the slow handling..)
+If you're shy you can send it to just individuals in reply here but it's
+probably easier to keep track of things if kept on the list.
 
-For each row I set the profile via platform_profile, reloaded the
-module, and read platform_profile and EC 0x95 two seconds after load.
-Each row was run for two loads; both loads gave the same result:
+> does not resolve the preexisting hang. The good news is that Pierre's
+> v2 patch seems to solve the hang as well as the corruption - possibly
+> worth reconsidering that approach?
 
-  Before load          without reorder      with reorder
-  performance (0x01)   low-power (0x03)     performance (0x01)
-  balanced    (0x00)   low-power (0x03)     balanced    (0x00)
-  low-power   (0x03)   low-power (0x03)     low-power   (0x03)
+That's interesting because David's patch includes Pierre's v2, so he
+probably did too much?
+OTOH this has dragged on long enough, if you can't see any issue with
+Pierre's v2 let's get this one in and I'll ask David to submit the rest
+as follow-up...
 
-For comparison, unpatched v7.3.8 logs "Unknown EC layout for board
-8A3D. Thermal profile readback will be disabled" and sets 0x95 to
-0x00 on load, even from performance (0x01).
+> I've found two ways that David's patch can oops (original and my
+> minimal rebase):
+> 
+> 1. NULL pointer dereference in v9fs_vfs_getattr_dotl() - every stat on
+>    cache=loose, only on unmount on other modes.
+> 2. NULL folio in netfs write collection - occurs in same conditions as
+>    the hang I mentioned
+> 
+> The 1st oops is simple enough to fix. Would it still be helpful for me
+> to submit David's patch with the rebase and a fix for the 1st oops? I'm
+> not sure where to start with fixing the hang or the 2nd oops.
 
-Suspend/resume was not tested. For the reordered patch in v5:
+Can't say without details, but if it's clearly in netfs code then there
+are 2 possibilities:
+- if the folio is becoming null we're probably not missing a ref on
+folios somewhere, but we're doing something we shouldn't on a netfs req?
+- or the netfs code is just missing a check at this point, but since you
+say it's hard to fix that's unlikely?
 
-Tested-by: Radhey Kalra <radheykalra901@gmail.com>
+But to answer the question, let's split the patches: could you send it a
+two (or three if you want to separate the first oops fix) patches,
+Pierre's v2 and David's diff on top of it?
+As far as I can see Pierre's code is still there verbatim so that's the
+right thing to do anyway, and once we have this we'll get to pick only
+the first one if that still sounds appropriate and once I understand a
+bit more about the issue.
 
 Thanks,
-Radhey
+-- 
+Dominique Martinet | Asmadeus
