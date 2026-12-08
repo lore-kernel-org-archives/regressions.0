@@ -1,89 +1,69 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.210.179
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=188.68.63.170
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796727453;
-	b=ZR1DGk6tXu7YpyXVgHir66MnoLTx2z87j33HWmq88VgUQ5QQsTx91JtQ3MGX8fPOFyVE
-	 a3FyQFag7fzVhEWKdn7r9O3S1dSnhiZdorsVOu1RD6sRoLXUbyE5uexmce/fh8emgdB3+
-	 YrvIPmfig5/nIlEktzh2ZGVpCaHJ2QJt4I1Qh/zNY3DPudslXNjv7StyPO0Qg+aqrSvyf
-	 ELVtZ6TRxqyAYgzzTLfvQ6f8jJHXs/Fq0qJUma67yBkrVIbF0RDN3K8eSVURfJt93bO0y
-	 QABmqBevjEqbEuQFWEUfmbThDBcK09P+bzggFDsAlf2shxoHtJSlGVtdyJ+tSRiInuA==
+	t=1796727461;
+	b=gbaYkM2hz3qUvia31C72dXu2JSXjqQRk/gowBUv90upUNSGlS5nj/1sbb/yjND+fwO2+
+	 h3hepoHPNc0C35AhunTw6hieuPSWgRTjJ0bSI1TMjJIRBnZEVwyhVt/Wh07caY9ARLULl
+	 iGXMn04qhMJ6oC4AFVIs6P58RMi/aBa9t02nGwmd3MxX1/T9srs06nKT/w0FaPcvBCVW2
+	 nbBffdvCpoL2GxJHeRrCqiSSnvxgt5amG5D4P6f4v+19ZDI+pbFbHVYTPGV0Wt3Tw3Je1
+	 WpDFXyi9N8WsxrbEzpjkOPSjJv36LNSAGr1ApQq5+qxwxqC08Q9SWCS816taVpG1EwA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796727453;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 Message-ID:Date:MIME-Version:User-Agent:Subject:To:Cc:References:
-	 Content-Language:From:In-Reply-To:Content-Type:
-	 Content-Transfer-Encoding;
-	bh=024P0o3zawrqx0OKqoqGb3Azc2pTgj6WIt4TTKvTM7c=;
-	b=f/9gmWpzVDiZjvU6EV2UeHGTUmgfav3eWw/DCr4P9eSZFD1mREauSWzPnm7RUtln+ODE
-	 MYOedHikouV/JRE0YCF0ThBa/cqiVeu8R8NMfdZsAWIad5qb8JbfZ4YU5S3BwDWxLREkQ
-	 vMVpXTnDrpnQohspDd7rGOFfpQx6PvRtSm1dSo7wnBUNTSTceGTD2j2rrNvLyKz73zUOw
-	 Ck58xtKGD+hHW3od82guG93lw0m3vgwKcYRVDsNzFZ7Ft8CE/lKBtCetBeFnjwmS3TU1R
-	 MvBMfRsws3tIBG686MC9emZygZ2NsMxyKXjZBAY4bFCC456OqRR49k+UXJ2lTJcopWQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796727461;
+	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:Received:
+	 Received-SPF:Message-ID:Date:MIME-Version:User-Agent:Subject:To:Cc:
+	 References:From:Content-Language:In-Reply-To:Content-Type:
+	 Content-Transfer-Encoding:X-PPP-Message-ID:X-NC-CID;
+	bh=hI92VG7ykFoMvbJX7ihQmSzonnHbwKBf2nWCBTp/sN0=;
+	b=KxlpPViIJMiA5UNo2odBx4yxU8l12JwUNTHEDgWVYqS3bcU8p2kYyLDaeYMtiFPUU7QS
+	 Cmol34lIEYnCyB7ZxBez4/7lvJCsWb/XP4yFxcrrA3hDje+tU6WKyhQxows8/f1N/QtC8
+	 agAt1dcolQ9t5WCFAt3ZkiQ5BR3tFmI8khRNYrqwM+Wj1VsickFlDQGCREplfzeODtpxH
+	 UE/6RysrsbWdYZTwczn48HMErsAUyGyzRhFzaUdFxO9cEc7xS6KBWhjoKJtoiKrq40L8u
+	 iYCuGSYzvvYQCIij8PHsOmmfEXTj4Jmx5QaPckLRs93YTpw11W+AHhQD8GvaCRZneRA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=LpomKi6A;
-	arc=none smtp.remote-ip=209.85.210.179
-Received: from mail-pf1-f179.google.com (mail-pf1-f179.google.com [209.85.210.179])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	dmarc=pass header.from=leemhuis.info;
+	spf=pass smtp.mailfrom=leemhuis.info;
+	dkim=pass header.d=leemhuis.info header.i=@leemhuis.info header.a=rsa-sha256 header.s=key2 header.b=cfMzNCna;
+	arc=none smtp.remote-ip=188.68.63.170
+Received: from relay.yourmailgateway.de (relay.yourmailgateway.de [188.68.63.170])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 60C85606A330
-	for <regressions@lists.linux.dev>; Tue,  8 Dec 2026 10:57:33 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 60C85606A330
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6E1F9606A31D
+	for <regressions@lists.linux.dev>; Tue,  8 Dec 2026 10:57:40 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 6E1F9606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=leemhuis.info
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=leemhuis.info
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=LpomKi6A
-Received: by mail-pf1-f179.google.com with SMTP id d2e1a72fcca58-8e0bcaeed37so1934362b3a.0
-        for <regressions@lists.linux.dev>; Tue, 08 Dec 2026 02:57:33 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796727453; x=1797332253; darn=lists.linux.dev;
-        h=content-transfer-encoding:content-type:in-reply-to:from
-         :content-language:references:cc:to:subject:user-agent:mime-version
-         :date:message-id:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=024P0o3zawrqx0OKqoqGb3Azc2pTgj6WIt4TTKvTM7c=;
-        b=LpomKi6AR7BGYN436SC/NA6VJ1EPm6/yJ4gsiv1hAf1gxFo2opsljvdBZVTcCbWRIc
-         Gl9wX2KYqjwVkAs1sv/Zm0akCjJxsrOSE7iprzW58KWaQQ8BpTYaYKTsMxue1oOxLbZp
-         SdAjxHGuOG/B0g/d2iQoTLgWCy8iVDOBKKFhhGHor4RNpSb3a4vmOThT8cPJ64gv5tmD
-         xtRrSrCokLjkg2dHHIP42lCyoeEbasUsrr17PsJ169uZmN0izitSHGL0WcahqcCTgj+l
-         RqenBI+99b42X7P5CKT+sahUGE8NkmbwML2jl+2Gc8WZJ1OCMMOIjdwPhDJ+AZQNl6Rs
-         WAvw==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796727453; x=1797332253;
-        h=content-transfer-encoding:content-type:in-reply-to:from
-         :content-language:references:cc:to:subject:user-agent:mime-version
-         :date:message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=024P0o3zawrqx0OKqoqGb3Azc2pTgj6WIt4TTKvTM7c=;
-        b=M87XErr54c53oZlRy3ZRAJC32fQMj+yXzq9x28yPBrEgFQySAGqaV9K61N0sAEVQqQ
-         EYFyCZ0MkTiE4+4DDnvTWRqlSN79o8Iek3w0nKyAPbOF1HhwSLHU9+ZgBUdPg6nSl3xv
-         R/FMh/KWz03phjcu+64ghVaJNS0cPynBEXyLNqnRSHqGw4+me554SDZjUiBlcUDF59AI
-         3MASiVnrucov+sc392PgFMATJDdIQ7diE47zB5N8Dzp9cUoRZZA2Fe9NOOXQsWn4bazi
-         ScVDogxMVtaZ3DQjIGdOCzqX3/C9wSPKtd/bPsO0jxlgUnqSta5QJq0cWMXrFx2S/HJ6
-         7M6A==
-X-Forwarded-Encrypted: i=1; AL+hErF14KG44cqELjiJt4M7YMCY1VLqHJe0dPlwFhDtWfCiY2ZkAbWBiFBgflGfktaEaSdUfmFnEkcLrO1oWA==@lists.linux.dev
-X-Gm-Message-State: APuU4Z/CLma5fowSAdIKk3yZo4OTxCyavSEDnq1i/qqs+7AsAXc4vfvk
-	ya+NOOZfPlj6HBqoWQt67jorjltCWJUO/52Y+v3ZlZ5JvheEj3MCvb6a
-X-Gm-Gg: AZFdTZeWufl/Ad7LLfhOdGjXQmTPTng88WGSr93iGoWMI0vjwSJ3LDQ39P58MKrod6Y
-	GxobJ6WkBMPoEoIuvV0jmuYYfTOSMz+0lmFwp3eiqG9vuWLfRRuGkQ+YBk4NqASyQ9ffMp1SdT8
-	NhTHPycmEhYCTYXgKIViK/uYwbSKZHYdTipZFy97mVRGvL6t0lyplToeN3p2ESPDdwFjSsiIQSb
-	CSVNhzqd3YECM+TmEc+GTXmFWaZWd1v0QX3x2I9EfyrFDdVM/0cjoZJV4mQ+IxfI235V1YGNZLH
-	FifT0aewrgqC+y/TmW6o4XT1s6cBJuNO1ubqxIvv1V5FywKNtghyodDhTn93Y/eEr4TkA21Wq9k
-	W12UstQuA8z1XAX5Qa1jp/BFFKfAX1LsnUJxN6kap2evXZSvXvVxtwHDHvi/qAUE0gzTVmhpcgU
-	nNX04BDPhIdem8KvPeqwfqo3xyQ7umb7YPD7LNT7yG47gy16lRTLCTdiQPdaRcDbxeKu5PstkYc
-	GN0tnlgaCBBEO/mdfV3mY8useW2kvenikubMgoK9G/uFgyD/FfQa2KAYAgdRvzO6nDMahDJiZtT
-	aRTw0YJQZ12gDVVVvxvYlUOMsaq5AybDdrvKBnz1dMKXYOWyqBEmp7WBjUyW5Upkirthn+PkSHQ
-	NfBuOu94=
-X-Received: by 2002:a05:6a00:908e:b0:8e1:8f12:314f with SMTP id d2e1a72fcca58-8e18f123270mr6439058b3a.19.1796727452696;
-        Tue, 08 Dec 2026 02:57:32 -0800 (PST)
-Received: from ?IPV6:2409:40e2:165:757e:c6b5:1cec:51eb:a3be? ([2409:40e2:165:757e:c6b5:1cec:51eb:a3be])
-        by smtp.gmail.com with ESMTPSA id d2e1a72fcca58-8de1348d14bsm7518265b3a.45.2026.12.08.02.57.29
-        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
-        Tue, 08 Dec 2026 02:57:32 -0800 (PST)
-Message-ID: <58666b3e-19bb-415e-b9db-8f53878a18de@gmail.com>
-Date: Tue, 8 Dec 2026 16:27:27 +0530
+	dkim=pass (2048-bit key, unprotected) header.d=leemhuis.info header.i=@leemhuis.info header.a=rsa-sha256 header.s=key2 header.b=cfMzNCna
+Received: from mors-relay8203.netcup.net (localhost [127.0.0.1])
+	by mors-relay8203.netcup.net (Postfix) with ESMTPS id 4jkGBS1MGbz8lQw;
+	Tue,  8 Dec 2026 10:57:04 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=leemhuis.info;
+	s=key2; t=1796727424;
+	bh=IRMI3Qauk8HqsUXTdD/fPMs/+k1jTQhTRZwg/zbVR2Y=;
+	h=Date:Subject:To:Cc:References:From:In-Reply-To:From;
+	b=cfMzNCnaNVw6Poo46kA2gmz2glZbVyLAkdbJoqQosWS18NkRu1/yyVF3/SkzWTFKi
+	 vH+wzvciDBQX1pDfOQ+cu0bLrWX81A+qaUafSNVZZw3mDeQ/O01GCs1y3jAs5VVMI5
+	 /K/+uaFWniW+1asO1+1uGigdBTRXUg4m9ODBVCbq9QU2L7f2yCl9QvuIBQuT15LXIg
+	 AAExh3Y2s0srVqBEKDksd7OKz37nbIjgI+F6F5IjN1c7qgFenUdnZQHgAV0jzNPkdv
+	 L5ViOdwSdegZA9gzBFzK9wwyxwby09ccx4w1HfxJ3DzyMYVGpyJObMi5hVntLEw/Mz
+	 GAxzgIzfnm0GQ==
+Received: from policy02-mors.netcup.net (unknown [46.38.225.35])
+	by mors-relay8203.netcup.net (Postfix) with ESMTPS id 4jkGBS0gJ1z8lNP;
+	Tue,  8 Dec 2026 10:57:04 +0000 (UTC)
+Received: from mxe9fb.netcup.net (unknown [10.243.12.53])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange ECDHE (P-256) server-signature RSA-PSS (2048 bits) server-digest SHA256)
+	(No client certificate requested)
+	by policy02-mors.netcup.net (Postfix) with ESMTPS id 4jkGBR1Wryz8sb9;
+	Tue,  8 Dec 2026 11:57:03 +0100 (CET)
+Received: from [IPV6:2a02:8108:8984:1d00:a0cf:1912:4be:477f] (unknown [IPv6:2a02:8108:8984:1d00:a0cf:1912:4be:477f])
+	by mxe9fb.netcup.net (Postfix) with ESMTPSA id E79EB5FAB1;
+	Tue,  8 Dec 2026 11:56:13 +0100 (CET)
+Authentication-Results: mxe9fb;
+        spf=pass (sender IP is 2a02:8108:8984:1d00:a0cf:1912:4be:477f) smtp.mailfrom=regressions@leemhuis.info smtp.helo=[IPV6:2a02:8108:8984:1d00:a0cf:1912:4be:477f]
+Received-SPF: pass (mxe9fb: connection is authenticated)
+Message-ID: <cb7e4987-05c6-448f-98e0-f27e4d0385c1@leemhuis.info>
+Date: Tue, 8 Dec 2026 11:56:11 +0100
 X-Mailing-List: regressions@lists.linux.dev
 List-Id: <regressions.lists.linux.dev>
 List-Post: <mailto:regressions@lists.linux.dev>
@@ -96,39 +76,44 @@ MIME-Version: 1.0
 User-Agent: Mozilla Thunderbird
 Subject: Re: [REGRESSION] platform/x86: hp-wmi: Victus 15-fb0xxx (8A3D) stuck
  at 400 MHz on battery since 7.3
-To: Thorsten Leemhuis <regressions@leemhuis.info>, Slex
- <alex22_7@hotmail.com>, =?UTF-8?Q?Ilpo_J=C3=A4rvinen?=
- <ilpo.jarvinen@linux.intel.com>, Hans de Goede <hansg@kernel.org>
+To: NonameBlank007 <nonameblank007@gmail.com>, Slex <alex22_7@hotmail.com>,
+ =?UTF-8?Q?Ilpo_J=C3=A4rvinen?= <ilpo.jarvinen@linux.intel.com>,
+ Hans de Goede <hansg@kernel.org>
 Cc: platform-driver-x86@vger.kernel.org, regressions@lists.linux.dev,
  Radhey Kalra <radheykalra901@gmail.com>
-References: <GVXPR03MB115256CD467A5B914F417057EB74F2@GVXPR03MB11525.eurprd03.prod.outlook.com>
+References: 
+ <GVXPR03MB115256CD467A5B914F417057EB74F2@GVXPR03MB11525.eurprd03.prod.outlook.com>
  <15abbd5c-beaa-4b24-9e97-975f3bd5e1b7@leemhuis.info>
-Content-Language: en-US
-From: NonameBlank007 <nonameblank007@gmail.com>
-In-Reply-To: <15abbd5c-beaa-4b24-9e97-975f3bd5e1b7@leemhuis.info>
+ <7b3c1ec7-eff3-4d41-b6ef-aee10d326031@gmail.com>
+From: Thorsten Leemhuis <regressions@leemhuis.info>
+Content-Language: de-DE, en-US
+In-Reply-To: <7b3c1ec7-eff3-4d41-b6ef-aee10d326031@gmail.com>
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
+X-PPP-Message-ID: <179672737437.1901460.6305683441001067795@mxe9fb.netcup.net>
+X-NC-CID: m08uTC9HD/1w7Eq5zcbe90BnOS4VjcSFk2mex8WC/x+tXiL+Od8=
 
+On 12/8/26 11:40, NonameBlank007 wrote:
+> 
+> On 12/8/26 2:22 PM, Thorsten Leemhuis wrote:
+>> Not my area of expertise, but that sounds like something Sourav > Nayak tried to address with the patch "platform/x86: hp-wmi: fix >
+> power limit failure for Victus 15-fb0xxx (8A3D)": https:// >
+> lore.kernel.org/all/20261025073406.10085-1-nonameblank007@gmail.com/ > >
+> Could you give it a try (unless somebody soon shows up and telling > us
+> that I got this completely wrong)? > > Ciao, Thorsten
+> 
+> Just wanna add to that 'It is in works' and I'm waiting for a review.
+> It does work but isn't merge worthy yet and isn't a singe patch.
+> 
+> It also requires "platform/x86: hp-wmi: fix platform profile values and fan 
+> freeze Victus 15-fb0xxx (8A3D)": https://lore.kernel.org/
+> all/20261123152917.14260-1-nonameblank007@gmail.com/
+Thx. FWIW, adding Fixes tags pointing to the change that exposed this
+would have helped me (and others) find this -- so might be worth adding
+in the next iterations.
 
-On 12/8/26 2:22 PM, Thorsten Leemhuis wrote:
-> Not my area of expertise, but that sounds like something Sourav > Nayak tried to address with the patch "platform/x86: hp-wmi: fix >
-power limit failure for Victus 15-fb0xxx (8A3D)": https:// >
-lore.kernel.org/all/20261025073406.10085-1-nonameblank007@gmail.com/ > >
-Could you give it a try (unless somebody soon shows up and telling > us
-that I got this completely wrong)? > > Ciao, Thorsten
-Hi Thorsten,
+And given that this takes time, I wonder if reverting dcabd63cd12c11
+("platform/x86: hp-wmi: Add Victus 15-fb0xxx support") until those other
+patches are ready would be best.
 
-Just wanted to add to that 'it is in works', and I'm waiting for a
-review. The changes do work, but those aren't merge worthy yet and work
-isn't a single patch. 
-
-It depends on: 
-
-platform/x86: hp-wmi: fix platform profile values and fan freeze Victus
-15-fb0xxx (8A3D): 
-
-https://lore.kernel.org/all/20261123152917.14260-1-nonameblank007@gmail.com/
-
-Regards, Sourav
-
-
+Ciao, Thorsten
