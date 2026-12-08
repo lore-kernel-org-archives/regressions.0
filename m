@@ -1,100 +1,49 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.208.42
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796758937;
-	b=PZsrFxA4iPdcAHotHVXDg71pmlZ8Qm2qb0wGumnVpTYCbP0j+rc+f+fEd6NcAcsDMqQx
-	 KIVd+R2Znpbhz2d63VWE7eMYtx+ZGLulVkEd8tsTIFXlTf3gas8yEtQHpgsvgy7w8WBle
-	 Y0HT4ZbkxCtJ00CM+uBFKLXS0YHF4hNhA2CXHn3do/qSFRblgcnQGxUwXKu1OiSgEv+nB
-	 My5AjUDzlnlRDozW76qOl9jKQ1xiC2BysET9c2bkC8IJVQGpwEJZtO2eoPs6AVwrnEOyL
-	 g86YJE5SakxiWfxnZTqeIA6D1rkT/gjgkhUUB3n1SouAD8QnAfIUFmS+LPk916MsPhA==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796758937;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
-	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
-	 Message-ID:Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
-	bh=Q8UWdm/5wQbsBnfwUPx5T8xeLtcmAGQM8U69T8xkLWI=;
-	b=JVcKdYI+9QG4MKI/WZKmrkL+M70n/fQu1bkYQYQbn9fH3F3OGOPl9+aHqy3qKvRNFTvV
-	 8eV2+UQAF187O1ht6RSbunMXGxQKEASpbxHWX6WqQDFG8T8XaGeXMzS4ZtKgbY7NoJVyE
-	 mr8Jh/nRbBUHuQnuuDco1aZTNPl38yUhL1u9XuhUBlu0ASNbIblr88B9i3nDonSanA6Lg
-	 szBZ0yUnLHagD8KPnleFlvuUkDIB9DhzNhdO8Z/3XFjf7I4ad9zlolAyFEbgjL6CbfOPf
-	 +wJ185jaggWEWchFrBqc1wvp80k7B4mMTFKqvicpk69eYHgXqbO/xEv6+bmpu3TWDmg==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=hYUxeus7;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.208.42
-Received: from mail-ed1-f42.google.com (mail-ed1-f42.google.com [209.85.208.42])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
-	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DDA57606A32D
-	for <regressions@lists.linux.dev>; Tue,  8 Dec 2026 19:42:16 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org DDA57606A32D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=217.140.110.172
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1796759197;
+	b=bqV+J+KTgriWB7soOnV0SPyc0LaGhu7PopOPDx4yF8mn+0oOf5F72xf3XddBEil75SVe
+	 8NHsNyFD8UcnHsrQjN0Ijen4+VSryvHvmnuSKMq/4eJNTbk011HjLIVgNuQ6cuS9uo1EV
+	 +6Lk3WfDjZ62BRNdKKjnE6AiqNajaUzaRfwt5/tua0sqqFXpIu+qTon7cw7hrFXGy93DZ
+	 1fHmwzm+yMB/J4tu6ZHecH9CaZo+2LURvNw0pOl1cox+qv1QZSReSwnS43D4c8uY6iOT1
+	 7SAc0Ak8P/tbhzv7coGu2I79ml3upRK3DGfASkmvVje0H/xw5Ey6HwOe2Rr8/V+1c+Q==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796759197;
+	h=DMARC-Filter:Received:Received:DKIM-Signature:Message-ID:Date:
+	 MIME-Version:User-Agent:Subject:To:Cc:References:From:
+	 Content-Language:In-Reply-To:Content-Type:Content-Transfer-Encoding;
+	bh=11Y59W8MNmOZT8T+u6JIFE0jFTn6Ejd4brRGtWP1Jj8=;
+	b=BJ2MgFKcsemH1tCRLBgq1pUlQ/zN5c1QRVhqK/W/HYzjt+/4GB8W3ghq5JkEjG750zHU
+	 tPQP15YV23LzbriDR45j19aV1iDVab1TkVokqW71oyrI5SOsvy4IKs6LYaC1+yhqznOvF
+	 Q/NfGUOPG5NZgBcQ8/HmG2BXgBnYgYtAC9whvk1xNxoZJzssrnSk97kM2+fn9SqhqSCmx
+	 ZUeDw8xsPDrhlQunOJqQrYvG/W6u0iEzPmJuDyXJgAWdC+So+Foi1KMea01cLhcvTo8qK
+	 Q0s3jOmVcss4DA17Iw4quoycLjPGCxAF+Bx9KSw5Hkqklpfr7YZmurIy63DwTCPxlaQ==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=arm.com;
+	spf=pass smtp.mailfrom=arm.com;
+	dkim=pass header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b="X9C2Zva/";
+	arc=none smtp.remote-ip=217.140.110.172
+Received: from foss.arm.com (foss.arm.com [217.140.110.172])
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id B6C0B606A31D;
+	Tue,  8 Dec 2026 19:46:36 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B6C0B606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=arm.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=arm.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=hYUxeus7
-Received: by mail-ed1-f42.google.com with SMTP id 4fb4d7f45d1cf-6bab10842f8so346851a12.0
-        for <regressions@lists.linux.dev>; Tue, 08 Dec 2026 11:42:16 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1796758935; cv=none;
-        d=google.com; s=arc-20260327;
-        b=WKzOdJDOv3vZSFUkAT6UllIwdKt7mY5IFb07UmqbSRFYglgzGuuLSoDb4FwYXUaE9e
-         b6n23wSTmPWtRWobbLwPmxsAZ9PFRfCGoYUqwxmznvsdlDaNYbD28Ljr41Camr41VTk0
-         VtMRskQDwt57Q0gVpgWg68sIwSuNAaogIwH9w5q1fIGJOOG7GlIXsctW79OTnLOyRNnJ
-         1JhrqBd1GbiXSaF41YO8lQn4CXGwQnTLNdaRrVrzqZZanAuNWiYVP1kt2OPcevE1E0lZ
-         GN2+yIvzGHmJke85cmJ/UPMtHhCeBN6rxN8wLTu6n3AiS6aQWBUdGld8v2efDWB6Wovx
-         B8cQ==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
-        h=content-transfer-encoding:cc:to:subject:message-id:date:from
-         :in-reply-to:references:mime-version:dkim-signature;
-        bh=Q8UWdm/5wQbsBnfwUPx5T8xeLtcmAGQM8U69T8xkLWI=;
-        fh=MqWekhLw5Y2ROCXjAygPUuWibIILt6eiwZ6MB0iv42Y=;
-        b=MbneBNbVLc/dHLRs+AupuT0Vqd1kVXSgk2ljwc25aVkYODdPuwMN+vIb5ztbvLv7B1
-         HEZJUkoEOKBAo3ITe0ybqYjpGMgOWTrzTn07+cy3szzMeCpaL/DooiPjpCPVjwQfrqRK
-         ZspX21oiigDLnbClHFyA9UMfQGXqMACdQJpcoZrtSAEZwhxStXQ0/ufBJgGtMeuJfstO
-         78UO2FxHb5aRQbrov7YoiscqoHZlNNDeLuvK0IdQRskL+MCta5C4YPtQK9WMpXdA9jVv
-         nL3hFs8IPP80dqJOc4Jn+nWykK8N5r1JlrYaJHjTH6mk7AxJR8D9L5dSikL5YRCmFgOb
-         g8tw==;
-        darn=lists.linux.dev
-ARC-Authentication-Results: i=1; mx.google.com; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796758935; x=1797363735; darn=lists.linux.dev;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=Q8UWdm/5wQbsBnfwUPx5T8xeLtcmAGQM8U69T8xkLWI=;
-        b=hYUxeus72bMi2RTGjr89tSH1NHguFpVj6MBllmDHJPdeBW7r+Kdri6kToYYxXPh+y7
-         8IUpekWyzqITdBMoelx9QmWkw3SEtNvPg7Ov4+P/IaTWxeSE6/fGMEHcPtLAR5z9mrYx
-         BgEClfIgNthYAH3ZU35cKBameWmtXFgxoCXpuQMCXQJFQyUUB+4nLGwDUsDVyMdk7X9l
-         dHZSMcH+uNPQzf9A8JwCLeIfnGJtbEFy1qjv9MhJCFRsYi79eGyyXu8TxyubJzSDEugM
-         kLAmQovByvR/KhNSMpAJfbDJwGhhxMXmYdVQOysDE+9ev1Ft9FnlHJuzMLbO4RJ0VP/B
-         2Xdg==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796758935; x=1797363735;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=Q8UWdm/5wQbsBnfwUPx5T8xeLtcmAGQM8U69T8xkLWI=;
-        b=mVHtSRH0f0qR8AZ6W2p2M9Xt8v3nZCSbxxsPR85mqdS2XtSTQkmFmah+rhgoo+W4mf
-         GFCUREcbS4fjKLRf4XtkbHFNAMdMxtpbJ0W0rfGRPEqJjAZ9X6aYVYS83NiKH7j0hvGB
-         2dYj0WRcKedxEnFzUVSP+5vzJSHCcYNkcqkPR1Ot2n9/Nke9+zfqvD28oYiqzJUjnnaF
-         TQQctmAofvq/bJVQqriYUMx02uS6lfzTXfAahOz239Zgm0ZpqOT3esUGwOf4O9kV0z9N
-         ej4F/PFLzsSxQyxE7BiesVrCmfF/1M057E5bNJYlk7spFRYS+Tor0/r28rTre1uKF47z
-         VmQw==
-X-Forwarded-Encrypted: i=1; AL+hErHTLEpJuOhBY7dlDKKYPLuAsf/7MtPTHNysCSt98PXo5IUzZ7vpIfBt9kcR2b/dEEn62yf+FsAv+t4wcQ==@lists.linux.dev
-X-Gm-Message-State: AB4q+uEaashFtsBIY6hAGdwiwP5AzezzA8NhhQ3xXPWj9P5NH+6NF5Hv
-	eLpBl8BGjk5fNfQlXHqo9TkEtNZLzo5aU5G0RQp9boMWO/JgkK4GK7LN0f9e1dckcdu7qpHQxeI
-	qTQIi8+i7goYAaEQJSaC9L5gfkMw8y0s=
-X-Gm-Gg: AZFdTZd95xe/Tc4C3KiKLXxkNbOxrK/yhRbn9dYWIYJj8jCYVxAprhkCE59RgNrhPE8
-	vHJzBZou3JHuv6z+KVlix3CvDRCrim4hqjharHkdMD/9640Um996Y58jNZfsd8VVBKe+dqeK8ew
-	ONwuXh0dDbQRALqwLv4LCjF/MKJzSQFWv8uIvtXUeT9xOf3jLYXJQ7gV8AuB9Ka3aavvclTA/dV
-	09BhIPDHOnxDNfoi4hxJF5iByNc7XlmIQWjBZoTpKkhTHQe6QbMebNlFsr43kh3QKlmIcu/6hU1
-	KA2REXkqfLzyMPXNhqNVaNBbO0IV+qDw/5FdFr6uL2yRHsvuQ9sVnc9EiHo3+4CRLSya7Cg7Fhh
-	+C039DxDNlVt+8aR3oQSXbM4LX93ixE1WLtuqf7EcNUnWuvNN8cImccyutS1yQtlL78ldKw==
-X-Received: by 2002:a05:6402:e8b:b0:6bd:37e2:d068 with SMTP id
- 4fb4d7f45d1cf-6be65de827fmr136258a12.8.1796758935010; Tue, 08 Dec 2026
- 11:42:15 -0800 (PST)
+	dkim=pass (1024-bit key) header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b=X9C2Zva/
+Received: from usa-sjc-imap-foss1.foss.arm.com (unknown [10.121.207.14])
+	by usa-sjc-mx-foss1.foss.arm.com (Postfix) with ESMTP id 338EB1476;
+	Tue,  8 Dec 2026 11:46:33 -0800 (PST)
+Received: from [10.57.91.164] (unknown [10.57.91.164])
+	by usa-sjc-imap-foss1.foss.arm.com (Postfix) with ESMTPSA id 5EC0A3F632;
+	Tue,  8 Dec 2026 11:46:34 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=simple/simple; d=arm.com; s=foss;
+	t=1796759195; bh=2xgPllevxds09BxF1zjJhDbBMpMvwnjX/VvAJetbjRk=;
+	h=Date:Subject:To:Cc:References:From:In-Reply-To:From;
+	b=X9C2Zva/y+fflloGOhTsMAbu0MApd/jjO4KrUEUYNWSM0r5GO9InxmB0ahgc5ttVZ
+	 PlsqS6DfypawnmJlwD4AQCMDvxVlCmmYvzmr8pnjxf2nhY+2uE6hB94ZLdAZ4ta7Yq
+	 7m77QqCKdLM76FfvLcvp/wVqcWMheHVmIKv/7Clc=
+Message-ID: <84d6edb4-b85c-405d-b22c-693d4ea5451a@arm.com>
+Date: Tue, 8 Dec 2026 19:46:31 +0000
 X-Mailing-List: regressions@lists.linux.dev
 List-Id: <regressions.lists.linux.dev>
 List-Post: <mailto:regressions@lists.linux.dev>
@@ -104,110 +53,190 @@ List-Unsubscribe: <mailto:regressions+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:regressions+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-References: <aYNHeqYYa9ixrksM@smile.fi.intel.com> <e7a0d992-ed5c-4435-b567-e0b873360a48@app.fastmail.com>
- <72c71247-8b54-4820-b25d-34f659e7f957@app.fastmail.com> <20260204153402.GR2275908@black.igk.intel.com>
- <0d13a547-5f4c-4d5b-83e2-3530469d36c1@app.fastmail.com> <20260205103129.GT2275908@black.igk.intel.com>
- <1654dd48-c86b-4756-82cf-d1fec5732d60@app.fastmail.com> <179648820320.14288.1822100622136732138@gmail.com>
- <axZ9L7RaWLgN6yt8@ashevche-desk.local> <179675379010.7778.4448134525128150564@gmail.com>
- <axhU0upicWj833pC@ashevche-desk.local>
-In-Reply-To: <axhU0upicWj833pC@ashevche-desk.local>
-From: Javier MV <javiermv@gmail.com>
-Date: Tue, 8 Dec 2026 16:41:38 -0300
-X-Gm-Features: Aa3M54pvfyVowm7g93H4h500mf_BlQIBUskvhG93WM6W18_Fzbip12QNXl2FV0o
-Message-ID: <CAG6q6aXQvkFjXvVHjy6ZfNCBjqOWKzB6hOx8WD31AoBcqm5S5g@mail.gmail.com>
-Subject: Re: [REGRESSION][BISECTED] Lenovo IdeaPad touchpad does not work when
- idma64 is present in initramfs
-To: Andy Shevchenko <andriy.shevchenko@linux.intel.com>
-Cc: correctmost <cmlists@sent.com>, Mika Westerberg <mika.westerberg@linux.intel.com>, 
-	dmaengine@vger.kernel.org, regressions@lists.linux.dev, vkoul@kernel.org, 
-	linux-i2c@vger.kernel.org, linux-gpio@vger.kernel.org
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
+User-Agent: Mozilla Thunderbird
+Subject: Re: iommu/vt-d: data corruption, AHCI gets IOVAs inside its RMRR (HP
+ Gen8)
+To: Pe3k <pe3cek@gmail.com>, Baolu Lu <baolu.lu@linux.intel.com>
+Cc: iommu@lists.linux.dev, David Woodhouse <dwmw2@infradead.org>,
+ Joerg Roedel <joro@8bytes.org>, Will Deacon <will@kernel.org>,
+ Damien Le Moal <dlemoal@kernel.org>, Niklas Cassel <cassel@kernel.org>,
+ regressions@lists.linux.dev, Jerry Snitselaar <jsnitsel@redhat.com>
+References: <CAGvcwsDdKSZe0reeuT0eQabaSbM6+KAfwFimxiqhvKrjD2nQeg@mail.gmail.com>
+ <3304e166-c2e6-4bda-bc75-46ca73f836e1@linux.intel.com>
+ <CAGvcwsDMECLevqiy5iY2LOpPAoFknYVp+bJ+HDX8YemdzeUJCA@mail.gmail.com>
+ <CAGvcwsBkQbYmHpMGHT3oRYKZDs+5VBJRFK9YJOGDJxh9WCtmZw@mail.gmail.com>
+From: Robin Murphy <robin.murphy@arm.com>
+Content-Language: en-GB
+In-Reply-To: <CAGvcwsBkQbYmHpMGHT3oRYKZDs+5VBJRFK9YJOGDJxh9WCtmZw@mail.gmail.com>
+Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Transfer-Encoding: 8bit
 
-No problem
---
-Javier MV
+On 2026-12-08 5:20 pm, Pe3k wrote:
+> Hi Baolu, Robin,
+> 
+> A gentle ping on this one. The one-line change in iommu_dma_init_domain()
+> (Jerry's 2024 patch, Cc'd now) fixed the silent data corruption on my
+> Gen8, as reported on 27 Nov; I have not seen a patch posted since.
+> 
+> Is there a direction you would accept? If Robin's late-joiner concern is
+> the blocker, would it be enough to reserve the regions only while the
+> domain has no mappings yet, and to warn (or refuse the attach) when a
+> device with reserved regions joins a domain that is already in use?
 
+Yeah, the trouble is that "already in use" turns out to be quite hard to 
+reliably determine at the domain level without some kind of flag or 
+refcount that then keeps undesirably serialising users long after it's 
+stopped being meaningful.
 
-On Tue, Dec 8, 2026 at 4:04=E2=80=AFPM Andy Shevchenko
-<andriy.shevchenko@linux.intel.com> wrote:
->
-> On Tue, Dec 08, 2026 at 03:16:30PM -0300, Javier MV wrote:
-> > On Mon, Dec 07, 2026 at 11:32:31AM +0200, Andy Shevchenko wrote:
-> > > On Sat, Dec 05, 2026 at 01:30:03PM -0300, Javier MV wrote:
-> > > > Two things I couldn't verify, in case someone knows or can find out=
-:
-> > > > whether the ITSS inverts IRQ 27, which would make the idle line rea=
-d
-> > > > as asserted, and whether the firmware routes pad 82 to the IO-APIC =
-on
-> > > > purpose.
-> > >
-> > > You can add apic=3Ddebug to the kernel command line and check the fla=
-gs.
-> >
-> > Thanks, I did:
-> >
-> >   IOAPIC[0]: Preconfigured routing entry (2-27 -> IRQ 27 Level:1 Active=
-Low:1)
-> >
-> > The IO-APIC treats a low line 27 as asserted. With RXINV =3D 0 on pad 8=
-2
-> > and the touchpad's line idle high, the line can only read as asserted
-> > if the ITSS inverts it, so that step is consistent, even though I still
-> > can't read the ITSS bit itself.
-> >
-> > > A missed one:
-> > >
-> > >  - Push OEM to fix the BIOS (unrealistic, I think)
-> >
-> > I gave it a try anyway. So far I know of three Lenovo product lines
-> > with this storm on IRQ 27, each with its own BIOS:
-> >
-> >   - ThinkBook 14 G4 IAP (21DH), BIOS JFCN51WW, Alder Lake-P, FocalTech
-> >   - IdeaPad Slim 5 16IRU9 (83FW), BIOS PFCN14WW, Raptor Lake, ELAN
-> >     (correctmost's)
-> >   - XiaoXin 14 IAH8 (83BF), BIOS LACN42WW, Alder Lake-P, ELAN
-> >     (runzi.wang's report in this thread, 2026-06-27)
-> >
-> > The changelogs of the later releases (up to JFCN51WW, PFCN19WW and
-> > LACN44WW) don't mention the touchpad, I2C or GPIO. I asked Lenovo on
-> > their forum to clear GPIROUTIOXAPIC on the touchpad's interrupt pad,
-> > and asked affected users to post their model and BIOS version there:
-> >
-> > https://forums.lenovo.com/t5/Other-Linux-Discussions/I2C-touchpad-fails=
--on-Linux-irq-27-nobody-cared/m-p/10056794
-> >
-> > runzi.wang reported that acpi_osi=3DLinux fixes it on the XiaoXin. On
-> > the ThinkBook it changes nothing: pad 82 still reads 0x80100102 at boot
-> > and IRQ 27 is still disabled.
-> >
-> > > >   - The same, limited by DMI to affected models, if a general chang=
-e is
-> > > >     too risky.
-> > >
-> > > Maybe. But it's already quite a long list of the machines and in some
-> > > cases the IOxAPIC RTE is not #27.
-> >
-> > If Lenovo doesn't act, would a DMI quirk be acceptable as a stopgap? If
-> > so, where would you want it, and what data per machine should I collect
-> > from the people who report?
-> >
-> > One caveat on any fix in pinctrl-intel at probe time: on Arch-based
-> > distributions pinctrl_tigerlake is a module loaded from disk. In my
-> > failing boot it probed at 2.917 s and IRQ 27 was disabled at 2.980 s,
-> > so the routing would be cleared only ~60 ms before the line is
-> > disabled. It would only beat the storm reliably with the pinctrl driver
-> > in the initramfs or built in.
->
-> Hmm... This doesn't sound like a nice solution, but it might be the last =
-resort.
-> Nevertheless, I have one idea to test. Would you able to build a custom k=
-ernel
-> with some patches I cook and give a try in different scenarios?
->
+As I think I've said at least once before on one of these threads, the 
+real problem is that iommu_dma_init_domain() is still a relic of when 
+iommu-dma was a helper library for arch code... There's an awkward mix 
+of per-domain and per-client-device stuff in there that wants to be 
+carefully untangled (e.g. I think iommu_dma_init_options() might really 
+be domain scope even though it's looking up in a device?) so that it can 
+now be tied in to the appropriate points of the current 
+iommu_setup_default_domain() flow. At that point we should finally be in 
+a position to know whether we are in the deferred setup path via 
+bus_set_iommu(), or the hotplug/notifier path, although looking at the 
+latter, I thought we warned when hotplugging a device with RESV_DIRECT 
+into an existing domain where they may conflict, but apparently not :/
+
+Thanks,
+Robin.
+
+> 
+> The spare machine is still set up, so I can test any patch within a day
+> or two.
+> 
+> Thanks,
+> Peter
+> 
+> On Fri, Nov 27, 2026 at 11:13 AM Pe3k <pe3cek@gmail.com> wrote:
+>>
+>> added regressions@lists.linux.dev
+>> removed linux-ide@vger.kernel.org
+>>
+>> Hi Baolu,
+>>
+>> Thanks, that is the same bug, and Renato's analysis matches what I see.
+>> In case you missed it in the other branch of this thread: I bisected it
+>> to c588072bba6b ("iommu/vt-d: Convert intel iommu driver to the iommu
+>> ops"). Its parent c062db039f40 is clean, and so is 5.10. Before that
+>> commit, VT-d reserved the RMRRs in the IOVA space itself.
+>>
+>> I tested the one-line change on the spare Gen8: v7.4-rc4 plus
+>>
+>> - return 0;
+>> + return iova_reserve_iommu_regions(dev, domain);
+>>
+>> in the already-initialised branch of iommu_dma_init_domain(). Same
+>> setup as before: intel_iommu=on, translated default domain (group 10 is
+>> DMA-FQ with 00:1f.0 and 00:1f.2), 6 parallel copies of a 10 GiB file,
+>> and an iommu:map trace filtered to 0xf1f7e000-0xf1f94fff.
+>>
+>>    v7.4-rc4 + patch, two boots: clean both times. 0 of 6 copies bad,
+>>        no DMAR errors, no failed ATA commands, no WARN, and the trace
+>>        shows no mapping inside the RMRR.
+>>    v7.4-rc4 unpatched, same machine and load: 1 of 6 copies bad (8 MiB
+>>        of zeros), 64 failed commands with "Emask 0x40 (internal error)"
+>>        (40 READ, 24 WRITE FPDMA QUEUED), and the trace shows
+>>        iova=0xf1f7e000 size=0 from iommu_dma_map_sg <= ata_qc_issue.
+>>
+>> So the change fixes this machine. I know Robin's concern from the 2024
+>> thread (Jerry Snitselaar's patch, same change), that a device may join
+>> after the domain is already in use, when reserve_iova() is no longer
+>> safe. This test does not cover that case. On this machine both
+>> functions are added to the group in bus_iommu_probe(), before any of
+>> them has DMA ops or a driver.
+>>
+>> I can test further patches on this machine.
+>>
+>> Thanks,
+>> Peter
+>>
+>> On Fri, Nov 27, 2026 at 6:38 AM Baolu Lu <baolu.lu@linux.intel.com> wrote:
+>>>
+>>> On 11/25/26 02:08, Pe3k wrote:
+>>>> Hi,
+>>>>
+>>>> On the HP ProLiant MicroServer Gen8 (Xeon E3-1265L V2, C204, BIOS J06
+>>>> 04/04/2019) the AHCI controller is handed IOVAs inside an RMRR that the
+>>>> firmware declares for it. With the default translated DMA domain this
+>>>> corrupts disk data on every boot under write load. iommu=pt avoids it.
+>>>> Seen on two machines of this model, on 6.12.118, 7.3.4 and 7.4-rc4.
+>>>>
+>>>> Topology
+>>>> --------
+>>>> 00:1f.0 ISA bridge [8086:1c54] and 00:1f.2 AHCI [8086:1c02] share IOMMU
+>>>> group 10 (DMA-FQ), probed in that order. The group's reserved_regions
+>>>> include "0xf1f7e000 0xf1f94fff direct". The DMAR RMRRs covering that
+>>>> range list 00:1f.2 in their device scope, but not 00:1f.0.
+>>>>
+>>>> 6.12.118 (default cmdline)
+>>>> --------------------------
+>>>> Once per boot, ~20 min into sustained writes, 23 errors (21 + 2):
+>>>>
+>>>>     DMAR: ERROR: DMA PTE for vPFN 0xf1f80 already set (to f1f80003 not 167119001)
+>>>>
+>>>> from AHCI writeback (ata_qc_issue -> iommu_dma_map_sg). Each one is a
+>>>> 4 KiB page that reaches the disk with wrong content: mostly zeros, some
+>>>> with firmware data from the RMRR. No I/O error is reported.
+>>>>
+>>>> 7.3.4 and 7.4-rc4 (default cmdline)
+>>>> -----------------------------------
+>>>> No DMAR errors. Instead 64-84 writes per boot fail before reaching the
+>>>> device:
+>>>>
+>>>>     ata2.00: failed command: WRITE FPDMA QUEUED
+>>>>     ... res 40/00:00:00:00:00/00:00:00:00:00/00 Emask 0x40 (internal error)
+>>>>
+>>>> followed by I/O errors and 4-8 MiB of zeros in written files. In one
+>>>> 7.3.4 run the machine also took an NMI (iLO: "Unrecoverable System
+>>>> Error (NMI)"). An iommu:map trace filtered to the RMRR shows the cause:
+>>>>
+>>>>     map: IOMMU: iova=0x00000000f1f7e000 - 0x00000000f1f7e000
+>>>> paddr=0x00000001c94d6000 size=0
+>>>>      => iommu_map_nosync <= iommu_map_sg <= iommu_dma_map_sg
+>>>>      <= dma_map_sg_attrs <= ata_qc_issue
+>>>>
+>>>> With iommu=pt both 6.12 and 7.3.4 run clean.
+>>>>
+>>>> Suspected cause (not verified in the source)
+>>>> --------------------------------------------
+>>>> The domain's IOVA reservations seem to come from the device that
+>>>> initialises it (00:1f.0, no RMRR). When 00:1f.2 joins the domain, its
+>>>> RMRRs are identity-mapped but never reserved in the IOVA allocator.
+>>>>
+>>>> Reproducer
+>>>> ----------
+>>>> Fresh boot, ext4 on an AHCI disk, 6 parallel cp of a 10 GiB random
+>>>> file, sync, drop_caches, compare hashes. Fails within ~25 minutes.
+>>>>
+>>>> I can test patches on a spare machine of this model. Full logs, the
+>>>> DMAR table and traces are available on request.
+>>>>
+>>>> I used Claude Code to run the tests, analyse the
+>>>> logs and draft this report. The results and logs are from my own
+>>>> machines, and I have reviewed the report.
+>>>
+>>> This seems to have been root-caused in this thread:
+>>>
+>>> https://lore.kernel.org/linux-iommu/02b201dd5ea3$02b88430$08298c90$@machelett.com/
+>>>
+>>> A fix patch has also been posted:
+>>>
+>>> https://lkml.iu.edu/2411.1/00575.html
+>>>
+>>> Perhaps you could give that patch a try?
+>>>
+>>> Thanks,
+>>> baolu
+>>
+>>
+>>
+>> --
+> 
+> 
+> 
 > --
-> With Best Regards,
-> Andy Shevchenko
->
->
+
