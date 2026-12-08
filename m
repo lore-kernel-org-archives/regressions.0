@@ -1,68 +1,72 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=91.218.175.35
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=185.67.36.65
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796729447;
-	b=jwR8eqHCCI6c/jSwr9d5TZxfJEaHJmlhPFq56VjFgTUXZtteBQXIsFcYRzHkQkWwuW0H
-	 H4/7P54wjYxplEFPKzmZtZ2rum7bkkLbwayW8o6hK4Lo/I7AEO5NLWdNErvc+WoE2DkkX
-	 yp1XNz8mMprjN6eR8c6MofPg7+ARNV5JDX8w5qBPKgk3yALsLpwDq4TqBcldNL4loIGuD
-	 lElj9v1gHAteHnJq6FGCEJWpiGlbmgtwvzks2kJwD8czXP62s3fwSVjUCc4Kt9t4eDjbr
-	 7v1+RMiuxAk5kkCGBHK1HNJ4MMk7XFKrZIx1iAGeFsDu5wLgxhzwoCfvfIa60lNLc6A==
+	t=1796729838;
+	b=5RKb8RgRDCDBE0IbkFYBZ91CP94yPtO/Uqm793LzkIdlR5o57gxy5HoCyZc0llX1Btlg
+	 J1Mno+QIu2nWrUvTkWEJQQZbYHFrhN3vakaUhjj7WSseFzwGwI3tv8VLV/V43rYS8dtgX
+	 4sGCRSzt7sVSUk7kM04MJ6pqj+wMd9tdIAOGK1I3V13ScsOBOnQ9yBr+fkUil4Q/nQIQO
+	 Hvmw3loz2DgQoHdnCdRurQ4OYluUNTVxL7YYkgYsyCWW+aWopNDDe2eaUZTzIv0hqreM4
+	 N80CTh0IZucjXts294bcRvPZiNbTAhaLMlATW8ZlkG5BJrsfsbLxXy4bXMDm+ou/c0w==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796729447;
-	h=DMARC-Filter:X-Envelope-To:DKIM-Signature:X-Envelope-To:Received:
-	 X-Mizu-Trace-ID:X-Migadu-Flow:Date:From:To:Cc:Subject:Message-ID:
-	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=j4X8c9dL6oLT8zvKk5q/tJ5d4vAjSZl82lkAZtEJRqA=;
-	b=4Mzv0DLKGor+/pqf5ZZMGMvyXN1j1OblhmtmzIu1i5YpK0WXz0L1OpJBJwespQo7PJgt
-	 ITjpIDwOx1h94YUzOWJ9ipw2Ydaq+eBaRPZ+C0+AixsrMZ7Pymdv8p38Jd7ryhiLP0Ct3
-	 C7GIlNvqbJ+8M8ewzOKKRyr2vcLlGkjuFJYQVHCL7nCnzR9nehmqKBw5lNKd1Tgl5FfQ2
-	 kHb/Buzjm40bng3+HNkUJi+CiNqV8vFrbH6C0qgkBt29uhp0w6jI1/rVrx3tp+yq7PmXe
-	 +yZ1uUPWEj64WQGLITu6vddzwNZY600frVXMdadyfhuHrMVlfvw1G9Q/G7nrp5ywUyw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796729838;
+	h=DMARC-Filter:Received:DKIM-Signature:Received:Date:From:To:CC:
+	 Subject:Message-ID:MIME-Version:Content-Type:
+	 Content-Transfer-Encoding;
+	bh=UC8CG1miWfmGJULlh0ksWjLFF8KVTb+7v60MtOKjgek=;
+	b=Di7Bd/9zpik+bbKd/4zhTl+ylNtBRjBBoYZ2NBx6vQ2ctjMMFRT37gQ1pHAE5fgE/dLT
+	 Eelutywu5b5AQCMqenB1bOiMPAvJbFmVwLCuVbI9MaxbrdrGWqFD6Q+8Zt8wKErBsXDHy
+	 HjoHvEk5EjYHlz0xJ6EuPIIJaD88n5K42ZMAplp/U1QcupBODg7l/e27RLqtlx+W3a543
+	 97vZGR2BA7kJqRyyWIX4OT9wATM8TcCRthzafWFHYThr8ElTeFvXtNdKrf59k80cL6d/p
+	 hQ+TllpPs9TrA/C6aAgR4r9ZNdCVS32JGuWSexO8eZaKiuOfF2zmbl7VzFgm7TOSeeQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linux.dev;
-	spf=pass smtp.mailfrom=linux.dev;
-	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b="E/cIWoxp";
-	arc=none smtp.remote-ip=91.218.175.35
-Received: from mta0.migadu.com (out-35.mta0.migadu.com [91.218.175.35])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	dmarc=pass header.from=posteo.de;
+	spf=pass smtp.mailfrom=posteo.de;
+	dkim=pass header.d=posteo.de header.i=@posteo.de header.a=rsa-sha256 header.s=1984.8680eb header.b=mor832rX;
+	arc=none smtp.remote-ip=185.67.36.65
+Received: from mout01.posteo.de (mout01.posteo.de [185.67.36.65])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 69A27606A32D
-	for <regressions@lists.linux.dev>; Tue,  8 Dec 2026 11:30:46 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 69A27606A32D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.dev
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.dev
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B051F606A31D
+	for <regressions@lists.linux.dev>; Tue,  8 Dec 2026 11:37:16 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B051F606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=posteo.de
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=posteo.de
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=E/cIWoxp
-X-Envelope-To: regressions@lists.linux.dev
-DKIM-Signature: a=rsa-sha256; bh=r3xxdqwnxL5DWsRf48Z9GnWdJQ5to9shjp7y9WBI2EA=;
- c=simple/simple; d=linux.dev;
- h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
- t=1796729444; v=1; x=1797334244;
- b=E/cIWoxpMxkMu+42ITJ1bn6XucXkfcHuBaoBxJhCrEg1CEfsT/a3t1NhT1SHt5GyfLFclkhl
- BaGKRvjc5gRE6rHF94XqkH9Jc/tMjTtkD9NMLjt30M/fHSo3QNhbMy9Ij5PrtckZ6svjDisMcZ2
- /9j9eWftPtVq2dcs6mbszo0Q=
-X-Envelope-To: regressions@lists.linux.dev
-Received: by smtp.migadu.com with ESMTPS id 966b886b585b5fbb;
-	Tue, 08 Dec 2026 11:30:42 +0000
-X-Mizu-Trace-ID: 966b886b585b5fbb
-X-Migadu-Flow: FLOW_OUT
-Date: Tue, 8 Dec 2026 11:30:29 +0000
-From: Hao Li <hao.li@linux.dev>
-To: "Garg, Shivank" <shivankg@amd.com>
-Cc: "cl@gentwo.org" <cl@gentwo.org>, 
-	"edumazet@kernel.org" <edumazet@kernel.org>, "pfalcato@suse.de" <pfalcato@suse.de>, 
-	"akpm@linux-foundation.org" <akpm@linux-foundation.org>, "linux-mm@kvack.org" <linux-mm@kvack.org>, 
-	"surenb@google.com" <surenb@google.com>, "harry@kernel.org" <harry@kernel.org>, 
-	"ming.lei@redhat.com" <ming.lei@redhat.com>, "linux-kernel@vger.kernel.org" <linux-kernel@vger.kernel.org>, 
-	"vbabka@kernel.org" <vbabka@kernel.org>, "regressions@lists.linux.dev" <regressions@lists.linux.dev>, 
-	"Rao, Bharata Bhasker" <bharata@amd.com>, "roman.gushchin@linux.dev" <roman.gushchin@linux.dev>, 
-	"Salunke, Hrushikesh" <Hrushikesh.Salunke@amd.com>, "rientjes@google.com" <rientjes@google.com>
-Subject: Re: [REGRESSION] slab: Redis loopback throughput drops 40% after the
- sheaves merge, list_lock contention
-Message-ID: <axedPCTwTkIIN72L@fedora>
-References: <7c4f1dab201fbefbd318058cd9c7640b76af4d5b.camel@amd.com>
- <axKEh2zzu2ijU7RU@fedora>
- <0f8ed7b18f5c807816a8a34e811e6c5693863179.camel@amd.com>
+	dkim=pass (2048-bit key) header.d=posteo.de header.i=@posteo.de header.a=rsa-sha256 header.s=1984.8680eb header.b=mor832rX
+Received: from submission (posteo.de [185.67.36.169]) 
+	by mout01.posteo.de (Postfix) with ESMTPS id 19146240027
+	for <regressions@lists.linux.dev>; Tue,  8 Dec 2026 12:37:09 +0100 (CET)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=posteo.de;
+	s=1984.8680eb; t=1796729829;
+	bh=UC8CG1miWfmGJULlh0ksWjLFF8KVTb+7v60MtOKjgek=;
+	h=Date:From:To:CC:Subject:Message-ID:MIME-Version:Content-Type:
+	 Content-Transfer-Encoding:From;
+	b=mor832rXVjXcnXp4s9rpy6a5VaadMdGsrRSVpaPORoKpO7QTeEQ/a2lLELiHJ3uUN
+	 puyV7OX3v/4LKsgBtnI7cmsn2a8rza6fZ2g1MKqmpaU4QhCaXgrM1hEf9fnNi6Nfjg
+	 3wYnTwW5L6jGXonQmPAZsqtifc0groE7zAIrfh4EXinoiJI4je4t6TtCjxGuvx32hG
+	 Yp22oKwoFXIMvAPNKjEhCuGRfAn0nQvlTK7MsNDWByBVNtzNktkyZrreNKlCJBbf25
+	 zeWHxcUMssjRHQfHyngcH8RWvHIMKNecl/Ls9cgD6gQqBGz64CHhSTGgSrcXekVU7M
+	 FaAuvHhkqxnUQ==
+Received: from customer (localhost [127.0.0.1])
+	by submission (posteo.de) with ESMTPSA id 4jkH4f4yJmz6twP;
+	Tue,  8 Dec 2026 12:37:06 +0100 (CET)
+Date: Tue, 08 Dec 2026 11:37:08 +0000
+From: Tobias Laas <tobias.laas@posteo.de>
+To: linux-block@vger.kernel.org, linux-ide@vger.kernel.org, iommu@lists.linux.dev,
+ linux-kernel@vger.kernel.org
+CC: Johnathan Chan <johnathanc@novasilicon.dev>,
+ =?UTF-8?Q?=C5=A0imon_Posp=C3=ADchal?= <70sp@protonmail.com>,
+ Laurence Oberman <loberman@redhat.com>,
+ Thorsten Leemhuis <regressions@leemhuis.info>, Baolu Lu <baolu.lu@linux.dev>,
+ Bart Van Assche <bvanassche@acm.org>, Lu Baolu <baolu.lu@linux.intel.com>,
+ Jason Gunthorpe <jgg@ziepe.ca>, Joerg Roedel <joro@8bytes.org>,
+ Damien Le Moal <dlemoal@kernel.org>, Jens Axboe <axboe@kernel.dk>,
+ David Woodhouse <dwmw2@infradead.org>, Will Deacon <will@kernel.org>,
+ Niklas Cassel <cassel@kernel.org>, Aigeus <info@aigeus.net>,
+ regressions@lists.linux.dev
+Subject: =?US-ASCII?Q?=5BPATHCH=5D_iommu/vt-d=3A_Disable_superpages_on_?=
+ =?US-ASCII?Q?Haswell_when_integrated_graphics_is_enabled?=
+Message-ID: <5AF52F95-D2CC-4D90-85FD-5EAA3096ADEA@posteo.de>
 X-Mailing-List: regressions@lists.linux.dev
 List-Id: <regressions.lists.linux.dev>
 List-Post: <mailto:regressions@lists.linux.dev>
@@ -72,172 +76,235 @@ List-Unsubscribe: <mailto:regressions+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:regressions+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <0f8ed7b18f5c807816a8a34e811e6c5693863179.camel@amd.com>
+Content-Type: text/plain;
+ charset=utf-8
+Content-Transfer-Encoding: quoted-printable
 
-On Sun, Dec 06, 2026 at 10:28:41AM +0000, Garg, Shivank wrote:
-> On Fri, 2026-12-04 at 09:37 +0000, Hao Li wrote:
-> > On Fri, Dec 04, 2026 at 08:18:18AM +0000, Garg, Shivank wrote:
-> > > Hi,
-> > > 
-> > > On a 2-socket AMD EPYC Zen 6 system, a Redis/memtier benchmark over
-> > > loopback TCP loses about 40% of its throughput with the slab-for-7.0
-> > > merge (148f95f75c51) and has not recovered as of v7.4-rc4.
-> > 
-> > Hello, Shivank,
-> > 
-> > Thanks for sharing this performance report.
-> 
-> Hi Hao,
-> 
-> Thanks for looking into this.
-> 
-> > 
-> > > 
-> > > Hao Li's slab parking RFC [1] recovers most of the throughput, but the
-> > > refill side still contends on that lock. Pedro asked in that thread why
-> > > the slow paths are hit so hard [2]; this workload may be a useful data
-> > > point.
-> > 
-> > This is interesting!
-> > 
-> > > 
-> > > Kernels:
-> > >   K1: 41f1a08645ab (just before the slab-for-7.0 merge)
-> > 
-> > I took a look at this commit and noticed it already has both percpu slabs and
-> > sheaves (i.e., an additional percpu cache layer on top of the sheaves layer).
-> > So in theory, this commit should have the best performance.
-> > 
-> > >   K2: 148f95f75c51 (Merge tag 'slab-for-7.0')
-> > 
-> > After this commit, the percpu layer is completely removed, so in theory, some
-> > performance drop is expected here. Because of that, the data from K1 may
-> > not be the best reference for comparison. Just to be on the safe side, would
-> > you mind testing commit 9d4e6ab865c4 (e.g. naming it K0) as well, which
-> > represents the state before the sheaves mechanism was introduced? Thanks!
-> 
-> Pre-sheaves scores are similar to K1.
-> 
->                                score         imbalance
->   K0 9d4e6ab865c4 +tcpfix      35.1M         4.8%
-> 
-> and tried some other kernel as well:
->   v6.17           34.94M
->   v6.18           35.02M
->   v6.19           35.58M
->   41f1a08645ab    35.36M
->   148f95f75c51    20.74M
->   v7.0            20.17M
-> 
-> tcpfix = 026dfef287c0 ("tcp: give up on stronger sk_rcvbuf checks") to
-> avoid client hang in warm-up
+Intel Haswell client processors have two DMAR units, one for the
+integrated graphics (dmar0) and one for all other devices (dmar1)=2E While
+the latter supports superpages, they must be disabled when the integrated
+graphics is enabled to avoid DMAR faults=2E According to section 3=2E1 of
+volume 1 of the Intel Haswell client datasheets (328897-010, 328901-006
+and 329001-007), the BIOS is required to disable superpages in this case,
+but unfortunately some implementations don't=2E
 
-Hi, Shivank,
+This can result in DMAR faults like:
+DMAR: DRHD: handling fault status reg 3
+DMAR: [DMA: Write NO_PASID] Request device [0000:00:1f=2E2] fault addr
+0xff400000 [fault reason 0x0c] non-zero reserved fields in PTE
 
-First of all, thank you for running these tests! I just realized I made a
-mistake earlier. *facepalm*
+Before v6=2E13-rc1, the superpage level used was the smallest common
+denominator across all DMAR units=2E Since the Haswell graphics DMAR unit
+reports SLLPS =3D 0, superpages were not used when the integrated graphics
+was enabled=2E In this case, the BIOS only exposes one DMAR unit=2E
 
-I just checked the git log and noticed that on the K1 kernel, although
-sheaves had been merged, they were only enabled for maple tree and vma.
-That means the skb related caches were still going through the percpu slab
-layer, so sheaves were effectively nonexistent for those caches.
+Commit c376a3456d8b ("iommu/vt-d: Remove domain_update_iommu_cap()")
+changed this by determining the supported superpage level independently
+for each DMAR unit=2E So the non-graphics DMAR unit can now use superpage
+mappings even though the graphics DMAR unit does not support them,
+resulting in the faults described above=2E
 
-So it looks like there isn't really a fundamental difference between K0 and K1
-here, which would explain why their performance is so close.
+Various non-graphics devices can trigger these when intel_iommu=3Don,
+including an NVIDIA GeForce GTX 970 passed through to a QEMU/KVM guest,
+an AMD Radeon RX 5500 XT, and the Intel AHCI controller (device 1f=2E2)=2E
 
-> 
-> > >   K3: v7.4-rc4
-> > >   K4: v7.4-rc4 + slab parking RFC 2/2 [1]
-> > > 
-> > > The cache-aware scheduler (CONFIG_SCHED_CACHE, llc_balancing) was added
-> > > in v7.2 and changes the scores of K3 and K4, so both settings of
-> > > /sys/kernel/debug/sched/llc_balancing/enabled are shown. K1 and K2 do
-> > > not have it.
-> > 
-> > That's a very helpful point as well. In addition, I will take a closer look at
-> > the detailed performance metrics in the report, and if possible, I'll also try
-> > to reproduce the results locally. Thanks!
-> 
-> Thanks for this. Please let me know if you need any other data point or
-> want me try some patch.
+The issue becomes easier to trigger with commit 9b8b84879d4a ("block:
+Increase BLK_DEF_MAX_SECTORS_CAP") 6=2E17-rc1, which increased the default
+max_sectors limit from 2560 to 8192=2E Since a superpage mapping can be us=
+ed
+for I/O requests when max_sectors =E2=89=A5 4089, this change uncovers the=
+ problem
+on my system: the kernel fails to mount the rootfs (XFS) on a SATA SSD
+connected to the Intel AHCI controller due to DMAR faults=2E
 
-I also tried reproducing this issue on my own machine. Since my system does not
-have as many CPUs, I could only scale up to 96 servers and 96 clients at most :/
+The issue can also be reproduced with the following commands:
+echo 4096 > /sys/block/sda/queue/max_sectors_kb # Only needed before
+                                                # v6=2E17-rc1
+echo 64 > /proc/sys/vm/nr_hugepages
+fio --name=3Dsp --filename=3D/dev/sda --direct=3D1 --readonly \
+    --rw=3Dread --bs=3D2M --iomem=3Dmmaphuge --iodepth=3D8 --ioengine=3Dli=
+baio \
+	--runtime=3D30 --time_based
 
-With that setup, I saw roughly a 3% throughput difference between K1 and K2,
-and perf showed spinlock overhead at around 3% as well. Even though that number
-is relatively small, I suppose it is expected. With lock contention, reducing
-the number of contenders doesn't decrease it linearly, and instead it drops off
-sharply. So even though the performance gap on my machine is small, I'd say
-this still counts as reproducing the issue.
+Since passing intel_iommu=3Don,sp_off avoids the problem, disable superpag=
+es
+early during boot with a PCI fixup when a Haswell integrated graphics
+device is present (with IDs from include/drm/intel/pciids=2Eh )=2E
 
-Here are a few notes from my analysis:
+The issue appears to be limited to Haswell client processors: earlier
+Intel Core generations do not support superpages in their IOMMUs, while
+both DMAR units support superpages starting with Broadwell=2E
 
-1. As mentioned earlier in the thread, the regression comes from
-   commit e323b52cf00f. This commit actually removes the percpu
-   slab layer from the free path, while its preceding commit, 17c38c88294,
-   removed the percpu slab layer from the alloc path.
+Tested on a ASRock H97M Pro4 mainboard (BIOS P2=2E30) with an Intel Core
+i5-4590 CPU and a Samsung SSD 860 PRO 1TB (FW: RVM02B6Q)=2E
 
-   Since removing the percpu slab layer on the alloc path did not affect
-   performance, it looks like removing it on the free path is what heavily
-   impacts this particular workload.
+Fixes: c376a3456d8b ("iommu/vt-d: Remove domain_update_iommu_cap()")
+Closes: https://lore=2Ekernel=2Eorg/20260929151832=2E80069-1-johnathanc@no=
+vasilicon=2Edev
+Reported-by: Johnathan Chan <johnathanc@novasilicon=2Edev>
+Closes: https://lore=2Ekernel=2Eorg/56ce85d5-e0b9-407c-9a86-708111a8a509@l=
+inux=2Eintel=2Ecom
+Reported-by: =C5=A0imon Posp=C3=ADchal <70sp@protonmail=2Ecom>
+Reported-by: Aigeus <info@aigeus=2Enet>
+Closes: https://lore=2Ekernel=2Eorg/5ad27a97aafbc08a8702d5b90d09cd59@poste=
+o=2Ede
+Reported-by: Tobias Laas <tobias=2Elaas@posteo=2Ede>
+Suggested-by: Bart Van Assche <bvanassche@acm=2Eorg>
+Suggested-by: Laurence Oberman <loberman@redhat=2Ecom>
+Link: https://askubuntu=2Ecom/q/1565093
+Link: https://bugzilla=2Ekernel=2Eorg/show_bug=2Ecgi?id=3D220693
+Link: https://bugzilla=2Ekernel=2Eorg/show_bug=2Ecgi?id=3D221545
+Link: https://bugs=2Edebian=2Eorg/1112627
+Link: https://github=2Ecom/omacom/omarchy/issues/12550
+Assisted-by: LLM
+Signed-off-by: Tobias Laas <tobias=2Elaas@posteo=2Ede>
+Co-developed-by: Johnathan Chan <johnathanc@novasilicon=2Edev>
+Signed-off-by: Johnathan Chan <johnathanc@novasilicon=2Edev>
+Co-developed-by: =C5=A0imon Posp=C3=ADchal <70sp@protonmail=2Ecom>
+Signed-off-by: =C5=A0imon Posp=C3=ADchal <70sp@protonmail=2Ecom>
+Tested-by: Tobias Laas <tobias=2Elaas@posteo=2Ede>
+Cc: stable@vger=2Ekernel=2Eorg
 
-2. Let me paste a snippet of the data from the earlier email first:
+diff --git a/drivers/iommu/intel/iommu=2Ec b/drivers/iommu/intel/iommu=2Ec
+index 5a2e705a2f2e=2E=2E28ead5dfa009 100644
+--- a/drivers/iommu/intel/iommu=2Ec
++++ b/drivers/iommu/intel/iommu=2Ec
+@@ -4143,6 +4143,76 @@ DECLARE_PCI_FIXUP_HEADER(PCI_VENDOR_ID_INTEL, 0x2e3=
+0, quirk_iommu_rwbf);
+ DECLARE_PCI_FIXUP_HEADER(PCI_VENDOR_ID_INTEL, 0x2e40, quirk_iommu_rwbf);
+ DECLARE_PCI_FIXUP_HEADER(PCI_VENDOR_ID_INTEL, 0x2e90, quirk_iommu_rwbf);
 
->                                     K1           K2         K3        K4
-> native_queued_spin_lock_slowpath    0.26%        49.6%      51.0%     7.4%
->   __slab_free (from tcp_ack)        0.00%        19.6%      23.2%     0.0%
->   __refill_objects_node             0.00%        13.8%      21.8%     6.5%
->   __slab_free (from refill)         0.00%         9.4%       0.0%     0.0%
->   lock_sock                         0.21%         6.5%       6.0%     0.9%
-
-   The perf report in my local reproduction shows that tcp_ack acquires the
-   lock via kmem_cache_free() -> __slab_free(), while the other contending path
-   is sheaves refill.
-
-   Essentially, the sheaf refill on the allocation path and the slow free path
-   are contending for the same list lock. The free path likely falls back
-   to the slow path because of cross-numa-node freeing, since the clients and
-   servers are running on different numa nodes.
-
-3. In the percpu slab era, cross-numa-node frees were absorbed by the percpu
-   frozen slab, or by percpu partial list if a slab transitioned from full
-   to partial. As a result, freeing almost never needed to acquire the node
-   list lock.
-
-   With the current sheaves implementation, cross-node frees go directly into
-   the slabs on the node list, which requires taking the list lock whenever a
-   full to partial transition occurs.
-
-4. Looking at alloc_fastpath=501674273, free_fastpath=298845067,
-   free_slowpath=203233941, and sheaf_refill=202831496 together: suppose we
-   allocate 5 objects. When those objects are freed, 3 of them take
-   free_fastpath back into sheaves, while the remaining 2 take free_slowpath
-   into the node list due to cross-node freeing, acquiring the lock when a full
-   to partial transition happens.
-
-   On the next allocation cycle, sheaves can only supply 3 objects, so
-   sheaf_refill has to pull the other 2 from the slab node list, and has to
-   take the list lock during refilling.
-
-5. The reason the parking patch helps seems to be that it reduces list lock
-   contention through lockless operations, rather than reducing the amount of
-   cross-node frees. That would explain why from K2/K3 to K4, when throughput
-   increases by 1.5x~1.6x, free_slowpath also increases by 1.5x~1.6x, scaling
-   proportionally.
-
-I ran a quick experiment on my setup. When the clients and servers were placed
-on different numa nodes, free_slowpath and free_fastpath were close to a 1:1
-ratio. Once I pinned them to the same numa node, free_slowpath dropped to
-nearly zero.
-
-If this analysis holds up, my guess is that with NPS set to 1 (giving node 0
-all 512 cpus) and all 128 servers and 128 clients placed on node 0, a large
-portion of the performance should recover. Would you mind helping verify this
-when you have a chance? Thanks!
-
--- 
-Thanks,
-Hao
++static void quirk_iommu_no_superpage(struct pci_dev *dev)
++{
++	if (risky_device(dev))
++		return;
++	pci_info(dev, "Disabling IOMMU superpages\n");
++	intel_iommu_superpage =3D 0;
++}
++
++/* Haswell requires superpages to be disabled when integrated graphics is=
+ enabled */
++DECLARE_PCI_FIXUP_HEADER(PCI_VENDOR_ID_INTEL, 0x0A02, quirk_iommu_no_supe=
+rpage); /* ULT GT1 desktop */
++DECLARE_PCI_FIXUP_HEADER(PCI_VENDOR_ID_INTEL, 0x0A06, quirk_iommu_no_supe=
+rpage); /* ULT GT1 mobile */
++DECLARE_PCI_FIXUP_HEADER(PCI_VENDOR_ID_INTEL, 0x0A0A, quirk_iommu_no_supe=
+rpage); /* ULT GT1 server */
++DECLARE_PCI_FIXUP_HEADER(PCI_VENDOR_ID_INTEL, 0x0A0B, quirk_iommu_no_supe=
+rpage); /* ULT GT1 reserved */
++DECLARE_PCI_FIXUP_HEADER(PCI_VENDOR_ID_INTEL, 0x0A0E, quirk_iommu_no_supe=
+rpage); /* ULX GT1 mobile */
++DECLARE_PCI_FIXUP_HEADER(PCI_VENDOR_ID_INTEL, 0x0402, quirk_iommu_no_supe=
+rpage); /* GT1 desktop */
++DECLARE_PCI_FIXUP_HEADER(PCI_VENDOR_ID_INTEL, 0x0406, quirk_iommu_no_supe=
+rpage); /* GT1 mobile */
++DECLARE_PCI_FIXUP_HEADER(PCI_VENDOR_ID_INTEL, 0x040A, quirk_iommu_no_supe=
+rpage); /* GT1 server */
++DECLARE_PCI_FIXUP_HEADER(PCI_VENDOR_ID_INTEL, 0x040B, quirk_iommu_no_supe=
+rpage); /* GT1 reserved */
++DECLARE_PCI_FIXUP_HEADER(PCI_VENDOR_ID_INTEL, 0x040E, quirk_iommu_no_supe=
+rpage); /* GT1 reserved */
++DECLARE_PCI_FIXUP_HEADER(PCI_VENDOR_ID_INTEL, 0x0C02, quirk_iommu_no_supe=
+rpage); /* SDV GT1 desktop */
++DECLARE_PCI_FIXUP_HEADER(PCI_VENDOR_ID_INTEL, 0x0C06, quirk_iommu_no_supe=
+rpage); /* SDV GT1 mobile */
++DECLARE_PCI_FIXUP_HEADER(PCI_VENDOR_ID_INTEL, 0x0C0A, quirk_iommu_no_supe=
+rpage); /* SDV GT1 server */
++DECLARE_PCI_FIXUP_HEADER(PCI_VENDOR_ID_INTEL, 0x0C0B, quirk_iommu_no_supe=
+rpage); /* SDV GT1 reserved */
++DECLARE_PCI_FIXUP_HEADER(PCI_VENDOR_ID_INTEL, 0x0C0E, quirk_iommu_no_supe=
+rpage); /* SDV GT1 reserved */
++DECLARE_PCI_FIXUP_HEADER(PCI_VENDOR_ID_INTEL, 0x0D02, quirk_iommu_no_supe=
+rpage); /* CRW GT1 desktop */
++DECLARE_PCI_FIXUP_HEADER(PCI_VENDOR_ID_INTEL, 0x0D06, quirk_iommu_no_supe=
+rpage); /* CRW GT1 mobile */
++DECLARE_PCI_FIXUP_HEADER(PCI_VENDOR_ID_INTEL, 0x0D0A, quirk_iommu_no_supe=
+rpage); /* CRW GT1 server */
++DECLARE_PCI_FIXUP_HEADER(PCI_VENDOR_ID_INTEL, 0x0D0B, quirk_iommu_no_supe=
+rpage); /* CRW GT1 reserved */
++DECLARE_PCI_FIXUP_HEADER(PCI_VENDOR_ID_INTEL, 0x0D0E, quirk_iommu_no_supe=
+rpage); /* CRW GT1 reserved */
++DECLARE_PCI_FIXUP_HEADER(PCI_VENDOR_ID_INTEL, 0x0A12, quirk_iommu_no_supe=
+rpage); /* ULT GT2 desktop */
++DECLARE_PCI_FIXUP_HEADER(PCI_VENDOR_ID_INTEL, 0x0A16, quirk_iommu_no_supe=
+rpage); /* ULT GT2 mobile */
++DECLARE_PCI_FIXUP_HEADER(PCI_VENDOR_ID_INTEL, 0x0A1A, quirk_iommu_no_supe=
+rpage); /* ULT GT2 server */
++DECLARE_PCI_FIXUP_HEADER(PCI_VENDOR_ID_INTEL, 0x0A1B, quirk_iommu_no_supe=
+rpage); /* ULT GT2 reserved */
++DECLARE_PCI_FIXUP_HEADER(PCI_VENDOR_ID_INTEL, 0x0A1E, quirk_iommu_no_supe=
+rpage); /* ULX GT2 mobile */
++DECLARE_PCI_FIXUP_HEADER(PCI_VENDOR_ID_INTEL, 0x0412, quirk_iommu_no_supe=
+rpage); /* GT2 desktop */
++DECLARE_PCI_FIXUP_HEADER(PCI_VENDOR_ID_INTEL, 0x0416, quirk_iommu_no_supe=
+rpage); /* GT2 mobile */
++DECLARE_PCI_FIXUP_HEADER(PCI_VENDOR_ID_INTEL, 0x041A, quirk_iommu_no_supe=
+rpage); /* GT2 server */
++DECLARE_PCI_FIXUP_HEADER(PCI_VENDOR_ID_INTEL, 0x041B, quirk_iommu_no_supe=
+rpage); /* GT2 reserved */
++DECLARE_PCI_FIXUP_HEADER(PCI_VENDOR_ID_INTEL, 0x041E, quirk_iommu_no_supe=
+rpage); /* GT2 reserved */
++DECLARE_PCI_FIXUP_HEADER(PCI_VENDOR_ID_INTEL, 0x0C12, quirk_iommu_no_supe=
+rpage); /* SDV GT2 desktop */
++DECLARE_PCI_FIXUP_HEADER(PCI_VENDOR_ID_INTEL, 0x0C16, quirk_iommu_no_supe=
+rpage); /* SDV GT2 mobile */
++DECLARE_PCI_FIXUP_HEADER(PCI_VENDOR_ID_INTEL, 0x0C1A, quirk_iommu_no_supe=
+rpage); /* SDV GT2 server */
++DECLARE_PCI_FIXUP_HEADER(PCI_VENDOR_ID_INTEL, 0x0C1B, quirk_iommu_no_supe=
+rpage); /* SDV GT2 reserved */
++DECLARE_PCI_FIXUP_HEADER(PCI_VENDOR_ID_INTEL, 0x0C1E, quirk_iommu_no_supe=
+rpage); /* SDV GT2 reserved */
++DECLARE_PCI_FIXUP_HEADER(PCI_VENDOR_ID_INTEL, 0x0D12, quirk_iommu_no_supe=
+rpage); /* CRW GT2 desktop */
++DECLARE_PCI_FIXUP_HEADER(PCI_VENDOR_ID_INTEL, 0x0D16, quirk_iommu_no_supe=
+rpage); /* CRW GT2 mobile */
++DECLARE_PCI_FIXUP_HEADER(PCI_VENDOR_ID_INTEL, 0x0D1A, quirk_iommu_no_supe=
+rpage); /* CRW GT2 server */
++DECLARE_PCI_FIXUP_HEADER(PCI_VENDOR_ID_INTEL, 0x0D1B, quirk_iommu_no_supe=
+rpage); /* CRW GT2 reserved */
++DECLARE_PCI_FIXUP_HEADER(PCI_VENDOR_ID_INTEL, 0x0D1E, quirk_iommu_no_supe=
+rpage); /* CRW GT2 reserved */
++DECLARE_PCI_FIXUP_HEADER(PCI_VENDOR_ID_INTEL, 0x0A22, quirk_iommu_no_supe=
+rpage); /* ULT GT3 desktop */
++DECLARE_PCI_FIXUP_HEADER(PCI_VENDOR_ID_INTEL, 0x0A26, quirk_iommu_no_supe=
+rpage); /* ULT GT3 mobile */
++DECLARE_PCI_FIXUP_HEADER(PCI_VENDOR_ID_INTEL, 0x0A2A, quirk_iommu_no_supe=
+rpage); /* ULT GT3 server */
++DECLARE_PCI_FIXUP_HEADER(PCI_VENDOR_ID_INTEL, 0x0A2B, quirk_iommu_no_supe=
+rpage); /* ULT GT3 reserved */
++DECLARE_PCI_FIXUP_HEADER(PCI_VENDOR_ID_INTEL, 0x0A2E, quirk_iommu_no_supe=
+rpage); /* ULT GT3 reserved */
++DECLARE_PCI_FIXUP_HEADER(PCI_VENDOR_ID_INTEL, 0x0422, quirk_iommu_no_supe=
+rpage); /* GT3 desktop */
++DECLARE_PCI_FIXUP_HEADER(PCI_VENDOR_ID_INTEL, 0x0426, quirk_iommu_no_supe=
+rpage); /* GT3 mobile */
++DECLARE_PCI_FIXUP_HEADER(PCI_VENDOR_ID_INTEL, 0x042A, quirk_iommu_no_supe=
+rpage); /* GT3 server */
++DECLARE_PCI_FIXUP_HEADER(PCI_VENDOR_ID_INTEL, 0x042B, quirk_iommu_no_supe=
+rpage); /* GT3 reserved */
++DECLARE_PCI_FIXUP_HEADER(PCI_VENDOR_ID_INTEL, 0x042E, quirk_iommu_no_supe=
+rpage); /* GT3 reserved */
++DECLARE_PCI_FIXUP_HEADER(PCI_VENDOR_ID_INTEL, 0x0C22, quirk_iommu_no_supe=
+rpage); /* SDV GT3 desktop */
++DECLARE_PCI_FIXUP_HEADER(PCI_VENDOR_ID_INTEL, 0x0C26, quirk_iommu_no_supe=
+rpage); /* SDV GT3 mobile */
++DECLARE_PCI_FIXUP_HEADER(PCI_VENDOR_ID_INTEL, 0x0C2A, quirk_iommu_no_supe=
+rpage); /* SDV GT3 server */
++DECLARE_PCI_FIXUP_HEADER(PCI_VENDOR_ID_INTEL, 0x0C2B, quirk_iommu_no_supe=
+rpage); /* SDV GT3 reserved */
++DECLARE_PCI_FIXUP_HEADER(PCI_VENDOR_ID_INTEL, 0x0C2E, quirk_iommu_no_supe=
+rpage); /* SDV GT3 reserved */
++DECLARE_PCI_FIXUP_HEADER(PCI_VENDOR_ID_INTEL, 0x0D22, quirk_iommu_no_supe=
+rpage); /* CRW GT3 desktop */
++DECLARE_PCI_FIXUP_HEADER(PCI_VENDOR_ID_INTEL, 0x0D26, quirk_iommu_no_supe=
+rpage); /* CRW GT3 mobile */
++DECLARE_PCI_FIXUP_HEADER(PCI_VENDOR_ID_INTEL, 0x0D2A, quirk_iommu_no_supe=
+rpage); /* CRW GT3 server */
++DECLARE_PCI_FIXUP_HEADER(PCI_VENDOR_ID_INTEL, 0x0D2B, quirk_iommu_no_supe=
+rpage); /* CRW GT3 reserved */
++DECLARE_PCI_FIXUP_HEADER(PCI_VENDOR_ID_INTEL, 0x0D2E, quirk_iommu_no_supe=
+rpage); /* CRW GT3 reserved */
++
+ #define GGC 0x52
+ #define GGC_MEMORY_SIZE_MASK	(0xf << 8)
+ #define GGC_MEMORY_SIZE_NONE	(0x0 << 8)
