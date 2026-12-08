@@ -1,75 +1,70 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=188.68.61.107
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=217.70.190.124
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796721719;
-	b=UguolsHY3JBtbHlu2Ha7Q6cLkv9ZlETbjNmjUW+WFWf+e4mzuiJ944bRI6HFeOeNPPye
-	 pZp5hNx0Gv5wca8dDVWe8P9QVQ1YfUxOXfuHm0/YdloXZ5qOQpMSiRAipXazsuUxipZzj
-	 YAzYg+WVSsNlDmngrxaELJ2jiNwRGOaKHzffU4OCFb2SLgzg4Wld20+KR/RRNoWtmO49B
-	 +MbHCfdT0k0mU/fUst6388pNpDrhi7TiTbhuFP2BATkIhgG1HDkO/dGe5mngHqJzj8dUl
-	 b0WQF2ikg59ncPG2DhJ8ri11Ang2OqmOfhm5jI4F1z4kwpgDDgmVoWHJ0h9CTGv5pTw==
+	t=1796721951;
+	b=bMi0kJbbysTyYMXF4XMC5vFpCah9gUVBldg6VaRN29mTOvIKdAz0kv2nEUJYB5h3CPRs
+	 pvNQZfX3HIJAdPi6zzcaeLMAUFKO45DBpW436uDrbeRhJfk8dAQYX6zBAb2QqYWE9M/dv
+	 FuYCNHEVTC7+xbUKZ7Migs/vv7tkU5gMCPdF+If5Qz+RUeXLeVr0qU5+e9WKn0Vcseib9
+	 Dxp1qY30oQzNuNYPlsvE3pylcokiTpsHUi/kqbozP2lHvxx9lAGKrZUcqmYSlwA0ogfx/
+	 x99MNMdqj5SwbT4X+Mropp6cwFHv0Hyp9XFQ+2XkB6ve+y5dIIUSHKRodCwL0NQr/Eg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796721719;
-	h=DMARC-Filter:Received:DKIM-Signature:Received:X-Virus-Scanned:
-	 X-Spam-Flag:X-Spam-Score:X-Spam-Level:X-Spam-Status:Received:Received:
-	 Received-SPF:Message-ID:Date:MIME-Version:User-Agent:Subject:To:Cc:
-	 References:From:Content-Language:In-Reply-To:Content-Type:
-	 Content-Transfer-Encoding:X-PPP-Message-ID:X-Rspamd-Server:
-	 X-Rspamd-Queue-Id:X-NC-CID;
-	bh=EweMQgRS80kajWIYy7V4Riuxrkge5iTx17iPgc88xpU=;
-	b=Oe4GQ6U80dtm3ItK0VjrXR5O6YEIzCOY/9SAZQL7Br4xvZVHlqUvZqaOx9BS4WkDNGgI
-	 3g1hfztZcki8AMDt6J0gR21D0tKUT+wMUbctH2ebIH4G20KUdoYCoNlGKlmLFU70n7XkK
-	 Uyz5NuuCxq/hlo+Hu6xyy96TJ+E8dgs6vUFvTJZ4vdBKzdDIK32kxapDFF3Zgptu3j8xI
-	 PAOYIdyK7tnzO+E8OZCh8psYJ/AjOWs+RP9/T5Ruh4xD0cNNu9dMueXPI2UXMahvmHzGA
-	 wl29FRYeCg8nNYLKsaFYGUW+apssx+mqY2Axtq7LZPeUBGHmxB3UAnEL+6Sm9CRYDhw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796721951;
+	h=DMARC-Filter:DKIM-Signature:Received:Date:From:To:Cc:Subject:
+	 Message-ID:References:MIME-Version:Content-Type:Content-Disposition:
+	 Content-Transfer-Encoding:In-Reply-To:X-Spam-Status:
+	 X-Spam-Checker-Version;
+	bh=A5WqLUhjU+sArPx5bOc03GE59A+tc/uUx8Ju3pAsdRU=;
+	b=uFFJ3y55ADgA5wVEkUUiGTnfvPOk9vh9L2JQpHdwIaHDcwapsnDaEEyZvUfI7n5icLg/
+	 rbyZNPwVnt0A+rE2f3hseSEcGJbhY8zF1a8e/gCG9/V0MLGcdXEbXI7AD6Rs97A3wor0e
+	 dgQZGrsUe5sxPh9GQNLWs+PBVIoWbQP8eQkQZOA59wAwRom2UB0Ilu/DvsdGlFZOiTkt9
+	 1yW3adYKts++fFgF5ZQUaoNbxN6O1UUjtXZZM7RnyJtQhChCRVGu+QsNqgxSh6HqhOcRq
+	 3mOGfSSNbFO1ep9OSWlUuN6xUOhiSZd/D9LfL4imSSIjkPH37kRMCmc5H3RhMrK7P1g==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=leemhuis.info;
-	spf=pass smtp.mailfrom=leemhuis.info;
-	dkim=pass header.d=leemhuis.info header.i=@leemhuis.info header.a=rsa-sha256 header.s=key2 header.b=ldrwd86H;
-	arc=none smtp.remote-ip=188.68.61.107
-Received: from relay.yourmailgateway.de (relay.yourmailgateway.de [188.68.61.107])
+	dmarc=none header.from=netfilter.org;
+	spf=pass smtp.mailfrom=netfilter.org;
+	dkim=pass header.d=netfilter.org header.i=@netfilter.org header.a=rsa-sha256 header.s=2025 header.b=RmjHIrmt;
+	arc=none smtp.remote-ip=217.70.190.124
+Received: from mail.netfilter.org (mail.netfilter.org [217.70.190.124])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A7BD6606A32D
-	for <regressions@lists.linux.dev>; Tue,  8 Dec 2026 09:21:58 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A7BD6606A32D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=leemhuis.info
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=leemhuis.info
+	by smtp.subspace.kernel.org (Postfix) with UTF8SMTPS id 60AB1606A31D
+	for <regressions@lists.linux.dev>; Tue,  8 Dec 2026 09:25:51 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 60AB1606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=netfilter.org
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=netfilter.org
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=leemhuis.info header.i=@leemhuis.info header.a=rsa-sha256 header.s=key2 header.b=ldrwd86H
-Received: from mors-relay-8405.netcup.net (localhost [127.0.0.1])
-	by mors-relay-8405.netcup.net (Postfix) with ESMTPS id 4jkD4h5KMFz77lp;
-	Tue,  8 Dec 2026 10:21:56 +0100 (CET)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=leemhuis.info;
-	s=key2; t=1796721716;
-	bh=OXYB62ADMlXVGC0SiiAuclnx1ClOuMVfiu2A8icM0po=;
-	h=Date:Subject:To:Cc:References:From:In-Reply-To:From;
-	b=ldrwd86HVV0Tq9VZlZdoKl4Bkhs3LqX55/C8RTqnPsBOdgMyWU1VwDDqbdWO/spSw
-	 gLiR7b3yY60PzgPIRjWagC/Sxlqeydnu5bWhDUxLFfN4ESP6YjwDeWXAJKvoYIxHMn
-	 JXnhhAdggUtDoYSNG8Ycmca2qMepRmqBKxteKIxyjuiIHkWutDVke/lq0VS656AYNv
-	 eRMFvmzB415xdaJHzCfa4DGMRTA6uD4bavsOrVvPCaUH8wb5t7Xmb0cLu4EEqtaufK
-	 5n5QMgGMLI7ChYT0exdJZukSAVlJmSOwXKOTPWgOSAK38+n2oHeXA6ivKuh+Qtt/mW
-	 ZaSu9Snhsu5LA==
-Received: from policy01-mors.netcup.net (unknown [46.38.225.35])
-	by mors-relay-8405.netcup.net (Postfix) with ESMTPS id 4jkD4h4ZwZz77fd;
-	Tue,  8 Dec 2026 10:21:56 +0100 (CET)
-X-Virus-Scanned: Debian amavisd-new at policy01-mors.netcup.net
-X-Spam-Flag: NO
-X-Spam-Score: -2.899
-X-Spam-Level: 
-Received: from mxe9fb.netcup.net (unknown [10.243.12.53])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange ECDHE (P-256) server-signature RSA-PSS (2048 bits) server-digest SHA256)
-	(No client certificate requested)
-	by policy01-mors.netcup.net (Postfix) with ESMTPS id 4jkD4f62Lqz8v3k;
-	Tue,  8 Dec 2026 10:21:54 +0100 (CET)
-Received: from [IPV6:2a02:8108:8984:1d00:a0cf:1912:4be:477f] (unknown [IPv6:2a02:8108:8984:1d00:a0cf:1912:4be:477f])
-	by mxe9fb.netcup.net (Postfix) with ESMTPSA id 82F205FBC0;
-	Tue,  8 Dec 2026 10:21:45 +0100 (CET)
-Authentication-Results: mxe9fb;
-        spf=pass (sender IP is 2a02:8108:8984:1d00:a0cf:1912:4be:477f) smtp.mailfrom=regressions@leemhuis.info smtp.helo=[IPV6:2a02:8108:8984:1d00:a0cf:1912:4be:477f]
-Received-SPF: pass (mxe9fb: connection is authenticated)
-Message-ID: <a41e4ebb-cee7-49f8-a4e6-85bb94492b17@leemhuis.info>
-Date: Tue, 8 Dec 2026 10:21:44 +0100
+	dkim=pass (2048-bit key) header.d=netfilter.org header.i=@netfilter.org header.a=rsa-sha256 header.s=2025 header.b=RmjHIrmt
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=netfilter.org;
+	s=2025; t=1796721949;
+	bh=A5WqLUhjU+sArPx5bOc03GE59A+tc/uUx8Ju3pAsdRU=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To:From;
+	b=RmjHIrmt7MzZj9Bj0yU8KJd8DFHw/Ox1mre53nRR/79ATcZsVxU8LZbd7+AJ38Xzj
+	 TRFC9Wqt83WikV/In+bpHqsrJmbA05LYLJPZANtW0Lpxbixxjl3ZUqw4uqd3SfGlc8
+	 pJ8P2SjQqro+NMe4JyUWTT2TB8GPIcc/H1cQRMh7Lpnzg2kBr+AVA//nLaBq0U0HTn
+	 gD4wk4COh/RhTnlBdYMQE5xoAzSdeA567lpKO8ur/9oN+nfYHRGTq3SKJcTJuzkVd9
+	 h7bAogRrIsii9zR6Q+a/PNhfPIWMHURKe25bcPrwn2huyDF58E3Ex599k6INfkezuc
+	 Eke39Eth/3FOQ==
+Received: from netfilter.org (mail-agni [217.70.190.124])
+	by mail.netfilter.org (Postfix) with UTF8SMTPSA id 3CA4460056;
+	Tue,  8 Dec 2026 10:25:49 +0100 (CET)
+Date: Tue, 8 Dec 2026 10:25:46 +0100
+From: Pablo Neira Ayuso <pablo@netfilter.org>
+To: Thorsten Leemhuis <regressions@leemhuis.info>
+Cc: Paul-Louis =?utf-8?Q?Charri=C3=A8re?= <plcharriere@gmail.com>,
+	Florian Westphal <fw@strlen.de>, Phil Sutter <phil@nwl.cc>,
+	netfilter-devel@vger.kernel.org, coreteam@netfilter.org,
+	netdev@vger.kernel.org, Jalen <jalen.lin@gmail.com>,
+	Felix Fietkau <nbd@nbd.name>, Lorenzo Bianconi <lorenzo@kernel.org>,
+	Saeed Mahameed <saeedm@nvidia.com>,
+	Leon Romanovsky <leon@kernel.org>, Tariq Toukan <tariqt@nvidia.com>,
+	Mark Bloch <mbloch@nvidia.com>, regressions@lists.linux.dev,
+	stable@vger.kernel.org
+Subject: Re: [PATCH nf] netfilter: flowtable: remove hardware flows before
+ unbinding
+Message-ID: <axfNGhqpyMk-5lYr@chamomile>
+References: <CAHqkChbVoGHrWtaFyGFaLQDiAunWw1qOpW-vKSgkKxWEfQ_tCg@mail.gmail.com>
+ <20261026035651.40052-1-plcharriere@gmail.com>
+ <a41e4ebb-cee7-49f8-a4e6-85bb94492b17@leemhuis.info>
 X-Mailing-List: regressions@lists.linux.dev
 List-Id: <regressions.lists.linux.dev>
 List-Post: <mailto:regressions@lists.linux.dev>
@@ -79,103 +74,30 @@ List-Unsubscribe: <mailto:regressions+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:regressions+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH nf] netfilter: flowtable: remove hardware flows before
- unbinding
-To: =?UTF-8?Q?Paul-Louis_Charri=C3=A8re?= <plcharriere@gmail.com>,
- Pablo Neira Ayuso <pablo@netfilter.org>, Florian Westphal <fw@strlen.de>
-Cc: Phil Sutter <phil@nwl.cc>, netfilter-devel@vger.kernel.org,
- coreteam@netfilter.org, netdev@vger.kernel.org, Jalen <jalen.lin@gmail.com>,
- Felix Fietkau <nbd@nbd.name>, Lorenzo Bianconi <lorenzo@kernel.org>,
- Saeed Mahameed <saeedm@nvidia.com>, Leon Romanovsky <leon@kernel.org>,
- Tariq Toukan <tariqt@nvidia.com>, Mark Bloch <mbloch@nvidia.com>,
- regressions@lists.linux.dev, stable@vger.kernel.org
-References: 
- <CAHqkChbVoGHrWtaFyGFaLQDiAunWw1qOpW-vKSgkKxWEfQ_tCg@mail.gmail.com>
- <20261026035651.40052-1-plcharriere@gmail.com>
-From: Thorsten Leemhuis <regressions@leemhuis.info>
-Content-Language: de-DE, en-US
-In-Reply-To: <20261026035651.40052-1-plcharriere@gmail.com>
-Content-Type: text/plain; charset=UTF-8
+Content-Type: text/plain; charset=utf-8
+Content-Disposition: inline
 Content-Transfer-Encoding: 8bit
-X-PPP-Message-ID: 
- <179672170618.1760960.15122253684028174884@mxe9fb.netcup.net>
-X-Rspamd-Server: rspamd-worker-8404
-X-Rspamd-Queue-Id: 82F205FBC0
-X-NC-CID: o4NFAJB9FkaOekqvg1RDtPsp9pvCmVfXhGJLCsCjsDRhGvW3PPs=
+In-Reply-To: <a41e4ebb-cee7-49f8-a4e6-85bb94492b17@leemhuis.info>
 
-On 10/26/26 04:56, Paul-Louis Charrière wrote:
-> Since commit 13210fc63f35 ("netfilter: nf_tables: imbalance in flowtable
-> binding"), FLOW_BLOCK_UNBIND is called when the flowtable hooks are
-> unregistered, in the commit phase, and nf_flow_table_free() only tears
-> the flows down later.  Their FLOW_CLS_DESTROY requests then find no
-> block callback, so the rules stay in hardware: the flows keep being
-> forwarded, and drivers such as mtk_eth_soc and mlx5 keep their entries
-> and reject a later flow with the same cookie with -EEXIST.
-> Commit 5acab91458ce ("netfilter: nf_tables: unbind callbacks from
-> flowtable destroy path") had placed the unbind after nf_flow_table_free()
-> for this reason.
-
-Did this change and the report from Jalen (linked below in the quote)
-fall through the cracks, or will this be addressed by one of the various
-patches from Pablo that are trying to address problems 13210fc63f35 caused?
-
-https://lore.kernel.org/all/?q=13210fc63*
-
-Ciao, Thorsten
-
-> Remove the flows of the device from the hardware in
-> nf_flow_table_offload_setup() before unbinding it, as
-> nf_flow_table_indr_cleanup() does for indirect blocks.  The GC run that
-> nf_flow_table_gc_cleanup() waits for may skip flows with pending offload
-> work, or have started before the teardown, so queue the GC work once
-> more, wait for it and flush the delete work again.  A direct
-> nf_flow_table_gc_run() would race with the GC worker.  No BIND or
-> UNBIND call is added.
+On Tue, Dec 08, 2026 at 10:21:44AM +0100, Thorsten Leemhuis wrote:
+> On 10/26/26 04:56, Paul-Louis Charrière wrote:
+> > Since commit 13210fc63f35 ("netfilter: nf_tables: imbalance in flowtable
+> > binding"), FLOW_BLOCK_UNBIND is called when the flowtable hooks are
+> > unregistered, in the commit phase, and nf_flow_table_free() only tears
+> > the flows down later.  Their FLOW_CLS_DESTROY requests then find no
+> > block callback, so the rules stay in hardware: the flows keep being
+> > forwarded, and drivers such as mtk_eth_soc and mlx5 keep their entries
+> > and reject a later flow with the same cookie with -EEXIST.
+> > Commit 5acab91458ce ("netfilter: nf_tables: unbind callbacks from
+> > flowtable destroy path") had placed the unbind after nf_flow_table_free()
+> > for this reason.
 > 
-> Found on a router with mtk_eth_soc flow offloading, where each firewall
-> reload left the flows of the old flowtable bound in the PPE.  Jalen
-> reproduced it on mainline with mtk_eth_soc and mlx5 and tested this
-> change on both, see the report.  Build-tested with W=1 and sparse on
-> arm64 and x86_64.  In an arm64 guest with lockdep and KASAN, with TCP
-> flows through an offload flowtable on netdevsim ports, the delete work
-> of a deleted flowtable now runs before FLOW_BLOCK_UNBIND returns instead
-> of after it, and nft_offload.sh passes.
+> Did this change and the report from Jalen (linked below in the quote)
+> fall through the cracks, or will this be addressed by one of the various
+> patches from Pablo that are trying to address problems 13210fc63f35 caused?
 > 
-> Fixes: 13210fc63f35 ("netfilter: nf_tables: imbalance in flowtable binding")
-> Reported-by: Jalen <jalen.lin@gmail.com>
-> Closes: https://lore.kernel.org/netfilter-devel/CAHqkChbVoGHrWtaFyGFaLQDiAunWw1qOpW-vKSgkKxWEfQ_tCg@mail.gmail.com/
-> Cc: stable@vger.kernel.org
-> Assisted-by: Claude:claude-opus-5-5
-> Signed-off-by: Paul-Louis Charrière <plcharriere@gmail.com>
-> ---
->  net/netfilter/nf_flow_table_offload.c | 13 +++++++++++++
->  1 file changed, 13 insertions(+)
-> 
-> diff --git a/net/netfilter/nf_flow_table_offload.c b/net/netfilter/nf_flow_table_offload.c
-> index 4365859220e..3844a23af5b 100644
-> --- a/net/netfilter/nf_flow_table_offload.c
-> +++ b/net/netfilter/nf_flow_table_offload.c
-> @@ -1279,6 +1279,19 @@ int nf_flow_table_offload_setup(struct nf_flowtable *flowtable,
->  	if (!nf_flowtable_hw_offload(flowtable))
->  		return nf_flow_offload_xdp_setup(flowtable, dev, cmd);
->  
-> +	/* Hardware rules are deleted through the block callbacks, so delete
-> +	 * the rules of this device's flows before unbinding it.  Run the GC
-> +	 * twice: the first run may skip flows with pending offload work, or
-> +	 * have started before the teardown.
-> +	 */
-> +	if (cmd == FLOW_BLOCK_UNBIND) {
-> +		nf_flow_table_gc_cleanup(flowtable, dev);
-> +		mod_delayed_work(system_power_efficient_wq,
-> +				 &flowtable->gc_work, 0);
-> +		flush_delayed_work(&flowtable->gc_work);
-> +		flush_workqueue(nf_flow_offload_del_wq);
-> +	}
-> +
->  	if (dev->netdev_ops->ndo_setup_tc)
->  		err = nf_flow_table_offload_cmd(&bo, flowtable, dev, cmd,
->  						&extack);
-> 
-> base-commit: 734bef548a96e8774d6eef5dfa2026c6edc4e80b
+> https://lore.kernel.org/all/?q=13210fc63*
 
+This is on my radar, I'm testing different approaches on real hardware.
+
+Thanks
