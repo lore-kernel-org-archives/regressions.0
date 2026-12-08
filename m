@@ -1,62 +1,85 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=57.103.78.141
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.54
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796748972;
-	b=qYJ2a/stasVgFOe7SC1elaYrVjSJDh1fo4Cf5FXwCREJFmH27lSy/sjY0P4O5Q4ytJmG
-	 OtZ2ZARYn2tjrQRiAv0UyOUPburqgOlfsuGnNDKeZUIybo1GLM1nFra7ppVwEKTgrPXEU
-	 3QlOiMiAlJCb2CGVSHbdDkdyfL9gnmx6hicN88l1M5yC+4h/AEKkPBG0lJ7ijyM1Wobla
-	 qEaeuIJg9SPBKI0P5XacZMztDHC/zrxxVgFipVztzt+LBy27L4MBwpJ8gdnyYRQnNzvPR
-	 b8bnjR5ArkHXs/RT9h6kjj6dahZN0UoIZbQHn5oz8bTigv9grIUMZVP4KCfMYGguh2A==
+	t=1796749148;
+	b=31xuRWhFDLh/UDtHMJNdyiJdkRIXI0nYRCxwxqC1SHP5jAYMZeRmnvQJBeAkMj6+RR+t
+	 h+gwZ769p+g+dDpl0o71Rgf7Q1z6ZNV4CXG+NMxcqNJtTH2UwaZOYOhn7m3mnSeXzjsoT
+	 xqLuHIcOtFlE2hht318c9bX5LkWNdN5Scq0g9nazKeVy0PmJluG0rFpqpJQzyC8nhcnJS
+	 c1cdPnQ9j4pvz39Jkcm+92MOUWkFt3N01Bzl8Emvi0w/zr+o4o8iKDgCJ3LRzmpqNNUx/
+	 nutANrQvASIYg4UCPGU2a2xtcMdT+hRUU3Bjhq7y63qyElJ3o6i19ZpzY5hGbVrZtgg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796748972;
-	h=DMARC-Filter:Received:X-ICL-RepId:Dkim-Signature:Received:From:To:Cc:
-	 Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
-	 Content-Transfer-Encoding:X-Authority-Info-Out:
-	 X-Proofpoint-Spam-Details-Enc:X-Proofpoint-ORIG-GUID:
-	 X-Proofpoint-Spam-Info:X-Proofpoint-GUID:X-JNJ;
-	bh=0qnFMipgywnZEA3FkUu/UdicY9X4S23oT+bMtrAs5xw=;
-	b=0/M5r8aiEU3lIzC1jvTEAfCNm8PULnmHMfF47IvaAqEcmQhT9NAlg9mcvyr3TM90+SDR
-	 7V4txAZpPA3Nph2xRpe/CForOwpqbnW3tZ76tPYPYPGzfHjwvgFChwusol6pnNMOr63nT
-	 RU7Hj95H8EIcTt59cevyAkSmiD645HZDShMnNQnsC32xuvld9vrCwf/KVqGuwyc/iFprR
-	 obhv6SMSx1qPrpWlxlv2F6YUomadNG1JZ0zFYqqNHwXrqmPPoccXionjhJ2u/DqzAFBPH
-	 0qR/zKMJTAZdubGH+/HxCd5QA1j1BBlWTzDNWY7xd3VIGL+mVqNdH0jyLe4K5ihCzWw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796749148;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:Content-Type:
+	 MIME-Version:Content-Transfer-Encoding:Subject:From:To:Cc:Reply-To:
+	 Date:Message-ID;
+	bh=dS8GrqqfZbFnh8CzrRmSnMVWebVSXbm0muSyYm5+EBk=;
+	b=qaVnU/SOod43NLH/739oli0USiNfXAugd0zHTp1Av7mMtHpN1l0Y6+mBjthzd/BCy18T
+	 LpiojqDclVUjPZFgMJe6GurmnXbnJ1vlxPyGp+2+tnk/GICfzwORlLL1V2GiMbYfpZ3jv
+	 8gKb77KeB+fZjQM7BXgpp30XGGbbM0apDl8wFvUICdzTWMulzFB9D5KmPcY1dNhXOCgZn
+	 WVXqhD1S10vMaVvTkl2Q2PM3wNsIZsvI8atpAmfrygzbndR0/W+iTksReJh+dSdHzElo3
+	 kiCVUfEdYTMuYIS1PKMEuNNbnMVN/ouETPdowT99+wpf9jlhovlKpDApbAAYylRtapQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=icloud.com;
-	spf=pass smtp.mailfrom=icloud.com;
-	dkim=pass header.d=icloud.com header.i=@icloud.com header.a=rsa-sha256 header.s=1a1hai header.b=U65wzxj8;
-	arc=none smtp.remote-ip=57.103.78.141
-Received: from outbound.st.icloud.com (st-2004c-snip4-11.eps.apple.com [57.103.78.141])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	dmarc=pass header.from=kernelci.org;
+	spf=pass smtp.mailfrom=kernelci.org;
+	dkim=pass header.d=kernelci.org header.i=@kernelci.org header.a=rsa-sha256 header.s=google header.b=F+TZBo6N;
+	arc=none smtp.remote-ip=74.125.82.54
+Received: from mail-dl1-f54.google.com (mail-dl1-f54.google.com [74.125.82.54])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5CB19606A330
-	for <regressions@lists.linux.dev>; Tue,  8 Dec 2026 16:56:12 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 5CB19606A330
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=icloud.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=icloud.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 396AE606A335
+	for <regressions@lists.linux.dev>; Tue,  8 Dec 2026 16:59:06 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 396AE606A335
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=kernelci.org
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=kernelci.org
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=icloud.com header.i=@icloud.com header.a=rsa-sha256 header.s=1a1hai header.b=U65wzxj8
-Received: from outbound.st.icloud.com (unknown [127.0.0.2])
-	by p00-icloudmta-asmtp-us-east-1a-60-percent-7 (Postfix) with ESMTPS id 5A3781800187;
-	Tue, 08 Dec 2026 16:56:10 +0000 (UTC)
-X-ICL-RepId: 01a25695-8935-747a-85e7-c3903ff514f0
-Dkim-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=icloud.com; s=1a1hai; t=1796748971; x=1828284971; bh=0qnFMipgywnZEA3FkUu/UdicY9X4S23oT+bMtrAs5xw=; h=From:To:Subject:Date:Message-ID:MIME-Version:x-icloud-hme; b=U65wzxj8eL6VzfJr0SyfpeHJnwBgLyyK8ENjtCcoWsvpuC0BZMFt36c31AS5y4VZmziresK00AYJ7bvC57ESMZRHFRh7apE0GmJJuL1zrQ4sDCXUJ6MFCX07snb6ZHapJ020id+6CFZctmYMEf2e23Kp5LTtfjHD1Fs15pnIccB3ssNbDB4HyVnMHsOY+lBrrUp8kQ1nAbS51BFXIie1leAeJP3H8gmuU9YdercZ0ZED/iAjUhYpG9pHSA/8ra4QXBQ1TTefsQozwQfmG1D3t3/J6o8B7JXRlh0z1Lk5/d2OB5D+p0Bf/HhVN9ULz3sL8Un5aHO45+gsIRabA0QieA==
-Received: from fedora (unknown [17.156.216.30])
-	by p00-icloudmta-asmtp-us-east-1a-60-percent-7 (Postfix) with ESMTPSA id 6602E18000A1;
-	Tue, 08 Dec 2026 16:56:07 +0000 (UTC)
-From: "Yuxiang (Kurath) Ji" <kurath0307@icloud.com>
-To: Eric Yun Lin Chiang <ericyunlinchiang@gmail.com>
-Cc: joannelkoong@gmail.com,
-	miklos@szeredi.hu,
-	fuse-devel@lists.linux.dev,
-	regressions@lists.linux.dev,
-	linux-kernel@vger.kernel.org,
-	jlayton@kernel.org
-Subject: Re: [PATCH] fuse: keep a write-back error of the data for fsync and close in setattr
-Date: Wed,  9 Dec 2026 00:55:58 +0800
-Message-ID: <20261208165558.1427443-1-kurath0307@icloud.com>
-X-Mailer: git-send-email 2.56.1
-In-Reply-To: <20261208062027.3156547-1-ericyunlinchiang@gmail.com>
-References: <20261201100323.2958149-1-kurath0307@icloud.com> <20261201101031.2981145-1-kurath0307@icloud.com> <20261208062027.3156547-1-ericyunlinchiang@gmail.com>
+	dkim=pass (2048-bit key) header.d=kernelci.org header.i=@kernelci.org header.a=rsa-sha256 header.s=google header.b=F+TZBo6N
+Received: by mail-dl1-f54.google.com with SMTP id a92af1059eb24-1b5d5fdefe2so5474785c88.1
+        for <regressions@lists.linux.dev>; Tue, 08 Dec 2026 08:59:06 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=kernelci.org; s=google; t=1796749146; x=1797353946; darn=lists.linux.dev;
+        h=message-id:date:reply-to:cc:to:from:subject
+         :content-transfer-encoding:mime-version:content-type:from:to:cc
+         :subject:date:message-id:reply-to:content-type;
+        bh=dS8GrqqfZbFnh8CzrRmSnMVWebVSXbm0muSyYm5+EBk=;
+        b=F+TZBo6NxhvBbBOECiVoVX9dx0MYPHsJB8Ze2Cr3LFdGdCuXjmD8i3BiEgzUIhmoxB
+         aFMPgvESkLRAOCpznXC01p8JUwtwTQg0F1Lus10VY3xoL0e7nCoSVeUbNnv4nVjN72jv
+         /BIAc++RYflvd/+PKishz2EikJkhUgxQbkhtPfXGocbUgYECsjHg1vLcoYfnAxJLh2TP
+         zGcJJImniDtMRLdtou/mpaBFrYc8J8G85lbhIjujyk0GelobeqLdWJkD7Bfuk0QlwIm8
+         ZTJ+TeU8/ULc2Fi18bv/rZH2GrnPq/hfEN+nK6c4uZDimt7do9V/DKCgRX4ZKqHu2p9a
+         6JlQ==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796749146; x=1797353946;
+        h=message-id:date:reply-to:cc:to:from:subject
+         :content-transfer-encoding:mime-version:content-type:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=dS8GrqqfZbFnh8CzrRmSnMVWebVSXbm0muSyYm5+EBk=;
+        b=1evGrHdoZqNXx4WYAeV2KHUu+kSm359/yPtibgQmg04dpKdBtFmzuFJIbGsmKhlUp4
+         k+nOsS1AXdNdGdgQ35dijpXIjvnstWUxAQm7crYbzIwOB43FPVRsmUXJRjBRPrQ1bqp0
+         BvyZ02ArnM8SaGb5r5czfdU4U28iYFu8kPoII6qCfgW45rLfQKbx3sR1tP/sospUBaL/
+         dFc9AA+78AzPL+Ir9CIgDU+PtDY0D0WkT2zuxU4fhVEiEncdfEccme8YIFkx7Ure2rVY
+         fkcpgCPWMaLdcFx0iqONRZrZgJ6e4S9f+PwN6fO0DpvrZy2IeYHLhyTQN8K4K4qPc7RT
+         3Lmg==
+X-Gm-Message-State: APuU4Z8BPqoMJ5hFMSTMQ+belZVBHcCpj3wMPKszoJCNmo2F2OXOtmNN
+	5Muc+HP5+6ZEKzXUd2/0FDuCuRONsURqb53PHqXrzzjEPe4e0ViLP9AgHSSzZ+zpsyXrj0cnVj7
+	sKYKk
+X-Gm-Gg: AZFdTZcS7U6/TDkP80petXPvCfDitfLZmmEZwe30R+/GACoKDu2wEwGrrce3Niuz7Zf
+	lqCoZ5qFT5HzuEaNk5p2Bhtc4Vji/cUB2JCOLpe5zj3abjzeyWDt+B/KMFG2OQvblk/kdNKBiKK
+	MPdiB1aXfPul2WeWs5zMJUaQkA4gE/uKmHYAJjwqCK4I47YkWvmsjVgsDdpaDTvYiQ73FKAN5mp
+	nQtt5ChHipfLY7SLb6275W8Y8Vo/aYK+m01ny6cK5tltH1llYkvzQY7sR/atsrGzTwnqix5uoUf
+	X2EjtQoJfPcZwwW6aBKDu7s9M3tneNiVirNEesvZbRY7Jptqa/fORkhpf1KL3fw4UAX3YC2ey76
+	p27KQs6fv18Yn18JU6UJ3Az6EeNeigIPwjCgT7BhHjv17qnJG9HPB2wL7VuJEkLbKj/TnENc56t
+	47Kb8KkU64y0b67T0FOARydcriOLegwBqIMrjiCfzNZIC9thGYRv9fAQdmAS4xeS9ZVADpoPU/4
+	l7WO4wEwMbHDqh3LOkvalxdM5Mh70gez3laSB0Px5u3brUySdVPqSLF0fvJ5glsTBB4s1m7VXKH
+	PKCHQPiaByaMTSNRPviShQ==
+X-Received: by 2002:a05:701b:204a:10b0:1b2:3497:5998 with SMTP id a92af1059eb24-1b5d7239187mr14544972c88.36.1796749146173;
+        Tue, 08 Dec 2026 08:59:06 -0800 (PST)
+Received: from 52d83ede7c60 ([20.38.40.137])
+        by smtp.gmail.com with ESMTPSA id a92af1059eb24-1b5d644171bsm45581913c88.7.2026.12.08.08.59.05
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Tue, 08 Dec 2026 08:59:05 -0800 (PST)
+Content-Type: text/plain; charset="utf-8"
 X-Mailing-List: regressions@lists.linux.dev
 List-Id: <regressions.lists.linux.dev>
 List-Post: <mailto:regressions@lists.linux.dev>
@@ -66,70 +89,61 @@ List-Unsubscribe: <mailto:regressions+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:regressions+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
-X-Authority-Info-Out: v=2.4 cv=VsC2kO2n c=1 sm=1 tr=0 ts=6b1836ab
- cx=c_apl:c_pps:t_out a=oyWFxbOnq+dmhQrAPgaJYA==:117
- a=oyWFxbOnq+dmhQrAPgaJYA==:17 a=KCK4-79IMmdzQhB2:21 a=pUM-KoujPXoA:10
- a=x7bEGLp0ZPQA:10 a=O1aR1u3RWL4A:10 a=VkNPw1HP01LnGYTKEx00:22
- a=EYaFdmsEC1CjpenOt5ir:22 a=DQNyVv6Damu5ko3fWwIu:22 a=pGLkceISAAAA:8
- a=MtM47DeC89P6btRkr24A:9
-X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjA4MDA2MCBTYWx0ZWRfXzQFPgstgmBPX
- wkpW+Q36f//kVuIsgEJDShsUUbJmqU+F9crwk4mAY+8Y0GeWADabHz/IpHEgC77dUNPklJE5Pwo
- rtZCKcijX/EWAlPD/S2kR/W33ucUIQLaeB3E/UBixj05TSi4mQNvGUXzUlJczmj3bBiAkDHOJ5S
- ijxgfBhxsRH4TZEnyN9gaHyNTh45xN3y/mwQPhZkqcTEhosZ9WvCBlr3npm9NTyJVTwbp+xWC9h
- wOWsDtda20wEHcHYRD8UYp6H+KqQ7JzE2C2qxBs+GTQIlAxMhstKUHtSZ95K+o6G9vrna6PcP+R
- M9w94lDEcEBjULJiktSmkbabE/IHkH09F7K+jmYmGLx5tsmOYClU1xdoZVRB5g=
-X-Proofpoint-ORIG-GUID: NNPAotuhMuD4kMl2Qpb3Kiv9b3mDo-OI
-X-Proofpoint-Spam-Info: AW1haW4tMjYxMjA4MDA2MCBTYWx0ZWRfX5AbB9/uLhtbQ
- aUidg4nuNCtHWWqGKcvnc6loWyIfLVOQzfHFM3ZKnRvjvikWYhG0oWW2HHYYU2LZ33pl69sD6J+
- IzKcKWrC7D/EIUkIKhg26I51cXxhf5E=
-X-Proofpoint-GUID: NNPAotuhMuD4kMl2Qpb3Kiv9b3mDo-OI
-X-JNJ: AAAAAAAB9b+QAz1EKm1MewX8fSwiBMXXnh2SrUMoZAtEC7VKR1Kk4to/5yZzhr9X3RVe8I
- 8JbAIwBASvQOHxwZwcy7iqwi3Lq9FR1FrtknW+lgto0XWg8Z+cswvJntPdsoIthNS8eXiW
- tebsHz+Hf5g4xbI3KthyH6nIxJiv88ayPlU9PZLTB56pfb8LQzFqc2S3Doo4Fn+Eu0WV4i
- NTqTAGs/wzrIS8EL57O/6bOvI1Hgcg9K5Qd9IWY0QdTV4xTpOwLDqeeTNsDHUkGbC/6j1p
- 6b9V5yV+f8I5978O7yRv4roSU0fNbOZCessF9cZqH9JcnrQvs3BfJhQWvb9pq1BW5dgv7Z
- k45/PRplhrYBIWaZhIcxV0m6bsCkcwDh/U1wFxvGrYEGj0V6xokC74disXP0Gz3o3/toYD
- 4eysLWDiHb+GCc2cIIN/XlA03NgQ/QcwA7XOvxkhyEQeK/8jnpBiz5HKDO0bYcQDIkedJS
- l/e7jPXfs+UN6zxpiRfqWuiL3lcB7DxmcKg4FRmjxz2ewi8FUo8YxMHcOiH3Lm7+Lart0S
- 74giN8tTW09t5qYA2WkPvAwtrMQ+AW9pE//3b/wxA3c9HUoFWk/szVPRHFMkpbogFhrpDH
- jGsrs2APyxiCNnH6j3FrQwllQuDS6UJnupJFH9QJlA6X7ZgteJiUSex0LST1rOh8unrbjD
- F8uEeeKRYnFGc1Fk4WHc83EVLC/jut3swmXJOLBptdwYl678FfFy9PrzkKsi2MWLSHWWWa
- CV+HEUDdzlItGmNLKPizT+pCMZmVA7ZrZ+0cXVEX2jKxuQxtDZKIqNgkBXtKNDfOO1RiGa
- jAZRGYgOqGP2FB5ivw1vitilsxuHqNLZCg7YZQYpcGymQVqdtN36+dBy0AD9P9GGVTkcSs
- zgAFRHJfU5eBqaz+xbaMx7Ctb5BjR+9R20RF4s2Ma54JWyRt4ITXvYcmjr+HFQmguWKJVc
- /egSlQAP1SHU/jyjXzoZQaxzU3gXIFrSrrUmcJgdwTD4wfruqO7NgWEKAAC3zKBupxf1Of
- bUlHlJEp8wmv0a3owuxjKZsJgeior39K4AoO2kpEV36w+qqqZlmYspkG9M9UkrDiTaODSs
- Q+9tsjVG4hMlXqt+lFsF1LhYv8BqMkc9kQRHmNsZ6SMIG6F//HTVkm41tVcMPsGnddi5yE
- n95Vts3ODJkwWIBwJ2TXpjSgEM+YCCvGTbrlWlH67HsmzEXwUWH6H321YdL67jsnxXqD+I
- mSCt+OqyItEHg/sn+V03Nx//sKcfi/dZu7BHqeHuzGRrSRCil1C6ayoI0TIkEt5m4bNBXI
- yr3JIFYyr+YO5c5fQKdP0K
+Content-Transfer-Encoding: 7bit
+Subject: [REGRESSION] next/master: (build)call to undeclared function
+ 'pci_bus_assign_resources'; ISO C99 and...
+From: KernelCI bot <bot@kernelci.org>
+To: kernelci-results@groups.io
+Cc: regressions@lists.linux.dev, linux-next@vger.kernel.org
+Reply-To: kernelci@lists.linux.dev
+Date: Tue, 08 Dec 2026 16:59:05 -0000
+Message-ID: <179674914399.807319.7897220021848678242@kernelci.org>
 
-On Tue, Dec 08, 2026 at 02:20:27PM +0800, Eric Yun Lin Chiang wrote:
-> I tested this on v7.4-rc6 in QEMU, TCG only (no KVM, no real
-> hardware): x86_64 (q35) and 32-bit ARM (ast2600-evb, Cortex-A7).
-[...]
-> Tested-by: Eric Yun Lin Chiang <ericyunlinchiang@gmail.com>
+Cc from: regression/next.yaml
 
-Thank you for testing it.
+New build issue found on next/master:
 
-> One observation the patch does not claim to cover: after the same
-> 1 MiB write, at least two other calls still take the error from close()
-[...]
-> By my reading both calls reach
-> filemap_write_and_wait_range() via fuse_writeback_range(), which
-> clears AS_ENOSPC as write_inode_now() does in setattr.
+---
+call to undeclared function 'pci_bus_assign_resources'; ISO C99 and later do not support implicit function declarations [-Wimplicit-function-declaration] in arch/arm/mach-orion5x/pci.o (arch/arm/mach-orion5x/pci.c) [logspec:kbuild,kbuild.compiler.error]
+---
 
-I see the same for copy_file_range(), with the written file as the
-source and as the destination, after a 1 MiB write to a test server
-and a 16 KiB write to fuse-overlayfs, both with the write-back cache:
-close() returned the error after it in every run on 6.1 and 6.15, and
-0 in every run from 6.16 on.  I did not try fallocate() with
-FALLOC_FL_PUNCH_HOLE.
+Log excerpt:
+=====================================================
+/tmp/kci/linux/arch/arm/mach-orion5x/pci.c:1016:4: error: call to undeclared function 'pci_bus_assign_resources'; ISO C99 and later do not support implicit function declarations [-Wimplicit-function-declaration]
+ 1016 |                         pci_bus_assign_resources(bus);
+      |                         ^
+1 error generated.
 
-Miklos, Joanne: unless you prefer the check in fuse_flush() that Eric
-asks about, I can send a v2 that also leaves the error on the mapping
-in fuse_writeback_range(), so that close() reports it after these
-calls as it did before 0c58a97f919c.
+=====================================================
 
-Yuxiang
+When fixing this issue, please attribute this report according to the
+patch submission rules:
+
+Reported-by: kernelci.org bot <bot@kernelci.org>
+Link: https://lore.kernel.org/all/179674914399.807319.7897220021848678242@kernelci.org/
+
+For complete logs and details about the environment used, see the issue
+on the KernelCI dashboard:
+
+- dashboard: https://d.kernelci.org/i/maestro:17cacf360c2264946d1e7dc66e7d241b4ef4ee11
+- giturl: https://git.kernel.org/pub/scm/linux/kernel/git/next/linux-next.git
+- commit HEAD:  9506959bd8b31926e29de94eb4edadf4ff2b1653
+- tags: next-20261208
+
+# Builds where the incident occurred:
+
+## multi_v5_defconfig on (arm):
+- compiler: clang-21
+- config: None
+- dashboard: https://d.kernelci.org/build/maestro:6b182cd51849c4b872cf14d1
+
+#regzbot introduced: 065bc586f60ad077f3887e9d1ebf3b8b9600aecf..9506959bd8b31926e29de94eb4edadf4ff2b1653
+#regzbot link: https://d.kernelci.org/i/maestro:17cacf360c2264946d1e7dc66e7d241b4ef4ee11
+
+#kernelci issue maestro:17cacf360c2264946d1e7dc66e7d241b4ef4ee11
+
+--
+This is an experimental report format. Please send feedback in!
+Talk to us at kernelci@lists.linux.dev
+
+Made with love by the KernelCI team - https://kernelci.org
