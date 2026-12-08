@@ -1,108 +1,114 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.210.179
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=202.12.124.159
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796753914;
-	b=WsoEKkWjqvLGYejmdRlsgQo5Njc170tik4UIYfH8Pwu8p/H+oQMDZTtdkPHC+LdZXh5A
-	 hY7xTLfB7reDTjFXWTeRR+A+0YqEcm57Z530n50H0FO9LoELAVt29yilux8HhEqotweYB
-	 BZw5Fne1JeQNxXB7JD/yBgBFIHbqznT+80MrrutlKokfJkgA/wA36VfXxu65bzLaNkZeS
-	 3xUnKqmvk5p2x2fdVPFdnU5bTcy4d235QySVpk2XaAFkYIVNOiwQGnD9/U4PdpoWq65iz
-	 NW0nD+pkFq9qSOjs9hPJxgvR3By92tibLv7SUhGKMOsVDHRtpe4diCvr12PsyUm35DQ==
+	t=1796756054;
+	b=AOXUd3ja0PTAX8TH0uaQN90ZQoMZeNh3Gznaznf2KMlXoqWfARtloWE/p8k58u62suyD
+	 XKMquMTnYuwtkvMJFgh++jSxHV4e+RO7eihEuQomqjunMVuNE7v2vtxsRKpDMg+xiGun4
+	 wufIsRmNhSi5Bt/PYrNmwXltNXdbV+sLgAlOzt7pZ4mLaC/ZohIZf5t/j+SuByKZ7mKzY
+	 9sZOnFv34PQ6InxzdSDiDTivNDBfOM7tjWboYPXEJbyWwL4RzKjSji/RGQCO/tNe755ff
+	 295Y54sU2qSgVLIKZP2Ks7K6F3+XU3aIcyOPQJgIa82UPxeRHXXbyl9/LAmd3zDrzTA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796753914;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:In-Reply-To:References:
-	 Content-Type:Content-Transfer-Encoding:MIME-Version;
-	bh=7yp5E0om0urD2ApjNKrS/+mNFncSv8N4/2hyCE/8XeA=;
-	b=xXl+z1nedFH3aQnJSQccWBz44uPRFTF/XJxpYFP8Bdv9aCqtxE3+Xu28ZJfewe77BfNj
-	 TA8e+vPC5oTK9SBLB1/zh0hnSwU16VhW8Z+yg4yKWbmS40UtBXRCbkF7z538vabpjrfb+
-	 4BqchUq/MApNdlvmxd4xvttucIhuFnPriKaXTZmwtfylHNVaj03GLXC2qnw2fHg7CAprc
-	 +n+CxsqAGJAwcwZOrGZ61IZu7Eo0+vEgmILipm/PmxXmKKYV/HmoHviHjVC7Yy7lSgjTq
-	 upXvUML0mVLhoqDR44APz9N/pkSE3dIggV9FYWk68iVn6sN8OaStozYHUbAaru1Xbeg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796756054;
+	h=DMARC-Filter:Received:Received:DKIM-Signature:DKIM-Signature:
+	 X-DKIM2-Info:DKIM2-Signature:X-DKIM2-Info:Message-Instance:
+	 X-ME-Sender:X-ME-Received:X-ME-Proxy-Cause:X-ME-Proxy:Feedback-ID:
+	 Received:From:Date:Message-ID:MIME-Version:Content-Type:
+	 Content-Transfer-Encoding:To:Cc:Subject:In-Reply-To:References;
+	bh=BGIUxDgN+5TWxiAPQZDz5T+v+NbSv7izD7GHsbS4owk=;
+	b=2aB/OVqZA3gsZXSlTocB11n/27KdWSweGB8T2Jwh4B+RTNFN/6rH5iZZv/Cj3c7pQWTb
+	 6RGt4jAfeiNxq02sj9lvZ+rOI5cv9S6Z2KmN5y7Sbl1vldKk4cGkj7X6KhVeVuDWV7cYo
+	 GAtfogYByO8XNFHvSbkL0Q0P/vLn2YbIuQNjBn0/4EZQjrH6Aw9DTfZ+VHBkUmke58g0W
+	 K91IPZbfcuXSTHyEycf98HlwUGgjLM0nzbuikPJEJZN1mgCM18e2mGWRkisHDJxYVulPT
+	 cpHFsOWp8Fdurgn0yCJGxzmH44gcGNVjBxYpoIYwvSVbhVHnaCKpL/6UaYHB7GvBDMA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=zd6i9E5X;
-	arc=none smtp.remote-ip=209.85.210.179
-Received: from mail-pf1-f179.google.com (mail-pf1-f179.google.com [209.85.210.179])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dmarc=none header.from=martontoth.dev;
+	spf=pass smtp.mailfrom=martontoth.dev;
+	dkim=pass header.d=martontoth.dev header.i=@martontoth.dev header.a=rsa-sha256 header.s=fm3 header.b=bvIfePTQ;
+	dkim=pass header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm1 header.b=p1H+68sf;
+	arc=none smtp.remote-ip=202.12.124.159
+Received: from fhigh-b8-smtp.messagingengine.com (fhigh-b8-smtp.messagingengine.com [202.12.124.159])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0A8B1606A32D
-	for <regressions@lists.linux.dev>; Tue,  8 Dec 2026 18:18:33 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 0A8B1606A32D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2B944606A330
+	for <regressions@lists.linux.dev>; Tue,  8 Dec 2026 18:54:14 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 2B944606A330
+Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=martontoth.dev
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=martontoth.dev
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=zd6i9E5X
-Received: by mail-pf1-f179.google.com with SMTP id d2e1a72fcca58-8b6b22be970so55681b3a.1
-        for <regressions@lists.linux.dev>; Tue, 08 Dec 2026 10:18:33 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796753913; x=1797358713; darn=lists.linux.dev;
-        h=mime-version:content-transfer-encoding:content-type:references
-         :in-reply-to:message-id:date:subject:cc:to:from:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=7yp5E0om0urD2ApjNKrS/+mNFncSv8N4/2hyCE/8XeA=;
-        b=zd6i9E5XwGOq8wtCUfUnYUaKOKUA378hDrw/q3W2Ohl1TSv2QVqg9t7BlKbxI2h8eU
-         SSR+31vsVfrmOolCCsxOyLEWqMGCKkUh+B1p7nLNGQGJ6S1s/zh9eQlNHaM3bVDWpI93
-         OQLjw0Mtf9KnH6HLMEser9vnPHPT2hP+TSDIPKU0VAY05QK7cme+3XgpOhX4O92glJgc
-         FH4Ez1Ne2O2AXHIBcbWr3zSrQrQHrsNWVr8ejVF5zdmZmAgDf32Q+iyziRgSJfkGLm9B
-         sL69sAfdrkn8c8S2iCIGGtUT76+7t3NpzhSyP6ptFCEqyJ/ms48tSYeUMYb52p/yNDN7
-         DA4w==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796753913; x=1797358713;
-        h=mime-version:content-transfer-encoding:content-type:references
-         :in-reply-to:message-id:date:subject:cc:to:from:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=7yp5E0om0urD2ApjNKrS/+mNFncSv8N4/2hyCE/8XeA=;
-        b=Tk1ah/jU6XCCIBLeckrNJkPCzJjNRTygiBMxwaebwRWBSHcfP2/ZbhVLOecDElyiS5
-         K5ENZKhckVWHQjtcKXIR54oh7PbZZfe18jgSUN15JPtaVvICFpP2dcMCWKuXfLxidz35
-         S7Fnk0g7aa9zqzew/TvhHjCYeZo5N+UdNfQbJfLHkEGkWrcshVtKq2RseXdXH/twRfCD
-         lmJHV1CvSyj2C+PqkqhqzHMrvbXfe1UwSn23+4XCxQcsBYfD0vozydiK+z+yk9uwfWyf
-         YPWs9XqVxOOFR4Pc1cHPxvaT28IfooyQudjK1n/ZdzfHX0AOJYM6aWK475s4F6bhtbYm
-         5xdg==
-X-Forwarded-Encrypted: i=1; AL+hErFJrl8GKVhMQ2NqFcEHlhMyl0zz8ev4AB7rn+iAuQED97/Pja+Ro9JvES40GF1tG56sjHkE3h7pHxh+Rg==@lists.linux.dev
-X-Gm-Message-State: AB4q+uHGiYvj5yG9cPRPp5rGFHgOXJDSh/qponaRmt3q+dHn7j4UX09g
-	K2WSpZ6owsuKOJBf9eXOjrhY+xF5ArajGQthEaJeh3HN2wuCN9o1Ilia
-X-Gm-Gg: AZFdTZcUit4QAbZVZKY0Z2REYtmD2ft8CxuqL6WHpCi5t+Oc5cu9Q5im/dQzQw/nwM6
-	KYf9Fec4zC2gULXoU4IoM7h+QU6rdgVitqrLcZvGA2Gdufr6NOJfi6Z9M6TqIadeQocqHjrlLez
-	Co+7QTTWIWUkV9lVDrO0QU/ZGAXtZCpxjSyMel/ECs53dOE0DVQyMLXV2N04fkqC0/2ddmUpZDT
-	9Kf7eXUc/MFuvlE3q0fmQjs7UrNhtLC8vTxos6sBU22p+9q7P8kKA+fkAdh9fqbDhlIUNd6Kt4r
-	FjS90Y/BYtz0gs6d1RjcM85fWdYcQf+wihzApEp7gggI0ilpo0AzMVy0PHGyXml5ZhVD7RT8IDA
-	IzzxDclN16P2AkQGlW/Zs3GGyd7rT2212T8OUAgQ4k8aimzmXk49JY/rajDtMrswGHi4kgT8pD0
-	xXy0CWt2f4xx6ThRWddK+YUrI7GPq4vP2oUAdNBN4kf/oS9p2I95ZtvOCFFITbuDt8niNxesCMj
-	p7sYOgU8yKM8vMQ6rB+pPZ9HzjytCr9UdWNbv1R10lmEbqFxeNokjkTkb5RCZGsQKqAG8S3UP3n
-	RGwcPWJgQCvBiB9AYQySOJAEdbiastSJRVv92eqZbFxTZdfLnr5ne5yU198=
-X-Received: by 2002:a17:90b:6cf:b0:3b7:e57f:ba82 with SMTP id 98e67ed59e1d1-3b86f6f7d82mr397909a91.29.1796753913215;
-        Tue, 08 Dec 2026 10:18:33 -0800 (PST)
-Received: from [127.0.1.1] ([186.153.252.80])
-        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3b8703a6915sm277046a91.2.2026.12.08.10.18.30
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Tue, 08 Dec 2026 10:18:32 -0800 (PST)
-From: Javier MV <javiermv@gmail.com>
-To: Andy Shevchenko <andriy.shevchenko@linux.intel.com>
-Cc: correctmost <cmlists@sent.com>,
- Mika Westerberg <mika.westerberg@linux.intel.com>, dmaengine@vger.kernel.org,
- regressions@lists.linux.dev, vkoul@kernel.org, linux-i2c@vger.kernel.org,
- linux-gpio@vger.kernel.org
-Subject: Re: [REGRESSION][BISECTED] Lenovo IdeaPad touchpad does not work when
- idma64 is present in initramfs
-Date: Tue, 08 Dec 2026 15:16:30 -0300
-Message-ID: <179675379010.7778.4448134525128150564@gmail.com>
-In-Reply-To: <axZ9L7RaWLgN6yt8@ashevche-desk.local>
-References: <20260204123107.GN2275908@black.igk.intel.com>
- <5ed53c66-69e9-45e1-9b89-e3d555ff412c@app.fastmail.com>
- <aYNHeqYYa9ixrksM@smile.fi.intel.com>
- <e7a0d992-ed5c-4435-b567-e0b873360a48@app.fastmail.com>
- <72c71247-8b54-4820-b25d-34f659e7f957@app.fastmail.com>
- <20260204153402.GR2275908@black.igk.intel.com>
- <0d13a547-5f4c-4d5b-83e2-3530469d36c1@app.fastmail.com>
- <20260205103129.GT2275908@black.igk.intel.com>
- <1654dd48-c86b-4756-82cf-d1fec5732d60@app.fastmail.com>
- <179648820320.14288.1822100622136732138@gmail.com>
- <axZ9L7RaWLgN6yt8@ashevche-desk.local>
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 8bit
+	dkim=pass (2048-bit key, unprotected) header.d=martontoth.dev header.i=@martontoth.dev header.a=rsa-sha256 header.s=fm3 header.b=bvIfePTQ;
+	dkim=pass (2048-bit key, unprotected) header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm1 header.b=p1H+68sf
+Received: from phl-compute-10.internal (phl-compute-10.internal [10.202.2.50])
+	by mailfhigh.stl.internal (Postfix) with ESMTP id A43F27A02B6
+	for <regressions@lists.linux.dev>; Tue,  8 Dec 2026 13:54:13 -0500 (EST)
+Received: from phl-frontend-03 ([10.202.2.162])
+  by phl-compute-10.internal (MEProxy); Tue, 08 Dec 2026 13:54:13 -0500
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=martontoth.dev;
+	 h=cc:cc:content-transfer-encoding:content-type:content-type
+	:date:date:from:from:in-reply-to:in-reply-to:message-id
+	:mime-version:references:reply-to:subject:subject:to:to; s=fm3;
+	 t=1796756052; x=1796842452; bh=BGIUxDgN+5TWxiAPQZDz5T+v+NbSv7iz
+	D7GHsbS4owk=; b=bvIfePTQePvG8ILojTRdT8waxkmj5gw7X4CFk17NWo/kGSjU
+	VZpGoQ11VRSuMj6oTDGpCsmmYjG5VDsR3CUVfdefJQtWDHiMtOch3CjelfvbOSGF
+	LGl7nKV+X7FfTfH5SuEiF6R+9jVYj34Bcdpemn1l5VWJ9rYJ0KcaZNi4WKTjJrr/
+	4Om5Sd7pEAOwbIi/6t18B8mZ3u++6hzCfrDqMKu8boUHFY5MijlHnHsWslrzB3Hd
+	daXQJxr/kXhW9xcyZpwb8wCshZ2wNXJHhk16inHLNmcJd4M7IhYyy2xLTvl2SEFb
+	yFwgQx0EiyiaxIGXFQErlifFYErjCdQ4GeoHaQ==
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=
+	messagingengine.com; h=cc:cc:content-transfer-encoding
+	:content-type:content-type:date:date:feedback-id:feedback-id
+	:from:from:in-reply-to:in-reply-to:message-id:mime-version
+	:references:reply-to:subject:subject:to:to:x-me-proxy
+	:x-me-sender:x-me-sender:x-sasl-enc; s=fm1; t=1796756052; x=
+	1796842452; bh=BGIUxDgN+5TWxiAPQZDz5T+v+NbSv7izD7GHsbS4owk=; b=p
+	1H+68sf3LaXQitUx3RBKH1AEkx60wBWygORmXvfhzCvBb5Zo0bLAUafEkxNMtYvl
+	Is9toRKOCJuGMga5gCvDNHSeemCkKug71YvffTqTQj9Ib+iB9r1CKT7ARj34pVHE
+	abycRbIEWolXzdL0ckmMw9LVb76SwzAWFOYlD884cEe4jOvcHpj4f5SpKhGttB0B
+	vqy9iwDBIZu1DvrNlNhKRhPHBECoyEwEoLZeX/O9gFwwUOHK7Ht7jGJZDFrJIc1U
+	Yxr0r9Jft3T1aUK0s4UK1uQsediwLhX4MBnCRVuyd8Pzlz3ajGbXd5h7B+wsDx4U
+	cE0YHYmBsw97Wtl9wf2eA==
+X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
+	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
+	action=sign d=martontoth.dev a=rsa-sha256;
+DKIM2-Signature: i=1; m=1; t=1796756052; d=martontoth.dev;
+	mf=PG1hcnRvbkBtYXJ0b250b3RoLmRldj4=;
+	rt=PHJlZ3Jlc3Npb25zQGxpc3RzLmxpbnV4LmRldj4=;
+	s=fm3:rsa-sha256:KEQcywv4y54DkhBPORl3cBVw0UHwv+NIwI4fixrA8ZLmODL
+	XSH0fSYvkbrW4GRjaAdYLQ4RFwC5vBsP8Zqjj6QyshFsjmn2v8A5e2NdUrxWCz0w
+	utMeoSIEDhph/BG+GjAOrEO+y65O5ytsuSkc2KAkGwVCaErAooHHRE7nMYZo+g9T
+	c4aUPjXO/3zjOY0opA4F+m1r01dOLqZC6iXz726Pltu5Iw9UpT1VUnicQst7xVjL
+	OgX6LgYEewvQAopwakHZ8bH+M8Rvc7zWlei/30jCOJ6N6npsfc8rjQTeEkg/S30o
+	bveQMk+2DlV91c36qsoKGy27NkiSkh1+JG3L6cg==;
+X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
+	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
+	action=mi-m=1; hc=12;
+	hn=cc,content-transfer-encoding,content-type,date,feedback-id,
+	from,in-reply-to,message-id,mime-version,references,subject,to;
+Message-Instance: m=1; h=sha256:BDuwTw/1pGgrrn8B/rHjQdLhTO5Q0kJQu62BkTcF8z4=:jf7ruOVj34MbMPXXC2KEVmLdFIGxymRJsd9Cgl4Ensg=;
+X-ME-Sender: <xms:U1IYa5G5xg9ogegOIWT2GjTm0GSri-wfQK5J4dgNXbroh6p9_gFjgA>
+    <xme:U1IYaxZKdkLWYwUvJ5AEPKf_B7VWLfz8F3erKg5LsnayGU63ailjvo-pVY9QVcUe7
+    234z5L-ZlXAQaCM0T9UuFmA4rpJkxE8dQZlwq41od1zMCYM64wbNrA>
+X-ME-Received: <xmr:U1IYa1wnU0-OGumB2juqni52ery7XEvcyHlTiu1ySLiPRu4FkJVMz2ZSMrzPjfl7PZjr-fsSRoqzCGGYEhUpWQRTAjBbLZaKFg>
+X-ME-Proxy-Cause: dmFkZTG1wT+hVJrIB8xAsCIZZwRzkcXnPmpAmB45PeE3+Iq/ty3Pl0/PQPf3Ln+RWdkBKM
+    crByOBuPYdC91OmAKTv7FYYVWpnrX2ZneIIZTVjalBunpPY+aSQrTbtGG8hzZJBjFmrJAX
+    iFYujVZUFbYGBG3gY0Kfiwfqn0d97Kag8YZZRynsyyPOb3SNbpY2n/1arscXC8EEmmXCmq
+    z9zkLUnFoJNhqWpuTJwWbERqDiGKznfBLfG8Ygbe1Pjh+iWkHllGr1yBOdDqGTvyuv97dR
+    7Cl7zgrE8ZBJn70bnUwIClYCqH496pNf8O/aXbWygPAA0npHsOaO0RdgQEuLHkwHdAOaYu
+    JPm7y3Rtjs5WerWBh02WT5KKRJRPx1GOXehLxWQTQj/GBdrWIWalcRcYuljFbujQHeMcH8
+    iRJDK2IqZlFYzR8wfI6R3R7gka1WWre18Xpr/BrxlZIFqMAe2vmo+1yAE+k0yyB4YVBWbg
+    0wWTNkEuE24236RFuTTdgx+cgvPVRIvlG+5oLyD/tvSJ9+89SDsSlcaaSYTq58Fg/I0Pgz
+    nWWbWhCbc9kLekVculUNsCW2tkOla0W/oITZDiTw4qbKsDmLqIuKyzCh8vR88b5BiDklEZ
+    bkAyBPQFLAe29+jx/BDfvl5VRjiAbgjOkKYJNwM05S3e1aCUKhm8D1ii3VEg
+X-ME-Proxy: <xmx:U1IYa7ThlmXfSt2d9nR31zHWF1JX7djP6DBQqIG4O8MchT1XP5Al8A>
+    <xmx:U1IYa6I6to2EuGe46tcEQeDbtoYkOKubvrvN7Glm7KMWYzj9YcD3Ng>
+    <xmx:U1IYa6WTDlvBLV7vAzF4smJG5L00yzlHM2rDP5qAuhhgbu-Xw9C_sQ>
+    <xmx:U1IYa2TdcZlenAJptncfL3hoj15OzWVVyzX4WpBuH_J5BVWhwgyWvw>
+    <xmx:VFIYazAn9kU7qCEQZCedPQTYgI-WZ0LLgxtXzZeOTPjXVlhEYoihj4M2>
+Feedback-ID: i07814980:Fastmail
+Received: by mail.messagingengine.com (Postfix) with ESMTPA; Tue,
+ 8 Dec 2026 13:54:10 -0500 (EST)
+From: Marton Toth <marton@martontoth.dev>
+Date: Tue, 08 Dec 2026 19:52:45 +0100
+Message-ID: <1796755965.e9e408db17dc@martontoth.dev>
 X-Mailing-List: regressions@lists.linux.dev
 List-Id: <regressions.lists.linux.dev>
 List-Post: <mailto:regressions@lists.linux.dev>
@@ -112,65 +118,92 @@ List-Unsubscribe: <mailto:regressions+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:regressions+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: 8bit
+To: Zijun Hu <zijun.hu@oss.qualcomm.com>
+Cc: Thomas Zeitlhofer <thomas.zeitlhofer+lkml@ze-it.at>,
+    Greg KH <gregkh@linuxfoundation.org>,
+    luiz.von.dentz@intel.com, sashal@kernel.org,
+    stable@vger.kernel.org, patches@lists.linux.dev,
+    linux-bluetooth@vger.kernel.org, regressions@lists.linux.dev
+Subject: Re: [PATCH 7.3 0291/1005] Bluetooth: hci_conn: Fix SCO/eSCO Transport_Unit_Size for HCI data path
+In-Reply-To: <dce6ba32-bd35-46f7-af6a-84936fa2b7b7@oss.qualcomm.com>
+References: <20261125143828.554045091@linuxfoundation.org> <axFfOf7RbS51mN8S@x1.ze-it.at> <dce6ba32-bd35-46f7-af6a-84936fa2b7b7@oss.qualcomm.com>
 
-On Mon, Dec 07, 2026 at 11:32:31AM +0200, Andy Shevchenko wrote:
-> On Sat, Dec 05, 2026 at 01:30:03PM -0300, Javier MV wrote:
-> > Two things I couldn't verify, in case someone knows or can find out:
-> > whether the ITSS inverts IRQ 27, which would make the idle line read
-> > as asserted, and whether the firmware routes pad 82 to the IO-APIC on
-> > purpose.
+On 12/5/2026, Zijun Hu wrote:
+> This change sets [Input|Output]_Transport_Unit_Size to 0, as required
+> by BT Core Spec since at least v4.1.
+> Only BT firmware uses these values, but we don't know how.
 >
-> You can add apic=debug to the kernel command line and check the flags.
+> 1. Does the headset software include this change?
+> 2. Do other headsets have the same issue?
+> 3. Are there any additional logs, such as kernel/btmon/journal logs?
 
-Thanks, I did:
+Hi,
 
-  IOAPIC[0]: Preconfigured routing entry (2-27 -> IRQ 27 Level:1 ActiveLow:1)
+I see the same regression on a second Intel controller, and have a
+btmon trace that shows where it fails.
 
-The IO-APIC treats a low line 27 as asserted. With RXINV = 0 on pad 82
-and the touchpad's line idle high, the line can only read as asserted
-if the ITSS inverts it, so that step is consistent, even though I still
-can't read the ITSS bit itself.
+Controller: Intel Wireless-AC 3168 Bluetooth (USB 8087:0aa7)
+  hci0: Legacy ROM 2.x revision 5.0 build 25 week 20 2015
+  hci0: Intel Bluetooth firmware file: intel/ibt-hw-37.8.10-fw-22.50.19.14.f.bseq
+  hci0: Intel BT fw patch 0x43 completed & activated
+Headset:  Sony WH-1000XM5
+Software: Arch Linux, bluez 5.88, pipewire 1.6.12, wireplumber 0.5.19
 
-> A missed one:
->
->  - Push OEM to fix the BIOS (unrealistic, I think)
+Kernel 7.3.6: HFP works (mSBC calls lasting hours).
+Kernel 7.3.7: HFP fails with both mSBC and CVSD; A2DP is fine. PipeWire
+logs "Failure in Bluetooth audio transport", same as Thomas reported.
 
-I gave it a try anyway. So far I know of three Lenovo product lines
-with this storm on IRQ 27, each with its own BIOS:
+To your questions 1 and 2: the headset is not involved. The local
+controller rejects HCI_Enhanced_Setup_Synchronous_Connection in its
+Command Status, before anything is sent over the air:
 
-  - ThinkBook 14 G4 IAP (21DH), BIOS JFCN51WW, Alder Lake-P, FocalTech
-  - IdeaPad Slim 5 16IRU9 (83FW), BIOS PFCN14WW, Raptor Lake, ELAN
-    (correctmost's)
-  - XiaoXin 14 IAH8 (83BF), BIOS LACN42WW, Alder Lake-P, ELAN
-    (runzi.wang's report in this thread, 2026-06-27)
+< HCI Command: Enhanced Setup Syn.. (0x01|0x003d) plen 59  #382 [hci0] 1.728987
+        Handle: 256
+        Transmit bandwidth: 8000
+        Receive bandwidth: 8000
+        Transmit Coding Format:
+          Codec: Transparent (0x03)
+        Receive Coding Format:
+          Codec: Transparent (0x03)
+        Transmit Codec Frame Size: 60
+        Receive Codec Frame Size: 60
+        Input Coding Format:
+          Codec: Transparent (0x03)
+        Output Coding Format:
+          Codec: Transparent (0x03)
+        Input Coded Data Size: 16
+        Output Coded Data Size: 16
+        Input PCM Data Format: 2's complement
+        Output PCM Data Format: 2's complement
+        Input PCM Sample Payload MSB Position: 0
+        Output PCM Sample Payload MSB Position: 0
+        Input Data Path: HCI
+        Output Data Path: HCI
+        Input Transport Unit Size: 0
+        Output Transport Unit Size: 0
+        Max latency: 13
+        Packet type: 0x0380
+          3-EV3 may not be used
+          2-EV5 may not be used
+          3-EV5 may not be used
+        Retransmission effort: Optimize for link quality (0x02)
+> HCI Event: Command Status (0x0f) plen 4                  #383 [hci0] 1.729700
+      Enhanced Setup Synchronous Connection (0x01|0x003d) ncmd 1 #382 (0.713 msec)
+        Status: Invalid HCI Command Parameters (0x12)
 
-The changelogs of the later releases (up to JFCN51WW, PFCN19WW and
-LACN44WW) don't mention the touchpad, I2C or GPIO. I asked Lenovo on
-their forum to clear GPIROUTIOXAPIC on the touchpad's interrupt pad,
-and asked affected users to post their model and BIOS version there:
+The retry (#386) is rejected the same way. Transport_Unit_Size is the
+only field 3efdadae3a25 changes, so this older Intel firmware refuses 0
+there regardless of what the spec says. A spec-compliant default still
+needs a fallback for these controllers, e.g. a quirk or retrying with
+the previous values on 0x12. Otherwise this should be reverted, since
+it breaks HFP on existing hardware in stable and LTS kernels.
 
-https://forums.lenovo.com/t5/Other-Linux-Discussions/I2C-touchpad-fails-on-Linux-irq-27-nobody-cared/m-p/10056794
+I can send the full btmon capture and test patches on this hardware.
 
-runzi.wang reported that acpi_osi=Linux fixes it on the XiaoXin. On
-the ThinkBook it changes nothing: pad 82 still reads 0x80100102 at boot
-and IRQ 27 is still disabled.
-
-> >   - The same, limited by DMI to affected models, if a general change is
-> >     too risky.
->
-> Maybe. But it's already quite a long list of the machines and in some
-> cases the IOxAPIC RTE is not #27.
-
-If Lenovo doesn't act, would a DMI quirk be acceptable as a stopgap? If
-so, where would you want it, and what data per machine should I collect
-from the people who report?
-
-One caveat on any fix in pinctrl-intel at probe time: on Arch-based
-distributions pinctrl_tigerlake is a module loaded from disk. In my
-failing boot it probed at 2.917 s and IRQ 27 was disabled at 2.980 s,
-so the routing would be cleared only ~60 ms before the line is
-disabled. It would only beat the storm reliably with the pinctrl driver
-in the initramfs or built in.
+#regzbot introduced: 3efdadae3a252b14ca1f62b16e31a9aa7c5d30cf
 
 Thanks,
-Javier MV
+Marton Toth
+
