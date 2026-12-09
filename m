@@ -1,49 +1,115 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=217.140.110.172
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=170.10.133.124
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796833180;
-	b=1p5fYm7fandFRRrdtkKumDDkbl7Ht9Y2grjIa9KAte6skTyC87z0kPCgCP6z6h5N0sro
-	 TTsQ5QGa0BtHjE4ndGfftAuCHnYF4QaaOL8SySA3uKzcWwmuh6s65R4AAu4EKaDBjvyHe
-	 JVtTpLTTSGAvB8Bh+5vogfX5AFttJi6tMFHQzumEKtKhzYSuLegclDUzS0KwA5A7V+sIg
-	 p0m0bqTlalCnCPkm4MnQHvb0dXIDHaCnIGdg6zRjQqLvT2Cm/2nBfuJt/xzOKCZ7ikNO+
-	 52thYBjKng53aFaaogEBAyT4xs9AW4sMznwbp4YuQBbWUTliHa+EHCzOPU7WbadETTw==
+	t=1796837113;
+	b=k5mEDFq1WyzMJtJrRM9wlEtw/XXMmTHJ1WuYibZAOZCxxPLfi526JCVeHIK66T03V/Tt
+	 N19RI4jsMe1ATV7hRUFjUwqVPmBq/rX/SA2sLI4YXt8i/WArq4mt/hpukDfUR9UcihfZJ
+	 InTVJ9u3FL7ffW+XCQIlMNKDS1UQ+9FEFHEWmgDiinjVm1ifgjQcd9e3z3Tc7/kPjNITE
+	 3uu8xSSMpCnJzxeQkKkuS1fgrk+9IcBOV6ikPfap0gKagcHzwd/+PL0ePbQjeCqpSgqLx
+	 ZZJzXZCO0Hfm0PLsMObCjLtPgSqdgdFKUk6PSTOsbWm/6Q0blhXDp3SDCidOG384HbQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796833180;
-	h=DMARC-Filter:Received:Received:DKIM-Signature:Message-ID:Date:
-	 MIME-Version:User-Agent:Subject:To:Cc:References:From:
-	 Content-Language:In-Reply-To:Content-Type:Content-Transfer-Encoding;
-	bh=OPb2lvV4HFDZ2ZyhNq8/jwB5MnkPkp+griZJGjJXW9Y=;
-	b=KvRvnSMI+yjye1q56vdv2B1FpT119iA6EgftMqnLc/pkMReRUoc60j2j+Z+DV3BzSPA2
-	 5EFzh5a/HFz39P/p4Z8c+qq8zGQ1hH1e/8HT6Svd8M4cBX9keSdO6FZ6Yn/m9WDadBGfd
-	 S2MK67FYZp4qDG74XhZXKYmXnbOvZHF/c4jpWHL6jwP8Gxxm8GhN/VFtcB5D9kc5X9rPD
-	 KhzGzf0vY5qQcgJzgiwJUymt+jra0bOmQ5wbPa1Og3f+apQyy9HAZLm5K8wyz4/zzQZyd
-	 keaOu99Sp+0F6I7qpiFrz5NHorXp9ydMgLD9hJpCVDnoBNiiINPtUf1Orox6Iu262vQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796837113;
+	h=DMARC-Filter:DKIM-Signature:X-MC-Rep:Received:X-MC-Unique:
+	 X-Mimecast-MFC-AGG-ID:Received:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
+	 X-Received:Received:Message-ID:Subject:From:To:Cc:Date:In-Reply-To:
+	 References:User-Agent:MIME-Version:X-Mimecast-Spam-Score:
+	 X-Mimecast-MFC-PROC-ID:X-Mimecast-Originator:Content-Type:
+	 Content-Transfer-Encoding;
+	bh=77GVVakMujb3ZPjhCIO8O/MNTJq2Jq+D7Ofn/9GH/fk=;
+	b=14V49uc6UvtGnAxdmnLH8ZWHuzgbIqyxNbHfa7Gdodbinl2aO4jne0ub+hLdtnjE9qwS
+	 NlbTn1zG+PxvAZZzC+cQyxra/CY9I05GssF7EDNI9SHA0viU5E1sfPtqiSXFigsqBSA1f
+	 TLBb5qhX9f8tLCaCpfGXFIPwMyzd/BFohOSgUQwEgnkZuv4EztuZsy20PlBOeA33i70tI
+	 nBbfBs2HKynPKe8AHygQMfqopjPEmCivam+JxR4+vLBJqPIx+WTiVzB2VWgcsHzTmZcOc
+	 sxLqjeq4gZqiv9nuoTItMmJXxErVAbKMBUDRkAdgrjkBsgGBOhayccnpYtKtfVOQyGw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=arm.com;
-	spf=pass smtp.mailfrom=arm.com;
-	dkim=pass header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b=Q1odLnAU;
-	arc=none smtp.remote-ip=217.140.110.172
-Received: from foss.arm.com (foss.arm.com [217.140.110.172])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id 1AE95606A31D;
-	Wed,  9 Dec 2026 16:19:39 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 1AE95606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=arm.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=arm.com
+	dmarc=pass header.from=redhat.com;
+	spf=pass smtp.mailfrom=redhat.com;
+	dkim=pass header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=NhKrUzcL;
+	arc=none smtp.remote-ip=170.10.133.124
+Received: from us-smtp-delivery-124.mimecast.com (us-smtp-delivery-124.mimecast.com [170.10.133.124])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	(No client certificate requested)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 63553606A33B
+	for <regressions@lists.linux.dev>; Wed,  9 Dec 2026 17:25:13 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 63553606A33B
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=redhat.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=redhat.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b=Q1odLnAU
-Received: from usa-sjc-imap-foss1.foss.arm.com (unknown [10.121.207.14])
-	by usa-sjc-mx-foss1.foss.arm.com (Postfix) with ESMTP id 980F4143D;
-	Wed,  9 Dec 2026 08:19:36 -0800 (PST)
-Received: from [10.2.212.23] (e121345-lin.cambridge.arm.com [10.2.212.23])
-	by usa-sjc-imap-foss1.foss.arm.com (Postfix) with ESMTPSA id DE7223F7B4;
-	Wed,  9 Dec 2026 08:19:37 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=simple/simple; d=arm.com; s=foss;
-	t=1796833179; bh=abEtnfRB1818MCaHdr8rfsaw2e1NIFEJuttD84sl9pM=;
-	h=Date:Subject:To:Cc:References:From:In-Reply-To:From;
-	b=Q1odLnAUIWU+AGFQ3+7A8g7JvVmLafNzSP/WzR/KQxKtGIAOqyX1gvkG31oDECFFQ
-	 12VqM2ZfruflyWn4tE5+fpN+wH9wniL6fQNrxRxSX6JJLFqXZSqJj0NvwOiCc3KSGn
-	 K7HMZ8qW/hZInkopBpG26EWpV/JyzejfXEpSQbPY=
-Message-ID: <4cf3ea0f-2aea-4d55-a460-2b16d9f20464@arm.com>
-Date: Wed, 9 Dec 2026 16:19:29 +0000
+	dkim=pass (1024-bit key) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=NhKrUzcL
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=redhat.com;
+	s=mimecast20190719; t=1796837112;
+	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
+	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
+	 content-transfer-encoding:content-transfer-encoding:
+	 in-reply-to:in-reply-to:references:references;
+	bh=77GVVakMujb3ZPjhCIO8O/MNTJq2Jq+D7Ofn/9GH/fk=;
+	b=NhKrUzcLaMFo0R/00E8dgjdktDpUHVtufE5X+b8Ev5nhPS1StJEjbl6ms2s6gC4gytio6j
+	seEOeVazn+aev8EDV0xvBabX9moXxBD5VQQ6NXCTExXMF9h+u9JW7wxT7EXpTh0Gasb16l
+	xypIjRNKeH+f7834vPa64p8s6BzwNGY=
+X-MC-Rep: binary re single
+Received: from mail-qt1-f200.google.com (mail-qt1-f200.google.com
+ [209.85.160.200]) by relay.mimecast.com with ESMTP with STARTTLS
+ (version=TLSv1.3, cipher=TLS_AES_256_GCM_SHA384) id
+ us-mta-354-yYw4zQF9O8-lcFLvhSTSrQ-1; Wed, 9 Dec 2026 17:25:10 +0000
+X-MC-Unique: yYw4zQF9O8-lcFLvhSTSrQ-1
+X-Mimecast-MFC-AGG-ID: yYw4zQF9O8-lcFLvhSTSrQ_1796837109
+Received: by mail-qt1-f200.google.com with SMTP id d75a77b69052e-537548d4bc0so20417001cf.2
+        for <regressions@lists.linux.dev>; Wed, 09 Dec 2026 09:25:09 -0800 (PST)
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796837109; x=1797441909;
+        h=mime-version:user-agent:content-transfer-encoding:content-type
+         :references:in-reply-to:date:cc:to:from:subject:message-id:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=NgOrU/OL0ZdDQy2baGUj9Ixy0fSEWt4xAQpIHfX2jT4=;
+        b=s321WnbxiMAaEzEwH5U6WVr2GHAIq6nGeadePqaFEshx6g2o3nZJV1CyPvRj8o5U2M
+         cYUVzO8mGS1ftcWmGf3q06C4jrGBqiRPYhv5yCAJ+JUi8ABC65lA25OC/9yyANFLHM/C
+         5wne/kQHRuTLRiczXQ9OvjRoNQ4jsdw/X23swMNIMWqya6IAyhTG5pW+hUpXa4So003G
+         /EEYWk9w156OYgTaT/63qRcaZI3om3Iybm+T9UCaVCvrs4FmST4T9ZnjP0nW8++eZenR
+         PhKV30oj+qlNaYwnjqaaaHiNzwqlGHKNdshcBNlVLCR5/HbCRFMnJ5cUSzEvfH0aojOY
+         30oA==
+X-Forwarded-Encrypted: i=1; AL+hErFsZJsl+K0L0yIDbNKg8MiJZTB1ns/P47PBjFUaqKEvQNfSmjtKiFY7TuCkYBZ0/koXwlpwUvAP9R+5Hw==@lists.linux.dev
+X-Gm-Message-State: AB4q+uFMvNCyoDme79B7v3kZVQGHi5EBGnLKP+v7QYz7XWoD9OrqrR9r
+	T2r5tzsJmOgYmiONtWUXPzgCCYqmz/p8k77EoFIweUDLiQwnr0AfEdaIr+etafH5S+At/BftCvN
+	pcQ64eQNn/2jYQtGtqCqz4yohMcARsDcQJsOl3n12qeRrimzCn0iJlQQxjzydbWzg
+X-Gm-Gg: AZFdTZc2DiCjNfdRB/4YFKq5atIqJV0kzy7/bMjT8WV7V/6vkL85oK7INcTE0lhLyNN
+	x1D0bAAOtVNz3BHTqMe1xZR3n2h610onjlSwsefx4K+pD/aP0EeoCFkqE9LnmiQb2WiNlDx7KWz
+	kUv3/NWQnnhooVkrdVodzOPaD1erZLoMkpyVF5/m4ugwDhcFXTiwaRhhwpeBjDGoqTWAr9wALpl
+	9S4FzszGwWYfhu9yKIMVRfeu6wsSXInOVX+scMSye55/u5n2Mv540W1iRCc/7cMog+lxqHoerJ+
+	VMOqKdFgp1PxPI29dDLF7fuMdu7USOSFEMSA7+H8nL3oHv7mlqoebQ9/lprX0yu9gYHMiTV18PY
+	8+bBT6aZ7+nQYX/fmRi639pPAR4otukfotw68oEyC+NcWlY6H+EBey23C5Htcb1GPt9bTjvZzlW
+	D43XybC99YkrKMO3m7S5GgDdOR39ygar5nixNyr/FpyZB8LyxjfA9NkAysbaqNJKklITBZl2g=
+X-Received: by 2002:a05:622a:4296:b0:55d:2e32:fea0 with SMTP id d75a77b69052e-55e7da74da0mr51556121cf.67.1796837109360;
+        Wed, 09 Dec 2026 09:25:09 -0800 (PST)
+X-Received: by 2002:a05:622a:4296:b0:55d:2e32:fea0 with SMTP id d75a77b69052e-55e7da74da0mr51555241cf.67.1796837108664;
+        Wed, 09 Dec 2026 09:25:08 -0800 (PST)
+Received: from loberman-thinkpadp16gen3.rmtusma.csb ([2600:6c65:2440:d8c:aa2b:ddff:fe88:da74])
+        by smtp.gmail.com with ESMTPSA id 6a1803df08f44-923c31484fesm22720346d6.19.2026.12.09.09.25.06
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Wed, 09 Dec 2026 09:25:07 -0800 (PST)
+Message-ID: <7832a248e041987a7138fabe16713cc94cef6d6c.camel@redhat.com>
+Subject: Re: [PATCH v2] iommu/vt-d: Disable superpages on Haswell when
+ integrated graphics is enabled
+From: Laurence Oberman <loberman@redhat.com>
+To: Tobias Laas <tobias.laas@posteo.de>, linux-block@vger.kernel.org, 
+	linux-ide@vger.kernel.org, iommu@lists.linux.dev,
+ linux-kernel@vger.kernel.org
+Cc: sashiko-reviews@lists.linux.dev, Johnathan Chan
+ <johnathanc@novasilicon.dev>,  =?UTF-8?Q?=C5=A0imon_Posp=C3=ADchal?=	
+ <70sp@protonmail.com>, Thorsten Leemhuis <regressions@leemhuis.info>, Baolu
+ Lu	 <baolu.lu@linux.dev>, Bart Van Assche <bvanassche@acm.org>, Lu Baolu	
+ <baolu.lu@linux.intel.com>, Jason Gunthorpe <jgg@ziepe.ca>, Joerg Roedel	
+ <joro@8bytes.org>, Damien Le Moal <dlemoal@kernel.org>, Jens Axboe	
+ <axboe@kernel.dk>, David Woodhouse <dwmw2@infradead.org>, Will Deacon	
+ <will@kernel.org>, Niklas Cassel <cassel@kernel.org>, Aigeus
+ <info@aigeus.net>, 	regressions@lists.linux.dev
+Date: Wed, 09 Dec 2026 12:25:06 -0500
+In-Reply-To: <E4121B91-F16A-4673-9017-1981FA49ABEC@posteo.de>
+References: <5AF52F95-D2CC-4D90-85FD-5EAA3096ADEA@posteo.de>
+	 <sashiko-outbox-256317@kernel.org>
+	 <E4121B91-F16A-4673-9017-1981FA49ABEC@posteo.de>
+User-Agent: Evolution 3.60.2 (3.60.2-3.fc44)
 X-Mailing-List: regressions@lists.linux.dev
 List-Id: <regressions.lists.linux.dev>
 List-Post: <mailto:regressions@lists.linux.dev>
@@ -53,236 +119,188 @@ List-Unsubscribe: <mailto:regressions+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:regressions+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: iommu/vt-d: data corruption, AHCI gets IOVAs inside its RMRR (HP
- Gen8)
-To: Pe3k <pe3cek@gmail.com>, Baolu Lu <baolu.lu@linux.intel.com>
-Cc: iommu@lists.linux.dev, David Woodhouse <dwmw2@infradead.org>,
- Joerg Roedel <joro@8bytes.org>, Will Deacon <will@kernel.org>,
- Damien Le Moal <dlemoal@kernel.org>, Niklas Cassel <cassel@kernel.org>,
- regressions@lists.linux.dev, Jerry Snitselaar <jsnitsel@redhat.com>
-References: <CAGvcwsDdKSZe0reeuT0eQabaSbM6+KAfwFimxiqhvKrjD2nQeg@mail.gmail.com>
- <3304e166-c2e6-4bda-bc75-46ca73f836e1@linux.intel.com>
- <CAGvcwsDMECLevqiy5iY2LOpPAoFknYVp+bJ+HDX8YemdzeUJCA@mail.gmail.com>
- <CAGvcwsBkQbYmHpMGHT3oRYKZDs+5VBJRFK9YJOGDJxh9WCtmZw@mail.gmail.com>
- <84d6edb4-b85c-405d-b22c-693d4ea5451a@arm.com>
- <CAGvcwsDGF5ZO+NFigkYcMemr5OmfeSkgvFFMdnSiX_R1sb19TA@mail.gmail.com>
-From: Robin Murphy <robin.murphy@arm.com>
-Content-Language: en-GB
-In-Reply-To: <CAGvcwsDGF5ZO+NFigkYcMemr5OmfeSkgvFFMdnSiX_R1sb19TA@mail.gmail.com>
-Content-Type: text/plain; charset=UTF-8; format=flowed
-Content-Transfer-Encoding: 8bit
+X-Mimecast-Spam-Score: 0
+X-Mimecast-MFC-PROC-ID: T6oNno6CcBxphSA2B9qBo8D5qm8BuouHszH2RZtfhxA_1796837109
+X-Mimecast-Originator: redhat.com
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
 
-On 09/12/2026 6:09 am, Pe3k wrote:
-> Hi Robin,
-> 
-> Thanks for the explanation. Understood that the real fix is untangling
-> iommu_dma_init_domain() into its domain and device parts and hooking it
-> into iommu_setup_default_domain(), and that this is not a quick change.
-> 
-> Since the current behaviour silently corrupts disk data on these
-> machines (since 5.11), would a minimal interim fix be acceptable for
-> mainline and stable until then? For example the one-line change, or a
-> variant limited to the boot-time probe path. Or is it better to wait
-> for the rework?
+On Wed, 2026-12-09 at 12:27 +0000, Tobias Laas wrote:
+> Intel Haswell client processors have two DMAR units, one for the
+> integrated graphics (dmar0) and one for all other devices (dmar1).
+> While
+> the latter supports superpages, they must be disabled when the
+> integrated
+> graphics is enabled to avoid DMAR faults. According to section 3.1 of
+> volume 1 of the Intel Haswell client datasheets (328897-010, 328901-
+> 006
+> and 329001-007), the BIOS is required to disable superpages in this
+> case,
+> but unfortunately some implementations don't.
+>=20
+> This can result in DMAR faults like:
+> DMAR: DRHD: handling fault status reg 3
+> DMAR: [DMA: Write NO_PASID] Request device [0000:00:1f.2] fault addr
+> 0xff400000 [fault reason 0x0c] non-zero reserved fields in PTE
+>=20
+> Before v6.13-rc1, the superpage level used was the smallest common
+> denominator across all DMAR units. Since the Haswell graphics DMAR
+> unit
+> reports SLLPS =3D 0, superpages were not used when the integrated
+> graphics
+> was enabled. In this case, the BIOS exposes two DMAR units; it only
+> exposes one DMAR unit when integrated graphics is disabled.
+>=20
+> Commit c376a3456d8b ("iommu/vt-d: Remove domain_update_iommu_cap()")
+> changed this by determining the supported superpage level
+> independently
+> for each DMAR unit. So the non-graphics DMAR unit can now use
+> superpage
+> mappings even though the graphics DMAR unit does not support them,
+> resulting in the faults described above.
+>=20
+> Various non-graphics devices can trigger these when intel_iommu=3Don,
+> including an NVIDIA GeForce GTX 970 passed through to a QEMU/KVM
+> guest,
+> an AMD Radeon RX 5500 XT, and the Intel AHCI controller (device
+> 1f.2).
+>=20
+> The issue becomes easier to trigger with commit 9b8b84879d4a ("block:
+> Increase BLK_DEF_MAX_SECTORS_CAP") 6.17-rc1, which increased the
+> default
+> max_sectors limit from 2560 to 8192. Since a superpage mapping can be
+> used
+> for I/O requests when max_sectors =E2=89=A5 4089, this change uncovers th=
+e
+> problem
+> on my system: the kernel fails to mount the rootfs (XFS) on a SATA
+> SSD
+> connected to the Intel AHCI controller due to DMAR faults.
+>=20
+> The issue can also be reproduced with the following commands:
+> echo 4096 > /sys/block/sda/queue/max_sectors_kb # Only needed before
+> =C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=
+=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=
+=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=
+=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0 # v6.17-rc1
+> echo 64 > /proc/sys/vm/nr_hugepages
+> fio --name=3Dsp --filename=3D/dev/sda --direct=3D1 --readonly \
+> =C2=A0=C2=A0=C2=A0 --rw=3Dread --bs=3D2M --iomem=3Dmmaphuge --iodepth=3D8=
+ --ioengine=3Dlibaio
+> \
+> =C2=A0=C2=A0=C2=A0 --runtime=3D30 --time_based
+>=20
+> Since passing intel_iommu=3Don,sp_off avoids the problem, disable
+> superpages
+> early during boot with a PCI fixup when a Haswell integrated graphics
+> device is present (with IDs from include/drm/intel/pciids.h ).
+>=20
+> The issue appears to be limited to Haswell client processors: earlier
+> Intel Core generations do not support superpages in their IOMMUs,
+> while
+> both DMAR units support superpages starting with Broadwell.
+>=20
+> Tested on an ASRock H97M Pro4 mainboard (BIOS P2.30) with an Intel
+> Core
+> i5-4590 CPU and a Samsung SSD 860 PRO 1TB (FW: RVM02B6Q).
+>=20
+> Fixes: c376a3456d8b ("iommu/vt-d: Remove domain_update_iommu_cap()")
+> Closes:
+> https://lore.kernel.org/20260929151832.80069-1-johnathanc@novasilicon.dev
+> Reported-by: Johnathan Chan <johnathanc@novasilicon.dev>
+> Closes:
+> https://lore.kernel.org/56ce85d5-e0b9-407c-9a86-708111a8a509@linux.intel.=
+com
+> Reported-by: =C5=A0imon Posp=C3=ADchal <70sp@protonmail.com>
+> Reported-by: Aigeus <info@aigeus.net>
+> Closes:
+> https://lore.kernel.org/5ad27a97aafbc08a8702d5b90d09cd59@posteo.de
+> Reported-by: Tobias Laas <tobias.laas@posteo.de>
+> Suggested-by: Bart Van Assche <bvanassche@acm.org>
+> Suggested-by: Laurence Oberman <loberman@redhat.com>
+> Link: https://askubuntu.com/q/1565093
+> Link: https://bugzilla.kernel.org/show_bug.cgi?id=3D220693
+> Link: https://bugzilla.kernel.org/show_bug.cgi?id=3D221545
+> Link: https://bugs.debian.org/1112627
+> Link: https://github.com/omacom/omarchy/issues/12550
+> Assisted-by: LLM
+> Signed-off-by: Tobias Laas <tobias.laas@posteo.de>
+> Co-developed-by: Johnathan Chan <johnathanc@novasilicon.dev>
+> Signed-off-by: Johnathan Chan <johnathanc@novasilicon.dev>
+> Co-developed-by: =C5=A0imon Posp=C3=ADchal <70sp@protonmail.com>
+> Signed-off-by: =C5=A0imon Posp=C3=ADchal <70sp@protonmail.com>
+> Cc: stable@vger.kernel.org
+> ---
+> Changes in v2:
+> - Fixed a logical error in the description identified by Sashiko AI
+> review
+> - Merged the 60 DECLARE_PCI_FIXUP_HEADER into a single
+> =C2=A0 DECLARE_PCI_FIXUP_CLASS_HEADER re-using INTEL_HSW_IDS from
+> =C2=A0 include/drm/intel/pciids.h as suggested by Sashiko AI review
+> ---
+> =C2=A0drivers/iommu/intel/iommu.c | 28 ++++++++++++++++++++++++++++
+> =C2=A01 file changed, 28 insertions(+)
+>=20
+> diff --git a/drivers/iommu/intel/iommu.c
+> b/drivers/iommu/intel/iommu.c
+> index 5a2e705a2f2e..7c1ccaea7016 100644
+> --- a/drivers/iommu/intel/iommu.c
+> +++ b/drivers/iommu/intel/iommu.c
+> @@ -23,6 +23,7 @@
+> =C2=A0#include <linux/syscore_ops.h>
+> =C2=A0#include <linux/tboot.h>
+> =C2=A0#include <uapi/linux/iommufd.h>
+> +#include <drm/intel/pciids.h>
+>=20
+> =C2=A0#include "iommu.h"
+> =C2=A0#include "../dma-iommu.h"
+> @@ -4143,6 +4144,33 @@ DECLARE_PCI_FIXUP_HEADER(PCI_VENDOR_ID_INTEL,
+> 0x2e30, quirk_iommu_rwbf);
+> =C2=A0DECLARE_PCI_FIXUP_HEADER(PCI_VENDOR_ID_INTEL, 0x2e40,
+> quirk_iommu_rwbf);
+> =C2=A0DECLARE_PCI_FIXUP_HEADER(PCI_VENDOR_ID_INTEL, 0x2e90,
+> quirk_iommu_rwbf);
+>=20
+> +#define INTEL_DEV_ID(_id, ...) (_id)
+> +static const unsigned short intel_haswell_igfx_dev_ids[] =3D {
+> +=09INTEL_HSW_IDS(INTEL_DEV_ID)
+> +};
+> +
+> +static void quirk_iommu_no_superpage(struct pci_dev *dev)
+> +{
+> +=09int i;
+> +
+> +=09if (risky_device(dev))
+> +=09=09return;
+> +=09/*
+> +=09 * Haswell requires superpages to be disabled when
+> integrated
+> +=09 * graphics is enabled
+> +=09 */
+> +=09for (i =3D 0; i < ARRAY_SIZE(intel_haswell_igfx_dev_ids); i++)
+> {
+> +=09=09if (dev->device =3D=3D intel_haswell_igfx_dev_ids[i]) {
+> +=09=09=09pci_info(dev, "Disabling IOMMU
+> superpages\n");
+> +=09=09=09intel_iommu_superpage =3D 0;
+> +=09=09=09break;
+> +=09=09}
+> +=09}
+> +}
+> +
+> +DECLARE_PCI_FIXUP_CLASS_HEADER(PCI_VENDOR_ID_INTEL,
+> +=09PCI_ANY_ID, PCI_BASE_CLASS_DISPLAY, 16,
+> quirk_iommu_no_superpage);
+> +
+> =C2=A0#define GGC 0x52
+> =C2=A0#define GGC_MEMORY_SIZE_MASK=09(0xf << 8)
+> =C2=A0#define GGC_MEMORY_SIZE_NONE=09(0x0 << 8)
+>=20
+Hi Tobias,
 
-Yeah, we really should do something for stable, but having had a quick 
-play with trying to pass extra flags through the existing flow, it seems 
-hard to do something sufficiently simple from the iommu-dma end that 
-isn't also horribly sketchy and liable to attract dozens more patches 
-attempting to "fix" it further...
+Reviewed-by: Laurence Oberman <loberman@redhat.com>
 
-While it's still a pretty yucky option, given that it does seem to be 
-isolated to these particular HP systems, I wonder if a quirk in 
-intel_iommu might be the least-troublesome workaround for right now? It 
-seems that intel_iommu_get_resv_regions() already makes RMRRs common 
-among devices downstream of a conventional PCI bridge, so doing the same 
-thing for functions of a conventional PCI device on the root bus - which 
-according to the logs on the bugzilla appears to be what we have here - 
-seems like it could be simple and justifiable enough? Baolu, how much 
-would you hate that idea?
+Nice simplification using INTEL_HSW_IDS.=20
 
-Cheers,
-Robin.
-
-> Either way, I will keep the spare machine set up and can test the
-> rework, or any interim patch, on it.
-> 
-> Thanks,
-> Peter
-> 
-> On Tue, Dec 8, 2026 at 8:46 PM Robin Murphy <robin.murphy@arm.com> wrote:
->>
->> On 2026-12-08 5:20 pm, Pe3k wrote:
->>> Hi Baolu, Robin,
->>>
->>> A gentle ping on this one. The one-line change in iommu_dma_init_domain()
->>> (Jerry's 2024 patch, Cc'd now) fixed the silent data corruption on my
->>> Gen8, as reported on 27 Nov; I have not seen a patch posted since.
->>>
->>> Is there a direction you would accept? If Robin's late-joiner concern is
->>> the blocker, would it be enough to reserve the regions only while the
->>> domain has no mappings yet, and to warn (or refuse the attach) when a
->>> device with reserved regions joins a domain that is already in use?
->>
->> Yeah, the trouble is that "already in use" turns out to be quite hard to
->> reliably determine at the domain level without some kind of flag or
->> refcount that then keeps undesirably serialising users long after it's
->> stopped being meaningful.
->>
->> As I think I've said at least once before on one of these threads, the
->> real problem is that iommu_dma_init_domain() is still a relic of when
->> iommu-dma was a helper library for arch code... There's an awkward mix
->> of per-domain and per-client-device stuff in there that wants to be
->> carefully untangled (e.g. I think iommu_dma_init_options() might really
->> be domain scope even though it's looking up in a device?) so that it can
->> now be tied in to the appropriate points of the current
->> iommu_setup_default_domain() flow. At that point we should finally be in
->> a position to know whether we are in the deferred setup path via
->> bus_set_iommu(), or the hotplug/notifier path, although looking at the
->> latter, I thought we warned when hotplugging a device with RESV_DIRECT
->> into an existing domain where they may conflict, but apparently not :/
->>
->> Thanks,
->> Robin.
->>
->>>
->>> The spare machine is still set up, so I can test any patch within a day
->>> or two.
->>>
->>> Thanks,
->>> Peter
->>>
->>> On Fri, Nov 27, 2026 at 11:13 AM Pe3k <pe3cek@gmail.com> wrote:
->>>>
->>>> added regressions@lists.linux.dev
->>>> removed linux-ide@vger.kernel.org
->>>>
->>>> Hi Baolu,
->>>>
->>>> Thanks, that is the same bug, and Renato's analysis matches what I see.
->>>> In case you missed it in the other branch of this thread: I bisected it
->>>> to c588072bba6b ("iommu/vt-d: Convert intel iommu driver to the iommu
->>>> ops"). Its parent c062db039f40 is clean, and so is 5.10. Before that
->>>> commit, VT-d reserved the RMRRs in the IOVA space itself.
->>>>
->>>> I tested the one-line change on the spare Gen8: v7.4-rc4 plus
->>>>
->>>> - return 0;
->>>> + return iova_reserve_iommu_regions(dev, domain);
->>>>
->>>> in the already-initialised branch of iommu_dma_init_domain(). Same
->>>> setup as before: intel_iommu=on, translated default domain (group 10 is
->>>> DMA-FQ with 00:1f.0 and 00:1f.2), 6 parallel copies of a 10 GiB file,
->>>> and an iommu:map trace filtered to 0xf1f7e000-0xf1f94fff.
->>>>
->>>>     v7.4-rc4 + patch, two boots: clean both times. 0 of 6 copies bad,
->>>>         no DMAR errors, no failed ATA commands, no WARN, and the trace
->>>>         shows no mapping inside the RMRR.
->>>>     v7.4-rc4 unpatched, same machine and load: 1 of 6 copies bad (8 MiB
->>>>         of zeros), 64 failed commands with "Emask 0x40 (internal error)"
->>>>         (40 READ, 24 WRITE FPDMA QUEUED), and the trace shows
->>>>         iova=0xf1f7e000 size=0 from iommu_dma_map_sg <= ata_qc_issue.
->>>>
->>>> So the change fixes this machine. I know Robin's concern from the 2024
->>>> thread (Jerry Snitselaar's patch, same change), that a device may join
->>>> after the domain is already in use, when reserve_iova() is no longer
->>>> safe. This test does not cover that case. On this machine both
->>>> functions are added to the group in bus_iommu_probe(), before any of
->>>> them has DMA ops or a driver.
->>>>
->>>> I can test further patches on this machine.
->>>>
->>>> Thanks,
->>>> Peter
->>>>
->>>> On Fri, Nov 27, 2026 at 6:38 AM Baolu Lu <baolu.lu@linux.intel.com> wrote:
->>>>>
->>>>> On 11/25/26 02:08, Pe3k wrote:
->>>>>> Hi,
->>>>>>
->>>>>> On the HP ProLiant MicroServer Gen8 (Xeon E3-1265L V2, C204, BIOS J06
->>>>>> 04/04/2019) the AHCI controller is handed IOVAs inside an RMRR that the
->>>>>> firmware declares for it. With the default translated DMA domain this
->>>>>> corrupts disk data on every boot under write load. iommu=pt avoids it.
->>>>>> Seen on two machines of this model, on 6.12.118, 7.3.4 and 7.4-rc4.
->>>>>>
->>>>>> Topology
->>>>>> --------
->>>>>> 00:1f.0 ISA bridge [8086:1c54] and 00:1f.2 AHCI [8086:1c02] share IOMMU
->>>>>> group 10 (DMA-FQ), probed in that order. The group's reserved_regions
->>>>>> include "0xf1f7e000 0xf1f94fff direct". The DMAR RMRRs covering that
->>>>>> range list 00:1f.2 in their device scope, but not 00:1f.0.
->>>>>>
->>>>>> 6.12.118 (default cmdline)
->>>>>> --------------------------
->>>>>> Once per boot, ~20 min into sustained writes, 23 errors (21 + 2):
->>>>>>
->>>>>>      DMAR: ERROR: DMA PTE for vPFN 0xf1f80 already set (to f1f80003 not 167119001)
->>>>>>
->>>>>> from AHCI writeback (ata_qc_issue -> iommu_dma_map_sg). Each one is a
->>>>>> 4 KiB page that reaches the disk with wrong content: mostly zeros, some
->>>>>> with firmware data from the RMRR. No I/O error is reported.
->>>>>>
->>>>>> 7.3.4 and 7.4-rc4 (default cmdline)
->>>>>> -----------------------------------
->>>>>> No DMAR errors. Instead 64-84 writes per boot fail before reaching the
->>>>>> device:
->>>>>>
->>>>>>      ata2.00: failed command: WRITE FPDMA QUEUED
->>>>>>      ... res 40/00:00:00:00:00/00:00:00:00:00/00 Emask 0x40 (internal error)
->>>>>>
->>>>>> followed by I/O errors and 4-8 MiB of zeros in written files. In one
->>>>>> 7.3.4 run the machine also took an NMI (iLO: "Unrecoverable System
->>>>>> Error (NMI)"). An iommu:map trace filtered to the RMRR shows the cause:
->>>>>>
->>>>>>      map: IOMMU: iova=0x00000000f1f7e000 - 0x00000000f1f7e000
->>>>>> paddr=0x00000001c94d6000 size=0
->>>>>>       => iommu_map_nosync <= iommu_map_sg <= iommu_dma_map_sg
->>>>>>       <= dma_map_sg_attrs <= ata_qc_issue
->>>>>>
->>>>>> With iommu=pt both 6.12 and 7.3.4 run clean.
->>>>>>
->>>>>> Suspected cause (not verified in the source)
->>>>>> --------------------------------------------
->>>>>> The domain's IOVA reservations seem to come from the device that
->>>>>> initialises it (00:1f.0, no RMRR). When 00:1f.2 joins the domain, its
->>>>>> RMRRs are identity-mapped but never reserved in the IOVA allocator.
->>>>>>
->>>>>> Reproducer
->>>>>> ----------
->>>>>> Fresh boot, ext4 on an AHCI disk, 6 parallel cp of a 10 GiB random
->>>>>> file, sync, drop_caches, compare hashes. Fails within ~25 minutes.
->>>>>>
->>>>>> I can test patches on a spare machine of this model. Full logs, the
->>>>>> DMAR table and traces are available on request.
->>>>>>
->>>>>> I used Claude Code to run the tests, analyse the
->>>>>> logs and draft this report. The results and logs are from my own
->>>>>> machines, and I have reviewed the report.
->>>>>
->>>>> This seems to have been root-caused in this thread:
->>>>>
->>>>> https://lore.kernel.org/linux-iommu/02b201dd5ea3$02b88430$08298c90$@machelett.com/
->>>>>
->>>>> A fix patch has also been posted:
->>>>>
->>>>> https://lkml.iu.edu/2411.1/00575.html
->>>>>
->>>>> Perhaps you could give that patch a try?
->>>>>
->>>>> Thanks,
->>>>> baolu
->>>>
->>>>
->>>>
->>>> --
->>>
->>>
->>>
->>> --
->>
-> 
-> 
-> --
-
+Regards,
+Laurence
