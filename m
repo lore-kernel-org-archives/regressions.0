@@ -1,47 +1,61 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796850324;
-	b=IddoxfR0ktURVuPFp8cT5UDn+0WmZopwLWux6O48eG0nD92Z9L1VdzhO+S6ljkY43VS7
-	 H26TQUTEYcdwL8tVnVhrgCvUliW0y9Muzc/0UlMFcznanhq2MTNpAABqmTUTh5e7p64qL
-	 wgRsjdZ0W9riOH9vCVwAW9DFgPNTQwzg1xH+oc/mkXhlGm2BvkBivTZd5hKYPb6Z6wn8D
-	 tv7EbcNdhY3gD6+OLM7mQjrGwSx/HAUgh7DZbYO6R/U0mUhIA8auBZJPDA3IObWYeNuL0
-	 YDd4rJM+flI88FZtBSz5bx2AkJPtP44Kt/RpXpPeZHDabP6P5H8Y56xHvnJS/PNzMig==
+	t=1796851275;
+	b=gsIWYsNzuF83xXR5AyelYiNWdgij+ZzDGQr0pWNizlBiYwnV17VLWVVZfqXBh8RezdWd
+	 j6ZRAlEAZdSoJNymj0U3JHsrxNtPHJuZHjwf/hzeHANV2Nq/QK2ObjMLCfChzDp4+z4Rn
+	 /L2CUagiFYKvR25W/nKcA5O4rUdfX/BFvN7e+jyFM1GMfI+9EhqNkwWA4KkAx24cHmzWq
+	 JZwwxP96hJxrBqPkJwySgjD8NnETkUwP1r4ikaPPi76eelUe3ZY0NoBXIiznLNvDkburF
+	 R6QZzWhl2UlFnC+8vxAk06Ap2mzisuOEsQ52l4iVr/PmNRgrL1zaI//wvOnxr/ZGAhQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796850324;
-	h=Received:DKIM-Signature:Message-ID:Date:MIME-Version:User-Agent:
-	 Subject:To:Cc:References:Content-Language:From:In-Reply-To:
-	 Content-Type:Content-Transfer-Encoding;
-	bh=/3JEUYBmKfJYwXR8VImBLZdg6IQrUmgE7XgConzsQfU=;
-	b=QZI45OmwyeTOtAdFc9aHg0Mz21sJzcGQncrPxM/Wi3+zVmF1outcbRAWglEynxj65ElJ
-	 YLPMN0gLq5ZGC/ge793hTLYLC8blN9G1fFGcDXeI0JhvsyevOxm7s02QSLBtCst8v1nvh
-	 shbPq3LHjuRBf60e3ADR7BphNR7NQeL1KP1W4KXJSS7DkT90SK+s5XkRqr7ZpIx0ysYKi
-	 HjoEgFqgd2Bwy1AWIdrLZI0CSptae7tL0t8x4OAxUj/SDsPw+7MRdz1gsKGDIYW5852gm
-	 m7Y83m2If7yJ0oW1aMwxrwiLe0GPRTP3US2oTdxGyP+DfAecy8R6uvViVAV5EMJKtYg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796851275;
+	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
+	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding;
+	bh=RHLiu846B9CQsqTK8kr6vvHNcoxX1GnOn+eV+xJgfXU=;
+	b=b6y+Xdkvt2SWK93Gb5HmKnUSvwb7jvh+tNMATTiwvuNKL7Qy/9kVqDRHMhxV5l/acVX/
+	 7CkOdaN8E7Vx4tJiOUMrv2xuDSkCmX3Gv1467qFy8u6WWafvMxS5nV6t/8u6BHqUn9Njx
+	 E4eW5BALiRKCeyrOma4os12DAnoPuWXJSf5aTdLLWIznDfpGA4VDc3lFbSWJWMEslOdkv
+	 saXybS6cVhEvklpkRtmVwyyrvKZALvua5o9STW0FrVA6RFY6kQW7gtd7IPrnpMWdPcNwC
+	 CIb3Y8F19RGdnKl8suKfkzWfM61johBZeNFbSOfoDPJkXQiTNsltZtCnb/ecWH56Z1w==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=GJyWB97G;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=QQfL75BM;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C1E5E606A31A;
-	Wed,  9 Dec 2026 21:05:24 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 815AB606A31A;
+	Wed,  9 Dec 2026 21:21:15 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=GJyWB97G
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id B301D1F00936;
-	Wed,  9 Dec 2026 21:05:22 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=QQfL75BM
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id F3E761F00936;
+	Wed,  9 Dec 2026 21:21:13 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796850324;
-	bh=/3JEUYBmKfJYwXR8VImBLZdg6IQrUmgE7XgConzsQfU=;
-	h=Date:Subject:To:Cc:References:From:In-Reply-To;
-	b=GJyWB97G8EGzD15QM+yegUBTC3V3YMVDq/c0CPVvotAHR2OUpUlDH/CssnzZfhXBj
-	 kiQXw84XvrKjfvVMqKI6NqlQaa807XmQ3Pm6wNurx2dZcwCw8GK3rR2+bvcoAQJmEM
-	 kXtKDG116hXqGfxhjSvKJidjIbnhxIBh8EEhzuiYm9knJ0YCe+zwn+lRu8jJ39Z203
-	 fCTClUsH5FMpI2JsuNEgT+uasRmC5xYeiEtVITsnLHma+hfTXibIEYZ+9lIC/wpiGH
-	 Xw1jKLk3vQJkvoC6kykiaocZHI3+6mfByfctbLyI5cD5q3cSG0X0/oqhhkKWYfTlmR
-	 8V2zIDIpp98fg==
-Message-ID: <5183fe3d-766f-43b5-aebd-e47b2358b1c1@kernel.org>
-Date: Wed, 9 Dec 2026 22:05:19 +0100
+	s=k20260515; t=1796851275;
+	bh=RHLiu846B9CQsqTK8kr6vvHNcoxX1GnOn+eV+xJgfXU=;
+	h=From:To:Cc:Subject:Date:In-Reply-To:References;
+	b=QQfL75BMkT4NQYTQUDSb/vzBa7lkxR9m56kFncb6fSRCXX3cayEot+VfrEsMSbbvG
+	 wZbfbvuYmN5sJhCiXq4MawG6NbwYmqcrrwX4J/qOcnsQaVdx4kQ0JFr41/K/ghYEjS
+	 sad2rAJqe1L4app95Y7wwrykmJHHwUToVl33UuX9XA1CRCElJNPl+QHzSznJhDJkc3
+	 Pi2GfVHMX4/CcM1XoSuWyyFedAHe/YeLFF2a/op6TxhDdSS6eP//fpf5Z3/wcL2jNV
+	 q58UdK1Hixa8hQctvTuqRmR1ZSPCKvP/umnAxynrXXaht0yAZzfED7uZIpzLr/L7RZ
+	 ++SeLdyeYB39Q==
+From: Sasha Levin <sashal@kernel.org>
+To: =?UTF-8?q?Christian=20P=C3=B6tzsch?= <christian.poetzsch@kernkonzept.com>
+Cc: Sasha Levin <sashal@kernel.org>,
+	Augusto Caringi <acaringi@redhat.com>,
+	linux-acpi@vger.kernel.org,
+	linux-usb@vger.kernel.org,
+	mika.westerberg@linux.intel.com,
+	regressions@lists.linux.dev,
+	stable@vger.kernel.org,
+	"Rafael J. Wysocki (Intel)" <rafael@kernel.org>,
+	Salvatore Bonaccorso <carnil@debian.org>
+Subject: Re: [REGRESSION] 6.12.119+: USB-A ports on ThinkPad T480 lose power, EC.PUBS power resource left off
+Date: Wed,  9 Dec 2026 16:20:57 -0500
+Message-ID: <2026-12-09-1-daily-reply-0002@kernel.org>
+X-Mailer: git-send-email 2.53.0
+In-Reply-To: <CAJZ5v0jWJev99c7XEZfJ9owsLdaPAfKGsqfCaRw7ptF=e1zyFQ@mail.gmail.com>
+References: <CAJZ5v0jWJev99c7XEZfJ9owsLdaPAfKGsqfCaRw7ptF=e1zyFQ@mail.gmail.com>
 X-Mailing-List: regressions@lists.linux.dev
 List-Id: <regressions.lists.linux.dev>
 List-Post: <mailto:regressions@lists.linux.dev>
@@ -51,44 +65,25 @@ List-Unsubscribe: <mailto:regressions+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:regressions+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [REGRESSION] PipeWire startup delay after d1706f9da9f4
-To: Thorsten Leemhuis <regressions@leemhuis.info>,
- German Pacenza <germanp1982@gmail.com>
-Cc: linux-pm@vger.kernel.org, driver-core@lists.linux.dev,
- regressions@lists.linux.dev, LKML <linux-kernel@vger.kernel.org>,
- "Rafael J. Wysocki" <rafael@kernel.org>
-References: <CAMkDn1mSpwRn8Aggg-rbDh+Ck8YC72g8LvkuMF5738nJBHurGA@mail.gmail.com>
- <6bf3c23d-b6a3-4932-8cdc-a6956191bb9e@leemhuis.info>
-Content-Language: en-US
-From: Joshua Crofts <crofts@kernel.org>
-In-Reply-To: <6bf3c23d-b6a3-4932-8cdc-a6956191bb9e@leemhuis.info>
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 7bit
+Content-Transfer-Encoding: 8bit
 
-On 09/12/2026 14:09, Thorsten Leemhuis wrote:
-> On 12/8/26 19:01, German Pacenza wrote:
->> I've encountered a regression in Linux kernel 7.4 affecting PipeWire
->> startup time.
->> After performing a kernel git bisect, I identified the following commit
->> d1706f9da9f40dffe8621cc0ee03b847f41f1d6d as the first bad commit.
->> 
->> The regression manifests as an increased PipeWire startup time (about 10
->> seconds) when booting with kernels containing this commit.
->> Reverting this commit restores the previous startup behavior.
->> 
->> I'm happy to provide additional debugging information and test potential fixes.
-> Thx for the report; CCed author, commiter, and a few lists.
-> 
-> Not my area of expertise, but FWIW: There are various fixes floating
-> around for that commit. I wonder if any of those fix your problem, maybe
-> some sound like they will and thus might be worth trying:
-> https://lore.kernel.org/all/?q=nq%3Ad1706f9da9*
-Hello German, thanks for bisecting,
+> So my recommendation would be to drop
+>
+> 5b9a6f177d60 ACPI: PM: Avoid initializing power management for
+>                absent devices
+>                (upstream b91ad39f29ce, 6.12.121, fixes the one below)
+>   4c20b872f666 ACPI: scan: Stop calling acpi_bus_init_power() early
+>                (upstream 2f4ddf2bd1ba, 6.12.119)
+>
+> from 6.12.y because they in fact depend on the mainline behavior not
+> present there.
 
-Any chance you could send the PipeWire messages from dmesg during boot?
+Queued reverts of both for 6.12, thanks.
+
+6.6 and 6.1 carry the same pair, and Salvatore sees the same thing on Debian's
+6.1.y (https://bugs.debian.org/1156818), so both get the reverts too. They can
+come back on top of the wakeup power resource rework once that lands.
 
 -- 
-Kind regards,
-Joshua Crofts
-
+Thanks,
+Sasha
