@@ -1,54 +1,52 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=159.69.200.6
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=217.148.134.188
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796851707;
-	b=KhRfMLvSrAKdXKcnHDhcKj5yraeifwB/yjqXCWsYADLmwLRTflfcQ9C871J0f8+cqHAn
-	 22uNY007bG8maxUxa7M30UJ57Wn+a9uSUcOl9wwOFvm6rWqXb5D9rGrEhz1ygWLvb31us
-	 sV1pduBC7lV7+ok6ieCUUwuuvTyjwlQimBA3chkybaS1xbjIN0xjyUbiD3cwJS4T//jbq
-	 /Ym2xpAZvbND/wS2LeyMD27FQzCQPUk0hHADPeH+S8PIQLEJoQN3b6ztThJL7dPKupjp0
-	 hhCEHNF+P4VhrFkOOD5vtWokr2KtoErBR2AqkGphCxpcLIJbmgFfBe0+zl0Cm1+Wuxw==
+	t=1796854109;
+	b=1GovmZSXYrLeXjy3rSZ5csEkGXLqEipaSBn7IPPQtORet7FGmBb/2GW76K30rCTYPPJ/
+	 lkZlYteSohmwfqJD9n9N9bcErWINROb1A1IZ4OEJ7a21JZvko/OyogY7REF4DQar80FQH
+	 PzE6ZYYNbI/FxRiBc48ymGVhdNlHf4wfJK0NfCKE7rsU0qJ1SEEKftxE0G6IgmioFEc9k
+	 F2iXYB427gZ8CMAHMM3gcBdPWC18oJIgGTJrhPHmbNoq9eKlODw1Jx2Za6bbSNs5QIdd6
+	 JSt+PKwpRPeHLvNXxjgMkcYK+M+ML0PSdO1ZdVwUUyZk0I9DMNaVcfxcc7xAgNiH7sg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796851707;
-	h=DMARC-Filter:DKIM-Signature:Received:Message-ID:Date:MIME-Version:
-	 User-Agent:Subject:To:Cc:References:Content-Language:From:Autocrypt:
-	 In-Reply-To:Content-Type:Content-Transfer-Encoding;
-	bh=luCJDHdrUZHKNVKlazbOPmGm6WLKuweoOD/FfNgzVKE=;
-	b=bJEO3BMVNFY/mnc5c2nooRm8YpWLwGZpSjK3NEv1XPF15hNYY39PBqmH1rx1x1pfHG/9
-	 NZEkyyjCRb6e+GKLXlG2WMy1i0owGmCcSBOAArKCH3O8O8xaiIyWydlmFZ+a+bz+TzNsQ
-	 wOYhPb6DnQhWpboFqWxGJC3z+65m6mSJcCSycxxKuTtVp7L89e9ngjOUn0LraRid5rWga
-	 Zy4mldf/g3YPXTpqbanxx9PWYgYAmbXh2dtlTbUIhJP2RzRCCXCnOXMoj/j8isR34Zbqg
-	 rFsrfAJKgyOe2TpmaLy0JexRYjbzNhg/XObslO3R/wODD9WIHwKpcbXtjce/14PCbWA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796854109;
+	h=DMARC-Filter:Content-Type:DKIM-Signature:MIME-Version:Subject:From:
+	 In-Reply-To:Date:Cc:Content-Transfer-Encoding:X-MS-Reactions:
+	 Message-Id:References:To;
+	bh=JvcnOMc442CSEG+JkWtUOLUlLCja6mJwMoRGukPJuUs=;
+	b=W1KE7H00joVhgWM0OxFsYz9vKllb+x8/kDQji6bUcV0+rifn/7E4ZG12IPx+9p+g1IWu
+	 uaw2CloW0ZdhtMIEXqGRPScIKa0gfatqUoM8gd4VTzemsLzJcSjVRUqjozwfDd85wi+Sl
+	 rnUtg92RJN39wyMotr8z/fCiEs+ou6Ax5SsxmEWV1aKRj0yvYBGWpYB+wU6FP9DBHb0P0
+	 Yt6zFzNB3zEYQ8IiWrjULYMGfdThIlJ0d5xxxAZALTdJyn6pk1P/WACsuWG0E3thEz23t
+	 BWRM/N1hqznDi4I+IY0mjGh3f2VFhlivIWnEEiXuhPptW+LsPxjKLpK98HdFm6OuwUA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=kernkonzept.com;
-	spf=pass smtp.mailfrom=kernkonzept.com;
-	dkim=pass header.d=kernkonzept.com header.i=@kernkonzept.com header.a=rsa-sha256 header.s=mx1 header.b="J/waatSG";
-	arc=none smtp.remote-ip=159.69.200.6
-Received: from mx.kernkonzept.com (kk1.kernkonzept.com [159.69.200.6])
+	dmarc=pass header.from=beerstra.org;
+	spf=fail smtp.mailfrom=beerstra.org;
+	dkim=pass header.d=beerstra.org header.i=@beerstra.org header.a=rsa-sha256 header.s=mail header.b=ycH+YUVj;
+	arc=none smtp.remote-ip=217.148.134.188
+Received: from mail.beerstra.org (mail.beerstra.org [217.148.134.188])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange ECDHE (prime256v1) server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5F887606A31A;
-	Wed,  9 Dec 2026 21:28:25 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 5F887606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=kernkonzept.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=kernkonzept.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2EB42606A327
+	for <regressions@lists.linux.dev>; Wed,  9 Dec 2026 22:08:28 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 2EB42606A327
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=beerstra.org
+Authentication-Results: smtp.subspace.kernel.org; spf=fail smtp.mailfrom=beerstra.org
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=kernkonzept.com header.i=@kernkonzept.com header.a=rsa-sha256 header.s=mx1 header.b=J/waatSG
-DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
-	d=kernkonzept.com; s=mx1; h=Content-Transfer-Encoding:Content-Type:
-	In-Reply-To:From:References:Cc:To:Subject:MIME-Version:Date:Message-ID:
-	Reply-To:Content-ID:Content-Description;
-	bh=luCJDHdrUZHKNVKlazbOPmGm6WLKuweoOD/FfNgzVKE=; b=J/waatSGKfZ7+D92JUsZfz35u8
-	XlHDZvAtHkEHDDwnaNrDZW2kFtZ0YG5GLs5CFzjZBxj7he0+4WMM55uUyBTWHvMHAJAdHugs1bTx8
-	geUd4DgZQsnvscQZqcdmM3NedrHsispB5dxT/YofxDTznKMCyWrkK4C86giHXuIwBJwDhV8rZac00
-	DLmRanqck+d/r0dPI+lx3/G8wDCrgcoxRm1P5+gXx5y3bDnMn5/kD182JOP7TaZIF9Xgif6tcTdxd
-	ZQLGZwvwmp1g2IaC0M+0pHQsndaOm0JWQSLZvUXvi3SIoWzDTFmMx32jhuKnVUup4DEvF4DraaJI3
-	KBKfUf1A==;
-Received: from pd9fe9894.dip0.t-ipconnect.de ([217.254.152.148] helo=[192.168.2.26])
-	by mx.kernkonzept.com with esmtpsa (TLS1.3:ECDHE_X25519__RSA_PSS_RSAE_SHA256__AES_128_GCM:128) (Exim 4.98.2)
-	id 1xbPCy-00000004FfU-36D8;
-	Wed, 09 Dec 2026 22:28:16 +0100
-Message-ID: <f5b5784b-6dca-47e2-bcba-0cc1916acaf8@kernkonzept.com>
-Date: Wed, 9 Dec 2026 22:28:12 +0100
+	dkim=pass (2048-bit key) header.d=beerstra.org header.i=@beerstra.org header.a=rsa-sha256 header.s=mail header.b=ycH+YUVj
+Content-Type: text/plain;
+	charset=us-ascii
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=beerstra.org;
+	s=mail; t=1796854100;
+	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
+	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
+	 content-transfer-encoding:content-transfer-encoding:
+	 in-reply-to:in-reply-to:references:references;
+	bh=JvcnOMc442CSEG+JkWtUOLUlLCja6mJwMoRGukPJuUs=;
+	b=ycH+YUVjdzO+xeoSUZIeHuDrK3Dhh0ICKkMdQDBofHGQl/t7g6dpupi2mFkztEFZ83J8S7
+	V+gOIdy+aEW5g219oKePmOFIP7qI6ThJJJqH7uBgkNYCVvu1Iat5dKulGC5utVf9woRpnz
+	KlYzHL4VYuf4+mKiJJpT1MRGT4bH5AatZEoKxgQZFLOzecAS1knI7uBPdpj/d9+L/8ySVb
+	4U/641QfASR4T8NY6CaY9P4Ec4Qh6nO4kn2xYX1J8dayB92R1ngdZ3YhefegVf0TjVQhRu
+	yMjXIMaDlJIvtnV3jBHoXhVMkn7Jm5SNsUNzKjUDScP4z8QP/m+8Tp8mLcOZ/g==
 X-Mailing-List: regressions@lists.linux.dev
 List-Id: <regressions.lists.linux.dev>
 List-Post: <mailto:regressions@lists.linux.dev>
@@ -58,96 +56,142 @@ List-Unsubscribe: <mailto:regressions+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:regressions+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [REGRESSION] 6.12.119+: USB-A ports on ThinkPad T480 lose power,
- EC.PUBS power resource left off
+Subject: Re: [REGRESSION] Suspected amdgpu graphics regression on Ryzen 9
+ 7950X since 6.18.58
+From: Jeroen Beerstra <jeroen@beerstra.org>
+In-Reply-To: <2026-12-08-1-daily-reply-0024@kernel.org>
+Date: Wed, 9 Dec 2026 23:08:09 +0100
+Cc: Thorsten Leemhuis <regressions@leemhuis.info>,
+ amd-gfx@lists.freedesktop.org,
+ stable@vger.kernel.org,
+ regressions@lists.linux.dev,
+ linux-xfs@vger.kernel.org
+Content-Transfer-Encoding: quoted-printable
+X-MS-Reactions: disallow
+Message-Id: <40B5B6E2-BB1C-421E-BC33-E5D9BC4922D5@beerstra.org>
+References: <47B92250-6DD8-43ED-9822-DC5F514189A7@beerstra.org>
+ <2026-12-08-1-daily-reply-0024@kernel.org>
 To: Sasha Levin <sashal@kernel.org>
-Cc: Augusto Caringi <acaringi@redhat.com>, linux-acpi@vger.kernel.org,
- linux-usb@vger.kernel.org, mika.westerberg@linux.intel.com,
- regressions@lists.linux.dev, stable@vger.kernel.org,
- "Rafael J. Wysocki (Intel)" <rafael@kernel.org>,
- Salvatore Bonaccorso <carnil@debian.org>
-References: <CAJZ5v0jWJev99c7XEZfJ9owsLdaPAfKGsqfCaRw7ptF=e1zyFQ@mail.gmail.com>
- <2026-12-09-1-daily-reply-0002@kernel.org>
-Content-Language: en-US
-From: =?UTF-8?Q?Christian_P=C3=B6tzsch?= <christian.poetzsch@kernkonzept.com>
-Autocrypt: addr=christian.poetzsch@kernkonzept.com; keydata=
- xsFNBGO+lL4BEADvVOBlrqgAywiCFI4ib96Azgiwa8AQiY5zh3flASjoPNkrhb7Piq51ULVQ
- 32v9GuUqqJ5LqhJ3nigDhnCfy1XMLrGeidZ0+WVUDcjTQtyXrUtFHYEPw7WysT7gcBAD0OpY
- aqq1Sb7iSt8ldpPIxy1QSbJRC4LMwRby5m4hry7VVxrwzSzRlFtT6KP89QV230hOBjk0xfHe
- 7EyHF0oicgZWM4BIE2zpVmQz+oQMmQxdz7Tld5ctPMFqemGZ/gxfsGXpdc9gZ1bAhJ08XdV7
- yltXDnN2mx3iU5DiyE9N50t1YcMiKsq6QjA/VDb2A+4C7tSEUr4JMXZfPGRYWS9gdc19010z
- co9yiePysAwC8C66k0CDhcCr2BDprqze+psvgOc6y4bhGuMwdVg08A0ykXDBRNOfj6RRG8jl
- OasnzttHOaZcZFMUZsM5f4Mbb2GqXFHRGMNn1D1595HH/lgnjFTLBDCSxI10jJUpG00hHaZG
- sRE1cFhXyXVw//OyOk89D3nylbM9oTSuF+pwvLHjtCzQJnmOWvl5EKQPzWL6IeD7PetuNmfG
- KMMHjOzQpwi5HPYSgcnawDdFnDYkBQU9pacgZHDF9v0g0WyOkxyrpPd5k4f4ELxPRp3b+6Ik
- D/e8qARDX9CVpuV9s8YGdyoVzCoIy6t242oyf0gPhDZoAjQoBwARAQABzTdDaHJpc3RpYW4g
- UMO2dHpzY2ggPGNocmlzdGlhbi5wb2V0enNjaEBrZXJua29uemVwdC5jb20+wsGOBBMBCgA4
- FiEEfBdKi2Mou/zrTV2fH0HKfDw9zhcFAmO+lL4CGwMFCwkIBwIGFQoJCAsCBBYCAwECHgEC
- F4AACgkQH0HKfDw9zhcktw/+N7gIWIogmWkLSWB9lb3OKe/oTrlGAw4nLfwiREwUSMxHYlXD
- gAe4N0LO1F8RJUOeMAWRFc9ZOqSDbQ6R9K5ABXN7mX6e/AdMlgAyC90FxQB39SUxkKgnYmYB
- AxwAQAv9Yw0FGHUYoGhUSI4m6a4up3E9iT7yoov7+26X+kdAnVNtSOJCV+MzqqCpYhP2bDtx
- Ix/Y0cMJRSm0ZxFxUgF+6cXJzFh/f1AQzSr0oP2DWMpkylyGopeGYNp8fbulLoe1JS3EOcMe
- xmv0eF3SVK/J2viHaVKzJgnbg1R2ATOEQh6yHEwcpnsrrLQzzqhmfizrZtYqB/4zhRvzEPLG
- XnQP/0L3++gcFJBfuWT1Xicp7nSRBn4HyGNjKgHdwV/119TL3Qw6Rr8638ZP7LFciEjhtY+t
- gVPtufUzZUJwImZoRzua/naxDmfwBYzqiW0bP60T1Obw/kAZWcb2hNovD2BApBjg31Htdfx/
- H2ssIcmWjfL+zHFu7lUr9ASyZ1mifDCkZYzrrheiOuizwqxuaMSVv4rpwfe3Ii0xdv3zkaSJ
- N7It6geCnVBH9wtBlp7y2BRnX5AUIWFHqYttX2lsH78+qf+pzBVTxtDr+ayxV/XLLqNiGm2n
- mVATVKbFoWy05RApM6BNWS7pf88Ur1Y++0kPM0iw7VoqkCPUKGcfDmpKZuXOwU0EY76UvgEQ
- ALPwrZWdELTuMZpdPxRHXAd5TDBr2sLAx8dJDTeL4LgaPdobEFvPG1UOa9qWLij3K1XP0z43
- W1xQjYhcMmLmXTLiBAP6jTkMcmEdUAHO1AbaxwniZnUD+unVsY9V08rAITuA97TGJgsP59jR
- S6lsMighksWeKS6iG56C7r+EjywWU3z7LPUTuUbr361KDCWG1ZNupT0WG2118yaJSHkpJtl5
- Hjp9Fl0aprM3wwgsfMtbuY0ClM8V+68VLpjiqUO4o7emRpNm0x5idb3FFblAQ6XtuSS/vJ4s
- 4PeMxUz6h0oc/C6Gq7JWz4v8bciEPtvbbS7gOR2mRajOiO6M3TaIqvFW7QqtUQjy5Ak/S01m
- 2g9tpo7yOzLfE34rpmGAHRgnrJ+UC91Yd+v/nrQyyne/l+OMpmxyNqGMt+WxnlQP68ze4zR+
- T5YdyXEoqB438WZWg/17MpjnwlAJ49mVV/zTCF8jfiDcwTsrc1dQ5hky/fUyM0fbvlFr9TTi
- cpCsfqLfArlJdEXMf6HtodsyQ/ICib2Qczmzkm3xRBQTOzMDH4XZuiMkNLpeUaoF7Vd6wHOf
- ZLON/IL5dGpeOKfIBCTUD47rNUL2g8rPgrqjgvETVwMq62g4P/t0NwdPphkpWDcxMUfHOBaM
- uh/YESWe7e5B2dY+adewbr0vR1fu2Xbnz89fABEBAAHCwXYEGAEKACAWIQR8F0qLYyi7/OtN
- XZ8fQcp8PD3OFwUCY76UvgIbDAAKCRAfQcp8PD3OF7dPD/9uBkB0/++aEeoVCK7IWi2keVXD
- od/rE/IgDTv3+TlFcGU2RvKkXoI0YKbkixYOZUL04hzZjUBXVBGHwugdUmIBGApMgmu9W/vT
- WEmOsGbxx4BsgrgCKQIHzShUQy9GU6WgzZwo6qsoJ3BO7nroxwjGSZm1bZYqmeXSbCEl1dPP
- j4cdFxyeLPII5B4OZtX5QRkmmSycevYldFWi3/r3uJbs6ewxoNJUWTvxQjzqbfdtJJlYOiGx
- 9KY+Gbq9J0I/g1ZE/mV4nmNeSroqp9cczjqNpQ0aPCNv5fpbJ/bkfoXJ+y6uC/83nwr6bH2Z
- pGf/ZPwrt5ObPTCUp2vYN9mofFA5K1LGVyLk4u1OnNat8CJv0yCUeM9p+VxvecgkhX2CiQV5
- Zj3pqsxW+PuzUDbTtqtiSz/BBkqtvVmYl8BrMSqmJgNVQAJbGlmom7LxkOeETc1Fy4oeIhJh
- MJSkC6NtmEhVs1z5NtxV3u1qzWp+04pMGUoQ+fCr+3PEuHhNSmuajmvSXOKDHItTZq+yJL2L
- kCip7ctJCSnUy/Z4bmYSL9ByJyoXavBkvgKJtxkuLmofN7+M9M2Bet1+ovf/OMl8wmoQYTF1
- pRSDMY9QKJ8t7R7NdJwed8TiScweaJXLDeclK5sDl56+gdAXb+XA6xsEmqv2qySRekIk8vtG
- T5WSo993xA==
-In-Reply-To: <2026-12-09-1-daily-reply-0002@kernel.org>
-Content-Type: text/plain; charset=UTF-8; format=flowed
-Content-Transfer-Encoding: 8bit
 
-Hi,
+Op 8 dec 2026, om 18:01 heeft Sasha Levin <sashal@kernel.org> het =
+volgende geschreven:
+>=20
+>>> hmmm, a xfs commits is a bit odd, but definitely possible. Just to =
+be
+>>> sure: could you first verify if latest 6.18.y is still affected and =
+if
+>>> reverting that commits there fixes the problem
+>=20
+> A note on the bisect result:
+> 4b963fddf470 ("xfs: factor out xfs_attr3_leaf_init")
+> only adds a function and its prototype, and nothing calls it at that
+> point, so a kernel built at that step behaves like its parent. The
+> first caller is the next commit,
+> 7ea3850b9ce0 ("xfs: close crash window in attr dabtree inactivation").
+>=20
+> So the bisect most likely went wrong at a step where the lockup didn't
+> show up reliably. Could you test the parent of
+> 4b963fddf470 ("xfs: factor out xfs_attr3_leaf_init")
+> and
+> 7ea3850b9ce0 ("xfs: close crash window in attr dabtree inactivation")
+> several times each? If the lockup follows the second one, please add
+> linux-xfs to Cc.
+>=20
+> --=20
+> Thanks,
+> Sasha
 
-thanks all of you in solving this so quickly.
+Ofcourse: 6.18.67 (latest) seems stable, it boots, its reboots and it =
+runs the Windows 11 VM and can halt it and start it again.
+I could say: problem solved but that sounds a bit as the easy way out :)
 
-Christian
+Pretty sure 4b963fddf470 was the last one I booted and marked as bad, =
+7ea3850b9ce0 does has the problem (system locks up completely at the =
+moment gdm should exit). This time I attached a netconsole to capture =
+kernel messages, which probably confirms it is xfs related:
 
-On 12/9/26 10:20 PM, Sasha Levin wrote:
->> So my recommendation would be to drop
->>
->> 5b9a6f177d60 ACPI: PM: Avoid initializing power management for
->>                 absent devices
->>                 (upstream b91ad39f29ce, 6.12.121, fixes the one below)
->>    4c20b872f666 ACPI: scan: Stop calling acpi_bus_init_power() early
->>                 (upstream 2f4ddf2bd1ba, 6.12.119)
->>
->> from 6.12.y because they in fact depend on the mainline behavior not
->> present there.
-> 
-> Queued reverts of both for 6.12, thanks.
-> 
-> 6.6 and 6.1 carry the same pair, and Salvatore sees the same thing on Debian's
-> 6.1.y (https://bugs.debian.org/1156818), so both get the reverts too. They can
-> come back on top of the wakeup power resource rework once that lands.
-> 
+[  523.972409] XFS: Assertion failed: new_size <=3D XFS_ISIZE(ip), file: =
+fs/xfs/xfs_inode.c, line: 1051
+[  523.972499] kernel BUG at fs/xfs/xfs_message.c:102!
+[  523.972511] Oops: invalid opcode: 0000 [#1] SMP NOPTI
+[  523.972518] CPU: 26 UID: 0 PID: 176 Comm: kworker/26:0 Kdump: loaded =
+Tainted: P           O        =
+6.18.57-2.bisect.g7ea3850b9ce0.el9_9.beerstra.x86_64 #1 =
+PREEMPT(voluntary)=20
+[  523.972526] Tainted: [P]=3DPROPRIETARY_MODULE, [O]=3DOOT_MODULE
+[  523.972530] Hardware name: ASUS System Product Name/ProArt =
+X870E-CREATOR WIFI, BIOS 2503 09/18/2026
+[  523.972534] Workqueue: xfs-inodegc/dm-2 xfs_inodegc_worker [xfs]
+[  523.972699] RIP: 0010:assfail+0x34/0x40 [xfs]
+[  523.972783] Code: c9 48 c7 c2 60 a3 82 c2 48 89 f1 48 89 fe 48 c7 c7 =
+5d 9d 81 c2 e8 7c fd ff ff 80 3d 4d c8 dc fe 00 75 07 0f 0b e9 57 c4 43 =
+ca <0f> 0b 66 2e 0f 1f 84 00 00 00 00 00 90 90 90 90 90 90 90 90 90 90
+[  523.972788] RSP: 0018:ffffcbae807f3d50 EFLAGS: 00010202
+[  523.972794] RAX: 0000000000000000 RBX: 0000000000000001 RCX: =
+000000007fffffff
+[  523.972801] RDX: 0000000000000000 RSI: 0000000000000000 RDI: =
+ffffffffc2819d5d
+[  523.972802] RBP: ffff8a4d62e22400 R08: 0000000000000000 R09: =
+000000000000000a
+[  523.972804] R10: 000000000000000a R11: f000000000000000 R12: =
+0000000000000000
+[  523.972812] R13: 0000000000001000 R14: ffffcbae807f3db0 R15: =
+0000000004208060
+[  523.972815] FS:  0000000000000000(0000) GS:ffff8a6a6e0b6000(0000) =
+knlGS:0000000000000000
+[  523.972819] CS:  0010 DS: 0000 ES: 0000 CR0: 0000000080050033
+[  523.972822] CR2: 00007f89940899f0 CR3: 000000023d5b0000 CR4: =
+0000000000750ef0
+[  523.972826] PKRU: 55555554
+[  523.972828] Call Trace:
+[  523.972836]  <TASK>
+[  523.972841]  xfs_itruncate_extents_flags+0x28b/0x410 [xfs]
+[  523.972919]  xfs_attr_inactive+0x1e2/0x2b0 [xfs]
+[  523.972996]  xfs_inactive+0x3a3/0x410 [xfs]
+[  523.973076]  xfs_inodegc_worker+0xb9/0x190 [xfs]
+[  523.973165]  process_one_work+0x19d/0x3d0
+[  523.973175]  worker_thread+0x196/0x300
+[  523.973180]  ? __pfx_worker_thread+0x10/0x10
+[  523.973185]  kthread+0x10a/0x200
+[  523.973190]  ? __pfx_kthread+0x10/0x10
+[  523.973194]  ? __pfx_kthread+0x10/0x10
+[  523.973199]  ret_from_fork+0x139/0x1a0
+[  523.973207]  ? __pfx_kthread+0x10/0x10
+[  523.973211]  ret_from_fork_asm+0x1a/0x30
+[  523.973221]  </TASK>
+[  523.973224] Modules linked in: netconsole nft_queue uinput =
+nfnetlink_queue rfcomm snd_seq_dummy snd_hrtimer xt_nat vhost_net vhost =
+vhost_iotlb tap xt_addrtype xt_mark ip6t_REJECT xt_comment xt_CHECKSUM =
+veth xt_MASQUERADE xt_conntrack ipt_REJECT rpcrdma rdma_cm iw_cm ib_cm =
+ib_core xt_NFQUEUE nft_compat overlay tun bridge stp llc nf_nat_tftp =
+nf_conntrack_tftp nft_masq nf_conntrack_netbios_ns =
+nf_conntrack_broadcast nft_fib_inet nft_fib_ipv4 nft_fib_ipv6 nft_fib =
+nft_reject_inet nf_reject_ipv4 nf_reject_ipv6 nft_reject nft_ct =
+nft_chain_nat nf_nat nf_conntrack nf_defrag_ipv6 nf_defrag_ipv4 =
+nf_tables nfnetlink qrtr bnep binfmt_misc vfat fat snd_hda_codec_alc882 =
+snd_hda_codec_realtek_lib essiv snd_hda_codec_generic =
+snd_hda_codec_atihdmi dm_crypt snd_hda_codec_hdmi snd_hda_intel amd_atl =
+intel_rapl_msr snd_hda_codec intel_rapl_common snd_hda_core btusb =
+edac_mce_amd snd_intel_dspcfg snd_intel_sdw_acpi btrtl nouveau snd_hwdep =
+btintel snd_seq btbcm snd_seq_device btmtk kvm_amd eeepc_wmi i2c_piix4 =
+asus_wmi snd_pcm bluetooth kvm
+[  523.973326]  snd_timer sparse_keymap mxm_wmi asus_ec_sensors snd =
+i2c_smbus cp210x pcspkr wmi_bmof rfkill k10temp drm_gpuvm rapl soundcore =
+joydev i2c_designware_platform gpio_amdpt i2c_designware_core =
+gpio_generic nfsd auth_rpcgss nfs_acl lockd grace sunrpc xfs amdgpu =
+drm_buddy crc16 amdxcp i2c_algo_bit drm_client_lib drm_ttm_helper ttm =
+drm_exec drm_panel_backlight_quirks gpu_sched drm_suballoc_helper sr_mod =
+sd_mod drm_display_helper cdrom sg drm_kms_helper hid_logitech_hidpp =
+hid_logitech_dj ahci drm atlantic libahci nvme video ghash_clmulni_intel =
+ccp libata cec sp5100_tco igc nvme_core macsec wmi zfs(PO) dm_vdo =
+dm_bufio lz4_compress dm_mod spl(O) vfio_pci vfio_pci_core irqbypass =
+vfio_iommu_type1 vfio iommufd ip_tables wireguard libcurve25519 =
+ip6_udp_tunnel udp_tunnel ip6_tables nct6775 nct6775_core hwmon_vid =
+i2c_dev fuse binder_linux(O)
 
--- 
-http://www.kernkonzept.com
----
+Kind regards,
 
-Kernkonzept GmbH.  Sitz: Dresden.  Amtsgericht Dresden, HRB 31129.
-Geschäftsführer: Dr.-Ing. Michael Hohmuth
+Jeroen Beerstra
+
+
 
