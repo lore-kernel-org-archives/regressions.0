@@ -1,65 +1,44 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=54.240.3.30
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796804224;
-	b=uuUCxMZzNbIi8P7fX1hG+ZOUNu3NRoUuMzHR/+IjQc+icwzZpRi1teFtSfBQQgdZ0m9h
-	 sEGEQul+Y/ocTXvN8VM2adfAQWIMMGEz2ymdUChye9KaXZqEf869zjtxqB/rI4+/hpOL5
-	 Msua/oNOJMeTKdTTlcvAUg/kEKu8ydYeDxbEzsB2f8IWLcR9XmLwlRo6FD9ziWWQ3GkmA
-	 1JCLo5VMCUUrXNppJXOAkHsjRLiSyP4EZW5IWZZzBRWEjgWEEXTxdkf4TVdRAYM9Fl1NC
-	 H+wMXcVi6B92C6PV5TBJ0V/WMBB6hDw+cZobimMvvZzGfAuet3Wdqrf2wUxIseuC5qA==
+	t=1796805608;
+	b=VQWyrGLcQ0Vn/FhCUUWMA2NXSNl7u4IfWCZE0VGvxY4hQXFrD8BzeetoisLFpzvbUygK
+	 Q+KlguDet21E7y7Vz1URvcGMV9pYO+mtBbxn4Iu3hvTEP30C4w0k42IkAkmieQjX3iZ57
+	 A0Gam90n0xSLIvxxoV9L9qNryPHWWr2fu070oVlbTxXpYJuo5mRmXnEl7sZxioIiO4/8t
+	 W81KFbeHt5lO+Z/ee3ijCz4QqW/FZHaNFRSm5MaJlL38t+a8BKYp8ijc0WZp0wXEvd8I0
+	 7ZSoxOoSpuJPKmWPG3S9+K6/kICh8VSNNHaAaSqOZMXWNSlQ2wway5Vs7aPGOSwRFHQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796804224;
-	h=DMARC-Filter:DKIM-Signature:DKIM-Signature:Content-Language:
-	 In-Reply-To:From:To:Cc:Subject:Message-ID:Content-Transfer-Encoding:
-	 Date:MIME-Version:Content-Type:Feedback-ID:X-SES-Outgoing;
-	bh=NZlZUZcYX8yGPvE7WAhEoTXFSALF6cSN2Cs5aTN1XRo=;
-	b=ecJxuvAg/ZhHSC3jafbktfn2HTbnYwVMeg1/+jwsOdMeiwn8uugrf8R4XZeznEficDaw
-	 gr7Ryt39fKJ6C77B1iqyRu75cJcC2IglhbDzMQPYOQG0V6CwE7AiYevZTCZH/2aECHd2I
-	 RYi007KofDjun5wIJRlemYLB+qJC2aIgru1xX98O/M1joXMRrcFYUUlhQXvW6uM7g8X/i
-	 rKr6itsInyCDaS2m1RM0C5tYVToS4WKlPHHEaRrIR1fnrL2RJh9yLPqW4NZaw+TuY4pEy
-	 G6PL7HoInaNUc4Qe8vFbgrOfRfqCp1NvQtWuW9V9y1C8N121PgK83dPCKftoslZuMZQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796805608;
+	h=Received:DKIM-Signature:Mime-Version:Content-Type:Date:Message-Id:
+	 Subject:Cc:From:To:X-Mailer:References:In-Reply-To;
+	bh=EmiPWyc0uf7Y2h4S6EZkR9mOREugyAUTwhGc6I/Pk7Q=;
+	b=Oft8WOkApqZiopCgqYJxZeqwTwK6XoCmrEPlFAWHcnBjfoJpVgo2YuJnrrHLbgGelRzV
+	 RS8gb8FscjyIyL0s2XZYDPcH+B7wFXLKZ5TSHyg95g5M4gpwCaBl+o5JHwvyGNdUu0JN8
+	 HK5e/uF897pwD/4ZyUmBrtK3GNzb4v2G5hFDYBUlZeTyTQsOYdrj4tnjdgkgxGEdG6Xbj
+	 LkK6HcAUvs1v7VI2WpYjRdOEzjvIPYVSH1wn1mr5kV9l8iqW6Ss42QQ/vY99GS0grkxM6
+	 htXJDlg7t8jEpSX59uOK8rQ/QGmypT1+6bBNVhS6sdU4YvJ8nTV8/VYqcBbiOfjNtqg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=plamper.org;
-	spf=pass smtp.mailfrom=rsend.plamper.org;
-	dkim=pass header.d=plamper.org header.i=@plamper.org header.a=rsa-sha256 header.s=resend header.b=pFbloraO;
-	dkim=pass header.d=amazonses.com header.i=@amazonses.com header.a=rsa-sha256 header.s=shh3fegwg5fppqsuzphvschd53n6ihuv header.b=ISEMiEnr;
-	arc=none smtp.remote-ip=54.240.3.30
-Received: from a3-30.smtp-out.eu-west-1.amazonses.com (a3-30.smtp-out.eu-west-1.amazonses.com [54.240.3.30])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=eTsdNFwv;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 13188606A31D
-	for <regressions@lists.linux.dev>; Wed,  9 Dec 2026 08:17:03 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 13188606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=plamper.org
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=rsend.plamper.org
+	by smtp.subspace.kernel.org (Postfix) with UTF8SMTPS id 84D99606A334;
+	Wed,  9 Dec 2026 08:40:08 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=plamper.org header.i=@plamper.org header.a=rsa-sha256 header.s=resend header.b=pFbloraO;
-	dkim=pass (1024-bit key, unprotected) header.d=amazonses.com header.i=@amazonses.com header.a=rsa-sha256 header.s=shh3fegwg5fppqsuzphvschd53n6ihuv header.b=ISEMiEnr
-DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/simple; s=resend;
-	d=plamper.org; t=1796804222;
-	h=In-Reply-To:From:To:Cc:Subject:Message-ID:Content-Transfer-Encoding:Date:MIME-Version:Content-Type;
-	bh=ibzdQOZBZa+GMIgY5/2RphagPX9r3t2OE7wZ0SX+Iqw=;
-	b=pFbloraOjAR1o4ulh3RMsaP1r69AS3HGKfQsDkUPiUKlg8ngqFSnVseqGud3lPqA
-	b9RaSTLPuGpFZL409wmRDeVLO9sxSAp+YOJyLMorONA7oGpVWb35wS1sRsM08m5AIqA
-	n6n3m/wlwsnJj/ERQHeIj9Ct4xnkqIiKWUE+oW+w=
-DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/simple;
-	s=shh3fegwg5fppqsuzphvschd53n6ihuv; d=amazonses.com; t=1796804222;
-	h=In-Reply-To:From:To:Cc:Subject:Message-ID:Content-Transfer-Encoding:Date:MIME-Version:Content-Type:Feedback-ID;
-	bh=ibzdQOZBZa+GMIgY5/2RphagPX9r3t2OE7wZ0SX+Iqw=;
-	b=ISEMiEnriNJ/eMaNoZY9XRRc30NfizXOCqDY+JpqfLVmLVN3+QaF1yqTn3M5JKpC
-	pTFnsAFsY+Udj/dT4C35J+Sdtw0wKMHKxGkkBcTm+NfHNYPVWsTC5Buf1giQMdX9C67
-	EUEpksQx/8NMhT5zBfKtwEhpT2zKQ2iFeEptVj40=
-Content-Language: en-US
-In-Reply-To: <2d78dce1-b0ce-4244-a10f-de36e63e3a96@leemhuis.info>
-From: Felix Plamper <felix@plamper.org>
-To: regressions@leemhuis.info, linux-input@vger.kernel.org
-Cc: jikos@kernel.org, bentiss@kernel.org, hadess@hadess.net, 
-	regressions@lists.linux.dev, edouglas7358@gmail.com
-Subject: Re: [REGRESSION] HID: logitech-hidpp: Signature M650 Bluetooth
- side buttons broken in GNOME/browsers
-Message-ID: <010201a259e09dad-e34d4da6-ac33-4047-9a7d-13bee9b5e2a1-000000@eu-west-1.amazonses.com>
-Content-Transfer-Encoding: 7bit
-Date: Wed, 9 Dec 2026 08:17:02 +0000
+	dkim=pass (2048-bit key, unprotected) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=eTsdNFwv
+Received: by smtp.kernel.org (Postfix) with UTF8SMTPSA id 9B1551F0092B;
+	Wed,  9 Dec 2026 08:40:07 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796805608;
+	bh=EmiPWyc0uf7Y2h4S6EZkR9mOREugyAUTwhGc6I/Pk7Q=;
+	h=Date:Subject:Cc:From:To:References:In-Reply-To;
+	b=eTsdNFwvJM+PRyVYRGqnGPfyiFeHG4cQ/0dqhVwF8FTFp0ySWoXOxjRQmaQcC23iG
+	 rb5KyWWvqyryA0krp/3nc3Crx6ZgsSBTXhDdxroCa9x0GEfxOCYdq5fgYyBbUADcCj
+	 OWl7kyk53o1anUR65fIDSbXh/MvVnFd9IoayBsIMCxF8k82nvOxXUqIe+EIMeih+pt
+	 4elkzmxDUSrORkTetq8mKU+6DkxFjtzjdfE/NQLqTXbWfmjNj1uv6pFVn6WCfG9bkN
+	 cpWmT42oHx40BsjzB0eQ7fOa0c9ERtOc3NoOOCtbbNYWPX46/pzcF2JuyfOOG12a6l
+	 zImsp0kwyBgXA==
 X-Mailing-List: regressions@lists.linux.dev
 List-Id: <regressions.lists.linux.dev>
 List-Post: <mailto:regressions@lists.linux.dev>
@@ -68,31 +47,75 @@ List-Subscribe: <mailto:regressions+subscribe@lists.linux.dev>
 List-Unsubscribe: <mailto:regressions+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:regressions+owner@lists.linux.dev>
 Precedence: list
-MIME-Version: 1.0
-Content-Type: text/plain; charset=utf-8
-Feedback-ID: :1.eu-west-1.Sw8hhkdcFV1Jv48eoSd9T/PdcdaaGD2FHsmn8ZbG7K5i5ZGicKkVGZpxTgmAo0b8qBT5TIaKIDvLFxUT2JYBzX2mmPYCVr21Q6WrIYM2Ls1QxuEEPO/T918BlhElb5KDJ2Tzrvxrl6s8Q99Dy2uZtmx+6ucyEPUxJX6R7n2EHDU=:1.eu-west-1.mn4CV6NdxyxonKM+/Hjvd874GJxbRQyaS3Zo0NapPlc=:AmazonSES
-X-SES-Outgoing: 2026.12.09-54.240.3.30
+Mime-Version: 1.0
+Content-Type: multipart/signed;
+ boundary=860b015cc0861f006f68ab07281639f37a05fc677e8bcbf9375db7f3cc9d;
+ micalg=pgp-sha384; protocol="application/pgp-signature"
+Date: Wed, 09 Dec 2026 09:40:03 +0100
+Message-Id: <DNG2FF2ZHP5I.52HUJ443ZV14@kernel.org>
+Subject: Re: [PATCH v2 1/2] mtd: spi-nor: sfdp: get the 1-1-8 and 1-8-8 page
+ programs from 4BAIT
+Cc: =?utf-8?q?Nuno_S=C3=A1?= <nuno.sa@analog.com>, "Pratyush Yadav"
+ <pratyush@kernel.org>, "Takahiro Kuwano" <takahiro.kuwano@infineon.com>,
+ "Miquel Raynal" <miquel.raynal@bootlin.com>, "Richard Weinberger"
+ <richard@nod.at>, "Vignesh Raghavendra" <vigneshr@ti.com>, "Alvin Zhou"
+ <alvinzhou@mxic.com.tw>, <linux-mtd@lists.infradead.org>,
+ <linux-kernel@vger.kernel.org>, <regressions@lists.linux.dev>
+From: "Michael Walle" <mwalle@kernel.org>
+To: "Cheng Ming Lin" <linchengming884@gmail.com>
+X-Mailer: aerc 0.20.0
+References: <20260914-mtd-spi-nor-new-issi-chip-v2-0-3cd4d7e434b2@analog.com> <20260914-mtd-spi-nor-new-issi-chip-v2-1-3cd4d7e434b2@analog.com> <20261209014028.233661-1-chengminglin@mxic.com.tw>
+In-Reply-To: <20261209014028.233661-1-chengminglin@mxic.com.tw>
 
-Hi Thorsten,
+--860b015cc0861f006f68ab07281639f37a05fc677e8bcbf9375db7f3cc9d
+Content-Transfer-Encoding: quoted-printable
+Content-Type: text/plain; charset=UTF-8
 
-> FWIW, that is 81a2f7801c11c7, merged for v7.3-rc1
+Hi Cheng,
+
+On Wed Dec 9, 2026 at 2:40 AM CET, Cheng Ming Lin wrote:
+> On v7.4-rc6, writes to a MX25U51245G are lost without any error, and
+> I tracked it down to this patch, now commit 68d7115d77a8.
+
+Thanks!
+
+> Setup: Zynq-7000 board, the flash on an octal-capable spi-mem
+> controller with spi-tx-bus-width =3D <8> and spi-rx-bus-width =3D <8>.
 >
-> You used the word "appears", hence: could you try if 7.4-rc5 is still
-> affected and if a revert fixes it?
+> The MX25U51245G (c2 25 3a) is a quad flash. Its SFDP is rev 1.6
+> (JESD216B, BFPT of 16 DWORDs) and its 4BAIT DWORD1 reads 0xffff8f7f.
+> Bits 31:20 are all set because they are reserved in JESD216B, so
+> bits 23 and 24 now look like 1-1-8 and 1-8-8 page program support.
 
-I went ahead and tested both:
+Unfortunaltely, JEDEC missed the chance to make mandate that the
+reserved bits have a useful default and just left it open :(
 
-1. 7.4-rc5 still reproduces the issue (side buttons emit BTN_BACK and
-   BTN_FORWARD and do not trigger Back/Forward in GNOME or browsers).
-2. Reverting 81a2f7801c11c7 on top of 7.4-rc5 restores BTN_SIDE (275)
-   and BTN_EXTRA (276) and fixes Back/Forward navigation.
+> Does gating on the BFPT revision look right to you, or would you
+> prefer another way? I can send a patch once we agree on the approach.
 
-I also tested changing m650_reprog_control_mappings[] from
-BTN_BACK/BTN_FORWARD to BTN_SIDE/BTN_EXTRA on 7.4-rc5, which fixes
-Back/Forward navigation while keeping the new press/release hold timing.
-I'll follow up with that 2-line patch in this thread shortly.
+There is also the param header version for the 4BAIT table. Would
+that work, too? Unfortunately, I don't have access to an older
+JESD216B. But I guess, it should have been updated.
 
-#regzbot introduced: 81a2f7801c11c7
+-michael
 
-Best Regards,
-Felix
+>
+> #regzbot introduced: 68d7115d77a8
+>
+> Thanks,
+> Cheng Ming Lin
+
+
+--860b015cc0861f006f68ab07281639f37a05fc677e8bcbf9375db7f3cc9d
+Content-Type: application/pgp-signature; name="signature.asc"
+
+-----BEGIN PGP SIGNATURE-----
+
+iKgEABMJADAWIQTIVZIcOo5wfU/AngkSJzzuPgIf+AUCaxkT5BIcbXdhbGxlQGtl
+cm5lbC5vcmcACgkQEic87j4CH/jZtAF/RVCHSH41lKLbCv7qWnVO/qWSZHQUgeMk
+nezPfvfCnmt7AsE0bQakTju9c4eWd4ZXAXwK9lwl4As0AGHe6SbFypQOrSquClcb
+2a5Wvl8boF9cQVXoWNh7MYcETgccV2LyVuc=
+=KZUl
+-----END PGP SIGNATURE-----
+
+--860b015cc0861f006f68ab07281639f37a05fc677e8bcbf9375db7f3cc9d--
