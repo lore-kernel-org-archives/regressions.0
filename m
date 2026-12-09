@@ -1,44 +1,114 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=103.168.172.145
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796805608;
-	b=VQWyrGLcQ0Vn/FhCUUWMA2NXSNl7u4IfWCZE0VGvxY4hQXFrD8BzeetoisLFpzvbUygK
-	 Q+KlguDet21E7y7Vz1URvcGMV9pYO+mtBbxn4Iu3hvTEP30C4w0k42IkAkmieQjX3iZ57
-	 A0Gam90n0xSLIvxxoV9L9qNryPHWWr2fu070oVlbTxXpYJuo5mRmXnEl7sZxioIiO4/8t
-	 W81KFbeHt5lO+Z/ee3ijCz4QqW/FZHaNFRSm5MaJlL38t+a8BKYp8ijc0WZp0wXEvd8I0
-	 7ZSoxOoSpuJPKmWPG3S9+K6/kICh8VSNNHaAaSqOZMXWNSlQ2wway5Vs7aPGOSwRFHQ==
+	t=1796806474;
+	b=Sd60b50s4Gb/453IWobcZCPAcCgPtritgj3YjtDpiW+Vfh20olFV0Jjxmu4BpmXaTrxX
+	 kRstW5TkEt/qQ1JL0G47pbOWOa6kWv1eqodWxVDQuFhXVkEtidCr7NRcJDnbw3yguFHCG
+	 MCrJg9/tWOFC0dAHdjZumeEzab75WGSa8RIjS+KqDwfu3ffPjAaGMRJUbjBkF5T7IU+R7
+	 GTA0onczx38nwVGpi85Szd5i1ZF+LD0XGbeukllWWX1e7ZvYxOy6Tdzjvev7+ru9gHmdM
+	 PUWz5ErykSAsKuPNr4cbYatUbnxYHh+qubjILMvvxVejoNR4EzLUdm5BMee2fRLNyPg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796805608;
-	h=Received:DKIM-Signature:Mime-Version:Content-Type:Date:Message-Id:
-	 Subject:Cc:From:To:X-Mailer:References:In-Reply-To;
-	bh=EmiPWyc0uf7Y2h4S6EZkR9mOREugyAUTwhGc6I/Pk7Q=;
-	b=Oft8WOkApqZiopCgqYJxZeqwTwK6XoCmrEPlFAWHcnBjfoJpVgo2YuJnrrHLbgGelRzV
-	 RS8gb8FscjyIyL0s2XZYDPcH+B7wFXLKZ5TSHyg95g5M4gpwCaBl+o5JHwvyGNdUu0JN8
-	 HK5e/uF897pwD/4ZyUmBrtK3GNzb4v2G5hFDYBUlZeTyTQsOYdrj4tnjdgkgxGEdG6Xbj
-	 LkK6HcAUvs1v7VI2WpYjRdOEzjvIPYVSH1wn1mr5kV9l8iqW6Ss42QQ/vY99GS0grkxM6
-	 htXJDlg7t8jEpSX59uOK8rQ/QGmypT1+6bBNVhS6sdU4YvJ8nTV8/VYqcBbiOfjNtqg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796806474;
+	h=DMARC-Filter:Received:Received:DKIM-Signature:DKIM-Signature:
+	 X-DKIM2-Info:DKIM2-Signature:X-DKIM2-Info:Message-Instance:
+	 X-ME-Sender:X-ME-Received:X-ME-Proxy-Cause:X-ME-Proxy:Feedback-ID:
+	 Received:From:Date:Message-ID:MIME-Version:Content-Type:
+	 Content-Transfer-Encoding:To:Cc:Subject:In-Reply-To:References;
+	bh=1PM8Ehl67FyYRxEJGwre7k9dAZSs1+xUnMqU//dw1s0=;
+	b=LL9jGoQTSQLBwuJ3XSb79N0xhNo4+SAlQGmZWGBf+DPhPWcT868HqM0eFFc/6oQOGBsU
+	 g5xBwBxBbYS8p8+4Cos/YVjuXPHDxAHxjHNrP+0qKfRAMwAWshRNWz25ZC3a1axWXijST
+	 F0KPaSAOgzHMMmZ5823LcVL+s6BGuyPk6L5f/38gNuA7+60w60NyMiIdIqfqgZDR2otQ2
+	 ONxwSgwRW8bwX6m0C7MBkcMDIfZyjfHAB+bIRofEoIVDuhNyrmplEEfOEmCBMegi6GutW
+	 Towd7b/H/moZ/Xgz+rPu2GqxtzW3XQ9xJMdnabNSKjw7QSebK9qrWauewMalC3v1AVg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=eTsdNFwv;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=none header.from=martontoth.dev;
+	spf=pass smtp.mailfrom=martontoth.dev;
+	dkim=pass header.d=martontoth.dev header.i=@martontoth.dev header.a=rsa-sha256 header.s=fm3 header.b=Jr2FLjkx;
+	dkim=temperror header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm1 header.b=LX2ETQbq;
+	arc=none smtp.remote-ip=103.168.172.145
+Received: from fout-a2-smtp.messagingengine.com (fout-a2-smtp.messagingengine.com [103.168.172.145])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with UTF8SMTPS id 84D99606A334;
-	Wed,  9 Dec 2026 08:40:08 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 34055606A32F
+	for <regressions@lists.linux.dev>; Wed,  9 Dec 2026 08:54:33 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 34055606A32F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=martontoth.dev
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=martontoth.dev
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=eTsdNFwv
-Received: by smtp.kernel.org (Postfix) with UTF8SMTPSA id 9B1551F0092B;
-	Wed,  9 Dec 2026 08:40:07 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796805608;
-	bh=EmiPWyc0uf7Y2h4S6EZkR9mOREugyAUTwhGc6I/Pk7Q=;
-	h=Date:Subject:Cc:From:To:References:In-Reply-To;
-	b=eTsdNFwvJM+PRyVYRGqnGPfyiFeHG4cQ/0dqhVwF8FTFp0ySWoXOxjRQmaQcC23iG
-	 rb5KyWWvqyryA0krp/3nc3Crx6ZgsSBTXhDdxroCa9x0GEfxOCYdq5fgYyBbUADcCj
-	 OWl7kyk53o1anUR65fIDSbXh/MvVnFd9IoayBsIMCxF8k82nvOxXUqIe+EIMeih+pt
-	 4elkzmxDUSrORkTetq8mKU+6DkxFjtzjdfE/NQLqTXbWfmjNj1uv6pFVn6WCfG9bkN
-	 cpWmT42oHx40BsjzB0eQ7fOa0c9ERtOc3NoOOCtbbNYWPX46/pzcF2JuyfOOG12a6l
-	 zImsp0kwyBgXA==
+	dkim=pass (2048-bit key, unprotected) header.d=martontoth.dev header.i=@martontoth.dev header.a=rsa-sha256 header.s=fm3 header.b=Jr2FLjkx;
+	dkim=temperror header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm1 header.b=LX2ETQbq
+Received: from phl-compute-07.internal (phl-compute-07.internal [10.202.2.47])
+	by mailfout.phl.internal (Postfix) with ESMTP id 3D3F1EC0304
+	for <regressions@lists.linux.dev>; Wed,  9 Dec 2026 03:54:33 -0500 (EST)
+Received: from phl-frontend-03 ([10.202.2.162])
+  by phl-compute-07.internal (MEProxy); Wed, 09 Dec 2026 03:54:33 -0500
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=martontoth.dev;
+	 h=cc:cc:content-transfer-encoding:content-type:content-type
+	:date:date:from:from:in-reply-to:in-reply-to:message-id
+	:mime-version:references:reply-to:subject:subject:to:to; s=fm3;
+	 t=1796806473; x=1796892873; bh=1PM8Ehl67FyYRxEJGwre7k9dAZSs1+xU
+	nMqU//dw1s0=; b=Jr2FLjkx2rgXdhH/hElz28yfT/wDCDrow8C7rgawWfa/dyqH
+	lmOeWsw82Q/g2sbgLtokGkmTuEkama2B/CNxAkOblRcg5ms8I2BWrLU4WCVzqkeY
+	/WGls5U60RjQG6PBS2mBd8YLnJ8UApbQe8RGYcT4kMcRgieoElBnas32wi8wCNYn
+	XhKwPnD5anOJ7nNiPN9pEpGETya3d6Ty+/4XND0RAyINAMIvsTUM/Wk7l3TBsUjS
+	ox26MU8wEgZNtFexLhVTVl40Wqeeiz0XEoJ/Z3H4DbIgVpg71EKrHsF2RzSUMUsy
+	HDgZGaceM+TrV5qs9n5MuhxfvJKfUpysUDHi7g==
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=
+	messagingengine.com; h=cc:cc:content-transfer-encoding
+	:content-type:content-type:date:date:feedback-id:feedback-id
+	:from:from:in-reply-to:in-reply-to:message-id:mime-version
+	:references:reply-to:subject:subject:to:to:x-me-proxy
+	:x-me-sender:x-me-sender:x-sasl-enc; s=fm1; t=1796806473; x=
+	1796892873; bh=1PM8Ehl67FyYRxEJGwre7k9dAZSs1+xUnMqU//dw1s0=; b=L
+	X2ETQbqzCXUm1eunjqWaKO4/3mT4KOpvXudYVLJyGJeSB+hR+JNY0AOPzx6wEKW7
+	VefRtYkDZhlXXgrnVU5KdMPOmHAUG11c2p2qoiVoUGH6x9kSMeVnxB7Og9KXbegj
+	lMAPBgRoZX4JakCA2gUJMkE/RxpFFx82xJvS/U0paWE9fQQgnYaqxWYYHf/QtZKK
+	cv6RsUcGFHCebl6JeaQydMpVJ0XGp85NCSatoYHzpY5WJ/VX5QWUCyQngIkD3sv1
+	heM8vlCw1BBTEvFXIEC6+ohdI/NcPU1j4IlOUh4MjgYFjeg0RESk6Ds1zsEy10M8
+	CG70I9EHk3DybFCNTk7Nw==
+X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
+	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
+	action=sign d=martontoth.dev a=rsa-sha256;
+DKIM2-Signature: i=1; m=1; t=1796806473; d=martontoth.dev;
+	mf=PG1hcnRvbkBtYXJ0b250b3RoLmRldj4=;
+	rt=PHJlZ3Jlc3Npb25zQGxpc3RzLmxpbnV4LmRldj4=;
+	s=fm3:rsa-sha256:GwGlFmpSf9k87rDq4xprJR5/V4RZCBNgkms2mo0FWMv/34+
+	58x9l7AeTOi3bLnNZZv2dOnt9j8lG/mi4GeEnefrndE65RWZeYEEyqzvTXm1qnUb
+	dwiP1AufkzYtTHxCgUKM4laBHQtkdyxVzCFxNMugVmTB9dZgQ2zU4xoGD4SD2OyI
+	7WHvZ18uq5bJKBNCLMubClLUyVK6cn4qGLjpNp9h3uL4UOC/yC4Pu/HLHOl2rkNs
+	qHhUTxfDt84Y94WxWnspp0Gl7DCH1Ggw90ltaFl0X3nuGp0PmDTF+y0clyGkLCRi
+	9RZtd8/rAURdzsrbTm75NKR6TyCld5+pnMQE7vA==;
+X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
+	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
+	action=mi-m=1; hc=12;
+	hn=cc,content-transfer-encoding,content-type,date,feedback-id,
+	from,in-reply-to,message-id,mime-version,references,subject,to;
+Message-Instance: m=1; h=sha256:oGh4JJLyG6CDfnWrsH8SZF+8/FmVRDd59UTYOQEEPv0=:l8/vfiGtzdH/C7CoHCeSTbXd4Ztl+fOtC2iTjw3j5l0=;
+X-ME-Sender: <xms:SBcZa23xUpuJQwcnnM7yIJnI9-ioTTApb7eR1hEZYBEosXHEdudaTw>
+    <xme:SBcZa3U_LSA-aXGqFye4Fx57Q59x9yGTPXup3YKektOGBstfesDVrnXKmnFOHcyle
+    pLZvI5U6e-ef5eQUlfZvd8j8dPodHhne_tSxwVJ2GHK8WE3oYDR0BEY>
+X-ME-Received: <xmr:SBcZa4NmcUeYaYbhtNxvB_kqGjaUS1xRURCRsdo027MfbOdoel4m5wyGgVe0QrcY0w1lvOzufzh9_1Hj_9E4LE15AzHFsCCMzg>
+X-ME-Proxy-Cause: dmFkZTGqW5Zp2Jbh9UHrtNoffPHq9RSVkI6YQYTHCtDN63qMKJ/GH5XUYzmAOhAyZVEOF4
+    mICI0for9ra+/82zjsgckOJw8nJWVxEAkNQhT5G04zOcO8wsEnSOvvrhhtfeuGE40rlBFb
+    9ZNZyYm+LzmNJFjdMrFEdqKglNzMx8eDctHNz7x2OnGFwLUHnV1d13u+rxC6+hOjpq4R0a
+    wfPlyQ0hNRX8E9D+n7WfVCiYmrd5EnVBhLqmhLboRPPGVScFzaQV3P4wWt+8htLzTP+dAm
+    0qZpg9F7ocIKSRivGxj6dmKbW0txsP3oZ63pUArsJn7/EiZpmgu+9VD1S3253iSXml+Eqx
+    D2JF1X+zetPvjGT4x6dyVfAG7/EuyMiFIIWPAECF5r94y4r5jE7o4ZhMNbS97Riz4rueuE
+    bgoa0+6poaij7/7BzkFZ2u6/4w0kLtbv8BgJZKe3o5kzWNwnf7Crfimy7XwdROEkO1edpc
+    YjqRhKfBpqdEuqgyrIVeMC/5hQXXs0Ks4GSLy2k32BgfP27f4DrK5Kx9Frf1iLLBT1wlRp
+    IvWKvilofdpXmS8bE0eAiLT9nA7kWUra4df2EIM4TxlTG9yjwH3IRRx6x6RD3ReZPe0vy3
+    jc7Qz81zp9GEq4aiNAWtbgHDk3l+b4hUbsYQKVbmJ3YVs4jYCfYDZCXGePGA
+X-ME-Proxy: <xmx:SBcZa60qC18DMIQFGMXkDT7TjAmS7d__DdPVhVNVjYBH7M8Zj52W3A>
+    <xmx:SBcZa8S0X61Ca4XpjQwppzfvppyGAuC3_0ImqM_zlGcG2ztulpF1aw>
+    <xmx:SBcZa1l6CSgOus-E2z_IgiDvLjPtUH0xkSBYYQFC0twOoWsdKGT78A>
+    <xmx:SBcZa1NHUlAejdhJc-bDW6b70kyG9C-R9iOulQrAs2K2PBcP69GsPg>
+    <xmx:SRcZa7Cj5AyPdleSbIVq1tRFWMihlEZiO04I5-LitqpyvP8hjR1LV2g->
+Feedback-ID: i07814980:Fastmail
+Received: by mail.messagingengine.com (Postfix) with ESMTPA; Wed,
+ 9 Dec 2026 03:54:30 -0500 (EST)
+From: Marton Toth <marton@martontoth.dev>
+Date: Wed, 09 Dec 2026 09:54:26 +0100
+Message-ID: <1796806466.fc93883136dc@martontoth.dev>
 X-Mailing-List: regressions@lists.linux.dev
 List-Id: <regressions.lists.linux.dev>
 List-Post: <mailto:regressions@lists.linux.dev>
@@ -47,75 +117,75 @@ List-Subscribe: <mailto:regressions+subscribe@lists.linux.dev>
 List-Unsubscribe: <mailto:regressions+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:regressions+owner@lists.linux.dev>
 Precedence: list
-Mime-Version: 1.0
-Content-Type: multipart/signed;
- boundary=860b015cc0861f006f68ab07281639f37a05fc677e8bcbf9375db7f3cc9d;
- micalg=pgp-sha384; protocol="application/pgp-signature"
-Date: Wed, 09 Dec 2026 09:40:03 +0100
-Message-Id: <DNG2FF2ZHP5I.52HUJ443ZV14@kernel.org>
-Subject: Re: [PATCH v2 1/2] mtd: spi-nor: sfdp: get the 1-1-8 and 1-8-8 page
- programs from 4BAIT
-Cc: =?utf-8?q?Nuno_S=C3=A1?= <nuno.sa@analog.com>, "Pratyush Yadav"
- <pratyush@kernel.org>, "Takahiro Kuwano" <takahiro.kuwano@infineon.com>,
- "Miquel Raynal" <miquel.raynal@bootlin.com>, "Richard Weinberger"
- <richard@nod.at>, "Vignesh Raghavendra" <vigneshr@ti.com>, "Alvin Zhou"
- <alvinzhou@mxic.com.tw>, <linux-mtd@lists.infradead.org>,
- <linux-kernel@vger.kernel.org>, <regressions@lists.linux.dev>
-From: "Michael Walle" <mwalle@kernel.org>
-To: "Cheng Ming Lin" <linchengming884@gmail.com>
-X-Mailer: aerc 0.20.0
-References: <20260914-mtd-spi-nor-new-issi-chip-v2-0-3cd4d7e434b2@analog.com> <20260914-mtd-spi-nor-new-issi-chip-v2-1-3cd4d7e434b2@analog.com> <20261209014028.233661-1-chengminglin@mxic.com.tw>
-In-Reply-To: <20261209014028.233661-1-chengminglin@mxic.com.tw>
+MIME-Version: 1.0
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: 8bit
+To: Zijun Hu <zijun.hu@oss.qualcomm.com>
+Cc: Thomas Zeitlhofer <thomas.zeitlhofer+lkml@ze-it.at>,
+    Greg KH <gregkh@linuxfoundation.org>,
+    luiz.von.dentz@intel.com, sashal@kernel.org,
+    stable@vger.kernel.org, patches@lists.linux.dev,
+    linux-bluetooth@vger.kernel.org, regressions@lists.linux.dev,
+    Thorsten Leemhuis <regressions@leemhuis.info>
+Subject: Re: [PATCH 7.3 0291/1005] Bluetooth: hci_conn: Fix SCO/eSCO Transport_Unit_Size for HCI data path
+In-Reply-To: <b7a2e639-de3a-4023-8a1d-30f3799a7424@oss.qualcomm.com>
+References: <20261125143828.554045091@linuxfoundation.org> <axFfOf7RbS51mN8S@x1.ze-it.at> <dce6ba32-bd35-46f7-af6a-84936fa2b7b7@oss.qualcomm.com> <1796755965.e9e408db17dc@martontoth.dev> <b7a2e639-de3a-4023-8a1d-30f3799a7424@oss.qualcomm.com>
 
---860b015cc0861f006f68ab07281639f37a05fc677e8bcbf9375db7f3cc9d
-Content-Transfer-Encoding: quoted-printable
-Content-Type: text/plain; charset=UTF-8
+On 12/9/2026 10:10 AM, Zijun Hu wrote:
+> This looks like a controller firmware bug
+[...]
+> I don't think we should revert the change since it follows the spec.
+> Bluetooth v4.1 introduced this command and states: "For HCI host
+> transport the Host shall set them to 0."
 
-Hi Cheng,
+Hi Zijun,
 
-On Wed Dec 9, 2026 at 2:40 AM CET, Cheng Ming Lin wrote:
-> On v7.4-rc6, writes to a MX25U51245G are lost without any error, and
-> I tracked it down to this patch, now commit 68d7115d77a8.
+Agreed, the firmware is not spec compliant. But HFP worked on these
+controllers before 3efdadae3a25 and does not work after it, on at least
+two Intel parts (8087:0aa7 here, 8087:0a2b for Thomas). Under the
+kernel's regression rules that makes it a regression, whatever the
+spec says:
 
-Thanks!
+  https://docs.kernel.org/admin-guide/reporting-regressions.html
 
-> Setup: Zynq-7000 board, the flash on an octal-capable spi-mem
-> controller with spi-tx-bus-width =3D <8> and spi-rx-bus-width =3D <8>.
->
-> The MX25U51245G (c2 25 3a) is a quad flash. Its SFDP is rev 1.6
-> (JESD216B, BFPT of 16 DWORDs) and its 4BAIT DWORD1 reads 0xffff8f7f.
-> Bits 31:20 are all set because they are reserved in JESD216B, so
-> bits 23 and 24 now look like 1-1-8 and 1-8-8 page program support.
+  "It's a regression if some application or practical use case
+  running fine with one Linux kernel works worse or not at all with a
+  newer version. [...] The "no regressions" rule forbids this to take
+  place; if it happens by accident, developers that caused it are
+  expected to quickly fix the issue."
 
-Unfortunaltely, JEDEC missed the chance to make mandate that the
-reserved bits have a useful default and just left it open :(
+Handling-regressions also covers regressions caused by bug fixes:
 
-> Does gating on the BFPT revision look right to you, or would you
-> prefer another way? I can send a patch once we agree on the approach.
+  https://docs.kernel.org/process/handling-regressions.html#on-regressions-caused-by-bugfixes
 
-There is also the param header version for the 4BAIT table. Would
-that work, too? Unfortunately, I don't have access to an older
-JESD216B. But I guess, it should have been updated.
+> We already have HCI_QUIRK_BROKEN_ENHANCED_SETUP_SYNC_CONN, which falls
+> back to HCI_Setup_Synchronous_Connection. may try it.
 
--michael
+A quirk for the affected Intel controllers would be a fine fix, and I
+am happy to test one. But users can't "try it": btintel does not set
+this quirk for any controller and there is no module parameter for it,
+so it takes a kernel patch. Until that patch exists, every stable and
+LTS kernel that picked up this commit (7.3.7+, 6.18.66+, 6.12.120+)
+has no HFP on these machines. I am back on 7.3.6 for
+now.
 
->
-> #regzbot introduced: 68d7115d77a8
->
-> Thanks,
-> Cheng Ming Lin
+So, either:
 
+  1. a patch setting the quirk (or retrying with the old values on
+     0x12) for the affected Intel controllers, which I will test on
+     8087:0aa7, or
+  2. a revert of 3efdadae3a25 in mainline and stable until (1) exists.
 
---860b015cc0861f006f68ab07281639f37a05fc677e8bcbf9375db7f3cc9d
-Content-Type: application/pgp-signature; name="signature.asc"
+Luiz, as the Intel side: do you know which Intel firmware is
+affected, so a quirk can target it?
 
------BEGIN PGP SIGNATURE-----
+Links for context, as requested:
+  Thomas's report:  https://lore.kernel.org/all/axFfOf7RbS51mN8S@x1.ze-it.at/
+  Thomas's btmon:   https://lore.kernel.org/all/axX5pp14eB-ackyi@x1.ze-it.at/
+  My btmon:         https://lore.kernel.org/all/1796755965.e9e408db17dc@martontoth.dev/
 
-iKgEABMJADAWIQTIVZIcOo5wfU/AngkSJzzuPgIf+AUCaxkT5BIcbXdhbGxlQGtl
-cm5lbC5vcmcACgkQEic87j4CH/jZtAF/RVCHSH41lKLbCv7qWnVO/qWSZHQUgeMk
-nezPfvfCnmt7AsE0bQakTju9c4eWd4ZXAXwK9lwl4As0AGHe6SbFypQOrSquClcb
-2a5Wvl8boF9cQVXoWNh7MYcETgccV2LyVuc=
-=KZUl
------END PGP SIGNATURE-----
+#regzbot title: Bluetooth: HFP/SCO broken on Intel controllers since Transport_Unit_Size change
 
---860b015cc0861f006f68ab07281639f37a05fc677e8bcbf9375db7f3cc9d--
+Thanks,
+Marton
+
