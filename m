@@ -1,55 +1,95 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=170.10.133.124
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796896035;
-	b=pwqM9oBxFmMbKRNXNfExfooUmakpZ8HNAa24OIArDgZiskmtbMzyECs4+TgVtcdiGy3d
-	 uoNn5Waoa71f0QrfddXM/e1sxzMDAU0nRcuEoUJAS31nFIxj8LYTy1Hi7+rWjEQS/cjhe
-	 nJKWfihnFSI4ARG1ZNs9BHvoYrYJ7wVwx+sX5nGzLkCgnGFPu3iOpRQNcrhbSNO7v3ooe
-	 gV6EItywTYiOpN0LyatAcN3+QZt2HXNG9CbQspibwKVkzSusAOOfFR8orQdzFCWXdokfQ
-	 daqrX8NtzA8kZxNHrLWedEBMvVKrW59O1PDbF7f6qSm2DEMRf4jLFkcn+zRxM/0RXSQ==
+	t=1796897382;
+	b=RR7BDpswCqqLQz9OyNxWoXJ1aqpEthaPfKToj1R4Eeqfwl2syRz927FM+l9GOoJbFwtN
+	 Hy9MqVkhdgaAbD8Pk27J3kSlhyQWHs/7U3ge6Ic0qRZ62e45Ic6ye4KEe0vDrMDkTmn2r
+	 T6HhRGmBygBv3lks0UGTrgmPYF+JZHge2DncC4qauFKZln3rusK6bCi6VDp14gZ/MzhAP
+	 A0AW6VguDohLVFUfx3fP8tGyw0jkFYM7r4bBEfh9Whi8YnG+1NZpiecx79PX7AqlrZ7C/
+	 1js7Q2bNQ12KZDqHaRtZya5GnP0Wiapm/eSi4uOkp9MT7+ET6HaYhRoVbKQqPK+N/vg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796896035;
-	h=Received:DKIM-Signature:Received:X-Forwarded-Encrypted:
-	 X-Gm-Message-State:X-Received:MIME-Version:References:In-Reply-To:
-	 Reply-To:From:Date:X-Gmail-Original-Message-ID:X-Gm-Features:
-	 Message-ID:Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
-	bh=d252zlJeW28k/sFH/uqU8jyTKHrLke77vcAOIToFG4o=;
-	b=GrUY7J9g9dATUxeYoyNi64C3ldHmgPCnyFE/D4CjItifNPoT39wE4eRxMDn6LS9tsrrH
-	 u+NiHdJWvoKtgEcZGWaIVmlsEbvGQyc+QmQpXgeIz/T7hlghIbpf+G76v86WbodxzS13W
-	 5dJxWK4+ZAOYSZ3XXWtk78jT7nk84tmpxbLfOBC4T3lEfxotXDyco+8OYb2h+r7a8uxhb
-	 iZ+0b1X3hCBJLkZzrffuKbr4cKc8JQUxfqwI99Rsi1L8Mnt9TzKJiQs89Quhesgrcq4Wb
-	 4hFkhTu42QJ2lewpHQS69bySQVfQxe/L/hRN5SuO2vN0xrUYDZOf85cOYVYkUjRcM6A==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796897382;
+	h=DMARC-Filter:DKIM-Signature:X-MC-Rep:Received:X-MC-Unique:
+	 X-Mimecast-MFC-AGG-ID:Received:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
+	 X-Received:Received:Message-ID:Date:MIME-Version:User-Agent:Subject:
+	 To:Cc:References:From:In-Reply-To:X-Mimecast-Spam-Score:
+	 X-Mimecast-MFC-PROC-ID:X-Mimecast-Originator:Content-Language:
+	 Content-Type:Content-Transfer-Encoding;
+	bh=unH2ysGdOnu8PEDkb+9Loz9K9QSZDN/ezWXPyjdEdHw=;
+	b=eDcOEv5RbCokLdGZWCoMyqXWOMv+ThbcLBFNeqobxd7Iz69VuI8lFSosbehe3e8aQcUM
+	 WFDkFAHzdj+byH3ap84K0xshzBN9tQln5SdQOWG6FtdVPxQFmYa2YNlFBu3PQUnF8pMgE
+	 w8CqN9sUy7qU1okv12FyPVbvzVAlLJDldCG1NV/Lky0CxLdF4D8ZJZODRVb0HD4cGrmhR
+	 iLzUwVFHlhN2oBdU1ElkFtjJn+azPUI5a5wLe+4CxI0Hn+mAsVmDBgDBIcDqSZNaf7YbS
+	 qWhPzEyp11kuxW1T+aM2SP8WYJ3qw2RE3cL7sYVY9Rw4WwqbmaafxlGXNkhhAy+If7g==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=CYxIsQuN;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=pass header.from=redhat.com;
+	spf=pass smtp.mailfrom=redhat.com;
+	dkim=pass header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=WqiULrLd;
+	arc=none smtp.remote-ip=170.10.133.124
+Received: from us-smtp-delivery-124.mimecast.com (us-smtp-delivery-124.mimecast.com [170.10.133.124])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 81029606A325
-	for <regressions@lists.linux.dev>; Thu, 10 Dec 2026 09:47:15 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4BFE7606A6A8
+	for <regressions@lists.linux.dev>; Thu, 10 Dec 2026 10:09:42 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 4BFE7606A6A8
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=redhat.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=redhat.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=CYxIsQuN
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 41B201F00A1E
-	for <regressions@lists.linux.dev>; Thu, 10 Dec 2026 09:47:15 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796896035;
-	bh=d252zlJeW28k/sFH/uqU8jyTKHrLke77vcAOIToFG4o=;
-	h=References:In-Reply-To:Reply-To:From:Date:Subject:To:Cc;
-	b=CYxIsQuNUy+2lJau4SLOsHcHqDPr9m2I0j0UGsKJ1yd8sLnooDjub7fKljnCdCEmW
-	 ghGvJTuesL4qJ5vYDhoC+NEGd0f0SQwsN7uZfb6TIXCSJl+N6Df95VbBkoIU9UByB2
-	 9+DvJ9pp/TbzJF5kixoquTXzbBqVnKBihNxvoTsJihxGizXQXci7uNTTeo0Fjq0X9s
-	 9I0xobg/sAhZMAggrtQEs3Y98kuKREyT1n8BqF8lzlz+QbwtBWPp7nfVJlH1f5QzMm
-	 t/MPi13rUNmgAE+4/TDkLXnTYi7fZVNCj2boe6mpLCCVWLGhjF0Z3KB4BOFZC3Gxht
-	 5cSseUYixw5Iw==
-Received: by mail-lj1-f170.google.com with SMTP id 38308e7fff4ca-3b04c79c9b6so6572651fa.0
-        for <regressions@lists.linux.dev>; Thu, 10 Dec 2026 01:47:15 -0800 (PST)
-X-Forwarded-Encrypted: i=1; AL+hErEEHHY+OgqYptCk4Bnj0Ndtc5BmKvfjBRNkUUWoRDCxmnDn0rf5TBTR2+eBfotDr2q8ChlhPMqtfPx7Ag==@lists.linux.dev
-X-Gm-Message-State: AB4q+uE3BZOlwaSrUpfkcH3LdErQGvr4+d/121O+FoUC+fbHi5p/RhH1
-	40IheaKrKfLW1aNqit2p1H8egu+HHoTTjjoJcK80z5ZZMGg1ZPmw2BjEUklc2T9TVH7rnHGxvQw
-	mMSJtgqwpFcg6BQ631dDbWZ3YEdUueQY=
-X-Received: by 2002:a05:651c:199f:b0:3af:ef88:e442 with SMTP id
- 38308e7fff4ca-3b079d68d0bmr4816861fa.1.1796896033659; Thu, 10 Dec 2026
- 01:47:13 -0800 (PST)
+	dkim=pass (1024-bit key) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=WqiULrLd
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=redhat.com;
+	s=mimecast20190719; t=1796897381;
+	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
+	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
+	 content-transfer-encoding:content-transfer-encoding:
+	 in-reply-to:in-reply-to:references:references;
+	bh=unH2ysGdOnu8PEDkb+9Loz9K9QSZDN/ezWXPyjdEdHw=;
+	b=WqiULrLd1DrjvX3GaVYtYHvN3jE4BIxX3iB6yEoB96Zk9Op+FvjPX0C03VKhoEWFLBmfJ7
+	3VuXBFdBBB/V0tJn+/Ag/ltDURFEgc9KF9HQeUQVZdBV9NS3nayOYvzuUzvLf3HjwJU+c4
+	rzG3vyoa5qinF7uujzX8yxS+PamzXHc=
+X-MC-Rep: binary re single
+Received: from mail-wr1-f71.google.com (mail-wr1-f71.google.com
+ [209.85.221.71]) by relay.mimecast.com with ESMTP with STARTTLS
+ (version=TLSv1.3, cipher=TLS_AES_256_GCM_SHA384) id
+ us-mta-396-ITcmcuA1P3eISGeSNNSOdw-1; Thu, 10 Dec 2026 10:09:39 +0000
+X-MC-Unique: ITcmcuA1P3eISGeSNNSOdw-1
+X-Mimecast-MFC-AGG-ID: ITcmcuA1P3eISGeSNNSOdw_1796897378
+Received: by mail-wr1-f71.google.com with SMTP id ffacd0b85a97d-48fbcf023dcso257566f8f.2
+        for <regressions@lists.linux.dev>; Thu, 10 Dec 2026 02:09:39 -0800 (PST)
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796897378; x=1797502178;
+        h=content-transfer-encoding:content-type:in-reply-to:from
+         :content-language:references:cc:to:subject:user-agent:mime-version
+         :date:message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=unH2ysGdOnu8PEDkb+9Loz9K9QSZDN/ezWXPyjdEdHw=;
+        b=ZZ/UpMenmaG9w7DIhwwRPq1CwprnoMij7yG6BZH8VW/5yWnu267RO5MeSivZGeE3rh
+         kArvJgiIndopfD1Q9vdn0x+2VHsDYT0DgBr68hdUZDQRhBZUEMOmQ4O8Db3llXuYkLcM
+         NTfjNjjrr/BgeiYb1gVimfdUqkqaVy7LJ4jXOO46ZsY6YK0DgnY0U9BzsxwkrJEYh/Ob
+         vbWmEV14Xx5/Iu+HMHy6scNsv2JoGfqU17Nm2IOAayl8WulJPLEwrwJmNgs4F2B/VhrY
+         1r2GA0LJphFdyt1AaCAP8u2tT8gslO0H8pJ36yxGwClNspD/JpVxUo04civWKglqNqTC
+         3gig==
+X-Forwarded-Encrypted: i=1; AL+hErFT88wGyUwCiKrB9ZzLg0vQU/1Qcf1L6QWMAdXOG1nw+A+rYdhgJkF5Sfn1BBatm9abMiHOAYEMg88NdA==@lists.linux.dev
+X-Gm-Message-State: AB4q+uGFbvt8ogq2KZGalElJymZX0dq16HlSul7P9r3zGQj7kf4BfCjC
+	D01P+ILoGx/nFpHwc8Vhz1/vASxW47ZJ1OxgzOtq7KzkTKH4tRKy8r3ZijskeJKIuqZxil6+ZNd
+	xUy6qr0+IP4xZnwKRNVFBFPFkKcGKQA5OrWJ/WEJAeVkvmKjr8Si8SpUDMV/498Yq
+X-Gm-Gg: AZFdTZcRWy4d6l2yGYcac3gTt+85XfUzTYhGOVunS8uVo3XWSJEpY+clLBosUmuGVNU
+	sUIsgsxjllOtHgXsGWqHXZK7OaAeoIFvMyjgEXkOFbpnW4/l3f6A0838l4JiKLijqJ+a1lLMJu4
+	/tsjDcnH159UgESI+xeRUvZ+R8Jj4LXs3Ij6pwg7PUN6Ps6CZYkG0PQu2SGwyBmUDfchKszE5zb
+	OcJ2RI8oF+gwAeScd+LwIgUZccUyoq/5YW3ApMfTtkppvRu+phkiMP2dXJGYo/Cb668J4ugHKTW
+	Z7ypZVA9YZmutkGmJ8a2RoRD8TshpXCwKz7T7yCmdFAkszshuU9/kVHoubb1rVxAfcw5MUHGPWU
+	62ozXzyJH7tzu9sxjtT2dgDVt1p647g4xR9BXM9vJs2tHkZvh/38ylhaC4Oc+LmqW6up/H4qyUA
+	EeCE1o4TwoytUsWi65jfiw6jiUkq0hwg/HstoNahQo9eGQ
+X-Received: by 2002:a5d:5888:0:b0:4ac:a772:6485 with SMTP id ffacd0b85a97d-4e047286791mr10140829f8f.31.1796897377911;
+        Thu, 10 Dec 2026 02:09:37 -0800 (PST)
+X-Received: by 2002:a5d:5888:0:b0:4ac:a772:6485 with SMTP id ffacd0b85a97d-4e047286791mr10140782f8f.31.1796897377420;
+        Thu, 10 Dec 2026 02:09:37 -0800 (PST)
+Received: from [192.168.88.30] (ip231-128-192-82.pool-bba.aruba.it. [82.192.128.231])
+        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4e029006a91sm11281311f8f.35.2026.12.10.02.09.36
+        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
+        Thu, 10 Dec 2026 02:09:36 -0800 (PST)
+Message-ID: <1e41dd9e-640a-46ec-ba14-b31c5fdee285@redhat.com>
+Date: Thu, 10 Dec 2026 11:09:35 +0100
 X-Mailing-List: regressions@lists.linux.dev
 List-Id: <regressions.lists.linux.dev>
 List-Post: <mailto:regressions@lists.linux.dev>
@@ -59,98 +99,77 @@ List-Unsubscribe: <mailto:regressions+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:regressions+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-References: <20261202103853.3885406-1-jjc@jclark.com> <rn5onpjymzbdzemuxa6qd7jbm4kpm5stpqv6z3mtozizavmmqu@nibvjcnwtu7h>
- <axFXhmo9SIPVT_F0@arm.com> <20261209080241.628879-1-jjc@jclark.com>
- <axlxU3dL_SMTyOGo@arm.com> <CAGb2v67yz2bZE_fL4zDSgig0mDjmz2bqXROiTvw6MCorwK--0Q@mail.gmail.com>
- <tx6ogborh3xlrz24giltsf3zjadqdwd6welanb73yalymalyol@zsyiixck4dyt>
-In-Reply-To: <tx6ogborh3xlrz24giltsf3zjadqdwd6welanb73yalymalyol@zsyiixck4dyt>
-Reply-To: wens@kernel.org
-From: Chen-Yu Tsai <wens@kernel.org>
-Date: Thu, 10 Dec 2026 17:46:59 +0800
-X-Gmail-Original-Message-ID: <CAGb2v64uc-ZSbqTZp_4mnv-y7D3qe+zQDGxCV+yoceDoO5Em9w@mail.gmail.com>
-X-Gm-Features: Aa3M54pqURIi_OylA-KGXpAxJ7uVJWvVO52E6ad3-u2I9Mgcy51tiWNncHHlgIk
-Message-ID: <CAGb2v64uc-ZSbqTZp_4mnv-y7D3qe+zQDGxCV+yoceDoO5Em9w@mail.gmail.com>
-Subject: Re: [PATCH] Revert "arm64: enable HAVE_SHARED_GPIOS for all ARM64 platforms"
-To: Bartosz Golaszewski <brgl@kernel.org>
-Cc: Catalin Marinas <catalin.marinas@arm.com>, James Clark <jjc@jclark.com>, 
-	Arnd Bergmann <arnd@arndb.de>, Bartosz Golaszewski <bartosz.golaszewski@oss.qualcomm.com>, 
-	Will Deacon <will@kernel.org>, Thorsten Leemhuis <regressions@leemhuis.info>, 
-	Greg Kroah-Hartman <gregkh@linuxfoundation.org>, Linus Walleij <linusw@kernel.org>, 
-	Frank Li <Frank.Li@nxp.com>, Mark Rutland <mark.rutland@arm.com>, 
-	Matthias Kaehlcke <mka@chromium.org>, Robert Nelson <robertcnelson@gmail.com>, soc@lists.linux.dev, 
-	linux-arm-kernel@lists.infradead.org, linux-gpio@vger.kernel.org, 
-	linux-kernel@vger.kernel.org, regressions@lists.linux.dev
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH net 3/3] selftests: net: test that RTM_GETLINK answers
+ from the target netns
+To: Chris Bannister <kernel@cbannister.uk>, Eric Dumazet
+ <edumazet@kernel.org>, Jakub Kicinski <kuba@kernel.org>,
+ "David S. Miller" <davem@davemloft.net>, netdev@vger.kernel.org
+Cc: Willem de Bruijn <willemb@google.com>, Simon Horman <horms@kernel.org>,
+ Kuniyuki Iwashima <kuniyu@google.com>, Shuah Khan <shuah@kernel.org>,
+ linux-kselftest@vger.kernel.org, regressions@lists.linux.dev,
+ linux-kernel@vger.kernel.org
+References: <20261129223628.2167924-1-kernel@cbannister.uk>
+ <20261129223628.2167924-4-kernel@cbannister.uk>
+From: Paolo Abeni <pabeni@redhat.com>
+In-Reply-To: <20261129223628.2167924-4-kernel@cbannister.uk>
+X-Mimecast-Spam-Score: 0
+X-Mimecast-MFC-PROC-ID: B96y8rFFrjqtHQBLz7vCZbIURI6M74tPJcnsHIcG4Dk_1796897378
+X-Mimecast-Originator: redhat.com
+Content-Language: en-US
+Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Transfer-Encoding: 7bit
 
-On Thu, Dec 10, 2026 at 5:44=E2=80=AFPM Bartosz Golaszewski <brgl@kernel.or=
-g> wrote:
->
-> On Thu, Dec 10, 2026 at 05:35:54PM +0800, Chen-Yu Tsai wrote:
-> > On Wed, Dec 9, 2026 at 11:18=E2=80=AFPM Catalin Marinas <catalin.marina=
-s@arm.com> wrote:
-> > >
-> > > On Wed, Dec 09, 2026 at 03:02:41PM +0700, James Clark wrote:
-> > > > On Thu, Dec 03, 2026 at 11:50:30AM +0000, Catalin Marinas wrote:
-> > > > > I agree. Before this commit, HAVE_SHARED_GPIOS was already select=
-ed by
-> > > > > ARCH_QCOM and ARCH_APPLE, both enabled in the arm64 defconfig (an=
-d
-> > > > > likely in most distro kernels). So I'd expect the BeagleY-AI to h=
-it the
-> > > > > same problem with a 7.3 defconfig kernel.
-> > > >
-> > > > That is true of defconfig, but not of kernels built without ARCH_QC=
-OM
-> > > > and ARCH_APPLE: a 7.3 kernel built without them boots fine on the
-> > > > BeagleY-AI, and a 7.4 one does not. For those kernels this is a
-> > > > regression in 7.4.
-> > > >
-> > > > Where the onboard_usb_dev fix [1] stands: Alan acked 1/2 and was OK
-> > > > with the basic approach; 2/2 does what Johan suggested, dropping
-> > > > generic_subclass so that the driver's probe can defer before the
-> > > > device is configured; Sashiko found no issues; I have been running =
-it
-> > > > for several weeks; and it is in BeagleBoard's 7.4 kernels. But 2/2 =
-has
-> > > > not been reviewed by a USB developer, and USB is not my area of
-> > > > expertise.
-> > > >
-> > > > Bartosz and Catalin would rather not revert, Arnd has not commented=
-,
-> > > > and Greg offered, as a fallback, to take the onboard_usb_dev fix fo=
-r
-> > > > -final. But nothing is queued yet, neither the revert nor the fix.
-> > > > Thorsten, could you help get a decision?
-> > >
-> > > Before deciding on the revert, have you tried setting
-> > > CONFIG_GPIO_SHARED_PROXY=3Dy (default m)? It should remove the wait f=
-or
-> > > udev to load it.
-> >
-> > I think that would equally work. That is what I did in my local config.
-> >
-> > The problem with CONFIG_GPIO_SHARED_PROXY=3Dm is that USB when builtin
-> > scans and enumerates everything, and if say a USB hub has a shared rese=
-t
-> > GPIO, then the onboard device driver is going to request that and get
-> > deferred probe. The USB core then fails the whole USB port / parent hub
-> > probe, and retries again (almost instantly). This gives you an USB mess=
-age
-> > storm and probably never gets to mounting the rootfs to get the shared
-> > proxy driver.
-> >
-> > I did send an email asking about this, but no one answered.
-> >
->
-> Would you mind pasting a lore link to that email?
+On 11/29/26 23:36, Chris Bannister wrote:
+> Add a test for a property that RTM_GETLINK replies built under RTNL
+> lost in commit e896e5c0734b ("rtnetlink: do not acquire RTNL in
+> rtnl_getlink() with RTEXT_FILTER_NAME_ONLY"): a request by ifindex
+> is not answered with a device that has left the netns.
+> 
+> The test does not need to win a race. It holds RTNL, queues the netns
+> move and the request behind it in that order, and goes on only when
+> it has seen each of them wait for the lock, so a kernel that looks
+> the device up before taking RTNL fails on every run.
+> 
+> A SIOCGIFCONF ioctl holds RTNL for the test: dev_ifconf() copies to
+> the user buffer under RTNL, and the buffer is a userfaultfd page,
+> so the ioctl sleeps there until the test resolves the fault. The test
+> then sends the RTM_SETLINK that moves a dummy device to another netns
+> under another ifindex, waits until that thread sleeps uninterruptibly,
+> sends the RTM_GETLINK and waits for it in the same way. Both are then
+> on the wait list of the RTNL mutex in this order, and the request has
+> done any lookup it does before taking RTNL. Once the fault is resolved
+> the device moves first, and the request must fail with -ENODEV. With
+> a lookup before RTNL it succeeds, and carries the ifindex the device
+> has in the other netns.
+> 
+> The order relies on the mutex waking its waiters in the order in which
+> they slept, and on RTNL being the only place where the two requests
+> sleep uninterruptibly. If the request is nevertheless answered with
+> the device as it was before the move, the test is skipped.
+> 
+> The test needs CONFIG_USERFAULTFD, which is added to the config,
+> and is skipped without it.
+> 
+> Testing: on vanilla kernel.org builds in a VM with CONFIG_USERFAULTFD=y,
+> the test failed in each of 20 runs on that commit and on v7.4-rc4,
+> and passed in each of 20 runs on its parent and on
+> v7.4-rc4 with 1/3 and 2/3 applied. None of the 80 runs was skipped.
+> 
+> AI assistance: this test and this commit message were produced by AI
+> tools directed by the submitter: Claude Opus 5.5, Claude Fable 5.2 and
+> Claude Sonnet 5.5 (Anthropic), and OpenAI gpt-6.2-sol and
+> gpt-6.2-astra via Codex. Claude Fable 5.2 designed the test.
+> The submitter read the test and follows its method, and has not run
+> it.
+> 
+> Signed-off-by: Chris Bannister <kernel@cbannister.uk>
+I'm sorry for the latency: the series was dropped from PW and risked
+falling off my radar.
 
-This was in mid-October. Here you go:
+The fixes LGTM, but we are trying to keep the net PR as small as
+possible this late in the release cycle: I'll defer the self-test
+to net-next. Please re-submit it after that the fixes land there
+(likely this Fri)
 
-https://lore.kernel.org/all/CAGXv+5GFRCvWf7ahXyGcQHhth2yyOfGuknV1MM5-L2HjEQ=
-4-Ew@mail.gmail.com/
-
-I got sucked into some other work and didn't follow up on it.
-
-
-ChenYu
+/P
