@@ -1,53 +1,47 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=194.25.134.19
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796932045;
-	b=A9GQDPgFoDNr6KL5w3yV/zGVx2ex1BZ4iBXS/EkpIvyEFsBU8O6n6E8i5JkAEceBxQ3x
-	 us0IpRWbyMUqdgGUV3pCQsmuMVA+6z9m1W5pei6JEWR8HQsWW7HUBYP14P8kMVFwEp339
-	 5vuYeihWlhQJaBFFcW8hNoeSWBqNCCjYJy8vzX99xKmoVpoe5fvgGneI945I9gnEqd/VJ
-	 zGODhuf9kWiRUEPwh+vo5iM8feZITroccJ6B1su0AgzllzjA4yxC0Z9YbH7Tp1j2qu26S
-	 UpSZ6LFDdKFpNuJlBLDwDW/udizTFSvs2SOMMRbozSl9zA3ah5UDHFkXeFu0UEYsYAw==
+	t=1796932253;
+	b=H7emIUgr1Gb80aXF7VE+uXTjPmoxSF1/ge+GtIAS7e23joLvNSsLEaj+MYPviFVHos6F
+	 Zg9pWkocWFGoIRV6Cd5dBjFmWcBYcngFoNvwwaBgjjKXyiYpTxILOFd2HJWrFecNTEVmG
+	 B6Qr4XvMszoBkgIUnBMxQwfmVvzbAkWaGUs52GTEix87non8RdC5UoKzTjAt8GZRmBw8V
+	 vxFb4tYr5xeVOjFGIB55WY2oiSPI1y1o2UsVOGbwyGqpunKjroCFZh1TF4A/pXBHLPYaH
+	 1MQdLu9/jit1323zpc219GyzALqyuFdq/YBlFtIJCYFyFL8GKtXvRFE0vk7WILeDt9g==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796932045;
-	h=DMARC-Filter:Received:Received:From:To:Cc:Subject:In-Reply-To:
-	 References:Message-ID:Date:MIME-Version:Content-Type:
-	 Content-Transfer-Encoding:X-TOI-EXPURGATEID:X-TOI-MSGID:
-	 DKIM-Signature;
-	bh=0cZZha5sLHZwiMD8WRx7MgC99/53sNZ4NmZ76dx5YHc=;
-	b=bU5Fn8jMV5lgS59w8M+ZXiM37XyAOSmYhameb2G0y9EcpD8VHK4WOe+tCJ+/4fHlQMV8
-	 smgHZX7+mpyvQBVEzMBaGcBQzo099FaokRgRNdQxecZwsz16nvuqW/9u7hSAvvyYyBTdd
-	 F2U+8dTqo4vBhchVdz3Z6KKcIOdN3li0xuk3CUZzAm++jevnP4YRdkO/XGhi9ySxT5U6Q
-	 +q1nrKErhG8KXK7xYWifm5jXHPQviNcpCooA2/j22t2GxKArMbMt2YD7RmsOL80SRi0Af
-	 hQGF+04gn8MXIdpOwGnjiufyTVzohmros3RSogOPKzVWPjle0PgZgA6qfTmhT4nVSOQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796932253;
+	h=Received:DKIM-Signature:Message-ID:Date:MIME-Version:User-Agent:
+	 Subject:Content-Language:To:Cc:References:From:In-Reply-To:
+	 Content-Type:Content-Transfer-Encoding;
+	bh=6BqAbcwoGUXhNrrm055PBcYluGBzYq0A3kMRIRi0aqk=;
+	b=PNVxQHQmvGRUPCnEFPye2y3+Kvyy+9h+L9wpMg6quBjzBfjMRF0thM9zK7Ns684Y0Ey7
+	 0VGChH4R8gX+u42uMa2Mtg1egwbl5X2raNLztjDR0vrM8E8xeR52bekm8ykAzUoLGLT2z
+	 0S+ysyS2aRgnBWVC1lO+W4us1aT033FAemVjS4hN4Kvi/hrtVQB0mNYfonwur3vaKof7b
+	 jfjCy+wuM9XANJeHPkX4hEO3MRUz7RPhsYhGIedPP3ggQKSNvqKqkPu7r18lX3MR8VSJG
+	 MaEnTG1LXpNTCHiWX/j8R647/tKXDCmShZrLh1VbUqrj0ODaKJm6UbEGtAxlBidUpqg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=t-online.de;
-	spf=pass smtp.mailfrom=t-online.de;
-	dkim=pass header.d=t-online.de header.i=kessmeier@t-online.de header.a=rsa-sha256 header.s=20260216 header.b=X9Hhqskf;
-	arc=none smtp.remote-ip=194.25.134.19
-Received: from mailout06.t-online.de (mailout06.t-online.de [194.25.134.19])
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=jvNNiXtp;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C9B22606A31A
-	for <regressions@lists.linux.dev>; Thu, 10 Dec 2026 19:47:24 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C9B22606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=t-online.de
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=t-online.de
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 995F7606A31A;
+	Thu, 10 Dec 2026 19:50:53 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=t-online.de header.i=kessmeier@t-online.de header.a=rsa-sha256 header.s=20260216 header.b=X9Hhqskf
-Received: from fwd70.aul.t-online.de (fwd70.aul.t-online.de [10.223.144.96])
-	by mailout06.t-online.de (Postfix) with SMTP id CC51B110D;
-	Thu, 10 Dec 2026 20:47:14 +0100 (CET)
-Received: from [127.0.0.1] ([78.54.96.237]) by fwd70.t-online.de
-	with (TLSv1.3:TLS_AES_256_GCM_SHA384 encrypted)
-	esmtp id 1xbk6i-32JTYf0; Thu, 10 Dec 2026 20:47:13 +0100
-From: kessmeier@t-online.de
-To: Zijun Hu <zijun.hu@oss.qualcomm.com>, Luiz Augusto von Dentz <luiz.dentz@gmail.com>
-Cc: linux-bluetooth@vger.kernel.org, regressions@lists.linux.dev, Marton Toth <marton@martontoth.dev>
-Subject: Intel 8265 (8087:0a2b) also affected by 3efdadae3a25 (Transport_Unit_Size = 0)
-In-Reply-To: <1796755965.e9e408db17dc@martontoth.dev>
-References: <1796755965.e9e408db17dc@martontoth.dev>
-Message-ID: <8ae088be-b298-4f6a-8919-ccf81ffe06aa@t-online.de>
-Date: Thu, 10 Dec 2026 20:46:48 +0100
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=jvNNiXtp
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id E252F1F0092B;
+	Thu, 10 Dec 2026 19:50:52 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796932253;
+	bh=6BqAbcwoGUXhNrrm055PBcYluGBzYq0A3kMRIRi0aqk=;
+	h=Date:Subject:To:Cc:References:From:In-Reply-To;
+	b=jvNNiXtpW4SRcQSWVSfnXeN9b5ZUJOcLBLShuZu2nfnfOsuUSu0Y1SpY2ZQOpPLbA
+	 6KsdbBdygajWI2KzKw8XBFHSkt5qUwCulkXISrq7iNASGMkemTcEw2D+xQCwldaaTq
+	 pMqrQRpIyzcmXcYXOHGeHhypfkuoaWDquK7AY3dBtmaVPj582FSn4e8EcOxlbcCN25
+	 JhxguRFTjWdnuVRGaO6d94rkX9B9eg3nC7DUxmekWDwQuH6+oWBqLOBbyOBG05bP0N
+	 jqwnDlHwExFUuSIr7MZeMuNEADmeGv7kQVP4wEw+4rWJZ2Fhl8B3BuKKF5XXybX6z+
+	 YIZa0WwMxSLyg==
+Message-ID: <291bb21a-3a96-4587-a04d-56051da98343@kernel.org>
+Date: Thu, 10 Dec 2026 13:50:52 -0600
 X-Mailing-List: regressions@lists.linux.dev
 List-Id: <regressions.lists.linux.dev>
 List-Post: <mailto:regressions@lists.linux.dev>
@@ -57,48 +51,123 @@ List-Unsubscribe: <mailto:regressions+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:regressions+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
+User-Agent: Mozilla Thunderbird
+Subject: Re: [REGRESSION] xhci: poweroff warm-reboots on AMD B550/Cezanne
+ since "usb: pci-quirks: always assert xHCI OS ownership"
+Content-Language: en-US
+To: Michal Pecio <michal.pecio@gmail.com>,
+ Philipp Plocke <philipp.plocke@delta4.net>
+Cc: mathias.nyman@intel.com, gregkh@linuxfoundation.org,
+ linux-usb@vger.kernel.org, rishabh.jain1198@gmail.com,
+ regressions@lists.linux.dev, stable@vger.kernel.org
+References: <323f7fe3-6fbf-45ed-8665-313753e45dd6@delta4.net>
+ <20261210204623.0092a2a2.michal.pecio@gmail.com>
+From: Mario Limonciello <superm1@kernel.org>
+In-Reply-To: <20261210204623.0092a2a2.michal.pecio@gmail.com>
+Content-Type: text/plain; charset=UTF-8; format=flowed
 Content-Transfer-Encoding: 7bit
-X-TOI-EXPURGATEID: 150726::1796932033-F5FF8A2A-B8A716FD/0/0 CLEAN NORMAL
-X-TOI-MSGID: 006e4c41-d8b9-4ece-b043-085f26a68e30
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=t-online.de;
-	s=20260216; t=1796932034; i=kessmeier@t-online.de;
-	bh=0cZZha5sLHZwiMD8WRx7MgC99/53sNZ4NmZ76dx5YHc=;
-	h=From:To:Cc:Subject:In-Reply-To:References:Date;
-	b=X9HhqskfNIhvSJJIQsQx3Bc/VmVTOsJZkP1S2nAhaprXEzbYUaubQROhNzLIRIDJm
-	 sc1kLLl9UAvARx2zhFHQR+bdmgNt3rY9eOBRWU6zWME2gu8zvjf7GwD/VhKz57Gc53
-	 NlnOQATcX/OxyKLTN+GS53nvpxgcpsv+AIa+LyYAKV3ALVxHGwsKA5c84Z0enWnMmr
-	 DaXO32iDu15lXgEc/RdmPjPvQihqOJOmubXE7zJdvJYchMqbhUv/uWVVTWhfb2Eqne
-	 upbvV49FSontTH5Q6HV3gIF8Y43tqFPV/7fb8xLK8Jdm0CcATgRYzJBpZ7zFa5EMpA
-	 y/+q7pweV+wug==
 
-Hi,
+On 12/10/26 13:46, Michal Pecio wrote:
+> Hi,
+> 
+> On Wed, 9 Dec 2026 21:39:43 +0100, Philipp Plocke wrote:
+>> Hi,
+>>
+>> since commit 555040535119 ("usb: pci-quirks: always assert xHCI OS
+>>
+>> ownership", v7.4-rc4, backported to the stable trees, e.g. 6.12.120
+>>
+>> as 1ea683080998), "poweroff" on an AMD B550/Cezanne machine no longer
+>>
+>> powers off: after the shutdown completes, the machine resets and
+>>
+>> boots again, without any wake event.
+> 
+> Not sure what you mean by this, the whole thing looks like potentially
+> a spurious wakeup problem, doesn't it?
 
-one more affected controller: Intel 8265 (8087:0a2b, hw_variant 0x0c
-WsP, firmware build 19 week 44 2021) in a ThinkPad T470s, kernel
-7.3.8-arch1. 6.18.67 carries the same backport of 3efdadae3a25
-("Bluetooth: hci_conn: Fix SCO/eSCO Transport_Unit_Size for HCI data
-path").
+You might even see in the next boot a message confirming the reset 
+reason with this.
 
-HCI_Enhanced_Setup_Synchronous_Connection with data path HCI and
-Transport_Unit_Size = 0 is rejected with "Invalid HCI Command
-Parameters (0x12)", for transparent/mSBC (T2) and for CVSD (S3).
-HFP has no audio.
+# sudo dmesg | grep "Previous system reset reason"
 
-I sent the command by hand over a raw HCI socket on the same ACL link,
-changing one field at a time:
+> 
+>> Hardware:
+>>
+>> - Board: ASUS TUF GAMING B550-PLUS Rev X.0x, no BMC
+>>
+>> - BIOS: American Megatrends Inc. (AMI), version 3621, 01/13/2025
+>>
+>> - CPU: AMD Ryzen 7 5700G (Cezanne, 8C/16T)
+>>
+>> - xHCI controllers: PCI 01:00.0 [1022:43ee], 06:00.3 and 06:00.4
+>>
+>> [1022:1639]
+>>
+>> Results (headless KVM host, all guests stopped; self-built kernels
+>>
+>> use the Debian 6.12.121 config with olddefconfig):
+>>
+>> - v6.12.119: powers off cleanly, host stays off
+>>
+>> - v6.12.120: resets instead of powering off, boots again
+>>
+>> - v6.12.120 with 1ea683080998 reverted: clean power-off, 2/2 runs
+>>
+>> - v7.4-rc6 (mainline, self-built): affected, resets
+>>
+>> - unbinding all three xHCI controllers from xhci_hcd via sysfs
+>>
+>> before "poweroff": clean power-off, host stays off
+> 
+> Isn't it enough to unbind only some (or one) of them?
+> Isn't it enough to disable wakeup on the affected controller(s)?
+> 
+>    echo disabled > /sys/bus/pci/devices/0000:xx:00.0/power/wakeup
+> 
+> Or do they actually need to be halted to trigger this bug?
+> 
+> Also, if reverting 555040535119 or its backports helps, I suppose we
+> could try clearing the OS_OWNED bit in xhci_shutdown() - see below.
+> 
 
-- exact kernel parameters (TU size 0): 0x12, mSBC and CVSD
-- same with TU size 1, 8 or 16: accepted, Synchronous Connection
-  Complete success (eSCO, air mode 2 and 3)
-- other packet type or coded data size, TU size still 0: 0x12
-- legacy HCI_Setup_Synchronous_Connection: accepted, eSCO up
+The below matches exactly what I would think makes sense too for this 
+problem, thanks.
 
-So this controller needs a non-zero Transport_Unit_Size even for the
-HCI data path. A revert, or a quirk that keeps the old values for
-Intel controllers, would fix it.
+> Regards,
+> Michal
+> 
+> ---
+> 
+> diff --git a/drivers/usb/host/xhci.c b/drivers/usb/host/xhci.c
+> index 2bc9f71effb6..19531c2c4bd6 100644
+> --- a/drivers/usb/host/xhci.c
+> +++ b/drivers/usb/host/xhci.c
+> @@ -749,6 +749,8 @@ EXPORT_SYMBOL_GPL(xhci_stop);
+>   void xhci_shutdown(struct usb_hcd *hcd)
+>   {
+>   	struct xhci_hcd *xhci = hcd_to_xhci(hcd);
+> +	void __iomem *base = &xhci->cap_regs->hc_capbase;
+> +	int ext_cap_offset;
+>   
+>   	if (xhci->quirks & XHCI_SPURIOUS_REBOOT)
+>   		usb_disable_xhci_ports(to_pci_dev(hcd->self.sysdev));
+> @@ -777,6 +779,17 @@ void xhci_shutdown(struct usb_hcd *hcd)
+>   
+>   	spin_unlock_irq(&xhci->lock);
+>   
+> +	ext_cap_offset = xhci_find_next_ext_cap(base, 0, XHCI_EXT_CAPS_LEGACY);
+> +	if (ext_cap_offset) {
+> +		int val;
+> +
+> +		val = readl(base + ext_cap_offset);
+> +		xhci_info(xhci, "USBLEGSUP %08x\n", val);
+> +		writel(val & ~XHCI_HC_OS_OWNED, base + ext_cap_offset);
+> +		val = readl(base + ext_cap_offset);
+> +		xhci_info(xhci, "USBLEGSUP %08x\n", val);
+> +	}
+> +
+>   	xhci_dbg_trace(xhci, trace_xhci_dbg_init,
+>   			"xhci_shutdown completed - status = %x",
+>   			readl(&xhci->op_regs->status));
 
-btmon traces available on request.
-
-Regards,
-Jens
