@@ -1,62 +1,58 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796928040;
-	b=TTVRUvw26x2TexrqxCWJU9GGbwT7BimzDulbYtu+kLx/bSItLdhHB/iGM71JcRBG0q6M
-	 XhGWCeRlFH4EWEh7OZfry3klJ81X2uhGXdCk6SjW9JfrfTKBG6lXKxjlByDpFzSEoqEhG
-	 993JydBRX0ovVX5nh6AKPfYKRBXAIBgw+Ln04/u5Gp4rUEJRGbZopf/kbFCsuU5AA2tnt
-	 w76zCPKTRhATIxUyUJLUKHGlEno6RjfNFLnVJNiQrIwJp8iP6l5fdQZZZK2Vc7xH3mVN8
-	 d5kpw8gQGoPyP3PWUVJOTvvL4IRNcy1ghvpIVLAQh0nIwL68d5JxWP46hcWCeayjltA==
+	t=1796928052;
+	b=SZWL6p07KzykuShkU3tgc2pe+m+ksfiAdGNUVSo/qARGFby0qxaSOrgDLgdBCTwTIOhP
+	 zJPiYSUOJq7dDSTFdLgmSHh5CRR/1JAL+ZXis2Ym6ViThwEYPExT0OofO5GSF4I0lET7j
+	 62hbvqTJVg77nFUfSx5Sl8mXD9jUW13COE8egTkoopIUh4toNsJ90rFpueRTTdjlnP6dF
+	 HvPOtnhZU7aKfzsjt3YN7hv7PFKKn1i9lcSwjMvDRYWe7Xt2llI+mwzQE33xc3rN/keBP
+	 bPFl/oB/HLnULoA/L1C/KiwjSmBvh6EKIl8mz5BIbcIHJ4yVBPd43AnBrzfl+CDGrvw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796928040;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796928052;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding;
-	bh=FesBYWtvh+/S8l/ah4Chw/hL61tL3hjGva61LmOXstE=;
-	b=SYOHwFwaioCrOssmlxNocuAhYujaNHW1aCXYGNJLCdPJqh8Fa1OXIuq8TXYar4/sAEaq
-	 JnaIHQ6zqyWdgURUk0ENVNOf2eVY3PsREfz2suhp9y66ykpAmBRhByPcyjrNCQLdLF0yT
-	 q42LBviA2XJL2awPlcimgj/7EDedWhMRUuksditdJ4zyDHmOMQ1dFZU0Nl3lu4aqPiLrR
-	 NXDL8lwcEbSUEfwC8xqktHNwdKpbgKxF6gxtdmdEFo9RSpWIVZKqkk0fxh6XxDzY4OJbV
-	 WmaqMZ7pBuLZPOwTmak2KlGPQfAp60bPkdsxcXLo2W9jI5kiWinCBWk315f4GcQTLCg==
+	bh=xBuKtGER2ItC7kMVg4IrdIcxb5tn42hhubngeJJMoRs=;
+	b=IsuKQrLD7JbfAojoc4Po7H3/9elHTROQ0RqeLYS1+tKeSMxoHJa9t7ammFjtS5XECbds
+	 hN0LAqnn8ZLezH99X8CwO5DTmJLW852U7EvPoMIw3FWNhmTFSnYwgEORsdiVNRL9UhUPI
+	 CIzRSNeQlC11Lkox3709MHWaiwoehOEhzO/O4RDkXz2rrDIknOm2+RFMpCR9M9u9WdfGr
+	 GCMbbTSoQcV+AMBfbnbDwASZYfFJfMb2xdfQSR7lLzLlPZxeRMx559haWIiatTU/XiZpv
+	 UG2XJ54Ozpn4aHRJKUpMYtNxmyzfRe7VdW8nKJ/bEC3WYDMgIFJz70RsgGi0RmBIEfQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=FDztVM0R;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=IQJaebQk;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A9A01606A325;
-	Thu, 10 Dec 2026 18:40:40 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3A703606A681;
+	Thu, 10 Dec 2026 18:40:51 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=FDztVM0R
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 6444C1F00A04;
-	Thu, 10 Dec 2026 18:40:39 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=IQJaebQk
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 026F41F0092B;
+	Thu, 10 Dec 2026 18:40:50 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796928040;
-	bh=FesBYWtvh+/S8l/ah4Chw/hL61tL3hjGva61LmOXstE=;
+	s=k20260515; t=1796928051;
+	bh=xBuKtGER2ItC7kMVg4IrdIcxb5tn42hhubngeJJMoRs=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=FDztVM0RitotPtUVECloLl88vR2CifK13FMdWqJ4onwxzfMQLe423N5ulrnKu+/vP
-	 3zrLrphfPD2cc/haIT0A+dgDJdT+I5sxpyTA5a/uBpOqYgLroqCPyQqAHQD1NgevQL
-	 IGiQyi8/d8+7Ge/IMhlNO/EPPf2O7axXtr+m7tAdLr/jvwniCUIVw7jmDlEs7Zm0/6
-	 xbnMJy3qHIAgXjFVAsyI6HE8kSbUmdWjR1P5IWb77z7EEv70ij7g/1kr3xxIlsSiip
-	 X7ne65YRDwUp30F3XlU9WGLmOw+wyyEbUDJHLM907+lmWlrtTZ0Xl2OxD2Zzw9taoO
-	 DmucSApavurLA==
+	b=IQJaebQk8phqMouXvcZiY6dXyg9lNABEJBSlYhhclCe3jq2gw/Sn6uBpcZ6ua89ax
+	 9MrXCImstujLvVv6JQMJabASqU65dHpkwyovxQhEVILG7v0S5qHQStBpwuWSUqTiW+
+	 UcX7MXOrMJQM/YMO8l/XF5eELaboivg/3MgyXZrAEGAddISlX5L8yx5yT87CIsBf95
+	 BjVnIQoWwvBZLgHwOmRikV20qFDU/LNJ8jBJZR4KMH9OvpR050mY+yQeMbT6dhq/H8
+	 NMH3zMJbihc2EZBHqAvXq8X3jM4LIavG8mSoXMNz8ROENeCYaEY2iOYMQNcNwERJLj
+	 IklctXshVqt8A==
 From: Sasha Levin <sashal@kernel.org>
-To: "stable@vger.kernel.org" <stable@vger.kernel.org>
+To: Jeroen Beerstra <jeroen@beerstra.org>
 Cc: Sasha Levin <sashal@kernel.org>,
-	"linux-btrfs@vger.kernel.org" <linux-btrfs@vger.kernel.org>,
-	"regressions@lists.linux.dev" <regressions@lists.linux.dev>,
-	"gregkh@linuxfoundation.org" <gregkh@linuxfoundation.org>,
-	"dsterba@suse.com" <dsterba@suse.com>,
-	"willy@infradead.org" <willy@infradead.org>,
-	"boris@bur.io" <boris@bur.io>,
-	Salvatore Bonaccorso <carnil@debian.org>,
-	"1156911@bugs.debian.org" <1156911@bugs.debian.org>,
-	"Heise, Dietrich" <Dietrich.Heise@rnd.de>
-Subject: Re: [PATCH 6.1.y] btrfs: fix NULL pointer dereference in btrfs_read_merkle_tree_page()
-Date: Thu, 10 Dec 2026 13:40:26 -0500
-Message-ID: <2026-12-10-1-daily-reply-0002@kernel.org>
+	Thorsten Leemhuis <regressions@leemhuis.info>,
+	amd-gfx@lists.freedesktop.org,
+	stable@vger.kernel.org,
+	regressions@lists.linux.dev,
+	linux-xfs@vger.kernel.org
+Subject: Re: [REGRESSION] Suspected amdgpu graphics regression on Ryzen 9 7950X since 6.18.58
+Date: Thu, 10 Dec 2026 13:40:35 -0500
+Message-ID: <2026-12-10-1-daily-reply-0011@kernel.org>
 X-Mailer: git-send-email 2.53.0
-In-Reply-To: <BR0PR01MB058296459583C84ACBAF5A25F6FD542@BR0PR01MB058296.eurprd01.prod.exchangelabs.com>
-References: <BR0PR01MB058296459583C84ACBAF5A25F6FD542@BR0PR01MB058296.eurprd01.prod.exchangelabs.com>
+In-Reply-To: <40B5B6E2-BB1C-421E-BC33-E5D9BC4922D5@beerstra.org>
+References: <40B5B6E2-BB1C-421E-BC33-E5D9BC4922D5@beerstra.org>
 X-Mailing-List: regressions@lists.linux.dev
 List-Id: <regressions.lists.linux.dev>
 List-Post: <mailto:regressions@lists.linux.dev>
@@ -68,13 +64,19 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-> Check for NULL instead, matching the 6.1.y semantics of
-> __filemap_get_folio().
->
-> This fix applies only to 6.1.y; mainline is not affected.
+> Pretty sure 4b963fddf470 was the last one I booted and marked as bad, 7ea3850b9ce0 does has the problem (system locks up completely at the moment gdm should exit).
 
-Queued for 6.1, thanks. I set the author to "Dietrich Heise" so it
-matches your Signed-off-by.
+> [  523.972409] XFS: Assertion failed: new_size <= XFS_ISIZE(ip), file: fs/xfs/xfs_inode.c, line: 1051
+
+Thanks, that settles it. The lockup is an XFS assertion hit in the
+inodegc worker, not a graphics bug.
+b854e1c4eff3 ("xfs: close crash window in attr dabtree inactivation")
+went into 6.18.58 without its prerequisite
+e942498385bf ("xfs: only assert new size for datafork during truncate extents").
+That one reached 6.18 in 6.18.66, which is why 6.18.67 works for you.
+Nothing left to queue.
+
+#regzbot fix: d4e0f75acf26
 
 -- 
 Thanks,
