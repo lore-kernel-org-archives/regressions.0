@@ -1,95 +1,53 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.54
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=194.25.134.19
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796931985;
-	b=RSBIoswAAq2v3QRX2utmJE+qmFxBL0pF+1QR9GrKF98vpnOwpvkutsio/0kbxSjTSnPY
-	 SkjIy8hEyO/vdu6Cj4o0vsIhvey0ikfN/tGVAZMEnmWn2EAW83mX61sAgBbPUzuvqngra
-	 aC0Ahq28FVn5HrPlfUbAXgMKLjVHDb1RYd08aVTfmmulS2SzFhum8Z5X2FEq47coWLpgp
-	 RbZ5f+7y335yKRD99buLRbwBSrhZvB70roLijboVYO9iWbKOtTMvZ9+bDJW2QGP+VdtyO
-	 O+gUu9w8Ayc3IFrz481v5dnCHz62hj+bWJVSNuh7W94ez8JLDewdrzq7DVLhhlOm8Pg==
+	t=1796932045;
+	b=A9GQDPgFoDNr6KL5w3yV/zGVx2ex1BZ4iBXS/EkpIvyEFsBU8O6n6E8i5JkAEceBxQ3x
+	 us0IpRWbyMUqdgGUV3pCQsmuMVA+6z9m1W5pei6JEWR8HQsWW7HUBYP14P8kMVFwEp339
+	 5vuYeihWlhQJaBFFcW8hNoeSWBqNCCjYJy8vzX99xKmoVpoe5fvgGneI945I9gnEqd/VJ
+	 zGODhuf9kWiRUEPwh+vo5iM8feZITroccJ6B1su0AgzllzjA4yxC0Z9YbH7Tp1j2qu26S
+	 UpSZ6LFDdKFpNuJlBLDwDW/udizTFSvs2SOMMRbozSl9zA3ah5UDHFkXeFu0UEYsYAw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796931985;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 Date:From:To:Cc:Subject:Message-ID:In-Reply-To:References:
-	 MIME-Version:Content-Type:Content-Transfer-Encoding;
-	bh=BfnqKW9GsztlPbowniPuRJ+zgF3gd5VQ0J1fmiDAJu0=;
-	b=KeBy3b28hD/UhDmOyfRnP3WS/CavgIgC56Ik1BeMB5Fay/G1LI0HwRJsZlTzxc0TEZX1
-	 kML5rUpFal+9dDp75sRLacgE8NqSng4iukZjuqtlQiESm0gnJn9bPOKo+aIYyiRrSxIm4
-	 g1DDWO3+TtFyMjtuuqbgCECoGA8yD+bFM+OPVkjWVbAALd5IM8M6i582LEjDKvgxGAlPe
-	 k6jLjeHHhLex+rb67cePJg8s4075jBhUvotLgz5xDQp7naE9QWNKS/XB+84b7E+0kN1JA
-	 fGCttvBGuSlrdits1zidI5Gh39ZT66sNOzpMldWQR8JUg4/sh/kPdoyyyNJN9YrezFw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796932045;
+	h=DMARC-Filter:Received:Received:From:To:Cc:Subject:In-Reply-To:
+	 References:Message-ID:Date:MIME-Version:Content-Type:
+	 Content-Transfer-Encoding:X-TOI-EXPURGATEID:X-TOI-MSGID:
+	 DKIM-Signature;
+	bh=0cZZha5sLHZwiMD8WRx7MgC99/53sNZ4NmZ76dx5YHc=;
+	b=bU5Fn8jMV5lgS59w8M+ZXiM37XyAOSmYhameb2G0y9EcpD8VHK4WOe+tCJ+/4fHlQMV8
+	 smgHZX7+mpyvQBVEzMBaGcBQzo099FaokRgRNdQxecZwsz16nvuqW/9u7hSAvvyYyBTdd
+	 F2U+8dTqo4vBhchVdz3Z6KKcIOdN3li0xuk3CUZzAm++jevnP4YRdkO/XGhi9ySxT5U6Q
+	 +q1nrKErhG8KXK7xYWifm5jXHPQviNcpCooA2/j22t2GxKArMbMt2YD7RmsOL80SRi0Af
+	 hQGF+04gn8MXIdpOwGnjiufyTVzohmros3RSogOPKzVWPjle0PgZgA6qfTmhT4nVSOQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=UI68Ecan;
-	arc=none smtp.remote-ip=209.85.221.54
-Received: from mail-wr1-f54.google.com (mail-wr1-f54.google.com [209.85.221.54])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	dmarc=pass header.from=t-online.de;
+	spf=pass smtp.mailfrom=t-online.de;
+	dkim=pass header.d=t-online.de header.i=kessmeier@t-online.de header.a=rsa-sha256 header.s=20260216 header.b=X9Hhqskf;
+	arc=none smtp.remote-ip=194.25.134.19
+Received: from mailout06.t-online.de (mailout06.t-online.de [194.25.134.19])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5B97F606A31A
-	for <regressions@lists.linux.dev>; Thu, 10 Dec 2026 19:46:25 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 5B97F606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C9B22606A31A
+	for <regressions@lists.linux.dev>; Thu, 10 Dec 2026 19:47:24 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C9B22606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=t-online.de
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=t-online.de
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=UI68Ecan
-Received: by mail-wr1-f54.google.com with SMTP id ffacd0b85a97d-48dfc0421d9so112303f8f.1
-        for <regressions@lists.linux.dev>; Thu, 10 Dec 2026 11:46:25 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796931984; x=1797536784; darn=lists.linux.dev;
-        h=content-transfer-encoding:content-type:mime-version:references
-         :in-reply-to:message-id:subject:cc:to:from:date:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=BfnqKW9GsztlPbowniPuRJ+zgF3gd5VQ0J1fmiDAJu0=;
-        b=UI68EcanFzo0t+x67NKVTmWi5rdam4goG6NYie/sUIc2/5bxEI6rp0w0DKUMq3Gy5Y
-         AbgbKpBRvpP4WZ4BfLRfH3islsxQkeTS2xaTouUzUCQ3J8dcQu75chPWgKtrXK2O8DVp
-         KohSzJckam5LKkOaheHF88tVSorYEK7IAdG/eTE3K5WOumd64zJduDZD4LXgiS+ueviE
-         fG4eFw/tUNJ3+rdOjr3OcwhXAv7ZulegMkF0b051qDQYsTsYKT9LohcXyiR53Upy6b5k
-         x/nmi8zZaVqnyyqx89CtadMPd4ljB2jvh4KAAj0VXqYmRuszKVii3o8T6QoYq+GtHZ5y
-         beQQ==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796931984; x=1797536784;
-        h=content-transfer-encoding:content-type:mime-version:references
-         :in-reply-to:message-id:subject:cc:to:from:date:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=BfnqKW9GsztlPbowniPuRJ+zgF3gd5VQ0J1fmiDAJu0=;
-        b=K9wC6uF1Ov/CKlkf4GFEvJ5oFp7uPQkwnRpQm6PDJaCe4+DCT4lRGeyOKGLm1ooRQg
-         El46rwr18PdJVOeraw5tGHyPz30YlYe0QXSIQqT0N+Gb5baakio/+d9BAvKd/ooMQlLp
-         xZirf0ob8saxgBnWEQv5b23qW4kxCZnClfKY8c/r+ZQf7VeD6MZ4sq4A+tdXpIaukMeq
-         P6JPpPGr91+6iAM1v86DO6tBNaUGCMglM0eblT4tkR09ELsyVDoBRbM5MWuPymOn4mA0
-         knmcLR2aJYpZ9FSNg4X8bj3WNxwAf9iXImuBjBli27vxB4yD1gYXJSE2OrPcee9BvZ1v
-         mi5Q==
-X-Forwarded-Encrypted: i=1; AL+hErG8ZS9QDKyjPItRLFurXAVnEXPS809eLXmmWWadVKjVyjN/YCSG0c9om7yzBGcikuo7nKNrrf0sv4ZvRA==@lists.linux.dev
-X-Gm-Message-State: AB4q+uGb6pxZfuPGOE1/WmTS8Z8gcDy7qVa8dqrG34ofy2vWOxAGDRfk
-	7Ycxkx2VHxh2xOmLN7C6+HmWAt3gCvEDcM4bzFiw6J8dRAbGPoqteLh9
-X-Gm-Gg: AZFdTZe4hAwX/U/4iN695rX1E8bxk89eXpjldf0S6kbK9B+Hu7q4J3VZ4vJaHDqiV5A
-	PucCmWEx4hMjaAk1DhSgGl099s5lQttEB1JwiYAK/5xBpvXvGF4HrevfTxrVoaesGTY+XirPyLc
-	tSeq8/dey6JWbVjOCXoeac/7fMPa7Wxa3BodYjoB2R5eCa3kvlrGkRr/FtStMBzkXAz2BU4wHzg
-	QKuki5i0dBMFXRpE5ff0yah8Cso6FAQmpoT7C8bNewUAmL6k6+vb5D7zy71oCIS6l2VLom/wto1
-	GfQMH3bgsWrBUSaVMW3cdlHcScCWHqsGSLa9az/Bng2qyuINAkjY6907mcdW2BU5xQ3F4EcqUSJ
-	VOgk6B27dLizIl7sE8skalK3ulItbeMr8Sk7EK50a2qcX9Zin3/KLk40+7a15l9+Hwk3k5k0cUH
-	o50m7yFFJQc51DCb2pFg2+jzfdD45TKPd5WPhAjDNC57eiQvPHsM6p2VuQBwo5UPc0yMN8uVyEs
-	XmLfh0m8lmqukNXYPgYClikb7DnE67Pye21JvWvVXMkJF4kfinlHzeu/iEjvIa4LUvDGp7MK+NR
-	DY3NZbnrjf4hE5Fm3xduEn6L/qSC7fxfMTBirxKASQ==
-X-Received: by 2002:adf:e985:0:b0:4c4:64b0:9378 with SMTP id ffacd0b85a97d-4e33fdaff4dmr337868f8f.56.1796931983720;
-        Thu, 10 Dec 2026 11:46:23 -0800 (PST)
-Received: from foxbook (bfk173.neoplus.adsl.tpnet.pl. [83.28.48.173])
-        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4e342814ff1sm374194f8f.42.2026.12.10.11.46.22
-        (version=TLS1_2 cipher=AES128-SHA bits=128/128);
-        Thu, 10 Dec 2026 11:46:23 -0800 (PST)
-Date: Thu, 10 Dec 2026 20:46:23 +0100
-From: Michal Pecio <michal.pecio@gmail.com>
-To: Philipp Plocke <philipp.plocke@delta4.net>
-Cc: mathias.nyman@intel.com, gregkh@linuxfoundation.org,
- linux-usb@vger.kernel.org, rishabh.jain1198@gmail.com, superm1@kernel.org,
- regressions@lists.linux.dev, stable@vger.kernel.org
-Subject: Re: [REGRESSION] xhci: poweroff warm-reboots on AMD B550/Cezanne
- since "usb: pci-quirks: always assert xHCI OS ownership"
-Message-ID: <20261210204623.0092a2a2.michal.pecio@gmail.com>
-In-Reply-To: <323f7fe3-6fbf-45ed-8665-313753e45dd6@delta4.net>
-References: <323f7fe3-6fbf-45ed-8665-313753e45dd6@delta4.net>
+	dkim=pass (2048-bit key, unprotected) header.d=t-online.de header.i=kessmeier@t-online.de header.a=rsa-sha256 header.s=20260216 header.b=X9Hhqskf
+Received: from fwd70.aul.t-online.de (fwd70.aul.t-online.de [10.223.144.96])
+	by mailout06.t-online.de (Postfix) with SMTP id CC51B110D;
+	Thu, 10 Dec 2026 20:47:14 +0100 (CET)
+Received: from [127.0.0.1] ([78.54.96.237]) by fwd70.t-online.de
+	with (TLSv1.3:TLS_AES_256_GCM_SHA384 encrypted)
+	esmtp id 1xbk6i-32JTYf0; Thu, 10 Dec 2026 20:47:13 +0100
+From: kessmeier@t-online.de
+To: Zijun Hu <zijun.hu@oss.qualcomm.com>, Luiz Augusto von Dentz <luiz.dentz@gmail.com>
+Cc: linux-bluetooth@vger.kernel.org, regressions@lists.linux.dev, Marton Toth <marton@martontoth.dev>
+Subject: Intel 8265 (8087:0a2b) also affected by 3efdadae3a25 (Transport_Unit_Size = 0)
+In-Reply-To: <1796755965.e9e408db17dc@martontoth.dev>
+References: <1796755965.e9e408db17dc@martontoth.dev>
+Message-ID: <8ae088be-b298-4f6a-8919-ccf81ffe06aa@t-online.de>
+Date: Thu, 10 Dec 2026 20:46:48 +0100
 X-Mailing-List: regressions@lists.linux.dev
 List-Id: <regressions.lists.linux.dev>
 List-Post: <mailto:regressions@lists.linux.dev>
@@ -99,98 +57,48 @@ List-Unsubscribe: <mailto:regressions+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:regressions+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=US-ASCII
+Content-Type: text/plain; charset=us-ascii
 Content-Transfer-Encoding: 7bit
+X-TOI-EXPURGATEID: 150726::1796932033-F5FF8A2A-B8A716FD/0/0 CLEAN NORMAL
+X-TOI-MSGID: 006e4c41-d8b9-4ece-b043-085f26a68e30
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=t-online.de;
+	s=20260216; t=1796932034; i=kessmeier@t-online.de;
+	bh=0cZZha5sLHZwiMD8WRx7MgC99/53sNZ4NmZ76dx5YHc=;
+	h=From:To:Cc:Subject:In-Reply-To:References:Date;
+	b=X9HhqskfNIhvSJJIQsQx3Bc/VmVTOsJZkP1S2nAhaprXEzbYUaubQROhNzLIRIDJm
+	 sc1kLLl9UAvARx2zhFHQR+bdmgNt3rY9eOBRWU6zWME2gu8zvjf7GwD/VhKz57Gc53
+	 NlnOQATcX/OxyKLTN+GS53nvpxgcpsv+AIa+LyYAKV3ALVxHGwsKA5c84Z0enWnMmr
+	 DaXO32iDu15lXgEc/RdmPjPvQihqOJOmubXE7zJdvJYchMqbhUv/uWVVTWhfb2Eqne
+	 upbvV49FSontTH5Q6HV3gIF8Y43tqFPV/7fb8xLK8Jdm0CcATgRYzJBpZ7zFa5EMpA
+	 y/+q7pweV+wug==
 
 Hi,
 
-On Wed, 9 Dec 2026 21:39:43 +0100, Philipp Plocke wrote:
-> Hi,
-> 
-> since commit 555040535119 ("usb: pci-quirks: always assert xHCI OS
-> 
-> ownership", v7.4-rc4, backported to the stable trees, e.g. 6.12.120
-> 
-> as 1ea683080998), "poweroff" on an AMD B550/Cezanne machine no longer
-> 
-> powers off: after the shutdown completes, the machine resets and
-> 
-> boots again, without any wake event.
+one more affected controller: Intel 8265 (8087:0a2b, hw_variant 0x0c
+WsP, firmware build 19 week 44 2021) in a ThinkPad T470s, kernel
+7.3.8-arch1. 6.18.67 carries the same backport of 3efdadae3a25
+("Bluetooth: hci_conn: Fix SCO/eSCO Transport_Unit_Size for HCI data
+path").
 
-Not sure what you mean by this, the whole thing looks like potentially
-a spurious wakeup problem, doesn't it?
+HCI_Enhanced_Setup_Synchronous_Connection with data path HCI and
+Transport_Unit_Size = 0 is rejected with "Invalid HCI Command
+Parameters (0x12)", for transparent/mSBC (T2) and for CVSD (S3).
+HFP has no audio.
 
-> Hardware:
-> 
-> - Board: ASUS TUF GAMING B550-PLUS Rev X.0x, no BMC
-> 
-> - BIOS: American Megatrends Inc. (AMI), version 3621, 01/13/2025
-> 
-> - CPU: AMD Ryzen 7 5700G (Cezanne, 8C/16T)
-> 
-> - xHCI controllers: PCI 01:00.0 [1022:43ee], 06:00.3 and 06:00.4
-> 
-> [1022:1639]
-> 
-> Results (headless KVM host, all guests stopped; self-built kernels
-> 
-> use the Debian 6.12.121 config with olddefconfig):
-> 
-> - v6.12.119: powers off cleanly, host stays off
-> 
-> - v6.12.120: resets instead of powering off, boots again
-> 
-> - v6.12.120 with 1ea683080998 reverted: clean power-off, 2/2 runs
-> 
-> - v7.4-rc6 (mainline, self-built): affected, resets
-> 
-> - unbinding all three xHCI controllers from xhci_hcd via sysfs
-> 
-> before "poweroff": clean power-off, host stays off
+I sent the command by hand over a raw HCI socket on the same ACL link,
+changing one field at a time:
 
-Isn't it enough to unbind only some (or one) of them?
-Isn't it enough to disable wakeup on the affected controller(s)?
+- exact kernel parameters (TU size 0): 0x12, mSBC and CVSD
+- same with TU size 1, 8 or 16: accepted, Synchronous Connection
+  Complete success (eSCO, air mode 2 and 3)
+- other packet type or coded data size, TU size still 0: 0x12
+- legacy HCI_Setup_Synchronous_Connection: accepted, eSCO up
 
-  echo disabled > /sys/bus/pci/devices/0000:xx:00.0/power/wakeup
+So this controller needs a non-zero Transport_Unit_Size even for the
+HCI data path. A revert, or a quirk that keeps the old values for
+Intel controllers, would fix it.
 
-Or do they actually need to be halted to trigger this bug?
-
-Also, if reverting 555040535119 or its backports helps, I suppose we
-could try clearing the OS_OWNED bit in xhci_shutdown() - see below. 
+btmon traces available on request.
 
 Regards,
-Michal
-
----
-
-diff --git a/drivers/usb/host/xhci.c b/drivers/usb/host/xhci.c
-index 2bc9f71effb6..19531c2c4bd6 100644
---- a/drivers/usb/host/xhci.c
-+++ b/drivers/usb/host/xhci.c
-@@ -749,6 +749,8 @@ EXPORT_SYMBOL_GPL(xhci_stop);
- void xhci_shutdown(struct usb_hcd *hcd)
- {
- 	struct xhci_hcd *xhci = hcd_to_xhci(hcd);
-+	void __iomem *base = &xhci->cap_regs->hc_capbase;
-+	int ext_cap_offset;
- 
- 	if (xhci->quirks & XHCI_SPURIOUS_REBOOT)
- 		usb_disable_xhci_ports(to_pci_dev(hcd->self.sysdev));
-@@ -777,6 +779,17 @@ void xhci_shutdown(struct usb_hcd *hcd)
- 
- 	spin_unlock_irq(&xhci->lock);
- 
-+	ext_cap_offset = xhci_find_next_ext_cap(base, 0, XHCI_EXT_CAPS_LEGACY);
-+	if (ext_cap_offset) {
-+		int val;
-+
-+		val = readl(base + ext_cap_offset);
-+		xhci_info(xhci, "USBLEGSUP %08x\n", val);
-+		writel(val & ~XHCI_HC_OS_OWNED, base + ext_cap_offset);
-+		val = readl(base + ext_cap_offset);
-+		xhci_info(xhci, "USBLEGSUP %08x\n", val);
-+	}
-+
- 	xhci_dbg_trace(xhci, trace_xhci_dbg_init,
- 			"xhci_shutdown completed - status = %x",
- 			readl(&xhci->op_regs->status));
+Jens
