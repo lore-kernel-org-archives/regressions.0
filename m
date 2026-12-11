@@ -1,104 +1,60 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.6.132.125
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=79.135.106.101
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796970092;
-	b=A/WUA4u+KjqhWLSklRXJOgVJeLKNL7EWynpxxYHcgatsjOj2XhNrTO0X1u2FMq+aiiSY
-	 GTVlP3epZogwJuFcZZxNnIkGx/AdY1RDybRYwUCb65B7Jpgrp3mxBGgGkaKNOxYoof9Gp
-	 /d9rL1ofKGnIgB9953SlHOAT5Bkbvc80UMPS/I9LMGZmQknGVRnK4uimb5l78obVEJO7V
-	 FnBkONW8c8ndsdGWLNwSFseRRkFZjAyVIuQ3ZmwsozpiWXz94f4/6XvDVVgSFlsg16CWu
-	 7m3uXdfatIr2U3x99YUup1DraLd24SlHzfR733KhFK0QEZ7FHb4IOl3hLOuIQc7RYDw==
+	t=1796970924;
+	b=n0/xd7rl9m1TiH/x5Xsq55RI0olGnTxC55iSpxAjqP1QflNSM87pJIxVQIjcnaTJnGe6
+	 hQ0Si6ejBcDgz2nyZ2NKGIfnDPFV3Abfi+MLz+mWVVpH88kNf44bioBXzYtW4PM5uBFvW
+	 ODeR5e3zTJ1jhsVLOWEzODvfveWY+N22TQF7+Mq53nxF/5vkJgEKZljyCAICoGKaa/Vs1
+	 P/w14UMoOdH4MhkDVB7XcWR7I+ZMgAiFIrywgvrYhsvszhwUG4oBqVKqwKOTiXWmbSvPb
+	 n1Yqmab2G0CyrOqW5Hkl91/QewpuOnfUnEJveN30BcS73EltgtjQ24TTr9KxFVFF7lw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796970092;
-	h=DMARC-Filter:DKIM-Signature:X-SONIC-DKIM-SIGN:X-YMail-OSG:X-Sonic-MF:
-	 X-Sonic-ID:Received:Received:Message-ID:Subject:From:To:Cc:Date:
-	 Content-Type:Content-Transfer-Encoding:User-Agent:MIME-Version:
-	 References:X-Mailer;
-	bh=WT9bWXvQM5F/7pMZCTBOMLcqYWl1nNdKiINxStLtU2w=;
-	b=TNJEpwvnF1erUPFnr8YM9aDZ4MPWsR7BgbMn+c+unSqQntrwaOjovKcjCBTTHARqy74E
-	 Jph2qR7tGowIWCPlqFVvOieizzyaF+UAF+CDi5XORFnFRVov3h1zewlDKmyG7ZC/LcwxZ
-	 SHBLvmfU0CyrJmeiOhhuAcLs6kXSmPsfQRchhgiXNOD93NS/SMdcJezfUmVL/YTA8KvJy
-	 ckOzjoB9SkiSyyTsaQf0rPHj8IvaK3jhmpHqno49bQOSVZQXfmx4Jl08nRCOfZ/FH/Gt+
-	 Qz5lEqzSDyBZwqlmrHtmhcTy1Hm62i7v1JcVniq6CwC/JHrd1orMEhVXXXd1ezkx9yw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796970924;
+	h=DMARC-Filter:DKIM-Signature:Date:To:From:Cc:Subject:Message-ID:
+	 In-Reply-To:References:Feedback-ID:X-Pm-Message-ID:MIME-Version:
+	 Content-Type:Content-Transfer-Encoding;
+	bh=TV8Y01BUF1DtqcO7rL0viHo69NPuTun/VbMe9wEvOvU=;
+	b=mI4aaHXX76q/DKiZrLh6Ctp12+a0xvLl/hGzljHXB9WcOsB6SiTF3dWUOHgsv4CJGIOJ
+	 VgoGRrMzjHukrzLyMxdm4iZ+BDSJKIuk7Z+0Nc2cSvg5+8hzw/UrJnySqCXLICR8KZXtA
+	 z63j3hFXvWaCVHUqKPYc6X3wVWZPgQRHjz57uB30ScBBcVk12Kdst0oC0DTDvN61ukHRj
+	 2iJdHoFFOoS++gGBvBVSgA/9QenBhOGqqQ80f0LdKmHn5ysHAbiXtdM9QX2lp3yHs5CLb
+	 6bxe+FHW7Ft3I8Wavo64XYkg+uJMhc2h8DSCmNIEcR+K0cfDMKbXFuXIqAnWK6t7+bw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=yahoo.com;
-	spf=pass smtp.mailfrom=yahoo.com;
-	dkim=pass header.d=yahoo.com header.i=@yahoo.com header.a=rsa-sha256 header.s=s2048 header.b=gCvhfRrB;
-	arc=none smtp.remote-ip=74.6.132.125
-Received: from sonic314-15.consmr.mail.bf2.yahoo.com (sonic314-15.consmr.mail.bf2.yahoo.com [74.6.132.125])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	dmarc=pass header.from=protonmail.com;
+	spf=pass smtp.mailfrom=protonmail.com;
+	dkim=pass header.d=protonmail.com header.i=@protonmail.com header.a=rsa-sha256 header.s=protonmail3 header.b=KjoRQLXA;
+	arc=none smtp.remote-ip=79.135.106.101
+Received: from mail-106101.protonmail.ch (mail-106101.protonmail.ch [79.135.106.101])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DD244606A680
-	for <regressions@lists.linux.dev>; Fri, 11 Dec 2026 06:21:31 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org DD244606A680
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=yahoo.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=yahoo.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 91F72606A31D
+	for <regressions@lists.linux.dev>; Fri, 11 Dec 2026 06:35:23 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 91F72606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=protonmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=protonmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=yahoo.com header.i=@yahoo.com header.a=rsa-sha256 header.s=s2048 header.b=gCvhfRrB
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=yahoo.com; s=s2048;
- t=1796970090; bh=WT9bWXvQM5F/7pMZCTBOMLcqYWl1nNdKiINxStLtU2w=;
- h=Subject:From:To:Cc:Date:Content-Type:References:From:Subject:Reply-To:Content-Type;
- b=gCvhfRrByCnTQQBJtGfQdJwMnzRTB93eUbLITCqGJCKJpDDrymQBEQnXNXz7Vu1oiV1f1lafLj9
- rt1WB/m31NUNs5UmGSh1NggZmJKnj/292s54mpJotg0Vkw7Mgcx/R31qGO+TSENMqKdL9NIMnmrS+
- lQd02xTXA8nSZ+QgMU8Ny00l1ReKrVZnThMcXWpSo18gJuvZ60TgBswJLhS1+vmPcMiFD03dqM4Fk
- ++PIu8slvi18N61ZSNfbA9aqgSOaw4a9lomLn9JV8VQm69/E4MQKUwXUbMMvocTwwpb49mRr4i6f9
- 2a8coASAiV9xJoCknGO7kFoVDgfOMGcBNmqw==
-X-SONIC-DKIM-SIGN: v=1; a=rsa-sha256; c=relaxed/relaxed; d=yahoo.com; s=s2048;
- t=1796970090; bh=hIZF9aV5djLFIEDeJeKjZJQQGjASY3QK7F4Qex5wLsj=;
- h=X-Sonic-MF:Subject:From:To:Date:From:Subject; b=NF23LYjRDeBdqY+H7UFxMR+UdYn
- okNK32sjjjVlQaPuPeoTTiK6HGWpfLgNQfsLL3WL42PlZ+DEXcP743a2G4pGwHPBG5D/upMJI4zfq
- 6665mk1VmDjbvZKj++dVQMHCGy+RaP01bOadvAl6fOBVN6ARYGV5leEQgZwHvtrsr8jKITjt2T7Zs
- R9sqmBQymVCFYtPAHOO1fq5eX1P6k5G2Ba2XtpXhKPLTXYd8U3BGfBtY6Z5E22ddFLXB41fEWJtUy
- OYW09NFQ/EGnTwJ/k8yc/rwEw6fHwybyGXgSM5HRPw9lAHhCP5lUxKQtyu6eFKUWqi+FGjU9kYLuz
- I+BcR9g==
-X-YMail-OSG: duzvRRgVM1lnM94fP5dsqzsDn_ljqh.jZ0W4pQyqeCuFG55QY9Zc7oxa1rAxxhF
- dltSHEFw2ogefiIBJ9srZgrgNh3Y3LeSMyvZnGvfNVfvZv.9fzerDpGqI2bvdXBQX9EsPNFr_MvO
- owlQnK9FTF0zHjrhmz1dmkmEX_IJ00IeDQqzUx7Z9dVGXBtQGSw5Fmm1Ik5EwLdCMbxvuknbi1IQ
- YcFwsmHOMPkAQy5AdE_rR_OYFg_KRhXLN8SILBcZ7Xm9eTFhIeAg40Z8TA5gYChiP3IW0OtyX5py
- H9JCGmBSwiaexp2ayUc0lrnrYtBVvkGncsYQCQd5hnY9dJDs9J5FDUUDvoCSWYgbpmMRCeWOCovl
- NozgMalojsiKaAbn9m.rTIhR6s3nmErv9JK9LdeO3p5X98CnPDtfKOXNYcsIfJw.N0QB0Ui7X4dj
- ZFHjN_jcqTHgmbeEdNnG9jX2dEFbCpfPteM5hvB12yBkLGmJahTY6ktcetsq1UHOdcubCqoth.pD
- roCaG4EbTyzY5cohWLTICX7mvWtO6jfJfUkeWCS4dTYpviNiKe0KBnmGK6tIUfktsbaEzN50f0Yj
- M.gJ3y_MxH6E_22FSlqzBSrzzLXlSH51vb4FyHMFJpybT6Rd7scykgyCuwZYQwJDE3RM3_y_BSz0
- so_iOS7dG6_57S9O0mJVPCBQhhF1Xo8_OSPOJH1Dlsv5yaG_iOp_wxSk.OYdmU1FJ5765EtcyesG
- 2FBRfWcv48EsAsyDC3oqeQ.ojevqCc9iF3Puzb3ztqEo5vURM_KrEdgmIznKjVdEAh4o8yDVYi.p
- bAmkbrrL5zSA_TiksLaPS2Bo_Kw5BAmdkVM3tBt_wQPVlc5.3VnaNJ4qzSslQ92_11J0c0.5pyFG
- TKshzEMFqb7UcDyRjOnLyyYGBPZI6AIKIiEvATxUwMDAoXmnXRenXzrIwk70E.ZbhxkU3zr4k0YK
- _Cu2L9Humsah6LxvGBkL6PTRmUy5.EUrQp8.nFPxquanmLFR7g146m.yThYCKA2Hc3U8lKrHVIsn
- kg_4v5.Pt.oUt45wZbFKgYfygdbnR_do1l6pUgFFTH0e5OqaVYvGeZYvP9ouoRfmvTrobqdc4yHQ
- eCXKu9Xi6BloDKvfDjyiCnCmTyOebdaHIOlEgFAQZHrybqJa1eUV.trID0V0OYjfGAi8axEYlPJW
- eYYmULrvmF6Y3aaIZP_aS142GDoLaUEzsRoLyOXaAZjsASlJoNcJ08EdRlnHcD.EjCS0Mvc5E8VE
- oOdS5tBhLUD2o7.PagCEXtSNyNp48FgsP.xH93LHVK37p084oO8mSHIucrSo5BG83mkxBD2ImC_X
- ny8WxAwKfchhtSRlETDhGgU5rePHp.i61ucBar3_3r3Ew8QkPsi3tSwhIXn_fvdX_BceMXDYz7Mp
- QVDRVVKCuY.8NDgaU6oQKdw1IETKTuJHGLrAP104U.O20F9bUFSxo.4Sm5WqoTPNDOm_ashv39G7
- 4cTnrT_QoT7gxkgkbeVN8.2hMBdmPVtYfCwXhS.MywsRbAyZlWBqLBLECOdD64jDIgwdj80g7t9X
- _yRzCL93mcLwcwTqrRqX2SqVfOW9gKbZFIc7_EudDgXno7rfsajqYi_QC7_6Ny7nq8iqDF76LcaT
- mEJvsC_hv_GP7Rjj8hHM3SQzYkM.mel7USlsmq1gIsZUtv6xpyI2IdUHUBqf.9UxRuKhEW4OGqb.
- 5sNpSf819hdZFRc_gItXBP1aZBJAB6tpMIZEWJXVcxr2i0h4M.gkdyaPpkKua1PY6UdcDlCSwgrV
- nvqO7YU0WP2QSO5g3vFgBu3.jqOTyWSQKue7fE4gZy4Mnp9gm0bWSAVHn1zpst3YjuWxtU8KO6yz
- h_nBtdiY4clo27Ndo_7CEP0xkhEh9VL1jUViWgn0UaMflGBpw08.FOWXzwKtbyyxjcgCBm8BiqHV
- VC6SUbabKS.zE69Hd45TOBaDSYP18.JRES4xMeEfoQW69s6I7xdfSRsn6s7fMBvTrmDJV7TXhQWH
- cbGvGx0Mt8mR5ng1zY4b4yWp7n.en1.q3MdOJI2BmvlAU1M4I_966ypU.n91ncysxptcr70g8Udf
- wGLVuQfAVLcPi4TxNgOfnSRRBoJ6HL_0AeCcY3apSdpBGtETnuIliuzrohbgDCr1LyaDwkmLbBi_
- uSgsnn8QpM1XeJ_CbzuaRHLG9yIgO46_Uue._4XHdgxTWrbAr2fub2EefH1RPmVzc9vGHC0F1czr
- VP5yX5xYouX23_RdSh906QTv..GoelfMCy4EwuTPagdDVhKBJg2hme2voykk-
-X-Sonic-MF: <sallysocial-int@yahoo.com>
-X-Sonic-ID: be3f768e-7cc9-48bc-8fc8-7ec981abf669
-Received: from sonic.gate.mail.ne1.yahoo.com by sonic314.consmr.mail.bf2.yahoo.com with HTTP; Fri, 11 Dec 2026 06:21:30 +0000
-Received: by hermes--production-bf1-8768df57c-x85xj (Yahoo Inc. Hermes SMTP Server) with ESMTPA ID 60a803f3065ea7471c814a27bf47c990;
-          Fri, 11 Dec 2026 06:21:30 +0000 (UTC)
-Message-ID: <065715c1d0a40709680e50b84bb62803a34da4fb.camel@yahoo.com>
-Subject: [REGRESSION] mfd: rk8xx: Pinebook Pro (RK3399/RK808) fails to power
- off completely since v7.3.6
-From: "Sally A.haj" <sallysocial-int@yahoo.com>
-To: Eric Anderson <ejona86@gmail.com>, Lee Jones <lee@kernel.org>, Heiko
- Stuebner <heiko@sntech.de>
-Cc: Sasha Levin <sashal@kernel.org>, linux-rockchip@lists.infradead.org, 
-	stable@vger.kernel.org, regressions@lists.linux.dev, 
-	linux-kernel@vger.kernel.org
-Date: Fri, 11 Dec 2026 01:21:28 -0500
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
-User-Agent: Evolution 3.62.2 (by Flathub.org) 
+	dkim=pass (2048-bit key, unprotected) header.d=protonmail.com header.i=@protonmail.com header.a=rsa-sha256 header.s=protonmail3 header.b=KjoRQLXA
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=protonmail.com;
+	s=protonmail3; t=1796970921; x=1797230121;
+	bh=TV8Y01BUF1DtqcO7rL0viHo69NPuTun/VbMe9wEvOvU=;
+	h=Date:To:From:Cc:Subject:Message-ID:In-Reply-To:References:
+	 Feedback-ID:From:To:Cc:Date:Subject:Reply-To:Feedback-ID:
+	 Message-ID:BIMI-Selector;
+	b=KjoRQLXA2n3zfZtbu8i4Pybygoy+GojuTzbVelykG3ASfkBGiE2MjMvRTUj8O9qpM
+	 UWAJOXkT4BWy0tDWYQvVyMwDq97t+7Uxza70Dxz68QNIjRapFj6ya1jcyG1FBGPpBp
+	 fVbIXtkrTRwCz9uuYkdDVNIYtUSE/1+CmGFgdkuCdN6VxsdGKscGXhOkiixbK7rK3C
+	 aO1iExi+UQaKtZHM/OPSWWJKv3GB9Yg0+XVzjuJXVZR7aE4mYvPq+9nB1o4gRpxi/7
+	 N14dWLR0WWFwx+979gdqoCQbssthk41NgG2paMlQllF6rUp+Mtswf7c70Xc3eXXjR4
+	 eCnpKtNf/3V3A==
+Date: Fri, 11 Dec 2026 06:35:16 +0000
+To: Pablo Neira Ayuso <pablo@netfilter.org>
+From: John <shffr@protonmail.com>
+Cc: "netfilter-devel@vger.kernel.org" <netfilter-devel@vger.kernel.org>, Florian Westphal <fw@strlen.de>, Phil Sutter <phil@nwl.cc>, "coreteam@netfilter.org" <coreteam@netfilter.org>, "netdev@vger.kernel.org" <netdev@vger.kernel.org>, "regressions@lists.linux.dev" <regressions@lists.linux.dev>
+Subject: Re: [REGRESSION] netfilter: flowtable: XMIT_NEIGH flows sent to 00:00:00:00:00:00 once the next hop's neighbour entry is gone
+Message-ID: <d0iOSPpBu-Ja2QVfnjmhJnzNgh5mOMBnv1GERs6LzKSqUadu21F-8uQNY_YEMzmiz6z97CHSGFXI3F6qZt3g1ReV51lDSPveBq-bi_dYoQ8=@protonmail.com>
+In-Reply-To: <axdOH_SjgPcmz-Ts@chamomile>
+References: <MAEpYNlWKRd7lM0j62YlEZ97Ux1h5AyjSuFRm4Lxk2Q6haeDGTKqX8lpDRZ8slvBu6qA7Bbt18zpr9fyF_jArrEemTgRqzqluxmsGH7UcFk=@protonmail.com> <avSIBUcLH4kZyISX@chamomile> <avTngTkNKE5ApQW8@chamomile> <LCJrB-Fde--T9NiYx2QfFb-X-9W-vsYYmtmrHwIKuKgM8enKRWF2DYypz2_zJKSKQBMUdb9sS6xMEfPihv1YO2FLjX1OUN-Td3Hq1eAdLgw=@protonmail.com> <av-RdjXsq4IXsnMg@chamomile> <mnTRsDnjFGwkaEs2TyBhSVGORGNjDv2jpYzwr8fY9E3xMMohO6nE5PDALNhJYrjPVDAfxziY2rjCLBNeJ5zs7vRg-6LyTC56Ypk4TKStDKg=@protonmail.com> <axdOH_SjgPcmz-Ts@chamomile>
+Feedback-ID: 9232920:user:proton
+X-Pm-Message-ID: 5c593b5c1779427767b1f4ad0f9ca32fc85a0dea
 X-Mailing-List: regressions@lists.linux.dev
 List-Id: <regressions.lists.linux.dev>
 List-Post: <mailto:regressions@lists.linux.dev>
@@ -108,51 +64,82 @@ List-Unsubscribe: <mailto:regressions+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:regressions+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-References: <065715c1d0a40709680e50b84bb62803a34da4fb.camel.ref@yahoo.com>
-X-Mailer: WebService/1.1.27199 mail.backend.jedi.jws.acl:role.jedi.acl.token.atz.jws.hermes.yahoo
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
 
+Thank you for the amazing work Pablo. And yes that=E2=80=99s quite some fix=
+=E2=80=A6 Do I understand correctly that the first fix, which fixes dropped=
+ packages, is still targeting 7.4. Whereas the below, which in addition fix=
+es the repeated tear-down scenario when tunnels are involved, is more likel=
+y to go into 7.5 or 7.6?
+
+
+-------- Original Message --------
+On Tuesday, 12/08/26 at 01:24 Pablo Neira Ayuso <pablo@netfilter.org> wrote=
+:
 Hi,
 
-After upgrading from Linux 7.3.5 to 7.3.6 on a Pine64 Pinebook Pro
-(RK3399 + RK808 PMIC), `poweroff` no longer powers the hardware off
-completely.
+Series addressing this issue:
 
-Symptoms:
-- Userspace shutdown (systemd) completes cleanly in ~4 seconds and the
-  display turns off.
-- However, the board remains partially powered: faint electrical/coil
-  noise is audible from the underside of the laptop, and leaving the
-  laptop powered off for 2-3 days drains the battery to 0% (observed
-  twice: 33% -> 0% over 72h, and 22% -> 0% over 64h).
-- Booting back into 7.3.5 and running `poweroff` powers the laptop off
-  completely (completely silent).
+https://lore.kernel.org/netfilter-devel/20261208000308.2146430-1-pablo@netf=
+ilter.org/T/
 
-Hardware & environment:
-- Device: Pine64 Pinebook Pro (rk3399-pinebook-pro.dtb)
-- PMIC: Rockchip RK808 on i2c0 (i2c@ff3c0000/pmic@1b, system-power-
-controller)
-- Storage: NVMe SSD (BIWIN CE430T5D100-512G on RK3399 PCIe)
-- Boot: UEFI + GRUB (Debian forky/sid arm64)
-- Last known good: 7.3.5 (Debian linux-image-7.3.5+deb14-arm64 7.3.5-1)
-- First known bad: 7.3.6 (Debian linux-image-7.3.6+deb14-arm64 7.3.6-1)
+I will target nf-next, this is large for nf.git at this stage.
 
-Suspected commit:
-Between 7.3.5 and 7.3.6, the only rk8xx / rk3399 poweroff change is:
-  128115b520c6 ("mfd: rk8xx: Register poweroff handler in atomic
-phase")
-  (backported to 7.3.6 as 725b4ba6e592)
+Tested with your reproducer.
 
-In 7.3.5, rk808_power_off() was registered in
-SYS_OFF_MODE_POWER_OFF_PREPARE (before syscore_shutdown() and
-local_irq_disable()), and cut power cleanly on this RK3399/RK808 board.
-In 7.3.6, registering it in SYS_OFF_MODE_POWER_OFF (atomic phase, using
-i2c-rk3x polling after syscore_shutdown() / local_irq_disable()) fails
-to power off the RK808 rails on Pinebook Pro.
+On Fri, Nov 20, 2026 at 12:30:34PM +0000, John wrote:
+> Thanks for the series. I tested v4 on 7.4-rc3 with the same two
+> tests as in my earlier mail, IPv4 and IPv6, and no packets were
+> lost. In the GC test the entries went from STALE through PROBE
+> back to REACHABLE for the whole run and were never deleted.
+>
+> v4 adds a new problem for flows that leave the router through a
+> tunnel device, which plain rc3 handles correctly. I put a GRE or
+> WireGuard tunnel between the router and the server, with the
+> tunnel device and the client's veth in the flowtable, and sent
+> one UDP datagram per second for 60 s. On plain rc3 the flow is
+> offloaded once and stays offloaded. With v4 the flowtable GC
+> tears it down within 0.2 s of every offload and the next packet
+> offloads it again, 53 to 55 times in 60 s. Each datagram from the
+> server arrived after a teardown, so 59 of the 60 took the classic
+> path, against 5 on plain rc3. Nothing was lost, so the cost is
+> the classic path and the churn.
+>
+> As far as I can tell nf_flow_dst_check_gc() returns false for the
+> direction out through the tunnel, because the neighbour on that
+> device fails the addr_len !=3D ETH_ALEN check (GRE has 4, WireGuard
+> 0). nft_dev_fill_forward_path() already treats such devices as
+> non-Ethernet and offloads them with a zero h_dest, so perhaps the
+> GC check should skip them the same way.
+>
+> A 6.18.y backport probably also needs 871df5007eda, since 6.18.y
+> still offloads a flow when the next hop is unresolved.
+>
+> John
+>
+>
+> -------- Original Message --------
+> On Friday, 11/20/26 at 01:17 Pablo Neira Ayuso <pablo@netfilter.org> wrot=
+e:
+> On Thu, Nov 12, 2026 at 09:08:27AM +0000, John wrote:
+> > Hi Pablo, Thorsten,
+> >
+> > Thorsten: I first saw this on 6.18.60 and have reproduced it on
+> > 6.18.62 and v7.4-rc2. 6.18.63 has the same nf_flow_table_ip.c.
+> > b5964aac51e0 came into 6.18.y with 6.18.45, the release named in
+> > the thread you linked.
+> >
+> > Pablo: on 7.4-rc2 your patch stops the black hole, but as you
+> > noticed, one packet is still lost each time the next hop's entry
+> > goes away, which with neighbour GC happens about every 75 s on a
+> > long-lived flow. 6.18.44, before b5964aac51e0, lost nothing in
+> > the same tests. On 6.18.y the patch only works together with
+> > 871df5007eda.
+>
+> For the record, I posted these series to address this issue:
+>
+> https://lore.kernel.org/netfilter-devel/20261119090736.3342541-1-pablo@ne=
+tfilter.org/T/
+>
 
-#regzbot introduced: 128115b520c6b61afbffd01809cfc3e8cbb78516
-
-Happy to test patches or collect additional debug output (e.g. console
-logs with `quiet` removed) if helpful.
-
-Thanks,
-Sally
