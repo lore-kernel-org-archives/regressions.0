@@ -1,60 +1,101 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=79.135.106.101
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796970924;
-	b=n0/xd7rl9m1TiH/x5Xsq55RI0olGnTxC55iSpxAjqP1QflNSM87pJIxVQIjcnaTJnGe6
-	 hQ0Si6ejBcDgz2nyZ2NKGIfnDPFV3Abfi+MLz+mWVVpH88kNf44bioBXzYtW4PM5uBFvW
-	 ODeR5e3zTJ1jhsVLOWEzODvfveWY+N22TQF7+Mq53nxF/5vkJgEKZljyCAICoGKaa/Vs1
-	 P/w14UMoOdH4MhkDVB7XcWR7I+ZMgAiFIrywgvrYhsvszhwUG4oBqVKqwKOTiXWmbSvPb
-	 n1Yqmab2G0CyrOqW5Hkl91/QewpuOnfUnEJveN30BcS73EltgtjQ24TTr9KxFVFF7lw==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796970924;
-	h=DMARC-Filter:DKIM-Signature:Date:To:From:Cc:Subject:Message-ID:
-	 In-Reply-To:References:Feedback-ID:X-Pm-Message-ID:MIME-Version:
-	 Content-Type:Content-Transfer-Encoding;
-	bh=TV8Y01BUF1DtqcO7rL0viHo69NPuTun/VbMe9wEvOvU=;
-	b=mI4aaHXX76q/DKiZrLh6Ctp12+a0xvLl/hGzljHXB9WcOsB6SiTF3dWUOHgsv4CJGIOJ
-	 VgoGRrMzjHukrzLyMxdm4iZ+BDSJKIuk7Z+0Nc2cSvg5+8hzw/UrJnySqCXLICR8KZXtA
-	 z63j3hFXvWaCVHUqKPYc6X3wVWZPgQRHjz57uB30ScBBcVk12Kdst0oC0DTDvN61ukHRj
-	 2iJdHoFFOoS++gGBvBVSgA/9QenBhOGqqQ80f0LdKmHn5ysHAbiXtdM9QX2lp3yHs5CLb
-	 6bxe+FHW7Ft3I8Wavo64XYkg+uJMhc2h8DSCmNIEcR+K0cfDMKbXFuXIqAnWK6t7+bw==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=protonmail.com;
-	spf=pass smtp.mailfrom=protonmail.com;
-	dkim=pass header.d=protonmail.com header.i=@protonmail.com header.a=rsa-sha256 header.s=protonmail3 header.b=KjoRQLXA;
-	arc=none smtp.remote-ip=79.135.106.101
-Received: from mail-106101.protonmail.ch (mail-106101.protonmail.ch [79.135.106.101])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.160.47
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1796975422;
+	b=WP+Tu6hTR/bKLROXs7AdW+YYoJxj/VUUHgo6GKUWpvvnMUB3+KU7iANgoxMv22Lg6sUi
+	 Co4sQJImslwYECBZpR4T0Hmz26LP/KqamgWuYJJTMgv1QH/uTmis+fEEZovjhSoYAt8up
+	 Vp3+F4s/CCE7mn6PquYrOV9iCxxWWo1IQQCOoauV1EmDVepUGNKPI5MTHfO+mv582LhhP
+	 B9Z/HSwsDwDjfne08R48wrSIttX9HztF4kzEwxF3uaYQbMQbBU6vIT8bukQx5rL1gFrkV
+	 GkUKMBJSez90ArLce9wylyFKl/YEUJ4ovUNncmYy5bXGSsFcerJoPcBsrj79fSBXJ8g==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796975422;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 Received:MIME-Version:From:Date:X-Gm-Features:Message-ID:Subject:To:
+	 Cc:Content-Type;
+	bh=YZ+XvA3BshbVvCEr+e0ji9TRb9k0ivwr2+4bVz97hMc=;
+	b=BmfW+ukJVOpTQ9TPNQFjn7J30JVSB9Qbfk64njuoru0TKrtRn0vxoqxyUNvA6fDJVS14
+	 r5L3gmsxSrcluSwFOZVgL3UnaJR8e5w6sdPH99y6cloiojQJIyK9bg3QGf0AE4Izc+9LS
+	 vbXBzGossbDnrGPNQlgCktKDembXZwtYQ5wdTpO/K+hXi3Nq4ADWvZb4unL8FZ9u0EMbT
+	 CWMFYaoRS4XcwZzmZLK0Y9HLmyhtQ1kqYrIiTOYpITpZWc+AGYXK+QeRc4JpP9cZOwNkY
+	 uASWuRfExmynom7/EpapHpTNnY4K9Vv/EgqqGkK6mNSzwLwNOGVVZByNleiPNpI5dmw==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=QSiLkIEv;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.160.47
+Received: from mail-oa1-f47.google.com (mail-oa1-f47.google.com [209.85.160.47])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 91F72606A31D
-	for <regressions@lists.linux.dev>; Fri, 11 Dec 2026 06:35:23 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 91F72606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=protonmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=protonmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7D84D606A335
+	for <regressions@lists.linux.dev>; Fri, 11 Dec 2026 07:50:22 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 7D84D606A335
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=protonmail.com header.i=@protonmail.com header.a=rsa-sha256 header.s=protonmail3 header.b=KjoRQLXA
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=protonmail.com;
-	s=protonmail3; t=1796970921; x=1797230121;
-	bh=TV8Y01BUF1DtqcO7rL0viHo69NPuTun/VbMe9wEvOvU=;
-	h=Date:To:From:Cc:Subject:Message-ID:In-Reply-To:References:
-	 Feedback-ID:From:To:Cc:Date:Subject:Reply-To:Feedback-ID:
-	 Message-ID:BIMI-Selector;
-	b=KjoRQLXA2n3zfZtbu8i4Pybygoy+GojuTzbVelykG3ASfkBGiE2MjMvRTUj8O9qpM
-	 UWAJOXkT4BWy0tDWYQvVyMwDq97t+7Uxza70Dxz68QNIjRapFj6ya1jcyG1FBGPpBp
-	 fVbIXtkrTRwCz9uuYkdDVNIYtUSE/1+CmGFgdkuCdN6VxsdGKscGXhOkiixbK7rK3C
-	 aO1iExi+UQaKtZHM/OPSWWJKv3GB9Yg0+XVzjuJXVZR7aE4mYvPq+9nB1o4gRpxi/7
-	 N14dWLR0WWFwx+979gdqoCQbssthk41NgG2paMlQllF6rUp+Mtswf7c70Xc3eXXjR4
-	 eCnpKtNf/3V3A==
-Date: Fri, 11 Dec 2026 06:35:16 +0000
-To: Pablo Neira Ayuso <pablo@netfilter.org>
-From: John <shffr@protonmail.com>
-Cc: "netfilter-devel@vger.kernel.org" <netfilter-devel@vger.kernel.org>, Florian Westphal <fw@strlen.de>, Phil Sutter <phil@nwl.cc>, "coreteam@netfilter.org" <coreteam@netfilter.org>, "netdev@vger.kernel.org" <netdev@vger.kernel.org>, "regressions@lists.linux.dev" <regressions@lists.linux.dev>
-Subject: Re: [REGRESSION] netfilter: flowtable: XMIT_NEIGH flows sent to 00:00:00:00:00:00 once the next hop's neighbour entry is gone
-Message-ID: <d0iOSPpBu-Ja2QVfnjmhJnzNgh5mOMBnv1GERs6LzKSqUadu21F-8uQNY_YEMzmiz6z97CHSGFXI3F6qZt3g1ReV51lDSPveBq-bi_dYoQ8=@protonmail.com>
-In-Reply-To: <axdOH_SjgPcmz-Ts@chamomile>
-References: <MAEpYNlWKRd7lM0j62YlEZ97Ux1h5AyjSuFRm4Lxk2Q6haeDGTKqX8lpDRZ8slvBu6qA7Bbt18zpr9fyF_jArrEemTgRqzqluxmsGH7UcFk=@protonmail.com> <avSIBUcLH4kZyISX@chamomile> <avTngTkNKE5ApQW8@chamomile> <LCJrB-Fde--T9NiYx2QfFb-X-9W-vsYYmtmrHwIKuKgM8enKRWF2DYypz2_zJKSKQBMUdb9sS6xMEfPihv1YO2FLjX1OUN-Td3Hq1eAdLgw=@protonmail.com> <av-RdjXsq4IXsnMg@chamomile> <mnTRsDnjFGwkaEs2TyBhSVGORGNjDv2jpYzwr8fY9E3xMMohO6nE5PDALNhJYrjPVDAfxziY2rjCLBNeJ5zs7vRg-6LyTC56Ypk4TKStDKg=@protonmail.com> <axdOH_SjgPcmz-Ts@chamomile>
-Feedback-ID: 9232920:user:proton
-X-Pm-Message-ID: 5c593b5c1779427767b1f4ad0f9ca32fc85a0dea
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=QSiLkIEv
+Received: by mail-oa1-f47.google.com with SMTP id 586e51a60fabf-4b563403c7eso146931fac.1
+        for <regressions@lists.linux.dev>; Thu, 10 Dec 2026 23:50:22 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1796975421; cv=none;
+        d=google.com; s=arc-20260327;
+        b=SW1FvXaH1UhQgY4P4xr3aD+4jDGMvkxIFRdERBpRKYESNCwo19AZhQs7eh4yg7di+B
+         wQAGj58+DOlr2HgHkK2YlGs1ycZ1iQGPEKMB5r7vpeNfoexH+KWQ4bIPaMoOx0MQtsv9
+         iuDRw6yYWgSRwXj8zL6y6wqR3FUKtFsJJj0oyezJsQ8q0iM+CURjtGklQLqxjalN6RfX
+         dlP3S8hZeRMMHNIF7hNDtOvFFQpVOHXUh3Oo4xu2tAfwsywGLyBV7sy0FeN76nGI2Pkq
+         K7uyeannAqnXiVBm+O01HOQrDw0HIYyzIibSsl6feXKnyYYh2xZqxQ7UmgTVS+8PYg4r
+         ub+w==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
+        h=cc:to:subject:message-id:date:from:mime-version:dkim-signature;
+        bh=YZ+XvA3BshbVvCEr+e0ji9TRb9k0ivwr2+4bVz97hMc=;
+        fh=/REtyOT3sT+BWi4GswnDMmnJV8WKr6lXwZr8SWa8x9k=;
+        b=axHDBalVEX0buE1ZHJcTgBM7kiP7sBmWX7YRJxtfUJYgL7VIQmpUxk23NOM8CK3jpt
+         FaBUl6Q5IzvgrITbGDQQF0IDoJYWzvgrWnl2jDnhBXAoY5rDXx46bJ1fj7a7qmqMnh/5
+         hPWPQUUI3KpAsYOHnD9CoSrgX1ugrd8naPdeUqGXH9PAh+I8nMVsQQPXruBNr8CaI9E1
+         0MQoBx2FDC79IaBFWItc2grSGjxP0mdK4q0eSSWXX9a3Bdegrt1H3J+AAJX8j3PFIfXf
+         4Bks1OqnEBxiedi1gn2HfnUdQReiMYbetHU0qJEjfxlxGggmZGaWeaCwK/WZJ3hy4Am1
+         1qtw==;
+        darn=lists.linux.dev
+ARC-Authentication-Results: i=1; mx.google.com; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1796975421; x=1797580221; darn=lists.linux.dev;
+        h=content-type:cc:to:subject:message-id:date:from:mime-version:from
+         :to:cc:subject:date:message-id:reply-to:content-type;
+        bh=YZ+XvA3BshbVvCEr+e0ji9TRb9k0ivwr2+4bVz97hMc=;
+        b=QSiLkIEvPdDa61M98hwhRtJwA7vbzIdqWdvBCCdwwVS7egTkAIp36t4aMUyr9xO+PJ
+         dPKHNA4pGbmeozJeB8Nwj5a6hbs5yHChLwyOOpZvCvn9qPWtXfFAabO0hlF1wBxmEeop
+         W23I1m+jMd3YnsJ8AQmVDiYI/AetKXFEgE+ei1gTSMnzUNy7IXW3vvvgEWaTWDnMRRA0
+         LSWvBwM61/Ib/OqCsmQ7MRw2PJStQ7TL96E7jcP3NPyN98Vx75ZSFtWlkHxIJvxEmiTG
+         thToWbJAvjsbix2lWOGrpzUGjbib1LqSCBcRRBpINYBecoYt1zKojG1JUNsMgImKhb9U
+         u3Ww==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796975421; x=1797580221;
+        h=content-type:cc:to:subject:message-id:date:from:mime-version
+         :x-gm-gg:x-gm-message-state:from:to:cc:subject:date:message-id
+         :reply-to:content-type;
+        bh=YZ+XvA3BshbVvCEr+e0ji9TRb9k0ivwr2+4bVz97hMc=;
+        b=mNAbb3n48ROS1QXT+cY/LPjg0G2b0wTzU0DoVhQ9SuaBr+rJvVAitbJnWwwjPn5VdK
+         QleTqH2v2+UdHno+5XzDM9aAsgWhcpQpdkEKRYcugW6BnYcYxVVJV3nkNDLmAcOZbV1j
+         EWc6/rmrcRvIraYxoKnnKEd/t4GHAnQMWr6q6R6Rnss0OFpzhwgEafBdPCij8rB+th53
+         vmj/Ghg9vTrbzEwCBBQ3n5PUEth/BB47xY2Pg40lVFJgTSuqwfy2Ucnvcf0YXsRtuXHZ
+         ir2zRyMO/120XliUQG/pXYJ/x+fmNqdndFigyGmu2WhdczfcrLvpCyzelXhYMpXHYEK/
+         digw==
+X-Forwarded-Encrypted: i=1; AL+hErFnAZvYupIv26fhsSnoZfWPwjhT+TPc+safTaYNdqoduXeUBFQezIgOnRGGuai2OqgB+/Wb5bsiUpgQvA==@lists.linux.dev
+X-Gm-Message-State: APuU4Z/zWRb6PlLqgjlcXjzzM1RoxpybeFpUq2EmOZv27LaYFJKhhXhR
+	2L//7DTfRtjEaOVVrK+ID1h1mFVxnEnKYK+SI8J9al5vGp0+EGjajIoBVlF1AcBRgmposxTfF+P
+	mySDQOqIkgdk81MtsRv7ouVWjJkoa/CE=
+X-Gm-Gg: AZFdTZf3g05T7/eqlt30dNfhO/yH/ZNyboqrSfb+4eQM9zOxDDGs9ToHiKFoH4jpsLO
+	PXEEp5wJt8QSDNHS4a84nTdLQiqdQYL/XD3UwjWkA7n+V5sCTenGx1pu9znwrUGF1D2E4bSSR1q
+	vG0jV2h53LbDLEME47QrK9nUGNOsWRAU+xRzKgsYXhxLO7s68uFBedZKPWiczzmCnwVy8XRo8+W
+	imG0nL8l++03Llq0cXlTwdrTSPn3tJiRM13rP/VEa0JdwA8JzCu/ktCviEOEaCL/w/8+ju0wdfB
+	bEO1OXVp8lS58bu/5yYF9TGQOnWssqAI5RdQGQBdQNKK2Cbn+NaJVs8txADusfC8aH+54eNiXJp
+	9x3JMRvg5+6+WJke3oQwc/FgkxsefdZqSmZ/2tFcO0mOl/uINOP8w9pvi
+X-Received: by 2002:a05:6871:54b:b0:4fa:7a88:27b2 with SMTP id
+ 586e51a60fabf-4fac61055d0mr1596544fac.60.1796975421412; Thu, 10 Dec 2026
+ 23:50:21 -0800 (PST)
+Received: from 77377267392 named unknown by gmailapi.google.com with HTTPREST;
+ Fri, 11 Dec 2026 02:50:19 -0500
+Received: from 77377267392 named unknown by gmailapi.google.com with HTTPREST;
+ Fri, 11 Dec 2026 01:49:38 -0600
 X-Mailing-List: regressions@lists.linux.dev
 List-Id: <regressions.lists.linux.dev>
 List-Post: <mailto:regressions@lists.linux.dev>
@@ -64,82 +105,54 @@ List-Unsubscribe: <mailto:regressions+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:regressions+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+From: Antoine Leung <leungantoine@gmail.com>
+Date: Fri, 11 Dec 2026 02:50:19 -0500
+X-Gm-Features: Aa3M54r6bGqjFcBebniNUfRFxi-gfXWAPktXa3Ao6osLA0Yom8P8ebB_6-Bdssg
+Message-ID: <CALwWL8V4ttU5127i8RnjnFcP9dAgSCFrEL1462pHq_P4nf8TRw@mail.gmail.com>
+Subject: [REGRESSION] Sony VAIO SVP13215PXB hangs at xHCI handoff on 6.18.67
+To: Mathias Nyman <mathias.nyman@intel.com>, linux-usb@vger.kernel.org
+Cc: stable@vger.kernel.org, regressions@lists.linux.dev
+Content-Type: text/plain; charset="UTF-8"
 
-Thank you for the amazing work Pablo. And yes that=E2=80=99s quite some fix=
-=E2=80=A6 Do I understand correctly that the first fix, which fixes dropped=
- packages, is still targeting 7.4. Whereas the below, which in addition fix=
-es the repeated tear-down scenario when tunnels are involved, is more likel=
-y to go into 7.5 or 7.6?
-
-
--------- Original Message --------
-On Tuesday, 12/08/26 at 01:24 Pablo Neira Ayuso <pablo@netfilter.org> wrote=
-:
 Hi,
 
-Series addressing this issue:
+A Sony VAIO Pro 13 (SVP13215PXB) hangs during a cold boot from its
+internal SSD with Arch 6.18.67-1-lts. Arch 6.18.65-1-lts cold-boots
+on the same machine.
 
-https://lore.kernel.org/netfilter-devel/20261208000308.2146430-1-pablo@netf=
-ilter.org/T/
+  BIOS          AMI R1021V7 (2013-08-08), x86-64 UEFI
+  USB           0000:00:14.0 Intel 8 Series xHCI [8086:9c31] rev 04
+  Subsystem     Sony [104d:90b6]
 
-I will target nf-next, this is large for nf.git at this stage.
+Both LTS boot entries used systemd-boot, separate kernel and initramfs
+images, and the same kernel arguments. Both initramfs images were built
+without the mkinitcpio kms hook. The trace arguments were
 
-Tested with your reproducer.
+  ignore_loglevel efi=debug earlycon=efifb initcall_debug keep_bootcon
 
-On Fri, Nov 20, 2026 at 12:30:34PM +0000, John wrote:
-> Thanks for the series. I tested v4 on 7.4-rc3 with the same two
-> tests as in my earlier mail, IPv4 and IPv6, and no packets were
-> lost. In the GC test the entries went from STALE through PROBE
-> back to REACHABLE for the whole run and were never deleted.
->
-> v4 adds a new problem for flows that leave the router through a
-> tunnel device, which plain rc3 handles correctly. I put a GRE or
-> WireGuard tunnel between the router and the server, with the
-> tunnel device and the client's veth in the flowtable, and sent
-> one UDP datagram per second for 60 s. On plain rc3 the flow is
-> offloaded once and stays offloaded. With v4 the flowtable GC
-> tears it down within 0.2 s of every offload and the next packet
-> offloads it again, 53 to 55 times in 60 s. Each datagram from the
-> server arrived after a teardown, so 59 of the 60 took the classic
-> path, against 5 on plain rc3. Nothing was lost, so the cost is
-> the classic path and the churn.
->
-> As far as I can tell nf_flow_dst_check_gc() returns false for the
-> direction out through the tunnel, because the neighbour on that
-> device fails the addr_len !=3D ETH_ALEN check (GRE has 4, WireGuard
-> 0). nft_dev_fill_forward_path() already treats such devices as
-> non-Ethernet and offloads them with a zero h_dest, so perhaps the
-> GC check should skip them the same way.
->
-> A 6.18.y backport probably also needs 871df5007eda, since 6.18.y
-> still offloads a flow when the next hop is unresolved.
->
-> John
->
->
-> -------- Original Message --------
-> On Friday, 11/20/26 at 01:17 Pablo Neira Ayuso <pablo@netfilter.org> wrot=
-e:
-> On Thu, Nov 12, 2026 at 09:08:27AM +0000, John wrote:
-> > Hi Pablo, Thorsten,
-> >
-> > Thorsten: I first saw this on 6.18.60 and have reproduced it on
-> > 6.18.62 and v7.4-rc2. 6.18.63 has the same nf_flow_table_ip.c.
-> > b5964aac51e0 came into 6.18.y with 6.18.45, the release named in
-> > the thread you linked.
-> >
-> > Pablo: on 7.4-rc2 your patch stops the black hole, but as you
-> > noticed, one packet is still lost each time the next hop's entry
-> > goes away, which with neighbour GC happens about every 75 s on a
-> > long-lived flow. 6.18.44, before b5964aac51e0, lost nothing in
-> > the same tests. On 6.18.y the patch only works together with
-> > 871df5007eda.
->
-> For the record, I posted these series to address this issue:
->
-> https://lore.kernel.org/netfilter-devel/20261119090736.3342541-1-pablo@ne=
-tfilter.org/T/
->
+On 6.18.67 the screen stopped at these lines, before mounting root.
 
+  [23.147164] calling  pci_apply_final_quirks+0x0/0x140 @ 1
+  [23.167759] pci 0000:00:14.0: calling  quirk_usb_early_handoff+0x0/0x7a0 @ 1
+
+On 6.18.65 the saved kernel log shows the same PCI fixup returning and
+xHCI registering its buses. The machine then reaches login.
+
+  [53.059351] pci 0000:00:14.0: calling  quirk_usb_early_handoff+0x0/0x7f0 @ 1
+  [53.060053] initcall pci_apply_final_quirks+0x0/0x140 returned 0
+after 103361 usecs
+  [53.072092] xhci_hcd 0000:00:14.0: new USB bus registered, assigned
+bus number 2
+
+Arch 7.3.8-arch1-1 also hangs with separate kernel and initramfs files.
+Arch 7.3.6-arch1-2 boots the same SSD. The trace above is from LTS.
+
+The suspect is upstream commit 555040535119 ("usb: pci-quirks: always
+assert xHCI OS ownership"), backported to 6.18.66 as fc92d5c22a91 and
+7.3.7 as 2d181665cbb9. The evidence so far is from the released Arch
+kernels. A single-commit revert would help confirm the cause.
+
+#regzbot introduced: v6.18.65..v6.18.67
+
+Thanks,
+Antoine
