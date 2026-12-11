@@ -1,103 +1,125 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.222.178
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1797023594;
-	b=FmO5sxM7mIeyPWhKNWNXQeT1t5AAxI7/l/VKBf1tw3nADIeWGeNKII4U6RKDZAH3BqDN
-	 hM9WvGbSuVkUmVVfKrWMhHj/fTjLPygVN2yz4lHFKL7UZWx/VuO/CG6/74mEhkUK+Dpa0
-	 P54BA3usANcRBFZ8W48R+fFHNVuqS3ydbv9qa80siaDjoy5300EuQ6csbf9I4Y5uvjrZf
-	 M3dn1ahB7Dr1LMCUQ3v7GSZ1QwlRlC5aWW9v3DFTiWcB0e2MWWb1SeKyiIpqRTGoPSAM2
-	 UwuTAkS74ZPxT31/oaJ9BRX3ghFGOwSLjjB7D8OP5g96kUa38lzGrs0k4thLeqfo1dw==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797023594;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 Received:From:MIME-Version:Date:X-Gm-Features:Message-ID:Subject:To:
-	 Cc:Content-Type;
-	bh=FSmPalPjt09qwJvb1jDkalRS7gdGt16ZQjk5mf3cUB0=;
-	b=351YxUWARP8G6s9crgFISaGrNJDvKkI8ZnYSUsOjn6VH1XnuNS4caEcKuPWO28Es3+Os
-	 LpqbR0qnHBZl5GU/UVCsU1/kCHgeFO6gpz955HyIMg42H/X3ZCwioakmHi22Lv5C6Aqcf
-	 3F2pJ7eii56GP2DBia/mAnMY4XePlwrX3Gz23AIRFms4XKZs42Uu0rSJVM/v1yamXlztK
-	 tk1gO3veJ+zwA0f0fmrXfm06P/H6RiWzH8lH5npleO+RFsPX2rtjq5znIfbg9RfEi24u7
-	 tB/TJvhd1xddhE3j+d7ny7N3Ipzf7ihG/dUKsyXoGhZROVtFE9OsDJYa2PiCdeI11uA==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=eH5tzZFF;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.222.178
-Received: from mail-qk1-f178.google.com (mail-qk1-f178.google.com [209.85.222.178])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=205.220.168.131
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1797026860;
+	b=2Ku+Bp+1OpmimuEatKkQVgCl6NcmmoUot2dUaVORkdMzNneUtnVhLIr0SGyorLoiXQig
+	 vu1MgJLS1wbTJT4kg9Z0OyvUUnBc3YasL/FCKi1nqxQoXQWR+uUq60fk1IAUvbbuoIiaC
+	 lJCuD1DFmLuLseJHj7znPdj7CcDIgC3p1agv/EeSLoGrcNXCpNtN/GZ3DZ3XDRDI1dKJb
+	 HEIfSirGX2j+y0Ss8dWLYFHzB3vrNBAG7xzWw9UYTeQ9l2QeWAc3UBQB5f6OVrrhOL0NE
+	 F+jBT3KpmWFPCDT1eGoE5FGfmIaqqWbPXYcRGO0TOejNTkP4+czt6TFsVJUkOeIl0Cg==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797026860;
+	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:
+	 DKIM-Signature:X-Google-DKIM-Signature:X-Forwarded-Encrypted:
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:X-Received:Received:Date:From:
+	 To:Cc:Subject:Message-ID:References:MIME-Version:Content-Type:
+	 Content-Disposition:Content-Transfer-Encoding:In-Reply-To:
+	 X-Proofpoint-Spam-Info:X-Proofpoint-Spam-Details-Enc:
+	 X-Proofpoint-GUID:X-Proofpoint-ORIG-GUID:X-Authority-Analysis:
+	 X-Proofpoint-Virus-Version:X-Proofpoint-Spam-Details;
+	bh=p5Zh7n/YDG0GnVtTVTfEDSsrGcr2GZic1B8p51MRkWI=;
+	b=gn6aIS/eh+oBwQ3nI/fvrQGuvYm69lPdxR9SxVwQh8BsOnLybQI8Ga6TfZasobnthJus
+	 NbTHWkiR2Jb6qlH1zoIdwfDNjI4Ma9XSY0efJICZ1//tJfApiM7nPbyPO1wCFR4l/WrLJ
+	 VYFA2rRPAKQ1ZCRenNA2XgB9IK3CYgBjPbAA+Tq7lsYbHpMRJilicR/hjkwbJhUs6G8yt
+	 wVj8dMmHlwbbPsmjeo8g1llytaMeUrW+bYk52miFH8Nz/+f9vjC3+JpTpc3nXv6Tt5G1q
+	 Y2xmlVEDyotDyaHksXpVNSHc4Fs2wDT8r7T0sI6saWWhraPGo7JcCsM/MTisbSolYWA==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=oss.qualcomm.com;
+	spf=pass smtp.mailfrom=oss.qualcomm.com;
+	dkim=pass header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=THyNMzfD;
+	dkim=pass header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=beUdLst+;
+	arc=none smtp.remote-ip=205.220.168.131
+Received: from mx0a-0031df01.pphosted.com (mx0a-0031df01.pphosted.com [205.220.168.131])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DD786606A31A
-	for <regressions@lists.linux.dev>; Fri, 11 Dec 2026 21:13:13 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org DD786606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D2CDC606A334
+	for <regressions@lists.linux.dev>; Fri, 11 Dec 2026 22:07:39 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D2CDC606A334
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=oss.qualcomm.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=oss.qualcomm.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=eH5tzZFF
-Received: by mail-qk1-f178.google.com with SMTP id af79cd13be357-9495d543b91so92160185a.0
-        for <regressions@lists.linux.dev>; Fri, 11 Dec 2026 13:13:13 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1797023593; cv=none;
-        d=google.com; s=arc-20260327;
-        b=OVrvh4lkbqljmF9U4jdUg/24+1BfEOE1SyU2Af2zeZSvJf/C1NvTIDlOBfpQXrdOKg
-         H5zGyZWWT18l8KMomamEPSjwqXCWnu2WwqM1SO/jKNk7lUKPLNHpVc1sWr1ktY8lFZTJ
-         bbZcxXNX7DUeo386Ips5ZxdTN7hXFAmlTiHm7uay+mX+4zmSdIPG21ipEpdfBSr/SmvC
-         5gmaPPlsshjYkVkJWqf9oveJPe2x/Ivb6SZPWnYl+3QyNm3gP5se+MJ5lMrPd3+E3FR4
-         duyZswNzFPE4s+spX6FfiD6Fto/rarHCHhCPZYXWVECpFjvy1FcZvVTbonYpGfCPvBzZ
-         cVcw==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
-        h=cc:to:subject:message-id:date:mime-version:from:dkim-signature;
-        bh=FSmPalPjt09qwJvb1jDkalRS7gdGt16ZQjk5mf3cUB0=;
-        fh=9VQuHXocUA5H4cuB45JhvfQpRYbqm5vr/TeUyaCoVPk=;
-        b=PyJF5wUi/d6W3igh5hxKSKjvPd0WegJp2AGNNXA06TVOfrtIJnpDsIiY286YGqx3hE
-         MN0hwnksKt3hm46e60vxmzyM6xID/blak+1+KVVwOvo43MuZLvnEyy1mAnLljcG2v9WB
-         s5l9RSiFxuol2otJl4Bq4ij+Uf7LTYJVuY9Av7pwsX/+nS9oyZmD//wF78DnVCbiogYJ
-         LQ7AgkSIpRdO4Eke8yVNhFcfcwYZ7IjJqToLRYV03bWb3JCLFa3wOcJjmvZ1qnipmdL8
-         mOC1Pz0GC/kLgpdDbwZEz3Q5DhMDVNhrroyFuknDBh0F4w4/qNhGJtRyhYjw64gBPMuW
-         3GXw==;
-        darn=lists.linux.dev
-ARC-Authentication-Results: i=1; mx.google.com; arc=none
+	dkim=pass (2048-bit key) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=THyNMzfD;
+	dkim=pass (2048-bit key, unprotected) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=beUdLst+
+Received: from pps.filterd (m0279867.ppops.net [127.0.0.1])
+	by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6BBKuhb71764990
+	for <regressions@lists.linux.dev>; Fri, 11 Dec 2026 22:07:39 GMT
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qualcomm.com; h=
+	cc:content-transfer-encoding:content-type:date:from:in-reply-to
+	:message-id:mime-version:references:subject:to; s=qcppdkim1; bh=
+	p5Zh7n/YDG0GnVtTVTfEDSsrGcr2GZic1B8p51MRkWI=; b=THyNMzfD2LZC711Z
+	kzmLPgrPvPecffjs/DzuEIvCS2/340ik251cVOURsVD+KcrGcRXgDkGOb+iOXE5l
+	ilkXFaV3bpCxuukGRxb/dqmrNjjfXJASH0u/g71bUwtwzwUeptKlSVPw5hynsinm
+	WfcCu5PhdK2gUBBziqTSGcT5qd2SSDa+aaXikFohSG6WrRuCgwCTGvlcQ8t9fm23
+	RcCt5wcmuxN1kQoINVw9ecuyVvJEXykxMe2haxOY5GM7pid9jEbSJaaDB4bY4GVw
+	MZ79FJW3AdVK4H+8kQxC2Wmr+9cODXr7QnHH1LPxogPHWYn1eyFUxKMehSXIu1Zn
+	6jmjNQ==
+Received: from mail-qt1-f198.google.com (mail-qt1-f198.google.com [209.85.160.198])
+	by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4jgrnfr9vc-1
+	(version=TLSv1.3 cipher=TLS_AES_128_GCM_SHA256 bits=128 verify=NOT)
+	for <regressions@lists.linux.dev>; Fri, 11 Dec 2026 22:07:38 +0000 (GMT)
+Received: by mail-qt1-f198.google.com with SMTP id d75a77b69052e-5383d650f2dso34108601cf.0
+        for <regressions@lists.linux.dev>; Fri, 11 Dec 2026 14:07:38 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797023593; x=1797628393; darn=lists.linux.dev;
-        h=content-type:cc:to:subject:message-id:date:mime-version:from:from
-         :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=FSmPalPjt09qwJvb1jDkalRS7gdGt16ZQjk5mf3cUB0=;
-        b=eH5tzZFF20gU6rZ2VXvbeIAiWhFyqQh7H97V72mCOBciuqnUssfILbGyJNvTMLr24t
-         g+Of/u6otJg/TpjAFStGF9a1XjzlrWwNCexs9EAIxR/wCPMOUZMK3l46UEHL+kWNOATJ
-         8XRsA84j95dSGLnXgM0eh4hnRDDV/+2HmgBNx3DeVfMEPtzW9DqREQ+h/S13esLyfMfK
-         5U4QJI6TvSEWx4fDqV/MwXuSLQf7vIMji8MJ28R4trvSUKCMVWDyJWOQlNNfNMpOu3jg
-         384KPdUDj4zPJrR+Nejo96I2jcZxuVWSymewvn3rv1gkpjqdKsISPDgK4lAUoECePgRO
-         BgDg==
+        d=oss.qualcomm.com; s=google; t=1797026858; x=1797631658; darn=lists.linux.dev;
+        h=in-reply-to:content-transfer-encoding:content-disposition
+         :content-type:mime-version:references:message-id:subject:cc:to:from
+         :date:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=p5Zh7n/YDG0GnVtTVTfEDSsrGcr2GZic1B8p51MRkWI=;
+        b=beUdLst+iRgxJFlJvT2WuIloXwureEcbCn90IyHs4HVfP2hptRsVMPfR/RRtqu1Goo
+         4pB40Z893trOd4VFHkMOaZWkOc5O3oZnE1ZwFlb8EFGqmwHQUoDZUuHwZOA1WLO4TCfN
+         DtFI9+Cqu+gU3j5oFoQjUeDUrVlmSV21rLy+QQca00/0TsWmXqOgiiPoPMhmU6LsoyML
+         jLwl4VdHRAT+4ICYXAZ8uxgaarfYbVDoAQSNeKWugITBiQ3xGD09L5MfcfIGJn9gCodf
+         OMKcof0S5XPspjKgYFSTftAS+koLUgQwZQ3lXYxhWpMtRz+neZc9rXsRP/vW3Pq6m7/R
+         kE9Q==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797023593; x=1797628393;
-        h=content-type:cc:to:subject:message-id:date:mime-version:from
-         :x-gm-gg:x-gm-message-state:from:to:cc:subject:date:message-id
+        d=1e100.net; s=20260707; t=1797026858; x=1797631658;
+        h=in-reply-to:content-transfer-encoding:content-disposition
+         :content-type:mime-version:references:message-id:subject:cc:to:from
+         :date:x-gm-gg:x-gm-message-state:from:to:cc:subject:date:message-id
          :reply-to:content-type;
-        bh=FSmPalPjt09qwJvb1jDkalRS7gdGt16ZQjk5mf3cUB0=;
-        b=L/IXAKZkuQY14lAJ24+Ddz5tWpIvWH9m+zuzJmxgK8dsWulFzMJO20b+0I5RLsGzzP
-         k8UOZ6EVm7dmwru4Y8eQLkX3rPPaciEjGnoHJ2aVHFHtRrHSMkbS2HDkYQCHJcAS784l
-         wQTXxP+LE22JIlH0yyNdsGSF7aJ1uiHiO9byij4Ht4i5K2LLdKE0jwlIZC4g4UwlCAqa
-         4ebb5TKrMvsZbK2ShrG+MQN2zBxkiyARTN3l4r01CR81oUxqVk1Hz24PU8USX0FyGVf2
-         rPEkZEoBgEnsRAmfUEq6w5FzQqvipsR8z9wTpCEQoicXAkQnkmxgKNrpvoYxJLSDXmJU
-         xnIg==
-X-Forwarded-Encrypted: i=1; AL+hErEgY4tszKTACGtFT5OhXLCRW9JYqvQ7NDMAJwBdKO4VtOSx53XvHwoDmpeet/6E5e+bOto+s8YQxUXxjQ==@lists.linux.dev
-X-Gm-Message-State: APuU4Z8gmEoqFSnoi+9WYKoSc9w4n+D1OuTNMw70OamL1y1ThUYWiDtD
-	R4uiOvYNbOjvz+sCIxc9Ub+2xKY7wH7sjryUi3YDL9x+QuJ4kys7dwX8Ppjz8037PHwo0DkEu44
-	mvIq54tIxEZPW/0uKEYYtdYvZVZI5P/k=
-X-Gm-Gg: AZFdTZefYZG4GHABwEZ+YzEKDAnhlO12fwjddWlagKOp7aKPJHbwXzrSR88GYZQNMdL
-	sZlRcfGUp10Spm6rNf5hArCQpfuh9MB+m5ArYjVr8rgIFttGXjgB9WMfaXc8DhYYFh0vAbAsAux
-	jj2Yb7Dt4OuMrW2SDOBF6JFZQKhpYcz43kAcNhVs4aH2D+7W9nYcOeNyNL20DeEHK+wqxWjeji5
-	X08M3xLSHUeiQziZBf4RJTXHrSXypYNLvtAaj4HiHJ0jSCXpje5YT1NmS5v1Sd/8DMllGERhAqt
-	56yNh3KrLiGbqgsa+A/QbLAOhN1QTx5WjEO9EuFJuIPh03kpuKjU5OJ1MOnmYP0z8/pmyey0GW8
-	uvV3plmvRUlhda8zPX1Cax8lZ95OkJA6A1P73O9j51V6QtyZpgWGaOLBi1kk4NdbsvkQGYkDQIk
-	+Df6We4btVDAzA/0NS6h6yLfM5DKhjR0rCq/a0PFZXgEXVeQ6tBw==
-X-Received: by 2002:a05:620a:4712:b0:93f:2cf4:e6dd with SMTP id
- af79cd13be357-94ae6eea6dfmr624331785a.51.1797023592487; Fri, 11 Dec 2026
- 13:13:12 -0800 (PST)
-Received: from 95886125678 named unknown by gmailapi.google.com with HTTPREST;
- Fri, 11 Dec 2026 13:13:10 -0800
-Received: from 95886125678 named unknown by gmailapi.google.com with HTTPREST;
- Fri, 11 Dec 2026 15:13:02 -0600
-From: Will Hampson <hampsonw@gmail.com>
+        bh=p5Zh7n/YDG0GnVtTVTfEDSsrGcr2GZic1B8p51MRkWI=;
+        b=iJPtwOh/DDSsUgPKF1+WJHR+Ssv9XfZ3OyR4RIpkj7m2+nd+0fWdOcZ9dlW40U/PW2
+         UtfdlKElMWWvZ07NG7QgD2FWspeMFq+w8VXpsD+umKNXiewStRfhAlgqyeNOd4v+7qw0
+         qJnYLc51hlGaDJABWkzznq6KKz1LHeL82JGnSXLi5rLA9JNsQcvKxGhqv0tGrOhBs8OE
+         UllsuwyboeX7PvweKM3b7xriOX7AkdII+dhan5yjQTJefyWaipTlIwEG0uxzvj7F1frX
+         7x2hpY/+ezTUJGH2RRQb5tUDXF/amXMrevvnkOcO6w8GAJi5xwsrVW5JVmEG06+DPTEG
+         qDAA==
+X-Forwarded-Encrypted: i=1; AL+hErGNOOwohVG/SAMKS5/hBW3dyWnUO4wkfrrgGkcYDVVxc4uBXNOE6xyLeiNacvIe+nb+Hui3NTd1mRS2tQ==@lists.linux.dev
+X-Gm-Message-State: APuU4Z9/0VhLfvjAVZm8o2Nw/3oKiTWNH7W/Ftw5QbotZIp4Who70KXZ
+	GC8QOhT+idAf7ExmLAgjWF+xlvuzSk3GODN77EOzrdDUh7wfBJIwsGx5gDdLpnylvXbIJBxfSVo
+	aektw3SWw//I5LlU1pzb/zxuN6Y8feoZcQ0SzPtL5hdixmVCKIP2qfjFDYlg+Cn++Gw==
+X-Gm-Gg: AZFdTZfOWDeiSBFvCfSGi5M2BPxGTJwJINnPD3wiyR9zQoXPaaQ2hQ3TCxT1+eaueVO
+	lHhn0AAZnExLEDe84s1iCp92KzWLpNHlMW/HtxPnumtNsNMQVraU4KHVlcZYCZGQYcCmQ8E8Rvi
+	Hh6Vle+6XEHplurBgSvn3vvutjwMpEQwyUoY7K3Zi9xMOen4R8Syk2BDYOntExqY8rwWAQ2bf+G
+	eoEAIiD2mnjpy4f1B3aVZftWAHuJeF1bqnRhdY5rr5IRyyiS0pW8X3zgcg5bAhWiVvJb8/qcJvd
+	MUbm+waDpwCm9jloD3y+5Vms0a4qf+XMy+k/UfRiRjrCRS/cn2ATNihyyDNgRKIcTMUDWN3FuRy
+	s2gjpLwf6/8D3Kfq7qC7taPMfPcZ7MrOMTK6r6ebV9M+L0ljdoB4TEPvo46hRmFGe9kUudBA3vb
+	UHGYr9NxPXIuP/w5EaaS4lVZw5XHwj+gCDOkIa9nMAfTvt0qZbKcnwiJAdBzg0sDBzJNBJDdOuJ
+	nLuaxE=
+X-Received: by 2002:ac8:5d90:0:b0:536:6f7d:1144 with SMTP id d75a77b69052e-55e991bfba3mr68257151cf.19.1797026857799;
+        Fri, 11 Dec 2026 14:07:37 -0800 (PST)
+X-Received: by 2002:ac8:5d90:0:b0:536:6f7d:1144 with SMTP id d75a77b69052e-55e991bfba3mr68256851cf.19.1797026857298;
+        Fri, 11 Dec 2026 14:07:37 -0800 (PST)
+Received: from tern (2a01cb0807de0d00b3e43f06996e032e.ipv6.abo.wanadoo.fr. [2a01:cb08:7de:d00:b3e4:3f06:996e:32e])
+        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bc28ae66fcsm52793865e9.3.2026.12.11.14.07.35
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Fri, 11 Dec 2026 14:07:36 -0800 (PST)
+Date: Fri, 11 Dec 2026 23:07:34 +0100
+From: =?utf-8?B?TG/Dr2M=?= Minier <loic.minier@oss.qualcomm.com>
+To: Anandu Krishnan E <anandu.e@oss.qualcomm.com>,
+        Srinivas Kandagatla <srini@kernel.org>,
+        Greg Kroah-Hartman <gregkh@linuxfoundation.org>
+Cc: Ekansh Gupta <ekansh.gupta@oss.qualcomm.com>,
+        Arnd Bergmann <arnd@arndb.de>,
+        Shawn Guo <shengchao.guo@oss.qualcomm.com>,
+        Andrey Derkach <gabin278@gmail.com>, linux-arm-msm@vger.kernel.org,
+        linux-kernel@vger.kernel.org, stable@vger.kernel.org,
+        regressions@lists.linux.dev
+Subject: Re: [PATCH 4/6] misc: fastrpc: drop the DSP-response reference on
+ channel removal
+Message-ID: <axxy2eHhgMi4rvXo@tern>
+References: <20261127104354.8452-1-srini@kernel.org>
+ <20261127104354.8452-5-srini@kernel.org>
 X-Mailing-List: regressions@lists.linux.dev
 List-Id: <regressions.lists.linux.dev>
 List-Post: <mailto:regressions@lists.linux.dev>
@@ -107,131 +129,136 @@ List-Unsubscribe: <mailto:regressions+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:regressions+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-Date: Fri, 11 Dec 2026 13:13:10 -0800
-X-Gm-Features: Aa3M54r9o77CRCuSUba98OlqavsAYooLSOB4xS1GMej7h3IzSlwjrclBLhuRURY
-Message-ID: <CAN=pWWT-XZaXEHeFx0dRVyKx1DOq+OGiQrxCxL=LgHXoQ2MLOw@mail.gmail.com>
-Subject: [REGRESSION] wifi: mt76: mt7925: 20 MHz rate power limits set to 0 at
- probe since "add regulatory wiphy self manager support"
-To: linux-wireless@vger.kernel.org
-Cc: Felix Fietkau <nbd@nbd.name>, Lorenzo Bianconi <lorenzo@kernel.org>, Ryder Lee <ryder.lee@mediatek.com>, 
-	Shayne Chen <shayne.chen@mediatek.com>, Sean Wang <sean.wang@mediatek.com>, 
-	Charlie-cy Wu <Charlie-cy.Wu@mediatek.com>, regressions@lists.linux.dev
-Content-Type: text/plain; charset="UTF-8"
+Content-Type: text/plain; charset=utf-8
+Content-Disposition: inline
+Content-Transfer-Encoding: 8bit
+In-Reply-To: <20261127104354.8452-5-srini@kernel.org>
+X-Proofpoint-Spam-Info: AW1haW4tMjYxMjExMDA4OCBTYWx0ZWRfX0T/hhGqyifyu
+ zgAWLQSzzXZj7OEnddjvRr8os2p8BpJkL8rd+2Aw/ZhFWWvKXC5uwuza5sEznjia3UNHn2Ca0Fx
+ cHuS7M/rbF5Uscy5BlQOL8a0Cbg5q9s=
+X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjExMDA4OCBTYWx0ZWRfX9JuDnk/W8Hxc
+ /xRjdkRwOOENHOPDqslJVMC39QCoXPqsVF50xAn39D0FwjcDsaTJ5LdhixVKff0UYurXREf9/gU
+ miERsD9tPCWb60mH4ivs0uFza2EQIZJHMOcQuigWBNiUjtjLLnCWYFQdtkkh0LuDFszBkpoqtgh
+ xbF8fUU0C7Dhs4y95d5j5OOVYS2QqUddIn1Iow6kXQXf9NuHSxT4x2DzNzRPBWt1A1CnKKAsCD1
+ yqijkNSAm3uZ2BWwitCrAIBy612eswW3v5ywYHUiXbqKka3ZGEAo7UOrb6KHkGsq19XXbjho9O6
+ Ye1dlkXrBTVAYienX9Z4uKK08wsGhEXEgXzm+s33EBvij5YD3ChA4ijAwgWs5v8vaoVYnTgo7Bf
+ 3QHLaEDp6EEPgz54aukogwSk7FiZFX/anrMJWwLB4P01QC0YfLt6YAwxMoQYLuUh2xlvCkq6lwp
+ VkF8QXAzsRdL33LsvPw==
+X-Proofpoint-GUID: F5WZkVC9bUD7b0P5pyyKuyAQ1oRrsr5M
+X-Proofpoint-ORIG-GUID: F5WZkVC9bUD7b0P5pyyKuyAQ1oRrsr5M
+X-Authority-Analysis: v=2.4 cv=ZeiIpcVA c=1 sm=1 tr=0 ts=6b1c742a cx=c_pps
+ a=mPf7EqFMSY9/WdsSgAYMbA==:117 a=xqWC_Br6kY4A:10 a=IkcTkHD0fZMA:10
+ a=pUM-KoujPXoA:10 a=M51BFTxLslgA:10 a=s4-Qcg_JpJYA:10
+ a=VkNPw1HP01LnGYTKEx00:22 a=u7WPNUs3qKkmUXheDGA7:22 a=eoimf2acIAo5FJnRuUoq:22
+ a=VwQbUJbxAAAA:8 a=EUspDBNiAAAA:8 a=g2e6cbtqxLOsoRMxw3wA:9 a=3ZKOabzyN94A:10
+ a=QEXdDO2ut3YA:10 a=dawVfQjAaf238kedN5IG:22
+X-Proofpoint-Virus-Version: vendor=baseguard
+ engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
+ definitions=2026-12-11_05,2026-12-11_01,2025-10-01_01
+X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
+ clxscore=1011 lowpriorityscore=0 priorityscore=1501 impostorscore=0
+ phishscore=0 suspectscore=0 malwarescore=0 bulkscore=0 adultscore=0
+ spamscore=0 classifier=typeunknown authscore=0 authtc= authcc= route=outbound
+ adjust=0 reason=mlx scancount=1 engine=8.22.0-2612040000
+ definitions=main-2612110088
 
-Hello,
+Hi,
 
-I used an AI coding assistant (Claude Code) for much of this work. It
-drove the bisect, wrote the test-only debugfs hook and the test fix,
-read the traces, and drafted this report. Consider this a proof of
-human: there is a real person behind this report, and it is not casually
-auto-generated AI slop. The bisect and root-cause work took about 11
-hours of active work with me in the loop, over two days and many reboots
-of my laptop. I ran every test on my own hardware and checked the
-results. I've been living with this bug since August, and I've tried to
-keep this report to verified facts so it doesn't waste anyone's time.
-I'm happy to answer questions or test patches.
+On Fri, Nov 27, 2026 at 10:43:52AM +0000, srini@kernel.org wrote:
+> Schedule the same put_work that a real response would have
+> triggered, exactly as fastrpc_rpmsg_callback() does. rpmsg guarantees
+> .callback and .remove are mutually exclusive for a given device, so
+> there is no concurrent real response that could race with this.
 
-Since Linux 7.3, Wi-Fi on my MT7925 is very slow. Pings to the access
-point average 300 ms to 1.7 s, and tx retries and failures are very
-high. On 7.2.x the same setup averages 8 ms. I bisected the regression
-to:
+This commit, now in mainline as 5cb8f2410bee, breaks ADSP recovery on
+the Glymur CRD, with adsprpcd and adsprpcd_audiopd attached:
 
-  e9f3f1cc133f ("wifi: mt76: mt7925: add regulatory wiphy self manager support")
+- On its own, i.e. on current mainline (03b7d7c0643b) and on
+  next-20261210, the kernel oopses in the page allocator within one or
+  two recoveries:
 
-Its parent, 9ddb7487aa7, is fast. Loading mt7925_common with
-disable_clc=1 works around the problem. I found no fix in
-v7.3.6..v7.4-rc6.
+  Unable to handle kernel paging request at virtual address ffff00007fff5000
+  Internal error: Oops: 0000000096000046 [#1]  SMP
+  CPU: 0 UID: 1000 PID: 3384 Comm: frpc-crash-test Not tainted 7.4.0-rc6-next-20261210 #44 PREEMPT(full)
+  Hardware name: Qualcomm CRD/Qualcomm Test Device, BIOS 7.0.261006.BOOT.OSSUEFI.3.1-00058.1-GLYMUR-1 10/ 6/2026
+  pc : __pi_memset_generic+0x16c/0x188
+  lr : get_page_from_freelist+0x1950/0x1b90
+  Call trace:
+   __pi_memset_generic+0x16c/0x188 (P)
+   __alloc_frozen_pages_noprof+0x18c/0x38c
+   alloc_pages_mpol+0x6c/0x1b0
+   alloc_frozen_pages_noprof+0x50/0x78
+   alloc_pages_noprof+0x10/0x28
+   __pud_alloc+0x40/0x240
+   copy_page_range+0x1acc/0x1f20
+   dup_mmap+0x214/0x738
+   copy_process+0x1f10/0x1fe0
+   kernel_clone+0x84/0x38c
+   __do_sys_clone+0x70/0xb4
+   __arm64_sys_clone+0x1c/0x28
 
-Setup
-- Framework Laptop 13 (AMD Ryzen AI 300), MT7925 PCIe, ASIC revision 79250000
-- Firmware: WM build 20261016233029; patch
-mediatek/mt7925/WIFI_MT7925_PATCH_MCU_1_1_hdr.bin
-- chip_cap = 0x132 (REGD_EN and 11D_EN set)
-- Country "US" is set from user space, so regd_user = 1
-- AP on 5 GHz channel 48, 80 MHz
+  This matches what Andrey reported in reply to Shawn's "misc: fastrpc:
+  Keep compute-cb devices across channel removal" [1]: the contexts this
+  patch now frees are freed against compute-cb devices that
+  fastrpc_rpmsg_remove() has already destroyed. [1] does make the oops
+  go away here.
 
-Symptom
-In the slow state, debugfs txpower_sku (units of 0.5 dBm) shows 0 for
-every 20 MHz rate:
+- With [1] applied, the oops is gone, but the ADSP then fails to
+  restart in most runs, and stays offline:
 
-  OFDM  : 0 0 0 0 0 0 0 0
-  HT20  : 0 0 0 0 0 0 0 0
-  VHT20 : 0 0 0 0 0 0 0 0 0 0 38 38
-  HE242 : 0 0 0 0 0 0 0 0 0 0 0 0
-  VHT80 : 28 ...   HE996 : 28 ...
+  remoteproc remoteproc1: recovering adsp
+  remoteproc remoteproc1: stopped remote processor adsp
+  qcom_q6v5_pas 6800000.remoteproc: watchdog received: NOC_error.c:346:NOC ERROR DETECTED.
+  remoteproc remoteproc1: crash detected in adsp: type watchdog
+  qcom_q6v5_pas 6800000.remoteproc: start timed out
+  remoteproc remoteproc1: can't start rproc adsp: -110
 
-In the normal state, those rows are 36 (VHT20/HE242 MCS8-9: 35).
+Each boot below runs 10 ADSP crash recoveries (remoteproc debugfs
+"crash"); a boot passes if there is no oops or SoC reset and the ADSP
+is running at the end:
 
-Cause
-With MT7925_REGD_SUPPORTED, the country is first applied during
-wiphy_regulatory_register():
+  v7.4-rc6 based, plus "ASoC: codecs: lpass-va-macro: manage clocks
+  in runtime PM" (7b982a5e39b1, for an unrelated audio reset),
+  81b3908cf7b9 and 112dc91edd51 from linux-next ([1] depends on them)
+  and [1]:
+    as is:                                    8/8 pass
+    + 85f055e32e9f 367972113065 e8ac43ce9e5e: 2/2 pass
+    + 5cb8f2410bee:                           0/2, ADSP offline
+    + all 7 fixes of this series:             0/6, ADSP offline
 
-  mt7925_regd_notifier("US")
-    -> mt7925_regd_update()
-      -> mt7925_mcu_regd_update()
-        -> set_clc, set_channel_domain, mt7925_set_tx_sar_pwr()
-      -> regulatory_set_wiphy_regd(US)    (asynchronous; reg_work
-applies it later)
+  mainline, 03b7d7c0643b:
+    as is:                                    0/3 (1 oops, 2 resets;
+                                              without 7b982a5e39b1, the
+                                              resets can be the audio one)
+    + 7b982a5e39b1, 81b3908cf7b9, 112dc91edd51, [1]:
+                                              1/3, ADSP offline twice
+    + no put in fastrpc_notify_users():       8/8 pass
 
-When the power limits are built, cfg80211 has not yet applied any
-regdomain to this self-managed wiphy. So every channel still has
-max_reg_power = 0. I logged this just before the US apply:
+  next-20261210:
+    as is:                                    0/3, oops as above
+    + [1] (ported):                           4/8, ADSP offline 4 times
+    + no put in fastrpc_notify_users():       6/6 pass
 
-  wifi-test: band 0 ch 1   max_reg_power=0 max_power=30
-  wifi-test: band 1 ch 48  max_reg_power=0 max_power=30
-  wifi-test: band 3 ch 149 max_reg_power=0 max_power=30
+"No put" means dropping the fastrpc_context_schedule_put_work() calls
+from both loops of fastrpc_notify_users(), i.e. this patch and the
+same use of it for the interrupted list in 28b1f55cba43 ("misc:
+fastrpc: fix context leak and hang on signal-interrupted invoke"),
+which brings back the leak this patch fixes.
 
-mt76_connac_get_ch_power() then returns min(2 * 0, 127) = 0.
-mt7925_mcu_rate_txpower_band() sends a limit of 0 for every rate on
-every channel.
+I don't know yet why the put makes the ADSP restart hit a NoC error.
+sashiko-bot flagged an unbalanced put_work in fastrpc_notify_users()
+on v4 [2], which may be related.
 
-The firmware seems to keep the lowest limit it has received. A later
-rate-power update with real values does not raise the table. Only a new
-CLC download resets it.
+As this is now in mainline and tagged for stable, could it (and the
+interrupted-list part of 28b1f55cba43) be reverted for v7.4, or held
+back from stable until it's reworked? I'm happy to test a fix on the
+CRD.
 
-Before e9f3f1cc133, the notifier ran after cfg80211 had applied the US
-database to the channels, so the same messages carried real limits.
+#regzbot introduced: 5cb8f2410bee
+#regzbot title: fastrpc: ADSP recovery oopses, or the ADSP fails to restart, on Glymur after "drop the DSP-response reference on channel removal"
 
-Reproduction in one boot
-All tests used the v7.3.6 mt76 driver built out of tree. I used a
-test-only debugfs hook that calls the driver functions directly. All
-steps ran in one boot, with the driver loaded once:
-
-  step                                     20 MHz rows   ping avg (50 pings)
-  after probe (stock order)                0             1772 ms
-  mt7925_mcu_set_clc(US,0) + rate power    36            9.5 ms
-  all channels max_reg_power=0 + rate power  0           271 ms
-  all channels max_reg_power=22 + rate power 0           322 ms  (stays 0)
-  mt7925_mcu_set_clc(US,0) + rate power    36            9.2 ms
-
-Tested fix
-In the notifier path (wiphy_regulatory_register holds RTNL), I applied
-the regdomain to the wiphy synchronously before the firmware update, in
-mt7925_regd_update():
-
-  wiphy_lock(wiphy);
-  ret = regulatory_set_wiphy_regd_sync(wiphy, regd);
-  wiphy_unlock(wiphy);
-  mt7925_mcu_regd_update(dev, alpha2, ENVIRON_ANY);
-
-With that change, max_reg_power is 22 on every channel when the limits
-are built. The 20 MHz rows are 36 from the start. 300 pings averaged 8.2
-ms with 0% loss and 0 tx failures. No warnings in dmesg.
-
-This was a test change, not a finished patch. It only covers the
-notifier path. The other callers of mt7925_regd_update()
-(mt7925_regd_init during probe, and mt7925_regd_change from scan work)
-do not hold RTNL. A proper fix may belong elsewhere. For example,
-mt7925_mcu_rate_txpower_band() could skip the max_reg_power clamp while
-the regdomain is not yet applied.
-
-Separately, mt7925_regd_update() hardcodes max_eirp = 22 dBm and 6 dBi
-antenna gain for every rule. The firmware rule data may carry the real
-values.
-
-I can test patches on this hardware.
+[1] https://lore.kernel.org/all/20261201084430.398721-1-shengchao.guo@oss.qualcomm.com/
+[2] https://lore.kernel.org/all/sashiko-outbox-218551@kernel.org/
 
 Thanks,
-Will Hampson
-
-#regzbot introduced: e9f3f1cc133f
+- Loïc
