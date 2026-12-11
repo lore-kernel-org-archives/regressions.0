@@ -1,112 +1,111 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=205.220.168.131
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=205.220.180.131
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796967071;
-	b=TFL+GCkHp2c0+BwKGdnh5N1mqKGhDF23smrXX8sN+uwM8dHueWbpEvBsQYq2PnNf6lma
-	 OJ4vq5vCV6LwiBC/yB8WBWVOfP6JJO5FcU9ihTKdYrFKAzFOxBJdSOR5LN+QkKJ1RBYpb
-	 aeo8383qdMLtvXOx7i+cjul/28T9AejBggl1hXQAiUOYPRvNw3ojNH5rFinr1XnY6F1Z7
-	 GNkOc+Jej37ourwqYPSKFLZa/0YSODD/JZmEh66gq3XCJpqBWHDjKIEYI15jXTdgXGv2j
-	 82O5C/1Dwpl2NdxCFe11MmHvj6tvNPXOilXYQwdmjrxjCBkNg0YYPw+I2xtfrG6gnpQ==
+	t=1796967084;
+	b=vb8ublVPaZh7yIAYkXDbIdnaqrUF4VPQDrtWxhEyu+dVNs/1ZTM+br3unO4CVvbeLUYi
+	 TspT6YQkL2Wdf9L/bQpINUGhfR7TFYmqd9muD1OOBn/RsDGejEtTL/moC7MXmsKwjxwyj
+	 jojwMj+El1lrY3hJhwCxuMZydUyg6PvoHlBHdi/McrjZSPLv4/fLip4ZNeoqMcXZSZ6F0
+	 ZTHg5ic1+WSu6CxsdyVd4bVPIrtOq980Xdnk9TEfXG4uMCHcGOJGdCCYCxCH8t1EFSDfA
+	 B7N4JgEYX225uU+3BDsuabXN3KvabCx524aIt/VImDcHgwYZiiTN9fLBgxnFRYchRQw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796967071;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796967084;
 	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:
 	 DKIM-Signature:X-Google-DKIM-Signature:X-Forwarded-Encrypted:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:X-Received:Received:From:Date:
-	 Subject:MIME-Version:Content-Type:Content-Transfer-Encoding:
-	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
-	 X-Proofpoint-Spam-Details-Enc:X-Proofpoint-Spam-Info:
-	 X-Proofpoint-ORIG-GUID:X-Authority-Analysis:X-Proofpoint-GUID:
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:X-Received:Received:From:
+	 Subject:Date:Message-Id:MIME-Version:Content-Type:
+	 Content-Transfer-Encoding:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
+	 X-Proofpoint-Spam-Details-Enc:X-Authority-Analysis:
+	 X-Proofpoint-ORIG-GUID:X-Proofpoint-GUID:X-Proofpoint-Spam-Info:
 	 X-Proofpoint-Virus-Version:X-Proofpoint-Spam-Details;
-	bh=D24q/6DtWAvpWZIraXwLv0ccXVHlKpGLpYDCHlfXY94=;
-	b=Gj1jm3SpEQoGiGKUlkL3b0eWR0AykrmosXZsiOYdItahP+iCvBo6bcsvVbMTKEUvsCgd
-	 70cSC2Nqj4exY5JpTiy+C0/vxFdviDcNZA58XhVkD+D5zXijignLE8FI2dXTJcXJASz0q
-	 aNYWF4xmQ6V+h4KnlIwUk30hMKaWgZBbYZOYbWVwnGDjnbA75lf7BdFbYEcgcuczE1oGZ
-	 DJzOLVUES9OnnPG5C59lDkv3rLMvY89pDeRwPOzex2WHgdameiay4BwtO7Sa3nCL7ah0S
-	 22YbPh2YkzgcNOdNJQ0jGH8oTnw6w5uYEaB93iI3P0TfL834LlkmI41f0WyeZq1QxRg==
+	bh=DTiTg8v9JduacEqYyzNpcT6WJXS2Ce17DMX3zpr0zgY=;
+	b=qr5Jg5OKJQ/LmpVpYVTxOCdAlztCGEgeNz7UrV0NMXM00OWpOJgNK9pZfxIQ8q4r6IL7
+	 9tx2wIV059nJdJRhO5DN7vbnDHI695m4WK0i8tCulNy1wfavpuILjfrlGnRoaTFvKzTBE
+	 hbwS/8dCoa3fMiu8SreW4jwGQjg/d5R+sK9i67oVnoh1GH5PL4BLOmpu8uvGHxD9DEGAB
+	 I6vbhn6yEETsnx0iedlazPJL5UyXGiS5vAF76x5FgC/ciKMHMfBvB54Het2cPDh5st7By
+	 EexRTmayWlDyqmVXAT2ZfCHFgjGOfvb4s8y0pUxGxftdMLVKu6WomtK48nqLVfRjHuQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=oss.qualcomm.com;
 	spf=pass smtp.mailfrom=oss.qualcomm.com;
-	dkim=pass header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=igU4ctZM;
-	dkim=pass header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=Q9JtIUK1;
-	arc=none smtp.remote-ip=205.220.168.131
-Received: from mx0a-0031df01.pphosted.com (mx0a-0031df01.pphosted.com [205.220.168.131])
+	dkim=pass header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=MhRalblP;
+	dkim=pass header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=d0PsMize;
+	arc=none smtp.remote-ip=205.220.180.131
+Received: from mx0b-0031df01.pphosted.com (mx0b-0031df01.pphosted.com [205.220.180.131])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3E9F8606A334
-	for <regressions@lists.linux.dev>; Fri, 11 Dec 2026 05:31:11 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 3E9F8606A334
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9CC09606A31A
+	for <regressions@lists.linux.dev>; Fri, 11 Dec 2026 05:31:23 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 9CC09606A31A
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=oss.qualcomm.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=oss.qualcomm.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=igU4ctZM;
-	dkim=pass (2048-bit key) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=Q9JtIUK1
-Received: from pps.filterd (m0279864.ppops.net [127.0.0.1])
-	by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6BB4uDLd942990
-	for <regressions@lists.linux.dev>; Fri, 11 Dec 2026 05:31:10 GMT
+	dkim=pass (2048-bit key) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=MhRalblP;
+	dkim=pass (2048-bit key) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=d0PsMize
+Received: from pps.filterd (m0279873.ppops.net [127.0.0.1])
+	by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6BB4ujDq948136
+	for <regressions@lists.linux.dev>; Fri, 11 Dec 2026 05:31:07 GMT
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qualcomm.com; h=
-	cc:content-transfer-encoding:content-type:date:from:in-reply-to
-	:message-id:mime-version:references:subject:to; s=qcppdkim1; bh=
-	D24q/6DtWAvpWZIraXwLv0ccXVHlKpGLpYDCHlfXY94=; b=igU4ctZMxJdNGXZ8
-	m8VGFW7PYr3VGZla2QNidbyg586c63/3kCCZsWLDWPKdpmdIhC/xPPF184VRhqHm
-	T827AK2phpVSiBGfOVQGboAoJg9tC+FQ+nzD3dG+AQQj7i34JvxSD+3hn26AUVa0
-	pl55ajmxs6ykm07oSQHswpc2Mu0XlhAIuZ415HOGgsIBWin0IGjA+n/UwDjFnRIE
-	tDn+DObNsASfetGkTy8FpUpju+xqaAkkW6LwE0ZPnlWL1LTeFWiyjdJ5hGXn/w2B
-	/eOZgn3KqzJpa9dvoEE+ngLpG6PTSZyXZk3OMCYk51CexZK/P+IiidVccszsqZMM
-	rEQPPw==
-Received: from mail-pf1-f200.google.com (mail-pf1-f200.google.com [209.85.210.200])
-	by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4jft7s4gka-1
+	cc:content-transfer-encoding:content-type:date:from:message-id
+	:mime-version:subject:to; s=qcppdkim1; bh=DTiTg8v9JduacEqYyzNpcT
+	6WJXS2Ce17DMX3zpr0zgY=; b=MhRalblPUmafDCTFeRTQc69QvgS3jwIJImMcVV
+	PTICflSvI5xVeSkhU1MypQ8RooXgoXFwKFuLIzAQ0W0PRbcpGLy5eEebCnJ07+7d
+	WF93CcNaISwqG215rDL2ufWxCW1mJoIm+iZTgcTMVvnNWMGNA0qaPIZqHwvu+McD
+	0WEE62q2ieBHjpQ2K546cG4p2t8PkwS3RAVyTNb97qR0EDFatNH4mrtQdhc80lUd
+	OhtUHsaNiwU6yAf/IxECxgD75onnpxHwgNu/ydRbiA8MIUTBC2miSPxyjO7oJ0sy
+	KV5+AUfkb65nFWCY73o8cBtysKdTGFuVDOKmXUl43CSYSb2w==
+Received: from mail-pj1-f71.google.com (mail-pj1-f71.google.com [209.85.216.71])
+	by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4jfwxgbjgw-1
 	(version=TLSv1.3 cipher=TLS_AES_128_GCM_SHA256 bits=128 verify=NOT)
-	for <regressions@lists.linux.dev>; Fri, 11 Dec 2026 05:31:10 +0000 (GMT)
-Received: by mail-pf1-f200.google.com with SMTP id d2e1a72fcca58-8e4d095dc6cso24436b3a.2
-        for <regressions@lists.linux.dev>; Thu, 10 Dec 2026 21:31:10 -0800 (PST)
+	for <regressions@lists.linux.dev>; Fri, 11 Dec 2026 05:31:07 +0000 (GMT)
+Received: by mail-pj1-f71.google.com with SMTP id 98e67ed59e1d1-3b406934d8fso116689a91.0
+        for <regressions@lists.linux.dev>; Thu, 10 Dec 2026 21:31:07 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=oss.qualcomm.com; s=google; t=1796967070; x=1797571870; darn=lists.linux.dev;
-        h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
-         :content-type:mime-version:subject:date:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=D24q/6DtWAvpWZIraXwLv0ccXVHlKpGLpYDCHlfXY94=;
-        b=Q9JtIUK1y2NN6kAbZzVNjIfeG7pVDnWAig9Xo4eLValDmrnkPeG/PNFK08WQYr/RMn
-         ipGC26K6JJv76M0qcV+HsPSHTancBbiWT9Qs9ZS0C2t9H3MqLlvGhfePfGPwADd6nD8e
-         MR6EvVCg50SgLjXu8XVk4EbbBk+ybCSMeTGovr7RdGXo07IlVUeWrHIuz8Djav/N2lwt
-         yXkNtP0eyOt4aI/6zVh1aAFXSaVmS4yCYVNl9erTD82pNyt4uo+pOrsW2NB/GfZulVr7
-         Wf+h8LPKzZvmTLVuw47p5pYXkXoDfAczyKncyij8wmbAZ4+jmDLCMdsnlNUpjR9xrXP5
-         wsnw==
+        d=oss.qualcomm.com; s=google; t=1796967067; x=1797571867; darn=lists.linux.dev;
+        h=cc:to:content-transfer-encoding:content-type:mime-version
+         :message-id:date:subject:from:from:to:cc:subject:date:message-id
+         :reply-to:content-type;
+        bh=DTiTg8v9JduacEqYyzNpcT6WJXS2Ce17DMX3zpr0zgY=;
+        b=d0PsMizeN8vT0Lx1BJ624pV70Q5V8d9NrBIrU+1e/YP/Gy0MfnWOpTnTQnzA2jxXsh
+         +k+2yy61zn9q3kTfhWD+14+ua67U/fc8p2l1qK9ODwpm9kINzse2HyRXjcEUv5/4JMpx
+         NOFk8bz87s9JPhwP67LthwL/syGAAggszb30ZK+kFKKgw5+s2OVPJKnMI/3NXMTGsjwb
+         npFVnjvFf4V5dIVNppP6ljkQc2uld3fKzdWQPhThVlBCxYjRzXkY88OeAZff4SedIGZv
+         plzJ1G4d4IqDWJmtpD6ypMgog03c6nIU6qjg1eF2VAB21wSadbSfkBLsKZxDIatiqXLD
+         Rm5Q==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796967070; x=1797571870;
-        h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
-         :content-type:mime-version:subject:date:from:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=D24q/6DtWAvpWZIraXwLv0ccXVHlKpGLpYDCHlfXY94=;
-        b=nHakvJ83ca6xrTwNwUnHs6192vWZ6jUKzD1E9M5RstLSJFXj+EGWOtWzPshL9hHNp4
-         70sS2wme4C4IxIJHsyzrzwgnINJdcL1GW096cHJvJqy9GGlhY5uJhiHpDtiLIYbyq7d9
-         NSHu2aiCYHKudBggwR4UeAQYz6p+NKEV1pOxInDGRmhOnd0tV/9YaAnGOgeDNzfk3TYs
-         qBaFHw6IIXt7aRcU98zD9ROmSx1fzKczhCtp+1LihrouWyTo6B/+cqcJkV+tsCapxj0Z
-         efv1s1nQnS1nkXsOgN2FmOJfTxafvdZxF6x+k0WY8KJS/792h9eUL6rs1AZIL3r1AoD9
-         c49w==
-X-Forwarded-Encrypted: i=1; AL+hErE3Xinf3cTbXFZeffNutnfjHEP4KZW2vIS81EJ8dgyjQaJKZamgn3mFLeu5SpjeZUymnUNC57E0apiYDA==@lists.linux.dev
-X-Gm-Message-State: AB4q+uEPda9ulZFikLSKxSK8H5UqGVZx1IIYcyNThBqS4wMTzWJH2RUz
-	a63AhxgzgUYSc5NYwfN24rAu9WxgLAnSiv7BOmzMBL3zbyl0OEoFxuLJPwWXzI24OPg+SYdM/oG
-	SCFqcSzNUBjDQ3kO1l7rk2iB9NyRwpA9FCCNTAXxlFYxEuTPbfzBPo9RTPg3GzfDDIA==
-X-Gm-Gg: AZFdTZcE0epM0KQ6/HOGk96WhTqumezvexKSZ5hK1PU2qinBqNmaKG9TXGtEczdiEzR
-	GSgSF2TC+vlYbCMyIFrc/9E3NLYcwDXM7GiLbuMEI8uHsh6t1LlMKxDmPZ3nY9Itej4nYfRHsw1
-	5PuD8j4E77UAPk15VX9USDrFiz1WngI6NYUI7xjUitmCTVjqJdNDuRQYafFcxVJgPPuJ2g5XtvP
-	e7zTt7/fKKhSISVsz8g4KtSXBOvVXhf6axjTMTphRCwCVC0RKIEZPxoR11XpfONGQiFmIAxeVX4
-	XDoHlscllGmL20LgqHhGlh4/NMk53rz5EUBfb4xPGXsFPcRgkAESvtNJBGy8+HB2CddmnUPs2nT
-	zMAcfO2BXvh/eCyh8UfD9CVayRHEkW2CT8nDshOAcJqtC9iSkmN3AYAcfASLdmf0o1/topU04Uf
-	zP3960KBqAE/7qyt1Kpr95
-X-Received: by 2002:a17:902:ea03:b0:2f0:3cbf:743d with SMTP id d9443c01a7336-2f47ba00ebcmr27583345ad.4.1796967069844;
-        Thu, 10 Dec 2026 21:31:09 -0800 (PST)
-X-Received: by 2002:a17:902:ea03:b0:2f0:3cbf:743d with SMTP id d9443c01a7336-2f47ba00ebcmr27582685ad.4.1796967069138;
-        Thu, 10 Dec 2026 21:31:09 -0800 (PST)
+        d=1e100.net; s=20260707; t=1796967067; x=1797571867;
+        h=cc:to:content-transfer-encoding:content-type:mime-version
+         :message-id:date:subject:from:x-gm-gg:x-gm-message-state:from:to:cc
+         :subject:date:message-id:reply-to:content-type;
+        bh=DTiTg8v9JduacEqYyzNpcT6WJXS2Ce17DMX3zpr0zgY=;
+        b=0dZMKQ+o3dVimrFIvdQp6iiXiIBvBf4m7nG3W9zEMC52MWS2zOb+DYxgz8n3gdAHov
+         zcfLXyDQj+FeN2zQCp26qbFa1tgD+ogEzG04DOzntET8wm6Z4+DrnHB5Li+fiYFEXl5N
+         Ib5DNv1yJS+QW7J7pNYX0GEsrGKhBuF/Z2neX6IsyXI4lhwUYmzOoVkTC4paJ1JLDDBe
+         J2i+rL9cGeV6GB4Ab4E2Zee9EzbDxuZ5fP6eXlyrWjio2cUQ5jJraWXnzWMv2Cob3+YN
+         sI752royCLZuS67WOGb1iBQ4nPkqxWFY+0do/JKnD7CzbNhq9igRRBKrNySaDiPWMkFp
+         CGyg==
+X-Forwarded-Encrypted: i=1; AL+hErFEhOb3QpKnIRrYxEEvLL9EOvU0q3Ue0ccsNvqBWnbse514O3ZFhBaDoY0jRF+c+oIpXrzMlx6SYkBT7w==@lists.linux.dev
+X-Gm-Message-State: AB4q+uFbRsqDYSv2f4bygEGkT2RqYEzauWp0whh1Ll1yBQQLAKfTGCX3
+	GyCmJG+vjLzJvA8+9gjEacxc4Wzwue4/q+ylY1e7zL5XT3sxUxfPaf7VGzLZK1u91zRI7m9mqIA
+	44NJ2ytlPYzb8W2tSWaE0jUZchs2jts65fHT2UmsuKcmxAO78eCZaPMfKF5idk9O7Xw==
+X-Gm-Gg: AZFdTZf9ivEjvUtXgUP8Um4EFkn3sDtSQB7aP0YpHc7h/KDet0PeKb6cyflnb1vAu7i
+	AJ/FoW71N5tECvp7hAnjoRiyuqckEZjzk4q4qg7PMJWWyxWJfrSQgOtfPETGHqreQY/Yred/P1N
+	8mv5F13nranfpVsTXC/seKArDqbd/MZ5ibCFF8n2KrWGNx0Him3dy4p/FvQLFFIGOiJixkfFzz/
+	+JpgOApV6Sh9pw+5suHXF1zkNRjYYT1AcN6bNbWaFwcAG+moGSWVzb6kidKozu7w8rGrs87JRri
+	yOfj+QNg5kR9S2iqywvBALyP6Quu91m4T96aTUzX0iGacFXQ5BEQmWk6yyVEGDP2L47YzCMmXP8
+	VwN9l+Qx+PEn93B5KPu/In9HLkY4h9PSM/bTcZBoCOOBq5yKcULg++jxHY0WedNY8nu00oUU6Z2
+	GK3GDfQZAaW20XYbqQRHxK
+X-Received: by 2002:a17:902:d2c2:b0:2ef:d8ce:83e6 with SMTP id d9443c01a7336-2f47b4caec2mr26735625ad.0.1796967066709;
+        Thu, 10 Dec 2026 21:31:06 -0800 (PST)
+X-Received: by 2002:a17:902:d2c2:b0:2ef:d8ce:83e6 with SMTP id d9443c01a7336-2f47b4caec2mr26735255ad.0.1796967066273;
+        Thu, 10 Dec 2026 21:31:06 -0800 (PST)
 Received: from hu-zijuhu-lv.qualcomm.com (Global_NAT1.qualcomm.com. [129.46.96.20])
-        by smtp.gmail.com with ESMTPSA id d9443c01a7336-2f47d9763basm7959925ad.13.2026.12.10.21.31.07
+        by smtp.gmail.com with ESMTPSA id d9443c01a7336-2f47d9763basm7959925ad.13.2026.12.10.21.31.04
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Thu, 10 Dec 2026 21:31:08 -0800 (PST)
+        Thu, 10 Dec 2026 21:31:05 -0800 (PST)
 From: Zijun Hu <zijun.hu@oss.qualcomm.com>
-Date: Thu, 10 Dec 2026 21:31:04 -0800
-Subject: [PATCH 2/2] Bluetooth: btusb: Fix broken HFP over HCI data path
+Subject: [PATCH 0/2] Bluetooth: btusb: Fix broken HFP over HCI data path
  for Intel controllers
+Date: Thu, 10 Dec 2026 21:31:02 -0800
+Message-Id: <20261210-fix_hfp-v1-0-b1abf827d314@oss.qualcomm.com>
 X-Mailing-List: regressions@lists.linux.dev
 List-Id: <regressions.lists.linux.dev>
 List-Post: <mailto:regressions@lists.linux.dev>
@@ -118,9 +117,10 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
-Message-Id: <20261210-fix_hfp-v1-2-b1abf827d314@oss.qualcomm.com>
-References: <20261210-fix_hfp-v1-0-b1abf827d314@oss.qualcomm.com>
-In-Reply-To: <20261210-fix_hfp-v1-0-b1abf827d314@oss.qualcomm.com>
+X-B4-Tracking: v=1; b=H4sIAJaKG2sC/yXM3wpAMBQH4FfRubbalhZeRZLtnHFcoA0peXfD5
+ dfvzwWRAlOEOrsg0MGRlzlB5Rm4sZ8HEozJoKU2SstKeD670a8CqwKtQ2mwVJDaa6AUfU9N+zv
+ udiK3vXO47wcM4Gg6awAAAA==
+X-Change-ID: 20261209-fix_hfp-d94dbcd06d81
 To: Marcel Holtmann <marcel@holtmann.org>,
         Luiz Augusto von Dentz <luiz.dentz@gmail.com>
 Cc: Zijun Hu <zijun_hu@icloud.com>,
@@ -131,87 +131,58 @@ Cc: Zijun Hu <zijun_hu@icloud.com>,
         Thomas Zeitlhofer <thomas.zeitlhofer+lkml@ze-it.at>,
         Marton Toth <marton@martontoth.dev>, Jens <kessmeier@t-online.de>
 X-Mailer: b4 0.15.2
-X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjExMDAyMSBTYWx0ZWRfX9IE6+YnTfGz1
- 1cbjHoVWXh8YVN2bA2GnhLBedeSoLjCBHNkbAgiuaJLUon7nc97bznVL8VhUyiy6BV063DYgsvT
- 6Q5hosIRkyHxjTAdiHE+cDypdMVoNU0oJySFNPBCoA8SmcwlK1F+KjS+TcJrgwhqEVLRn2r+/8K
- XIzNqcHp43+sW3mxhLB2bmIBxeCdgwQ/JQ2OvEecUZDrwR5z/OMXs+spvS3hp2dRh1kaXLlbrBM
- ralWXmb43tTqTl8+Pv/kVdcdN0BlfZl4wLOVyUeOuC9YN3OdU6skVt6Bqi0NzTX3FICZqv8GBsy
- AhJlkuO7PHk4TWikbnAQe1CEQC9m8xH9fr1mNVw4s9AuFXIr/jL2RQpzlH801pyonYuOtL7lPEC
- fdhsPpFigmS7irTxwnIYGFwFr8rx15sC6evDuFkQiXzZj1VHiEHufpmWa8PoeJV/E4jgGnTZXJ0
- Jf/4i5AFtt/aD5aV1QA==
-X-Proofpoint-Spam-Info: AW1haW4tMjYxMjExMDAyMSBTYWx0ZWRfX5WlQVWN4VbC3
- 1bQVWljiLyJ9zk7wNvVzdaISkNvblM5ZvmSAMBixJFgKHI7sFfLS+HGEBA6Jx+iULCSlFnxqJBQ
- qtExsDNOsUg7yB1c4vKV6MuBv7ccXIE=
-X-Proofpoint-ORIG-GUID: 127kNGu28VoBocQOQeilCzIwzF69m9Ee
-X-Authority-Analysis: v=2.4 cv=FuaQbGrq c=1 sm=1 tr=0 ts=6b1b8a9e cx=c_pps
- a=mDZGXZTwRPZaeRUbqKGCBw==:117 a=ouPCqIW2jiPt+lZRy3xVPw==:17
+X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjExMDAyMSBTYWx0ZWRfX8GhXfqskXLRl
+ UioM+aIez4PWZ8J/fozhFQC3A+0+6fM58waVtO32hqgV9mt4GSzBwt3Y0BZJh23J7+UqWVdYW6y
+ 1jtvy8rGLNTVCf38h2t/wSHJTgHq42a4Y9ss/xQ1OmZPXcNTLcNUYSymdFHHtBbZoPFEkfhREjk
+ RpuGiH6DqENMZl8TNF6mDnqpbh3NCbox/QPdVzZm5SWWdik0MqRUJ2ZKF7CBTequg8/MK76JE3Y
+ GfKrouVvKNcYjiCgnw9T6FBr2ufYlh4wl4Aj17RhON1tt+fW+e2X6W5tlOFhUTANTXnMqfIfpTC
+ iu6dujYdWKmkSEeoTIM4HlH1Tj6LQGpTGl0szcq0YrQ7iDGDnyfIZOEdW8NciBr29d24mAyBv5S
+ zZgoiq9BO0YmkEEoozY/zCVEeW4GbS9MmiHsHcBtOUKN8NaH+aokY57zACL11HlMFU9NKAwsmda
+ 7u57LyN1TqGHcClIwzA==
+X-Authority-Analysis: v=2.4 cv=RaYFmFtv c=1 sm=1 tr=0 ts=6b1b8a9b cx=c_pps
+ a=UNFcQwm+pnOIJct1K4W+Mw==:117 a=ouPCqIW2jiPt+lZRy3xVPw==:17
  a=IkcTkHD0fZMA:10 a=pUM-KoujPXoA:10 a=s4-Qcg_JpJYA:10
- a=VkNPw1HP01LnGYTKEx00:22 a=u7WPNUs3qKkmUXheDGA7:22 a=DJpcGTmdVt4CTyJn9g5Z:22
- a=VwQbUJbxAAAA:8 a=QyXUC8HyAAAA:8 a=EUspDBNiAAAA:8 a=YfAk4-xtS184V-HfxSMA:9
- a=QEXdDO2ut3YA:10 a=zc0IvFSfCIW2DFIPzwfm:22
-X-Proofpoint-GUID: 127kNGu28VoBocQOQeilCzIwzF69m9Ee
+ a=VkNPw1HP01LnGYTKEx00:22 a=u7WPNUs3qKkmUXheDGA7:22 a=rJkE3RaqiGZ5pbrm-msn:22
+ a=EUspDBNiAAAA:8 a=Wo8ZT-hw9m-wPg1CAPUA:9 a=QEXdDO2ut3YA:10
+ a=uKXjsCUrEbL0IQVhDsJ9:22
+X-Proofpoint-ORIG-GUID: zGqqwlIlPHiwGeU9q1SkN_MOZzXlGxgQ
+X-Proofpoint-GUID: zGqqwlIlPHiwGeU9q1SkN_MOZzXlGxgQ
+X-Proofpoint-Spam-Info: AW1haW4tMjYxMjExMDAyMSBTYWx0ZWRfX1n1t83jojzEd
+ FZvPNBblOdMTzFJOLJtAxWOpdryWTBR5Vk7T+oGfnVuAssmGD7TUU+LEFsHS9CHQA4a9YF1035P
+ wSJkE/kLZguaglVMoeCILTI0C/JZHmg=
 X-Proofpoint-Virus-Version: vendor=baseguard
  engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
  definitions=2026-12-11_02,2026-12-09_01,2025-10-01_01
 X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
- impostorscore=0 spamscore=0 bulkscore=0 adultscore=0 lowpriorityscore=0
- priorityscore=1501 malwarescore=0 clxscore=1015 phishscore=0 suspectscore=0
+ priorityscore=1501 suspectscore=0 phishscore=0 clxscore=1015 impostorscore=0
+ bulkscore=0 adultscore=0 lowpriorityscore=0 malwarescore=0 spamscore=0
  classifier=typeunknown authscore=0 authtc= authcc= route=outbound adjust=0
  reason=mlx scancount=1 engine=8.22.0-2612040000 definitions=main-2612110021
 
-Broken HFP over HCI data path is reported for the Intel btusb
-controllers with the VID:PID below:
+This patch series fixes the regression that HFP over HCI data path is
+broken for the Intel btusb controllers with the VID:PID below:
 
   8087:0aa7
   8087:0a2b
 
-Core spec requires [Input|Output]_Transport_Unit_Size of
-HCI_Enhanced_Setup_Synchronous_Connection to be 0 for HCI data path,
-but these controllers reject 0 with "Invalid HCI Command Parameters".
+Fix by introducing HCI_QUIRK_BROKEN_HCI_TRANSPORT_UNIT_SIZE and applying
+it to Intel btusb controllers.
 
-Fix by setting HCI_QUIRK_BROKEN_HCI_TRANSPORT_UNIT_SIZE for all Intel
-btusb controllers, to avoid the same issue on other Intel btusb
-controllers.
-
-Fixes: 3efdadae3a25 ("Bluetooth: hci_conn: Fix SCO/eSCO Transport_Unit_Size for HCI data path")
-Cc: stable@vger.kernel.org
-Cc: regressions@lists.linux.dev
-Cc: Kiran K <kiran.k@intel.com>
-Reported-by: Thomas Zeitlhofer <thomas.zeitlhofer+lkml@ze-it.at>
-Closes: https://lore.kernel.org/all/2026120426-presume-haven-a398@gregkh/
-Reported-by: Marton Toth <marton@martontoth.dev>
-Closes: https://lore.kernel.org/all/1796755965.e9e408db17dc@martontoth.dev/
-Reported-by: Jens <kessmeier@t-online.de>
-Closes: https://lore.kernel.org/all/8ae088be-b298-4f6a-8919-ccf81ffe06aa@t-online.de/
 Signed-off-by: Zijun Hu <zijun.hu@oss.qualcomm.com>
 ---
- drivers/bluetooth/btusb_main.c | 2 ++
- 1 file changed, 2 insertions(+)
+Zijun Hu (2):
+      Bluetooth: hci_conn: Introduce HCI_QUIRK_BROKEN_HCI_TRANSPORT_UNIT_SIZE
+      Bluetooth: btusb: Fix broken HFP over HCI data path for Intel controllers
 
-diff --git a/drivers/bluetooth/btusb_main.c b/drivers/bluetooth/btusb_main.c
-index c18844e3c5ab..0e4c42904f88 100644
---- a/drivers/bluetooth/btusb_main.c
-+++ b/drivers/bluetooth/btusb_main.c
-@@ -4615,16 +4615,18 @@ static int btusb_probe(struct usb_interface *intf,
- 		err = btintel_configure_setup(hdev, btusb_driver.name);
- 		if (err)
- 			goto err_kill_tx_urbs;
- 
- 		/* Transport specific configuration */
- 		hdev->send = btusb_send_frame_intel;
- 		hdev->reset = btusb_intel_reset;
- 
-+		hci_set_quirk(hdev, HCI_QUIRK_BROKEN_HCI_TRANSPORT_UNIT_SIZE);
-+
- 		if (id->driver_info & BTUSB_INTEL_NO_WBS_SUPPORT)
- 			btintel_set_flag(hdev, INTEL_ROM_LEGACY_NO_WBS_SUPPORT);
- 
- 		if (id->driver_info & BTUSB_INTEL_BROKEN_INITIAL_NCMD)
- 			btintel_set_flag(hdev, INTEL_BROKEN_INITIAL_NCMD);
- 
- 		if (id->driver_info & BTUSB_INTEL_BROKEN_SHUTDOWN_LED)
- 			btintel_set_flag(hdev, INTEL_BROKEN_SHUTDOWN_LED);
+ drivers/bluetooth/btusb_main.c |  2 ++
+ include/net/bluetooth/hci.h    | 12 ++++++++++++
+ net/bluetooth/hci_conn.c       | 10 +++++++---
+ 3 files changed, 21 insertions(+), 3 deletions(-)
+---
+base-commit: 683a8aa7362c3f582dae07ffc7ffe2cfe8c6c845
+change-id: 20261209-fix_hfp-d94dbcd06d81
 
--- 
-2.34.1
+Best regards,
+--  
+Zijun Hu <zijun.hu@oss.qualcomm.com>
 
