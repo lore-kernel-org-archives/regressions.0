@@ -1,99 +1,111 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.49
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797021067;
-	b=FDHthnm8qLL52AArbfY7ZigxObYEwS5Lqk0PZlE5wTsIYYGwG/cyLvV+BsRvAw2/G7wj
-	 sGyUZdpx7TAqdckLKjIN2lMzAbN7nsb4Kprzn0RkaU/xJIveMKXsKB6/eQ3cLLPLd/Tl6
-	 hu8+fzMKU2QNJhGTiQMhlUloW9zimeprJ3hXASvtcnh6AyvX06C5TM9jILq4I4Y7iIoBR
-	 I9MAK7SMfAQrABlA64IKsfBlGOjLpOf4zODpgJTu2UHHlFvm5yv2/qvCbZCwWZkdyuAwK
-	 zqU6+QQVEpevkNErPL3uZT4HSnwbWWvc0NoBcxMYIX8i1A9BaG1nSCzRGma6mWQDZRw==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797021067;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 Date:From:To:Cc:Subject:Message-ID:In-Reply-To:References:
-	 MIME-Version:Content-Type:Content-Transfer-Encoding;
-	bh=YNPdrBknPjP1WwAxlEWqH6le0CFazCWgcbc8+TnZruQ=;
-	b=TFZOUJbrW7/fGVB99g6c8G1Hd6XPPiJetxb7oydM+N6E9kvcBGQEnBBCBkRfIgNt0i2J
-	 P+rMoeJLp3lmkQi2SYSrVcI0xTF93q+coft7q0NsHfFRzMkhV1eXJPfv05ewvQkCY18a7
-	 6JrWYqzDION+KzFH7hoI3OJjqSQRnIzyiKOtXFbI95hL/PZgzUMy5P3LcinCDpgmA6BEW
-	 h5JNnnNTgumvPxwIgtAfwL7uG+E0PZogoWgSTs8Q4KG/pzdrMx+ggI2FLhLievqNYu72b
-	 j/uV+BhZthR8R9F0ABg6sRxnay7d655qBzFeFDr2xRCYS9NxdnQ2I2OI/86Ikue0w1g==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=E8p+HDUk;
-	arc=none smtp.remote-ip=209.85.128.49
-Received: from mail-wm1-f49.google.com (mail-wm1-f49.google.com [209.85.128.49])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=52.103.33.7
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1797023166;
+	b=x8kHdhOh0gGuNzZTNY8/8xKN3ZmlQD/3zCXImLJXKVpKAc6jEAD80Swp0cOAH1eMY2bH
+	 FOEc/WDMH12h0fV9k1irOBlNRDxNDG6yFUMuUm5dMlcvoq627SGoDXm5AvjmsjQ0yw7Ld
+	 1LZpqgkTVD3Vk+7AXjJk8Hv1UP7X+4gMV3+Prj/2g/x6s1s8/Ei7LGYbaKeaYAPP0F7su
+	 lJtklK6MoxjHQEhhE+nF31P9QK0JkHwgzgJ05TzWgkv/kpGdNvzBB3b9GZ+W0sONubKYP
+	 Tw+d5OZ+g12D1HGS/EBYa28ojDEfFfaSwSHmo5mMzyWiPxqpVgTOYjL0nEO/cih2jXw==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797023166;
+	h=DMARC-Filter:DKIM-Signature:Received:Received:Message-ID:Date:
+	 User-Agent:To:Cc:References:Subject:Content-Language:From:In-Reply-To:
+	 Content-Type:Content-Transfer-Encoding:X-ClientProxiedBy:
+	 X-Microsoft-Original-Message-ID:MIME-Version:
+	 X-MS-Exchange-MessageSentRepresentingType:X-MS-TrafficTypeDiagnostic:
+	 X-MS-PublicTrafficType:client-request-id:request-id:
+	 X-MS-Office365-Filtering-Correlation-Id:X-Microsoft-Antispam:
+	 X-Microsoft-Antispam-Message-Info:
+	 X-MS-Exchange-AntiSpam-MessageData-ChunkCount:
+	 X-MS-Exchange-AntiSpam-MessageData-0:X-OriginatorOrg:
+	 X-MS-Exchange-CrossTenant-Network-Message-Id:
+	 X-MS-Exchange-CrossTenant-AuthSource:X-MS-Exchange-CrossTenant-AuthAs:
+	 X-MS-Exchange-CrossTenant-OriginalArrivalTime:
+	 X-MS-Exchange-CrossTenant-FromEntityHeader:
+	 X-MS-Exchange-CrossTenant-Id:
+	 X-MS-Exchange-CrossTenant-RMS-PersistedConsumerOrg:
+	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
+	bh=1GzIuYE++9jFtagkK8zFgEkCmMo3wZ1jJIx0yCebDCU=;
+	b=oShcEmErFFASsp8HBkzqm7+7DGTllZwlvTpeURALcv1nzYlCAWTmsoCO/wGjFbUlz/4d
+	 OaeupAbg9/9y1qnIh2rTrGq9yAQtCeIholt8RkhXC6DnBUlBuabGushZ4v/XxarZtISq7
+	 NlbMeFJGMl4WZs5qDRuGHSM6ZKTLtM7gWNLmxlBFa08hgaSbB2b4SApNb9xX9fLNxSXBt
+	 U+C9Eu6Z7NPmdYGG8zs6b2m0CEAhBbJw9n+1b1hkVSu4MERtA+7Uzm31kXfma2MfsO0/r
+	 WTZRcgS1nunjJa7wSkic8nk0IC6DoZl4rV38Uy5SXoPCrLvtWHsS6EDUJ96aeoqRSQg==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=hotmail.com;
+	spf=pass smtp.mailfrom=hotmail.com;
+	dkim=pass header.d=hotmail.com header.i=@hotmail.com header.a=rsa-sha256 header.s=selector1 header.b=Kay1xxPS;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=52.103.33.7
+Received: from AM0PR83CU005.outbound.protection.outlook.com (mail-westeuropeazolkn19010007.outbound.protection.outlook.com [52.103.33.7])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 85C39606A32D
-	for <regressions@lists.linux.dev>; Fri, 11 Dec 2026 20:31:07 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 85C39606A32D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 17E3F606A31D
+	for <regressions@lists.linux.dev>; Fri, 11 Dec 2026 21:06:05 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 17E3F606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=hotmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=hotmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=E8p+HDUk
-Received: by mail-wm1-f49.google.com with SMTP id 5b1f17b1804b1-4bc1b6e4ef0so12797995e9.3
-        for <regressions@lists.linux.dev>; Fri, 11 Dec 2026 12:31:07 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797021066; x=1797625866; darn=lists.linux.dev;
-        h=content-transfer-encoding:content-type:mime-version:references
-         :in-reply-to:message-id:subject:cc:to:from:date:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=YNPdrBknPjP1WwAxlEWqH6le0CFazCWgcbc8+TnZruQ=;
-        b=E8p+HDUkJJlSkUYG5gi2MOfcO6rJQWLXpcMyf4GsHfoDgWRJea/FbYKf4mQf27oi4r
-         9ynNa7CUmNc18J3EuPfb6o+VFItxQ6m6DBfVj4moWZbTkvveEsB5SqkCFeZRY/3o4g0i
-         WQjd9mEgSU8tgdhV+QTE1kwv3OOiWDSbtlpoTRu6Ds0KddkqGLcIW1+YTBfNLZ0SE/L2
-         UvI/5W7TXDw0Oo+S5jQDQ25RQxxrLDDxU2o3gxNiU20aQZqpBdDsbR9fzf+NAIyw9g4v
-         A65rCWBSUHyCmIl1mvhaJthoCVcx7cPDiROdzfaW/904wYdsIwsQUD/odk2coyPxVZmw
-         Ox4A==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797021066; x=1797625866;
-        h=content-transfer-encoding:content-type:mime-version:references
-         :in-reply-to:message-id:subject:cc:to:from:date:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=YNPdrBknPjP1WwAxlEWqH6le0CFazCWgcbc8+TnZruQ=;
-        b=dMuB+fKNDDeFthuXgyIkw9qFhJJapMSX3f4stzniySyrcGq3Xe68EjC44bX994PlH7
-         h+SltljZQgScKxPLtSvuOyYk0CcUdnAKCRLsDdER9wlB45ZfHhZWZK80tfbnrKQzDPmf
-         EIkhmp//FAI7HtI4leliHNLXQyiFGew0raPJCaOgU69v66wDQt51i1Yh00Ix5DN5UeA7
-         qb4+uCqZ/dSPXqaWgoHSwAvccKYwuwo9TpZh862DVenU1zkWSdKRFsW2lLO6BnFaPX9W
-         aTfTwSJ2TKqh8v7s28aPmH3fFe1WGBnEXO2pD9RPIZOV+ZZn8fyDj8La6TFoHwhh8a2B
-         4+Tg==
-X-Forwarded-Encrypted: i=1; AL+hErFp1OdeCOAs13g739DD7SC31TADxBrF1DZRYoba0kfmiNaHSXIYkSnezxoK1QvQefMPln4tXEmUKy2UGA==@lists.linux.dev
-X-Gm-Message-State: APuU4Z9eQYndwvSx6yclWzaC/3uQC1KPwN3YLUviX+yC9yhsE/oGe08l
-	x/2hvOJhZZS8XATSp8YfeWf68kh6HdqWFlXmHHVlCZranQgi90rHWNvf
-X-Gm-Gg: AZFdTZeAdmSenLtqOPB3hCzNZlGZyPBi8IIywUk3ruhBMfpRYF0O/ZpLUxtpsiQ0K1o
-	Y89Hia03JcdNxSqLh9zV3cv3RcRhVNcu1nSTrmKwEr9zrMPrNN22rklbavcgdpJBW8z3L7Kac+y
-	dIdAmUt6nYkUia05TXwNa0Zf4kNNlcWTewL4FtUho+Q5WcNM3pdXeLTSJh3KEkY5tEyvWHSbnTH
-	7BuAW3duZ8ZutOsFlgnyoI1oqIilhLtkk2ePfAhbkOAz0+15YLJsHaqSXUOwe4KVkUAD1SKPKtG
-	u3gjUNlXWbQGVzERDITHe1zCR7ClQpIq6fZVBRU44xzbLksnxXLQfp/MxP7db9N104blkUPGBZg
-	7ebygYFigAYVwtvxis1l80W+F1YQ8N2GTGIadfdDe/NUv4WA+AaigJobTaF6bB23D9t+Rbo6ZIB
-	+OPW3W54Y6h7Fw+GPUYZhjg5MAd0Ot3P1NL0t1JHcnTq6vRvH7dXtq3E1WMAn2U8DPWj9uxvK/Z
-	oGv8cwprcoCFEicFwVTd6EioVWcH4Qe9EbS3Wh06p1IfqcDNl/EEgSddbZXFNE3I2Agzj159OEo
-	M2WtIDnf+tBSMJDC18LL31IiRheUWD2VQwMLNooJg4N7FhZWt0RPOS6jwt0=
-X-Received: by 2002:a05:600c:4e01:b0:4bc:290e:3f46 with SMTP id 5b1f17b1804b1-4bc290e4118mr74572385e9.33.1797021065733;
-        Fri, 11 Dec 2026 12:31:05 -0800 (PST)
-Received: from foxbook (bfi64.neoplus.adsl.tpnet.pl. [83.28.46.64])
-        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bc27a0df60sm36867915e9.0.2026.12.11.12.31.03
-        (version=TLS1_2 cipher=AES128-SHA bits=128/128);
-        Fri, 11 Dec 2026 12:31:05 -0800 (PST)
-Date: Fri, 11 Dec 2026 21:31:14 +0100
-From: Michal Pecio <michal.pecio@gmail.com>
-To: Philipp Plocke <philipp.plocke@delta4.net>
-Cc: Mario Limonciello <superm1@kernel.org>, mathias.nyman@intel.com,
- gregkh@linuxfoundation.org, linux-usb@vger.kernel.org,
- rishabh.jain1198@gmail.com, regressions@lists.linux.dev,
- stable@vger.kernel.org
-Subject: Re: [REGRESSION] xhci: poweroff warm-reboots on AMD B550/Cezanne
- since "usb: pci-quirks: always assert xHCI OS ownership"
-Message-ID: <20261211213114.749d5c95.michal.pecio@gmail.com>
-In-Reply-To: <274036b0-4913-4082-a548-da9d9289ef1a@delta4.net>
-References: <323f7fe3-6fbf-45ed-8665-313753e45dd6@delta4.net>
-	<20261210204623.0092a2a2.michal.pecio@gmail.com>
-	<291bb21a-3a96-4587-a04d-56051da98343@kernel.org>
-	<274036b0-4913-4082-a548-da9d9289ef1a@delta4.net>
+	dkim=pass (2048-bit key, unprotected) header.d=hotmail.com header.i=@hotmail.com header.a=rsa-sha256 header.s=selector1 header.b=Kay1xxPS
+ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
+ b=kfqIzQ1T8dBbwe/pKM6guW5xFBQ3s2VgpNcmho9/AXwXMcyk9FK3jiP+xN9CwLQbjwnqiahKahjEsVJxrAUfqND0LLax4plGWmlqgBrn/75V+yPcGrjPX6dK20DJOd1yVRyeePdeHps5ZguhyVjsSbjspV3qPqW+gOTN6AX0Rbb7vvF2m48b9yuHFcYjWOyNwoT0/eo578crP05Q+iBdeQcerv5HHL11kUzhixgUchkOhw0iUEg+ymwrrbfOTO9k2LH31xuq7MoMP4pIaZG/EnqdUUPLloab2tXBaTnv2EzlN0KC88y3eGW+0CVxSAr/2QJZjhHJcKbGT1IyFeIVkw==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
+ s=arcselector10001;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
+ bh=1GzIuYE++9jFtagkK8zFgEkCmMo3wZ1jJIx0yCebDCU=;
+ b=i4JqXtF2j3uD55PYkRUXoj49HcgTShbj4e3gp1I8ju4h0KQsTGaHANXUbq7fRP3dwcl3z15bCI1DLwU1NCDttSZD2OvN9xPorFPKzmAyF2UT4FG3b3kekw8fGtbJ4VUX/FyoHAdSW0jjdWe8unJaKuUWPB/ztzpyU60XeW1tgtUUSyVzE5Ljb5qQmjbdhDH0mjcNPzmOyUKpi/IRVYVPeorWCixjuk13He63puQhkxgRu+v3H86J0YH3Ml9hSLYxStcPc6tZZG1CV6+CA13OJkj66mmb5GTdGsCAUGFqNaCtr2sh5WyJdv8tVF+iwp5QOGb2LALlYziIceeJowuR3A==
+ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=none; dmarc=none;
+ dkim=none; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=hotmail.com;
+ s=selector1;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
+ bh=1GzIuYE++9jFtagkK8zFgEkCmMo3wZ1jJIx0yCebDCU=;
+ b=Kay1xxPSDGwOYCz0/aw2LEKx4Cu+LY88nnx1aIKAmnWZilI/EzwTAbKgTrB3g/6ZdQuzYatiejAKxEqsv3DUPyB+gImYkmbSIHH1diBjCZoKbLz9m1HbzDrSdv2ZXqm3zcS1EeONLXIqnX+VuPBss+v/GAV0O52vXBrbNfGSfXXTqcrxxjvEu1h9Yw7tOg+KMtEU1oCNn+4CZxcEWkFV/lGtLD3aUFEKdzhcWCPvydwYK6Qc5DMORLCGaJ6Fng8mQdZ0GSqJoZnoRjVJCfJbc4Wfw8KztcUrEV/YLAx09UjmJIbsqhNJaFaCJPCORw6tBF970M+ltppZ8EO1hzy/kw==
+Received: from GVXPR03MB11525.eurprd03.prod.outlook.com
+ (2603:10a6:150:2c7::12) by PAXPR03MB7871.eurprd03.prod.outlook.com with HTTP
+ via P2P; Fri, 11 Dec 2026 21:06:01 +0000
+Received: from GVXPR03MB11525.eurprd03.prod.outlook.com
+ ([fe80::2e6b:dfa3:8fe3:571a]) by GVXPR03MB11525.eurprd03.prod.outlook.com
+ ([fe80::2e6b:dfa3:8fe3:571a%4]) with mapi id 15.21.0688.013; Fri, 11 Dec 2026
+ 21:06:01 +0000
+Message-ID:
+ <GVXPR03MB115251E4CB8E1B1F8C8107523B7532@GVXPR03MB11525.eurprd03.prod.outlook.com>
+Date: Fri, 11 Dec 2026 22:05:56 +0100
+User-Agent: Mozilla Thunderbird
+To: Sourav Nayak <nonameblank007@gmail.com>,
+ Radhey Kalra <radheykalra901@gmail.com>,
+ Thorsten Leemhuis <regressions@leemhuis.info>,
+ =?UTF-8?Q?Ilpo_J=C3=A4rvinen?= <ilpo.jarvinen@linux.intel.com>,
+ Hans de Goede <hansg@kernel.org>
+Cc: platform-driver-x86@vger.kernel.org, regressions@lists.linux.dev
+References: <GVXPR03MB115256CD467A5B914F417057EB74F2@GVXPR03MB11525.eurprd03.prod.outlook.com>
+ <15abbd5c-beaa-4b24-9e97-975f3bd5e1b7@leemhuis.info>
+ <7b3c1ec7-eff3-4d41-b6ef-aee10d326031@gmail.com>
+ <cb7e4987-05c6-448f-98e0-f27e4d0385c1@leemhuis.info>
+ <6a3ffdf7-a3af-4662-8709-a8c4d6691844@gmail.com>
+ <CAJ5VyXL_ymiDXsBs5kkGQw1A18eV2R+ovv=ecWeC7HUym9N_ig@mail.gmail.com>
+ <GVXPR03MB11525F8A852CF9A81AB02256FB7562@GVXPR03MB11525.eurprd03.prod.outlook.com>
+ <1fdde115-4f70-434e-a58c-3e2bf89c1d6b@gmail.com>
+ <GVXPR03MB11525569FC01F3EC3F6C4C885B7562@GVXPR03MB11525.eurprd03.prod.outlook.com>
+ <0f7db3db-e52c-456e-a7dc-e4081a590284@gmail.com>
+ <GVXPR03MB11525E27F42103778B0DA822CB7562@GVXPR03MB11525.eurprd03.prod.outlook.com>
+ <30d31ffd-02d2-42bf-9551-493f03f26cbd@gmail.com>
+ <179684187819.274562.15066015654900694447@gmail.com>
+ <309a524b-687d-4d96-aa5f-fab521fcd10a@gmail.com>
+ <179692244288.181370.13255376090306206345@gmail.com>
+ <179692244288.181370.13255376090306206345@gmail.com>
+Subject: Re: [REGRESSION] platform/x86: hp-wmi: Victus 15-fb0xxx (8A3D) stuck
+ at 400 MHz on battery since 7.3
+Content-Language: en-US
+From: Slex <alex22_7@hotmail.com>
+In-Reply-To: <179692244288.181370.13255376090306206345@gmail.com>
+Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Transfer-Encoding: 7bit
+X-ClientProxiedBy: MI3PEPF00007548.ITAP293.PROD.OUTLOOK.COM
+ (2603:10a6:298:1::4d4) To GVXPR03MB11525.eurprd03.prod.outlook.com
+ (2603:10a6:150:2c7::12)
+X-Microsoft-Original-Message-ID:
+ <2ad3b482-f944-4b12-8396-80815bbe9cf2@hotmail.com>
 X-Mailing-List: regressions@lists.linux.dev
 List-Id: <regressions.lists.linux.dev>
 List-Post: <mailto:regressions@lists.linux.dev>
@@ -103,90 +115,129 @@ List-Unsubscribe: <mailto:regressions+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:regressions+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: quoted-printable
+X-MS-Exchange-MessageSentRepresentingType: 1
+X-MS-TrafficTypeDiagnostic: GVXPR03MB11525:EE_|PAXPR03MB7871:EE_
+X-MS-PublicTrafficType: Email
+client-request-id: 25955c4c-bbb3-4bc2-87b5-5cf4a2567789
+request-id: 709a163f-7c7a-4d47-3f5e-08df57ca8f15
+X-MS-Office365-Filtering-Correlation-Id: 709a163f-7c7a-4d47-3f5e-08df57ca8f15
+X-Microsoft-Antispam:
+	BCL:0;ARA:14566002|19110799012|25010399006|51005399006|8060799015|24021099003|55001999006|15080799012|6090799003|5072599009|23021999003|25031999004|37011999003|1474299035|12121999013|40105399003|10035399007|440099028|3412199025|26104999009;
+X-Microsoft-Antispam-Message-Info:
+	=?utf-8?B?aVA1WngyWWtHQU94VHRlOGlVakFiQzc2WmhpbysyQksvempzL3E3aG8xYkN5?=
+ =?utf-8?B?NWhweEdFOGc2M0E4YUJ2NGZpWmN1alBtM0pQOEhFcTYzK1NyY0hETm4rdzVW?=
+ =?utf-8?B?aU4wN1F2L0N1RGxkeDlteEdkMVQxekRsN3ZoQnpzaHFoVGg4MWJTNTMrdUNX?=
+ =?utf-8?B?d2cwTVlsejRXTGlUcjhlc3pqUVlhZTRXZjNLTTRXNXN3TWk1OHgzOWNYMkc2?=
+ =?utf-8?B?ZW1zU205Z0dsbUJQaVRMaGs4TytwUUVEME9kdmJEVGZXRWVZODNQZllCN0N4?=
+ =?utf-8?B?NENqSDV4RENjTzNrNUV3QTYyZ2grYWFMRDZvQ1ArL1ZTNW1LK3BpRzhGaUUw?=
+ =?utf-8?B?SmtIeUtsMHNDQ29kdnIyRThDV2xSTWZvcENySUJORHZqQnd6UDVlY1lmdnpv?=
+ =?utf-8?B?MHoxampIN1NNQk93NURwcmhkWHc2cGkyQ0dTMnRmZHljZlk0cUZWcmFXa1RG?=
+ =?utf-8?B?NkVKem1ObXljOXY5QWwweHdBbEdGWTYwaWNnYjg4UjU1aUlmV1plc2J4aDVM?=
+ =?utf-8?B?TU1mUERnbU1CdXFuN1VFZ1Roa09vQllUWmdZQjVOaUcxSk15Mk1xaEFYYmVB?=
+ =?utf-8?B?eWgrT1pYdnRURnlTYm1UL3RRWEZScUVIT1F3Qlp2OUFCQm1ZVmVzRThmaHR6?=
+ =?utf-8?B?Z3BENDZjNkNFZi9uanpGU2JxVU0rbkFXWnZKRDJ3NnpFWFBTY2NYdUVPQnBo?=
+ =?utf-8?B?SnJFWEZMbkVUQ1RpN05CdUJka05GN3JTUHpPdURhalNDWGNYTm9ra0pSM29u?=
+ =?utf-8?B?eFdBNVdFUFd4OXN4VEU1bWJOMVhxTHhqeE9HZjFycDByOS9kcEpSQkk0VlJm?=
+ =?utf-8?B?WGp3RkdLc29lRHZINzU0NFJ0ZnIxNno2Rk52MXBydzZUSG1MeXNyQi8zVnMr?=
+ =?utf-8?B?YUp5angxcUludVVyYXhpZTV3aHh3eVpHdGRydlplbTZvTlVpOU45R21pdEM3?=
+ =?utf-8?B?Zm1NSUIxbVpJMWNZR0hrRWw3d3dCK1N1emR5RWVJcGJNR0N2R240UCsrZVJl?=
+ =?utf-8?B?Um1sdmdKNjZKQkRROCtmVS82Uyt2dk1OOWNsRnlXbzBCZkgrV09ZK2RBcEFu?=
+ =?utf-8?B?NTZPak16bzJ2RUFHWHpaMWRiUSt4S1JmN0cxOXg0TWtmdDNCM3Brd24rVFdO?=
+ =?utf-8?B?Z0NHNHY4RlFWVEI1RC9WZ3JUUStXb2dQL3IxM1BRWlJnRkFVM1liZFBBbnho?=
+ =?utf-8?B?RjlMdFNIejlEUW1PNE9aaFNPY0ZBTXJxZzZWYTlZRFp6WnVrQ1NjSmxacUZC?=
+ =?utf-8?B?L3FySXU4RnhjQkdwcDVwYUFjUGZJTlV0VEVXVHlKanJDczVzbU1nRkpiT01z?=
+ =?utf-8?B?cTR6aERjUU9IMlJiYkN5ZHdTZTFYdjlHWS9rUlhDRk1vR2E1ZVY1VXg3SEZ6?=
+ =?utf-8?B?SkNBd0R6WGZaR2ZPVzNrQnk5WVc1Sks2Wk5sdHhGeEhCaHZLdGhaWUxXUkhz?=
+ =?utf-8?B?bzlvbmdLcWlQejdtREd3UllJV3F3RTBmc0dxclg3ckxDZ0tZSHlOUXgvMklL?=
+ =?utf-8?Q?f4CqCU=3D?=
+X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
+X-MS-Exchange-AntiSpam-MessageData-0:
+	=?utf-8?B?WkhjWjhHejFnU3dYdCsrV1ZTRWNxOFhZOU1qZUtHNXF6amIxdFFGTjRkeWdS?=
+ =?utf-8?B?MFNQUXNZRDk0VG00WHExbmVtZFVhYXAwT1FVc0lyTWJ6ZUozenIySS85MkFt?=
+ =?utf-8?B?bVZjTG1yZEU1TWZnNm1mVlhSWVZ5NVJtbTVmSnllYjBacVZ5TnBuK1dJN1FR?=
+ =?utf-8?B?TVJaVG5La0FPSWI5Qi9tUmh4NkNlbmNIMmNQWVRReC9BbmVwcnpWUGNKdC9t?=
+ =?utf-8?B?dWtMNUhoMTBXeTV6TjBCUHgzREMzenJ0T29TZHpDWVpQdjlMVFI4ZmIwZEFH?=
+ =?utf-8?B?dXZFbzczaWxIUWF2L0hRT1E0eCtlWG1XbzNMKzAvL0dOYmphRW9tbStMNXlI?=
+ =?utf-8?B?YzkxR0pNaUt1RVpGSGFNS2tJOUpsK3E2cS9IWE5vNitYSnpNVVVTcG1kNll6?=
+ =?utf-8?B?Qy9aWUI5ZStmZ1BjWit4SUZ0K1pOdytOcGwrZEFtWFJkT1ExQ0tsYnB3Zito?=
+ =?utf-8?B?OWg3VlIzTmRmMmJQYklOaG1jSko4SlUxd3p6anZIWGQ0UElPSmJ1eVZyZXl5?=
+ =?utf-8?B?YzlVeFFYSVJac3pxR3Aza0R6SmdzRXloaU1tQ01aZGNwSGQvVEVNT2hHRnh4?=
+ =?utf-8?B?c1A1N3IvS3RXbTEwZ1d6MzZ2c0lsNWhIQzdvZCtkb3Nwejk3eGhiZzczZXdv?=
+ =?utf-8?B?ZS9SY2tkZWJkMXBHVlpCZGsyUGsxRk5XUWdGeTVLak5wOVdwbXBKRkdhNzZT?=
+ =?utf-8?B?QnF6SWNwaXRiTTJDUE1RTTJDQjJJelBlcEtYLy9qNzJ5V3NzZXZxdHJCWU4y?=
+ =?utf-8?B?MlV3cnpsUTNpVjMyNjdSdVhFN0xRZ2QyU01sOXBldWtaNWhYZ3dNYnd6dmZ1?=
+ =?utf-8?B?L2k2TkkrNDdCQ2hGRlNnRDM2a3ZnUklTRHorRzJBWHhxNXFmamtGNHBtUFNq?=
+ =?utf-8?B?UTk0TWlQZUxlZDhjR2pMN0toWDdZVjIvcVQ4MzFDT0FiVnozSmlqL1JLMFh5?=
+ =?utf-8?B?YUtURnVpVUZ5ZWZNR0lhZlNHZVN2RzhVc01rSTNRaFhlcGJXTk5GWmxsN3RL?=
+ =?utf-8?B?MGFsRmRnTTVMR1I2M3lIL3d5aGZMUjEzajF3ZGN5ODZGTmxtRUdCN2NMTVVs?=
+ =?utf-8?B?ZTFjYUJVUFVGU0ZxL3A1SWxMV0xnOWt5emxUZENkNGhUanJvVzZ6S1hMSVVE?=
+ =?utf-8?B?aUprUDk3RkFqZDdRUUo2SXc0b0lCcGpsdVhTdUVBK05rZ3M1eVA5RldZZWpt?=
+ =?utf-8?B?QXYrNFlodGRMUVlTU2tHNWc5YW9BZFFEWjNkbzJONmxEY2s4TDBsa2VjQlpt?=
+ =?utf-8?B?UVJXQ3hiV0tRcUFsbUlzMndZQUpxWThCbHFMZTBBa0dWNy9SWWZkVHVCZVVO?=
+ =?utf-8?B?akVlTENkRUdMT0RuNHc2eElaTE1Cd3ZIU2RsckFUelZtT0U1b08yZFVDY3ZM?=
+ =?utf-8?B?UUgrckZmZWx1N0VITHdRZHJ4Z2FmbjhTMzU3QzB6ejNrRE5RWG9ldHhmS2Fy?=
+ =?utf-8?B?UVQxckkwZGZJcm93R0hhVUp2dE94RjU0ZmZiUUYrWFFuZTgzUXBhQ2U2cml3?=
+ =?utf-8?B?dGh6ZVQxV0Q5b280L2UzM2svUzNYNWtMcm1EYXJnc1AvbCtBR1hiQWxUOWpl?=
+ =?utf-8?B?OHY2M29PL2F6b3NjSzhKZmVCNlVGTW1pMEc2U0M5QkVxNHN3S0diRmh5UGR1?=
+ =?utf-8?B?a0o4S2l6SHoyLyt5VHMrK28xUmQzUHlwZWwxb1d2VUVXM1ZiMkIyOGJsS3c2?=
+ =?utf-8?B?Q3RNZkcraDZhMHl4Yi9xdlN4Y2VwM0I5T3BpdlgxdVI3c1N3RDA0ekR3UEFK?=
+ =?utf-8?B?OVIxOUJQK0xuRTFMR1hwVWNGVkt5NkkrWHN0dnFMZC9oT1hmMzVuN255S1JO?=
+ =?utf-8?B?WVpUNVlXMkU3MmpQS0hRUVNzei9CU0lKcEZCWjNMdHpITElXbm02S1ZoN0RX?=
+ =?utf-8?Q?gjP5sEdWAHafO?=
+X-OriginatorOrg: sct-15-20-9412-6-msonline-outlook-24844.templateTenant
+X-MS-Exchange-CrossTenant-Network-Message-Id: 709a163f-7c7a-4d47-3f5e-08df57ca8f15
+X-MS-Exchange-CrossTenant-AuthSource: GVXPR03MB11525.eurprd03.prod.outlook.com
+X-MS-Exchange-CrossTenant-AuthAs: Internal
+X-MS-Exchange-CrossTenant-OriginalArrivalTime: 11 Dec 2026 21:06:01.0632
+ (UTC)
+X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
+X-MS-Exchange-CrossTenant-Id: 84df9e7f-e9f6-40af-b435-aaaaaaaaaaaa
+X-MS-Exchange-CrossTenant-RMS-PersistedConsumerOrg:
+	00000000-0000-0000-0000-000000000000
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: PAXPR03MB7871
 
-On Fri, 11 Dec 2026 18:39:50 +0100, Philipp Plocke wrote:
-> I have now run these variants.=C2=A0 Test basis is v7.4-rc6 (not
-> 6.12.121): a plain v7.4-rc6 build ("7.4.0-rc6-d4main") and v7.4-rc6
-> plus your patch ("7.4.0-rc6-d4patch").=C2=A0 All VMs stopped, my local
-> unbind workaround disabled, netconsole plus a 1 Hz ping monitor on
-> another host for every run.=C2=A0 All runs shut down cleanly -- the
-> netconsole log always ends with "systemd-shutdown[1]: Powering off.",
-> no panic, no hang.
->=20
->  =C2=A0 Run=C2=A0 Kernel=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=
-=C2=A0=C2=A0=C2=A0=C2=A0 Measure=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=
-=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=
-=A0=C2=A0=C2=A0 Result
->  =C2=A0 ---=C2=A0 -----------------=C2=A0 ---------------------------- --=
---------------
->  =C2=A0 B0=C2=A0=C2=A0 7.4.0-rc6-d4main=C2=A0=C2=A0 none (reference)=C2=
-=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=
- warm start ~30 s
->  =C2=A0 A1=C2=A0=C2=A0 7.4.0-rc6-d4main=C2=A0=C2=A0 unbind 0000:01:00.0=
-=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0 NO warm start
->  =C2=A0 A2=C2=A0=C2=A0 7.4.0-rc6-d4main=C2=A0=C2=A0 unbind 0000:06:00.3/4=
-=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0 warm start ~30 s
->  =C2=A0 B=C2=A0=C2=A0=C2=A0 7.4.0-rc6-d4main=C2=A0=C2=A0 wakeup disabled =
-on all three=C2=A0 warm start ~30 s
->  =C2=A0 C1=C2=A0=C2=A0 7.4.0-rc6-d4patch=C2=A0 none (your patch)=C2=A0=C2=
-=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0 warm start =
-~30 s
->  =C2=A0 C2=C2=A0=C2=A0 7.4.0-rc6-d4patch=C2=A0 none (your patch, 2nd run)=
-=C2=A0=C2=A0=C2=A0 warm start ~30 s
->  =C2=A0 D1=C2=A0=C2=A0 7.4.0-rc6-d4main=C2=A0=C2=A0 runtime PM off for 01=
-:00.0=C2=A0=C2=A0=C2=A0 warm start ~30 s
->  =C2=A0 D2=C2=A0=C2=A0 7.4.0-rc6-d4patch=C2=A0 runtime PM off for 01:00.0=
-=C2=A0=C2=A0=C2=A0 warm start ~30 s
->=20
-> The three controllers are 0000:01:00.0 (AMD 500 Series Chipset USB 3.1
-> xHCI) and 0000:06:00.3/0000:06:00.4 (AMD Renoir/Cezanne USB 3.1 xHCI).
->=20
-> So unbinding only the chipset controller 0000:01:00.0 is enough to
-> get a clean, persistent power-off, while unbinding the APU controllers
-> or disabling wakeup via sysfs changes nothing.=C2=A0 This points to the
-> chipset controller, and the regular power/wakeup flag does not
-> prevent the warm start.
+On Thu, 10 Dec 2026 17:07:22 -0000, Radhey Kalra wrote:
+ > Slex's battery testing will still be the real check for AC/battery
+ > behavior.
 
-Right, 01:00.0 must be the culprit. Still not sure why unbinding it
-makes a difference. I thought that this was having a side effect od
-disabling wakeup, but it seems to be something else.
+Sorry for the late answer: I was really busy with Uros, the operating
+system I am working on.
 
-> A udev rule on this machine sets power/control=3Dauto for all three xHCI
-> controllers.=C2=A0 Setting 0000:01:00.0 to power/control=3Don (runtime PM
-> off, controller active) for D1/D2 did not change the outcome.
->=20
->  > Also, if reverting 555040535119 or its backports helps, I suppose we
->  > could try clearing the OS_OWNED bit in xhci_shutdown() - see below. =20
->=20
-> Reverting the stable backport 1ea683080998 on top of 6.12.120 gave a
-> clean power-off in two independent runs.=C2=A0 With your patch on top of
-> v7.4-rc6 (C1/C2, and D2) the warm start still happens.=C2=A0 In all patch=
-ed
-> runs it printed USBLEGSUP only for the two APU controllers:
->=20
->  =C2=A0=C2=A0=C2=A0 xhci_hcd 0000:06:00.4: USBLEGSUP 01000401
->  =C2=A0=C2=A0=C2=A0 xhci_hcd 0000:06:00.4: USBLEGSUP 00000401
->  =C2=A0=C2=A0=C2=A0 xhci_hcd 0000:06:00.3: USBLEGSUP 01000401
->  =C2=A0=C2=A0=C2=A0 xhci_hcd 0000:06:00.3: USBLEGSUP 00000401
->=20
-> The chipset controller 0000:01:00.0 printed nothing, also in D2 where
-> it was kept active.=C2=A0 I cannot tell whether 0000:01:00.0 has no USB
-> legacy capability or whether xhci_shutdown() is not reached for it
+I tested both resume fixes on my Victus 15-fb0xxx (8A3D), on
+7.3.4-3-MANJARO: Sourav's, in hp_wmi_resume_handler(), and Radhey's
+hp_wmi_thermal_profile_restore(), each built over the same stack as
+before (v4 1/2, v4 2/2, the power-limit patch of 25/10 and the init
+reorder). TLP was off during the test and power-profiles-daemon does
+not run here. For each profile I set it, suspended to s2idle with
+systemctl suspend, read platform_profile and EC 0x95 after wake, then
+unloaded and reloaded the module and read both again. All of it on AC
+and then on battery.
 
-I suspect that netconsole stops working due to the NIC receiving its
-own shutdown call after 06:00.x but before 01:00.0. You could patch its
-driver to do nothing on shutdown, or use a serial cable instead.
+Both fixes, on AC and on battery, the same three rows:
 
-This xHCI chip must have legacy support capability, because otherwise
-it wouldn't be affected by 555040535119. My patch seems to be working
-as expected, so it likely works on 01:00.0 as well, but for whatever
-reason clearing that bit at that time seems insufficient.
+Before suspend After resume After reload
+performance (0x01) performance (0x01) performance (0x01)
+balanced (0x00) balanced (0x00) balanced (0x00)
+low-power (0x03) low-power (0x03) low-power (0x03)
 
-There is one quirk which puts the controller into D3hot on shutdown,
-supposedly to fix spurious wakeups on some Intel systems. Does it make
-a difference if you boot with xhci_hcd.quirks=3D0x40000 ?
+After the resume in performance on battery, 12 threads under load ran
+at about 2.8 GHz with each fix, and the kernel printed no "Failed to
+actualize power limits". Every reload logged "Registered as platform
+profile handler", and no "Failed to restore platform profile" was
+printed in the whole run.
 
-Regards,
-Michal
+As a control, the same stack without a resume fix, on AC and on
+battery: after the resume in performance, platform_profile still read
+performance and 0x95 read 0x00, and the reload left no platform_profile
+and 0x95 at 0x03, as on 9 Dec.
+
+For whichever of the two goes into v5:
+
+Tested-by: Alessandro Sangiuliano <alex22_7@hotmail.com>
+
+Thanks
+
+-- 
+Alessandro Sangiuliano (Slex)
+Uros, a microkernel OS: https://github.com/AlessandroSangiuliano/Uros
+
