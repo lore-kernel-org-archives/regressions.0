@@ -1,74 +1,63 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=185.244.194.184
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=185.11.138.130
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796982098;
-	b=nGLgDJEbRXZmbmXW5OfLnvs5IWCCFvQBBAO22zg6ytoOGZlF8/nVFoa/cEmEzvmWiqo1
-	 nt72Wr6huV3uwtQoW0iZGcSmMpfhIp5pebXSiyEu6VEx6r2p6FhnnaT+1FJ/wqHYJjaOt
-	 V+p2DCIDlh4b7g0eHZM+1JNUSObqEu++WoaQUkr5+ntshY3c0KLNzrM/ufs8S5bkUp3gL
-	 2d5wJt9f3iWNqZDF9te377XOgciJHQDMk4WWfjoCtAsKy6pBmfjqKWXeU87Gw/5AQHhWs
-	 UKmlkjfJjaTRWD7XlKa13BgZmSNoYiqVuWo/CAUl+jhJmobdAgC13EF9hP5pbXBqaRg==
+	t=1796990744;
+	b=a/OFyG2D/b3FWnu/sXjtgOuvvuLgl2sFqlXQwhukxXwHFVZT+NqlKz1+qXJmxF65Lrj6
+	 LMBxlL/bJKzNhL1kDzc5ZsNMqEflx4N0nO12yjjwQOd5pSnU2dK2RZvKI2549QEyQDzY6
+	 RnJx33DkUVEockvguvXw/LLLcXRbAqSjQzJn6QLRG73swFyTEIBQpvQ8gCo7i4uG6rPzO
+	 GCzb5jXwfcGtXEQWFAs6OqwfXWb8BVzr4lXMpgmaBtHYaqGIgU2DmPED3cTi1OX6e90if
+	 BS6f8MeGXFvJvdXFQAZS5XNfkHS7HHeKqIWXt638HuAUWq423KH6PJWjQNOO+g45rvQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796982098;
-	h=DMARC-Filter:Received:DKIM-Signature:Received:X-Virus-Scanned:
-	 X-Spam-Flag:X-Spam-Score:X-Spam-Level:X-Spam-Status:Received:Received:
-	 Received-SPF:Message-ID:Date:MIME-Version:User-Agent:Subject:From:To:
-	 References:Content-Language:In-Reply-To:Content-Type:
-	 Content-Transfer-Encoding:X-PPP-Message-ID:X-NC-CID;
-	bh=1SzmBoY/pYvfKrdhQo3sQDlRcqe8uOddgC/S5pc7O88=;
-	b=RsuGXxHWWpAbKQHbjenuAc8roqTU+pCj6ibuQfOD+CZbI4tXNMwkkc+ELPX/oUHd4vlj
-	 rUGyriluuE+niZikjv6nKta9tMLMbJqFlU/bY/ZWn/AQ3pOiBNdlKZL5I3AFt/hpJWeG+
-	 smsfQMQUhnTqcdw9UKKrU0ie2pE3DRQxEpn01kOzuYrtHlv9VOntIy7OrIAwUPbEEmZ0a
-	 W/HLRLQKxR2/4dy7g09HGiXN787LIq8FMJ1TgfujFWH+u80ZaQsnZVY9EhjxyQnHuXdvz
-	 WCQa1jrDv8jgYCuKy8KAjWcBD05UnabDoFBcH1uUIkqEjc7a6QRr9AE1jYbCQ7Ko8Zg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796990744;
+	h=DMARC-Filter:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:
+	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding:
+	 Content-Type;
+	bh=QRCf78ZqHrRx+RmW8fP6Ur8dHJF7mgpQnGcBunM3ZoA=;
+	b=DDJX/XZnEALACKYmNh/bIVALCAkBB2CtsXTnGWQleTrURqiDoESGrLEqba9tXCAy1M3m
+	 Hz7Hp1waAnbPTMIdgTYIe+sf9kse/e8G8c4WDONt6PnTR4xlc+riyq40UVO/BPcYWG4EN
+	 wlUziJAVE1tyXdGcfe47oYTUB7XKLFoZZUqG+O93cXKLosg18mbW6rcVyNABWHO2zghLt
+	 UawFNa5ByPmsi1WDVnVUbbhvX6Bc+jXRTsBMZe69qUj/OK6PgbqwbLppCeA3pOMFmiO+2
+	 gI0vIDKCXA6lhEtfOJXy+k2HOu7ME9LL4p6VovtSzty65WmlJRp+r241Bq8qfeeUvnQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=leemhuis.info;
-	spf=pass smtp.mailfrom=leemhuis.info;
-	dkim=pass header.d=leemhuis.info header.i=@leemhuis.info header.a=rsa-sha256 header.s=key2 header.b=I3kJxTzR;
-	arc=none smtp.remote-ip=185.244.194.184
-Received: from relay.yourmailgateway.de (relay.yourmailgateway.de [185.244.194.184])
+	dmarc=pass header.from=sntech.de;
+	spf=pass smtp.mailfrom=sntech.de;
+	dkim=pass header.d=sntech.de header.i=@sntech.de header.a=rsa-sha256 header.s=gloria202408 header.b=MdrtHhLU;
+	arc=none smtp.remote-ip=185.11.138.130
+Received: from gloria.sntech.de (gloria.sntech.de [185.11.138.130])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange ECDHE (prime256v1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AE323606A31A
-	for <regressions@lists.linux.dev>; Fri, 11 Dec 2026 09:41:37 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org AE323606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=leemhuis.info
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=leemhuis.info
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D42FF606A31D;
+	Fri, 11 Dec 2026 12:05:42 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D42FF606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=sntech.de
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=sntech.de
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=leemhuis.info header.i=@leemhuis.info header.a=rsa-sha256 header.s=key2 header.b=I3kJxTzR
-Received: from relay01-mors.netcup.net (localhost [127.0.0.1])
-	by relay01-mors.netcup.net (Postfix) with ESMTPS id 4jm4LZ0kH2z9P8t
-	for <regressions@lists.linux.dev>; Fri, 11 Dec 2026 10:40:22 +0100 (CET)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=leemhuis.info;
-	s=key2; t=1796982022;
-	bh=1SzmBoY/pYvfKrdhQo3sQDlRcqe8uOddgC/S5pc7O88=;
-	h=Date:Subject:From:To:References:In-Reply-To:From;
-	b=I3kJxTzRXrJ/lCA36SyksheL0ddFDt/mGFxkK7VXd+JV/QG803Vpy/y69VT1gU7Fp
-	 sJbOgy+OgLMxPDAuDHZNxzh6MWo+bJoPtsH2lryWTm3eIA8iF6cmtnXu0Wo0jifXMD
-	 hwSQn6qXefrU7YNx/wqnJw42HsUoUpxLZYQoQXFAkrVbN94grdhd5D7ccBofyPG9DC
-	 lvHuwSEf9gj6oe6CTPE2tay2Dhpw8D6+eaokDGtX/FYdQGBbzGK6J4l10TIT8sXDlw
-	 SHUfgcTVHv9v7UPWHlwOXYzJ1sG7zl91PLlEhnLnmwWx10n8WGCEXtcRYJqH5hwssz
-	 c0QbwAMWhPB4Q==
-Received: from policy01-mors.netcup.net (unknown [46.38.225.35])
-	by relay01-mors.netcup.net (Postfix) with ESMTPS id 4jm4Kw3Jxrz7y25
-	for <regressions@lists.linux.dev>; Fri, 11 Dec 2026 10:39:48 +0100 (CET)
-X-Virus-Scanned: Debian amavisd-new at policy01-mors.netcup.net
-X-Spam-Flag: NO
-X-Spam-Score: -2.901
-X-Spam-Level: 
-Received: from mxe9fb.netcup.net (unknown [10.243.12.53])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange ECDHE (P-256) server-signature RSA-PSS (2048 bits) server-digest SHA256)
-	(No client certificate requested)
-	by policy01-mors.netcup.net (Postfix) with ESMTPS id 4jm4Kv1G51z8vKb
-	for <regressions@lists.linux.dev>; Fri, 11 Dec 2026 10:39:46 +0100 (CET)
-Received: from [IPV6:2a02:8108:8984:1d00:a0cf:1912:4be:477f] (unknown [IPv6:2a02:8108:8984:1d00:a0cf:1912:4be:477f])
-	by mxe9fb.netcup.net (Postfix) with ESMTPSA id 929285F790
-	for <regressions@lists.linux.dev>; Fri, 11 Dec 2026 10:38:56 +0100 (CET)
-Authentication-Results: mxe9fb;
-        spf=pass (sender IP is 2a02:8108:8984:1d00:a0cf:1912:4be:477f) smtp.mailfrom=regressions@leemhuis.info smtp.helo=[IPV6:2a02:8108:8984:1d00:a0cf:1912:4be:477f]
-Received-SPF: pass (mxe9fb: connection is authenticated)
-Message-ID: <10409d79-5f8d-483e-8bae-fbad23baccee@leemhuis.info>
-Date: Fri, 11 Dec 2026 10:38:53 +0100
+	dkim=pass (2048-bit key, unprotected) header.d=sntech.de header.i=@sntech.de header.a=rsa-sha256 header.s=gloria202408 header.b=MdrtHhLU
+DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed; d=sntech.de;
+	s=gloria202408; h=Content-Type:Content-Transfer-Encoding:MIME-Version:
+	References:In-Reply-To:Message-ID:Date:Subject:Cc:To:From:Reply-To;
+	bh=QRCf78ZqHrRx+RmW8fP6Ur8dHJF7mgpQnGcBunM3ZoA=; b=MdrtHhLUbMvEQSsZj12C0Gum+F
+	IPD24ueZ2BdHRe1nt7wWGKixXH23wNXPwJM3Ul3dg3ASnoEgxJU/bj8Am/ONOTIld4M0D/2gn+TfG
+	+8UhOaFifpl+k8SawdmUT7E/VtSzPTdhnQy7A+CT2uG9fCafrcksJFRsOvB0tg/IhaCo0h0yP5dID
+	0dZs9zUG08Qtt59ly+gcWU+DGH5g1KCHb6gI7BYBv/EDleObD27gDRh4/mJgWJvMc0VJKyC9I9fdc
+	3JPkPR2goOHfVd5MxypHMYyAHx+4D1nHC2tQ9d1/fiB91Lj5SOvZh4hzuWdlPHvP0ECwi3NPvrgx7
+	fMG1gC7g==;
+From: Heiko =?UTF-8?B?U3TDvGJuZXI=?= <heiko@sntech.de>
+To: Eric Anderson <ejona86@gmail.com>, Lee Jones <lee@kernel.org>,
+ "Sally A.haj" <sallysocial-int@yahoo.com>,
+ Tobias Schramm <t.schramm@manjaro.org>
+Cc: Sasha Levin <sashal@kernel.org>, linux-rockchip@lists.infradead.org,
+ stable@vger.kernel.org, regressions@lists.linux.dev,
+ linux-kernel@vger.kernel.org
+Subject:
+ Re: [REGRESSION] mfd: rk8xx: Pinebook Pro (RK3399/RK808) fails to power off
+ completely since v7.3.6
+Date: Fri, 11 Dec 2026 13:05:34 +0100
+Message-ID: <8HbMsgVVQ-up0D36Q2AbZA@sntech.de>
+In-Reply-To: <065715c1d0a40709680e50b84bb62803a34da4fb.camel@yahoo.com>
+References:
+ <065715c1d0a40709680e50b84bb62803a34da4fb.camel.ref@yahoo.com>
+ <065715c1d0a40709680e50b84bb62803a34da4fb.camel@yahoo.com>
 X-Mailing-List: regressions@lists.linux.dev
 List-Id: <regressions.lists.linux.dev>
 List-Post: <mailto:regressions@lists.linux.dev>
@@ -78,30 +67,90 @@ List-Unsubscribe: <mailto:regressions+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:regressions+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: Thread for updating minor properties of tracked regressions
- [consider ignoring it!]
-From: Thorsten Leemhuis <regressions@leemhuis.info>
-To: Linux kernel regressions list <regressions@lists.linux.dev>
-References: <fb0c84ab-5407-4a17-bbe7-832d8c4a51da@leemhuis.info>
-Content-Language: de-DE, en-US
-In-Reply-To: <fb0c84ab-5407-4a17-bbe7-832d8c4a51da@leemhuis.info>
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 7bit
-X-PPP-Message-ID: <179698193675.2217425.8355136180543146002@mxe9fb.netcup.net>
-X-NC-CID: TSynTGyIimxIqNe3NmAhRzkyvUYkMTHo3mQYeAheZy4uNyV8flg=
+Content-Transfer-Encoding: quoted-printable
+Content-Type: text/plain; charset="utf-8"
+
+Hi,
+
+Am Freitag, 11. Dezember 2026, 07:21:28 Mitteleurop=C3=A4ische Normalzeit s=
+chrieb Sally A.haj:
+> After upgrading from Linux 7.3.5 to 7.3.6 on a Pine64 Pinebook Pro
+> (RK3399 + RK808 PMIC), `poweroff` no longer powers the hardware off
+> completely.
+
+This is more of a gathering of infos, where I stepped through the code to
+see what happens where:
+
+=2D The pinebook pro was added back in 2020 [0] with the
+  system-power-controller property already in place
+=2D I assume power-off worked at that point
+
+=2D Back then the mfd/rk808.c was still using the pm_power_off function
+  pointer, it was "only" converted to the sys_off_handler in 2023 [1]
+=2D the pm_power_off callback converts to sys_off_handler in the
+  SYS_OFF_MODE_POWER_OFF + SYS_OFF_PRIO_DEFAULT stages [2]
+
+So the only difference is the SYS_OFF_PRIO-level right now, between
+working in the beginning and not-working now it seems.
+
+Sadly I don't have a Pinebook Pro myself to see what's up, so kernel
+logs would definitly be appreciated.
+
+Ideally also the ones from shutdown itself, but I don't know if you
+have a serial console on your device.
 
 
+Heiko
 
-On 3/9/24 11:18, Thorsten Leemhuis wrote:
-> Hi! This is the start of a thread I'll use for updating minor properties
-> of regressions tracked by regzbot. Consider telling your mailer to
-> ignore this thread, the replies are unlikely to be of relevance for you,
-> but done here to ensure a public paper trail.
 
-#regzbot report:
-https://lore.kernel.org/lkml/20261209014028.233661-1-chengminglin@mxic.com.tw/
-#regzbot title: writes to a MX25U51245G are lost without any error
-#regzbot fix: mtd: spi-nor: Ignore octal PP bits on < JESD216C
+[0] https://git.kernel.org/pub/scm/linux/kernel/git/torvalds/linux.git/comm=
+it/?id=3D5a65505a6988443b211d3bf3f5bb5b79907c33b9
+[1] https://git.kernel.org/pub/scm/linux/kernel/git/torvalds/linux.git/comm=
+it/?id=3D4fec8a5a85c495851007084e632b7f3f87cb7bdb
+[2] https://git.kernel.org/pub/scm/linux/kernel/git/torvalds/linux.git/tree=
+/kernel/reboot.c?id=3D4fec8a5a85c495851007084e632b7f3f87cb7bdb#n650
+
+> Symptoms:
+> - Userspace shutdown (systemd) completes cleanly in ~4 seconds and the
+>   display turns off.
+> - However, the board remains partially powered: faint electrical/coil
+>   noise is audible from the underside of the laptop, and leaving the
+>   laptop powered off for 2-3 days drains the battery to 0% (observed
+>   twice: 33% -> 0% over 72h, and 22% -> 0% over 64h).
+> - Booting back into 7.3.5 and running `poweroff` powers the laptop off
+>   completely (completely silent).
+>=20
+> Hardware & environment:
+> - Device: Pine64 Pinebook Pro (rk3399-pinebook-pro.dtb)
+> - PMIC: Rockchip RK808 on i2c0 (i2c@ff3c0000/pmic@1b, system-power-
+> controller)
+> - Storage: NVMe SSD (BIWIN CE430T5D100-512G on RK3399 PCIe)
+> - Boot: UEFI + GRUB (Debian forky/sid arm64)
+> - Last known good: 7.3.5 (Debian linux-image-7.3.5+deb14-arm64 7.3.5-1)
+> - First known bad: 7.3.6 (Debian linux-image-7.3.6+deb14-arm64 7.3.6-1)
+>=20
+> Suspected commit:
+> Between 7.3.5 and 7.3.6, the only rk8xx / rk3399 poweroff change is:
+>   128115b520c6 ("mfd: rk8xx: Register poweroff handler in atomic
+> phase")
+>   (backported to 7.3.6 as 725b4ba6e592)
+>=20
+> In 7.3.5, rk808_power_off() was registered in
+> SYS_OFF_MODE_POWER_OFF_PREPARE (before syscore_shutdown() and
+> local_irq_disable()), and cut power cleanly on this RK3399/RK808 board.
+> In 7.3.6, registering it in SYS_OFF_MODE_POWER_OFF (atomic phase, using
+> i2c-rk3x polling after syscore_shutdown() / local_irq_disable()) fails
+> to power off the RK808 rails on Pinebook Pro.
+>=20
+> #regzbot introduced: 128115b520c6b61afbffd01809cfc3e8cbb78516
+>=20
+> Happy to test patches or collect additional debug output (e.g. console
+> logs with `quiet` removed) if helpful.
+>=20
+> Thanks,
+> Sally
+>=20
+
+
 
 
