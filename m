@@ -1,111 +1,103 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=52.103.33.7
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.222.178
 ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1797023166;
-	b=x8kHdhOh0gGuNzZTNY8/8xKN3ZmlQD/3zCXImLJXKVpKAc6jEAD80Swp0cOAH1eMY2bH
-	 FOEc/WDMH12h0fV9k1irOBlNRDxNDG6yFUMuUm5dMlcvoq627SGoDXm5AvjmsjQ0yw7Ld
-	 1LZpqgkTVD3Vk+7AXjJk8Hv1UP7X+4gMV3+Prj/2g/x6s1s8/Ei7LGYbaKeaYAPP0F7su
-	 lJtklK6MoxjHQEhhE+nF31P9QK0JkHwgzgJ05TzWgkv/kpGdNvzBB3b9GZ+W0sONubKYP
-	 Tw+d5OZ+g12D1HGS/EBYa28ojDEfFfaSwSHmo5mMzyWiPxqpVgTOYjL0nEO/cih2jXw==
+	t=1797023594;
+	b=FmO5sxM7mIeyPWhKNWNXQeT1t5AAxI7/l/VKBf1tw3nADIeWGeNKII4U6RKDZAH3BqDN
+	 hM9WvGbSuVkUmVVfKrWMhHj/fTjLPygVN2yz4lHFKL7UZWx/VuO/CG6/74mEhkUK+Dpa0
+	 P54BA3usANcRBFZ8W48R+fFHNVuqS3ydbv9qa80siaDjoy5300EuQ6csbf9I4Y5uvjrZf
+	 M3dn1ahB7Dr1LMCUQ3v7GSZ1QwlRlC5aWW9v3DFTiWcB0e2MWWb1SeKyiIpqRTGoPSAM2
+	 UwuTAkS74ZPxT31/oaJ9BRX3ghFGOwSLjjB7D8OP5g96kUa38lzGrs0k4thLeqfo1dw==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797023166;
-	h=DMARC-Filter:DKIM-Signature:Received:Received:Message-ID:Date:
-	 User-Agent:To:Cc:References:Subject:Content-Language:From:In-Reply-To:
-	 Content-Type:Content-Transfer-Encoding:X-ClientProxiedBy:
-	 X-Microsoft-Original-Message-ID:MIME-Version:
-	 X-MS-Exchange-MessageSentRepresentingType:X-MS-TrafficTypeDiagnostic:
-	 X-MS-PublicTrafficType:client-request-id:request-id:
-	 X-MS-Office365-Filtering-Correlation-Id:X-Microsoft-Antispam:
-	 X-Microsoft-Antispam-Message-Info:
-	 X-MS-Exchange-AntiSpam-MessageData-ChunkCount:
-	 X-MS-Exchange-AntiSpam-MessageData-0:X-OriginatorOrg:
-	 X-MS-Exchange-CrossTenant-Network-Message-Id:
-	 X-MS-Exchange-CrossTenant-AuthSource:X-MS-Exchange-CrossTenant-AuthAs:
-	 X-MS-Exchange-CrossTenant-OriginalArrivalTime:
-	 X-MS-Exchange-CrossTenant-FromEntityHeader:
-	 X-MS-Exchange-CrossTenant-Id:
-	 X-MS-Exchange-CrossTenant-RMS-PersistedConsumerOrg:
-	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
-	bh=1GzIuYE++9jFtagkK8zFgEkCmMo3wZ1jJIx0yCebDCU=;
-	b=oShcEmErFFASsp8HBkzqm7+7DGTllZwlvTpeURALcv1nzYlCAWTmsoCO/wGjFbUlz/4d
-	 OaeupAbg9/9y1qnIh2rTrGq9yAQtCeIholt8RkhXC6DnBUlBuabGushZ4v/XxarZtISq7
-	 NlbMeFJGMl4WZs5qDRuGHSM6ZKTLtM7gWNLmxlBFa08hgaSbB2b4SApNb9xX9fLNxSXBt
-	 U+C9Eu6Z7NPmdYGG8zs6b2m0CEAhBbJw9n+1b1hkVSu4MERtA+7Uzm31kXfma2MfsO0/r
-	 WTZRcgS1nunjJa7wSkic8nk0IC6DoZl4rV38Uy5SXoPCrLvtWHsS6EDUJ96aeoqRSQg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797023594;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 Received:From:MIME-Version:Date:X-Gm-Features:Message-ID:Subject:To:
+	 Cc:Content-Type;
+	bh=FSmPalPjt09qwJvb1jDkalRS7gdGt16ZQjk5mf3cUB0=;
+	b=351YxUWARP8G6s9crgFISaGrNJDvKkI8ZnYSUsOjn6VH1XnuNS4caEcKuPWO28Es3+Os
+	 LpqbR0qnHBZl5GU/UVCsU1/kCHgeFO6gpz955HyIMg42H/X3ZCwioakmHi22Lv5C6Aqcf
+	 3F2pJ7eii56GP2DBia/mAnMY4XePlwrX3Gz23AIRFms4XKZs42Uu0rSJVM/v1yamXlztK
+	 tk1gO3veJ+zwA0f0fmrXfm06P/H6RiWzH8lH5npleO+RFsPX2rtjq5znIfbg9RfEi24u7
+	 tB/TJvhd1xddhE3j+d7ny7N3Ipzf7ihG/dUKsyXoGhZROVtFE9OsDJYa2PiCdeI11uA==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=hotmail.com;
-	spf=pass smtp.mailfrom=hotmail.com;
-	dkim=pass header.d=hotmail.com header.i=@hotmail.com header.a=rsa-sha256 header.s=selector1 header.b=Kay1xxPS;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=52.103.33.7
-Received: from AM0PR83CU005.outbound.protection.outlook.com (mail-westeuropeazolkn19010007.outbound.protection.outlook.com [52.103.33.7])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=eH5tzZFF;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.222.178
+Received: from mail-qk1-f178.google.com (mail-qk1-f178.google.com [209.85.222.178])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 17E3F606A31D
-	for <regressions@lists.linux.dev>; Fri, 11 Dec 2026 21:06:05 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 17E3F606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=hotmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=hotmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DD786606A31A
+	for <regressions@lists.linux.dev>; Fri, 11 Dec 2026 21:13:13 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org DD786606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=hotmail.com header.i=@hotmail.com header.a=rsa-sha256 header.s=selector1 header.b=Kay1xxPS
-ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=kfqIzQ1T8dBbwe/pKM6guW5xFBQ3s2VgpNcmho9/AXwXMcyk9FK3jiP+xN9CwLQbjwnqiahKahjEsVJxrAUfqND0LLax4plGWmlqgBrn/75V+yPcGrjPX6dK20DJOd1yVRyeePdeHps5ZguhyVjsSbjspV3qPqW+gOTN6AX0Rbb7vvF2m48b9yuHFcYjWOyNwoT0/eo578crP05Q+iBdeQcerv5HHL11kUzhixgUchkOhw0iUEg+ymwrrbfOTO9k2LH31xuq7MoMP4pIaZG/EnqdUUPLloab2tXBaTnv2EzlN0KC88y3eGW+0CVxSAr/2QJZjhHJcKbGT1IyFeIVkw==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
- s=arcselector10001;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=1GzIuYE++9jFtagkK8zFgEkCmMo3wZ1jJIx0yCebDCU=;
- b=i4JqXtF2j3uD55PYkRUXoj49HcgTShbj4e3gp1I8ju4h0KQsTGaHANXUbq7fRP3dwcl3z15bCI1DLwU1NCDttSZD2OvN9xPorFPKzmAyF2UT4FG3b3kekw8fGtbJ4VUX/FyoHAdSW0jjdWe8unJaKuUWPB/ztzpyU60XeW1tgtUUSyVzE5Ljb5qQmjbdhDH0mjcNPzmOyUKpi/IRVYVPeorWCixjuk13He63puQhkxgRu+v3H86J0YH3Ml9hSLYxStcPc6tZZG1CV6+CA13OJkj66mmb5GTdGsCAUGFqNaCtr2sh5WyJdv8tVF+iwp5QOGb2LALlYziIceeJowuR3A==
-ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=none; dmarc=none;
- dkim=none; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=hotmail.com;
- s=selector1;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
- bh=1GzIuYE++9jFtagkK8zFgEkCmMo3wZ1jJIx0yCebDCU=;
- b=Kay1xxPSDGwOYCz0/aw2LEKx4Cu+LY88nnx1aIKAmnWZilI/EzwTAbKgTrB3g/6ZdQuzYatiejAKxEqsv3DUPyB+gImYkmbSIHH1diBjCZoKbLz9m1HbzDrSdv2ZXqm3zcS1EeONLXIqnX+VuPBss+v/GAV0O52vXBrbNfGSfXXTqcrxxjvEu1h9Yw7tOg+KMtEU1oCNn+4CZxcEWkFV/lGtLD3aUFEKdzhcWCPvydwYK6Qc5DMORLCGaJ6Fng8mQdZ0GSqJoZnoRjVJCfJbc4Wfw8KztcUrEV/YLAx09UjmJIbsqhNJaFaCJPCORw6tBF970M+ltppZ8EO1hzy/kw==
-Received: from GVXPR03MB11525.eurprd03.prod.outlook.com
- (2603:10a6:150:2c7::12) by PAXPR03MB7871.eurprd03.prod.outlook.com with HTTP
- via P2P; Fri, 11 Dec 2026 21:06:01 +0000
-Received: from GVXPR03MB11525.eurprd03.prod.outlook.com
- ([fe80::2e6b:dfa3:8fe3:571a]) by GVXPR03MB11525.eurprd03.prod.outlook.com
- ([fe80::2e6b:dfa3:8fe3:571a%4]) with mapi id 15.21.0688.013; Fri, 11 Dec 2026
- 21:06:01 +0000
-Message-ID:
- <GVXPR03MB115251E4CB8E1B1F8C8107523B7532@GVXPR03MB11525.eurprd03.prod.outlook.com>
-Date: Fri, 11 Dec 2026 22:05:56 +0100
-User-Agent: Mozilla Thunderbird
-To: Sourav Nayak <nonameblank007@gmail.com>,
- Radhey Kalra <radheykalra901@gmail.com>,
- Thorsten Leemhuis <regressions@leemhuis.info>,
- =?UTF-8?Q?Ilpo_J=C3=A4rvinen?= <ilpo.jarvinen@linux.intel.com>,
- Hans de Goede <hansg@kernel.org>
-Cc: platform-driver-x86@vger.kernel.org, regressions@lists.linux.dev
-References: <GVXPR03MB115256CD467A5B914F417057EB74F2@GVXPR03MB11525.eurprd03.prod.outlook.com>
- <15abbd5c-beaa-4b24-9e97-975f3bd5e1b7@leemhuis.info>
- <7b3c1ec7-eff3-4d41-b6ef-aee10d326031@gmail.com>
- <cb7e4987-05c6-448f-98e0-f27e4d0385c1@leemhuis.info>
- <6a3ffdf7-a3af-4662-8709-a8c4d6691844@gmail.com>
- <CAJ5VyXL_ymiDXsBs5kkGQw1A18eV2R+ovv=ecWeC7HUym9N_ig@mail.gmail.com>
- <GVXPR03MB11525F8A852CF9A81AB02256FB7562@GVXPR03MB11525.eurprd03.prod.outlook.com>
- <1fdde115-4f70-434e-a58c-3e2bf89c1d6b@gmail.com>
- <GVXPR03MB11525569FC01F3EC3F6C4C885B7562@GVXPR03MB11525.eurprd03.prod.outlook.com>
- <0f7db3db-e52c-456e-a7dc-e4081a590284@gmail.com>
- <GVXPR03MB11525E27F42103778B0DA822CB7562@GVXPR03MB11525.eurprd03.prod.outlook.com>
- <30d31ffd-02d2-42bf-9551-493f03f26cbd@gmail.com>
- <179684187819.274562.15066015654900694447@gmail.com>
- <309a524b-687d-4d96-aa5f-fab521fcd10a@gmail.com>
- <179692244288.181370.13255376090306206345@gmail.com>
- <179692244288.181370.13255376090306206345@gmail.com>
-Subject: Re: [REGRESSION] platform/x86: hp-wmi: Victus 15-fb0xxx (8A3D) stuck
- at 400 MHz on battery since 7.3
-Content-Language: en-US
-From: Slex <alex22_7@hotmail.com>
-In-Reply-To: <179692244288.181370.13255376090306206345@gmail.com>
-Content-Type: text/plain; charset=UTF-8; format=flowed
-Content-Transfer-Encoding: 7bit
-X-ClientProxiedBy: MI3PEPF00007548.ITAP293.PROD.OUTLOOK.COM
- (2603:10a6:298:1::4d4) To GVXPR03MB11525.eurprd03.prod.outlook.com
- (2603:10a6:150:2c7::12)
-X-Microsoft-Original-Message-ID:
- <2ad3b482-f944-4b12-8396-80815bbe9cf2@hotmail.com>
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=eH5tzZFF
+Received: by mail-qk1-f178.google.com with SMTP id af79cd13be357-9495d543b91so92160185a.0
+        for <regressions@lists.linux.dev>; Fri, 11 Dec 2026 13:13:13 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1797023593; cv=none;
+        d=google.com; s=arc-20260327;
+        b=OVrvh4lkbqljmF9U4jdUg/24+1BfEOE1SyU2Af2zeZSvJf/C1NvTIDlOBfpQXrdOKg
+         H5zGyZWWT18l8KMomamEPSjwqXCWnu2WwqM1SO/jKNk7lUKPLNHpVc1sWr1ktY8lFZTJ
+         bbZcxXNX7DUeo386Ips5ZxdTN7hXFAmlTiHm7uay+mX+4zmSdIPG21ipEpdfBSr/SmvC
+         5gmaPPlsshjYkVkJWqf9oveJPe2x/Ivb6SZPWnYl+3QyNm3gP5se+MJ5lMrPd3+E3FR4
+         duyZswNzFPE4s+spX6FfiD6Fto/rarHCHhCPZYXWVECpFjvy1FcZvVTbonYpGfCPvBzZ
+         cVcw==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
+        h=cc:to:subject:message-id:date:mime-version:from:dkim-signature;
+        bh=FSmPalPjt09qwJvb1jDkalRS7gdGt16ZQjk5mf3cUB0=;
+        fh=9VQuHXocUA5H4cuB45JhvfQpRYbqm5vr/TeUyaCoVPk=;
+        b=PyJF5wUi/d6W3igh5hxKSKjvPd0WegJp2AGNNXA06TVOfrtIJnpDsIiY286YGqx3hE
+         MN0hwnksKt3hm46e60vxmzyM6xID/blak+1+KVVwOvo43MuZLvnEyy1mAnLljcG2v9WB
+         s5l9RSiFxuol2otJl4Bq4ij+Uf7LTYJVuY9Av7pwsX/+nS9oyZmD//wF78DnVCbiogYJ
+         LQ7AgkSIpRdO4Eke8yVNhFcfcwYZ7IjJqToLRYV03bWb3JCLFa3wOcJjmvZ1qnipmdL8
+         mOC1Pz0GC/kLgpdDbwZEz3Q5DhMDVNhrroyFuknDBh0F4w4/qNhGJtRyhYjw64gBPMuW
+         3GXw==;
+        darn=lists.linux.dev
+ARC-Authentication-Results: i=1; mx.google.com; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1797023593; x=1797628393; darn=lists.linux.dev;
+        h=content-type:cc:to:subject:message-id:date:mime-version:from:from
+         :to:cc:subject:date:message-id:reply-to:content-type;
+        bh=FSmPalPjt09qwJvb1jDkalRS7gdGt16ZQjk5mf3cUB0=;
+        b=eH5tzZFF20gU6rZ2VXvbeIAiWhFyqQh7H97V72mCOBciuqnUssfILbGyJNvTMLr24t
+         g+Of/u6otJg/TpjAFStGF9a1XjzlrWwNCexs9EAIxR/wCPMOUZMK3l46UEHL+kWNOATJ
+         8XRsA84j95dSGLnXgM0eh4hnRDDV/+2HmgBNx3DeVfMEPtzW9DqREQ+h/S13esLyfMfK
+         5U4QJI6TvSEWx4fDqV/MwXuSLQf7vIMji8MJ28R4trvSUKCMVWDyJWOQlNNfNMpOu3jg
+         384KPdUDj4zPJrR+Nejo96I2jcZxuVWSymewvn3rv1gkpjqdKsISPDgK4lAUoECePgRO
+         BgDg==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797023593; x=1797628393;
+        h=content-type:cc:to:subject:message-id:date:mime-version:from
+         :x-gm-gg:x-gm-message-state:from:to:cc:subject:date:message-id
+         :reply-to:content-type;
+        bh=FSmPalPjt09qwJvb1jDkalRS7gdGt16ZQjk5mf3cUB0=;
+        b=L/IXAKZkuQY14lAJ24+Ddz5tWpIvWH9m+zuzJmxgK8dsWulFzMJO20b+0I5RLsGzzP
+         k8UOZ6EVm7dmwru4Y8eQLkX3rPPaciEjGnoHJ2aVHFHtRrHSMkbS2HDkYQCHJcAS784l
+         wQTXxP+LE22JIlH0yyNdsGSF7aJ1uiHiO9byij4Ht4i5K2LLdKE0jwlIZC4g4UwlCAqa
+         4ebb5TKrMvsZbK2ShrG+MQN2zBxkiyARTN3l4r01CR81oUxqVk1Hz24PU8USX0FyGVf2
+         rPEkZEoBgEnsRAmfUEq6w5FzQqvipsR8z9wTpCEQoicXAkQnkmxgKNrpvoYxJLSDXmJU
+         xnIg==
+X-Forwarded-Encrypted: i=1; AL+hErEgY4tszKTACGtFT5OhXLCRW9JYqvQ7NDMAJwBdKO4VtOSx53XvHwoDmpeet/6E5e+bOto+s8YQxUXxjQ==@lists.linux.dev
+X-Gm-Message-State: APuU4Z8gmEoqFSnoi+9WYKoSc9w4n+D1OuTNMw70OamL1y1ThUYWiDtD
+	R4uiOvYNbOjvz+sCIxc9Ub+2xKY7wH7sjryUi3YDL9x+QuJ4kys7dwX8Ppjz8037PHwo0DkEu44
+	mvIq54tIxEZPW/0uKEYYtdYvZVZI5P/k=
+X-Gm-Gg: AZFdTZefYZG4GHABwEZ+YzEKDAnhlO12fwjddWlagKOp7aKPJHbwXzrSR88GYZQNMdL
+	sZlRcfGUp10Spm6rNf5hArCQpfuh9MB+m5ArYjVr8rgIFttGXjgB9WMfaXc8DhYYFh0vAbAsAux
+	jj2Yb7Dt4OuMrW2SDOBF6JFZQKhpYcz43kAcNhVs4aH2D+7W9nYcOeNyNL20DeEHK+wqxWjeji5
+	X08M3xLSHUeiQziZBf4RJTXHrSXypYNLvtAaj4HiHJ0jSCXpje5YT1NmS5v1Sd/8DMllGERhAqt
+	56yNh3KrLiGbqgsa+A/QbLAOhN1QTx5WjEO9EuFJuIPh03kpuKjU5OJ1MOnmYP0z8/pmyey0GW8
+	uvV3plmvRUlhda8zPX1Cax8lZ95OkJA6A1P73O9j51V6QtyZpgWGaOLBi1kk4NdbsvkQGYkDQIk
+	+Df6We4btVDAzA/0NS6h6yLfM5DKhjR0rCq/a0PFZXgEXVeQ6tBw==
+X-Received: by 2002:a05:620a:4712:b0:93f:2cf4:e6dd with SMTP id
+ af79cd13be357-94ae6eea6dfmr624331785a.51.1797023592487; Fri, 11 Dec 2026
+ 13:13:12 -0800 (PST)
+Received: from 95886125678 named unknown by gmailapi.google.com with HTTPREST;
+ Fri, 11 Dec 2026 13:13:10 -0800
+Received: from 95886125678 named unknown by gmailapi.google.com with HTTPREST;
+ Fri, 11 Dec 2026 15:13:02 -0600
+From: Will Hampson <hampsonw@gmail.com>
 X-Mailing-List: regressions@lists.linux.dev
 List-Id: <regressions.lists.linux.dev>
 List-Post: <mailto:regressions@lists.linux.dev>
@@ -115,129 +107,131 @@ List-Unsubscribe: <mailto:regressions+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:regressions+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-X-MS-Exchange-MessageSentRepresentingType: 1
-X-MS-TrafficTypeDiagnostic: GVXPR03MB11525:EE_|PAXPR03MB7871:EE_
-X-MS-PublicTrafficType: Email
-client-request-id: 25955c4c-bbb3-4bc2-87b5-5cf4a2567789
-request-id: 709a163f-7c7a-4d47-3f5e-08df57ca8f15
-X-MS-Office365-Filtering-Correlation-Id: 709a163f-7c7a-4d47-3f5e-08df57ca8f15
-X-Microsoft-Antispam:
-	BCL:0;ARA:14566002|19110799012|25010399006|51005399006|8060799015|24021099003|55001999006|15080799012|6090799003|5072599009|23021999003|25031999004|37011999003|1474299035|12121999013|40105399003|10035399007|440099028|3412199025|26104999009;
-X-Microsoft-Antispam-Message-Info:
-	=?utf-8?B?aVA1WngyWWtHQU94VHRlOGlVakFiQzc2WmhpbysyQksvempzL3E3aG8xYkN5?=
- =?utf-8?B?NWhweEdFOGc2M0E4YUJ2NGZpWmN1alBtM0pQOEhFcTYzK1NyY0hETm4rdzVW?=
- =?utf-8?B?aU4wN1F2L0N1RGxkeDlteEdkMVQxekRsN3ZoQnpzaHFoVGg4MWJTNTMrdUNX?=
- =?utf-8?B?d2cwTVlsejRXTGlUcjhlc3pqUVlhZTRXZjNLTTRXNXN3TWk1OHgzOWNYMkc2?=
- =?utf-8?B?ZW1zU205Z0dsbUJQaVRMaGs4TytwUUVEME9kdmJEVGZXRWVZODNQZllCN0N4?=
- =?utf-8?B?NENqSDV4RENjTzNrNUV3QTYyZ2grYWFMRDZvQ1ArL1ZTNW1LK3BpRzhGaUUw?=
- =?utf-8?B?SmtIeUtsMHNDQ29kdnIyRThDV2xSTWZvcENySUJORHZqQnd6UDVlY1lmdnpv?=
- =?utf-8?B?MHoxampIN1NNQk93NURwcmhkWHc2cGkyQ0dTMnRmZHljZlk0cUZWcmFXa1RG?=
- =?utf-8?B?NkVKem1ObXljOXY5QWwweHdBbEdGWTYwaWNnYjg4UjU1aUlmV1plc2J4aDVM?=
- =?utf-8?B?TU1mUERnbU1CdXFuN1VFZ1Roa09vQllUWmdZQjVOaUcxSk15Mk1xaEFYYmVB?=
- =?utf-8?B?eWgrT1pYdnRURnlTYm1UL3RRWEZScUVIT1F3Qlp2OUFCQm1ZVmVzRThmaHR6?=
- =?utf-8?B?Z3BENDZjNkNFZi9uanpGU2JxVU0rbkFXWnZKRDJ3NnpFWFBTY2NYdUVPQnBo?=
- =?utf-8?B?SnJFWEZMbkVUQ1RpN05CdUJka05GN3JTUHpPdURhalNDWGNYTm9ra0pSM29u?=
- =?utf-8?B?eFdBNVdFUFd4OXN4VEU1bWJOMVhxTHhqeE9HZjFycDByOS9kcEpSQkk0VlJm?=
- =?utf-8?B?WGp3RkdLc29lRHZINzU0NFJ0ZnIxNno2Rk52MXBydzZUSG1MeXNyQi8zVnMr?=
- =?utf-8?B?YUp5angxcUludVVyYXhpZTV3aHh3eVpHdGRydlplbTZvTlVpOU45R21pdEM3?=
- =?utf-8?B?Zm1NSUIxbVpJMWNZR0hrRWw3d3dCK1N1emR5RWVJcGJNR0N2R240UCsrZVJl?=
- =?utf-8?B?Um1sdmdKNjZKQkRROCtmVS82Uyt2dk1OOWNsRnlXbzBCZkgrV09ZK2RBcEFu?=
- =?utf-8?B?NTZPak16bzJ2RUFHWHpaMWRiUSt4S1JmN0cxOXg0TWtmdDNCM3Brd24rVFdO?=
- =?utf-8?B?Z0NHNHY4RlFWVEI1RC9WZ3JUUStXb2dQL3IxM1BRWlJnRkFVM1liZFBBbnho?=
- =?utf-8?B?RjlMdFNIejlEUW1PNE9aaFNPY0ZBTXJxZzZWYTlZRFp6WnVrQ1NjSmxacUZC?=
- =?utf-8?B?L3FySXU4RnhjQkdwcDVwYUFjUGZJTlV0VEVXVHlKanJDczVzbU1nRkpiT01z?=
- =?utf-8?B?cTR6aERjUU9IMlJiYkN5ZHdTZTFYdjlHWS9rUlhDRk1vR2E1ZVY1VXg3SEZ6?=
- =?utf-8?B?SkNBd0R6WGZaR2ZPVzNrQnk5WVc1Sks2Wk5sdHhGeEhCaHZLdGhaWUxXUkhz?=
- =?utf-8?B?bzlvbmdLcWlQejdtREd3UllJV3F3RTBmc0dxclg3ckxDZ0tZSHlOUXgvMklL?=
- =?utf-8?Q?f4CqCU=3D?=
-X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
-X-MS-Exchange-AntiSpam-MessageData-0:
-	=?utf-8?B?WkhjWjhHejFnU3dYdCsrV1ZTRWNxOFhZOU1qZUtHNXF6amIxdFFGTjRkeWdS?=
- =?utf-8?B?MFNQUXNZRDk0VG00WHExbmVtZFVhYXAwT1FVc0lyTWJ6ZUozenIySS85MkFt?=
- =?utf-8?B?bVZjTG1yZEU1TWZnNm1mVlhSWVZ5NVJtbTVmSnllYjBacVZ5TnBuK1dJN1FR?=
- =?utf-8?B?TVJaVG5La0FPSWI5Qi9tUmh4NkNlbmNIMmNQWVRReC9BbmVwcnpWUGNKdC9t?=
- =?utf-8?B?dWtMNUhoMTBXeTV6TjBCUHgzREMzenJ0T29TZHpDWVpQdjlMVFI4ZmIwZEFH?=
- =?utf-8?B?dXZFbzczaWxIUWF2L0hRT1E0eCtlWG1XbzNMKzAvL0dOYmphRW9tbStMNXlI?=
- =?utf-8?B?YzkxR0pNaUt1RVpGSGFNS2tJOUpsK3E2cS9IWE5vNitYSnpNVVVTcG1kNll6?=
- =?utf-8?B?Qy9aWUI5ZStmZ1BjWit4SUZ0K1pOdytOcGwrZEFtWFJkT1ExQ0tsYnB3Zito?=
- =?utf-8?B?OWg3VlIzTmRmMmJQYklOaG1jSko4SlUxd3p6anZIWGQ0UElPSmJ1eVZyZXl5?=
- =?utf-8?B?YzlVeFFYSVJac3pxR3Aza0R6SmdzRXloaU1tQ01aZGNwSGQvVEVNT2hHRnh4?=
- =?utf-8?B?c1A1N3IvS3RXbTEwZ1d6MzZ2c0lsNWhIQzdvZCtkb3Nwejk3eGhiZzczZXdv?=
- =?utf-8?B?ZS9SY2tkZWJkMXBHVlpCZGsyUGsxRk5XUWdGeTVLak5wOVdwbXBKRkdhNzZT?=
- =?utf-8?B?QnF6SWNwaXRiTTJDUE1RTTJDQjJJelBlcEtYLy9qNzJ5V3NzZXZxdHJCWU4y?=
- =?utf-8?B?MlV3cnpsUTNpVjMyNjdSdVhFN0xRZ2QyU01sOXBldWtaNWhYZ3dNYnd6dmZ1?=
- =?utf-8?B?L2k2TkkrNDdCQ2hGRlNnRDM2a3ZnUklTRHorRzJBWHhxNXFmamtGNHBtUFNq?=
- =?utf-8?B?UTk0TWlQZUxlZDhjR2pMN0toWDdZVjIvcVQ4MzFDT0FiVnozSmlqL1JLMFh5?=
- =?utf-8?B?YUtURnVpVUZ5ZWZNR0lhZlNHZVN2RzhVc01rSTNRaFhlcGJXTk5GWmxsN3RL?=
- =?utf-8?B?MGFsRmRnTTVMR1I2M3lIL3d5aGZMUjEzajF3ZGN5ODZGTmxtRUdCN2NMTVVs?=
- =?utf-8?B?ZTFjYUJVUFVGU0ZxL3A1SWxMV0xnOWt5emxUZENkNGhUanJvVzZ6S1hMSVVE?=
- =?utf-8?B?aUprUDk3RkFqZDdRUUo2SXc0b0lCcGpsdVhTdUVBK05rZ3M1eVA5RldZZWpt?=
- =?utf-8?B?QXYrNFlodGRMUVlTU2tHNWc5YW9BZFFEWjNkbzJONmxEY2s4TDBsa2VjQlpt?=
- =?utf-8?B?UVJXQ3hiV0tRcUFsbUlzMndZQUpxWThCbHFMZTBBa0dWNy9SWWZkVHVCZVVO?=
- =?utf-8?B?akVlTENkRUdMT0RuNHc2eElaTE1Cd3ZIU2RsckFUelZtT0U1b08yZFVDY3ZM?=
- =?utf-8?B?UUgrckZmZWx1N0VITHdRZHJ4Z2FmbjhTMzU3QzB6ejNrRE5RWG9ldHhmS2Fy?=
- =?utf-8?B?UVQxckkwZGZJcm93R0hhVUp2dE94RjU0ZmZiUUYrWFFuZTgzUXBhQ2U2cml3?=
- =?utf-8?B?dGh6ZVQxV0Q5b280L2UzM2svUzNYNWtMcm1EYXJnc1AvbCtBR1hiQWxUOWpl?=
- =?utf-8?B?OHY2M29PL2F6b3NjSzhKZmVCNlVGTW1pMEc2U0M5QkVxNHN3S0diRmh5UGR1?=
- =?utf-8?B?a0o4S2l6SHoyLyt5VHMrK28xUmQzUHlwZWwxb1d2VUVXM1ZiMkIyOGJsS3c2?=
- =?utf-8?B?Q3RNZkcraDZhMHl4Yi9xdlN4Y2VwM0I5T3BpdlgxdVI3c1N3RDA0ekR3UEFK?=
- =?utf-8?B?OVIxOUJQK0xuRTFMR1hwVWNGVkt5NkkrWHN0dnFMZC9oT1hmMzVuN255S1JO?=
- =?utf-8?B?WVpUNVlXMkU3MmpQS0hRUVNzei9CU0lKcEZCWjNMdHpITElXbm02S1ZoN0RX?=
- =?utf-8?Q?gjP5sEdWAHafO?=
-X-OriginatorOrg: sct-15-20-9412-6-msonline-outlook-24844.templateTenant
-X-MS-Exchange-CrossTenant-Network-Message-Id: 709a163f-7c7a-4d47-3f5e-08df57ca8f15
-X-MS-Exchange-CrossTenant-AuthSource: GVXPR03MB11525.eurprd03.prod.outlook.com
-X-MS-Exchange-CrossTenant-AuthAs: Internal
-X-MS-Exchange-CrossTenant-OriginalArrivalTime: 11 Dec 2026 21:06:01.0632
- (UTC)
-X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
-X-MS-Exchange-CrossTenant-Id: 84df9e7f-e9f6-40af-b435-aaaaaaaaaaaa
-X-MS-Exchange-CrossTenant-RMS-PersistedConsumerOrg:
-	00000000-0000-0000-0000-000000000000
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: PAXPR03MB7871
+Date: Fri, 11 Dec 2026 13:13:10 -0800
+X-Gm-Features: Aa3M54r9o77CRCuSUba98OlqavsAYooLSOB4xS1GMej7h3IzSlwjrclBLhuRURY
+Message-ID: <CAN=pWWT-XZaXEHeFx0dRVyKx1DOq+OGiQrxCxL=LgHXoQ2MLOw@mail.gmail.com>
+Subject: [REGRESSION] wifi: mt76: mt7925: 20 MHz rate power limits set to 0 at
+ probe since "add regulatory wiphy self manager support"
+To: linux-wireless@vger.kernel.org
+Cc: Felix Fietkau <nbd@nbd.name>, Lorenzo Bianconi <lorenzo@kernel.org>, Ryder Lee <ryder.lee@mediatek.com>, 
+	Shayne Chen <shayne.chen@mediatek.com>, Sean Wang <sean.wang@mediatek.com>, 
+	Charlie-cy Wu <Charlie-cy.Wu@mediatek.com>, regressions@lists.linux.dev
+Content-Type: text/plain; charset="UTF-8"
 
-On Thu, 10 Dec 2026 17:07:22 -0000, Radhey Kalra wrote:
- > Slex's battery testing will still be the real check for AC/battery
- > behavior.
+Hello,
 
-Sorry for the late answer: I was really busy with Uros, the operating
-system I am working on.
+I used an AI coding assistant (Claude Code) for much of this work. It
+drove the bisect, wrote the test-only debugfs hook and the test fix,
+read the traces, and drafted this report. Consider this a proof of
+human: there is a real person behind this report, and it is not casually
+auto-generated AI slop. The bisect and root-cause work took about 11
+hours of active work with me in the loop, over two days and many reboots
+of my laptop. I ran every test on my own hardware and checked the
+results. I've been living with this bug since August, and I've tried to
+keep this report to verified facts so it doesn't waste anyone's time.
+I'm happy to answer questions or test patches.
 
-I tested both resume fixes on my Victus 15-fb0xxx (8A3D), on
-7.3.4-3-MANJARO: Sourav's, in hp_wmi_resume_handler(), and Radhey's
-hp_wmi_thermal_profile_restore(), each built over the same stack as
-before (v4 1/2, v4 2/2, the power-limit patch of 25/10 and the init
-reorder). TLP was off during the test and power-profiles-daemon does
-not run here. For each profile I set it, suspended to s2idle with
-systemctl suspend, read platform_profile and EC 0x95 after wake, then
-unloaded and reloaded the module and read both again. All of it on AC
-and then on battery.
+Since Linux 7.3, Wi-Fi on my MT7925 is very slow. Pings to the access
+point average 300 ms to 1.7 s, and tx retries and failures are very
+high. On 7.2.x the same setup averages 8 ms. I bisected the regression
+to:
 
-Both fixes, on AC and on battery, the same three rows:
+  e9f3f1cc133f ("wifi: mt76: mt7925: add regulatory wiphy self manager support")
 
-Before suspend After resume After reload
-performance (0x01) performance (0x01) performance (0x01)
-balanced (0x00) balanced (0x00) balanced (0x00)
-low-power (0x03) low-power (0x03) low-power (0x03)
+Its parent, 9ddb7487aa7, is fast. Loading mt7925_common with
+disable_clc=1 works around the problem. I found no fix in
+v7.3.6..v7.4-rc6.
 
-After the resume in performance on battery, 12 threads under load ran
-at about 2.8 GHz with each fix, and the kernel printed no "Failed to
-actualize power limits". Every reload logged "Registered as platform
-profile handler", and no "Failed to restore platform profile" was
-printed in the whole run.
+Setup
+- Framework Laptop 13 (AMD Ryzen AI 300), MT7925 PCIe, ASIC revision 79250000
+- Firmware: WM build 20261016233029; patch
+mediatek/mt7925/WIFI_MT7925_PATCH_MCU_1_1_hdr.bin
+- chip_cap = 0x132 (REGD_EN and 11D_EN set)
+- Country "US" is set from user space, so regd_user = 1
+- AP on 5 GHz channel 48, 80 MHz
 
-As a control, the same stack without a resume fix, on AC and on
-battery: after the resume in performance, platform_profile still read
-performance and 0x95 read 0x00, and the reload left no platform_profile
-and 0x95 at 0x03, as on 9 Dec.
+Symptom
+In the slow state, debugfs txpower_sku (units of 0.5 dBm) shows 0 for
+every 20 MHz rate:
 
-For whichever of the two goes into v5:
+  OFDM  : 0 0 0 0 0 0 0 0
+  HT20  : 0 0 0 0 0 0 0 0
+  VHT20 : 0 0 0 0 0 0 0 0 0 0 38 38
+  HE242 : 0 0 0 0 0 0 0 0 0 0 0 0
+  VHT80 : 28 ...   HE996 : 28 ...
 
-Tested-by: Alessandro Sangiuliano <alex22_7@hotmail.com>
+In the normal state, those rows are 36 (VHT20/HE242 MCS8-9: 35).
 
-Thanks
+Cause
+With MT7925_REGD_SUPPORTED, the country is first applied during
+wiphy_regulatory_register():
 
--- 
-Alessandro Sangiuliano (Slex)
-Uros, a microkernel OS: https://github.com/AlessandroSangiuliano/Uros
+  mt7925_regd_notifier("US")
+    -> mt7925_regd_update()
+      -> mt7925_mcu_regd_update()
+        -> set_clc, set_channel_domain, mt7925_set_tx_sar_pwr()
+      -> regulatory_set_wiphy_regd(US)    (asynchronous; reg_work
+applies it later)
 
+When the power limits are built, cfg80211 has not yet applied any
+regdomain to this self-managed wiphy. So every channel still has
+max_reg_power = 0. I logged this just before the US apply:
+
+  wifi-test: band 0 ch 1   max_reg_power=0 max_power=30
+  wifi-test: band 1 ch 48  max_reg_power=0 max_power=30
+  wifi-test: band 3 ch 149 max_reg_power=0 max_power=30
+
+mt76_connac_get_ch_power() then returns min(2 * 0, 127) = 0.
+mt7925_mcu_rate_txpower_band() sends a limit of 0 for every rate on
+every channel.
+
+The firmware seems to keep the lowest limit it has received. A later
+rate-power update with real values does not raise the table. Only a new
+CLC download resets it.
+
+Before e9f3f1cc133, the notifier ran after cfg80211 had applied the US
+database to the channels, so the same messages carried real limits.
+
+Reproduction in one boot
+All tests used the v7.3.6 mt76 driver built out of tree. I used a
+test-only debugfs hook that calls the driver functions directly. All
+steps ran in one boot, with the driver loaded once:
+
+  step                                     20 MHz rows   ping avg (50 pings)
+  after probe (stock order)                0             1772 ms
+  mt7925_mcu_set_clc(US,0) + rate power    36            9.5 ms
+  all channels max_reg_power=0 + rate power  0           271 ms
+  all channels max_reg_power=22 + rate power 0           322 ms  (stays 0)
+  mt7925_mcu_set_clc(US,0) + rate power    36            9.2 ms
+
+Tested fix
+In the notifier path (wiphy_regulatory_register holds RTNL), I applied
+the regdomain to the wiphy synchronously before the firmware update, in
+mt7925_regd_update():
+
+  wiphy_lock(wiphy);
+  ret = regulatory_set_wiphy_regd_sync(wiphy, regd);
+  wiphy_unlock(wiphy);
+  mt7925_mcu_regd_update(dev, alpha2, ENVIRON_ANY);
+
+With that change, max_reg_power is 22 on every channel when the limits
+are built. The 20 MHz rows are 36 from the start. 300 pings averaged 8.2
+ms with 0% loss and 0 tx failures. No warnings in dmesg.
+
+This was a test change, not a finished patch. It only covers the
+notifier path. The other callers of mt7925_regd_update()
+(mt7925_regd_init during probe, and mt7925_regd_change from scan work)
+do not hold RTNL. A proper fix may belong elsewhere. For example,
+mt7925_mcu_rate_txpower_band() could skip the max_reg_power clamp while
+the regdomain is not yet applied.
+
+Separately, mt7925_regd_update() hardcodes max_eirp = 22 dBm and 6 dBi
+antenna gain for every rule. The firmware rule data may carry the real
+values.
+
+I can test patches on this hardware.
+
+Thanks,
+Will Hampson
+
+#regzbot introduced: e9f3f1cc133f
