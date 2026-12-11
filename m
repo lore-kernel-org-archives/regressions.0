@@ -1,63 +1,71 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=185.11.138.130
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=217.70.190.124
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796990744;
-	b=a/OFyG2D/b3FWnu/sXjtgOuvvuLgl2sFqlXQwhukxXwHFVZT+NqlKz1+qXJmxF65Lrj6
-	 LMBxlL/bJKzNhL1kDzc5ZsNMqEflx4N0nO12yjjwQOd5pSnU2dK2RZvKI2549QEyQDzY6
-	 RnJx33DkUVEockvguvXw/LLLcXRbAqSjQzJn6QLRG73swFyTEIBQpvQ8gCo7i4uG6rPzO
-	 GCzb5jXwfcGtXEQWFAs6OqwfXWb8BVzr4lXMpgmaBtHYaqGIgU2DmPED3cTi1OX6e90if
-	 BS6f8MeGXFvJvdXFQAZS5XNfkHS7HHeKqIWXt638HuAUWq423KH6PJWjQNOO+g45rvQ==
+	t=1796991354;
+	b=Md15FbYx1tS3xuosEjmLVzXybNBgsUarFiqRpy4b0wGmpmrbGY16pwswFqAR76uMpOC2
+	 lbL6UfUxSVDOcC/Lpn2NBBTAyzxjunoAuKutvBNq8wt+9TYa52GX9gcusSeqTh1bNz7MF
+	 O3HOhxgLRsFQ/gFNEOO12qPMICnv6BuWBhnAVzgcsbVpKm+6YQ8cmphbQ2J+NsKsh8DrL
+	 MyMmEQ6rBbPlqLpZRcbUhFpKeDst4Rg2pAbsJkw0ciWZ2zwdt4mwdZWg1EOZ/hckVXTx/
+	 aQmf6DZh+G/MkGTfcyf/0zjEhlnu+2SDLNzVcwPJAbODC3jqp7UiLRuBL0CvrI4QMUA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796990744;
-	h=DMARC-Filter:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:
-	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding:
-	 Content-Type;
-	bh=QRCf78ZqHrRx+RmW8fP6Ur8dHJF7mgpQnGcBunM3ZoA=;
-	b=DDJX/XZnEALACKYmNh/bIVALCAkBB2CtsXTnGWQleTrURqiDoESGrLEqba9tXCAy1M3m
-	 Hz7Hp1waAnbPTMIdgTYIe+sf9kse/e8G8c4WDONt6PnTR4xlc+riyq40UVO/BPcYWG4EN
-	 wlUziJAVE1tyXdGcfe47oYTUB7XKLFoZZUqG+O93cXKLosg18mbW6rcVyNABWHO2zghLt
-	 UawFNa5ByPmsi1WDVnVUbbhvX6Bc+jXRTsBMZe69qUj/OK6PgbqwbLppCeA3pOMFmiO+2
-	 gI0vIDKCXA6lhEtfOJXy+k2HOu7ME9LL4p6VovtSzty65WmlJRp+r241Bq8qfeeUvnQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796991354;
+	h=DMARC-Filter:DKIM-Signature:Received:Date:From:To:Cc:Subject:
+	 Message-ID:References:MIME-Version:Content-Type:Content-Disposition:
+	 Content-Transfer-Encoding:In-Reply-To:X-Spam-Status:
+	 X-Spam-Checker-Version;
+	bh=ekA8sB+4e0qzxIOPISZPqgfFIkw46CKjJt1oB1299Ks=;
+	b=4zj2qD8ybHRB5TgXcTR66/XNn72iW5yKX+FGHGs49owyqW54FtYxdFgKaBS7atm6oCiz
+	 /uJGfpAEyEP6VCBTuLJjUpAG9SJjXWTXw4PUR+QQB3LkbGqj4EeXU+iB25AYubycIi7Uq
+	 IATGNQZiN+AZS6V2jtZ3FH7pcNs6K6C5IIhljEXh2Eq4WQXU/cMiWhmRq3xs8ppqaIL2O
+	 B7RSfYb7MBrcEdldS3u5vAexrg2lEY/wUkfdHAupX9rDoMyRigqdL4Lkt37lOLgJArKIX
+	 iIOW5CZgsh9nfscARPY26gZl4RUDAo6/Y/Dv3l6aN+d1WFhHy5PSMPLiw5SCfzmoquA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=sntech.de;
-	spf=pass smtp.mailfrom=sntech.de;
-	dkim=pass header.d=sntech.de header.i=@sntech.de header.a=rsa-sha256 header.s=gloria202408 header.b=MdrtHhLU;
-	arc=none smtp.remote-ip=185.11.138.130
-Received: from gloria.sntech.de (gloria.sntech.de [185.11.138.130])
+	dmarc=none header.from=netfilter.org;
+	spf=pass smtp.mailfrom=netfilter.org;
+	dkim=pass header.d=netfilter.org header.i=@netfilter.org header.a=rsa-sha256 header.s=2025 header.b=TsExCbem;
+	arc=none smtp.remote-ip=217.70.190.124
+Received: from mail.netfilter.org (mail.netfilter.org [217.70.190.124])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange ECDHE (prime256v1) server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D42FF606A31D;
-	Fri, 11 Dec 2026 12:05:42 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D42FF606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=sntech.de
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=sntech.de
+	by smtp.subspace.kernel.org (Postfix) with UTF8SMTPS id E4CF3606A325
+	for <regressions@lists.linux.dev>; Fri, 11 Dec 2026 12:15:53 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E4CF3606A325
+Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=netfilter.org
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=netfilter.org
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=sntech.de header.i=@sntech.de header.a=rsa-sha256 header.s=gloria202408 header.b=MdrtHhLU
-DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed; d=sntech.de;
-	s=gloria202408; h=Content-Type:Content-Transfer-Encoding:MIME-Version:
-	References:In-Reply-To:Message-ID:Date:Subject:Cc:To:From:Reply-To;
-	bh=QRCf78ZqHrRx+RmW8fP6Ur8dHJF7mgpQnGcBunM3ZoA=; b=MdrtHhLUbMvEQSsZj12C0Gum+F
-	IPD24ueZ2BdHRe1nt7wWGKixXH23wNXPwJM3Ul3dg3ASnoEgxJU/bj8Am/ONOTIld4M0D/2gn+TfG
-	+8UhOaFifpl+k8SawdmUT7E/VtSzPTdhnQy7A+CT2uG9fCafrcksJFRsOvB0tg/IhaCo0h0yP5dID
-	0dZs9zUG08Qtt59ly+gcWU+DGH5g1KCHb6gI7BYBv/EDleObD27gDRh4/mJgWJvMc0VJKyC9I9fdc
-	3JPkPR2goOHfVd5MxypHMYyAHx+4D1nHC2tQ9d1/fiB91Lj5SOvZh4hzuWdlPHvP0ECwi3NPvrgx7
-	fMG1gC7g==;
-From: Heiko =?UTF-8?B?U3TDvGJuZXI=?= <heiko@sntech.de>
-To: Eric Anderson <ejona86@gmail.com>, Lee Jones <lee@kernel.org>,
- "Sally A.haj" <sallysocial-int@yahoo.com>,
- Tobias Schramm <t.schramm@manjaro.org>
-Cc: Sasha Levin <sashal@kernel.org>, linux-rockchip@lists.infradead.org,
- stable@vger.kernel.org, regressions@lists.linux.dev,
- linux-kernel@vger.kernel.org
-Subject:
- Re: [REGRESSION] mfd: rk8xx: Pinebook Pro (RK3399/RK808) fails to power off
- completely since v7.3.6
-Date: Fri, 11 Dec 2026 13:05:34 +0100
-Message-ID: <8HbMsgVVQ-up0D36Q2AbZA@sntech.de>
-In-Reply-To: <065715c1d0a40709680e50b84bb62803a34da4fb.camel@yahoo.com>
-References:
- <065715c1d0a40709680e50b84bb62803a34da4fb.camel.ref@yahoo.com>
- <065715c1d0a40709680e50b84bb62803a34da4fb.camel@yahoo.com>
+	dkim=pass (2048-bit key) header.d=netfilter.org header.i=@netfilter.org header.a=rsa-sha256 header.s=2025 header.b=TsExCbem
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=netfilter.org;
+	s=2025; t=1796991351;
+	bh=ekA8sB+4e0qzxIOPISZPqgfFIkw46CKjJt1oB1299Ks=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To:From;
+	b=TsExCbemken+dthngeGcRrXmlz3pu0m+GEchQWKXPep6ZBAa4xTfgIF3krXYU9vJc
+	 sdU8sCkWYodrQ+f+DVhicyx8lRlAbfb7IZMfmIPby4uGF/3/ynWkGzsB7W39xrnE+Q
+	 4ENMLLNeD3XoHCCv34qP6/DLBWtKNRa6D4YGIu5sGExVdiCXbkx3/evyXcDpwT+F9V
+	 Wbk2TBag1SIWzWVax1RCUqRzfCIHSl76rfCMh8J9MG/GsTz0z2WbGAEFPB1EsbEDLe
+	 mb+wfmYUooYty9N8VqwdEr5MNe3UAQ5C3ijFXagLbKPE2MzUfpB6yqJ77YwML5AT4Z
+	 yfQFGNje+4gvw==
+Received: from netfilter.org (mail-agni [217.70.190.124])
+	by mail.netfilter.org (Postfix) with UTF8SMTPSA id 91D4060057;
+	Fri, 11 Dec 2026 13:15:51 +0100 (CET)
+Date: Fri, 11 Dec 2026 13:15:48 +0100
+From: Pablo Neira Ayuso <pablo@netfilter.org>
+To: John <shffr@protonmail.com>
+Cc: "netfilter-devel@vger.kernel.org" <netfilter-devel@vger.kernel.org>,
+	Florian Westphal <fw@strlen.de>, Phil Sutter <phil@nwl.cc>,
+	"coreteam@netfilter.org" <coreteam@netfilter.org>,
+	"netdev@vger.kernel.org" <netdev@vger.kernel.org>,
+	"regressions@lists.linux.dev" <regressions@lists.linux.dev>
+Subject: Re: [REGRESSION] netfilter: flowtable: XMIT_NEIGH flows sent to
+ 00:00:00:00:00:00 once the next hop's neighbour entry is gone
+Message-ID: <axvpdHvseTutKRMN@chamomile>
+References: <MAEpYNlWKRd7lM0j62YlEZ97Ux1h5AyjSuFRm4Lxk2Q6haeDGTKqX8lpDRZ8slvBu6qA7Bbt18zpr9fyF_jArrEemTgRqzqluxmsGH7UcFk=@protonmail.com>
+ <avSIBUcLH4kZyISX@chamomile>
+ <avTngTkNKE5ApQW8@chamomile>
+ <LCJrB-Fde--T9NiYx2QfFb-X-9W-vsYYmtmrHwIKuKgM8enKRWF2DYypz2_zJKSKQBMUdb9sS6xMEfPihv1YO2FLjX1OUN-Td3Hq1eAdLgw=@protonmail.com>
+ <av-RdjXsq4IXsnMg@chamomile>
+ <mnTRsDnjFGwkaEs2TyBhSVGORGNjDv2jpYzwr8fY9E3xMMohO6nE5PDALNhJYrjPVDAfxziY2rjCLBNeJ5zs7vRg-6LyTC56Ypk4TKStDKg=@protonmail.com>
+ <axdOH_SjgPcmz-Ts@chamomile>
+ <d0iOSPpBu-Ja2QVfnjmhJnzNgh5mOMBnv1GERs6LzKSqUadu21F-8uQNY_YEMzmiz6z97CHSGFXI3F6qZt3g1ReV51lDSPveBq-bi_dYoQ8=@protonmail.com>
 X-Mailing-List: regressions@lists.linux.dev
 List-Id: <regressions.lists.linux.dev>
 List-Post: <mailto:regressions@lists.linux.dev>
@@ -67,90 +75,86 @@ List-Unsubscribe: <mailto:regressions+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:regressions+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: quoted-printable
-Content-Type: text/plain; charset="utf-8"
+Content-Type: text/plain; charset=utf-8
+Content-Disposition: inline
+Content-Transfer-Encoding: 8bit
+In-Reply-To: <d0iOSPpBu-Ja2QVfnjmhJnzNgh5mOMBnv1GERs6LzKSqUadu21F-8uQNY_YEMzmiz6z97CHSGFXI3F6qZt3g1ReV51lDSPveBq-bi_dYoQ8=@protonmail.com>
 
-Hi,
+On Fri, Dec 11, 2026 at 06:35:16AM +0000, John wrote:
+> Thank you for the amazing work Pablo. And yes that’s quite some fix…
+> Do I understand correctly that the first fix, which fixes dropped
+> packages, is still targeting 7.4. Whereas the below, which in
+> addition fixes the repeated tear-down scenario when tunnels are
+> involved, is more likely to go into 7.5 or 7.6?
 
-Am Freitag, 11. Dezember 2026, 07:21:28 Mitteleurop=C3=A4ische Normalzeit s=
-chrieb Sally A.haj:
-> After upgrading from Linux 7.3.5 to 7.3.6 on a Pine64 Pinebook Pro
-> (RK3399 + RK808 PMIC), `poweroff` no longer powers the hardware off
-> completely.
+It's late in the development cycle to target this series to 7.4.
 
-This is more of a gathering of infos, where I stepped through the code to
-see what happens where:
+I'll queue this for net-next.
 
-=2D The pinebook pro was added back in 2020 [0] with the
-  system-power-controller property already in place
-=2D I assume power-off worked at that point
+Thanks.
 
-=2D Back then the mfd/rk808.c was still using the pm_power_off function
-  pointer, it was "only" converted to the sys_off_handler in 2023 [1]
-=2D the pm_power_off callback converts to sys_off_handler in the
-  SYS_OFF_MODE_POWER_OFF + SYS_OFF_PRIO_DEFAULT stages [2]
-
-So the only difference is the SYS_OFF_PRIO-level right now, between
-working in the beginning and not-working now it seems.
-
-Sadly I don't have a Pinebook Pro myself to see what's up, so kernel
-logs would definitly be appreciated.
-
-Ideally also the ones from shutdown itself, but I don't know if you
-have a serial console on your device.
-
-
-Heiko
-
-
-[0] https://git.kernel.org/pub/scm/linux/kernel/git/torvalds/linux.git/comm=
-it/?id=3D5a65505a6988443b211d3bf3f5bb5b79907c33b9
-[1] https://git.kernel.org/pub/scm/linux/kernel/git/torvalds/linux.git/comm=
-it/?id=3D4fec8a5a85c495851007084e632b7f3f87cb7bdb
-[2] https://git.kernel.org/pub/scm/linux/kernel/git/torvalds/linux.git/tree=
-/kernel/reboot.c?id=3D4fec8a5a85c495851007084e632b7f3f87cb7bdb#n650
-
-> Symptoms:
-> - Userspace shutdown (systemd) completes cleanly in ~4 seconds and the
->   display turns off.
-> - However, the board remains partially powered: faint electrical/coil
->   noise is audible from the underside of the laptop, and leaving the
->   laptop powered off for 2-3 days drains the battery to 0% (observed
->   twice: 33% -> 0% over 72h, and 22% -> 0% over 64h).
-> - Booting back into 7.3.5 and running `poweroff` powers the laptop off
->   completely (completely silent).
->=20
-> Hardware & environment:
-> - Device: Pine64 Pinebook Pro (rk3399-pinebook-pro.dtb)
-> - PMIC: Rockchip RK808 on i2c0 (i2c@ff3c0000/pmic@1b, system-power-
-> controller)
-> - Storage: NVMe SSD (BIWIN CE430T5D100-512G on RK3399 PCIe)
-> - Boot: UEFI + GRUB (Debian forky/sid arm64)
-> - Last known good: 7.3.5 (Debian linux-image-7.3.5+deb14-arm64 7.3.5-1)
-> - First known bad: 7.3.6 (Debian linux-image-7.3.6+deb14-arm64 7.3.6-1)
->=20
-> Suspected commit:
-> Between 7.3.5 and 7.3.6, the only rk8xx / rk3399 poweroff change is:
->   128115b520c6 ("mfd: rk8xx: Register poweroff handler in atomic
-> phase")
->   (backported to 7.3.6 as 725b4ba6e592)
->=20
-> In 7.3.5, rk808_power_off() was registered in
-> SYS_OFF_MODE_POWER_OFF_PREPARE (before syscore_shutdown() and
-> local_irq_disable()), and cut power cleanly on this RK3399/RK808 board.
-> In 7.3.6, registering it in SYS_OFF_MODE_POWER_OFF (atomic phase, using
-> i2c-rk3x polling after syscore_shutdown() / local_irq_disable()) fails
-> to power off the RK808 rails on Pinebook Pro.
->=20
-> #regzbot introduced: 128115b520c6b61afbffd01809cfc3e8cbb78516
->=20
-> Happy to test patches or collect additional debug output (e.g. console
-> logs with `quiet` removed) if helpful.
->=20
-> Thanks,
-> Sally
->=20
-
-
-
-
+> -------- Original Message --------
+> On Tuesday, 12/08/26 at 01:24 Pablo Neira Ayuso <pablo@netfilter.org> wrote:
+> Hi,
+> 
+> Series addressing this issue:
+> 
+> https://lore.kernel.org/netfilter-devel/20261208000308.2146430-1-pablo@netfilter.org/T/
+> 
+> I will target nf-next, this is large for nf.git at this stage.
+> 
+> Tested with your reproducer.
+> 
+> On Fri, Nov 20, 2026 at 12:30:34PM +0000, John wrote:
+> > Thanks for the series. I tested v4 on 7.4-rc3 with the same two
+> > tests as in my earlier mail, IPv4 and IPv6, and no packets were
+> > lost. In the GC test the entries went from STALE through PROBE
+> > back to REACHABLE for the whole run and were never deleted.
+> >
+> > v4 adds a new problem for flows that leave the router through a
+> > tunnel device, which plain rc3 handles correctly. I put a GRE or
+> > WireGuard tunnel between the router and the server, with the
+> > tunnel device and the client's veth in the flowtable, and sent
+> > one UDP datagram per second for 60 s. On plain rc3 the flow is
+> > offloaded once and stays offloaded. With v4 the flowtable GC
+> > tears it down within 0.2 s of every offload and the next packet
+> > offloads it again, 53 to 55 times in 60 s. Each datagram from the
+> > server arrived after a teardown, so 59 of the 60 took the classic
+> > path, against 5 on plain rc3. Nothing was lost, so the cost is
+> > the classic path and the churn.
+> >
+> > As far as I can tell nf_flow_dst_check_gc() returns false for the
+> > direction out through the tunnel, because the neighbour on that
+> > device fails the addr_len != ETH_ALEN check (GRE has 4, WireGuard
+> > 0). nft_dev_fill_forward_path() already treats such devices as
+> > non-Ethernet and offloads them with a zero h_dest, so perhaps the
+> > GC check should skip them the same way.
+> >
+> > A 6.18.y backport probably also needs 871df5007eda, since 6.18.y
+> > still offloads a flow when the next hop is unresolved.
+> >
+> > John
+> >
+> >
+> > -------- Original Message --------
+> > On Friday, 11/20/26 at 01:17 Pablo Neira Ayuso <pablo@netfilter.org> wrote:
+> > On Thu, Nov 12, 2026 at 09:08:27AM +0000, John wrote:
+> > > Hi Pablo, Thorsten,
+> > >
+> > > Thorsten: I first saw this on 6.18.60 and have reproduced it on
+> > > 6.18.62 and v7.4-rc2. 6.18.63 has the same nf_flow_table_ip.c.
+> > > b5964aac51e0 came into 6.18.y with 6.18.45, the release named in
+> > > the thread you linked.
+> > >
+> > > Pablo: on 7.4-rc2 your patch stops the black hole, but as you
+> > > noticed, one packet is still lost each time the next hop's entry
+> > > goes away, which with neighbour GC happens about every 75 s on a
+> > > long-lived flow. 6.18.44, before b5964aac51e0, lost nothing in
+> > > the same tests. On 6.18.y the patch only works together with
+> > > 871df5007eda.
+> >
+> > For the record, I posted these series to address this issue:
+> >
+> > https://lore.kernel.org/netfilter-devel/20261119090736.3342541-1-pablo@netfilter.org/T/
+> >
+> 
