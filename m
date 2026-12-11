@@ -1,101 +1,100 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.128.170
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.208.46
 ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1797002936;
-	b=SubY+VRtfqOXGx0gzJf3HtMQz443zQIf1FWn7jnUwAlPTWxY7107/7wUmR55UTn36hB9
-	 v7goWXwns6An7qnlQ+8Ljn6xUnofq0yUTNlUcVq+Wy0pCOT1iSa5VWTJrU5z9YQ2CSncj
-	 UqdP8qxDe2Cs5OxDBBb6U3KRrr5cZqZufBE4xRDf+cppw33p2iz2hoUZaYBu/+EkbPrpL
-	 5QA5//9PmjnUr4RJJBfb/Lf235kUYAOxWvdk8mfw09nhELKhPujv9yXEa7OKJl2EKQueU
-	 MkpDIxmTvrWuYq/7hXTpNhiArQU33RVJGnTIZ75YCynq2cp9HuVqRnRM2tXmv28LDuQ==
+	t=1797008287;
+	b=yMvx1UMuLnYYHWQOBOjGEegg0hi0OEDtIxgu1uaYOy+ePU7E5I8pfsZW5RciZjLXioKc
+	 avzrHKEzCRSu1ZvbuYmvexf9YXMrFvUP2wDPVR64mDJCRVPsI8wEyt0Xo1xvlOs0evT9S
+	 8izcZbOk7NqFeXzMOrp/sYbVyobX9yu7FxT+i752EqiRR/GuQX6oJt/YN0LebB1+31Oss
+	 k/PFSysgn0+znNhgr+L4qUkBqJn7qV4ab69r/8+N1PD2MlHit1FDOTwD20+mO0onR0sGZ
+	 Dc8uUaW7umqPUn9irFjXYFHkAmCh0/sCe38YKZDlW4QEdBSvs703xFKC9DD6MnLIgow==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797002936;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797008287;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
 	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
-	 Message-ID:Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
-	bh=cY04x37eU1GiyZa2HoW1lK0BBnr14Y2EWQMV2+v9M2U=;
-	b=nhg3QK6y4Fbk45eFR4xi0jx8/AsZD9BTaMhO/lY/+jkTn6JOj78/EMjN8a2GzhzRHaWU
-	 0nKSXDXuwNGUs/QCi1wr62rcz840TYP40CyKDqgQAYfkb+EVRyENG4XcqSu1dmmTDz2le
-	 J8LM9vzdQA02D0UmMOUMN7hqIfOqICkncui6+7wynIeMP7J/B9fa7iz7JlMjo4KPhO625
-	 BTmIyAN+O4LbSmt1NQksVeLax9+zDEscDUNT7cp8oWSh6xHzTsj5jB9pyYZd+Sm07HVTU
-	 jqow1alIUxCuUo+6G2/vsM/y49Mtg890IlvzfwIld20zKRsHVIcqClsd70OqqSprtYQ==
+	 Message-ID:Subject:To:Cc:Content-Type;
+	bh=HuJnN3PBw9kRJsiIHpaN5qnnJ3AhGb3UM6yxXBi3JMI=;
+	b=jvjZavphf5MoF/Vg5rcdrMwaVAYvGKNJo6h20ZXoyaihY3m72Hu7w3gVvQTu97VP3O1f
+	 mrZmt3LokAZAdGLIn94Nip6mJ5SN0vDN1T1SprPSjrwj8MwOnKx4AKo7th/ALV/9B2cEp
+	 x9PeGwActiaU1lLP/2q8W3JzOOxmzGLu5bxVG3eCW/PLrReaa18mDEkNFE+YYaAzCgDAY
+	 24ot8m2rLbMSEAVdAmiwvSrAREQ/FC+c3flIGLOcKievu4jVqSMQMf6Pn0OE8E9TxjGXt
+	 urlqTUmAVD2YuKOj220xFKCvPW/GJIflMxmfwg+6ZTa7MJ+K9LZeqGXcXPlnzCuniyg==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=z57LpXWH;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.128.170
-Received: from mail-yw1-f170.google.com (mail-yw1-f170.google.com [209.85.128.170])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=CF5Av2jv;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.208.46
+Received: from mail-ed1-f46.google.com (mail-ed1-f46.google.com [209.85.208.46])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id F3A7B606A31A
-	for <regressions@lists.linux.dev>; Fri, 11 Dec 2026 15:28:55 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org F3A7B606A31A
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D4439606A32E
+	for <regressions@lists.linux.dev>; Fri, 11 Dec 2026 16:58:06 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D4439606A32E
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=z57LpXWH
-Received: by mail-yw1-f170.google.com with SMTP id 00721157ae682-8b2d14968c9so9447257b3.0
-        for <regressions@lists.linux.dev>; Fri, 11 Dec 2026 07:28:55 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1797002935; cv=none;
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=CF5Av2jv
+Received: by mail-ed1-f46.google.com with SMTP id 4fb4d7f45d1cf-6b8a2518f7cso1230534a12.2
+        for <regressions@lists.linux.dev>; Fri, 11 Dec 2026 08:58:06 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1797008285; cv=none;
         d=google.com; s=arc-20260327;
-        b=U0MZnq3yD9yadPJa3ngFtLyzGbAyGPeuRWRASmqnLH7DVDboWeRShH8jxHPxfAfVxm
-         dDwFl8cxmDi6m5+xkjYawCcuExK1iatA+QBlcFCQMX1YmcUvA8V7F/7V1XgniUAKmds5
-         4LpMetjyYhoLvaRCfkNdi+jCcXyfS/dVmh4klmikOuH4tXbRc6K0MUyL9i9SMlepbbuS
-         See9Nqs4gbShvWkD9gVgLzAYLNJjXM1KEaoCvXh4dxBOZSYUADexGK9UYLyO16bI271O
-         ThJcCf4btjPDCG+T47dJWfuB3WoJ+3oC+qtI4fEpdHrncccFys1SDSshGO5ZBgwMYHGj
-         4JOw==
+        b=NGMCRol5QPs97e3vr1w+0xCq7ulplxzjmvyky2k6vXUCMdisGV/3a3dnvtPO885j/u
+         QmzPIW0jaTP08hIkY7yXDZ+PgIp0i126xQKJxn/+35isrxp+VOysYSXrTM7Eq89OzcOV
+         TLnoGfRhqEK0A7r3dJ5XaddKs7xtA2IMdBZ4rOI53yT89LPdyeo+gl9/XAivmbxIlV0d
+         hQH3qLj19WBOcPMWVfpLzc0aAlB61RlPvxYFk8kwdbjNeKc5RFRvfvI+12t5Z4m5B+Be
+         b4Rv3hZcilIvvxxqa+nK/LQldwMekpDUtcPS7W51VY8BJNUIOi7dFqkVCOhOm3lQg7v4
+         ZHlg==
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
-        h=content-transfer-encoding:cc:to:subject:message-id:date:from
-         :in-reply-to:references:mime-version:dkim-signature;
-        bh=cY04x37eU1GiyZa2HoW1lK0BBnr14Y2EWQMV2+v9M2U=;
-        fh=RI+3WD0aoSSh0IsplDTu1/IBvH4nUHJ/aL+yxqLTqQI=;
-        b=m+AcBs3623/bNzHZQGyaRCcizRq08FEpXw435FF7jU9u/tFdFS0rB6QfW0GRvzgzjh
-         Sp0NhruUdzfY63pqIReRI+XKDWS1Kn5M5ri1dhPddTHHoMirUeDH2FPXg9Z32g9aTDLp
-         6b2sNusCqm5mi/WLSzdUCWGi89ndETj01v3HiRxoLfJX6R1h1djldA/NcOhfCZ/fvbNv
-         fUvXnyBD6uScYLwy+rgYbSbsPMH+vxrWAJLA2T7lSezWDCS/v+5Py9MUaO2dXuHMjgD0
-         IQpSF2BQkNA26dbfFpXynrD6z1/I+S42b+i89QbDn+0CaGn/orRv7ffpFtV0q27EMvXg
-         Lt8Q==;
+        h=cc:to:subject:message-id:date:from:in-reply-to:references
+         :mime-version:dkim-signature;
+        bh=HuJnN3PBw9kRJsiIHpaN5qnnJ3AhGb3UM6yxXBi3JMI=;
+        fh=Vv1q3yn1KZB13jQv6K7Ioo4XpQ0lxsVL36aLtPmtF7E=;
+        b=fc3KjDfzEf73XZCN9wG56O6MxgUgux6iPoVTRoy/9pOOSJWYpeaMGwWk88X7s0ANUo
+         sVR3lByZITArHW8H8ylNECPET+kaqiNUOhB6wCFjkD+0lVE9ERG9mKybdS2/eTTDanVB
+         G4KMXIbq6zmDmu6n6lByFmMKna10RgXZfclVfEZRiONSvk4pCwwVOfVYTyy7Xo3vorPx
+         hU/L32+AEQMiarLbCsV9qip5yoII9hRW1CNLyWbAJ2jybXKRhMnAqCBObT+V/n9X3kva
+         DsylQy45xiPpj/rWVP4BFm6Tvj/pnjWYI819F5xe2NpMbUfQBwOvPXvCc6EhE0HnVXz9
+         xs2Q==;
         darn=lists.linux.dev
 ARC-Authentication-Results: i=1; mx.google.com; arc=none
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797002935; x=1797607735; darn=lists.linux.dev;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=cY04x37eU1GiyZa2HoW1lK0BBnr14Y2EWQMV2+v9M2U=;
-        b=z57LpXWHaCGKrlCrDqgQuBtjZznOVGSDg/mjx/iGRLC8RzO6rLWZbX5R/oD7rTcDQv
-         b9+HBmbc4J1yOoGFzHyrxAKsHZvb0krxo5B2Kpvcuhv38mG8UMlO1BuMa4I0uzdrbJDr
-         R5xyZp+du8anYkL3bwthEKE9AgXTNcgDpbg0O/Ue00ZxiYxmE40XUVRZaufKVofgs4Fu
-         59ZkDR2rjSh533RDdl0lS49r7PH/UNAib8bLF0rdmDTecFSrBXXF10XUr3gsJFLP9Rd+
-         XxUz7pOpwyM2Gjo91lY9k5fhs7LYPmxTpSPEqv7wjUFLtQ2n36HcwTF/ai3CH7FjPPmO
-         DbUg==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797002935; x=1797607735;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+        d=gmail.com; s=20260707; t=1797008285; x=1797613085; darn=lists.linux.dev;
+        h=content-type:cc:to:subject:message-id:date:from:in-reply-to
+         :references:mime-version:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=cY04x37eU1GiyZa2HoW1lK0BBnr14Y2EWQMV2+v9M2U=;
-        b=OeuGMW2ypN7owyETb3/QONJijqk4XU+1lglnmln6Ug3MXduaHL0JnPQL3QsoKKKZfa
-         p2OEb0d+9Q7tQCZAj1+68FOr5jDUWIsEq30CbnKqdN/LWqn1ma9JmDkiB0T3SmHvdFWp
-         A64+IRz6MXSKnR705MkBV9YCVjmGNIcY6AIWUmBtVPsK+/XBN89d8uKttbkPyqjxOKii
-         lViWzQq2jSLjTuc5IiDMup9DXUbA8np+XA3QukC6MBg57HLuL2AnT+7ATrhDoe8s+Sot
-         2Uc7ae42naxXA8qgs2N3mS3wKuWu2vtZDth1pz3TEfSwt1+JEfOgF1lDGD3GpCWOjX0O
-         XHvA==
-X-Forwarded-Encrypted: i=1; AL+hErFk+vXeegwrko7z5euixMYM4HKM94PiRPBCCtEpDgrlvS73JBruVJxIjDw4otHPN8OKJ321KaZkEc9HVA==@lists.linux.dev
-X-Gm-Message-State: AB4q+uErRFd8ABvWrdEA3bV3kr0R1tV/ZRqPZfZE0yP1Qd4WaM5jRJRe
-	G8ajCamGBBtMmMU2ui9dyCPmcJ6yYO7J05C2qbsBmcztnvcoqWbifeMC3Ynsl+g7TYcSeagMKhb
-	y/X9R3faDBF3MmN6o4zpk9N7cdAGPTMk=
-X-Gm-Gg: AZFdTZfwvyC2ga+ZzL55QZ+e1+Bv7O4jQKJCHFjF1ngSuapH+JoMzOGZkx9cF7mpKl9
-	95y+WI2uxssY54g5KaYApsB7U/oV6aBVdmVSXqNjZeb4BddQOb4QCZKVGxvQZYK1REmI5s4Dx/G
-	hf7upigup2l696PjgouoW0GpLKiikvLVP+EjAl3JxLprsT5DvB5iVSpE3XK2o0ehvDN83eOChZU
-	tGNerFOOr4A0qXPIWsG7AbBFISiuKIB7q66Akxp8BN+c7OlmEwwjJTZG5DI/OkW2Ds9Mx2iPFjt
-	a4yRfQv1jrNIdzfj75Ct0Pe0NHzF0WCmWUbxN2QdjOabRA7OTdByavLc3of3x2FEvynQ1MtLfO5
-	Pz2XQQ9I3k1+W2SLbchDBWtF9adIJSbAJifGjCsSRcZOfs3dR6XMzmrkl8vA5UkH4ZDQa/gOqVC
-	ilxkbEyreQXLe8hl5HuG/DKmvyl+Bt3sWxF4tZqtiqO8XmURMHm3tQcEHI
-X-Received: by 2002:a05:690c:f89:b0:8b4:e10f:bef6 with SMTP id
- 00721157ae682-8b75eafed47mr15106117b3.43.1797002935076; Fri, 11 Dec 2026
- 07:28:55 -0800 (PST)
+        bh=HuJnN3PBw9kRJsiIHpaN5qnnJ3AhGb3UM6yxXBi3JMI=;
+        b=CF5Av2jvD+qnkCDOWYOSji2Hg+vAffqmL7QIreZleOMwTJ7nWF4EPMt0O6fZhlb5qF
+         jvO9X5Eogb2GesGAFfzOjwgZBQRLzsxwakTP50GOoiWrXOmFYCm5Tr9CMujfQlXttWNh
+         O8+PD9z+nFyXNFrcx/i59he3YzQkTY3+wCkU/+D+ugz+zrBYgPOJljd0D1lM63dgWqjQ
+         CxaNLy0gcXQ3SWpYCf3pJGwOrFQKlFoVKAId7IGz9//UeE2uBRQ4B+OLLyFJMnG38ICH
+         X7t5UO2g3CAyP7XgL16JqrKBSkoN5dSE0400WrFcd8BjBflFaIbDnEMPau6gJvQn1Nc6
+         iXXw==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797008285; x=1797613085;
+        h=content-type:cc:to:subject:message-id:date:from:in-reply-to
+         :references:mime-version:x-gm-gg:x-gm-message-state:from:to:cc
+         :subject:date:message-id:reply-to:content-type;
+        bh=HuJnN3PBw9kRJsiIHpaN5qnnJ3AhGb3UM6yxXBi3JMI=;
+        b=Kngf96Nk0Z0Kew28Mvr4HrbJR84fVfGDRqNHVtk4wdE/gjcu99eo3Tr9PUeeu90H9o
+         jwf5PZgWpqkIPYrJZODbcg6TDXGwtFsRvB95GSIeJBG5MAAgCutiINP2qTlHplQH3Tzx
+         gHkw1K6dWfVLkRSM4VQ9TvYMl4LyAzW/pu+baBk353AAnAyYwEvI05Mzh4j1jYXHk7OI
+         sWsGNELEYXsiLGK4iPniNSpjJYJQKq0+o34h5bn4dCr97bdh4lpaSjo7n4kRhhoT94jg
+         LYy2O1yevIGhQjX7cwQtOIWhsS8d8EL1gCpVch2qXYrNCIJoIAYzl/uGkvtJWYJPrmyY
+         w+0A==
+X-Forwarded-Encrypted: i=1; AL+hErHG6DwofZ1FKARQ0CVCxYNHlOrzT4xU9DCDQF7+CDMZBpYvYLZSGmOhOTqxjHV02FuQSy5J9lK9e+kKMg==@lists.linux.dev
+X-Gm-Message-State: AB4q+uHYXa1X2/U4JA1oe7q8C/08719KxazYiMYUMXLvUAoKDD6PRXFx
+	gpsZP+n4TdRvTTmhMSFBv/z4EJQXtFxE9GPZA8tmmbrIBe7FNHLKjOwftC/Xc0Ote/PuayCFfGv
+	f/IC46jgd7kJ2v1OkTHMfQ/lAZ5Bf4tQ=
+X-Gm-Gg: AZFdTZe6jr8SpvagUyJ8yzX7vUB2ZRexSZmOyJ/cAxF9L7xgWNL5bqwEA7/9QVZJkDV
+	nlP98BC3D1Ii0s1SMY7f/hVZOvLevLawxHA4cdCkdGh+BpABPMb5bxu20vtJ00QyMlUwhhLvVWS
+	XK7Gyq7ReP+yhst9CfakmdKOSbJY5ulZ2q+0qDt7BAalQ3c7rnBct1lA5CB7jTgRkwHpqG4J/sC
+	sJM7XaNH0fPdMAUil3gL1ysAKWYUywnf34Jg8QIdur+eiHzxATL0+7bPGgQkgcfwCbV+8PeMSTX
+	fk/tprG9YE7le4OPm9xgIMRePULnGE1/cX8JuJOVPj7CmxQK5Z1MBixrQh6JnAmlBR45j9nWWd5
+	PAIytheTQozfQxSFWmr9/fNk81pcm1B8M+YELwBIIV4UIsM+xEzXQBtfyzNjbR1iYHB7dvyxTmm
+	8lN9cQPC7qcwMxQZY=
+X-Received: by 2002:aa7:db5a:0:b0:6ba:6667:a330 with SMTP id
+ 4fb4d7f45d1cf-6c16c7bde14mr1597258a12.30.1797008284972; Fri, 11 Dec 2026
+ 08:58:04 -0800 (PST)
 X-Mailing-List: regressions@lists.linux.dev
 List-Id: <regressions.lists.linux.dev>
 List-Post: <mailto:regressions@lists.linux.dev>
@@ -105,98 +104,56 @@ List-Unsubscribe: <mailto:regressions+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:regressions+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-References: <20261210-fix_hfp-v1-0-b1abf827d314@oss.qualcomm.com> <20261210-fix_hfp-v1-2-b1abf827d314@oss.qualcomm.com>
-In-Reply-To: <20261210-fix_hfp-v1-2-b1abf827d314@oss.qualcomm.com>
-From: Luiz Augusto von Dentz <luiz.dentz@gmail.com>
-Date: Fri, 11 Dec 2026 10:28:43 -0500
-X-Gm-Features: Aa3M54rvTE2vF66nsJd2Lh1WUM5rLC1ggfqsLYCydLoa68m774uD8ffunNlL5ws
-Message-ID: <CABBYNZ+m3aWD3-XALg_XJt+zHF4symOyUXTvZ6T_2Z1gPVi9Ug@mail.gmail.com>
-Subject: Re: [PATCH 2/2] Bluetooth: btusb: Fix broken HFP over HCI data path
- for Intel controllers
-To: Zijun Hu <zijun.hu@oss.qualcomm.com>
-Cc: Marcel Holtmann <marcel@holtmann.org>, Zijun Hu <zijun_hu@icloud.com>, 
-	Luiz Augusto von Dentz <luiz.von.dentz@intel.com>, linux-bluetooth@vger.kernel.org, 
-	linux-kernel@vger.kernel.org, stable@vger.kernel.org, 
-	regressions@lists.linux.dev, Kiran K <kiran.k@intel.com>, 
-	Thomas Zeitlhofer <thomas.zeitlhofer+lkml@ze-it.at>, Marton Toth <marton@martontoth.dev>, 
-	Jens <kessmeier@t-online.de>
+References: <72c71247-8b54-4820-b25d-34f659e7f957@app.fastmail.com>
+ <20260204153402.GR2275908@black.igk.intel.com> <0d13a547-5f4c-4d5b-83e2-3530469d36c1@app.fastmail.com>
+ <20260205103129.GT2275908@black.igk.intel.com> <1654dd48-c86b-4756-82cf-d1fec5732d60@app.fastmail.com>
+ <179648820320.14288.1822100622136732138@gmail.com> <axZ9L7RaWLgN6yt8@ashevche-desk.local>
+ <179675379010.7778.4448134525128150564@gmail.com> <axhU0upicWj833pC@ashevche-desk.local>
+ <CAG6q6aXQvkFjXvVHjy6ZfNCBjqOWKzB6hOx8WD31AoBcqm5S5g@mail.gmail.com> <axvt1Omu2s-thviH@ashevche-desk.local>
+In-Reply-To: <axvt1Omu2s-thviH@ashevche-desk.local>
+From: Javier MV <javiermv@gmail.com>
+Date: Fri, 11 Dec 2026 13:57:27 -0300
+X-Gm-Features: Aa3M54pJP7aQ8d3pfN4tJVfeXTpnuL0-dagkXkmBDVYDkuhOKPQYdBlpR_CK3-g
+Message-ID: <CAG6q6aXzyYWfUnO_oQCfai1Ch6UGHBgVGUKe43aV7kQ7pc25+A@mail.gmail.com>
+Subject: Re: [REGRESSION][BISECTED] Lenovo IdeaPad touchpad does not work when
+ idma64 is present in initramfs
+To: Andy Shevchenko <andriy.shevchenko@linux.intel.com>
+Cc: correctmost <cmlists@sent.com>, Mika Westerberg <mika.westerberg@linux.intel.com>, 
+	dmaengine@vger.kernel.org, regressions@lists.linux.dev, vkoul@kernel.org, 
+	linux-i2c@vger.kernel.org, linux-gpio@vger.kernel.org
 Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
 
-Hi Zihun,
+On Fri, Dec 11, 2026 at 02:34:28PM +0200, Andy Shevchenko wrote:
+> While I'm still thinking on a better approach, can you test this one
+> https://lore.kernel.org/r/20261211-pinctrl-intel-mask-before-irq-v1-1-362347f5f59b@gmail.com
+> and tell if it anyhow helps in your case (it sounds familiar, but the
+> case there is slightly different, I would like to sort out if these
+> are for the same root cause)?
 
-On Fri, Dec 11, 2026 at 12:31=E2=80=AFAM Zijun Hu <zijun.hu@oss.qualcomm.co=
-m> wrote:
->
-> Broken HFP over HCI data path is reported for the Intel btusb
-> controllers with the VID:PID below:
->
->   8087:0aa7
->   8087:0a2b
->
-> Core spec requires [Input|Output]_Transport_Unit_Size of
-> HCI_Enhanced_Setup_Synchronous_Connection to be 0 for HCI data path,
-> but these controllers reject 0 with "Invalid HCI Command Parameters".
->
-> Fix by setting HCI_QUIRK_BROKEN_HCI_TRANSPORT_UNIT_SIZE for all Intel
-> btusb controllers, to avoid the same issue on other Intel btusb
-> controllers.
->
-> Fixes: 3efdadae3a25 ("Bluetooth: hci_conn: Fix SCO/eSCO Transport_Unit_Si=
-ze for HCI data path")
-> Cc: stable@vger.kernel.org
-> Cc: regressions@lists.linux.dev
-> Cc: Kiran K <kiran.k@intel.com>
-> Reported-by: Thomas Zeitlhofer <thomas.zeitlhofer+lkml@ze-it.at>
-> Closes: https://lore.kernel.org/all/2026120426-presume-haven-a398@gregkh/
-> Reported-by: Marton Toth <marton@martontoth.dev>
-> Closes: https://lore.kernel.org/all/1796755965.e9e408db17dc@martontoth.de=
-v/
-> Reported-by: Jens <kessmeier@t-online.de>
-> Closes: https://lore.kernel.org/all/8ae088be-b298-4f6a-8919-ccf81ffe06aa@=
-t-online.de/
-> Signed-off-by: Zijun Hu <zijun.hu@oss.qualcomm.com>
-> ---
->  drivers/bluetooth/btusb_main.c | 2 ++
->  1 file changed, 2 insertions(+)
->
-> diff --git a/drivers/bluetooth/btusb_main.c b/drivers/bluetooth/btusb_mai=
-n.c
-> index c18844e3c5ab..0e4c42904f88 100644
-> --- a/drivers/bluetooth/btusb_main.c
-> +++ b/drivers/bluetooth/btusb_main.c
-> @@ -4615,16 +4615,18 @@ static int btusb_probe(struct usb_interface *intf=
-,
->                 err =3D btintel_configure_setup(hdev, btusb_driver.name);
->                 if (err)
->                         goto err_kill_tx_urbs;
->
->                 /* Transport specific configuration */
->                 hdev->send =3D btusb_send_frame_intel;
->                 hdev->reset =3D btusb_intel_reset;
->
-> +               hci_set_quirk(hdev, HCI_QUIRK_BROKEN_HCI_TRANSPORT_UNIT_S=
-IZE);
+It doesn't help here, and it doesn't look like the same root cause.
 
-I don't think we need to set this for all Intel controllers, only for
-the EOL ones which will never be fixed (if they not fixed already).
+I tested v1 on vanilla 7.3.8, without my local workaround. Times are in
+seconds since boot:
 
->                 if (id->driver_info & BTUSB_INTEL_NO_WBS_SUPPORT)
->                         btintel_set_flag(hdev, INTEL_ROM_LEGACY_NO_WBS_SU=
-PPORT);
->
->                 if (id->driver_info & BTUSB_INTEL_BROKEN_INITIAL_NCMD)
->                         btintel_set_flag(hdev, INTEL_BROKEN_INITIAL_NCMD)=
-;
->
->                 if (id->driver_info & BTUSB_INTEL_BROKEN_SHUTDOWN_LED)
->                         btintel_set_flag(hdev, INTEL_BROKEN_SHUTDOWN_LED)=
-;
->
-> --
-> 2.34.1
->
+  boot  patch  pinctrl probed  LPSS probed  IRQ 27 disabled
+  1     no     2.921           1.023        2.518
+  2     v1     2.789           1.059        2.741
+  3     v1     0.947           1.095        2.779
 
+In boot 2 the line was already disabled when the patched code ran, so
+it doesn't say much. For boot 3 I put pinctrl_tigerlake in the
+initramfs and blacklisted i2c_hid_acpi, so the patch masked the pad
+interrupts before LPSS requested IRQ 27, and nothing reconfigured the
+touchpad's pad afterwards. IRQ 27 was still disabled, after about
+100,000 interrupts, while IRQ 14 (INTC1055) had none. Pad 82 still read
+0x80100102 at the end.
 
---=20
-Luiz Augusto von Dentz
+In Timur's case the pad interrupt arrives through the GPIO controller,
+where GPI_IE masks it. In mine, GPIROUTIOXAPIC is set and it goes
+straight to the IO-APIC, so GPI_IE makes no difference.
+
+I have the build set up, so I can test other patches. I can also send
+the full dmesg of any of these boots.
+
+--
+Javier MV
