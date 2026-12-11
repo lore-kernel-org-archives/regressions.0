@@ -1,125 +1,95 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=205.220.168.131
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.43
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797026860;
-	b=2Ku+Bp+1OpmimuEatKkQVgCl6NcmmoUot2dUaVORkdMzNneUtnVhLIr0SGyorLoiXQig
-	 vu1MgJLS1wbTJT4kg9Z0OyvUUnBc3YasL/FCKi1nqxQoXQWR+uUq60fk1IAUvbbuoIiaC
-	 lJCuD1DFmLuLseJHj7znPdj7CcDIgC3p1agv/EeSLoGrcNXCpNtN/GZ3DZ3XDRDI1dKJb
-	 HEIfSirGX2j+y0Ss8dWLYFHzB3vrNBAG7xzWw9UYTeQ9l2QeWAc3UBQB5f6OVrrhOL0NE
-	 F+jBT3KpmWFPCDT1eGoE5FGfmIaqqWbPXYcRGO0TOejNTkP4+czt6TFsVJUkOeIl0Cg==
+	t=1797027137;
+	b=4Boch+09oNCOfrm7YZjqPzHuLRONP9P9z7L42KqD5wWaaCO9newQSzTXMrTFCC/jqRZG
+	 sj46CiE/pMuGCBwzw3acRD5VxqAqYSWDxrEoRt2wZT8YbGz2Q9GftGMYYsrM4NbmBXjzl
+	 m7M4Y9Q5SxvOtV+o6SDW6zvrAUUDjyAri2Az6cL+q+hJRwDgieTZHPx3f+FyqAyP1Fbgx
+	 FaAuI94cnL5pERsFf3VM8km+Zj6NBOQiumYjjcZV0qTYO7aqAjv1Exdlrlo+i3GcidGGl
+	 1YR3EE6zvB2s9gF0Ad8F3lwRUzN5a7JOz1+sw5JywD/B48Rp5OGe2jZjtkiRfhQ2DfA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797026860;
-	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:
-	 DKIM-Signature:X-Google-DKIM-Signature:X-Forwarded-Encrypted:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:X-Received:Received:Date:From:
-	 To:Cc:Subject:Message-ID:References:MIME-Version:Content-Type:
-	 Content-Disposition:Content-Transfer-Encoding:In-Reply-To:
-	 X-Proofpoint-Spam-Info:X-Proofpoint-Spam-Details-Enc:
-	 X-Proofpoint-GUID:X-Proofpoint-ORIG-GUID:X-Authority-Analysis:
-	 X-Proofpoint-Virus-Version:X-Proofpoint-Spam-Details;
-	bh=p5Zh7n/YDG0GnVtTVTfEDSsrGcr2GZic1B8p51MRkWI=;
-	b=gn6aIS/eh+oBwQ3nI/fvrQGuvYm69lPdxR9SxVwQh8BsOnLybQI8Ga6TfZasobnthJus
-	 NbTHWkiR2Jb6qlH1zoIdwfDNjI4Ma9XSY0efJICZ1//tJfApiM7nPbyPO1wCFR4l/WrLJ
-	 VYFA2rRPAKQ1ZCRenNA2XgB9IK3CYgBjPbAA+Tq7lsYbHpMRJilicR/hjkwbJhUs6G8yt
-	 wVj8dMmHlwbbPsmjeo8g1llytaMeUrW+bYk52miFH8Nz/+f9vjC3+JpTpc3nXv6Tt5G1q
-	 Y2xmlVEDyotDyaHksXpVNSHc4Fs2wDT8r7T0sI6saWWhraPGo7JcCsM/MTisbSolYWA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797027137;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 Date:From:To:Cc:Subject:Message-ID:In-Reply-To:References:
+	 MIME-Version:Content-Type:Content-Transfer-Encoding;
+	bh=CJxbF0bNUBVN5qYeGL8oaCEF/HGf3hi9AW7wVwqcpVo=;
+	b=uVWXvYs2KiPtjYUpKSic36mHCYh0RNjdima3ARl3aL9xsWv0tGrRy/k+c5a/gpkVb2Lq
+	 OG+5+UEVVOs5gOTenl25VXVKc+GIsR5bTBeNumGd+4nnsLq3JzG9k10jj1ieI9ERwoZ00
+	 hJkNuW0aBwN3N2PpmVHpw06PCI+smVdjiacMR2MvKv3+vDAN8mIT/NaaMOo0s/M5p4jRq
+	 NR5LwwK5tybtXtdOLwXrusG2DoGfN0FLfztpE9HgPpEDCC4H8DVo57FsYKqA/LLERGcFi
+	 U+Zv7yR/RBowKXbNZz3QckGhN+cNkhcnoFeu1n4eOfEk4E+1vKfahxJRqdxhdE3IyCQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=oss.qualcomm.com;
-	spf=pass smtp.mailfrom=oss.qualcomm.com;
-	dkim=pass header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=THyNMzfD;
-	dkim=pass header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=beUdLst+;
-	arc=none smtp.remote-ip=205.220.168.131
-Received: from mx0a-0031df01.pphosted.com (mx0a-0031df01.pphosted.com [205.220.168.131])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=ujj2OgS6;
+	arc=none smtp.remote-ip=209.85.128.43
+Received: from mail-wm1-f43.google.com (mail-wm1-f43.google.com [209.85.128.43])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D2CDC606A334
-	for <regressions@lists.linux.dev>; Fri, 11 Dec 2026 22:07:39 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D2CDC606A334
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=oss.qualcomm.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=oss.qualcomm.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AA476606A325
+	for <regressions@lists.linux.dev>; Fri, 11 Dec 2026 22:12:16 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org AA476606A325
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=THyNMzfD;
-	dkim=pass (2048-bit key, unprotected) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=beUdLst+
-Received: from pps.filterd (m0279867.ppops.net [127.0.0.1])
-	by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6BBKuhb71764990
-	for <regressions@lists.linux.dev>; Fri, 11 Dec 2026 22:07:39 GMT
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qualcomm.com; h=
-	cc:content-transfer-encoding:content-type:date:from:in-reply-to
-	:message-id:mime-version:references:subject:to; s=qcppdkim1; bh=
-	p5Zh7n/YDG0GnVtTVTfEDSsrGcr2GZic1B8p51MRkWI=; b=THyNMzfD2LZC711Z
-	kzmLPgrPvPecffjs/DzuEIvCS2/340ik251cVOURsVD+KcrGcRXgDkGOb+iOXE5l
-	ilkXFaV3bpCxuukGRxb/dqmrNjjfXJASH0u/g71bUwtwzwUeptKlSVPw5hynsinm
-	WfcCu5PhdK2gUBBziqTSGcT5qd2SSDa+aaXikFohSG6WrRuCgwCTGvlcQ8t9fm23
-	RcCt5wcmuxN1kQoINVw9ecuyVvJEXykxMe2haxOY5GM7pid9jEbSJaaDB4bY4GVw
-	MZ79FJW3AdVK4H+8kQxC2Wmr+9cODXr7QnHH1LPxogPHWYn1eyFUxKMehSXIu1Zn
-	6jmjNQ==
-Received: from mail-qt1-f198.google.com (mail-qt1-f198.google.com [209.85.160.198])
-	by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4jgrnfr9vc-1
-	(version=TLSv1.3 cipher=TLS_AES_128_GCM_SHA256 bits=128 verify=NOT)
-	for <regressions@lists.linux.dev>; Fri, 11 Dec 2026 22:07:38 +0000 (GMT)
-Received: by mail-qt1-f198.google.com with SMTP id d75a77b69052e-5383d650f2dso34108601cf.0
-        for <regressions@lists.linux.dev>; Fri, 11 Dec 2026 14:07:38 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=ujj2OgS6
+Received: by mail-wm1-f43.google.com with SMTP id 5b1f17b1804b1-4bb64ef5a14so14219975e9.1
+        for <regressions@lists.linux.dev>; Fri, 11 Dec 2026 14:12:16 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=oss.qualcomm.com; s=google; t=1797026858; x=1797631658; darn=lists.linux.dev;
-        h=in-reply-to:content-transfer-encoding:content-disposition
-         :content-type:mime-version:references:message-id:subject:cc:to:from
-         :date:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=p5Zh7n/YDG0GnVtTVTfEDSsrGcr2GZic1B8p51MRkWI=;
-        b=beUdLst+iRgxJFlJvT2WuIloXwureEcbCn90IyHs4HVfP2hptRsVMPfR/RRtqu1Goo
-         4pB40Z893trOd4VFHkMOaZWkOc5O3oZnE1ZwFlb8EFGqmwHQUoDZUuHwZOA1WLO4TCfN
-         DtFI9+Cqu+gU3j5oFoQjUeDUrVlmSV21rLy+QQca00/0TsWmXqOgiiPoPMhmU6LsoyML
-         jLwl4VdHRAT+4ICYXAZ8uxgaarfYbVDoAQSNeKWugITBiQ3xGD09L5MfcfIGJn9gCodf
-         OMKcof0S5XPspjKgYFSTftAS+koLUgQwZQ3lXYxhWpMtRz+neZc9rXsRP/vW3Pq6m7/R
-         kE9Q==
+        d=gmail.com; s=20260707; t=1797027135; x=1797631935; darn=lists.linux.dev;
+        h=content-transfer-encoding:content-type:mime-version:references
+         :in-reply-to:message-id:subject:cc:to:from:date:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=CJxbF0bNUBVN5qYeGL8oaCEF/HGf3hi9AW7wVwqcpVo=;
+        b=ujj2OgS6ecWllPy1assfJIA3xZmC1ACRu7KDmwf8CFdhD/1HuLHc0fo1Bdn5i9Gjcw
+         ecdtwipvF8yqKCD56QhVTgJscVi0kxfbYXhD39eyJ5miw8x3fqgfLtZQxlY3RlVdPn9z
+         8OdAwS+F+/Q0Xo+Yo6Lw+ZaS+hzS5u3TwspMLcJqEftdcJ1Jt4OHJYl5dVyVZMWHjP6Y
+         XSVFjTtfZvx3B31qvgUulpThq0R0xDev/p0jWGJtKEioHMdgeDa8PvolLQpYzxFHtC5X
+         szuDUt5BpAWaCLloi8JFsDfswmXwUUiTUj7rWlz8x5t67gWkkXcABhzvp15WpegBz9NC
+         CYFw==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797026858; x=1797631658;
-        h=in-reply-to:content-transfer-encoding:content-disposition
-         :content-type:mime-version:references:message-id:subject:cc:to:from
-         :date:x-gm-gg:x-gm-message-state:from:to:cc:subject:date:message-id
-         :reply-to:content-type;
-        bh=p5Zh7n/YDG0GnVtTVTfEDSsrGcr2GZic1B8p51MRkWI=;
-        b=iJPtwOh/DDSsUgPKF1+WJHR+Ssv9XfZ3OyR4RIpkj7m2+nd+0fWdOcZ9dlW40U/PW2
-         UtfdlKElMWWvZ07NG7QgD2FWspeMFq+w8VXpsD+umKNXiewStRfhAlgqyeNOd4v+7qw0
-         qJnYLc51hlGaDJABWkzznq6KKz1LHeL82JGnSXLi5rLA9JNsQcvKxGhqv0tGrOhBs8OE
-         UllsuwyboeX7PvweKM3b7xriOX7AkdII+dhan5yjQTJefyWaipTlIwEG0uxzvj7F1frX
-         7x2hpY/+ezTUJGH2RRQb5tUDXF/amXMrevvnkOcO6w8GAJi5xwsrVW5JVmEG06+DPTEG
-         qDAA==
-X-Forwarded-Encrypted: i=1; AL+hErGNOOwohVG/SAMKS5/hBW3dyWnUO4wkfrrgGkcYDVVxc4uBXNOE6xyLeiNacvIe+nb+Hui3NTd1mRS2tQ==@lists.linux.dev
-X-Gm-Message-State: APuU4Z9/0VhLfvjAVZm8o2Nw/3oKiTWNH7W/Ftw5QbotZIp4Who70KXZ
-	GC8QOhT+idAf7ExmLAgjWF+xlvuzSk3GODN77EOzrdDUh7wfBJIwsGx5gDdLpnylvXbIJBxfSVo
-	aektw3SWw//I5LlU1pzb/zxuN6Y8feoZcQ0SzPtL5hdixmVCKIP2qfjFDYlg+Cn++Gw==
-X-Gm-Gg: AZFdTZfOWDeiSBFvCfSGi5M2BPxGTJwJINnPD3wiyR9zQoXPaaQ2hQ3TCxT1+eaueVO
-	lHhn0AAZnExLEDe84s1iCp92KzWLpNHlMW/HtxPnumtNsNMQVraU4KHVlcZYCZGQYcCmQ8E8Rvi
-	Hh6Vle+6XEHplurBgSvn3vvutjwMpEQwyUoY7K3Zi9xMOen4R8Syk2BDYOntExqY8rwWAQ2bf+G
-	eoEAIiD2mnjpy4f1B3aVZftWAHuJeF1bqnRhdY5rr5IRyyiS0pW8X3zgcg5bAhWiVvJb8/qcJvd
-	MUbm+waDpwCm9jloD3y+5Vms0a4qf+XMy+k/UfRiRjrCRS/cn2ATNihyyDNgRKIcTMUDWN3FuRy
-	s2gjpLwf6/8D3Kfq7qC7taPMfPcZ7MrOMTK6r6ebV9M+L0ljdoB4TEPvo46hRmFGe9kUudBA3vb
-	UHGYr9NxPXIuP/w5EaaS4lVZw5XHwj+gCDOkIa9nMAfTvt0qZbKcnwiJAdBzg0sDBzJNBJDdOuJ
-	nLuaxE=
-X-Received: by 2002:ac8:5d90:0:b0:536:6f7d:1144 with SMTP id d75a77b69052e-55e991bfba3mr68257151cf.19.1797026857799;
-        Fri, 11 Dec 2026 14:07:37 -0800 (PST)
-X-Received: by 2002:ac8:5d90:0:b0:536:6f7d:1144 with SMTP id d75a77b69052e-55e991bfba3mr68256851cf.19.1797026857298;
-        Fri, 11 Dec 2026 14:07:37 -0800 (PST)
-Received: from tern (2a01cb0807de0d00b3e43f06996e032e.ipv6.abo.wanadoo.fr. [2a01:cb08:7de:d00:b3e4:3f06:996e:32e])
-        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bc28ae66fcsm52793865e9.3.2026.12.11.14.07.35
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Fri, 11 Dec 2026 14:07:36 -0800 (PST)
-Date: Fri, 11 Dec 2026 23:07:34 +0100
-From: =?utf-8?B?TG/Dr2M=?= Minier <loic.minier@oss.qualcomm.com>
-To: Anandu Krishnan E <anandu.e@oss.qualcomm.com>,
-        Srinivas Kandagatla <srini@kernel.org>,
-        Greg Kroah-Hartman <gregkh@linuxfoundation.org>
-Cc: Ekansh Gupta <ekansh.gupta@oss.qualcomm.com>,
-        Arnd Bergmann <arnd@arndb.de>,
-        Shawn Guo <shengchao.guo@oss.qualcomm.com>,
-        Andrey Derkach <gabin278@gmail.com>, linux-arm-msm@vger.kernel.org,
-        linux-kernel@vger.kernel.org, stable@vger.kernel.org,
-        regressions@lists.linux.dev
-Subject: Re: [PATCH 4/6] misc: fastrpc: drop the DSP-response reference on
- channel removal
-Message-ID: <axxy2eHhgMi4rvXo@tern>
-References: <20261127104354.8452-1-srini@kernel.org>
- <20261127104354.8452-5-srini@kernel.org>
+        d=1e100.net; s=20260707; t=1797027135; x=1797631935;
+        h=content-transfer-encoding:content-type:mime-version:references
+         :in-reply-to:message-id:subject:cc:to:from:date:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=CJxbF0bNUBVN5qYeGL8oaCEF/HGf3hi9AW7wVwqcpVo=;
+        b=sfOyteiV6TjrKcWGmQ/FBowory7lvT67IW+vZexcS9y/EsogqeFlm6Z3N2u0EG4RDM
+         9TZBnq6+aUL4di650TFLZCXg9kgYUG+PavvG/VCle0B4eDwf5H4TCkN/+5IAkk4wsh2x
+         nuc8JlbXa6WWHABcIQ52hN7k7GBxDoWz2smNXO1GyOUgdMaiQkxLGY0xqCrGFn/HwbJK
+         Ec9O7GBvtbw4rOXNon3qwu4Cu5KZuGieH2GUI72SiK/N183rPQlDam0LTCIf80TEw3W5
+         ameZAVJ3qT5i2cPYEKr7NbnjTfqqoqpNVdTDzq60MiFAbWSrCr9yNE/Xk+Bglr/K/+4g
+         abng==
+X-Forwarded-Encrypted: i=1; AL+hErFlA8NMbyu3vAj+LqzMz1xddtovbuxvbdq/0KulC1SqUGcRQl27C5egTeXY0KbuXkg/zNxI97zGBVvufg==@lists.linux.dev
+X-Gm-Message-State: APuU4Z8t7CV7tODNloaduKQlxrHDfclI1tV5UwKWsZgX0HVQ3LbGf5Zr
+	Cx9/7iTUrdsTx+qlDw4VNssp3uBVQtEDQBcN/l7l8H4Ft0XWf1tjO2xs
+X-Gm-Gg: AZFdTZf9c4dtDDrsWxw0CP99iEFP+7/cKBVwOiZjwHYSG3pgL4GEm0beMPxAiT2U850
+	vYwRCONnZRNW5zJA+plpXhHsqjb/Ip7dfgtiy6e9W45MPfUbD6byymM2nyw8FCvnYFdo/azbv1B
+	ncdF2ebekvM8Zj4QxoI2PB7JTqObA7C2A10Eneohe2oDVjcodYWSw5l4LCUU6L7bHY8wn3MN7CZ
+	o6WOqQ3vjmfwIpnN5p46fg497G3MgnFcNQjjiQtFhS2cd0FDORoUdwvrkawGrnjy4aXJXgngfN3
+	jayfA+8fHbhSDsfBkfP5OXkdAYtLnsXrv2KCfeaUgXZ7d+o7o45J1zISWNQgkk9KCHlHVUYCiKQ
+	dwhiT96wJYEg1DEJAu7WcBdI6JpW97iW8ySTvg2qBU6rqgE9q1cDqFAl8jwWhk05Wp4PK8UG2R7
+	HY2T/LxruQBBd7M79vRprh6fzuWMKCnH7vBnnWJyZyXp1d/Om8Q5JMilO/b/O4hsrrShlcBZHC+
+	M5Yxmh+IKkgVS6pbJ30AbTLo2Z9oBdP76429SWdYGcmhhFcoG+U0lCRqKsXds9S0BVc5Cp0ArTT
+	Tzb+u0oGfac1+crTFCfCh9a1w11+nPA9raegFc8ZJXWckLGXdcmS/MS1lo4D
+X-Received: by 2002:a05:600d:82c6:b0:4bc:309e:7353 with SMTP id 5b1f17b1804b1-4bc309e75a6mr30369065e9.8.1797027135120;
+        Fri, 11 Dec 2026 14:12:15 -0800 (PST)
+Received: from foxbook (bfi64.neoplus.adsl.tpnet.pl. [83.28.46.64])
+        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bc27a3ca90sm63066465e9.0.2026.12.11.14.12.14
+        (version=TLS1_2 cipher=AES128-SHA bits=128/128);
+        Fri, 11 Dec 2026 14:12:14 -0800 (PST)
+Date: Fri, 11 Dec 2026 23:12:25 +0100
+From: Michal Pecio <michal.pecio@gmail.com>
+To: Antoine Leung <leungantoine@gmail.com>
+Cc: Mathias Nyman <mathias.nyman@intel.com>, linux-usb@vger.kernel.org,
+ stable@vger.kernel.org, regressions@lists.linux.dev, Mario Limonciello
+ <superm1@kernel.org>
+Subject: Re: [REGRESSION] Sony VAIO SVP13215PXB hangs at xHCI handoff on
+ 6.18.67
+Message-ID: <20261211231225.5c512aff.michal.pecio@gmail.com>
+In-Reply-To: <CALwWL8V4ttU5127i8RnjnFcP9dAgSCFrEL1462pHq_P4nf8TRw@mail.gmail.com>
+References: <CALwWL8V4ttU5127i8RnjnFcP9dAgSCFrEL1462pHq_P4nf8TRw@mail.gmail.com>
 X-Mailing-List: regressions@lists.linux.dev
 List-Id: <regressions.lists.linux.dev>
 List-Post: <mailto:regressions@lists.linux.dev>
@@ -129,136 +99,64 @@ List-Unsubscribe: <mailto:regressions+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:regressions+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=utf-8
-Content-Disposition: inline
-Content-Transfer-Encoding: 8bit
-In-Reply-To: <20261127104354.8452-5-srini@kernel.org>
-X-Proofpoint-Spam-Info: AW1haW4tMjYxMjExMDA4OCBTYWx0ZWRfX0T/hhGqyifyu
- zgAWLQSzzXZj7OEnddjvRr8os2p8BpJkL8rd+2Aw/ZhFWWvKXC5uwuza5sEznjia3UNHn2Ca0Fx
- cHuS7M/rbF5Uscy5BlQOL8a0Cbg5q9s=
-X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjExMDA4OCBTYWx0ZWRfX9JuDnk/W8Hxc
- /xRjdkRwOOENHOPDqslJVMC39QCoXPqsVF50xAn39D0FwjcDsaTJ5LdhixVKff0UYurXREf9/gU
- miERsD9tPCWb60mH4ivs0uFza2EQIZJHMOcQuigWBNiUjtjLLnCWYFQdtkkh0LuDFszBkpoqtgh
- xbF8fUU0C7Dhs4y95d5j5OOVYS2QqUddIn1Iow6kXQXf9NuHSxT4x2DzNzRPBWt1A1CnKKAsCD1
- yqijkNSAm3uZ2BWwitCrAIBy612eswW3v5ywYHUiXbqKka3ZGEAo7UOrb6KHkGsq19XXbjho9O6
- Ye1dlkXrBTVAYienX9Z4uKK08wsGhEXEgXzm+s33EBvij5YD3ChA4ijAwgWs5v8vaoVYnTgo7Bf
- 3QHLaEDp6EEPgz54aukogwSk7FiZFX/anrMJWwLB4P01QC0YfLt6YAwxMoQYLuUh2xlvCkq6lwp
- VkF8QXAzsRdL33LsvPw==
-X-Proofpoint-GUID: F5WZkVC9bUD7b0P5pyyKuyAQ1oRrsr5M
-X-Proofpoint-ORIG-GUID: F5WZkVC9bUD7b0P5pyyKuyAQ1oRrsr5M
-X-Authority-Analysis: v=2.4 cv=ZeiIpcVA c=1 sm=1 tr=0 ts=6b1c742a cx=c_pps
- a=mPf7EqFMSY9/WdsSgAYMbA==:117 a=xqWC_Br6kY4A:10 a=IkcTkHD0fZMA:10
- a=pUM-KoujPXoA:10 a=M51BFTxLslgA:10 a=s4-Qcg_JpJYA:10
- a=VkNPw1HP01LnGYTKEx00:22 a=u7WPNUs3qKkmUXheDGA7:22 a=eoimf2acIAo5FJnRuUoq:22
- a=VwQbUJbxAAAA:8 a=EUspDBNiAAAA:8 a=g2e6cbtqxLOsoRMxw3wA:9 a=3ZKOabzyN94A:10
- a=QEXdDO2ut3YA:10 a=dawVfQjAaf238kedN5IG:22
-X-Proofpoint-Virus-Version: vendor=baseguard
- engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
- definitions=2026-12-11_05,2026-12-11_01,2025-10-01_01
-X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
- clxscore=1011 lowpriorityscore=0 priorityscore=1501 impostorscore=0
- phishscore=0 suspectscore=0 malwarescore=0 bulkscore=0 adultscore=0
- spamscore=0 classifier=typeunknown authscore=0 authtc= authcc= route=outbound
- adjust=0 reason=mlx scancount=1 engine=8.22.0-2612040000
- definitions=main-2612110088
+Content-Type: text/plain; charset=US-ASCII
+Content-Transfer-Encoding: 7bit
+
+On Fri, 11 Dec 2026 02:50:19 -0500, Antoine Leung wrote:
+> Hi,
+> 
+> A Sony VAIO Pro 13 (SVP13215PXB) hangs during a cold boot from its
+> internal SSD with Arch 6.18.67-1-lts. Arch 6.18.65-1-lts cold-boots
+> on the same machine.
+> 
+>   BIOS          AMI R1021V7 (2013-08-08), x86-64 UEFI
+>   USB           0000:00:14.0 Intel 8 Series xHCI [8086:9c31] rev 04
+>   Subsystem     Sony [104d:90b6]
+> 
+> Both LTS boot entries used systemd-boot, separate kernel and initramfs
+> images, and the same kernel arguments. Both initramfs images were built
+> without the mkinitcpio kms hook. The trace arguments were
+> 
+>   ignore_loglevel efi=debug earlycon=efifb initcall_debug keep_bootcon
+> 
+> On 6.18.67 the screen stopped at these lines, before mounting root.
+> 
+>   [23.147164] calling  pci_apply_final_quirks+0x0/0x140 @ 1
+>   [23.167759] pci 0000:00:14.0: calling  quirk_usb_early_handoff+0x0/0x7a0 @ 1
+> 
+> On 6.18.65 the saved kernel log shows the same PCI fixup returning and
+> xHCI registering its buses. The machine then reaches login.
+> 
+>   [53.059351] pci 0000:00:14.0: calling  quirk_usb_early_handoff+0x0/0x7f0 @ 1
+>   [53.060053] initcall pci_apply_final_quirks+0x0/0x140 returned 0
+> after 103361 usecs
+>   [53.072092] xhci_hcd 0000:00:14.0: new USB bus registered, assigned
+> bus number 2
+> 
+> Arch 7.3.8-arch1-1 also hangs with separate kernel and initramfs files.
+> Arch 7.3.6-arch1-2 boots the same SSD. The trace above is from LTS.
+> 
+> The suspect is upstream commit 555040535119 ("usb: pci-quirks: always
+> assert xHCI OS ownership"), backported to 6.18.66 as fc92d5c22a91 and
+> 7.3.7 as 2d181665cbb9.
 
 Hi,
 
-On Fri, Nov 27, 2026 at 10:43:52AM +0000, srini@kernel.org wrote:
-> Schedule the same put_work that a real response would have
-> triggered, exactly as fastrpc_rpmsg_callback() does. rpmsg guarantees
-> .callback and .remove are mutually exclusive for a given device, so
-> there is no concurrent real response that could race with this.
+That's very likely the case and it seems to be happening on other
+machines too.
 
-This commit, now in mainline as 5cb8f2410bee, breaks ADSP recovery on
-the Glymur CRD, with adsprpcd and adsprpcd_audiopd attached:
+> The evidence so far is from the released Arch kernels. A single-
+> commit revert would help confirm the cause.
 
-- On its own, i.e. on current mainline (03b7d7c0643b) and on
-  next-20261210, the kernel oopses in the page allocator within one or
-  two recoveries:
+No doubt about it :)
 
-  Unable to handle kernel paging request at virtual address ffff00007fff5000
-  Internal error: Oops: 0000000096000046 [#1]  SMP
-  CPU: 0 UID: 1000 PID: 3384 Comm: frpc-crash-test Not tainted 7.4.0-rc6-next-20261210 #44 PREEMPT(full)
-  Hardware name: Qualcomm CRD/Qualcomm Test Device, BIOS 7.0.261006.BOOT.OSSUEFI.3.1-00058.1-GLYMUR-1 10/ 6/2026
-  pc : __pi_memset_generic+0x16c/0x188
-  lr : get_page_from_freelist+0x1950/0x1b90
-  Call trace:
-   __pi_memset_generic+0x16c/0x188 (P)
-   __alloc_frozen_pages_noprof+0x18c/0x38c
-   alloc_pages_mpol+0x6c/0x1b0
-   alloc_frozen_pages_noprof+0x50/0x78
-   alloc_pages_noprof+0x10/0x28
-   __pud_alloc+0x40/0x240
-   copy_page_range+0x1acc/0x1f20
-   dup_mmap+0x214/0x738
-   copy_process+0x1f10/0x1fe0
-   kernel_clone+0x84/0x38c
-   __do_sys_clone+0x70/0xb4
-   __arm64_sys_clone+0x1c/0x28
+But the culprit is almost guaranteed to be this commit. If you can test
+kernel patches, you could try the workaround proposed here:
 
-  This matches what Andrey reported in reply to Shawn's "misc: fastrpc:
-  Keep compute-cb devices across channel removal" [1]: the contexts this
-  patch now frees are freed against compute-cb devices that
-  fastrpc_rpmsg_remove() has already destroyed. [1] does make the oops
-  go away here.
+https://lore.kernel.org/linux-usb/e40869c6-cc42-4175-983e-79527f888f82@kernel.org/
 
-- With [1] applied, the oops is gone, but the ADSP then fails to
-  restart in most runs, and stays offline:
+If this (or something else) doesn't work for you and others, I guess
+555040535119 will end up on the chopping block...
 
-  remoteproc remoteproc1: recovering adsp
-  remoteproc remoteproc1: stopped remote processor adsp
-  qcom_q6v5_pas 6800000.remoteproc: watchdog received: NOC_error.c:346:NOC ERROR DETECTED.
-  remoteproc remoteproc1: crash detected in adsp: type watchdog
-  qcom_q6v5_pas 6800000.remoteproc: start timed out
-  remoteproc remoteproc1: can't start rproc adsp: -110
-
-Each boot below runs 10 ADSP crash recoveries (remoteproc debugfs
-"crash"); a boot passes if there is no oops or SoC reset and the ADSP
-is running at the end:
-
-  v7.4-rc6 based, plus "ASoC: codecs: lpass-va-macro: manage clocks
-  in runtime PM" (7b982a5e39b1, for an unrelated audio reset),
-  81b3908cf7b9 and 112dc91edd51 from linux-next ([1] depends on them)
-  and [1]:
-    as is:                                    8/8 pass
-    + 85f055e32e9f 367972113065 e8ac43ce9e5e: 2/2 pass
-    + 5cb8f2410bee:                           0/2, ADSP offline
-    + all 7 fixes of this series:             0/6, ADSP offline
-
-  mainline, 03b7d7c0643b:
-    as is:                                    0/3 (1 oops, 2 resets;
-                                              without 7b982a5e39b1, the
-                                              resets can be the audio one)
-    + 7b982a5e39b1, 81b3908cf7b9, 112dc91edd51, [1]:
-                                              1/3, ADSP offline twice
-    + no put in fastrpc_notify_users():       8/8 pass
-
-  next-20261210:
-    as is:                                    0/3, oops as above
-    + [1] (ported):                           4/8, ADSP offline 4 times
-    + no put in fastrpc_notify_users():       6/6 pass
-
-"No put" means dropping the fastrpc_context_schedule_put_work() calls
-from both loops of fastrpc_notify_users(), i.e. this patch and the
-same use of it for the interrupted list in 28b1f55cba43 ("misc:
-fastrpc: fix context leak and hang on signal-interrupted invoke"),
-which brings back the leak this patch fixes.
-
-I don't know yet why the put makes the ADSP restart hit a NoC error.
-sashiko-bot flagged an unbalanced put_work in fastrpc_notify_users()
-on v4 [2], which may be related.
-
-As this is now in mainline and tagged for stable, could it (and the
-interrupted-list part of 28b1f55cba43) be reverted for v7.4, or held
-back from stable until it's reworked? I'm happy to test a fix on the
-CRD.
-
-#regzbot introduced: 5cb8f2410bee
-#regzbot title: fastrpc: ADSP recovery oopses, or the ADSP fails to restart, on Glymur after "drop the DSP-response reference on channel removal"
-
-[1] https://lore.kernel.org/all/20261201084430.398721-1-shengchao.guo@oss.qualcomm.com/
-[2] https://lore.kernel.org/all/sashiko-outbox-218551@kernel.org/
-
-Thanks,
-- Loïc
+Regards,
+Michal
