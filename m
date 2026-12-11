@@ -1,95 +1,115 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.43
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.218.47
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797027137;
-	b=4Boch+09oNCOfrm7YZjqPzHuLRONP9P9z7L42KqD5wWaaCO9newQSzTXMrTFCC/jqRZG
-	 sj46CiE/pMuGCBwzw3acRD5VxqAqYSWDxrEoRt2wZT8YbGz2Q9GftGMYYsrM4NbmBXjzl
-	 m7M4Y9Q5SxvOtV+o6SDW6zvrAUUDjyAri2Az6cL+q+hJRwDgieTZHPx3f+FyqAyP1Fbgx
-	 FaAuI94cnL5pERsFf3VM8km+Zj6NBOQiumYjjcZV0qTYO7aqAjv1Exdlrlo+i3GcidGGl
-	 1YR3EE6zvB2s9gF0Ad8F3lwRUzN5a7JOz1+sw5JywD/B48Rp5OGe2jZjtkiRfhQ2DfA==
+	t=1797030219;
+	b=oEEL/j7VpVDCg/0xPVx8sEF3Tqwks0F6XTnUuZEq+sLhdQnvWLa/ffqw0He06SZFsbPk
+	 G9zLCU+kyKsLuV84e4oIyc0zHqY9ht/0VFXceOBkJnSeLDe0CpTPeeZ6S5Kx5BqKeB5P+
+	 c4KFT3+N4eDM4za6L+2CFtpRIOyKftZIp8QRXhEQugEeZAKybuhH3nLQvghPxNgrSzLl9
+	 2V5r2W7szHzl6b1J4248J4m2G1gG95BBn+uwkj0zwZx4PZOuq8jEHEBT8LF3z7kNEd/4m
+	 rUagVPMcV8jwBMvlTQOuO2KyDue1IrlWKVYf4Tc4gbbr9tRa2+bZvyVduhaWkEqm6jA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797027137;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797030219;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 Date:From:To:Cc:Subject:Message-ID:In-Reply-To:References:
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
 	 MIME-Version:Content-Type:Content-Transfer-Encoding;
-	bh=CJxbF0bNUBVN5qYeGL8oaCEF/HGf3hi9AW7wVwqcpVo=;
-	b=uVWXvYs2KiPtjYUpKSic36mHCYh0RNjdima3ARl3aL9xsWv0tGrRy/k+c5a/gpkVb2Lq
-	 OG+5+UEVVOs5gOTenl25VXVKc+GIsR5bTBeNumGd+4nnsLq3JzG9k10jj1ieI9ERwoZ00
-	 hJkNuW0aBwN3N2PpmVHpw06PCI+smVdjiacMR2MvKv3+vDAN8mIT/NaaMOo0s/M5p4jRq
-	 NR5LwwK5tybtXtdOLwXrusG2DoGfN0FLfztpE9HgPpEDCC4H8DVo57FsYKqA/LLERGcFi
-	 U+Zv7yR/RBowKXbNZz3QckGhN+cNkhcnoFeu1n4eOfEk4E+1vKfahxJRqdxhdE3IyCQ==
+	bh=hxndEqSNSlOkixTmarP2MQEciSrfD11EHCTV+SoBOgk=;
+	b=VFKkFgiM4RCWbMLwvbUK3smSNf32PovJfK2VdECpZG/CjzOAGu1RISD4jezZV/h+wNNw
+	 I1MUpc40wyZZazVKhSSFThWuRmkEdlYGaKcxKmyWSd5h0DoGnf1enTQ0Q15PJRuMLVKQK
+	 TJQp5b6eM+gkAKXN7qVhZ3BIOsmG2jb45LpmpMnwD6pdvwYcxUa1cMz+v+kIvx9unDdwG
+	 lN/3GuKNUDve5pAQsxyJjNDQXWauoawLCuRdqOIPMqMXwn0FbK2MrAeXCT8aEsCZMapAp
+	 WKlA31M1laZYEPyEtXNCUqd2/Z2ApWAwfNofenJCmX5KQIrqEFAdnvWyJx2XOXVizmA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=ujj2OgS6;
-	arc=none smtp.remote-ip=209.85.128.43
-Received: from mail-wm1-f43.google.com (mail-wm1-f43.google.com [209.85.128.43])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=C+wStTpE;
+	arc=none smtp.remote-ip=209.85.218.47
+Received: from mail-ej1-f47.google.com (mail-ej1-f47.google.com [209.85.218.47])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AA476606A325
-	for <regressions@lists.linux.dev>; Fri, 11 Dec 2026 22:12:16 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org AA476606A325
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 389E9606A325
+	for <regressions@lists.linux.dev>; Fri, 11 Dec 2026 23:03:39 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 389E9606A325
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=ujj2OgS6
-Received: by mail-wm1-f43.google.com with SMTP id 5b1f17b1804b1-4bb64ef5a14so14219975e9.1
-        for <regressions@lists.linux.dev>; Fri, 11 Dec 2026 14:12:16 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=C+wStTpE
+Received: by mail-ej1-f47.google.com with SMTP id a640c23a62f3a-c505b2e1cb9so232828866b.2
+        for <regressions@lists.linux.dev>; Fri, 11 Dec 2026 15:03:38 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797027135; x=1797631935; darn=lists.linux.dev;
+        d=gmail.com; s=20260707; t=1797030217; x=1797635017; darn=lists.linux.dev;
         h=content-transfer-encoding:content-type:mime-version:references
-         :in-reply-to:message-id:subject:cc:to:from:date:from:to:cc:subject
+         :in-reply-to:message-id:date:subject:cc:to:from:from:to:cc:subject
          :date:message-id:reply-to:content-type;
-        bh=CJxbF0bNUBVN5qYeGL8oaCEF/HGf3hi9AW7wVwqcpVo=;
-        b=ujj2OgS6ecWllPy1assfJIA3xZmC1ACRu7KDmwf8CFdhD/1HuLHc0fo1Bdn5i9Gjcw
-         ecdtwipvF8yqKCD56QhVTgJscVi0kxfbYXhD39eyJ5miw8x3fqgfLtZQxlY3RlVdPn9z
-         8OdAwS+F+/Q0Xo+Yo6Lw+ZaS+hzS5u3TwspMLcJqEftdcJ1Jt4OHJYl5dVyVZMWHjP6Y
-         XSVFjTtfZvx3B31qvgUulpThq0R0xDev/p0jWGJtKEioHMdgeDa8PvolLQpYzxFHtC5X
-         szuDUt5BpAWaCLloi8JFsDfswmXwUUiTUj7rWlz8x5t67gWkkXcABhzvp15WpegBz9NC
-         CYFw==
+        bh=hxndEqSNSlOkixTmarP2MQEciSrfD11EHCTV+SoBOgk=;
+        b=C+wStTpEvGVS57iEAmuwi8m6xAmhy+Q1d58urdTxqjd5/2NiIFExTf4ECgP4liQKPp
+         O/VEzAr65Dt7vixJ12D9Z6paKR/DoPAYFKuBdqGVFNAo7II+C3g3LFze/DbppVhTnvzl
+         1LQRA5XshRm2GhIcySa24m545wzHkMjzb7ifJc3BXnujsfxxKVTlzwRMxvbiSkIvzS0c
+         uYx64U7stNAdJfa3LlLEFOo/O/LH0/Xnjl+6Dte4XiUMy81GijkJiKUxv2ycPivYE+wp
+         NblyzSgTWyruI2OkP2IItsvNJtuUOKKgVvxIHztKNsQ9ZlxtZJYRkPrA3vr24IdTLXeH
+         sbeA==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797027135; x=1797631935;
+        d=1e100.net; s=20260707; t=1797030217; x=1797635017;
         h=content-transfer-encoding:content-type:mime-version:references
-         :in-reply-to:message-id:subject:cc:to:from:date:x-gm-gg
+         :in-reply-to:message-id:date:subject:cc:to:from:x-gm-gg
          :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=CJxbF0bNUBVN5qYeGL8oaCEF/HGf3hi9AW7wVwqcpVo=;
-        b=sfOyteiV6TjrKcWGmQ/FBowory7lvT67IW+vZexcS9y/EsogqeFlm6Z3N2u0EG4RDM
-         9TZBnq6+aUL4di650TFLZCXg9kgYUG+PavvG/VCle0B4eDwf5H4TCkN/+5IAkk4wsh2x
-         nuc8JlbXa6WWHABcIQ52hN7k7GBxDoWz2smNXO1GyOUgdMaiQkxLGY0xqCrGFn/HwbJK
-         Ec9O7GBvtbw4rOXNon3qwu4Cu5KZuGieH2GUI72SiK/N183rPQlDam0LTCIf80TEw3W5
-         ameZAVJ3qT5i2cPYEKr7NbnjTfqqoqpNVdTDzq60MiFAbWSrCr9yNE/Xk+Bglr/K/+4g
-         abng==
-X-Forwarded-Encrypted: i=1; AL+hErFlA8NMbyu3vAj+LqzMz1xddtovbuxvbdq/0KulC1SqUGcRQl27C5egTeXY0KbuXkg/zNxI97zGBVvufg==@lists.linux.dev
-X-Gm-Message-State: APuU4Z8t7CV7tODNloaduKQlxrHDfclI1tV5UwKWsZgX0HVQ3LbGf5Zr
-	Cx9/7iTUrdsTx+qlDw4VNssp3uBVQtEDQBcN/l7l8H4Ft0XWf1tjO2xs
-X-Gm-Gg: AZFdTZf9c4dtDDrsWxw0CP99iEFP+7/cKBVwOiZjwHYSG3pgL4GEm0beMPxAiT2U850
-	vYwRCONnZRNW5zJA+plpXhHsqjb/Ip7dfgtiy6e9W45MPfUbD6byymM2nyw8FCvnYFdo/azbv1B
-	ncdF2ebekvM8Zj4QxoI2PB7JTqObA7C2A10Eneohe2oDVjcodYWSw5l4LCUU6L7bHY8wn3MN7CZ
-	o6WOqQ3vjmfwIpnN5p46fg497G3MgnFcNQjjiQtFhS2cd0FDORoUdwvrkawGrnjy4aXJXgngfN3
-	jayfA+8fHbhSDsfBkfP5OXkdAYtLnsXrv2KCfeaUgXZ7d+o7o45J1zISWNQgkk9KCHlHVUYCiKQ
-	dwhiT96wJYEg1DEJAu7WcBdI6JpW97iW8ySTvg2qBU6rqgE9q1cDqFAl8jwWhk05Wp4PK8UG2R7
-	HY2T/LxruQBBd7M79vRprh6fzuWMKCnH7vBnnWJyZyXp1d/Om8Q5JMilO/b/O4hsrrShlcBZHC+
-	M5Yxmh+IKkgVS6pbJ30AbTLo2Z9oBdP76429SWdYGcmhhFcoG+U0lCRqKsXds9S0BVc5Cp0ArTT
-	Tzb+u0oGfac1+crTFCfCh9a1w11+nPA9raegFc8ZJXWckLGXdcmS/MS1lo4D
-X-Received: by 2002:a05:600d:82c6:b0:4bc:309e:7353 with SMTP id 5b1f17b1804b1-4bc309e75a6mr30369065e9.8.1797027135120;
-        Fri, 11 Dec 2026 14:12:15 -0800 (PST)
-Received: from foxbook (bfi64.neoplus.adsl.tpnet.pl. [83.28.46.64])
-        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bc27a3ca90sm63066465e9.0.2026.12.11.14.12.14
-        (version=TLS1_2 cipher=AES128-SHA bits=128/128);
-        Fri, 11 Dec 2026 14:12:14 -0800 (PST)
-Date: Fri, 11 Dec 2026 23:12:25 +0100
-From: Michal Pecio <michal.pecio@gmail.com>
-To: Antoine Leung <leungantoine@gmail.com>
-Cc: Mathias Nyman <mathias.nyman@intel.com>, linux-usb@vger.kernel.org,
- stable@vger.kernel.org, regressions@lists.linux.dev, Mario Limonciello
- <superm1@kernel.org>
-Subject: Re: [REGRESSION] Sony VAIO SVP13215PXB hangs at xHCI handoff on
- 6.18.67
-Message-ID: <20261211231225.5c512aff.michal.pecio@gmail.com>
-In-Reply-To: <CALwWL8V4ttU5127i8RnjnFcP9dAgSCFrEL1462pHq_P4nf8TRw@mail.gmail.com>
-References: <CALwWL8V4ttU5127i8RnjnFcP9dAgSCFrEL1462pHq_P4nf8TRw@mail.gmail.com>
+        bh=hxndEqSNSlOkixTmarP2MQEciSrfD11EHCTV+SoBOgk=;
+        b=WkIW3eqnPF9fCNhxnsI3CQUUXoj1fM5jDN4rXfFJPtck7s52Kkrz6FvCDrgFDMMIf5
+         1lLEJRO9kkJgNvDUiipInDsKjpEM5KB4/8ZS58u0VEoMQU8WTgctHrFxSdoajCR1Bfmz
+         Jwa4hy26N62DhdgUGpveCaVkb0H1lhhr5+l/zMtAgZkah1fPQ9EV+a+z2//Ctxse58I5
+         XGd+ej2352IA1HDl/8d/rHWNicOTYtyEUu/sxryaMwvTOQeDJNT28ccKdB71bhBoDlpb
+         SIrg6Kv+ODBDGkAb752WSC0i90l7HezmEV8TKSe+i0embq9F5thlkOIX5cAcpyrjEGiY
+         WN2A==
+X-Forwarded-Encrypted: i=1; AL+hErG9W5hekr5565Yu61woNJH1YjFSQGFvntN91WFg9y0FRBpAd/jpnyAhsx2DXYFx9FggMzQsMvGDLMj2og==@lists.linux.dev
+X-Gm-Message-State: AB4q+uHKy9s8DXwsY0rZBP0p7n2kkgRXYRZQHtN/qg2sQAusHO9+6J++
+	fnaWy9Hde9w57+cnC9R1QK8eKn13MBkGJRmP/pzKM9FC8g6XTHdY++sx
+X-Gm-Gg: AZFdTZeatWTDziZSxfBx5ELvaUMHdMlP/I8YjV/dHdZEhAbBxl5KUI3n7rBInTSlZ6t
+	Zr97FN2acyOTsOG/7prRsTA9iCncrKuuAJq2lP+BI3yQ04QtMWrrJnYOJxNpyiBjf1qIW0g7nyC
+	gI80r7SKuLQWUAF42MDb2aZDipLAC6WWlqdetnAQtmuBHpVfdh/nl5quuA9N+WqBVtNPgGhcwK6
+	WO1yQzvCkTXtUg/90tyxP2H+9UHzCi1gZUREnn8lY9eApMVVlHE4fvFul4Be/6ylbP5DniKqS5I
+	/wJaB8kn0uFZolsq0sh0IbUneNZQbE3U1UVKgG8rjpnDgHvvUv2Xym8bUbRKtCP/J70nYPevV53
+	PRafvITR3hJVDUz0UFkkZnv+Jd/dFrh51itXYlVt6RMcYRwYYldHPq8F7161E5i+YMQaZM/ijgH
+	q0Y8PN9a51JZy0CZipJy+Fy8QzMomB81tKE6ueSUJb+YWKYuGVA86dQmL4zL+wPdvgyQbh5nB7k
+	wrQ6iOrfvENXutgkseH87jmewyVziHlgbNWVBxrtJ8OqVkERkkfAJl2LM+eBOsrsXh4q8N2JhtS
+	OC6j13tJz8BeywGgx2+cy/+KjJDaLJ6X+/NwTaAuL7Y+NwqqxgZikCqg2OmPB3sEpU2dPIRyB70
+	=
+X-Received: by 2002:a17:907:3f1c:b0:c55:c418:4c30 with SMTP id a640c23a62f3a-c55d1155e7amr295155466b.32.1797030217287;
+        Fri, 11 Dec 2026 15:03:37 -0800 (PST)
+Received: from lfs508-Zenbook (83-238-211-118.static.ip.netia.com.pl. [83.238.211.118])
+        by smtp.gmail.com with ESMTPSA id a640c23a62f3a-c55d0aae8b0sm130200966b.55.2026.12.11.15.03.34
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Fri, 11 Dec 2026 15:03:35 -0800 (PST)
+From: =?UTF-8?q?=C5=81ukasz=20Sobala?= <lsobala1@gmail.com>
+To: Tobias Laas <tobias.laas@posteo.de>
+Cc: Laurence Oberman <loberman@redhat.com>,
+	linux-block@vger.kernel.org,
+	linux-ide@vger.kernel.org,
+	iommu@lists.linux.dev,
+	linux-kernel@vger.kernel.org,
+	sashiko-reviews@lists.linux.dev,
+	Johnathan Chan <johnathanc@novasilicon.dev>,
+	=?UTF-8?q?=C5=A0imon=20Posp=C3=ADchal?= <70sp@protonmail.com>,
+	Thorsten Leemhuis <regressions@leemhuis.info>,
+	Baolu Lu <baolu.lu@linux.dev>,
+	Bart Van Assche <bvanassche@acm.org>,
+	Lu Baolu <baolu.lu@linux.intel.com>,
+	Jason Gunthorpe <jgg@ziepe.ca>,
+	Joerg Roedel <joro@8bytes.org>,
+	Damien Le Moal <dlemoal@kernel.org>,
+	Jens Axboe <axboe@kernel.dk>,
+	David Woodhouse <dwmw2@infradead.org>,
+	Will Deacon <will@kernel.org>,
+	Niklas Cassel <cassel@kernel.org>,
+	Aigeus <info@aigeus.net>,
+	regressions@lists.linux.dev,
+	=?UTF-8?q?=C5=81ukasz=20Sobala?= <lsobala1@gmail.com>
+Subject: Re: [PATCH v4] iommu/vt-d: Disable superpages on Haswell when integrated graphics is enabled
+Date: Sat, 12 Dec 2026 00:03:17 +0100
+Message-ID: <20261211230317.809355-1-lsobala1@gmail.com>
+X-Mailer: git-send-email 2.53.0
+In-Reply-To: <52E424E0-407D-40B8-BEB7-B1EBBF504C55@posteo.de>
+References: <52E424E0-407D-40B8-BEB7-B1EBBF504C55@posteo.de>
 X-Mailing-List: regressions@lists.linux.dev
 List-Id: <regressions.lists.linux.dev>
 List-Post: <mailto:regressions@lists.linux.dev>
@@ -99,64 +119,27 @@ List-Unsubscribe: <mailto:regressions+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:regressions+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=US-ASCII
-Content-Transfer-Encoding: 7bit
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 8bit
 
-On Fri, 11 Dec 2026 02:50:19 -0500, Antoine Leung wrote:
-> Hi,
-> 
-> A Sony VAIO Pro 13 (SVP13215PXB) hangs during a cold boot from its
-> internal SSD with Arch 6.18.67-1-lts. Arch 6.18.65-1-lts cold-boots
-> on the same machine.
-> 
->   BIOS          AMI R1021V7 (2013-08-08), x86-64 UEFI
->   USB           0000:00:14.0 Intel 8 Series xHCI [8086:9c31] rev 04
->   Subsystem     Sony [104d:90b6]
-> 
-> Both LTS boot entries used systemd-boot, separate kernel and initramfs
-> images, and the same kernel arguments. Both initramfs images were built
-> without the mkinitcpio kms hook. The trace arguments were
-> 
->   ignore_loglevel efi=debug earlycon=efifb initcall_debug keep_bootcon
-> 
-> On 6.18.67 the screen stopped at these lines, before mounting root.
-> 
->   [23.147164] calling  pci_apply_final_quirks+0x0/0x140 @ 1
->   [23.167759] pci 0000:00:14.0: calling  quirk_usb_early_handoff+0x0/0x7a0 @ 1
-> 
-> On 6.18.65 the saved kernel log shows the same PCI fixup returning and
-> xHCI registering its buses. The machine then reaches login.
-> 
->   [53.059351] pci 0000:00:14.0: calling  quirk_usb_early_handoff+0x0/0x7f0 @ 1
->   [53.060053] initcall pci_apply_final_quirks+0x0/0x140 returned 0
-> after 103361 usecs
->   [53.072092] xhci_hcd 0000:00:14.0: new USB bus registered, assigned
-> bus number 2
-> 
-> Arch 7.3.8-arch1-1 also hangs with separate kernel and initramfs files.
-> Arch 7.3.6-arch1-2 boots the same SSD. The trace above is from LTS.
-> 
-> The suspect is upstream commit 555040535119 ("usb: pci-quirks: always
-> assert xHCI OS ownership"), backported to 6.18.66 as fc92d5c22a91 and
-> 7.3.7 as 2d181665cbb9.
+On Thu, 10 Dec 2026 08:00:14 +0000, Tobias Laas wrote:
+> Since booting with intel_iommu=on,sp_off avoids the problem, disable
+> superpages early during boot with a PCI class fixup when a Haswell
+> integrated graphics device is present
 
-Hi,
+Tested on a Lenovo G50-80 (Core i3-4030U, Haswell-ULT GT2 8086:0a16,
+Intel 8 Series AHCI 8086:9c03, Crucial MX500 SSD) with v7.4-rc6 plus
+this patch, booted without sp_off. This is the AHCI case I reported in
+https://lore.kernel.org/all/CAMmVqTEg=iT5-MqKZpr3iKepk3RZH2qAUQJjB6ihbuFLbxAJBQ@mail.gmail.com/
 
-That's very likely the case and it seems to be happening on other
-machines too.
+The quirk triggers ("pci 0000:00:02.0: DMAR: Disabling IOMMU
+superpages"). There were no DMAR faults or ATA errors using the fio
+reproducer (30 s, 12 GiB read at 411 MiB/s, err=0) or with a 4 GB
+write in 4 MiB blocks (dd bs=4M conv=fsync). Before, large writes on
+this machine caused fault reason 0x0c on 00:1f.2, ATA link resets and
+ext4 corruption.
 
-> The evidence so far is from the released Arch kernels. A single-
-> commit revert would help confirm the cause.
+Tested-by: Łukasz Sobala <lsobala1@gmail.com>
 
-No doubt about it :)
-
-But the culprit is almost guaranteed to be this commit. If you can test
-kernel patches, you could try the workaround proposed here:
-
-https://lore.kernel.org/linux-usb/e40869c6-cc42-4175-983e-79527f888f82@kernel.org/
-
-If this (or something else) doesn't work for you and others, I guess
-555040535119 will end up on the chopping block...
-
-Regards,
-Michal
+Best,
+Łukasz
