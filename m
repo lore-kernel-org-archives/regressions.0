@@ -1,57 +1,54 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=185.70.43.99
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=91.218.175.79
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797101253;
-	b=Oo6dsLJ9fJ3RHCfJAbshNOY5gHw3QPIPaHSbuwB2cHD0N0nLee+z/LdJ2Yb/PcPPRTIC
-	 xXNxmZ9+XadLr0xYkBY2vb4bJyS/F7DsBXoyB098cbqolYpI9bPus3DBZM4/np3sWt8eK
-	 pZdjQejEbeq8a9TdkGB4TGB5yhFAeOYg7KGnbsFs1eytxMXMCQA3oiCLULY+GuRp3Iwae
-	 bq1tjRsBurOl2o4zbDfBnxgdw4bNkZijoyNUwTnSgUfsmMUHotoeXlXgLsMuWaSKhocDI
-	 gI0tvRp66VYNE7y2zF/1KOkBdGZLEsGXbAFxp3B49q9DLvvtcxMRxxFw4zLALAVuieQ==
+	t=1797104386;
+	b=mjgX4QPYYyl649eHnSOKwRadN83QhkkgTSn2BOzqhq97McKXAk+on18gVxxTrx/03BLY
+	 uvOvHThQC6ROhpEWBXg2aogzPCzagRY+QQlZaPGBd7rbBvi3mhXiocE0QqnpH0SX2CwaX
+	 UmnoHRpWiZuELXjciI+bVkbuqyF6OMDjZAlcp4TDpSLwgqMPEU/CqWY0Y9uomHxwVJko4
+	 rkOj1Y9jQxlSsT3mXfspfRTntH509rKq43h31tL3MlU2aNCnogG8REoZdnf3aFViFWaGu
+	 z+SSbpkcFKzx8ohd+dOTmryQBgmt7KkLLnRZyCPuF3guT66rnD+qKWtr/ED6yqAqf2w==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797101253;
-	h=DMARC-Filter:DKIM-Signature:Date:To:From:Cc:Subject:Message-ID:
-	 Feedback-ID:X-Pm-Message-ID:MIME-Version:Content-Type:
-	 Content-Transfer-Encoding;
-	bh=wcf9VFODQvDnc3lJzm0cHjFAi92YnA8Tvh0TBeyztHM=;
-	b=R7X0Z7C8zhf6Xw/n6MMRf9zoUiSQuV9miLP9ifAw5rW3x4GLoq83zTP/PqfZ78pvIKLz
-	 mMDpY2NpgdvOQLcM6GEgsDW5wrkPhKLoTrvNlj5lCTShmOZ9bgFmYMsXFX3EoW/kgU/yi
-	 gC9TFAFSPPQmQnO0r/QdzMcVUZ7ZLIaMrLesF0EHwxO8el7fyNzWcySLkmu1wX49YwY5g
-	 PheTdZfv1GPwVP/xRPxD1UB6r7TBdLfHW2hhTuLXYqoGVWEJ+x85nnoByk8dfuYHGt9/r
-	 kDGR2K+Zb+B1+OqVNB7OLpX1iexrNt+5/fRZTrVudKz/jjufVDh4VntDVoJMr7Z0U2Q==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797104386;
+	h=DMARC-Filter:X-Envelope-To:DKIM-Signature:X-Envelope-To:Received:
+	 X-Mizu-Trace-ID:X-Migadu-Flow:Mime-Version:Content-Transfer-Encoding:
+	 Content-Type:Date:Message-Id:Cc:Subject:From:To:X-Mailer:References:
+	 In-Reply-To;
+	bh=3NKwV8/y8v8uMzqAhrMArPePSMC8MIlKBYXU7G+1/zo=;
+	b=IMho9j4HQMc90EjEZOacUDGKnFkfG67aTbYP43Gf1/TV6iHwGmzb7YGtAXdtLesglyD4
+	 kNxcvxr633HhWfvhSbtAWdBS0j21qUG6G2SW3o8GxG1CW4ymdyAkuO2jxa3noUZbCKf+e
+	 lcbIMpxXx7WD3GGTuEGosqNWpb8+c2oR3KAnUnTnnZ6zTOrhHrvZtGSn9FsilouAoqBiE
+	 U4DU129yWC/F2UJqagNRSdSiSEeZ9gNowEAiXxRusswLl/vSBcV+hSJQDfXNCUqx2Dyg2
+	 bZw652SjnUYJx97Bfwi74+X20m/Wy9Oei5x376yGNSoPujehKh2t4UsP12S/hfw7aLw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=a7snv.com;
-	spf=pass smtp.mailfrom=a7snv.com;
-	dkim=pass header.d=a7snv.com header.i=@a7snv.com header.a=rsa-sha256 header.s=protonmail header.b=V+wZYQbI;
-	arc=none smtp.remote-ip=185.70.43.99
-Received: from mail-4399.protonmail.ch (mail-4399.protonmail.ch [185.70.43.99])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	dmarc=pass header.from=cknow-tech.com;
+	spf=pass smtp.mailfrom=cknow-tech.com;
+	dkim=pass header.d=cknow-tech.com header.i=@cknow-tech.com header.a=rsa-sha256 header.s=key1 header.b=VMQdhqoX;
+	arc=none smtp.remote-ip=91.218.175.79
+Received: from mta0.migadu.com (out-79.mta0.migadu.com [91.218.175.79])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 04820606A31A
-	for <regressions@lists.linux.dev>; Sat, 12 Dec 2026 18:47:31 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 04820606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=a7snv.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=a7snv.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D7377606A325
+	for <regressions@lists.linux.dev>; Sat, 12 Dec 2026 19:39:44 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D7377606A325
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=cknow-tech.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=cknow-tech.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=a7snv.com header.i=@a7snv.com header.a=rsa-sha256 header.s=protonmail header.b=V+wZYQbI
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=a7snv.com;
-	s=protonmail; t=1797101250; x=1797360450;
-	bh=wcf9VFODQvDnc3lJzm0cHjFAi92YnA8Tvh0TBeyztHM=;
-	h=Date:To:From:Cc:Subject:Message-ID:Feedback-ID:From:To:Cc:Date:
-	 Subject:Reply-To:Feedback-ID:Message-ID:BIMI-Selector;
-	b=V+wZYQbIjpM4o+K1lT8p5JtqjlS+i5+aiZMKE48QkSNmUBA48FYTZJC+wbogz/rl/
-	 morFBiC1oN4EYmnRgTU8np1GUS13snzZLvK642h00penb+xbVR3LrBxzAzr2/tMo9c
-	 8BPmEJAsijeKYXLV1tenmmCqGUwTWzc0fESqSFucyb93CyBrk5ZsUzc43oOGWBMEQV
-	 BjyUBHGatBo6hWw+Q8jo8BSEHFMNGuIpmeWXbCxDUj6qID1l0kihAH3a+XdkfSuYUg
-	 liIIpiK2VWr4WD0YvZ3OTkJvdEgvsoTwO8zNH3SMTTmOeYV6kUC/Ancs6RcF9bOKZZ
-	 atZWo6sjsGg+g==
-Date: Sat, 12 Dec 2026 18:47:24 +0000
-To: "stable@vger.kernel.org" <stable@vger.kernel.org>
-From: Yun Wang <arsenova@a7snv.com>
-Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>, Sasha Levin <sashal@kernel.org>, Luiz Augusto von Dentz <luiz.dentz@gmail.com>, Marcel Holtmann <marcel@holtmann.org>, Bartosz Golaszewski <brgl@kernel.org>, YuanZhe Liu <25031212351@stu.xidian.edu.cn>, ZhaoJinming <zhaojinming@uniontech.com>, "linux-bluetooth@vger.kernel.org" <linux-bluetooth@vger.kernel.org>, "linux-arm-msm@vger.kernel.org" <linux-arm-msm@vger.kernel.org>, "regressions@lists.linux.dev" <regressions@lists.linux.dev>
-Subject: [REGRESSION] stable 5.10+: hci_qca oops in qca_close() on unbind; please backport 21139b3ac62a
-Message-ID: <G3Xw3NyPAgmXZsDjQH4tU2uS8QdQspfzFZ7_gCKdCbvxt2UOiN87itpBBIrEBVvbcCqNSAy5pguTtfkeVdjuQUXKO8t46Xq3bloTNrM2fqI=@a7snv.com>
-Feedback-ID: 235448903:user:proton
-X-Pm-Message-ID: 0e83826ac28b5dda350cf9a6824faed583ea4e44
+	dkim=pass (2048-bit key, unprotected) header.d=cknow-tech.com header.i=@cknow-tech.com header.a=rsa-sha256 header.s=key1 header.b=VMQdhqoX
+X-Envelope-To: regressions@lists.linux.dev
+DKIM-Signature: a=rsa-sha256; bh=Vlaq2CMZ9kawSH7KWXcqCkJic5jnmm2t5BmI5opoYs4=;
+ c=simple/simple; d=cknow-tech.com;
+ h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
+ t=1797104382; v=1; x=1797709182;
+ b=VMQdhqoXKTm+NP3wiVtAitNCoywH+JzjT5xf7B2JbWVAUbKFqofL6vnuVQdzj018Xu0gSsNf
+ NVnxUWiiCneHs9OZo5fQ8DiM3H3Hu9ATmj0jc7XYy5cpRjz2vprbx3Mhu3i5NStxAXEBqnkIuRJ
+ bOz+9hbo+HAT/FCPyqaTDpFVULINjfRRilNMx7CwJ+ZW5cL+DaqyaqqZU/QoQ3wwVMeuQ68PMvs
+ pN6kx1FmQkidF68Ao51UZfxlUy2JavvS6sLhXpoh+BKpWHpbDoN5xYO7wMh1zJBzCvXQ3P48rdT
+ YLCgnyIZOzg2EUnZsF/ApDOqEQBvjEQhfp62YXUAyQi1Q==
+X-Envelope-To: regressions@lists.linux.dev
+Received: by smtp.migadu.com with ESMTPS id 3e67b8941289efdc;
+	Sat, 12 Dec 2026 19:39:42 +0000
+X-Mizu-Trace-ID: 3e67b8941289efdc
+X-Migadu-Flow: FLOW_OUT
 X-Mailing-List: regressions@lists.linux.dev
 List-Id: <regressions.lists.linux.dev>
 List-Post: <mailto:regressions@lists.linux.dev>
@@ -60,79 +57,93 @@ List-Subscribe: <mailto:regressions+subscribe@lists.linux.dev>
 List-Unsubscribe: <mailto:regressions+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:regressions+owner@lists.linux.dev>
 Precedence: list
-MIME-Version: 1.0
-Content-Type: text/plain; charset=utf-8
+Mime-Version: 1.0
 Content-Transfer-Encoding: quoted-printable
+Content-Type: text/plain; charset=UTF-8
+Date: Sat, 12 Dec 2026 20:39:41 +0100
+Message-Id: <DNJ0C3RQWO8T.2U4KCRNB9VKHB@cknow-tech.com>
+Cc: "Sasha Levin" <sashal@kernel.org>, <linux-rockchip@lists.infradead.org>,
+ <stable@vger.kernel.org>, <regressions@lists.linux.dev>,
+ <linux-kernel@vger.kernel.org>
+Subject: Re: [REGRESSION] mfd: rk8xx: Pinebook Pro (RK3399/RK808) fails to
+ power off completely since v7.3.6
+From: "Diederik de Haas" <diederik@cknow-tech.com>
+To: "Diederik de Haas" <diederik@cknow-tech.com>, "Sally A.haj"
+ <sallysocial-int@yahoo.com>, "Eric Anderson" <ejona86@gmail.com>, "Lee
+ Jones" <lee@kernel.org>, "Heiko Stuebner" <heiko@sntech.de>
+X-Mailer: aerc 0.22.1-1-g4d019fac5ade
+References: <065715c1d0a40709680e50b84bb62803a34da4fb.camel.ref@yahoo.com>
+ <065715c1d0a40709680e50b84bb62803a34da4fb.camel@yahoo.com>
+ <DNITPDG39IUP.197T1I5NR2I4Z@cknow-tech.com>
+ <DNIX5J7TLMLW.26H2DY7MLVKW7@cknow-tech.com>
+In-Reply-To: <DNIX5J7TLMLW.26H2DY7MLVKW7@cknow-tech.com>
 
-Hi,
+On Sat Dec 12, 2026 at 6:10 PM CET, Diederik de Haas wrote:
+> On Sat Dec 12, 2026 at 3:27 PM CET, Diederik de Haas wrote:
+>> On Fri Dec 11, 2026 at 7:21 AM CET, Sally A.haj wrote:
+>>> After upgrading from Linux 7.3.5 to 7.3.6 on a Pine64 Pinebook Pro
+>>> (RK3399 + RK808 PMIC), `poweroff` no longer powers the hardware off
+>>> completely.
+>>>
+>>> Symptoms:
+>>> - Userspace shutdown (systemd) completes cleanly in ~4 seconds and the
+>>>   display turns off.
+>>> - However, the board remains partially powered: faint electrical/coil
+>>>   noise is audible from the underside of the laptop, and leaving the
+>>>   laptop powered off for 2-3 days drains the battery to 0% (observed
+>>>   twice: 33% -> 0% over 72h, and 22% -> 0% over 64h).
+>>> - Booting back into 7.3.5 and running `poweroff` powers the laptop off
+>>>   completely (completely silent).
+>>>
+>>> Hardware & environment:
+>>> - Device: Pine64 Pinebook Pro (rk3399-pinebook-pro.dtb)
+>>> - PMIC: Rockchip RK808 on i2c0 (i2c@ff3c0000/pmic@1b, system-power-
+>>> controller)
+>>> - Storage: NVMe SSD (BIWIN CE430T5D100-512G on RK3399 PCIe)
+>>> - Boot: UEFI + GRUB (Debian forky/sid arm64)
+>>> - Last known good: 7.3.5 (Debian linux-image-7.3.5+deb14-arm64 7.3.5-1)
+>>> - First known bad: 7.3.6 (Debian linux-image-7.3.6+deb14-arm64 7.3.6-1)
+>>>
+>>> Suspected commit:
+>>> Between 7.3.5 and 7.3.6, the only rk8xx / rk3399 poweroff change is:
+>>>   128115b520c6 ("mfd: rk8xx: Register poweroff handler in atomic
+>>> phase")
+>>>   (backported to 7.3.6 as 725b4ba6e592)
+>>>
+>>> In 7.3.5, rk808_power_off() was registered in
+>>> SYS_OFF_MODE_POWER_OFF_PREPARE (before syscore_shutdown() and
+>>> local_irq_disable()), and cut power cleanly on this RK3399/RK808 board.
+>>> In 7.3.6, registering it in SYS_OFF_MODE_POWER_OFF (atomic phase, using
+>>> i2c-rk3x polling after syscore_shutdown() / local_irq_disable()) fails
+>>> to power off the RK808 rails on Pinebook Pro.
+>>>
+>>> #regzbot introduced: 128115b520c6b61afbffd01809cfc3e8cbb78516
+>>>
+>>> Happy to test patches or collect additional debug output (e.g. console
+>>> logs with `quiet` removed) if helpful.
+>>
+>> On my NanoPi-R5S (RK3568), poweroff does not actually power off my board
+>> with 7.4-rc1 (it actually uses more power then idle :-O)
+>> On a 7.4-rc1 kernel with 128115b520c6 reverted, poweroff does power off
+>> my board again. So that seems to confirm 128115b520c6 as the 'offending'
+>> commit.
+>
+> Just did another test with 128115b520c6 restored and with this patch appl=
+ied:
+> https://lore.kernel.org/linux-i2c/20261127-rk3x-atomic-transfer-fix-v1-1-=
+076c94c07241@collabora.com/
+>
+> That made poweroff succeed too.
 
-eeca795cec6d ("Bluetooth: hci_qca: fix use-after-free in ibs debugfs
-files") carries Cc: stable and was backported, but the commit its
-cleanup relies on was not. On the stable trees, unbinding a QCA serdev
-Bluetooth controller now oopses in qca_close(). Seen on v7.3.7:
+I did similar tests on my NanoPC-T6 Plus (RK3588) and with either commit
+128115b520c6 reverted or the above mentioned patch applied on top of 7.4-rc=
+1,
+my NanoPC-T6 Plus powers off properly again, which in turn means the 'power=
+'
+button at the side works again to power it back on.=20
 
-  Unable to handle kernel NULL pointer dereference at virtual address 00000=
-00000000098
-  Internal error: Oops: 0000000096000004 [#1]  SMP
-  CPU: 6 UID: 0 PID: 6070 Comm: bash Tainted: G        W           7.3.7-sd=
-m845-omamobile #1-omamobile PREEMPT
-  Hardware name: OnePlus 6 (DT)
-  pc : down_write+0x38/0xac
-  lr : __simple_recursive_removal+0x6c/0x1cc
-  Call trace:
-   down_write+0x38/0xac (P)
-   __simple_recursive_removal+0x6c/0x1cc
-   simple_recursive_removal+0x20/0x30
-   debugfs_remove+0x68/0x90
-   qca_close+0xd8/0x130 [hci_uart]
-   hci_uart_unregister_device+0x74/0xd4 [hci_uart]
-   qca_serdev_remove+0x54/0x6c [hci_uart]
-   serdev_drv_remove+0x40/0x54
-   device_release_driver_internal+0x18c/0x304
-   device_driver_detach+0x24/0x38
-   unbind_store+0xd0/0x104
-   drv_attr_store+0x48/0x64
-   sysfs_kf_write+0xa4/0xcc
-   kernfs_fop_write_iter+0x108/0x1ac
-   vfs_write+0x2c4/0x488
-   ...
+Cheers,
+  Diederik
 
-By the code: hci_uart_unregister_device() in these trees calls
-hci_free_dev() before hu->proto->close(). The last put releases the
-hci_dev, and its release (hci_release_dev(), hci_cleanup_dev() on
-5.10.y) removes hdev->debugfs recursively, with the "ibs" directory
-that qca_debugfs_init() created in it. qca_close() then hands the
-dentry it kept for "ibs" to debugfs_remove_recursive().
+>> In case it matters: I'm NOT using (U)EFI on this board.
 
-Mainline is not affected: 21139b3ac62a ("Bluetooth: hci_serdev: Fix
-use-after-free in hci_uart_unregister_device()") closes the protocol
-before freeing the hci_dev, but it has no Fixes: or Cc: stable tag, so
-it was not picked up.
-
-Please apply to the stable trees that have eeca795cec6d:
-
-  21139b3ac62ab1599d22e5b33cf571f9ea4193cf
-  Bluetooth: hci_serdev: Fix use-after-free in hci_uart_unregister_device()
-
-What I checked:
-
-- The oops above, once, on a OnePlus 6 (SDM845, WCN3990 on serdev),
-  from "echo serial0-0 > /sys/bus/serial/drivers/hci_uart_qca/unbind",
-  after the controller's setup had failed ("QCA TLV with error stat
-  0x0 rtype 0x4 (0x5)"). The kernel is a v7.3.7-based SDM845 tree;
-  its drivers/bluetooth/hci_qca.c, drivers/bluetooth/hci_serdev.c and
-  net/bluetooth/hci_core.c are identical to v7.3.7's. By the code, any
-  unbind or removal of hci_uart once qca_setup() has created "ibs"
-  takes the same path, whether the setup succeeded or not.
-- v5.10.276, v5.15.227, v6.1.194, v6.6.164, v6.12.121, v6.18.67 and
-  v7.3.8 all have eeca795cec6d and still call hci_free_dev() before
-  hu->proto->close() (read, not run).
-- 21139b3ac62a applies cleanly to hci_serdev.c of each of those seven
-  tags (patch only, not built or run). I have not run it on the phone
-  yet; I can test it on 7.3.y and report back.
-
-This was found and analysed with the help of an AI assistant (Claude);
-the oops is from my own phone.
-
-Thanks,
-Yun Wang
