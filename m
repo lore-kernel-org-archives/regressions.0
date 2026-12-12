@@ -1,88 +1,88 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.210.181
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.48
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797069849;
-	b=S4Mvssc2HgY3aRRXlGI7OFElPRwsGiLxanF0LGwdi3e767CcOqdAgptFRx1RfX0cwnFZ
-	 Xklw7TdN7HkjhJ6LDKmv19chYlxqD653ESgkkT8HKCMxhREssGj0TIvIy/yyqBy0+vpqG
-	 nMXEDaAtcOORHkZXy/sAyZV/YuPIFOdA6NLWU5FTetoMv1MSdHJO+kPTX+arxIPfA5/qF
-	 ShTN9xl+mXkLn+fQEEmkC5u8xLkNg1fPYSni0jdOX/upPp8o4kHlNglAxJw3usaBlIQvp
-	 UuBwI4aWmrF4pxOr5Myqilep+4xwrbz/qtkiNvbbDwJOCmTievbhBVLiz3wxqdwPc/g==
+	t=1797085170;
+	b=hxmjzMs7NMPFQq0FLA8m+wezL6mHY/4akXKyy2L4cF8jBAoIAhFCeIQjBMkivqNVGdyR
+	 IzGAxjSVDDb8puPCLQWQwZs1Duixuu3gzPLAmFODSwY4VoE0L+B0O/nD7wmjJz3y9KE2J
+	 kDi7tZqtxiwWZ/tSvUnC42oaeDSsNX4q0uZjdTwveLmEfuiu5pNw6p3uUmXwGZu/B7yX0
+	 ljPvswJ3EvUNCeK91/3h9Vpsh72UhItfY4RS4PLgkM0Eo21R+5vVS+Gyzrzkg8t9kb9Jl
+	 jbq38rmOb/zDGzWUfVgyrPSG72rQm9eRsfSEPeiNmcOLCTaUiHl7AEDOwy0uC4ZhA/g==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797069849;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797085170;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 Message-ID:Date:MIME-Version:User-Agent:Subject:To:Cc:References:
+	 Message-ID:Date:MIME-Version:User-Agent:To:Cc:References:Subject:
 	 Content-Language:From:In-Reply-To:Content-Type:
 	 Content-Transfer-Encoding;
-	bh=ZQjZlZMHkJ/iFeewCtUvr5pRJfb5ILPjN3RPqskAbp0=;
-	b=YvZD6oDJRNbaQDjnUPXZJMCHSeiAcK50f0P9bEfkk/mreIa2jL8Uq3khmQGk7HTlgyN8
-	 XNIzF8C0NBpFeDYwClu1RwFQ7NB0UaY3P8LISVnEZJG762U4f9QPGRBlskBB7nkgJTYTz
-	 tSzDYVDKyjjZK5x3Bg+cZ1nM0h14fyiIT8L/UgBXczV5wHr7/pSaqxZbOlHBKpPTdVmWd
-	 rTNgW8iAJxWWxTO3+itE9UPPyr8DiKqD593rAFLsA5ypbJRhZYce1GHyZgKd0WlIgdfh3
-	 f83HL3mE7pkOC9gCZJvbzGNUOs4kjBc/8g0esB4Z7bNk1PeOvOfCsNBltooShHChlVQ==
+	bh=2Rnppql7v6C9Rns+l+GOtgNZAFEtNjrb6p2Or5Zn8DY=;
+	b=ziP7AqMI/3yJBeUhsn5yMAOv7aBxz66wsQZ9OZN8+hSHQ2hZZaft5VSOz3bor1PRBEjo
+	 mIOpRJwF1jBAhaqaTnfH1BhQnC/5QbpOPBl8LtpfyURBcnEV06scefIi16aJqZBn2ta51
+	 MJlYfGPiXr0lpgzILbdtJiGaevJlxrPRGXLROb+LBoD8fhNrcay9CTnY9d0SXU0Qr5Scj
+	 3nQ2X06cNNhPEPG2GRDtpmYxRNYX45lpJSOprs8wDwoevJsoRYF043Gs0Emwb5R5Q4ZvZ
+	 AaDnktWzUDURkjWDMbez7a/NLirImQcCvNx5iHA3tPOejf27g+6d0sMeEgaLGyXoPMw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Ai1XRCyh;
-	arc=none smtp.remote-ip=209.85.210.181
-Received: from mail-pf1-f181.google.com (mail-pf1-f181.google.com [209.85.210.181])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b="P7iW/vg8";
+	arc=none smtp.remote-ip=209.85.128.48
+Received: from mail-wm1-f48.google.com (mail-wm1-f48.google.com [209.85.128.48])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CDF1A606A32F
-	for <regressions@lists.linux.dev>; Sat, 12 Dec 2026 10:04:08 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org CDF1A606A32F
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8E1A7606A31D
+	for <regressions@lists.linux.dev>; Sat, 12 Dec 2026 14:19:30 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 8E1A7606A31D
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Ai1XRCyh
-Received: by mail-pf1-f181.google.com with SMTP id d2e1a72fcca58-8e32ddf6faaso837787b3a.1
-        for <regressions@lists.linux.dev>; Sat, 12 Dec 2026 02:04:08 -0800 (PST)
+	dkim=pass (2048-bit key, unprotected) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=P7iW/vg8
+Received: by mail-wm1-f48.google.com with SMTP id 5b1f17b1804b1-4bba60271d7so15962115e9.2
+        for <regressions@lists.linux.dev>; Sat, 12 Dec 2026 06:19:30 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797069848; x=1797674648; darn=lists.linux.dev;
+        d=gmail.com; s=20260707; t=1797085169; x=1797689969; darn=lists.linux.dev;
         h=content-transfer-encoding:content-type:in-reply-to:from
-         :content-language:references:cc:to:subject:user-agent:mime-version
+         :content-language:subject:references:cc:to:user-agent:mime-version
          :date:message-id:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=ZQjZlZMHkJ/iFeewCtUvr5pRJfb5ILPjN3RPqskAbp0=;
-        b=Ai1XRCyh0Pp+/Y7h0nw0Lhn63QqsYp/IwP5rDzhQIaX+v0tj6E5sVAQbWTyXRL9scx
-         RMt1bxSx/LQb1laXkI21LUOWktXLiH1eK8OxGYwt/LU8n/ymONdujy2avdHZdQIi7YoT
-         b8S8fgt+8UfzVOlMYfjlCSmooKPp/03gpwekXaQ7WezZrMOy9qzwmNuBybE3XpYUe7D4
-         gjyy0aUA0xtN1wBU9Wesa70Ei0ZHo+J2klumHtr2iO6dn2ryHY5hmIGD6lwALCQJq1Jj
-         BEKtdnQPgnvtqs0BaHjJu3X9f7hhTIMk64C88gSabUGGusVxTQU9k7DutULgXF5qF/0c
-         6sOw==
+        bh=2Rnppql7v6C9Rns+l+GOtgNZAFEtNjrb6p2Or5Zn8DY=;
+        b=P7iW/vg8+YPyO6wxrdXF/9cV/YLDbO0+XMVvC7S1JSVpdIuLuk3Vpbui0pb0bugz7Z
+         j2SC1DvhGBXlRmqr5emVZr1tBuYI4QBKY3WFLyDz749Y59j0RlsPoM2ImIX4uGAYXBQl
+         NdZMUHltgVt0XSkTO62DvP61IUdeXaDytqLwoTVm7oE2QzF6ogoIsxUIwfYKPKZIZk4P
+         AztNmpmBb/r1cZk9yDLoN5q2FI9k06qvnexjYSdhUuZdKK/mEj34oYxvbt1pNwWmx/3m
+         54h6UldmH8PQ/8RervIMpjM2LXysGkKCDYxXEDsUO6o+WQTzc1u/I6ib4SqJb2rXv/f+
+         oM2A==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797069848; x=1797674648;
+        d=1e100.net; s=20260707; t=1797085169; x=1797689969;
         h=content-transfer-encoding:content-type:in-reply-to:from
-         :content-language:references:cc:to:subject:user-agent:mime-version
+         :content-language:subject:references:cc:to:user-agent:mime-version
          :date:message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=ZQjZlZMHkJ/iFeewCtUvr5pRJfb5ILPjN3RPqskAbp0=;
-        b=E0FsssZ3a/XpS84RdpJJ1/le9AySVDZDoaMc+cx/x+O6eNleJNERTAzDouyUP9BCMk
-         OipNLZ0PR6i/PXMT1j8fiiDYUsUWfxxSxKIhE/i3lLQOHsJhQf0qcXx5hnKO9OHY2/Ex
-         M3QIJ0/25aAe8BExVJSGd3onkm7OXe33brLpoHNNCJNGwvOuU3ycD6dIGK/5U+zaSgRx
-         QZNiLYn1PlVej1g4cYPJ0NS+pwoOlPeF+vpreRcw6rZJvw2B90Iwx8p7scdsQSSmSZLL
-         oWvVAq3Zg/MEyhYw2wbQoanhKCQ2fqYiRWcB94R1OK3YaMLuIrJiurIY64IhwpItNwkv
-         V6Ww==
-X-Forwarded-Encrypted: i=1; AL+hErF9q/Rr5+Wlt1GR7XxnMAzeDcdI45ltTVHijxJ713uLR67swJ+c6cQabfG2qVbwRPABNlQNmh+FEpwEpw==@lists.linux.dev
-X-Gm-Message-State: AB4q+uE7fJbMy3tRBwDo3i0Gbttz5RChJ3WjTnYRDrHeZmaDtGVGIeK4
-	a9MxxskAzr49lkFviwnbU71BZFGfp6i5Kswk49XSUypiFIPh7vDDIHA=
-X-Gm-Gg: AZFdTZf2F1JzunMwOel8fDyAx5kDfHUgZX9ROMq7z4nI7nnBAIEwk7bkg5oJfVDAMS7
-	/oYjj2M3KfV4n3m2sa3aak4FLhyX4O5+5t3+mSNfQZ4Oh4MAteuVgzEVOmGbAd/L6k9jxcNtvmI
-	QgjItCLZs/aNe1XoboPOXSki+0mgDwyj3QTR72soR5ims9fFanL9nvSjxE1Vwd926X1YAfqYWLe
-	cKpWmkL+wnT+TdI5ZiTerY3yaW1bvnIF95PoxIRw7MpGDUEFK1MIFp8hvbKveS83XfU1ahx0eHX
-	nTFdmic3gw+6oG9O1nVpwufc1Y0R1nItPydtoXxpNFNocFIUQzUEd1a+l4xNiKYwkUKvhV+C5Rk
-	/lyjHsNvmEd7RIcS0UYCSr1W1ts+AwbghGAnWmlTCXLyxokKGHPTOnEFVignQc1ki+LH10UvGdH
-	7xaSrJQx8bOC4C5q9ycimcYzjEsL3YUQAAmpV6zOC1GDP3z2U0ficruclALWU2CCmzgONnZXphi
-	MscICYQsCNdpLUU3RGQ7ZVIO7uQ65BDWOFSN9MiYhnOTS9nq9aX1GHdUR2SgLsHJ3VKsLUFvGVB
-	YLV5Ar2SrdZG8ZniUzODk2aFmAdvWlXqSowgbONsLyGcDs+N+axqa6UJmgv7Juo=
-X-Received: by 2002:a05:6a00:1d0f:b0:89f:3447:2ddd with SMTP id d2e1a72fcca58-8e93e02af69mr1279032b3a.30.1797069848154;
-        Sat, 12 Dec 2026 02:04:08 -0800 (PST)
-Received: from [10.1.1.198] ([71.212.222.246])
-        by smtp.gmail.com with ESMTPSA id d2e1a72fcca58-8ea06664e78sm357366b3a.5.2026.12.12.02.04.06
+        bh=2Rnppql7v6C9Rns+l+GOtgNZAFEtNjrb6p2Or5Zn8DY=;
+        b=WhVxWegPcD3pKoHNA1GrrI1E+yrbJTJEOMVrMj8gUhb/IBlWy87FfNF46mCzbdEwYp
+         B27EzEe8Z+1x6CUbcWIjVmWUS6kMBTH82wvp4hOx2020fYIXuABDTElAvVMz7cKpYPG0
+         7iaS4tEIEjuJVF7T2teb9QyqaKqzZbKbVeSb6zlnRB42VjXalkNx+X/ue0td4YeHhD0H
+         XWd0KjnQGds7089QjHBmZ7hU+bI3P//W14N/ySI31c6XMQzT4UPiN+E6m32IA7Za9YlP
+         RLQSDdCNw9nXO8PY0yhBo6vUxo+vjZSvOzQDmt7TTfxWI5npt9elwIHRiGlq+kdJLr5O
+         Bttg==
+X-Forwarded-Encrypted: i=1; AL+hErGvcbzh2P5Kyzhn9BPjlrS/N5ECoytkQ8MFajSncGykOI2HxW8yxFLb6x0zWYoP2joG8xcOaRSZjv9UpA==@lists.linux.dev
+X-Gm-Message-State: APuU4Z9KC0oJlRHtQZRGgm0TPu3o13Xvhoh52CuzZ882d9zjrTMqmYGL
+	Rx9lV+r9biFVVRLNBaAAvtc8/g1K2Hy20d1uI88Ac2BnG1C6McqMHZqb
+X-Gm-Gg: AZFdTZdtAzDIPOHZSw29njmdEGHC8HXR/kGceFEhawNpajOS7AHv1ijgLEvgCkR6Sgz
+	EvBUV4NOdzMbcRYOl5PpvbGuznbozZ85zpw/bqi3eDLyQnWq/7iPqnmo6i98OGqtDslesro5+dH
+	oOFrx/+zq6iqNg5o8luCKIrv3cnkx7YIzZmaIWTPZApGUXv3LN7XfWajsxgTIXTHAwp7TsoM/0L
+	j2p7rqu30M0Ol79moBoXj+LXKlGB34lODJ9kKPXGm6+gvQVdMfjgVnlcB4vBuy/lhJtik2rh/GT
+	NQKep7/Ulmrp4AbelJXtNtFcFt3bqvDYV/eNdm06yu/H1yiYJVHPw86X0K5PMs6+x+wyTVuarn3
+	WQZ3w67DOooPd9ffOfvIFmfcXZdEze7V8nGq/gtWIg9M8qY2zz3jaLbgriGBWleAz3TMXiagQ/C
+	nRMxA9oFZJk6Y1T1Zh27N/8wcvnm1o30IsNZ8ipJryj+EcpIZzXb2tu7l6L5C3T4s0Tgk5TuWPc
+	4Qi2TrFPRIgHeWO4jupGPnWmk0ERsHHaNnvViXzHffp2ilLt6fJTyl2BOzHW2Lgq644Wp3Cv1Nq
+	TGlIZboNLdF+ye8fuHTYJQe2ol+fAeM7KXeHmj00SGbWIK4CcKDvOeQxv1Nl
+X-Received: by 2002:a05:600c:414c:b0:4bc:3399:c9bb with SMTP id 5b1f17b1804b1-4bc368765fdmr17340875e9.14.1797085168855;
+        Sat, 12 Dec 2026 06:19:28 -0800 (PST)
+Received: from [192.168.1.88] ([72.255.40.119])
+        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bc28aeaa8fsm58046005e9.2.2026.12.12.06.19.26
         (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
-        Sat, 12 Dec 2026 02:04:07 -0800 (PST)
-Message-ID: <170f5197-775b-421c-99ec-a14a483c56de@gmail.com>
-Date: Sat, 12 Dec 2026 02:04:06 -0800
+        Sat, 12 Dec 2026 06:19:28 -0800 (PST)
+Message-ID: <8d14d0dc-f45c-4c0d-9677-71eb3ff6512a@gmail.com>
+Date: Sat, 12 Dec 2026 19:19:24 +0500
 X-Mailing-List: regressions@lists.linux.dev
 List-Id: <regressions.lists.linux.dev>
 List-Post: <mailto:regressions@lists.linux.dev>
@@ -93,31 +93,26 @@ List-Owner: <mailto:regressions+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
 User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH] drm/msm/dp: skip the link teardown after a failed enable
-To: Dmitry Baryshkov <dmitry.baryshkov@oss.qualcomm.com>
-Cc: robin.clark@oss.qualcomm.com, Dmitry Baryshkov <lumag@kernel.org>,
- Abhinav Kumar <abhinav.kumar@linux.dev>,
- Yongxing Mou <yongxing.mou@oss.qualcomm.com>,
- Jessica Zhang <jesszhan0024@gmail.com>, Sean Paul <sean@poorly.run>,
- Marijn Suijten <marijn.suijten@somainline.org>,
- David Airlie <airlied@gmail.com>, Simona Vetter <simona@ffwll.ch>,
- Xilin Wu <sophon@radxa.com>, linux-arm-msm@vger.kernel.org,
- dri-devel@lists.freedesktop.org, freedreno@lists.freedesktop.org,
- linux-kernel@vger.kernel.org, regressions@lists.linux.dev,
- Thorsten Leemhuis <regressions@leemhuis.info>
-References: <20261104072048.3486286-1-burke.cates@gmail.com>
- <5q53k4tfz6c3mk5sn3yx4euv6eprp42olmv4cnwgw3n4v2dnke@toqmayttlpke>
+To: saadahmedcronos@gmail.com
+Cc: dennis@dsine.de, gregkh@linuxfoundation.org,
+ mathias.nyman@linux.intel.com, patches@lists.linux.dev, sashal@kernel.org,
+ stable@kernel.org, stable@vger.kernel.org, yiyu@yiyuzhou.io,
+ linux-usb@vger.kernel.org, regressions@lists.linux.dev,
+ michal.pecio@gmail.com
+References: <394c5518-a492-4bcb-8ddd-3918505873c3@gmail.com>
+Subject: Re: [REGRESSION] v7.3.8: xhci: Xbox-mode switch of GameSir/Zikway,
+ 2.4G dongle fails with -19, falls back to HID mode
 Content-Language: en-US
-From: Burke Cates <burke.cates@gmail.com>
-In-Reply-To: <5q53k4tfz6c3mk5sn3yx4euv6eprp42olmv4cnwgw3n4v2dnke@toqmayttlpke>
-Content-Type: text/plain; charset=UTF-8
+From: Saad Ahmed <saadahmedcronos@gmail.com>
+In-Reply-To: <394c5518-a492-4bcb-8ddd-3918505873c3@gmail.com>
+Content-Type: text/plain; charset=UTF-8; format=flowed
 Content-Transfer-Encoding: 7bit
 
-On 06/12/2026 03:20, Dmitry Baryshkov wrote:
-> Reviewed-by: Dmitry Baryshkov <dmitry.baryshkov@oss.qualcomm.com>
-Hi Dmitry,
+Adding linux-usb, the regressions list, and Michal Pecio, who I
+missed on the original report. The full report is here:
 
-Thanks for the review. I see it landed in msm-next. Any chance it could go into msm-fixes for 7.4 as well, since it fixes a regression from 7.4-rc1?
+https://lore.kernel.org/stable/394c5518-a492-4bcb-8ddd-3918505873c3@gmail.com/
 
-Thanks,
-Burke
+#regzbot introduced: v7.3.7..v7.3.8
+#regzbot title: xhci: GameSir/Zikway 2.4G dongle falls back to HID mode (-19) since 6895dbdc19d9
+
