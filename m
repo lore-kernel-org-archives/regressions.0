@@ -1,54 +1,89 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=95.215.58.211
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.214.169
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797095408;
-	b=pVO9b473RgjMOI4xnlFo35bzxyWlPgDrabZHj5wiVfY+S8RBqCZ4GHyxCbcfMSF3QRS3
-	 kOGlweRZHmSgk0Sqxr8pwZIJH3qdRxUp8vKCBoP/mlxpzwkZOaptHg/dEkvgOZYE+9/ev
-	 K1354epTrWRL0KkgF+nJUJy88Mwa5je/q5M2IDn4AqCHC+66oA/xSsEaV+Fiorg7j6W9k
-	 NKYjbSZ1Dn3No1ygMIjxXHvqMVoejY3DjnV9baub+EHMGF0ZQB3q8EiYPwNsyJ9M0hNSs
-	 VXSskFwZpRpnA0DkFazf1l1m1RxlpK+d01Mtp9cXkkx9kGf8aC+J8M6jS7SVzEBNALQ==
+	t=1797097859;
+	b=Mcw3yEqrzr52Zt1UDi5Gx1mhWIK8v41uhS99caM/n//30UQJkBxBZL1tDCjSbZo3ETJp
+	 AVVggp253iwuFpodM2753x3bTeON7i8fxS/YavDzyDSfNrrYgK/FXn7EZgi7EYO10LtCX
+	 5LzvP9Cw0eUtcHi6nPiFFSUae/+IcQVoeUmsB0saCnQUQkoJAxJbaZqDGJ4Smvc8NO9B4
+	 HqRY3x82qkqpLndxl0Rxw3WSS8mJGMu3UoHy2V+HunB2e4ZeeSAmrKVL6wXJu5VdbvQFx
+	 hB9AZUlusP94xCra/8AVkcYCUb+P4RLp5y6+fOaJrRBfP+91/2UIsqeElwe8nBIbloQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797095408;
-	h=DMARC-Filter:X-Envelope-To:DKIM-Signature:X-Envelope-To:Received:
-	 X-Mizu-Trace-ID:X-Migadu-Flow:Mime-Version:Content-Transfer-Encoding:
-	 Content-Type:Date:Message-Id:Cc:Subject:From:To:X-Mailer:References:
-	 In-Reply-To;
-	bh=G+Nx0/ToOlWej3hMwQPadhRU+6jB281jJnWaI/+3I+k=;
-	b=yq4RlNLwG686Md15QETpZwFtaOPfS2rMHYWdZBvgPUWWYgXCcOYO9N6OyMYtAaeBnZ+c
-	 0WeBHWo4+VvQP3gl3WJu27+rgkbG61vDycLX+UmRdUuXCAVORsESBx8QKQo8EFGx94AGe
-	 TmSZ6PhNPhyfCvb5bdXvBNFuIsup2E3Ap/5LqMTpm/FKmWjvmvUtF9XxHJANXJAUkCZWk
-	 nnOfc4OHEHpKZPCD71FK54WWnv3vPt82xkCcCICEPlNc/gWOW2W1oB3j0KXzycTHywo/G
-	 mlr4XPRUVyLZn41QWDmeXgkY8Wwt3EIvQMsCzf334MaYbTNI42rD+ELYsOiJx0Ki44Q==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797097859;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 Message-ID:Date:MIME-Version:User-Agent:Subject:To:Cc:References:
+	 Content-Language:From:In-Reply-To:Content-Type:
+	 Content-Transfer-Encoding;
+	bh=pACepi/aSAGU4GW8ZVAP1b1YAjrMCdbub28alqLvY3Q=;
+	b=h/52DVZJH/fkOey08ilySqmLKJlHxdvxQxatgXqMWa/6MSVoRyQWdy/Hk1G1sYM2TQ/P
+	 EZ9OEEBpIoYTxvVZS7fSaTQWHqMxvoOjENoBgaJlLVKLe3d1nuCscD4BQA66HzMy8f0Qq
+	 umbkJnFYPikRDv/i+OEbGPzimCa0Jh7ShfegBB3slF5jBDcYWDrBANTzz5D/ZobNIVdvY
+	 4Ej2N6Ggx4qmLppH4eORPl40rlY8KQ6xVw333N8Vi3PqaFRrcG6NLQG7hfkip01zx8dQO
+	 PjtPuvge9Gv8hwF2JgdxsXjPGpBa32AwDfdRU2YCwVFgC3PponC+5FLi941mVOHnbpQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=cknow-tech.com;
-	spf=pass smtp.mailfrom=cknow-tech.com;
-	dkim=pass header.d=cknow-tech.com header.i=@cknow-tech.com header.a=rsa-sha256 header.s=key1 header.b="TIx/vPbb";
-	arc=none smtp.remote-ip=95.215.58.211
-Received: from mta1.migadu.com (out-211.mta1.migadu.com [95.215.58.211])
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=edg2vsB9;
+	arc=none smtp.remote-ip=209.85.214.169
+Received: from mail-pl1-f169.google.com (mail-pl1-f169.google.com [209.85.214.169])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E3B74606A325
-	for <regressions@lists.linux.dev>; Sat, 12 Dec 2026 17:10:06 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E3B74606A325
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=cknow-tech.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=cknow-tech.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0E9C8606A31A
+	for <regressions@lists.linux.dev>; Sat, 12 Dec 2026 17:50:58 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 0E9C8606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=cknow-tech.com header.i=@cknow-tech.com header.a=rsa-sha256 header.s=key1 header.b=TIx/vPbb
-X-Envelope-To: regressions@lists.linux.dev
-DKIM-Signature: a=rsa-sha256; bh=PTrBDJOREVyckmMgCNGSlYnASB8PseW1/h0Ko/bkOEs=;
- c=simple/simple; d=cknow-tech.com;
- h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
- t=1797095405; v=1; x=1797700205;
- b=TIx/vPbbuj8PYQOz2/JB9B1RyCxxdGiBIS33C8mpS17Dch5bY7HctVCgp4VGz7L9AOJnXiJr
- D2dGKiPPj3of5IMBFthsh8br7us7ABnoh96SsG/s8rCiCwfk1gftnVB/tZYssLYiJHRhtQmSR94
- Kd1Qvbyp1kB7Z2x8EKbl6DYqInaZiesxIX86G4nDQxgjstDIWJIk8/iyUMMUY/9Z0u4njSFr2I4
- Z6RmwzrmRsnmimy7aMSBO7lQ0x38IBzoZpha0sA2Ep+fREygAK+M8IvkoKQtQy+Ojnqu3OEq2P2
- IESGzvHDAevVPSz1E4Tsdtoy2O/A5UHcszeSO7fr7zPvA==
-X-Envelope-To: regressions@lists.linux.dev
-Received: by smtp.migadu.com with ESMTPS id f2a3966cb28dfbe2;
-	Sat, 12 Dec 2026 17:10:04 +0000
-X-Mizu-Trace-ID: f2a3966cb28dfbe2
-X-Migadu-Flow: FLOW_OUT
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=edg2vsB9
+Received: by mail-pl1-f169.google.com with SMTP id d9443c01a7336-2f1d18fbb98so15160965ad.3
+        for <regressions@lists.linux.dev>; Sat, 12 Dec 2026 09:50:58 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1797097858; x=1797702658; darn=lists.linux.dev;
+        h=content-transfer-encoding:content-type:in-reply-to:from
+         :content-language:references:cc:to:subject:user-agent:mime-version
+         :date:message-id:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=pACepi/aSAGU4GW8ZVAP1b1YAjrMCdbub28alqLvY3Q=;
+        b=edg2vsB9LSDX9j/az/AzOOhEsJLFNNgbyK0ycPWXTp1RufjZlWJUMx14sw8L52YYfs
+         dL5pCv0NmODap/D6N6th9ptb+yc/bz4nKcXPldBcskz7+Vu+aOClbDJUhuEw/LnfXskT
+         Je7/EXmJTqLj9OBZW7EjNFIzxd7yfh/1hyIfK3TCGByysERQ1ynFjqcjjDLu/g4PDjer
+         ws9Dfg2HXkXC9FBt7Ta1W+oWoOuZTnAGmgti13FOifXZPY6MIIx0GwrR8EKXGC+weCVP
+         AsS7ET0viLrgv/L1WSwshnoOqlMndDY8YbvWxZYDBc9co/afDCeDeTf/e/JO849wBw1b
+         Ia9g==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797097858; x=1797702658;
+        h=content-transfer-encoding:content-type:in-reply-to:from
+         :content-language:references:cc:to:subject:user-agent:mime-version
+         :date:message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=pACepi/aSAGU4GW8ZVAP1b1YAjrMCdbub28alqLvY3Q=;
+        b=LLrJlNAVVrSoBXuc57uIG0+Lkvk/U55fybeae4Ft7C58hhyUtkXMeXKBx2uKU94Uj5
+         66dYd5Bmj8WWtYPf334kJ/bh2Mpy4cbAWy2ALmLdiOmMmAiZHGC+CGpVmPnqtVVJ89kU
+         JcOF3Tb/gXcBNZf88Jf8GU5zn+HKi4FXTbaf4NjJvUnks7CO61i5Q5p+PhvBjzLjUu8T
+         fqxd1WD4iweFSMaxzGYvy5jQ4LtEEa6eK4qefdg/Tx5p/NEPvJHIzgAlAh6D18OIQLjQ
+         h5qnbla1DI4P3kJzRtvCWBvzTOWbmAYBOp3LKJYTjTqtik0mnapLMREBeFZxzWW07yKZ
+         ilmQ==
+X-Forwarded-Encrypted: i=1; AL+hErGZ+6Q+Z8ndx5HgoexWNyPq4dBdYq7N820bMTD2N5OPkUtUXjm2CCSmU/UhaDzhFgQFw6SZWsnTXZoNjg==@lists.linux.dev
+X-Gm-Message-State: AB4q+uFg23r8NM5ySkcS5eiUyp/55ptGcpYy6B5BQ6/4D1uuJAx2YjHi
+	3iVgozInD5H7RdAsBFNHm157xZez9pUJwZ1HjM+oZJ7eiIJjBKvdt4d8
+X-Gm-Gg: AZFdTZfKDp0pDKBTIefubKf92WFrvFBu1h4TPyS391al/d/9YFIUIXDbafVeECEuTwe
+	SPHieKFdYmtikFKfPFUjbxo8CFk9XAfJthQ+cRNiEzzLXbcMKfPAgK2qjdwGeeJqIdxHz8zpEw9
+	8aHhpoBt6FdP32/nq17pPUOte8SqGvjOe0viPeReJ2lDGJd+D7+XLS47mS1TZfIowEuwFAIOoKc
+	eae2CvqSwkiv53/DnkhKUSuiacJnFy/XrFLOa9TKD0pSVAVGP6YmWBNnF0tm2PxtCRYQ2H2EdTa
+	rP9v48se4Gzsf+Fio2O0WIJEHGmzOoVSstb46Ct+wNxvGU2oFpu+KGsrzB46gnfk6HOHftLGglz
+	HKPrNoi7hhkt2gJXgjMSFWZKCuFLh87SQVi8wK9FhL74SSeVI99DspCPJu3RQf5CpcPkbfppKRm
+	2OlKBQr/XooX1Nm5TwMsHhPfJAju7moGrFcw8oNsH7AIUJoxeOiDYHVdMYuKKyRWG1S3hO2TWOK
+	JInYhBKM7jEfknfg5unMe9A5jjFcw1+ZMw5CYM7vZzg+NKmIp3nVZEVXdkkQw7TRzBsxv44tu1u
+	F32SQJWlnK8uX6yvK8b2Q8Pc2D+2a5szGRdUFs87SN2wbw1aou33NQdbGtmlkHDy4Lr/fu1h7N1
+	2N4T4XA7XMO0iceRfT5SED3VOX2xl/Q==
+X-Received: by 2002:a17:90b:398f:b0:3b4:f260:72d8 with SMTP id 98e67ed59e1d1-3b8ea028d45mr1119363a91.58.1797097858382;
+        Sat, 12 Dec 2026 09:50:58 -0800 (PST)
+Received: from ?IPV6:2409:40e2:1a0:f106:d368:4364:49b5:6015? ([2409:40e2:1a0:f106:d368:4364:49b5:6015])
+        by smtp.gmail.com with ESMTPSA id d9443c01a7336-2f4b3b71e28sm6134835ad.53.2026.12.12.09.50.53
+        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
+        Sat, 12 Dec 2026 09:50:57 -0800 (PST)
+Message-ID: <aece0aee-e4dc-4a50-850e-5844f1e8d2b5@gmail.com>
+Date: Sat, 12 Dec 2026 23:20:50 +0530
 X-Mailing-List: regressions@lists.linux.dev
 List-Id: <regressions.lists.linux.dev>
 List-Post: <mailto:regressions@lists.linux.dev>
@@ -57,83 +92,106 @@ List-Subscribe: <mailto:regressions+subscribe@lists.linux.dev>
 List-Unsubscribe: <mailto:regressions+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:regressions+owner@lists.linux.dev>
 Precedence: list
-Mime-Version: 1.0
-Content-Transfer-Encoding: quoted-printable
+MIME-Version: 1.0
+User-Agent: Mozilla Thunderbird
+Subject: Re: [REGRESSION] platform/x86: hp-wmi: Victus 15-fb0xxx (8A3D) stuck
+ at 400 MHz on battery since 7.3
+To: Radhey Kalra <radheykalra901@gmail.com>
+Cc: Slex <alex22_7@hotmail.com>, Thorsten Leemhuis
+ <regressions@leemhuis.info>, =?UTF-8?Q?Ilpo_J=C3=A4rvinen?=
+ <ilpo.jarvinen@linux.intel.com>, Hans de Goede <hansg@kernel.org>,
+ platform-driver-x86@vger.kernel.org, regressions@lists.linux.dev
+References: <GVXPR03MB115256CD467A5B914F417057EB74F2@GVXPR03MB11525.eurprd03.prod.outlook.com>
+ <15abbd5c-beaa-4b24-9e97-975f3bd5e1b7@leemhuis.info>
+ <7b3c1ec7-eff3-4d41-b6ef-aee10d326031@gmail.com>
+ <cb7e4987-05c6-448f-98e0-f27e4d0385c1@leemhuis.info>
+ <6a3ffdf7-a3af-4662-8709-a8c4d6691844@gmail.com>
+ <CAJ5VyXL_ymiDXsBs5kkGQw1A18eV2R+ovv=ecWeC7HUym9N_ig@mail.gmail.com>
+ <GVXPR03MB11525F8A852CF9A81AB02256FB7562@GVXPR03MB11525.eurprd03.prod.outlook.com>
+ <1fdde115-4f70-434e-a58c-3e2bf89c1d6b@gmail.com>
+ <GVXPR03MB11525569FC01F3EC3F6C4C885B7562@GVXPR03MB11525.eurprd03.prod.outlook.com>
+ <0f7db3db-e52c-456e-a7dc-e4081a590284@gmail.com>
+ <0f7db3db-e52c-456e-a7dc-e4081a590284@gmail.com>
+ <GVXPR03MB11525E27F42103778B0DA822CB7562@GVXPR03MB11525.eurprd03.prod.outlook.com>
+ <30d31ffd-02d2-42bf-9551-493f03f26cbd@gmail.com>
+ <179684187819.274562.15066015654900694447@gmail.com>
+ <309a524b-687d-4d96-aa5f-fab521fcd10a@gmail.com>
+ <179692244288.181370.13255376090306206345@gmail.com>
+Content-Language: en-US
+From: Sourav Nayak <nonameblank007@gmail.com>
+In-Reply-To: <179692244288.181370.13255376090306206345@gmail.com>
 Content-Type: text/plain; charset=UTF-8
-Date: Sat, 12 Dec 2026 18:10:03 +0100
-Message-Id: <DNIX5J7TLMLW.26H2DY7MLVKW7@cknow-tech.com>
-Cc: "Sasha Levin" <sashal@kernel.org>, <linux-rockchip@lists.infradead.org>,
- <stable@vger.kernel.org>, <regressions@lists.linux.dev>,
- <linux-kernel@vger.kernel.org>
-Subject: Re: [REGRESSION] mfd: rk8xx: Pinebook Pro (RK3399/RK808) fails to
- power off completely since v7.3.6
-From: "Diederik de Haas" <diederik@cknow-tech.com>
-To: "Diederik de Haas" <diederik@cknow-tech.com>, "Sally A.haj"
- <sallysocial-int@yahoo.com>, "Eric Anderson" <ejona86@gmail.com>, "Lee
- Jones" <lee@kernel.org>, "Heiko Stuebner" <heiko@sntech.de>
-X-Mailer: aerc 0.22.1-1-g4d019fac5ade
-References: <065715c1d0a40709680e50b84bb62803a34da4fb.camel.ref@yahoo.com>
- <065715c1d0a40709680e50b84bb62803a34da4fb.camel@yahoo.com>
- <DNITPDG39IUP.197T1I5NR2I4Z@cknow-tech.com>
-In-Reply-To: <DNITPDG39IUP.197T1I5NR2I4Z@cknow-tech.com>
+Content-Transfer-Encoding: 7bit
 
-On Sat Dec 12, 2026 at 3:27 PM CET, Diederik de Haas wrote:
-> On Fri Dec 11, 2026 at 7:21 AM CET, Sally A.haj wrote:
->> After upgrading from Linux 7.3.5 to 7.3.6 on a Pine64 Pinebook Pro
->> (RK3399 + RK808 PMIC), `poweroff` no longer powers the hardware off
->> completely.
->>
->> Symptoms:
->> - Userspace shutdown (systemd) completes cleanly in ~4 seconds and the
->>   display turns off.
->> - However, the board remains partially powered: faint electrical/coil
->>   noise is audible from the underside of the laptop, and leaving the
->>   laptop powered off for 2-3 days drains the battery to 0% (observed
->>   twice: 33% -> 0% over 72h, and 22% -> 0% over 64h).
->> - Booting back into 7.3.5 and running `poweroff` powers the laptop off
->>   completely (completely silent).
->>
->> Hardware & environment:
->> - Device: Pine64 Pinebook Pro (rk3399-pinebook-pro.dtb)
->> - PMIC: Rockchip RK808 on i2c0 (i2c@ff3c0000/pmic@1b, system-power-
->> controller)
->> - Storage: NVMe SSD (BIWIN CE430T5D100-512G on RK3399 PCIe)
->> - Boot: UEFI + GRUB (Debian forky/sid arm64)
->> - Last known good: 7.3.5 (Debian linux-image-7.3.5+deb14-arm64 7.3.5-1)
->> - First known bad: 7.3.6 (Debian linux-image-7.3.6+deb14-arm64 7.3.6-1)
->>
->> Suspected commit:
->> Between 7.3.5 and 7.3.6, the only rk8xx / rk3399 poweroff change is:
->>   128115b520c6 ("mfd: rk8xx: Register poweroff handler in atomic
->> phase")
->>   (backported to 7.3.6 as 725b4ba6e592)
->>
->> In 7.3.5, rk808_power_off() was registered in
->> SYS_OFF_MODE_POWER_OFF_PREPARE (before syscore_shutdown() and
->> local_irq_disable()), and cut power cleanly on this RK3399/RK808 board.
->> In 7.3.6, registering it in SYS_OFF_MODE_POWER_OFF (atomic phase, using
->> i2c-rk3x polling after syscore_shutdown() / local_irq_disable()) fails
->> to power off the RK808 rails on Pinebook Pro.
->>
->> #regzbot introduced: 128115b520c6b61afbffd01809cfc3e8cbb78516
->>
->> Happy to test patches or collect additional debug output (e.g. console
->> logs with `quiet` removed) if helpful.
+
+On 12/10/26 10:37 PM, Radhey Kalra wrote:
+> Here is a small idea for that, in case it helps with v5. Feel free to
+> fold it into your resume patch (with Slex's Reported-by/Tested-by and
+> a Fixes tag) or ignore it.
 >
-> On my NanoPi-R5S (RK3568), poweroff does not actually power off my board
-> with 7.4-rc1 (it actually uses more power then idle :-O)
-> On a 7.4-rc1 kernel with 128115b520c6 reverted, poweroff does power off
-> my board again. So that seems to confirm 128115b520c6 as the 'offending'
-> commit.
+> Instead of checking hp_wmi_thermal_profile() ==
+> &victus_s_ec_thermal_params inline in hp_wmi_resume_handler(), we can
+> extract a small hp_wmi_thermal_profile_restore() helper that reuses
+> platform_profile_support, the same Omen/Victus/Victus S dispatch order
+> as thermal_profile_setup() (so overlapping boards like 8902 stay on the
+> Omen path), and platform_profile_victus_s_set_ec() under
+> active_platform_profile_lock.
+I would like to skip this at the moment, i have stated reasons in code.
+>
+> That avoids a board-specific pointer check in the PM callback, keeps it
+> decoupled from v4 1/2, and covers the other Victus S / OMEN v1 boards
+> sharing the cached platform_profile_victus_s_ops path. The PM handler
+> is used for both .resume and .restore, so hibernation is covered too,
+> though I only tested s2idle. If you prefer keeping it scoped to 8A3D
+> until other Victus S boards are tested, a bool flag on
+> thermal_profile_params would also avoid the pointer comparison.
+Thanks for suggestion, i have gone with a bool flag.
+>  
+> +static void hp_wmi_thermal_profile_restore(struct device *device)
+> +{
+> +	int err;
+> +
+> +	/*
+> +	 * Match the dispatch order in thermal_profile_setup(): boards also
+> +	 * listed in omen_thermal_profile_boards[] (e.g. 8902) use the Omen
+> +	 * ops rather than platform_profile_victus_s_ops.
+> +	 */
+> +	if (!platform_profile_support || is_omen_thermal_profile() ||
+Here on (!platform_profile_support) you removed the IS_ERR_OR_NULL()
+check i had previously, It was a intended to not let a ERR_PTR or NULL
+pass, assuming thermal_profile_setup() exits early it will load
+NULL/stale value to current platform profile and assuming registration
+fails it may also return a ERR_PTR, So i had put it for both cases
+removing causes to evaluate it as false in those cases.
+> +	    is_victus_thermal_profile() || !is_victus_s_thermal_profile())
+> +		return;
+> +
 
-Just did another test with 128115b520c6 restored and with this patch applie=
-d:
-https://lore.kernel.org/linux-i2c/20261127-rk3x-atomic-transfer-fix-v1-1-07=
-6c94c07241@collabora.com/
+This code passes boards that may not have the particular issue. It is
+logically correct but after thinking for a while i realized it can cause
+boards that don't need cause mismatch in state (rarely) that are already
+handled.
 
-That made poweroff succeed too.
+> +	guard(mutex)(&active_platform_profile_lock);
+> +
+> +	err = platform_profile_victus_s_set_ec(active_platform_profile);
+> +	if (err)
+> +		dev_warn(device, "Failed to restore platform profile (%d)\n",
+> +			 err);
+> +}
+> +
+>  static int hp_wmi_resume_handler(struct device *device)
+>  {
+>  	/*
+> @@ -2653,6 +2674,8 @@ static int hp_wmi_resume_handler(struct device *device)
+>  				  hp_wmi_get_sw_state(HPWMI_WWAN),
+>  				  hp_wmi_get_hw_state(HPWMI_WWAN));
+>  
+> +	hp_wmi_thermal_profile_restore(device);
+> +
+>  	return 0;
+>  }
+>  
 
-Cheers,
-  Diederik
+Thanks, Sourav
 
-> In case it matters: I'm NOT using (U)EFI on this board.
