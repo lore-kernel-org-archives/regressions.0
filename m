@@ -1,54 +1,52 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=95.215.58.39
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=193.26.158.167
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797085678;
-	b=uVJxZpjkNnr6mlmcKIIP6h974HkwquXe11fD1uTkcAnxoibPhZh8MnMKq9mKvlIqU0Aj
-	 f8ElFjljpagZA7xBv3CjbvxsV56NJGICzQ0oJg+m1xsLdc6dtrmEETdsPrVXRohp7ZnZm
-	 RPl5ivEDUjJBSJ46l1aB7M5B81UKtmNgfFcEkPYR/LLl9Jut1lUXnUAVzqMm0rE8KZePz
-	 6lDMtxo835uKmbVwYIBwjWMe5qUeRGz7e1YZitsIS4qss0NSEipxx4PbyrCOXit0PgYk8
-	 R0exsd3jKHORlQggc+AZhvp8KsZcpDbKT8xkDt7NUYxKd1eaEg3YfasF9NjVnKjrDWA==
+	t=1797087378;
+	b=ftQDGMhy0QPRqS0PhYSc+HQAd8yKt4/Ipcuf/XQncYL/zUnHVreQnNxDgAb5wRTrxRIR
+	 22YGcq2MOVP9hhNkdfvjM1H6fCOJ2hrJjgdLiuzUiUL6lvouQ7T0BazduU8WSc363Lq9m
+	 4nY9+sm+IZQnhFYAUNgMBWFlUn11WogfhSYvohrEB9LNWLKQs22kryDd4UsFwVv4vD7Ar
+	 XwTVpJ5OIARxiZxhest7TtDSZ0p9SuK++LAb6Yp/zg3fnxXicChBo2n9naoGYybB1WIeX
+	 /I/mSZJMVNiOsQYgR/COmuqY2ROeDS47lWEgnKmSBmzh6mk0GaSKN33H7x5FXl8nKmA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797085678;
-	h=DMARC-Filter:X-Envelope-To:DKIM-Signature:X-Envelope-To:Received:
-	 X-Mizu-Trace-ID:X-Migadu-Flow:Mime-Version:Content-Transfer-Encoding:
-	 Content-Type:Date:Message-Id:To:Cc:Subject:From:X-Mailer:References:
-	 In-Reply-To;
-	bh=RGj810eWP7DC0bC/eJUt5OwaoIQo+SHRCJuPEOVjy5I=;
-	b=rtk7xPwEb4K7KZfJ7NbwVhlbT2x6RoOpXeDffpx8ugfOJojiEeYZTMcIqKevhf2g7XHa
-	 0EBu0pJleP2KnyCx+J9kMl0az5u2jX/3IuK49zjXgZC4g7L+5kWlmFjEB8/4FJtHa4ve7
-	 /31IjZDv0OJXcakBgt7o570aaTPzW89fB8zC1N6LBhVy2pMxBXm0EwGNEr46/yY5dcgrs
-	 AXif6zcrNLFoRkNXACkOQchPTn8SilqKUmPQqLg06DPx0ZFXSJ2uewVIsaDI4vpvNg6uw
-	 isSYOMX0nqfu6jI0XtN+SmMSapkrmla8OnsAoWZKVlB1ZuAf+W93udRZfDkQrbkVILQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797087378;
+	h=DMARC-Filter:Received:DKIM-Signature:Message-ID:Date:MIME-Version:
+	 User-Agent:Subject:To:Cc:References:Content-Language:From:Autocrypt:
+	 In-Reply-To:Content-Type:Content-Transfer-Encoding:
+	 X-Last-TLS-Session-Version;
+	bh=aL017cEIWbfQPCIQh7gCSyxgkUvvYWmk7h/j7Myh03U=;
+	b=sz0rIEMGy7DeO5iG5NfAUjcHFhMmx3UdtZrpnPCrrCIoeQ6vtpY0HZNhI3fpXpE+5wB1
+	 VrsWwz6yzdXfHu9EjuaMzxe7TdMEqwlrkHhUCVk0IYQSTWCWqnT9ULaXXkM1dRYFWMMAh
+	 yjxIVltu1hXIIY+Uf9fM0c4P1BSbqFhMd627Xywmflj7W7qL/ppP2+0iDM5Daf+VVVNeM
+	 JpN52m2lwZr/6ek3pIa+i1GwCtwy0M5ophGgYzNyzbkBvd90bKpA5DSZTYrGhiXxnMOmi
+	 nren/+VsQefXuQTbZTW7gisqHFIk/rlkcY/mNh2AwQ6JBGQPHeb3KJYEgxmB87m1ceA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=cknow-tech.com;
-	spf=pass smtp.mailfrom=cknow-tech.com;
-	dkim=pass header.d=cknow-tech.com header.i=@cknow-tech.com header.a=rsa-sha256 header.s=key1 header.b=c7ZbD+Q8;
-	arc=none smtp.remote-ip=95.215.58.39
-Received: from mta1.migadu.com (out-39.mta1.migadu.com [95.215.58.39])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	dmarc=pass header.from=delta4.net;
+	spf=pass smtp.mailfrom=delta4.net;
+	dkim=pass header.d=delta4.net header.i=@delta4.net header.a=rsa-sha256 header.s=dkim header.b=nDFbKUPU;
+	arc=none smtp.remote-ip=193.26.158.167
+Received: from mail.delta4.net (mail.delta4.net [193.26.158.167])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EA4A4606A31A
-	for <regressions@lists.linux.dev>; Sat, 12 Dec 2026 14:27:56 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org EA4A4606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=cknow-tech.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=cknow-tech.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B52DF606A31D
+	for <regressions@lists.linux.dev>; Sat, 12 Dec 2026 14:56:17 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B52DF606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=delta4.net
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=delta4.net
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=cknow-tech.com header.i=@cknow-tech.com header.a=rsa-sha256 header.s=key1 header.b=c7ZbD+Q8
-X-Envelope-To: regressions@lists.linux.dev
-DKIM-Signature: a=rsa-sha256; bh=FvExjAh/OEdOnHt0/dwJT2K9luwXGRbqX0ZiPSu0GrY=;
- c=simple/simple; d=cknow-tech.com;
- h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
- t=1797085674; v=1; x=1797690474;
- b=c7ZbD+Q8c2VJbVojxi8X/ZrcmJL21QWM9mOUtpcub3z1E5l59K0beZ6wP8w9KmGiYeYr/vGH
- wFmSWakU97iELEPQZywsoPuWyPZHfzh7M/o+8mKKggSrSnjlV3KCMvTbi/D7YkwiP7miGocKD/k
- 9e+ziKF43tuchcAxwmNQdCCWktyE4PdL8vjtFNg48TswXFUGqTkHu1XuCvV6RfYLEjr6yHmEp9K
- vjp8/j6ntz07UAnyESBRpzpMdXvWOL5m7DVp6tShczr4AsUriTduiywdGwyQHG1lfux4Zn8E+rB
- U1ltRTYI3N8evDTQaPrqxBjyJ4T3vXIxt6kZyEfpAQJKg==
-X-Envelope-To: regressions@lists.linux.dev
-Received: by smtp.migadu.com with ESMTPS id 03507c364a4b3dd6;
-	Sat, 12 Dec 2026 14:27:54 +0000
-X-Mizu-Trace-ID: 03507c364a4b3dd6
-X-Migadu-Flow: FLOW_OUT
+	dkim=pass (2048-bit key) header.d=delta4.net header.i=@delta4.net header.a=rsa-sha256 header.s=dkim header.b=nDFbKUPU
+Received: from [127.0.0.1] (localhost [127.0.0.1]) by localhost (Mailerdaemon) with ESMTPSA id 78C7061C32;
+	Sat, 12 Dec 2026 15:56:14 +0100 (CET)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=delta4.net; s=dkim;
+	t=1797087375; h=from:subject:date:message-id:to:cc:mime-version:content-type:
+	 content-transfer-encoding:content-language:in-reply-to:references:autocrypt;
+	bh=aL017cEIWbfQPCIQh7gCSyxgkUvvYWmk7h/j7Myh03U=;
+	b=nDFbKUPUbs8VCB0Vf/BbqgiHtbOFjVlcqDLzd2/lVWy7JjkOrFkvjlXcUuqIs/HzxmUuG5
+	roAOXo25yG83JrQxRv2vDS4+X+L9e8/CjVdIjPSuYdkgnzV7N1QdEoGY+8A9JLIEXEm9KQ
+	YL7AnjWce4RfWgDvWnQd16FSJvvivIInpPBs+a+9nZFHO4f7U7f3a2oNBYAMq2I+MxOCEG
+	SR05uz1f4Sy6CrOrM3CKRikU1EUSjQtW0/SF+mj+2zdF8hVDTyB33WuhXMVx6NzrQG40QL
+	c37EztoCsjSIftjhVuX3LNYf+jbZOwkk6qBgNXHHKtCjG18f49HE6MbYjQqZPg==
+Message-ID: <815d1767-a111-4813-b01d-d0e662b3ca37@delta4.net>
+Date: Sat, 12 Dec 2026 15:56:14 +0100
 X-Mailing-List: regressions@lists.linux.dev
 List-Id: <regressions.lists.linux.dev>
 List-Post: <mailto:regressions@lists.linux.dev>
@@ -57,76 +55,88 @@ List-Subscribe: <mailto:regressions+subscribe@lists.linux.dev>
 List-Unsubscribe: <mailto:regressions+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:regressions+owner@lists.linux.dev>
 Precedence: list
-Mime-Version: 1.0
-Content-Transfer-Encoding: quoted-printable
-Content-Type: text/plain; charset=UTF-8
-Date: Sat, 12 Dec 2026 15:27:53 +0100
-Message-Id: <DNITPDG39IUP.197T1I5NR2I4Z@cknow-tech.com>
-To: "Sally A.haj" <sallysocial-int@yahoo.com>, "Eric Anderson"
- <ejona86@gmail.com>, "Lee Jones" <lee@kernel.org>, "Heiko Stuebner"
- <heiko@sntech.de>
-Cc: "Sasha Levin" <sashal@kernel.org>, <linux-rockchip@lists.infradead.org>,
- <stable@vger.kernel.org>, <regressions@lists.linux.dev>,
- <linux-kernel@vger.kernel.org>
-Subject: Re: [REGRESSION] mfd: rk8xx: Pinebook Pro (RK3399/RK808) fails to
- power off completely since v7.3.6
-From: "Diederik de Haas" <diederik@cknow-tech.com>
-X-Mailer: aerc 0.22.1-1-g4d019fac5ade
-References: <065715c1d0a40709680e50b84bb62803a34da4fb.camel.ref@yahoo.com>
- <065715c1d0a40709680e50b84bb62803a34da4fb.camel@yahoo.com>
-In-Reply-To: <065715c1d0a40709680e50b84bb62803a34da4fb.camel@yahoo.com>
+MIME-Version: 1.0
+User-Agent: Mozilla Thunderbird
+Subject: Re: [REGRESSION] xhci: poweroff warm-reboots on AMD B550/Cezanne
+ since "usb: pci-quirks: always assert xHCI OS ownership"
+To: Michal Pecio <michal.pecio@gmail.com>
+Cc: Mario Limonciello <superm1@kernel.org>, mathias.nyman@intel.com,
+ gregkh@linuxfoundation.org, linux-usb@vger.kernel.org,
+ rishabh.jain1198@gmail.com, regressions@lists.linux.dev,
+ stable@vger.kernel.org
+References: <323f7fe3-6fbf-45ed-8665-313753e45dd6@delta4.net>
+ <20261210204623.0092a2a2.michal.pecio@gmail.com>
+ <291bb21a-3a96-4587-a04d-56051da98343@kernel.org>
+ <274036b0-4913-4082-a548-da9d9289ef1a@delta4.net>
+ <20261211213114.749d5c95.michal.pecio@gmail.com>
+Content-Language: en-US
+From: Philipp Plocke <philipp.plocke@delta4.net>
+Autocrypt: addr=philipp.plocke@delta4.net; keydata=
+ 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
+ u3N7n07B
+In-Reply-To: <20261211213114.749d5c95.michal.pecio@gmail.com>
+Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Transfer-Encoding: 7bit
+X-Last-TLS-Session-Version: TLSv1.3
 
-On Fri Dec 11, 2026 at 7:21 AM CET, Sally A.haj wrote:
-> Hi,
->
-> After upgrading from Linux 7.3.5 to 7.3.6 on a Pine64 Pinebook Pro
-> (RK3399 + RK808 PMIC), `poweroff` no longer powers the hardware off
-> completely.
->
-> Symptoms:
-> - Userspace shutdown (systemd) completes cleanly in ~4 seconds and the
->   display turns off.
-> - However, the board remains partially powered: faint electrical/coil
->   noise is audible from the underside of the laptop, and leaving the
->   laptop powered off for 2-3 days drains the battery to 0% (observed
->   twice: 33% -> 0% over 72h, and 22% -> 0% over 64h).
-> - Booting back into 7.3.5 and running `poweroff` powers the laptop off
->   completely (completely silent).
->
-> Hardware & environment:
-> - Device: Pine64 Pinebook Pro (rk3399-pinebook-pro.dtb)
-> - PMIC: Rockchip RK808 on i2c0 (i2c@ff3c0000/pmic@1b, system-power-
-> controller)
-> - Storage: NVMe SSD (BIWIN CE430T5D100-512G on RK3399 PCIe)
-> - Boot: UEFI + GRUB (Debian forky/sid arm64)
-> - Last known good: 7.3.5 (Debian linux-image-7.3.5+deb14-arm64 7.3.5-1)
-> - First known bad: 7.3.6 (Debian linux-image-7.3.6+deb14-arm64 7.3.6-1)
->
-> Suspected commit:
-> Between 7.3.5 and 7.3.6, the only rk8xx / rk3399 poweroff change is:
->   128115b520c6 ("mfd: rk8xx: Register poweroff handler in atomic
-> phase")
->   (backported to 7.3.6 as 725b4ba6e592)
->
-> In 7.3.5, rk808_power_off() was registered in
-> SYS_OFF_MODE_POWER_OFF_PREPARE (before syscore_shutdown() and
-> local_irq_disable()), and cut power cleanly on this RK3399/RK808 board.
-> In 7.3.6, registering it in SYS_OFF_MODE_POWER_OFF (atomic phase, using
-> i2c-rk3x polling after syscore_shutdown() / local_irq_disable()) fails
-> to power off the RK808 rails on Pinebook Pro.
->
-> #regzbot introduced: 128115b520c6b61afbffd01809cfc3e8cbb78516
->
-> Happy to test patches or collect additional debug output (e.g. console
-> logs with `quiet` removed) if helpful.
+Hi Michal,
 
-On my NanoPi-R5S (RK3568), poweroff does not actually power off my board
-with 7.4-rc1 (it actually uses more power then idle :-O)
-On a 7.4-rc1 kernel with 128115b520c6 reverted, poweroff does power off
-my board again. So that seems to confirm 128115b520c6 as the 'offending'
-commit.
+ > Does it make a difference if you boot with xhci_hcd.quirks=0x40000 ?
 
-In case it matters: I'm NOT using (U)EFI on this board.
+No. Plain v7.4-rc6 with xhci_hcd.quirks=0x40000 on the command line
+(confirmed in /proc/cmdline and /sys/module/xhci_hcd/parameters/quirks
+= 262144): two poweroff runs, both reset and boot again, reset reason
+0x00200800 as before.
 
-Cheers,
-  Diederik
+Mario's SMI-masking patch did not help either, see my reply to his
+patch.
+
+All netconsole logs end at "systemd-shutdown[1]: Powering off.", which
+fits your explanation that the NIC is shut down before 01:00.0. If it
+helps to see what happens on 01:00.0 at shutdown, I can run a debug
+patch from you, or a kernel with the NIC's shutdown callback disabled
+so that netconsole stays alive longer.
+
+Thanks,
+Philipp
