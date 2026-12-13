@@ -1,60 +1,63 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=220.197.31.6
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797177113;
-	b=sQqNJTWmpicI7eX/vkUzdiecBQW937Xj6bslfc4FUKCPTAxWtsHPwqJOBezPLZ8E+rnK
-	 TaQP6c2l/tcgv+WCPwJ9OrRbnek7Jovh2mgutH1v1Wtj3QMwwShQUoVGe7GMBZq4VdIsj
-	 FhTESRziFtN5B//3k9t44ysLXfzYWSM8EHUnscrLtkXC1+/XUzgCoZdk5YA7aQH7QOvU0
-	 FIUlWVcBcSvjzka/V+zypZLYzj3LevWE3lwNEunL3Ha4WGpX0PXMpkVqZE0N6eFuqbaqX
-	 YQQP7iBnn9xDdl0BpnwIKUy2TzWt6WUB5m8eV8o9DLt2nsz9yQHoq8r1eXBHwozxPRA==
+	t=1797182765;
+	b=kqi7z0qxF8eX6t09ZWByBwfbnQ4vQLUiUHg0yicKdNuQPdCu3kjAZITMbOTMvwXY3m8U
+	 pTjyH/rHD7rf63xViRshDJQZ0Hc5b1D4sW3NP/P91Ku5Qj8S+owZrcQnlDZXHfxODvc56
+	 aTTsBzNC4no98GbTscqD+mCKEktVrtyKJzZU8UGzOt8kI8W+GdCFfr9FIrxusmkAkQ7Os
+	 gTuOyjzLWo+OAZWwdNia4KPdCNxidZZdn9hRLnjtEbhOb0hzVj4xpuOvsPGMyw+rtM1gw
+	 a3mLUPEcFyGVio5GkWKVZiWcaveDWqf3Mj+uFt6bMNZ7xTpJO7LMvIogznmDqlI61xw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797177113;
-	h=DMARC-Filter:DKIM-Signature:Received:From:To:Cc:Subject:Date:
-	 Message-ID:X-Mailer:MIME-Version:Content-Transfer-Encoding:
-	 X-CM-TRANSID:X-Coremail-Antispam:X-Originating-IP:X-CM-SenderInfo;
-	bh=3mkAm252KhAAHSa7kRFp14unta+HUesaR4fU7nmEyDw=;
-	b=BGdy7jVqg5kZ5gRHZTQdJ1EB2jUifBiYxSzForzZm3yENggJCENrRKWpxi+LRRJ4AjWE
-	 wXAtLB2snjfQfF97wN9lXC2luIY+9YinPcrrPZZ8WgtrCzZh3Kb89LjK3OiTqFqgGKJh7
-	 9H8tLhwSUYPg44OakBGaLy4mQvTzyuqCoETU5ZG9zKEm9BPSdkh5sFZJYS+6cQn2L7bjc
-	 ANe/TmfN/03ByJZJjrouYdh9ihP9ba57DumuhuD1H9DHmx9vehTME+iSg+aJMh00mAYU9
-	 Rq5XodNuTwOzVsslkCwOZnt1AIdocSeNjantWYcx6wu9s3v8GOzO7onYkU+OS078TZg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797182765;
+	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
+	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding;
+	bh=WK6nEtrrxuZBBq8Wp5s9MZNx98S6CQhOwmQ2iMRPk4M=;
+	b=J6tNN9eZx2WRkGCY+Tu3x/PlKCzRIF4Rfutq10Ekk2koBCuxgnC9xTJCETsEyUcGBRDO
+	 FGB1wuG86n7Dq8+spMAtex8m77hUfprGu2vU3tMe6Esrtoat6V8X/QRzo5B6h5M3MsSlP
+	 CpKR5QnS7XlLoyD8ya+s//Pvjh5DZRAa7374ctpqco8P9b/IzZnPnVPg1EWuix4mE4+ku
+	 1PEtBeAGkjbV/XJVSFFP9KTSBUkpqOzEO1kRVezKu2zYTHLdvwA92LLJ0kA/hsP43yk1n
+	 MMJhmlHfTuvvtxI2y5FwAM/3CnjqRXdQQMd04Ot/zmYIGzseGzTuIROLpIutZOymORg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=126.com;
-	spf=pass smtp.mailfrom=126.com;
-	dkim=pass header.d=126.com header.i=@126.com header.a=rsa-sha256 header.s=s110527 header.b=e6E977Ss;
-	arc=none smtp.remote-ip=220.197.31.6
-Received: from m16.mail.126.com (m16.mail.126.com [220.197.31.6])
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="eZgw/AQJ";
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7B917606A31D
-	for <regressions@lists.linux.dev>; Sun, 13 Dec 2026 15:51:50 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 7B917606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=126.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=126.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3FB8A606A31D;
+	Sun, 13 Dec 2026 17:26:05 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=126.com header.i=@126.com header.a=rsa-sha256 header.s=s110527 header.b=e6E977Ss
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=126.com;
-	s=s110527; h=From:To:Subject:Date:Message-ID:MIME-Version; bh=3m
-	kAm252KhAAHSa7kRFp14unta+HUesaR4fU7nmEyDw=; b=e6E977SsDt4drQ8Dke
-	vsIB+9eopdHX06OUXXK7vgFp4s28FNCf2iJ1tAmgjQxZByaHNZK2rkmoQV26mQzF
-	eeQhvLhD0lCufpCmbvPt/zFui2KSoVrpU8pXfI+M2tfAsei6i1m2xKB6Q6ragnFv
-	zB3xQtGdlBPI+AnbzA1kSbVYk=
-Received: from Swin-X1C6.fudan.edu.cn (unknown [])
-	by gzga-smtp-mtada-g0-2 (Coremail) with SMTP id _____wD3H637vh5r9KCAEw--.3866S2;
-	Sun, 13 Dec 2026 23:51:37 +0800 (CST)
-From: Shao Kaixin <shaokaixin2002@126.com>
-To: Takashi Iwai <tiwai@suse.de>,
-	Jaroslav Kysela <perex@perex.cz>
-Cc: linux-sound@vger.kernel.org,
-	linux-kernel@vger.kernel.org,
-	regressions@lists.linux.dev,
-	Zhang Heng <zhangheng@kylinos.cn>,
-	Branislav Klocok <branislav.klocok@orava.sk>,
-	Jeremy Bryan Smith <helamonster@gmail.com>
-Subject: [PATCH v2] ALSA: hda/realtek: Fix headphone hiss on ThinkPad X1 Carbon Gen 6
-Date: Sun, 13 Dec 2026 23:49:15 +0800
-Message-ID: <20261213154915.17804-1-shaokaixin2002@126.com>
-X-Mailer: git-send-email 2.55.0
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=eZgw/AQJ
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 9FDBE1F00936;
+	Sun, 13 Dec 2026 17:26:03 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797182764;
+	bh=WK6nEtrrxuZBBq8Wp5s9MZNx98S6CQhOwmQ2iMRPk4M=;
+	h=From:To:Cc:Subject:Date:In-Reply-To:References;
+	b=eZgw/AQJJuJ7U98rCNW5fPFfg93d0+xdvD7REJLHR+VUg905P0mn+HN/ftzO0X0JS
+	 yauPexzIjNIgf+2viaOiFSm2Xx6hSJGAUVwwByBBTKb+TTLsLH5Jc9PFah6rs13MKt
+	 RMcElUXWL3kq7yFYumTvc17pFlbrqxA3JEySc4vsITz9VrAIH+recAgHB2k2GIXAZV
+	 5LCCwORhaCkYhIw3BotUCZJYuIs+4pJUWsSItsz5FBGnKxPXeoi3pL7LfWFOvcWrsS
+	 kw6lVV9Knrh5mMTCX1pChehkhFWKHASXf/a9uycEWwRcQiHbr+YaUp84Cx0FljVcFd
+	 Rz3bCRI0sRNJg==
+From: Sasha Levin <sashal@kernel.org>
+To: "stable@vger.kernel.org" <stable@vger.kernel.org>
+Cc: Sasha Levin <sashal@kernel.org>,
+	Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
+	Luiz Augusto von Dentz <luiz.dentz@gmail.com>,
+	Marcel Holtmann <marcel@holtmann.org>,
+	Bartosz Golaszewski <brgl@kernel.org>,
+	YuanZhe Liu <25031212351@stu.xidian.edu.cn>,
+	ZhaoJinming <zhaojinming@uniontech.com>,
+	"linux-bluetooth@vger.kernel.org" <linux-bluetooth@vger.kernel.org>,
+	"linux-arm-msm@vger.kernel.org" <linux-arm-msm@vger.kernel.org>,
+	"regressions@lists.linux.dev" <regressions@lists.linux.dev>,
+	Yun Wang <arsenova@a7snv.com>
+Subject: Re: [REGRESSION] stable 5.10+: hci_qca oops in qca_close() on unbind; please backport 21139b3ac62a
+Date: Sun, 13 Dec 2026 12:25:43 -0500
+Message-ID: <2026-12-13-1-daily-reply-0001@kernel.org>
+X-Mailer: git-send-email 2.53.0
+In-Reply-To: <G3Xw3NyPAgmXZsDjQH4tU2uS8QdQspfzFZ7_gCKdCbvxt2UOiN87itpBBIrEBVvbcCqNSAy5pguTtfkeVdjuQUXKO8t46Xq3bloTNrM2fqI=@a7snv.com>
+References: <G3Xw3NyPAgmXZsDjQH4tU2uS8QdQspfzFZ7_gCKdCbvxt2UOiN87itpBBIrEBVvbcCqNSAy5pguTtfkeVdjuQUXKO8t46Xq3bloTNrM2fqI=@a7snv.com>
 X-Mailing-List: regressions@lists.linux.dev
 List-Id: <regressions.lists.linux.dev>
 List-Post: <mailto:regressions@lists.linux.dev>
@@ -65,89 +68,19 @@ List-Owner: <mailto:regressions+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
-X-CM-TRANSID:_____wD3H637vh5r9KCAEw--.3866S2
-X-Coremail-Antispam: 1Uf129KBjvJXoWxJF45XFy8tF1UGr4UWFy7GFg_yoWrWw1Up3
-	y8Ja4rCFs7Ga10yay0ya17Za48Kan7Ga15Ary5t34Sya1Y9F1vyFyvy3yjgF1YkrsYgr17
-	Za1Iqry8ua13ZFJanT9S1TB71UUUUU7qnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
-	9KBjDUYxBIdaVFxhVjvjDU0xZFpf9x07U_5rxUUUUU=
-X-CM-SenderInfo: 5vkd0ypdl0x0asqqjqqrswhudrp/xtbBpwtUO2sevwunyAAA3t
 
-Headphones on the ThinkPad X1 Carbon Gen 6 (ALC285, 17aa:225c) hiss
-while a playback stream is active, even with digital silence.
+> Please apply to the stable trees that have eeca795cec6d:
+>
+>   21139b3ac62ab1599d22e5b33cf571f9ea4193cf
+>   Bluetooth: hci_serdev: Fix use-after-free in hci_uart_unregister_device()
 
-Commit 108704eecab9 ("ALSA: hda/realtek: Rename Line Out control to
-Headphone on ThinkPad X1 Carbon 6th") added a PCI quirk that preempts
-the Lenovo pin quirk that writes coefficient 0x36. Commit 715cab5c2b0a
-("ALSA: hda/realtek: Fix mute LEDs on ThinkPad X1 Carbon 6th") chained
-the entry to ThinkPad ACPI for the LEDs, still skipping that write.
+Queued for 7.3, 6.18, 6.12, 6.6 and 6.1, thanks.
 
-Chaining through ALC285_FIXUP_LENOVO_PC_BEEP_IN_NOISE instead would also
-run alc285_fixup_invalidate_dacs(), forcing speaker and headphone onto
-shared DAC 0x02. With alc285_lenovo_dac_rename() renaming that shared
-control to "Headphone Playback Volume", it dropped to its minimum on
-unplug on this machine and left the internal speakers silent.
+> I have not run it on the phone
+> yet; I can test it on 7.3.y and report back.
 
-Set bit 14 and clear bit 13 of coefficient 0x36 at codec initialization.
-These match the bits used temporarily in alc285_hp_init() and the
-corresponding bits of the pin fixup's 0x57d7, while preserving the other
-bits and separate speaker and headphone DACs.
+Please do, a test on 7.3.y would still be welcome.
 
-Across two independent boots on this machine, this masked update kept
-headphone playback quiet before and after S3, and internal speakers
-worked after unplugging the headphones.
-
-Fixes: 108704eecab9 ("ALSA: hda/realtek: Rename Line Out control to Headphone on ThinkPad X1 Carbon 6th")
-Cc: stable@vger.kernel.org
-Signed-off-by: Shao Kaixin <shaokaixin2002@126.com>
----
-Changes in v2:
-- Drop redundant codec->core.vendor_id == 0x10ec0285 check in
-  alc285_lenovo_dac_rename() (Takashi Iwai).
-- Link to v1: https://lore.kernel.org/r/20261212224021.55341-1-shaokaixin2002@126.com
-
-Testing notes on ThinkPad X1 Carbon Gen 6 (20KHCTO1WW, ALC285 0x10ec0285,
-PCI SSID 17aa:225c) on mainline c7e6e95444f8 with distro HDA
-early-patching isolated, power_save=1, 45s digital-zero WAV at 20% volume
-(Master -41.25 dB, DAC amp 0x20):
-- Unmodified upstream (2 boots): steady audible hiss on headphones
-  (confirmed pre- and post-S3 on boot 1; pre-S3 on boot 2).
-- Chaining through ALC285_FIXUP_LENOVO_PC_BEEP_IN_NOISE and
-  ALC285_FIXUP_LENOVO_HEADPHONE_NOISE (1 boot): headphones quiet, but
-  shared "Headphone Playback Volume" (DAC 0x02) dropped to its minimum
-  (0/0, -65.25 dB) on unplug, leaving internal speakers silent.
-- Exclude DAC 0x03 alone (1 boot): headphone hiss persisted and internal
-  speakers were silent on unplug.
-- Full-word write 0x36 <- 0x57d7 without hiding DAC 0x03 (1 boot): quiet
-  pre- and post-S3, speakers worked.
-- v1 patch with vendor_id check (2 independent boots): quiet pre- and
-  post-S3 across all four 45s intervals; separate Speaker (0x02) and
-  Headphone (0x03) volumes preserved across jack cycles and PipeWire
-  restarts. Mute LEDs worked on boot 1; on boot 2, F4 mic-mute toggling
-  required a one-time KDE mixer intervention before normal F4 LED
-  operation was confirmed manually. COEF 0x36 readback and hardware PC
-  beep stimulus were not separately instrumented on the pure builds.
-  v2 was build-tested and checked via x86-64 disassembly diff against v1.
-
-The author wrote the fix and ran the listening tests; AI tooling assisted
-with source analysis, test design and automation, and changelog drafting.
-
- sound/hda/codecs/realtek/alc269.c | 3 +++
- 1 file changed, 3 insertions(+)
-
-diff --git a/sound/hda/codecs/realtek/alc269.c b/sound/hda/codecs/realtek/alc269.c
-index 522efd599..d4ec3fb3b 100644
---- a/sound/hda/codecs/realtek/alc269.c
-+++ b/sound/hda/codecs/realtek/alc269.c
-@@ -2743,6 +2743,9 @@ static void alc282_fixup_asus_tx300(struct hda_codec *codec,
- static void alc285_lenovo_dac_rename(struct hda_codec *codec,
- 				     const struct hda_fixup *fix, int action)
- {
-+	if (action == HDA_FIXUP_ACT_INIT)
-+		alc_update_coef_idx(codec, 0x36, 3 << 13, 1 << 14);
-+
- 	if (action == HDA_FIXUP_ACT_BUILD)
- 		rename_ctl(codec, "Line Out Playback Volume",
- 			   "Headphone Playback Volume");
-
-base-commit: c7e6e95444f8ce006354c276220cbcf1948d086a
-
+-- 
+Thanks,
+Sasha
