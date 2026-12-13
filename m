@@ -1,74 +1,92 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=185.67.36.66
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.160.177
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797200292;
-	b=WuJiPykTgUIrsEAmwjKKpevm/rfwKqn+T8exlzps8FBlcrMuWIEYUx8g4CmsWTdXfAS8
-	 4EH1QKU+VHj1sbp/xkcPGaz6a2Uh60mXK+MF5Oj5OUlB/dTF3FO/uOx8VhhmZPUdd9tDq
-	 CSwhSblYD7ylRsewpo8MRMkGRiGVKgQczVltesOpGl47rMi8hwEef737Gv2W43z14wet+
-	 hxba/sNPDmdAhHQkQ9TPtRi+qFs9SdBTGizsG7iK1P1LK2TBCrktjuP2Qm0OQ7mDLPO/A
-	 XavwSFgez4QRsPLtYcSGZZ8EmDlIrfXqTiYCRh0BZzjN4eJXzr0uL2XFryAQJtHNvXg==
+	t=1797201644;
+	b=chn47CQshdLWuk7CARRVtFFEUk6Z+9oa6GjxSPkzQ+JagSV06+iEVoyvVf+QApPknzNW
+	 JlqzcPY1A1488IXBoqURwwWXKxk2OFF/KBb+EnvpfbsE8uC6UeMuFByYgqKqWzP0pMNgV
+	 Z+sJyVxlqAiqlIKwbu88KyL7DtqilwPk/X6L7x0+gjkRaJMbin5mP2bieYLtAalElR2it
+	 OKPbvBG1aEGquCsVZBQ+fNb90Z1Qp+5ge1Z0Zd2pmyahcCI+Q8I0MjbrCkbvKt6jbj+df
+	 p94nRi9xgVQbxc9Xv0sZvTmCEN35lHeYCPJQYBBuAJRhajCRVn0Z59i03WbzzZgNm1g==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797200292;
-	h=DMARC-Filter:Received:DKIM-Signature:Received:Date:From:To:CC:
-	 Subject:In-Reply-To:References:Message-ID:MIME-Version:Content-Type:
+	a=rsa-sha256; c=relaxed/relaxed; t=1797201644;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
 	 Content-Transfer-Encoding;
-	bh=GhWXoX+UPZD0FkgzQB/FI3HgjDJNA6BET1a2dHft5k4=;
-	b=Ll9JcI7KVoerbPdcQX6664Ytuwotg26Albx41KmQ0CeJm5Ma9cv8u7pgklONtI8iPb0K
-	 SPJN7SuAn7qNkT7x3kHoJxxNCO0zMnHtfG5PjW6TgEiEkOcsRhqI0BDFq4YtK2v1EkHJI
-	 tsZ1hNGOkOwYAy1AOFnGzv21S1Lxe5Hjn5zbmv0XXRT0btcLyY/vbzvQ7zUkow3LoVaIj
-	 nS7UpByHHT3tLTstzMSM4aiewUKNG91ITFcVF54/MFxG4jCWYaACzqeWKL0pJrfpIOsp9
-	 lkQthq3Vr6PQxNQWlvxFpmT3hQMxIQnr/GuKd0gh8DaCKPPLL3Bt7xYrEFApfAa29HQ==
+	bh=BpXgKmoaB1Tlw1mmRw1KkK3EQfIgBSQsSyuHlGhWPpk=;
+	b=OCVbjP/frEJxMQ8GhO1oHkhQlb/MtbZ4Pao7lH6sB71gHWj0LJ8yyAS5yYKnnWdxNacz
+	 tgY3M7ap/2CiW543FbBOczhAeEWCxoragsS2lhLjfpr5xv6PRt+dHJHzg2lqBct6GIriv
+	 CloLCwWlCY+2MDnRA4+vs2ylNW0yHqvX8MDdpV94Y8Gsiq4zXcil3pxTNxQ/9tMg0xT5j
+	 Axf/apeEQBuGpj943i0Dvrhug6ZpnfJHPjrj6bgDqZI8wTn3iQKNaC1tyFENeJX0i7ucI
+	 7ud9yiipghJ14bwjdmBcAbDNscBApnWRdJfgg8yksIo61p8vcIMGLeNWOZSYvnISLfw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=posteo.de;
-	spf=pass smtp.mailfrom=posteo.de;
-	dkim=pass header.d=posteo.de header.i=@posteo.de header.a=rsa-sha256 header.s=1984.8680eb header.b=eesu2Elp;
-	arc=none smtp.remote-ip=185.67.36.66
-Received: from mout02.posteo.de (mout02.posteo.de [185.67.36.66])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=VTI3MmAL;
+	arc=none smtp.remote-ip=209.85.160.177
+Received: from mail-qt1-f177.google.com (mail-qt1-f177.google.com [209.85.160.177])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 247E3606A327
-	for <regressions@lists.linux.dev>; Sun, 13 Dec 2026 22:18:10 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 247E3606A327
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=posteo.de
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=posteo.de
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 448A7606A327
+	for <regressions@lists.linux.dev>; Sun, 13 Dec 2026 22:40:43 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 448A7606A327
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=posteo.de header.i=@posteo.de header.a=rsa-sha256 header.s=1984.8680eb header.b=eesu2Elp
-Received: from submission (posteo.de [185.67.36.169]) 
-	by mout02.posteo.de (Postfix) with ESMTPS id DDED1240105
-	for <regressions@lists.linux.dev>; Sun, 13 Dec 2026 23:18:02 +0100 (CET)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=posteo.de;
-	s=1984.8680eb; t=1797200282;
-	bh=GhWXoX+UPZD0FkgzQB/FI3HgjDJNA6BET1a2dHft5k4=;
-	h=Date:From:To:CC:Subject:Message-ID:MIME-Version:Content-Type:
-	 Content-Transfer-Encoding:From;
-	b=eesu2ElpfOMaL1SIJ3aeIGwVaTzyNzNyMnfAueEDdSnCwfXohHJZRjQALkIgvIzqn
-	 ONCIDwJ4NaVjCy42i6tiNorArlOnvKxcaamBA7gS3hkbDCJihf77e4JfRjhMcKQ0Jz
-	 f5VkHXkcUH3I78pfl12BJdeScB0LM1QfoWOgIg0CzVYCtWeJ7dX0JTijINXb5s5f7u
-	 3Wl6V01nLjMkZnlXQb/1uJ8HTWnP1T8BRg8ahMQmLLsr58H91Vy/ij2t7XDeUcAbXm
-	 jci9ILwrVwMNmBSE+d6q1ytVUtJXwIsS/WIdQVXi4xjH4fnr2Uxv/j9iPHpJOORU+U
-	 p5BOXtSaCV8qA==
-Received: from customer (localhost [127.0.0.1])
-	by submission (posteo.de) with ESMTPSA id 4jnd3q59Ltz6v4D;
-	Sun, 13 Dec 2026 23:17:59 +0100 (CET)
-Date: Sun, 13 Dec 2026 22:18:01 +0000
-From: Tobias Laas <tobias.laas@posteo.de>
-To: David Laight <david.laight.linux@gmail.com>
-CC: Baolu Lu <baolu.lu@linux.intel.com>, Laurence Oberman <loberman@redhat.com>,
- linux-block@vger.kernel.org, linux-ide@vger.kernel.org,
- iommu@lists.linux.dev, linux-kernel@vger.kernel.org,
- sashiko-reviews@lists.linux.dev, Johnathan Chan <johnathanc@novasilicon.dev>,
- =?UTF-8?Q?=C5=A0imon_Posp=C3=ADchal?= <70sp@protonmail.com>,
- Thorsten Leemhuis <regressions@leemhuis.info>, Baolu Lu <baolu.lu@linux.dev>,
- Bart Van Assche <bvanassche@acm.org>, Jason Gunthorpe <jgg@ziepe.ca>,
- Joerg Roedel <joro@8bytes.org>, Damien Le Moal <dlemoal@kernel.org>,
- Jens Axboe <axboe@kernel.dk>, David Woodhouse <dwmw2@infradead.org>,
- Will Deacon <will@kernel.org>, Niklas Cassel <cassel@kernel.org>,
- Aigeus <info@aigeus.net>, regressions@lists.linux.dev
-Subject: =?US-ASCII?Q?Re=3A_=5BPATCH_v4=5D_iommu/vt-d=3A_Disable_superpages_?=
- =?US-ASCII?Q?on_Haswell_when_integrated_graphics_is_enabled?=
-In-Reply-To: <20261213103130.4117b1ae@pumpkin>
-References: <5AF52F95-D2CC-4D90-85FD-5EAA3096ADEA@posteo.de> <sashiko-outbox-256317@kernel.org> <E4121B91-F16A-4673-9017-1981FA49ABEC@posteo.de> <7832a248e041987a7138fabe16713cc94cef6d6c.camel@redhat.com> <52E424E0-407D-40B8-BEB7-B1EBBF504C55@posteo.de> <c42933be-35b5-4621-9981-a32dcb544230@linux.intel.com> <20261213103130.4117b1ae@pumpkin>
-Message-ID: <0F1E398F-1347-4554-B354-768F696F8FA3@posteo.de>
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=VTI3MmAL
+Received: by mail-qt1-f177.google.com with SMTP id d75a77b69052e-55e717f7c9fso27965381cf.1
+        for <regressions@lists.linux.dev>; Sun, 13 Dec 2026 14:40:43 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1797201642; x=1797806442; darn=lists.linux.dev;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=BpXgKmoaB1Tlw1mmRw1KkK3EQfIgBSQsSyuHlGhWPpk=;
+        b=VTI3MmALib7MBlRo3dqrSQnBRjyUD4+VtnSIGik27DhR2XZd4GXEaFbvn9powLOuk+
+         3JCXx6fEQucJ2NpPvpP5GsH5gK4WRT6KsZljgLVl5gmyWkB+L0c0vai80DLOX7irsI6A
+         3W1TfMePXbVhsUmzZZZOz6YGqa7PpZ03/zq3oHew1PF8DolGUH2CP2mvVI9poCfO3ip1
+         ZYHq9hZ0+DVTrVJzRdJmDSS9BjTt02mUrnION7ry1UdXV3alV1hA78e5F6dvq3lKZayU
+         Z3sF/iMCdBHVoTeMZMpVclpLThvyXG9CKVVNq2z6tlMg6ce92BS5r1bWR2ZeqGoSUmgD
+         Wn/Q==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797201642; x=1797806442;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=BpXgKmoaB1Tlw1mmRw1KkK3EQfIgBSQsSyuHlGhWPpk=;
+        b=BAc37/qAwz7o0SQ0H1m3ISdecR3ajeKw/1+Cn8kL8WqlRLKRu4Covv7u1OofMO432z
+         p29gMTMydpA66E8BqehLa3glbQuCHIZHs1PPblnPEuT7y9bMmT+0vb1/wW0+bw74bOX6
+         U/HiOv5cWjtHU97OkhouxchWB6dCRhnJK7hkKgqvm1Y9ikW4+RTeGDOkoka7pamHM61x
+         M98nJ7IAU4BPkuUyTY2raYbXO5p82ONcZR56OnB+gwqoISuj/6TN6iMT3qesHgNYOnuU
+         qiZyDMndfEKmr8bWjOx5en9+B5YqnNiDi0Jhab7p4ymfEL5EEaN8ovHitdgMbrtEOeoQ
+         gBSA==
+X-Forwarded-Encrypted: i=1; AL+hErFFEQ4ztBwKNJN4TrVm22y8lWJp+c20tw3BcTpgHKDLzwoZHt9a25CmiqvRNjCPm3AcqQoLZj73SgQ7kw==@lists.linux.dev
+X-Gm-Message-State: APuU4Z+b1os2BSajunsrKyC/rTT+NhDyB8UJZ8xJVC84LV47AnqyV8Hc
+	Rx5TXRmUSjIVZISPZNBmx+Hr47cNkVLPqdgHd6KD49cl6TruOiBe2iOX
+X-Gm-Gg: AZFdTZeJdq7H2R1BvuRmDQYIQDuddCNgg0aroh+IpS3xBuClOLsLkmz6+5FCjsXrNAV
+	+sOkeabo62Xe8qxbpOR4fH/OkpDkSgOMwKufvUFQ9v5PeXersmwiW9/zTXVvxF3fmSNuDghSkx/
+	gf8iTa3A5f3OMa6lg0ZEAaRy96elOU12SHMtPdQAYJp2S5NuIzpHL4kUJtQ56/+WyJKekS/ecXz
+	hzBSEXq2UeFr+Kiayjiewe+ldEUmY61uMtT1LtaQgWJ/NNqZQiUonK8udy9154qroC2Rd6Fpy55
+	5XYc7C5KtdoHUQsjfyRs+y8WuQvN+fLiKnafmHxm3Dgi43Yj6r6h3bohkOXa8DySB5djntfd01u
+	PEar5tjCSNsnip16RkBdnTqs0N8ekJOdysN0fTmadXtB8tI0g/nViF9m1CqQaVRSnrA8N83Wl2L
+	FjcbTj/Vk5U1Bi0R9QrPSaojTZ3Cl6t3roFR9+1lKlYFeuMtgA2sI0ZcBAPWQUaKemUo0Zlvfkm
+	NDUZTF9pOftJQVa/UZBZ9qCqXtPC8BSZrzL21wcpAcnExyK/1j9LqmjZdqxYqLpV5/YngoQbQ6W
+	jcGKXTvVOFQKC4UXgWeijLr1+EJOt69KfsPeGX1o/TrL/7JDCuwZOi18Lve+ZP8XaB4d8PvtLSa
+	Bwz3KatLNQZVo6yoFvIzCR3QGw66hXtKpA7Uc6tMs
+X-Received: by 2002:ac8:5dd1:0:b0:55d:535f:fb28 with SMTP id d75a77b69052e-55eab5df91fmr77643471cf.65.1797201642066;
+        Sun, 13 Dec 2026 14:40:42 -0800 (PST)
+Received: from fedora-xfce44.tail414ab7.ts.net ([2620:8d:8000:1034:c669:8d51:e1df:e18b])
+        by smtp.gmail.com with ESMTPSA id 6a1803df08f44-92407bdf413sm21788976d6.20.2026.12.13.14.40.41
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Sun, 13 Dec 2026 14:40:41 -0800 (PST)
+From: Sviatoslav Savynskyi <sviatoslavsvii@gmail.com>
+To: linux-wireless@vger.kernel.org
+Cc: pkshih@realtek.com,
+	ku920601@realtek.com,
+	regressions@lists.linux.dev
+Subject: [PATCH rtw v2] wifi: rtw89: fix firmware offload masked write values
+Date: Sun, 13 Dec 2026 17:40:20 -0500
+Message-ID: <20261213224020.18879-1-sviatoslavsvii@gmail.com>
+X-Mailer: git-send-email 2.56.1
 X-Mailing-List: regressions@lists.linux.dev
 List-Id: <regressions.lists.linux.dev>
 List-Post: <mailto:regressions@lists.linux.dev>
@@ -78,278 +96,167 @@ List-Unsubscribe: <mailto:regressions+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:regressions+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain;
- charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+Content-Transfer-Encoding: 8bit
 
-Am 13=2E12=2E2026 11:31 schrieb David Laight:
-> On Sun, 13 Dec 2026 16:20:47 +0800
-> Baolu Lu <baolu=2Elu@linux=2Eintel=2Ecom> wrote:
->=20
->> On 12/10/2026 4:00 PM, Tobias Laas wrote:
->> > Intel Haswell client processors have two DMAR units, one for the
->> > integrated graphics (dmar0) and one for all other devices (dmar1)=2E =
-While
->> > the latter supports superpages, they must be disabled when the integr=
-ated
->> > graphics is enabled to avoid DMAR faults=2E According to section 3=2E=
-1 of
->> > volume 1 of the Intel Haswell client datasheets (328897-010, 328901-0=
-06
->> > and 329001-007), the BIOS is required to disable superpages in this c=
-ase,
->> > but unfortunately some implementations fail to do so=2E
->> >
->> > This can result in DMAR faults such as:
->> > DMAR: DRHD: handling fault status reg 3
->> > DMAR: [DMA: Write NO_PASID] Request device [0000:00:1f=2E2] fault add=
-r
->> > 0xff400000 [fault reason 0x0c] non-zero reserved fields in PTE
->> >
->> > Before v6=2E13-rc1, the superpage level used was the smallest common
->> > denominator across all DMAR units=2E Since the Haswell graphics DMAR =
-unit
->> > reports SLLPS =3D 0, superpages were not used when the integrated gra=
-phics
->> > was enabled=2E In this case, the BIOS exposes two DMAR units; it only
->> > exposes one DMAR unit when integrated graphics is disabled=2E
->> >
->> > Commit c376a3456d8b ("iommu/vt-d: Remove domain_update_iommu_cap()")
->> > changed this by determining the supported superpage level independent=
-ly
->> > for each DMAR unit=2E So the non-graphics DMAR unit can now use super=
-page
->> > mappings even though the graphics DMAR unit does not support them,
->> > resulting in the faults described above=2E
->> >
->> > Various non-graphics devices can trigger these when intel_iommu=3Don,
->> > including an NVIDIA GeForce GTX 970 passed through to a QEMU/KVM gues=
-t,
->> > an AMD Radeon RX 5500 XT, and the Intel AHCI controller (device 1f=2E=
-2)=2E
->> >
->> > The issue is more easily triggered with commit 9b8b84879d4a ("block:
->> > Increase BLK_DEF_MAX_SECTORS_CAP") 6=2E17-rc1, which increased the de=
-fault
->> > max_sectors limit from 2560 to 8192=2E Since a superpage mapping can =
-be used
->> > for I/O requests when max_sectors =E2=89=A5 4089, this change uncover=
-s the problem
->> > on my system: the kernel fails to mount the rootfs (XFS) on a SATA SS=
-D
->> > connected to the Intel AHCI controller due to DMAR faults=2E
->> >
->> > The issue can also be reproduced with the following commands:
->> > echo 4096 > /sys/block/sda/queue/max_sectors_kb # Only needed before
->> >                                                  # v6=2E17-rc1
->> > echo 64 > /proc/sys/vm/nr_hugepages
->> > fio --name=3Dsp --filename=3D/dev/sda --direct=3D1 --readonly \
->> >      --rw=3Dread --bs=3D2M --iomem=3Dmmaphuge --iodepth=3D8 --ioengin=
-e=3Dlibaio \
->> >      --runtime=3D30 --time_based
->> >
->> > Since booting with intel_iommu=3Don,sp_off avoids the problem, disabl=
-e
->> > superpages early during boot with a PCI class fixup when a Haswell
->> > integrated graphics device is present (using INTEL_HSW_IDS from
->> > include/drm/intel/pciids=2Eh )=2E
->> >
->> > The issue appears to be limited to Haswell client processors: earlier
->> > Intel Core generations do not support superpages in their IOMMUs, whi=
-le
->> > both DMAR units support superpages starting with Broadwell=2E
->> >
->> > Tested on an ASRock H97M Pro4 mainboard (BIOS P2=2E30) with an Intel =
-Core
->> > i5-4590 CPU and a Samsung SSD 860 PRO 1TB (FW: RVM02B6Q)=2E
->> >
->> > Fixes: c376a3456d8b ("iommu/vt-d: Remove domain_update_iommu_cap()")
->> > Reported-by: Johnathan Chan <johnathanc@novasilicon=2Edev>
->> > Closes: https://lore=2Ekernel=2Eorg/20260929151832=2E80069-1-johnatha=
-nc@novasilicon=2Edev
->> > Reported-by: =C5=A0imon Posp=C3=ADchal <70sp@protonmail=2Ecom>
->> > Reported-by: Aigeus <info@aigeus=2Enet>
->> > Closes: https://lore=2Ekernel=2Eorg/56ce85d5-e0b9-407c-9a86-708111a8a=
-509@linux=2Eintel=2Ecom
->> > Reported-by: Tobias Laas <tobias=2Elaas@posteo=2Ede>
->> > Closes: https://lore=2Ekernel=2Eorg/5ad27a97aafbc08a8702d5b90d09cd59@=
-posteo=2Ede
->> > Suggested-by: Bart Van Assche <bvanassche@acm=2Eorg>
->> > Suggested-by: Laurence Oberman <loberman@redhat=2Ecom>
->> > Link: https://askubuntu=2Ecom/q/1565093
->> > Link: https://bugzilla=2Ekernel=2Eorg/show_bug=2Ecgi?id=3D220693
->> > Link: https://bugzilla=2Ekernel=2Eorg/show_bug=2Ecgi?id=3D221545
->> > Link: https://bugs=2Edebian=2Eorg/1112627
->> > Link: https://github=2Ecom/omacom/omarchy/issues/12550
->> > Assisted-by: LLM
->> > Signed-off-by: Tobias Laas <tobias=2Elaas@posteo=2Ede>
->> > Co-developed-by: Johnathan Chan <johnathanc@novasilicon=2Edev>
->> > Signed-off-by: Johnathan Chan <johnathanc@novasilicon=2Edev>
->> > Co-developed-by: =C5=A0imon Posp=C3=ADchal <70sp@protonmail=2Ecom>
->> > Signed-off-by: =C5=A0imon Posp=C3=ADchal <70sp@protonmail=2Ecom>
->> > Reviewed-by: Laurence Oberman <loberman@redhat=2Ecom>
->> > Cc: stable@vger=2Ekernel=2Eorg
->>=20
->> I would like to express my sincere thanks to everyone who helped report=
-,
->> test, root-cause, and ultimately put together this fix=2E Great team
->> effort across the community!
->>=20
->> > ---
->> > Changes in v4:
->> > - Resending because my email client broke the lines incorrectly
->> > Changes in v3:
->> > - Minor update of the loop to only call risky_device when there is a =
-match
->> >    to avoid warnings for devices where the quirk does not apply
->> >    (identified by Sashiko AI review)
->> > Changes in v2:
->> > - Fixed a logical error in the description identified by Sashiko AI r=
-eview
->> > - Merged the 60 DECLARE_PCI_FIXUP_HEADER into a single
->> >    DECLARE_PCI_FIXUP_CLASS_HEADER re-using INTEL_HSW_IDS from
->> >    include/drm/intel/pciids=2Eh as suggested by Sashiko AI review
->> > ---
->> >   drivers/iommu/intel/iommu=2Ec | 29 +++++++++++++++++++++++++++++
->> >   1 file changed, 29 insertions(+)
->> >
->> > diff --git a/drivers/iommu/intel/iommu=2Ec b/drivers/iommu/intel/iomm=
-u=2Ec
->> > index 5a2e705a2f2e=2E=2E4121656cb269 100644
->> > --- a/drivers/iommu/intel/iommu=2Ec
->> > +++ b/drivers/iommu/intel/iommu=2Ec
->> > @@ -23,6 +23,7 @@
->> >   #include <linux/syscore_ops=2Eh>
->> >   #include <linux/tboot=2Eh>
->> >   #include <uapi/linux/iommufd=2Eh>
->> > +#include <drm/intel/pciids=2Eh>
->> >
->> >   #include "iommu=2Eh"
->> >   #include "=2E=2E/dma-iommu=2Eh"
->> > @@ -4143,6 +4144,34 @@ DECLARE_PCI_FIXUP_HEADER(PCI_VENDOR_ID_INTEL, =
-0x2e30, quirk_iommu_rwbf);
->> >   DECLARE_PCI_FIXUP_HEADER(PCI_VENDOR_ID_INTEL, 0x2e40, quirk_iommu_r=
-wbf);
->> >   DECLARE_PCI_FIXUP_HEADER(PCI_VENDOR_ID_INTEL, 0x2e90, quirk_iommu_r=
-wbf);
->> >
->> > +#define INTEL_DEV_ID(_id, =2E=2E=2E) (_id)
->> > +static const unsigned short intel_haswell_igfx_dev_ids[] =3D {
->> > +	INTEL_HSW_IDS(INTEL_DEV_ID)
->> > +};
->> > +
->> > +static void quirk_iommu_no_superpage(struct pci_dev *dev)
->> > +{
->> > +	int i;
->> > +	/*
->> > +	 * Haswell requires superpages to be disabled when integrated
->> > +	 * graphics is enabled
->> > +	 */
->> > +	for (i =3D 0; (i < ARRAY_SIZE(intel_haswell_igfx_dev_ids))
->> > +		    && (intel_iommu_superpage !=3D 0); i++) {
->> > +		if (dev->device =3D=3D intel_haswell_igfx_dev_ids[i]) {
->> > +			if (risky_device(dev))
->> > +				return;
->> > +
->> > +			pci_info(dev, "Disabling IOMMU superpages\n");
->> > +			intel_iommu_superpage =3D 0;
->> > +			break;
->> > +		}
->> > +	}
->>=20
->> One minor suggestion: could we return early if
->> "intel_iommu_superpage =3D=3D 0"? For example:
->>=20
->> diff --git a/drivers/iommu/intel/iommu=2Ec b/drivers/iommu/intel/iommu=
-=2Ec
->> index 4121656cb269=2E=2E2b9e6351d56f 100644
->> --- a/drivers/iommu/intel/iommu=2Ec
->> +++ b/drivers/iommu/intel/iommu=2Ec
->> @@ -4152,12 +4152,15 @@ static const unsigned short
->> intel_haswell_igfx_dev_ids[] =3D {
->>   static void quirk_iommu_no_superpage(struct pci_dev *dev)
->>   {
->>          int i;
->> +
->> +       if (!intel_iommu_superpage)
->> +               return;
->> +
->>          /*
->>           * Haswell requires superpages to be disabled when integrated
->>           * graphics is enabled
->>           */
->> -       for (i =3D 0; (i < ARRAY_SIZE(intel_haswell_igfx_dev_ids))
->> -                   && (intel_iommu_superpage !=3D 0); i++) {
->> +       for (i =3D 0; i < ARRAY_SIZE(intel_haswell_igfx_dev_ids); i++) =
-{
->>                  if (dev->device =3D=3D intel_haswell_igfx_dev_ids[i]) =
-{
-> 	&&
->>                          if (risky_device(dev))
->>                                  return;
->>=20
->> > +}
->> > +
->> > +DECLARE_PCI_FIXUP_CLASS_HEADER(PCI_VENDOR_ID_INTEL,
->> > +	PCI_ANY_ID, PCI_BASE_CLASS_DISPLAY, 16, quirk_iommu_no_superpage);
->> > +
->> >   #define GGC 0x52
->> >   #define GGC_MEMORY_SIZE_MASK	(0xf << 8)
->> >   #define GGC_MEMORY_SIZE_NONE	(0x0 << 8)
-Hi David, hi Baolu,
+During packed MAC initialization, the masked I/O wrappers position
+data within the register mask before dispatch, but firmware offload
+expects field-relative values.
 
-of course I can move the early return for intel_iommu_superpage =3D=3D 0 f=
-rom the for-loop condition to a separate if statement before the loop for b=
-etter readability=2E
+Move the shift into the raw masked write callbacks and pass the
+unshifted value to firmware. Convert the offloaded set helpers'
+bitmasks to field-relative values, including noncontiguous masks.
 
-But before sending out a v5, I would like to understand David's comment: w=
-hat is the motivation for merging both if statements? To be honest, I don't=
- see how this improves the code, because I would still need an extra if sta=
-tement to set intel_iommu_superpage =3D 0 when dev->device =3D=3D intel_has=
-well_igfx_dev_ids[i] && !risky_device(dev) =2E
+Codex GPT-6.3 Astra identified the defect. ChatGPT GPT-6.2 implemented
+the reviewer-suggested revision and ran callback and build tests.
 
-For comparison, the suggested approach would look like this:
-for (i =3D 0; i < ARRAY_SIZE(intel_haswell_igfx_dev_ids); i++) {
-        if (dev->device =3D=3D intel_haswell_igfx_dev_ids[i] && risky_devi=
-ce(dev))
-                return;
+Fixes: 6c095c657b31 ("wifi: rtw89: coex: batch PTA init with masked IO offload")
+Closes: https://lore.kernel.org/all/20261212205245.2691988-1-Sviatoslavsvii@gmail.com/
+Signed-off-by: Sviatoslav Savynskyi <sviatoslavsvii@gmail.com>
+---
+v2:
+- Move masked write shifts into raw I/O as requested by Ping-Ke.
+- Adjust firmware set helpers for the field-relative convention.
+- Shorten the commit message.
 
-        if (dev->device =3D=3D intel_haswell_igfx_dev_ids[i]) {
-                pci_info(dev, "Disabling IOMMU superpages\n");
-                intel_iommu_superpage =3D 0;
-                break;
-        }
-}
+v1: https://lore.kernel.org/all/20261212220316.2818674-1-Sviatoslavsvii@gmail.com/
 
-compared to the original approach
+Validation: extracted callback tests cover 1,256,370 nonempty masks
+and inputs, with zero modeled mismatches; direct raw writes and forced
+fallbacks pass 1,256,391 checks each, including empty masks. W=1
+x86_64 builds pass for the RTL8852CU/CE built-in and all rtw89 PCI/USB
+module configurations. Hardware retest used a diagnostic backport
+on RTL8852CU with firmware 0.27.138.1: both v1 and v2 match all
+21 selected register fields in two samples each, and associate
+and exchange five ICMP echo packets.
 
-for (i =3D 0; i < ARRAY_SIZE(intel_haswell_igfx_dev_ids); i++) {
-        if (dev->device =3D=3D intel_haswell_igfx_dev_ids[i]) {
-                if (risky_device(dev))
-                        return;
+ drivers/net/wireless/realtek/rtw89/core.h | 23 ++++++++++++-----------
+ drivers/net/wireless/realtek/rtw89/fw.c   | 16 +++++++++++-----
+ 2 files changed, 23 insertions(+), 16 deletions(-)
 
-                pci_info(dev, "Disabling IOMMU superpages\n");
-                intel_iommu_superpage =3D 0;
-                break;
-        }
-}
+diff --git a/drivers/net/wireless/realtek/rtw89/core.h b/drivers/net/wireless/realtek/rtw89/core.h
+index f567954ce..45f86fc7a 100644
+--- a/drivers/net/wireless/realtek/rtw89/core.h
++++ b/drivers/net/wireless/realtek/rtw89/core.h
+@@ -8400,6 +8400,9 @@ rtw89_raw_write8_mask(struct rtw89_dev *rtwdev, u32 addr, u32 mask, u8 data)
+ {
+ 	u8 orig, set;
+ 
++	if (mask)
++		data <<= __ffs(mask);
++
+ 	orig = rtw89_read8(rtwdev, addr);
+ 	set = (orig & ~mask) | (data & mask);
+ 	rtw89_raw_write8(rtwdev, addr, set);
+@@ -8410,6 +8413,9 @@ rtw89_raw_write16_mask(struct rtw89_dev *rtwdev, u32 addr, u32 mask, u16 data)
+ {
+ 	u16 orig, set;
+ 
++	if (mask)
++		data <<= __ffs(mask);
++
+ 	orig = rtw89_read16(rtwdev, addr);
+ 	set = (orig & ~mask) | (data & mask);
+ 	rtw89_raw_write16(rtwdev, addr, set);
+@@ -8420,6 +8426,9 @@ rtw89_raw_write32_mask(struct rtw89_dev *rtwdev, u32 addr, u32 mask, u32 data)
+ {
+ 	u32 orig, set;
+ 
++	if (mask)
++		data <<= __ffs(mask);
++
+ 	orig = rtw89_read32(rtwdev, addr);
+ 	set = (orig & ~mask) | (data & mask);
+ 	rtw89_raw_write32(rtwdev, addr, set);
+@@ -8428,33 +8437,25 @@ rtw89_raw_write32_mask(struct rtw89_dev *rtwdev, u32 addr, u32 mask, u32 data)
+ static inline void
+ rtw89_write32_mask(struct rtw89_dev *rtwdev, u32 addr, u32 mask, u32 data)
+ {
+-	u32 shift = __ffs(mask);
+-
+ 	WARN(addr & 0x3, "should be 4-byte aligned, addr = 0x%08x\n", addr);
+ 
+-	rtwdev->io->write32_mask(rtwdev, addr, mask, (data << shift) & mask);
++	rtwdev->io->write32_mask(rtwdev, addr, mask, data);
+ }
+ 
+ static inline void
+ rtw89_write16_mask(struct rtw89_dev *rtwdev, u32 addr, u32 mask, u16 data)
+ {
+-	u32 shift;
+-
+ 	mask &= 0xffff;
+-	shift = __ffs(mask);
+ 
+-	rtwdev->io->write16_mask(rtwdev, addr, mask, (data << shift) & mask);
++	rtwdev->io->write16_mask(rtwdev, addr, mask, data);
+ }
+ 
+ static inline void
+ rtw89_write8_mask(struct rtw89_dev *rtwdev, u32 addr, u32 mask, u8 data)
+ {
+-	u32 shift;
+-
+ 	mask &= 0xff;
+-	shift = __ffs(mask);
+ 
+-	rtwdev->io->write8_mask(rtwdev, addr, mask, (data << shift) & mask);
++	rtwdev->io->write8_mask(rtwdev, addr, mask, data);
+ }
+ 
+ static inline u32
+diff --git a/drivers/net/wireless/realtek/rtw89/fw.c b/drivers/net/wireless/realtek/rtw89/fw.c
+index 21b548c63..0c8564da6 100644
+--- a/drivers/net/wireless/realtek/rtw89/fw.c
++++ b/drivers/net/wireless/realtek/rtw89/fw.c
+@@ -13374,7 +13374,7 @@ rtw89_fw_cmd_ofld_write8_mask(struct rtw89_dev *rtwdev, u32 addr, u32 mask,
+ 		.type = RTW89_FW_CMD_OFLD_WRITE,
+ 		.offset = ALIGN_DOWN(addr, 4),
+ 		.mask = (mask << shift) & dword_mask,
+-		.value = (data << shift) & dword_mask,
++		.value = data,
+ 	};
+ 	int ret;
+ 
+@@ -13394,7 +13394,7 @@ rtw89_fw_cmd_ofld_write16_mask(struct rtw89_dev *rtwdev, u32 addr, u32 mask,
+ 		.type = RTW89_FW_CMD_OFLD_WRITE,
+ 		.offset = ALIGN_DOWN(addr, 4),
+ 		.mask = (mask << shift) & dword_mask,
+-		.value = (data << shift) & dword_mask,
++		.value = data,
+ 	};
+ 	int ret;
+ 
+@@ -13424,19 +13424,25 @@ rtw89_fw_cmd_ofld_write32_mask(struct rtw89_dev *rtwdev, u32 addr, u32 mask,
+ static void
+ rtw89_fw_cmd_ofld_write8_set(struct rtw89_dev *rtwdev, u32 addr, u8 bit)
+ {
+-	rtw89_fw_cmd_ofld_write8_mask(rtwdev, addr, bit, bit);
++	u8 data = bit ? bit >> __ffs(bit) : 0;
++
++	rtw89_fw_cmd_ofld_write8_mask(rtwdev, addr, bit, data);
+ }
+ 
+ static void
+ rtw89_fw_cmd_ofld_write16_set(struct rtw89_dev *rtwdev, u32 addr, u16 bit)
+ {
+-	rtw89_fw_cmd_ofld_write16_mask(rtwdev, addr, bit, bit);
++	u16 data = bit ? bit >> __ffs(bit) : 0;
++
++	rtw89_fw_cmd_ofld_write16_mask(rtwdev, addr, bit, data);
+ }
+ 
+ static void
+ rtw89_fw_cmd_ofld_write32_set(struct rtw89_dev *rtwdev, u32 addr, u32 bit)
+ {
+-	rtw89_fw_cmd_ofld_write32_mask(rtwdev, addr, bit, bit);
++	u32 data = bit ? bit >> __ffs(bit) : 0;
++
++	rtw89_fw_cmd_ofld_write32_mask(rtwdev, addr, bit, data);
+ }
+ 
+ static void
 
->> If you respin this as v5, could you also address the findings from
->> "=2E/scripts/checkpatch=2Epl --strict"?
-Okay, if I understand correctly I should remove "Assisted-by: LLM"=2E
+base-commit: 2e57a53c00d87ecfda5bb6ba4e7e62a5ac5052d0
+-- 
+2.56.1
 
-Regarding the checkpatch=2Epl warning about a too long line in the commit =
-description: I believe this is a false positive=2E The following line is 74=
- columns long, which is within the 75 column limit documented at https://do=
-cs=2Ekernel=2Eorg/process/submitting-patches=2Ehtml :
-for I/O requests when max_sectors =E2=89=A5 4089, this change uncovers the=
- problem
-However, checkpatch=2Epl seems to count =E2=89=A5 as 3 columns, presumably=
- because it is 3 bytes long in UTF-8 encoding=2E
-
-Best regards,
-Tobias Laas
->>=20
->> Thanks,
->> baolu
->> 
