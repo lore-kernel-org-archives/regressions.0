@@ -1,65 +1,93 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=185.11.138.130
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=134.147.53.149
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797189426;
-	b=j4Lrd4GwWdgK8sZOdz3u/T2uQ4YPgm4jp/anmHdeSl4E1yKtZ59il2RrEUwaAgWn3D+n
-	 59RqIWpP/5N41FjK4iatXYTGkzY0ok+077rwOs0fDf7jfHHJY6pDAjXYdRvxLMOnaCowb
-	 ivIek/9d+ZuZe4RxWSPfBv/RlmgNVETFmyLru0v7ERhs5a3BLyOyVs5vuvL4PYqbz7Fm1
-	 D+GoKlYWC3fx+vYFw9HmYfklNt5NRa2M8FOhboIU9c6czQkfbhUXTMUkhzhHDs+FAWd2Q
-	 Z6vXY8xoHHNwQA6+qo0Qe0PwuiKRjh7NEilOhsdhGOM9n1CoEqarDKkOyzAX76d1MFw==
+	t=1797194272;
+	b=3uL3VlzvlmhqieBPz2Il7Om98ybglHojaXsw0sXb4wR65MSUfezo25QjVek1lPQjJAwU
+	 TxWQvkZUq6j+ghG3IUxMNnH24eOp1hYYnrlKi9k3z0mOl3JpYJCRtTC/d7P8LMBBmQAQ0
+	 DFrOe5MVM4FgbYhq8T+DyFbWQ4xMl9fSz4dvfRDeZXk2QOZnCnK2hl9ljNxOa1LZCraEc
+	 uYd6vdWxagPxHZrd3Kg3oW8GUkUzrQDEEPPAWZgXsXc8obYpYNnlwebz70B+A3NaLrST6
+	 MD4suh4uczQLTEstX5nqwp4YDS90kt1ahHyIs8ATIUyP4EXU5dUUQVw6AAakSojl/SQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797189426;
-	h=DMARC-Filter:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:
-	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding:
-	 Content-Type;
-	bh=aqqiPGQws6OD+Qso9ZExLCAYTn/8etmjYaUq2fISYCY=;
-	b=G/zLfMnJX30uJR2LphMO0zIxEpMcGJxS0y139vU93tapzs+wgpbbJjMXHYKsNvx/jXL9
-	 Rvgzqh+Dj1l3R1HIC8KQurQ/3DhUu++bE4/DSKdmeHU0Hy+UP/55bIyBhj1jkXYYAYy/9
-	 oOt/kfFb4Ds1Q8D2XQk/4nMdhOJ04qZErz4V/dJfjCluPTi7WSexGeoyPReJbkKvZRrtD
-	 Xi7U9qgXgRN+ycparnyH3fBJzoRryHLxjSjFi2LSc0IU79QKv8/EE+5BdxOnmdCISuPQt
-	 9sfSrFs+VUIwFARVliJCvHJn6ma98ODazBPiuaEE6UyuIyu6mu+KtmAlpFvcwm7OcuQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797194272;
+	h=DMARC-Filter:Received:DKIM-Signature:Received:X-Envelope-Sender:
+	 X-RUB-Notes:Received:X-Virus-Status:X-Virus-Scanned:Received:Received:
+	 From:To:CC:Subject:Thread-Topic:Thread-Index:Date:Message-ID:
+	 Accept-Language:Content-Language:X-MS-Has-Attach:X-MS-TNEF-Correlator:
+	 x-originating-ip:Content-Type:Content-ID:Content-Transfer-Encoding:
+	 MIME-Version;
+	bh=taodEtf1lEVc6J0vfHdzDP1ssQCeFpayTpzJzdGd9pw=;
+	b=zKA838gO/Jh+nYuINBbWecYhVCqSFb1MQVkzOsPakWn5OTTylbXYi/S8a88JlCbGno2X
+	 GnkrmnLLUKSFh6EG90YNQFtB4ZqDJjq7mLsQCjW1EEALbngMHHUnwghwQFYhDeU5zQps1
+	 QJ+hSR12IWQcy8kZiBeL7zA1UCsyMTAvgqIEenX+gVTQhPRPRhxKUzKtZygED6mJHv4Q5
+	 +Fg3JHEo7BlR+z44bLRRJ5sZ+n9y5tWsiPvGtonG2DZ/1xG+DoNLwtHtwLpRPbYp+CnzP
+	 b7/xX0mZDBFmZy7SNvpdEkD31BUSfXvdSJvfbGKjzP/SyMNHX1p2BXuEBDlM4RyNx0Q==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=sntech.de;
-	spf=pass smtp.mailfrom=sntech.de;
-	dkim=pass header.d=sntech.de header.i=@sntech.de header.a=rsa-sha256 header.s=gloria202408 header.b=xCZj6WOg;
-	arc=none smtp.remote-ip=185.11.138.130
-Received: from gloria.sntech.de (gloria.sntech.de [185.11.138.130])
+	dmarc=pass header.from=ruhr-uni-bochum.de;
+	spf=pass smtp.mailfrom=ruhr-uni-bochum.de;
+	dkim=pass header.d=ruhr-uni-bochum.de header.i=@ruhr-uni-bochum.de header.a=rsa-sha256 header.s=mail-2024 header.b=P85hQyc2;
+	arc=none smtp.remote-ip=134.147.53.149
+Received: from out1.mail.ruhr-uni-bochum.de (out1.mail.ruhr-uni-bochum.de [134.147.53.149])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange ECDHE (prime256v1) server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AFC69606A32F;
-	Sun, 13 Dec 2026 19:17:04 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org AFC69606A32F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=sntech.de
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=sntech.de
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 514B4606A327;
+	Sun, 13 Dec 2026 20:37:50 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 514B4606A327
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=ruhr-uni-bochum.de
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=ruhr-uni-bochum.de
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=sntech.de header.i=@sntech.de header.a=rsa-sha256 header.s=gloria202408 header.b=xCZj6WOg
-DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed; d=sntech.de;
-	s=gloria202408; h=Content-Type:Content-Transfer-Encoding:MIME-Version:
-	References:In-Reply-To:Message-ID:Date:Subject:Cc:To:From:Reply-To;
-	bh=aqqiPGQws6OD+Qso9ZExLCAYTn/8etmjYaUq2fISYCY=; b=xCZj6WOg1ZnsjolL17FphcvjLg
-	8L6vsLE2MNzP6i/fFuzf9VoWC4XbnZC1YoTr2lWdCd9DqUcY5dpIrVKkHri7YsSBBHqw2ukxRrl+1
-	c3zvrpfJftvCfnyTUC0ZPhBbycxRWnj52ZYpbsyMCRCt3gcKUHKqbSoMdEEEBSMKyQxmkJoabEo5u
-	DzaWWu5QUFlZe5CkSVJqr0q43pZHo5/szyA+nr8t/TxpUqGfdeX8e6mzpav/VUO9Xm3rKBhzJ1ylP
-	i5bynbu+YcC24LyR+PGOfeZqQ2JnaeChbrByw9I8U2FAN0F9oZZTWHAouoT1aTif2xaIfi5gZUU22
-	GXQAXZtA==;
-From: Heiko =?UTF-8?B?U3TDvGJuZXI=?= <heiko@sntech.de>
-To: Eric Anderson <ejona86@gmail.com>, Lee Jones <lee@kernel.org>,
- Tobias Schramm <t.schramm@manjaro.org>,
- Sebastian Reichel <sebastian.reichel@collabora.com>,
- Sally Haj <sallysocial-int@yahoo.com>
-Cc: Sasha Levin <sashal@kernel.org>, linux-rockchip@lists.infradead.org,
- stable@vger.kernel.org, regressions@lists.linux.dev,
- linux-kernel@vger.kernel.org
-Subject:
- Re: [REGRESSION] mfd: rk8xx: Pinebook Pro (RK3399/RK808) fails to power off
- completely since v7.3.6
-Date: Sun, 13 Dec 2026 20:16:53 +0100
-Message-ID: <vswgpzWQQp2Np1GOOOJRIw@sntech.de>
-In-Reply-To: <274d0526b487c479ee2d88d9bba76d7f201b3b8b.camel@yahoo.com>
-References:
- <065715c1d0a40709680e50b84bb62803a34da4fb.camel.ref@yahoo.com>
- <KCIqOeZDQniCrShAAuf3Ag@sntech.de>
- <274d0526b487c479ee2d88d9bba76d7f201b3b8b.camel@yahoo.com>
+	dkim=pass (2048-bit key, unprotected) header.d=ruhr-uni-bochum.de header.i=@ruhr-uni-bochum.de header.a=rsa-sha256 header.s=mail-2024 header.b=P85hQyc2
+Received: from mx1.mail.ruhr-uni-bochum.de (localhost [127.0.0.1])
+	by out1.mail.ruhr-uni-bochum.de (Postfix mo-ext) with ESMTP id 4jnZr73Cqbz8SMC;
+	Sun, 13 Dec 2026 21:37:43 +0100 (CET)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=ruhr-uni-bochum.de;
+	s=mail-2024; t=1797194263;
+	bh=taodEtf1lEVc6J0vfHdzDP1ssQCeFpayTpzJzdGd9pw=;
+	h=From:To:CC:Subject:Date:From;
+	b=P85hQyc26uhe9YwR1EN59Dr5b0ZHSxvNOSZl5FhkgKxojw8tU+btFFSfplcUFlWtM
+	 zaWCO+EqoZsg3Y+1aeowQbug88OOYEWU7DoDZXFlsv+TLuF8vF03Xa2TasFD8kLzGX
+	 mPOnLvCFW3CiMyjKLgj6CDg1ONFMYJ8UXSpFhGCil8T0pHtnEIiXGpmSK5QKimbMkj
+	 tqLpgfh1n9EijV2UcC3f5J7jFtPtqW9Vn6K9s8HDNON/aPhGlYrCpoabpSlSpGB3rc
+	 /cKTFPb0gwi3IplVZAVAcaayJfjltYQzlGhYEfkBWEYuJZUgmBLgoke4H3GZR1jLNg
+	 ECnGshKMs0prg==
+Received: from out1.mail.ruhr-uni-bochum.de (localhost [127.0.0.1])
+	by mx1.mail.ruhr-uni-bochum.de (Postfix idis) with ESMTP id 4jnZr71lZjz8SP3;
+	Sun, 13 Dec 2026 21:37:43 +0100 (CET)
+X-Envelope-Sender: <Robert.Externbrink@ruhr-uni-bochum.de>
+X-RUB-Notes: Internal origin=IPv6:2a05:3e00:c:100f:134:147:179:218
+Received: from mail.exchange.ruhr-uni-bochum.de (ex24srv-2.ruhr-uni-bochum.de [IPv6:2a05:3e00:c:100f:134:147:179:218])
+	by out1.mail.ruhr-uni-bochum.de (Postfix mi-int) with ESMTPS id 4jnZr52M2gz8SKN;
+	Sun, 13 Dec 2026 21:37:40 +0100 (CET)
+X-Virus-Status: Clean
+X-Virus-Scanned: clamav-milter 1.5.2 at mx1.mail.ruhr-uni-bochum.de
+Received: from ex24srv-2.ruhr-uni-bochum.de (134.147.179.218) by
+ ex24srv-2.ruhr-uni-bochum.de (134.147.179.218) with Microsoft SMTP Server
+ (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
+ 15.2.2562.58; Sun, 13 Dec 2026 21:37:40 +0100
+Received: from ex24srv-2.ruhr-uni-bochum.de ([fe80::9cff:78ed:d8d8:1426]) by
+ ex24srv-2.ruhr-uni-bochum.de ([fe80::9cff:78ed:d8d8:1426%14]) with mapi id
+ 15.02.2562.058; Sun, 13 Dec 2026 21:37:40 +0100
+From: "Externbrink, Robert" <Robert.Externbrink@ruhr-uni-bochum.de>
+To: "dennis.dalessandro@cornelisnetworks.com"
+	<dennis.dalessandro@cornelisnetworks.com>, "m.szyprowski@samsung.com"
+	<m.szyprowski@samsung.com>, "robin.murphy@arm.com" <robin.murphy@arm.com>
+CC: "jgg@ziepe.ca" <jgg@ziepe.ca>, "leon@kernel.org" <leon@kernel.org>,
+	"david@kernel.org" <david@kernel.org>, "linux-rdma@vger.kernel.org"
+	<linux-rdma@vger.kernel.org>, "iommu@lists.linux.dev"
+	<iommu@lists.linux.dev>, "linux-mm@kvack.org" <linux-mm@kvack.org>,
+	"regressions@lists.linux.dev" <regressions@lists.linux.dev>
+Subject: [REGRESSION] RDMA/hfi1: eager receive mmap fails on Omni-Path 100
+Thread-Topic: [REGRESSION] RDMA/hfi1: eager receive mmap fails on Omni-Path
+ 100
+Thread-Index: AQHdi0HMdAA4/L2VO0KWtb3SJ4FqtA==
+Date: Sun, 13 Dec 2026 20:37:40 +0000
+Message-ID: <da03982e-a091-4097-b431-f980e271d0e7@rub.de>
+Accept-Language: de-DE, en-US
+Content-Language: en-US
+X-MS-Has-Attach:
+X-MS-TNEF-Correlator:
+Content-Type: text/plain; charset="utf-8"
+Content-ID: <13CEAA1682733645ADA78E9607DFF3E8@ruhr-uni-bochum.de>
+Content-Transfer-Encoding: base64
 X-Mailing-List: regressions@lists.linux.dev
 List-Id: <regressions.lists.linux.dev>
 List-Post: <mailto:regressions@lists.linux.dev>
@@ -69,328 +97,36 @@ List-Unsubscribe: <mailto:regressions+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:regressions+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: quoted-printable
-Content-Type: text/plain; charset="utf-8"
 
-Hi Sally,
-
-Am Sonntag, 13. Dezember 2026, 06:58:27 Mitteleurop=C3=A4ische Normalzeit s=
-chrieb Sally Haj:
-> I built Linux 7.3.6 with only that 1-line change in
-> drivers/mfd/rk8xx-core.c (SYS_OFF_PRIO_HIGH ->
-> SYS_OFF_PRIO_FIRMWARE + 2, based on Debian's 7.3.6 config trimmed via
-> localmodconfig) and tested it on the Pinebook Pro.
->=20
-> Confirming the handler order via /proc/kcore before shutdown:
->=20
-> =3D=3D=3D power_off_handler_list =3D=3D=3D
-> prio=3D226 cb=3Drk808_power_off
-> prio=3D225 cb=3Defi_power_off
-> =3D=3D=3D power_off_prep_handler_list =3D=3D=3D
-> (empty)
->=20
-> Result of dmesg -n 7 && poweroff over the serial console:
->=20
-> [  417.863261] kvm: exiting hardware virtualization
-> [  417.864899] reboot: Power down
->=20
-> It powered off completely and cleanly =E2=80=94 completely silent (no coil
-> noise,
-> tested both on AC and on battery), and a normal power-button press
-> boots it
-> right back up. No warnings or errors appeared after reboot: Power down
-> (note: Debian's kernel config does not enable CONFIG_LOCKDEP or
-> CONFIG_DEBUG_ATOMIC_SLEEP, so the disable_irq() sleep warning in
-> i2c-rk3x [b] didn't trigger here).
->=20
-> So putting rk808_power_off ahead of efi_power_off with
-> SYS_OFF_PRIO_FIRMWARE + 2 fixes the power-off regression on Pinebook
-> Pro.
-
-Nice :-) . I've sent a patch doing the above in the RK8xx driver now.
-
-
-> Happy to test any follow-up patch (including with [b] applied if you'd
-> like).
-
-While it seems relevant in general - and has affected Diederik fo
-example, it does not directly seem to affect you where the EFI stuff is
-the culprit, but more testing more better :-)
-
-
-Heiko
-
-> On Sat, 2026-12-12 at 15:26 +0100, Heiko St=C3=BCbner wrote:
-> > Hi Sally,
-> >=20
-> > Am Samstag, 12. Dezember 2026, 04:16:58 Mitteleurop=C3=A4ische Normalze=
-it
-> > schrieb Sally Haj:
-> > > Hi Heiko,
-> > >=20
-> > > Thanks for looking into this! I connected a serial console and
-> > > checked
-> > > the registered power-off handlers, and it turns out your
-> > > SYS_OFF_PRIO
-> > > suspicion was spot on =E2=80=94 specifically, efi_power_off is preemp=
-ting
-> > > rk808_power_off.
-> >=20
-> > Thanks a lot for diving that deep into this.
-> >=20
-> > Just for kicks, can you check what happens when you give the rk808
-> > poweroff a SYS_OFF_PRIO_FIRMWARE + 2 ?
-> >=20
-> >=20
-> > Like right now, psci_sys_poweroff  is running as SYS_OFF_PRIO_DEFAULT
-> > priority (via the legacy handling) and efi_power_off is trying to get
-> > in
-> > front of acpi as you found out - and we sort of need to be more
-> > important
-> > than all of them .
-> >=20
-> > So it would be interesting to see what happens if we try to get in
-> > front
-> > of efi here ;-) .
-> >=20
-> >=20
-> > Because while a revert might be the easy choice, this gets us back to
-> > where this then fails for someone else again, so we get another
-> > commit
-> > in the (short) future.
-> >=20
-> > In the end a revert might still be the short term "solution" I guess.
-> >=20
-> >=20
-> > And for a bit more like 2 years we have [a] doing some of the same,
-> > and
-> > only just stopped because of the missing spi atomic transfer (which I
-> > implemented last month).
-> >=20
-> > Especially because of the "kill off the board power and the kernel
-> > does
-> > some extra steps after the prepare handler" in that patch message.
-> >=20
-> >=20
-> > Also there is [b] to content with - some sleep issue in the i2c
-> > transfer
-> > that would actually send the power-off command to the pmic.
-> >=20
-> >=20
-> > Heiko
-> >=20
-> >=20
-> > [a]
-> > https://lore.kernel.org/all/20240730180903.81688-1-sebastian.reichel@co=
-llabora.com/
-> > [b]
-> > https://lore.kernel.org/linux-i2c/20261127-rk3x-atomic-transfer-fix-v1-=
-1-076c94c07241@collabora.com/
-> >=20
-> >=20
-> > > Firmware / boot environment:
-> > >=20
-> > > =E2=80=A2 Bootloader: U-Boot 2026.04 (Apr 11 2026) -> UEFI + GRUB
-> > > =E2=80=A2 Relevant boot dmesg lines on 7.3.6:
-> > > efi: EFI v2.11 by Das U-Boot
-> > > efi: RTPROP=3D0xf3ea7040 SMBIOS 3.0=3D0xf4f32000 MOKvar=3D0xf3e60000
-> > > INITRD=3D0xf3e3c040 RNG=3D0xf3e3b040 MEMRESERVE=3D0xf3e3a040
-> > > psci: probing for conduit method from DT.
-> > > psci: PSCIv1.1 detected in firmware.
-> > > psci: Using standard PSCI v0.2 function IDs
-> > > psci: MIGRATE_INFO_TYPE not supported.
-> > > psci: SMC Calling Convention v1.5
-> > > Remapping and enabling EFI services.
-> > > rk808-rtc rk808-rtc.2.auto: registered as rtc0
-> > >=20
-> > > Serial console shutdown comparison:
-> > >=20
-> > > =E2=80=A2 On 7.3.5 (works, cuts power cleanly):
-> > > Serial output stops immediately after systemd reaches
-> > > poweroff.target =E2=80=94
-> > > reboot: Power down is never printed, because rk808_power_off() cuts
-> > > power during do_kernel_power_off_prepare().
-> > > =E2=80=A2 On 7.3.6 with loglevel=3D7 (fails to cut power, board remai=
-ns
-> > > partially
-> > > powered with audible coil noise):
-> > > [  193.983334] systemd-shutdown[1]: Powering off.
-> > > [  194.211215] xhci-hcd xhci-hcd.5.auto: remove, state 4
-> > > ...
-> > > [  194.226940] kvm: exiting hardware virtualization
-> > > [  194.228469] reboot: Power down
-> > > No error or warning is printed after reboot: Power down (nothing
-> > > from
-> > > rk808_power_off() or i2c-rk3x).
-> > >=20
-> > > Inspecting power_off_handler_list, power_off_prep_handler_list, and
-> > > pm_power_off via /proc/kcore on 7.3.5 shows:
-> > >=20
-> > > pm_power_off =3D psci_sys_poweroff
-> > > power_off_handler_list (SYS_OFF_MODE_POWER_OFF):
-> > > prio=3D225  cb=3Defi_power_off        (SYS_OFF_PRIO_FIRMWARE + 1)
-> > > power_off_prep_handler_list (SYS_OFF_MODE_POWER_OFF_PREPARE):
-> > > prio=3D192  cb=3Drk808_power_off      (SYS_OFF_PRIO_HIGH)
-> > >=20
-> > > So on this UEFI-booted Pinebook Pro:
-> > >=20
-> > > =E2=80=A2 efi_shutdown_init() (drivers/firmware/efi/reboot.c) registe=
-rs
-> > > efi_power_off in SYS_OFF_MODE_POWER_OFF at priority
-> > > SYS_OFF_PRIO_FIRMWARE + 1 (225), because arm64's
-> > > efi_poweroff_required()
-> > > returns true whenever EFI_RUNTIME_SERVICES is enabled and U-Boot
-> > > advertises EFI_RT_SUPPORTED_RESET_SYSTEM.
-> > > =E2=80=A2 Commit 128115b520c6 ("mfd: rk8xx: Register poweroff handler=
- in
-> > > atomic
-> > > phase") moved rk808_power_off from SYS_OFF_MODE_POWER_OFF_PREPARE
-> > > into
-> > > SYS_OFF_MODE_POWER_OFF at SYS_OFF_PRIO_HIGH (192).
-> > > =E2=80=A2 Because 225 > 192, efi_power_off now runs before rk808_powe=
-r_off.
-> > > U-Boot's efi_reset_system(EFI_RESET_SHUTDOWN) calls
-> > > PSCI_0_2_FN_SYSTEM_OFF and spins forever (while (1);). On RK3399,
-> > > TF-A's rockchip_soc_system_off() only toggles a gpio-poweroff pin
-> > > (which Pinebook Pro doesn't have; it powers off via RK808 I2C), so
-> > > it
-> > > never powers off and never returns to Linux =E2=80=94 rk808_power_off=
- is
-> > > never
-> > > reached.
-> > >=20
-> > > Before 128115b520c6, this was masked because rk808_power_off ran in
-> > > SYS_OFF_MODE_POWER_OFF_PREPARE ahead of all SYS_OFF_MODE_POWER_OFF
-> > > handlers.
-> > >=20
-> > > Full dmesg from 7.3.6 is attached, and I'm happy to test any patch.
-> > > Thanks,
-> > > Sally
-> > >=20
-> > >=20
-> > > On Fri, 2026-12-11 at 13:05 +0100, Heiko St=C3=BCbner wrote:
-> > > > Hi,
-> > > >=20
-> > > > Am Freitag, 11. Dezember 2026, 07:21:28 Mitteleurop=C3=A4ische
-> > > > Normalzeit
-> > > > schrieb Sally A.haj:
-> > > > > After upgrading from Linux 7.3.5 to 7.3.6 on a Pine64 Pinebook
-> > > > > Pro
-> > > > > (RK3399 + RK808 PMIC), `poweroff` no longer powers the hardware
-> > > > > off
-> > > > > completely.
-> > > >=20
-> > > > This is more of a gathering of infos, where I stepped through the
-> > > > code to
-> > > > see what happens where:
-> > > >=20
-> > > > - The pinebook pro was added back in 2020 [0] with the
-> > > >   system-power-controller property already in place
-> > > > - I assume power-off worked at that point
-> > > >=20
-> > > > - Back then the mfd/rk808.c was still using the pm_power_off
-> > > > function
-> > > >   pointer, it was "only" converted to the sys_off_handler in 2023
-> > > > [1]
-> > > > - the pm_power_off callback converts to sys_off_handler in the
-> > > >   SYS_OFF_MODE_POWER_OFF + SYS_OFF_PRIO_DEFAULT stages [2]
-> > > >=20
-> > > > So the only difference is the SYS_OFF_PRIO-level right now,
-> > > > between
-> > > > working in the beginning and not-working now it seems.
-> > > >=20
-> > > > Sadly I don't have a Pinebook Pro myself to see what's up, so
-> > > > kernel
-> > > > logs would definitly be appreciated.
-> > > >=20
-> > > > Ideally also the ones from shutdown itself, but I don't know if
-> > > > you
-> > > > have a serial console on your device.
-> > > >=20
-> > > >=20
-> > > > Heiko
-> > > >=20
-> > > >=20
-> > > > [0]
-> > > > https://git.kernel.org/pub/scm/linux/kernel/git/torvalds/linux.git/=
-commit/?id=3D5a65505a6988443b211d3bf3f5bb5b79907c33b9
-> > > > [1]
-> > > > https://git.kernel.org/pub/scm/linux/kernel/git/torvalds/linux.git/=
-commit/?id=3D4fec8a5a85c495851007084e632b7f3f87cb7bdb
-> > > > [2]
-> > > > https://git.kernel.org/pub/scm/linux/kernel/git/torvalds/linux.git/=
-tree/kernel/reboot.c?id=3D4fec8a5a85c495851007084e632b7f3f87cb7bdb#n650
-> > > >=20
-> > > > > Symptoms:
-> > > > > - Userspace shutdown (systemd) completes cleanly in ~4 seconds
-> > > > > and
-> > > > > the
-> > > > >   display turns off.
-> > > > > - However, the board remains partially powered: faint
-> > > > > electrical/coil
-> > > > >   noise is audible from the underside of the laptop, and
-> > > > > leaving
-> > > > > the
-> > > > >   laptop powered off for 2-3 days drains the battery to 0%
-> > > > > (observed
-> > > > >   twice: 33% -> 0% over 72h, and 22% -> 0% over 64h).
-> > > > > - Booting back into 7.3.5 and running `poweroff` powers the
-> > > > > laptop
-> > > > > off
-> > > > >   completely (completely silent).
-> > > > >=20
-> > > > > Hardware & environment:
-> > > > > - Device: Pine64 Pinebook Pro (rk3399-pinebook-pro.dtb)
-> > > > > - PMIC: Rockchip RK808 on i2c0 (i2c@ff3c0000/pmic@1b, system-
-> > > > > power-
-> > > > > controller)
-> > > > > - Storage: NVMe SSD (BIWIN CE430T5D100-512G on RK3399 PCIe)
-> > > > > - Boot: UEFI + GRUB (Debian forky/sid arm64)
-> > > > > - Last known good: 7.3.5 (Debian linux-image-7.3.5+deb14-arm64
-> > > > > 7.3.5-1)
-> > > > > - First known bad: 7.3.6 (Debian linux-image-7.3.6+deb14-arm64
-> > > > > 7.3.6-1)
-> > > > >=20
-> > > > > Suspected commit:
-> > > > > Between 7.3.5 and 7.3.6, the only rk8xx / rk3399 poweroff
-> > > > > change
-> > > > > is:
-> > > > >   128115b520c6 ("mfd: rk8xx: Register poweroff handler in
-> > > > > atomic
-> > > > > phase")
-> > > > >   (backported to 7.3.6 as 725b4ba6e592)
-> > > > >=20
-> > > > > In 7.3.5, rk808_power_off() was registered in
-> > > > > SYS_OFF_MODE_POWER_OFF_PREPARE (before syscore_shutdown() and
-> > > > > local_irq_disable()), and cut power cleanly on this
-> > > > > RK3399/RK808
-> > > > > board.
-> > > > > In 7.3.6, registering it in SYS_OFF_MODE_POWER_OFF (atomic
-> > > > > phase,
-> > > > > using
-> > > > > i2c-rk3x polling after syscore_shutdown() /
-> > > > > local_irq_disable())
-> > > > > fails
-> > > > > to power off the RK808 rails on Pinebook Pro.
-> > > > >=20
-> > > > > #regzbot introduced: 128115b520c6b61afbffd01809cfc3e8cbb78516
-> > > > >=20
-> > > > > Happy to test patches or collect additional debug output (e.g.
-> > > > > console
-> > > > > logs with `quiet` removed) if helpful.
-> > > > >=20
-> > > > > Thanks,
-> > > > > Sally
-> > > > >=20
-> > > >=20
-> > > >=20
-> > > >=20
-> > >=20
-> >=20
-> >=20
-> >=20
->=20
-
-
-
-
+SGkgRGVubmlzLCBNYXJlaywgUm9iaW4gYW5kIGFsbCwNCg0KT24gdHdvIHg4Ni02NCBob3N0cyB3
+aXRoIENvcm5lbGlzIE5ldHdvcmtzIE9tbmktUGF0aCAxMDAgYWRhcHRlcnMNCihzaW5nbGUgcG9y
+dCwgUENJZSB4MTYpLCB3ZSBzZWUgbW1hcCgpIGZhaWwgd2l0aCBFSU5WQUwgZm9yIHRoZSBIRkkx
+IA0KZWFnZXIgcmVjZWl2ZSBidWZmZXIuIFRoaXMgcHJldmVudHMgYm90aCBPUFggYW5kIFBTTTIg
+ZnJvbSBpbml0aWFsaXppbmcuDQoNClRoZSBhZmZlY3RlZCBrZXJuZWwgaXMgRmVkb3JhIDcuMy44
+LTMwMC5mYzQ1Lng4Nl82NCB3aXRoIGlvbW11PXB0Lg0KVGhlIHNhbWUgb3BlcmF0aW9uIHdvcmtl
+ZCBvbiBvbmUgb2YgdGhlc2UgaG9zdHMgd2l0aCBhbiBFTDktYmFzZWQNCjUuMTQga2VybmVsLiBS
+ZWJ1aWxkaW5nIHRoZSB1bm1vZGlmaWVkIDcuMy44IEhGSTEgZHJpdmVyIGRpZCBub3QNCmNoYW5n
+ZSB0aGUgcmVzdWx0Lg0KDQpXZSBjYW4gcmVwcm9kdWNlIHRoaXMgYXMgYW4gdW5wcml2aWxlZ2Vk
+IHVzZXIgd2l0aG91dCBNUEkgb3INCmxpYmZhYnJpYy4gQWZ0ZXIgYXNzaWduaW5nIGEgY29udGV4
+dCBhbmQgcXVlcnlpbmcgSEZJMV9JT0NUTF9DVFhUX0lORk8NCmFuZCBIRkkxX0lPQ1RMX1VTRVJf
+SU5GTywgd2UgbWFwIHRoZSByZWNlaXZlIGJ1ZmZlcnMgd2l0aCBQUk9UX1JFQUQNCmFuZCBNQVBf
+U0hBUkVELiBUaGUgMjU2IEtpQiBoZWFkZXIgcXVldWUgbWFwcyBzdWNjZXNzZnVsbHkuIFRoZSA4
+IE1pQg0KZWFnZXIgbWFwcGluZyBhdCByY3ZlZ3JfYnVmYmFzZSAoMzIgeCAyNTYgS2lCKSBmYWls
+cyB3aXRoIEVJTlZBTCwNCndpdGggYW5kIHdpdGhvdXQgTUFQX0xPQ0tFRC4NCg0KSEZJMSB0ZW1w
+b3JhcmlseSBuYXJyb3dzIHRoZSBzYW1lIFZNQSBmb3IgZWFjaCBETUEgYWxsb2NhdGlvbi4gV2l0
+aA0KdGhlIFBGTiB0cmFja2luZyBpbnRyb2R1Y2VkIGJ5IGY4ZTk3NjEzZmVkMiwgdGhlIHNlY29u
+ZCBmdWxsLVZNQQ0KcmVtYXAgZW5jb3VudGVycyB0aGUgZmlyc3QgbWFwcGluZydzIHRyYWNraW5n
+IGNvbnRleHQuIEEgUUVNVSBQQ0kNCnRlc3QgcmVwcm9kdWNlcyB0aGUgZmFpbHVyZSBvbiB0aGUg
+c2Vjb25kIGFsbG9jYXRpb24gd2l0aCBkaXJlY3QgRE1BDQphbmQgSU9NTVUgcGFzc3Rocm91Z2gu
+IFRyYW5zbGF0ZWQgSU9NTVUgRE1BIHdvcmtlZCBpbiB0aGF0IHRlc3QuDQpXZSBpZGVudGlmaWVk
+IHRoZSBjb21taXQgYnkgc291cmNlIGNvbXBhcmlzb24gYW5kIHJlcHJvZHVjdGlvbi4NCldlIGhh
+dmUgbm90IGRvbmUgYSBoYXJkd2FyZSBiaXNlY3Rpb24uDQoNCldlIGhhdmUgYSB0d28tcGF0Y2gg
+UkZDIHRoYXQga2VlcHMgdGhlIFZNQSBpbnRhY3QgYW5kIG1hcHMgZWFjaA0KY29tcGxldGUgY29o
+ZXJlbnQgYWxsb2NhdGlvbiBhdCBpdHMgb3duIGFkZHJlc3MuIFdvdWxkIHlvdSBwcmVmZXIgYQ0K
+Y29tbW9uIERNQSBoZWxwZXIgZm9yIHRoaXMgb3Igc2VwYXJhdGUgRE1BIGJhY2tlbmQgb3BlcmF0
+aW9ucz8gV2hpY2gNCnRyZWUgd291bGQgYmUgdGhlIGJlc3QgZml0IGZvciB0aGUgc2VyaWVzPw0K
+DQpUaGUgcHJvcG9zZWQgcGFpciB3YXMgdGVzdGVkIHdpdGggYSB2aXJ0dWFsIFBDSSBkZXZpY2Uu
+IE9uIHRoZSByZWFsDQpPbW5pLVBhdGggMTAwIGFkYXB0ZXJzIHdlIHRlc3RlZCBzZXBhcmF0ZSBk
+cml2ZXItb25seSBjaGFuZ2VzLg0KT3BlbkFJIENvZGV4IGFzc2lzdGVkIHdpdGggdGhlIGFuYWx5
+c2lzLCBjb2RlLCB0ZXN0cyBhbmQgZHJhZnRpbmcuDQoNClRoYW5rcywNClJvYmVydCBFeHRlcm5i
+cmluaw0K
