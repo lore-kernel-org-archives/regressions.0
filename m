@@ -1,111 +1,58 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=195.135.223.130
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797151316;
-	b=ibZApASBidxytfASj1MvR3/fix+/Plf0DSTSKWgxySTLQTInSIiYXtpLu7LiNiZzSfRM
-	 dgGWF922eRK/OhR8lwUXcPlcsXYP4OlJo6DtIHT2gP9LffMUiSCq1hs6E8h0nnSnqPcL9
-	 1URDw+dlWRS2Usv3shwunNTFg2Y2LcTlPHYpva0cd8UNs658Yh07C761dq/TZumqHR1/8
-	 UJuxdD3HDpRcRcEPjtf4Tww7jRjcJ0cKomjbbA89353QHDMTcLOBPtGXkjrmOumImiLcS
-	 Anec1cYSxs4a0nx5fmCbmoxeouetCqUO7sW4FI8oj3DNUEUbQd8VrWyc0M2nFyKYf0A==
+	t=1797154433;
+	b=5j2MXYO1m/XHofmIAuG7jSM0by4v0avyTkgwIw9bX0VDPOAviEqvPFDrnyn8TCaGSTnN
+	 NXlu3BvOgWCwlBUfE6TUf9wmi3SKAPy0/J16L03Xp9NIW8/59y1IbxSaPkOJUB661tKN8
+	 F1DILKRpbKQufAoWoQH7INIvEo//dy222OQ/8xa8JaT8EP6xX63GiCNaflHk1FwyG0bph
+	 ufl5miFXt0Jo1Ca9aijZMYTWPI/iWYHOYvNP7V9VwBC5jFy6vtxYldwvKGUpOmdHE3VeE
+	 XIN4PKiDbqMIqSAFG2UoGsMCGhFBU+jbkfBkvyNiLyag5d0oGygRR2N49P37gXn+Cig==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797151316;
-	h=DMARC-Filter:Received:DKIM-Signature:DKIM-Signature:DKIM-Signature:
-	 DKIM-Signature:Received:Received:Date:Message-ID:From:To:Cc:Subject:
-	 In-Reply-To:References:User-Agent:MIME-Version:Content-Type:
-	 X-Spamd-Result:X-Spam-Score:X-Spam-Flag:X-Spam-Level;
-	bh=9jpBDeLC9kKwTHaNGbhd2Pl0f5HY8iuzVl8jRbqQgBI=;
-	b=IBGAOhKKz74MBA+B2Ik7SeG2ViXkotdA27VaId7JV6oXN3k4GZ5e8JnqF3m9+RobeZQm
-	 XA9PTninlaSkuTax15AHPoleQ0TLd7gTdeW3ladCV3F/97LvH1rZJua6yOUdUWhVL0tpd
-	 W6v9Ily3pH40ZZMYejsD676W/BHEEZeHHR4A/LOx9fyGrG/F6EROIVL4stzW8ZQvTMv4k
-	 Y18ZfZW74ug5ngJgtrxcaQpbO34PEHCaNv3RJQE5UMVqsUoGmKfaFRNT4TA9cF/ZfsF8R
-	 GB/Fx/I2cB05cDFMUXsHT/Jy/v1bKX21+5PZqS9y2b8K5pqSxbCxrPFG8OsE/DkYMdg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797154433;
+	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
+	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
+	bh=zQGJX9lIdA3wFBIIvlEtcf0pRxMNBzt4JYXykAuU4dw=;
+	b=wmI4SAiFN9rYfZRc6KGhfcZsw8ZCB7R4kglsv87eYu0IqfzWRBHUNSqjjOOd96ysscQT
+	 Tig3wOh0cUE5d0f4bjGk6aaq9N3I77JNdr+LWs1dh2BWtCl54A/jwmM6PdGhI8ie94whG
+	 Gfpd9RTN8uR/8z7vBHhiLW/LXzAf86JEpur79DXBN0aTUFYvd2z6QM7b+y67Dn4y1gdm4
+	 DFZBDtRUqu+5IWTVMD8bZK36SyKKKZlIVK6MNxpdhhnEAO0U2QFi34WYQWy008V1ouJhc
+	 bTZk4ZaWrpPSbIeVzs7D1DG9lpp7IS0ezqdhzJjOisRYP29UOdpiD9Lcslhz+/gbwLA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=suse.de;
-	spf=pass smtp.mailfrom=suse.de;
-	dkim=pass header.d=suse.de header.i=@suse.de header.a=rsa-sha256 header.s=susede2_rsa header.b=rLdjr8bD;
-	dkim=pass header.d=suse.de header.i=@suse.de header.a=ed25519-sha256 header.s=susede2_ed25519 header.b=4diqz5uK;
-	dkim=pass header.d=suse.de header.i=@suse.de header.a=rsa-sha256 header.s=susede2_rsa header.b=rLdjr8bD;
-	dkim=neutral header.d=suse.de header.i=@suse.de header.a=ed25519-sha256 header.s=susede2_ed25519 header.b=4diqz5uK;
-	arc=none smtp.remote-ip=195.135.223.130
-Received: from smtp-out1.suse.de (smtp-out1.suse.de [195.135.223.130])
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=yPcs6Gw9;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C0A83606A334
-	for <regressions@lists.linux.dev>; Sun, 13 Dec 2026 08:41:55 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C0A83606A334
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=suse.de
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=suse.de
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DFDEB606A327;
+	Sun, 13 Dec 2026 09:33:52 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=suse.de header.i=@suse.de header.a=rsa-sha256 header.s=susede2_rsa header.b=rLdjr8bD;
-	dkim=pass header.d=suse.de header.i=@suse.de header.a=ed25519-sha256 header.s=susede2_ed25519 header.b=4diqz5uK;
-	dkim=pass (1024-bit key) header.d=suse.de header.i=@suse.de header.a=rsa-sha256 header.s=susede2_rsa header.b=rLdjr8bD;
-	dkim=neutral header.d=suse.de header.i=@suse.de header.a=ed25519-sha256 header.s=susede2_ed25519 header.b=4diqz5uK
-Received: from imap1.dmz-prg2.suse.org (unknown [10.150.64.97])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature RSA-PSS (4096 bits) server-digest SHA256)
-	(No client certificate requested)
-	by smtp-out1.suse.de (Postfix) with ESMTPS id CF4FC22504;
-	Sun, 13 Dec 2026 08:41:53 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=suse.de; s=susede2_rsa;
-	t=1797151313; h=from:from:reply-to:date:date:message-id:message-id:to:to:cc:cc:
-	 mime-version:mime-version:content-type:content-type:
-	 in-reply-to:in-reply-to:references:references;
-	bh=9jpBDeLC9kKwTHaNGbhd2Pl0f5HY8iuzVl8jRbqQgBI=;
-	b=rLdjr8bD+RcPy8JHFQ1NszsrBAd95jEwOToMZk3NHhy2Tafhbx2f4rJ1ZzlHBzEYWeiUHr
-	RHVlJ6VNur7L9TYWjCGNyXIGexlLMEZG7nkwNE5T4ML+5+hnrMM7rnpKuOB+QE9/2UHssw
-	9p9fUliNGN/ViPdNdqwZS+XVIP/kdoA=
-DKIM-Signature: v=1; a=ed25519-sha256; c=relaxed/relaxed; d=suse.de;
-	s=susede2_ed25519; t=1797151313;
-	h=from:from:reply-to:date:date:message-id:message-id:to:to:cc:cc:
-	 mime-version:mime-version:content-type:content-type:
-	 in-reply-to:in-reply-to:references:references;
-	bh=9jpBDeLC9kKwTHaNGbhd2Pl0f5HY8iuzVl8jRbqQgBI=;
-	b=4diqz5uKfW3LNz5HkDnFuSI4n3vJ0EpNL9flqzzWk8yLth5QKAtW6qC9oMoHIaYX/4Lq/L
-	wZDIi/Wul9KF30AA==
-Authentication-Results: smtp-out1.suse.de;
-	none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=suse.de; s=susede2_rsa;
-	t=1797151313; h=from:from:reply-to:date:date:message-id:message-id:to:to:cc:cc:
-	 mime-version:mime-version:content-type:content-type:
-	 in-reply-to:in-reply-to:references:references;
-	bh=9jpBDeLC9kKwTHaNGbhd2Pl0f5HY8iuzVl8jRbqQgBI=;
-	b=rLdjr8bD+RcPy8JHFQ1NszsrBAd95jEwOToMZk3NHhy2Tafhbx2f4rJ1ZzlHBzEYWeiUHr
-	RHVlJ6VNur7L9TYWjCGNyXIGexlLMEZG7nkwNE5T4ML+5+hnrMM7rnpKuOB+QE9/2UHssw
-	9p9fUliNGN/ViPdNdqwZS+XVIP/kdoA=
-DKIM-Signature: v=1; a=ed25519-sha256; c=relaxed/relaxed; d=suse.de;
-	s=susede2_ed25519; t=1797151313;
-	h=from:from:reply-to:date:date:message-id:message-id:to:to:cc:cc:
-	 mime-version:mime-version:content-type:content-type:
-	 in-reply-to:in-reply-to:references:references;
-	bh=9jpBDeLC9kKwTHaNGbhd2Pl0f5HY8iuzVl8jRbqQgBI=;
-	b=4diqz5uKfW3LNz5HkDnFuSI4n3vJ0EpNL9flqzzWk8yLth5QKAtW6qC9oMoHIaYX/4Lq/L
-	wZDIi/Wul9KF30AA==
-Received: from imap1.dmz-prg2.suse.org (localhost [127.0.0.1])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature RSA-PSS (4096 bits) server-digest SHA256)
-	(No client certificate requested)
-	by imap1.dmz-prg2.suse.org (Postfix) with ESMTPS id 3AC1213326;
-	Sun, 13 Dec 2026 08:41:53 +0000 (UTC)
-Received: from dovecot-director2.suse.de ([2a07:de40:b281:106:10:150:64:167])
-	by imap1.dmz-prg2.suse.org with ESMTPSA
-	id FPHKA1FaHmumYgAAD6G6ig
-	(envelope-from <tiwai@suse.de>); Sun, 13 Dec 2026 08:41:53 +0000
-Date: Sun, 13 Dec 2026 09:41:52 +0100
-Message-ID: <87zeu9vagf.wl-tiwai@suse.de>
-From: Takashi Iwai <tiwai@suse.de>
-To: Shao Kaixin <shaokaixin2002@126.com>
-Cc: Takashi Iwai <tiwai@suse.de>,
-	Jaroslav Kysela <perex@perex.cz>,
-	linux-sound@vger.kernel.org,
-	linux-kernel@vger.kernel.org,
-	regressions@lists.linux.dev,
-	Zhang Heng <zhangheng@kylinos.cn>,
-	Branislav Klocok <branislav.klocok@orava.sk>,
-	Jeremy Bryan Smith <helamonster@gmail.com>
-Subject: Re: [PATCH] ALSA: hda/realtek: Fix headphone hiss on ThinkPad X1 Carbon Gen 6
-In-Reply-To: <20261212224021.55341-1-shaokaixin2002@126.com>
-References: <20261212224021.55341-1-shaokaixin2002@126.com>
-User-Agent: Wanderlust/2.15.9 (Almost Unreal) Emacs/30.2 Mule/6.0
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=yPcs6Gw9
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id DFC5D1F01568;
+	Sun, 13 Dec 2026 09:33:51 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
+	s=korg; t=1797154432;
+	bh=zQGJX9lIdA3wFBIIvlEtcf0pRxMNBzt4JYXykAuU4dw=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To;
+	b=yPcs6Gw9Y3+Bl65zaZL62PLxlzx+l+BxI8ua2p7Ph97XdxjL2yvPqdSPUKpIkhw6z
+	 mNsRnZRbJTbQEnWOrSOddqzFKHmSzSkbqGHIf6iUYyqlGNLBdEtaiqDPQSnInO5M0m
+	 HsMxQpBc0m/hH0SeWmmj/UAy/IyFUnbT6XTOeR40=
+Date: Sun, 13 Dec 2026 10:33:46 +0100
+From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
+To: Yun Wang <arsenova@a7snv.com>
+Cc: "stable@vger.kernel.org" <stable@vger.kernel.org>,
+	Sasha Levin <sashal@kernel.org>,
+	Luiz Augusto von Dentz <luiz.dentz@gmail.com>,
+	Marcel Holtmann <marcel@holtmann.org>,
+	Bartosz Golaszewski <brgl@kernel.org>,
+	YuanZhe Liu <25031212351@stu.xidian.edu.cn>,
+	ZhaoJinming <zhaojinming@uniontech.com>,
+	"linux-bluetooth@vger.kernel.org" <linux-bluetooth@vger.kernel.org>,
+	"linux-arm-msm@vger.kernel.org" <linux-arm-msm@vger.kernel.org>,
+	"regressions@lists.linux.dev" <regressions@lists.linux.dev>
+Subject: Re: [REGRESSION] stable 5.10+: hci_qca oops in qca_close() on
+ unbind; please backport 21139b3ac62a
+Message-ID: <2026121306-trickle-frighten-eea2@gregkh>
+References: <G3Xw3NyPAgmXZsDjQH4tU2uS8QdQspfzFZ7_gCKdCbvxt2UOiN87itpBBIrEBVvbcCqNSAy5pguTtfkeVdjuQUXKO8t46Xq3bloTNrM2fqI=@a7snv.com>
 X-Mailing-List: regressions@lists.linux.dev
 List-Id: <regressions.lists.linux.dev>
 List-Post: <mailto:regressions@lists.linux.dev>
@@ -114,112 +61,83 @@ List-Subscribe: <mailto:regressions+subscribe@lists.linux.dev>
 List-Unsubscribe: <mailto:regressions+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:regressions+owner@lists.linux.dev>
 Precedence: list
-MIME-Version: 1.0 (generated by SEMI-EPG 1.14.7 - "Harue")
-Content-Type: text/plain; charset=US-ASCII
-X-Spamd-Result: default: False [-12.30 / 50.00];
-	SUSE_INTERNAL_BYPASS(-9.00)[];
-	BAYES_HAM(-3.00)[100.00%];
-	NEURAL_HAM_LONG(-1.00)[-1.000];
-	MID_CONTAINS_FROM(1.00)[];
-	NEURAL_HAM_SHORT(-0.20)[-1.000];
-	MIME_GOOD(-0.10)[text/plain];
-	TO_MATCH_ENVRCPT_ALL(0.00)[];
-	DKIM_SIGNED(0.00)[suse.de:s=susede2_rsa,suse.de:s=susede2_ed25519];
-	ARC_NA(0.00)[];
-	FREEMAIL_TO(0.00)[126.com];
-	FREEMAIL_CC(0.00)[suse.de,perex.cz,vger.kernel.org,lists.linux.dev,kylinos.cn,orava.sk,gmail.com];
-	FREEMAIL_ENVRCPT(0.00)[126.com,gmail.com];
-	MIME_TRACE(0.00)[0:+];
-	FROM_EQ_ENVFROM(0.00)[];
-	FROM_HAS_DN(0.00)[];
-	RCVD_TLS_ALL(0.00)[];
-	RCVD_COUNT_TWO(0.00)[2];
-	RCVD_VIA_SMTP_AUTH(0.00)[];
-	RCPT_COUNT_SEVEN(0.00)[9];
-	TO_DN_SOME(0.00)[]
-X-Spam-Score: -12.30
-X-Spam-Flag: NO
-X-Spam-Level: 
+MIME-Version: 1.0
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <G3Xw3NyPAgmXZsDjQH4tU2uS8QdQspfzFZ7_gCKdCbvxt2UOiN87itpBBIrEBVvbcCqNSAy5pguTtfkeVdjuQUXKO8t46Xq3bloTNrM2fqI=@a7snv.com>
 
-On Sat, 12 Dec 2026 23:40:21 +0100,
-Shao Kaixin wrote:
+On Sat, Dec 12, 2026 at 06:47:24PM +0000, Yun Wang wrote:
+> Hi,
 > 
-> Headphones on the ThinkPad X1 Carbon Gen 6 (ALC285, 17aa:225c) hiss
-> while a playback stream is active, even with digital silence.
+> eeca795cec6d ("Bluetooth: hci_qca: fix use-after-free in ibs debugfs
+> files") carries Cc: stable and was backported, but the commit its
+> cleanup relies on was not. On the stable trees, unbinding a QCA serdev
+> Bluetooth controller now oopses in qca_close(). Seen on v7.3.7:
 > 
-> Commit 108704eecab9 ("ALSA: hda/realtek: Rename Line Out control to
-> Headphone on ThinkPad X1 Carbon 6th") added a PCI quirk that preempts
-> the Lenovo pin quirk writing coefficient 0x36. Commit 715cab5c2b0a
-> ("ALSA: hda/realtek: Fix mute LEDs on ThinkPad X1 Carbon 6th") chained
-> the entry to ThinkPad ACPI for the LEDs, still skipping that write.
+>   Unable to handle kernel NULL pointer dereference at virtual address 0000000000000098
+>   Internal error: Oops: 0000000096000004 [#1]  SMP
+>   CPU: 6 UID: 0 PID: 6070 Comm: bash Tainted: G        W           7.3.7-sdm845-omamobile #1-omamobile PREEMPT
+>   Hardware name: OnePlus 6 (DT)
+>   pc : down_write+0x38/0xac
+>   lr : __simple_recursive_removal+0x6c/0x1cc
+>   Call trace:
+>    down_write+0x38/0xac (P)
+>    __simple_recursive_removal+0x6c/0x1cc
+>    simple_recursive_removal+0x20/0x30
+>    debugfs_remove+0x68/0x90
+>    qca_close+0xd8/0x130 [hci_uart]
+>    hci_uart_unregister_device+0x74/0xd4 [hci_uart]
+>    qca_serdev_remove+0x54/0x6c [hci_uart]
+>    serdev_drv_remove+0x40/0x54
+>    device_release_driver_internal+0x18c/0x304
+>    device_driver_detach+0x24/0x38
+>    unbind_store+0xd0/0x104
+>    drv_attr_store+0x48/0x64
+>    sysfs_kf_write+0xa4/0xcc
+>    kernfs_fop_write_iter+0x108/0x1ac
+>    vfs_write+0x2c4/0x488
+>    ...
 > 
-> Chaining through ALC285_FIXUP_LENOVO_PC_BEEP_IN_NOISE instead would also
-> run alc285_fixup_invalidate_dacs(), forcing speaker and headphone onto
-> shared DAC 0x02. Because alc285_lenovo_dac_rename() renames that shared
-> control to "Headphone Playback Volume", userspace zeroes it on unplug
-> and leaves the internal speakers silent.
+> By the code: hci_uart_unregister_device() in these trees calls
+> hci_free_dev() before hu->proto->close(). The last put releases the
+> hci_dev, and its release (hci_release_dev(), hci_cleanup_dev() on
+> 5.10.y) removes hdev->debugfs recursively, with the "ibs" directory
+> that qca_debugfs_init() created in it. qca_close() then hands the
+> dentry it kept for "ibs" to debugfs_remove_recursive().
 > 
-> Set bit 14 and clear bit 13 of coefficient 0x36 at codec initialization.
-> These match the bits used temporarily in alc285_hp_init() and the
-> corresponding bits of the pin fixup's 0x57d7, while preserving the other
-> bits and separate speaker and headphone DACs.
+> Mainline is not affected: 21139b3ac62a ("Bluetooth: hci_serdev: Fix
+> use-after-free in hci_uart_unregister_device()") closes the protocol
+> before freeing the hci_dev, but it has no Fixes: or Cc: stable tag, so
+> it was not picked up.
 > 
-> On two boots with this change, headphone playback was quiet before and
-> after S3, internal speakers worked on unplug, and mute LEDs tracked
-> state. AI tooling was used only for build and test automation.
+> Please apply to the stable trees that have eeca795cec6d:
 > 
-> Fixes: 108704eecab9 ("ALSA: hda/realtek: Rename Line Out control to Headphone on ThinkPad X1 Carbon 6th")
-> Cc: stable@vger.kernel.org
-> Signed-off-by: Shao Kaixin <shaokaixin2002@126.com>
-> ---
-> Testing & tooling notes (for reviewers; placed below '---' so git am
-> omits them from permanent commit history):
+>   21139b3ac62ab1599d22e5b33cf571f9ea4193cf
+>   Bluetooth: hci_serdev: Fix use-after-free in hci_uart_unregister_device()
 > 
-> Hardware test summary on ThinkPad X1 Carbon Gen 6 (20KHCTO1WW, ALC285
-> 0x10ec0285, PCI SSID 17aa:225c) on mainline c7e6e95444f8 with distro HDA
-> early-patching isolated, power_save=1, 45s digital-zero WAV at 20% volume
-> (Master -41.25 dB, DAC amp 0x20):
-> - Unmodified upstream (2 boots): steady audible hiss on headphones
->   (confirmed pre- and post-S3 on boot 1; pre-S3 on boot 2).
-> - Full historical chain 0xad -> 0xa4 (1 boot): headphones quiet, but
->   internal speakers were silenced on unplug because shared DAC 0x02 was
->   renamed to "Headphone Playback Volume" and zeroed by PipeWire ACP.
-> - Exclude DAC 0x03 alone (1 boot): headphone hiss persisted and internal
->   speakers were silenced on unplug.
-> - Full-word write 0x36 <- 0x57d7 without hiding DAC 0x03 (1 boot): quiet
->   pre- and post-S3, speakers worked.
-> - This patch (2 independent boots): quiet pre- and post-S3 across all
->   four 45s intervals, separate Speaker (0x02) and Headphone (0x03)
->   volumes preserved across jack cycles and PipeWire restarts, F1/F4 LEDs
->   functional. Hardware COEF 0x36 readback and hardware PC beep stimulus
->   were not separately instrumented on the tested pure builds.
+> What I checked:
 > 
-> Tooling disclosure (per Documentation/process/generated-content.rst):
-> The driver code was written by the author and evaluated by human
-> listening tests across independent hardware boots and S3 cycles. AI
-> tooling assisted only with reproducible module build/test automation and
-> pre-submission changelog review.
+> - The oops above, once, on a OnePlus 6 (SDM845, WCN3990 on serdev),
+>   from "echo serial0-0 > /sys/bus/serial/drivers/hci_uart_qca/unbind",
+>   after the controller's setup had failed ("QCA TLV with error stat
+>   0x0 rtype 0x4 (0x5)"). The kernel is a v7.3.7-based SDM845 tree;
+>   its drivers/bluetooth/hci_qca.c, drivers/bluetooth/hci_serdev.c and
+>   net/bluetooth/hci_core.c are identical to v7.3.7's. By the code, any
+>   unbind or removal of hci_uart once qca_setup() has created "ibs"
+>   takes the same path, whether the setup succeeded or not.
+> - v5.10.276, v5.15.227, v6.1.194, v6.6.164, v6.12.121, v6.18.67 and
+>   v7.3.8 all have eeca795cec6d and still call hci_free_dev() before
+>   hu->proto->close() (read, not run).
+> - 21139b3ac62a applies cleanly to hci_serdev.c of each of those seven
+>   tags (patch only, not built or run). I have not run it on the phone
+>   yet; I can test it on 7.3.y and report back.
 > 
->  sound/hda/codecs/realtek/alc269.c | 3 +++
->  1 file changed, 3 insertions(+)
-> 
-> diff --git a/sound/hda/codecs/realtek/alc269.c b/sound/hda/codecs/realtek/alc269.c
-> index 522efd599..af221c31e 100644
-> --- a/sound/hda/codecs/realtek/alc269.c
-> +++ b/sound/hda/codecs/realtek/alc269.c
-> @@ -2743,6 +2743,9 @@ static void alc282_fixup_asus_tx300(struct hda_codec *codec,
->  static void alc285_lenovo_dac_rename(struct hda_codec *codec,
->  				     const struct hda_fixup *fix, int action)
->  {
-> +	if (action == HDA_FIXUP_ACT_INIT && codec->core.vendor_id == 0x10ec0285)
-> +		alc_update_coef_idx(codec, 0x36, 3 << 13, 1 << 14);
-> +
+> This was found and analysed with the help of an AI assistant (Claude);
+> the oops is from my own phone.
 
-I guess the vendor_id check can be dropped.
-This quirk is specific to alc285 (and only for this lenovo model), as
-it name stands.
-
+5.10.y and 5.15.y are end-of-life.  Please fix up your llm and do this
+correctly by sending us the tested backported patch.
 
 thanks,
 
-Takashi
+greg k-h
