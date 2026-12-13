@@ -1,159 +1,110 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=52.103.43.17
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1797140978;
-	b=AnqgTl4QjAf5hfmWw0cH5PmVSrGubH/KtvuMVzRBJ42qKqNLW6JW+4EqzVJCLOXOOs14
-	 X331oC4MXWZqSouqDfG/sCzqeVMg0rcPcM9kyDjoj7ly+VkDJxqf4zdjHiyp7hUTS2lOA
-	 SGgdn65rkcI6l5OwQti0xRCRmr4VLIUl2bQKks61Quyyd/d0KItAbKxMbOgq7Yl4Efoin
-	 hHy9IlwijVuVlvpFe5Gd2fdPvSCna+l1/DjZ/zgowX/AOwahMlRsxPHbWivtP2rflvF3i
-	 FMrsHaf4evM+r0QaI4TkjNJCKySRx5NyZ6S2fdRYc8Cg8P9GDJSJM75FhjNYHZfYMjQ==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797140978;
-	h=DMARC-Filter:DKIM-Signature:Received:Received:From:To:CC:Subject:
-	 Thread-Topic:Thread-Index:Date:Message-ID:Accept-Language:
-	 Content-Language:X-MS-Has-Attach:X-MS-TNEF-Correlator:msip_labels:
-	 x-ms-exchange-messagesentrepresentingtype:x-ms-publictraffictype:
-	 x-ms-traffictypediagnostic:x-ms-office365-filtering-correlation-id:
-	 x-microsoft-antispam:x-microsoft-antispam-message-info:
-	 x-ms-exchange-antispam-messagedata-chunkcount:
-	 x-ms-exchange-antispam-messagedata-0:Content-Type:
-	 Content-Transfer-Encoding:MIME-Version:X-OriginatorOrg:
-	 X-MS-Exchange-CrossTenant-AuthAs:X-MS-Exchange-CrossTenant-AuthSource:
-	 X-MS-Exchange-CrossTenant-RMS-PersistedConsumerOrg:
-	 X-MS-Exchange-CrossTenant-Network-Message-Id:
-	 X-MS-Exchange-CrossTenant-originalarrivaltime:
-	 X-MS-Exchange-CrossTenant-fromentityheader:
-	 X-MS-Exchange-CrossTenant-id:
-	 X-MS-Exchange-CrossTenant-rms-persistedconsumerorg:
-	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
-	bh=yxjywsCFwlVUQUhOVRAE6thHs4EzLIDOX+Pv/qD11Go=;
-	b=GDiQf6LL0T0idiXyjVqp3Uc5CKbk1fugL2hVTP4EWyP+ii9l/iBrG+ihhFo1UGxRnbfk
-	 C96ww8Z3pbY4cvfkt8sab9btxli0SJbUzh6/GHi2MqGPrkGH93bTkujg6pNRoyzAGqX3P
-	 GX2M3X+cRx7+LI4qHhwP3dXaLWYYjnOTDiktzW1iVXPKzVb9k6oQfRtOeMLbIBSOCxg+b
-	 HJd1hepEhMg9VQgZg4H8bcIQkquKgB+h0DtTSDpe2PBJjH7GsxlUDPw3BQCpHRBAV15gq
-	 Zgu2f0b1ksd/bjnJIyCqcASWOZcMfq56JkgXZzJrkESsrj5MzlFcnudDyaaf72rWu4w==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=live.com;
-	spf=pass smtp.mailfrom=live.com;
-	dkim=pass header.d=live.com header.i=@live.com header.a=rsa-sha256 header.s=selector1 header.b=hM4pBN2K;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=52.103.43.17
-Received: from TY3P286CU002.outbound.protection.outlook.com (mail-japaneastazolkn19010017.outbound.protection.outlook.com [52.103.43.17])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.6.135.125
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1797141515;
+	b=y9cRq6iwmuVnZ/+8jAvapRSmBtLUJDX7GWnXJdx/pYWTd3KFFDTkSFAXkOPayjqMK6hy
+	 HiH5SzluQiceb5d8vcwHvp2CJASx3ISFyNAoIEsvNVsRuVoCcmD9WyJwMyLI1Zz+nG1tS
+	 DpPZRaKP/R4V7k/NUdBywkWanUnpYqm500Rn/cdqtWgeAjufh9mmDoZRf7ezKdgpvrORL
+	 2fFDnnVLfr/2/p5EkuNLUyvu83jhVdyyP+uUPmrpq2uEggqkGbDCPomxSYAQxIOXrd61o
+	 gu3HjTR7DsHaqz3YmshcfhSOuj6Zchhr4z8kuhHE7SGuH1POJVT6JGKv2YaV/ce/e8g==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797141515;
+	h=DMARC-Filter:DKIM-Signature:X-SONIC-DKIM-SIGN:X-YMail-OSG:X-Sonic-MF:
+	 X-Sonic-ID:Received:Received:Message-ID:Subject:From:To:Cc:Date:
+	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
+	 User-Agent:MIME-Version:X-Mailer;
+	bh=5iOj4785dqABQ8Ymkd7GDXHlAvQrFDZcyht9P3+CnZ8=;
+	b=0+edohLjGS1jnPyxQkfQi37y2XbntdtzZylwWBZ3pHLhRkm6cKwiasJli5+dCTeNmuMt
+	 40sX0QM/AkeZdFe4SVbNbrDO+d96jAy6D0hUqpovrkydhz9Z+3WDgFzYOCG8tvYhcUKXn
+	 wzG0KOM8QvJE8HvAZINED0imwfP0ndYGW4uYFzgYhtTE7PFNEICkpg/m8bfAKI3D/E0Ev
+	 3/Fs5k3KXDfPvKZMn9At2gPzmxpYsR2cEq9CtWfJd0k42wfMGrmFYMufJhO9dZo5W27RS
+	 4KLaBcTw2zEMaRT2yOa8CQmuskwGADu7zM7SWUvvn/wC8qHuSly6vxlPcusyWDb+P5A==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=yahoo.com;
+	spf=pass smtp.mailfrom=yahoo.com;
+	dkim=pass header.d=yahoo.com header.i=@yahoo.com header.a=rsa-sha256 header.s=s2048 header.b=axzMASmo;
+	arc=none smtp.remote-ip=74.6.135.125
+Received: from sonic310-15.consmr.mail.bf2.yahoo.com (sonic310-15.consmr.mail.bf2.yahoo.com [74.6.135.125])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9A658606A32D
-	for <regressions@lists.linux.dev>; Sun, 13 Dec 2026 05:49:37 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 9A658606A32D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=live.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=live.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BE5E9606A327
+	for <regressions@lists.linux.dev>; Sun, 13 Dec 2026 05:58:34 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org BE5E9606A327
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=yahoo.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=yahoo.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=live.com header.i=@live.com header.a=rsa-sha256 header.s=selector1 header.b=hM4pBN2K
-ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=N4cMoMjZk4wdDui54teOteo0WeDJg+8IJinwq4IRxfyzhRugzf8HSEsnG/IVBoi7Exq5wIGUJxzmDwJeG/eP8xqfkQv8I1d7Sp2ZI0GKksIa4RS0U/JnT5GTzkADtcWddJmPFNSJEcbNZWwqMle+W/i0XzpIUILz0aq0bskyFNtQWWrrZQ9jdQg9RQMzzDpe+ivf3sGp7vWRoVCIKGrWPHahefYegLn6hp9Ccbb8vFb5tgmH4oqRzE2wu8LWWtRL3ZcYAkOraFJdQtHsKR96eq3/9+idsvDMU42YWy4v50/xUpO6doIDlig17Fa5SF7mnwD0mF4xMpwFekhXL9wsdQ==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
- s=arcselector10001;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=yxjywsCFwlVUQUhOVRAE6thHs4EzLIDOX+Pv/qD11Go=;
- b=LGWIHwIz3GrrdMQqfoeHruunpbX5wauKKeoAwsdUYBasapzDBSoVWGZ8JqEuOZ2jSNm0YNFrAymTjt9q0sMlYfFwuwMnxUsoZdneIp/yqZ3R4o/DMiVjPlCMUsSOnPQu9B0YQxVbezVfJSqglcAVRME7UotYOIE0EgH5a+yQw7LzhoDyV5URHXcBW725/AKA4BJ32AwEOxZJ5nDpaFQ+ApJQInouGqOxMnCCcBOCrTX+9rK/M6SDyMLkctuNmkrG9UwO4YHB8X3bC2kmFRLuBtXrqgdXPI80vZyo2DG6i5kb6c0f4yFMcsrH4aKBsC8Wz6F6qhsJVaTesi/XZkZa+g==
-ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=none; dmarc=none;
- dkim=none; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=live.com; s=selector1;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
- bh=yxjywsCFwlVUQUhOVRAE6thHs4EzLIDOX+Pv/qD11Go=;
- b=hM4pBN2KmLiPIjovjP3LiyZOKyBURdWd7B5Xr3M0lfNY+pyeLXVvxzdilfTHXMxTuW2KGA7dpWpmUSLjB39DwCWBdhCR8/u1U/yNIRoLt2Hx/uMuGffcdw3FEEv+UXSOHFE/6cQ6MRIUwn98W/0ENbotyaflPt5OYZth873XWf5XQs0Ii0Dn2uPUpDnY/yD5ET9t7P1l4j3oeDK3qhvFMsmEe7Pa0p1X1Q4wYHv6ZOaj+XqPeVVAz5xcWL85J8G2x4jIbl+hnoZxMIg6QWW8jLa8nEfQwf7ANJmM2KSu4yt+CpM8TRaRPcOrKUMRbodns5GnJIVr+vPhkQ1Z68mJGA==
-Received: from OSRPR01MB12031.jpnprd01.prod.outlook.com (2603:1096:604:235::5)
- by TY3PR01MB11472.jpnprd01.prod.outlook.com (2603:1096:400:40a::7) with
- Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.709.9; Sun, 13 Dec
- 2026 05:49:33 +0000
-Received: from OSRPR01MB12031.jpnprd01.prod.outlook.com
- ([fe80::a7b2:6cf8:4d50:bca9]) by OSRPR01MB12031.jpnprd01.prod.outlook.com
- ([fe80::a7b2:6cf8:4d50:bca9%2]) with mapi id 15.21.0709.009; Sun, 13 Dec 2026
- 05:49:33 +0000
-From: liao ken <lparam@live.com>
-To: "linux-bluetooth@vger.kernel.org" <linux-bluetooth@vger.kernel.org>
-CC: "regressions@lists.linux.dev" <regressions@lists.linux.dev>,
-	"luiz.dentz@gmail.com" <luiz.dentz@gmail.com>
-Subject: [REGRESSION] Bluetooth: L2CAP: MTUsig (48-byte) check breaks Huawei
- FreeBuds 3
-Thread-Topic: [REGRESSION] Bluetooth: L2CAP: MTUsig (48-byte) check breaks
- Huawei FreeBuds 3
-Thread-Index: AQHdisTVtKl5GyBjEk+C0VxE2NlrXQ==
-Date: Sun, 13 Dec 2026 05:49:33 +0000
-Message-ID:
- <TYCPR01MB1202199450BAB1E7DCC3E5578A0512@TYCPR01MB12021.jpnprd01.prod.outlook.com>
-Accept-Language: zh-CN, en-US
-Content-Language: zh-CN
-X-MS-Has-Attach:
-X-MS-TNEF-Correlator:
-msip_labels:
-x-ms-exchange-messagesentrepresentingtype: 1
-x-ms-publictraffictype: Email
-x-ms-traffictypediagnostic: OSRPR01MB12031:EE_|TY3PR01MB11472:EE_
-x-ms-office365-filtering-correlation-id: c14add33-b32c-41c0-6165-08df58dcdcff
-x-microsoft-antispam:
- BCL:0;ARA:14566002|4040399003|4140399003|39105399006|31061999003|8060799015|19110799012|24021099003|8062599012|20031999006|12121999013|7071999006|15080799012|15030799006|40105399003|3430499035|102099032|440099028|3412199025;
-x-microsoft-antispam-message-info:
- =?gb2312?B?bFFFOFluakxYc0ZnVkZqMGRTMVltc3lYUUpYeUFONUV6dUJ1UVZzNG9KUzIy?=
- =?gb2312?B?MThLdzRGdGFHRURlT1RvMzBhM0FhcHdOeTBVODhBMmJZM3pEMjR0Q3Z6TDgy?=
- =?gb2312?B?bWZiQjgyNnVGZVZUdkRLY0hVS1JLYWFVM0o5bXFmdzhxR1dLbTNhaHN3NGRq?=
- =?gb2312?B?MktxWEYxaHNQRnJCbHpYaHA1S3U0MlgwUDdQZ0RsMnNZdEZSdmNab1hxd2hJ?=
- =?gb2312?B?ZEI3eDQ1dXkzeEg4LzJmTkY4MXdQcFE3UVFaRmNQYjBmNk5YUGlETW1tME1m?=
- =?gb2312?B?alBKK2JRZlFGeGwwejZocEpCanlYVnR4Q1VFcldSMWRUb0lCSmNLMXBjYXQ4?=
- =?gb2312?B?eGphbkN6VTdlZ203U3pNeUpUbWVpT202SkFTL2hNeVQ4SzhRc1BYY2Fiaitn?=
- =?gb2312?B?SUZWYy9ueUpsb3owVjMyeTMrMXB4ZnNBQVI4cnJhak9YaUcvNUs4ZHIraXQv?=
- =?gb2312?B?S05pOHNHTGk2cTRrdTRja01iMjZTOWJ5L09LUlRxUnRtTWt2RFArSVpxUmRm?=
- =?gb2312?B?aWM5Yk01Y1RnVDNzUE9mTStVOE1hZTZHaE1TQVVuN2V5cndPWHJ2Sld2SGFp?=
- =?gb2312?B?RHBvY3M2b2UrZ0N6RWdPajJQMXBOelZJdlBpREY0MDVTWlp5TDJYckZwWW9B?=
- =?gb2312?B?QUF4anNJUWRXbWd3a0t2aWVtWmpWbW00dzU5bXF3RDNVeVZWSmtIM1p5NUVi?=
- =?gb2312?B?Nk9wMktKTS9EV0JIWXJYWjFXaGxobVoxcUFsMUNYczBOUFFFd2hVYlFHQVVr?=
- =?gb2312?B?U1JzRjQ3SWljWStnS3JRU1NnUkNLaEhadVd0KzVjdFhrY1JJNG5oQjVITHBT?=
- =?gb2312?B?aXFRWFVCMVlqWEYrY05rajV0TkNvejJlOFlETnRybXRLZ0xjMFRDNElMQzds?=
- =?gb2312?B?Nm9zR212U0NoaTluazZZQUUwQkluYUZDbkZZRy81WmFwUTVBQjRGdHJUTG13?=
- =?gb2312?B?aFRVZ3VPVjMzMnFZYjFzcGZIdUZ5UU1SWHhCVDVIUW9XM3lxZDFOT1hLSUV3?=
- =?gb2312?B?Yi9xQ3RFYnVOSkhIVWpqU2IxdG4wQzl3SFlGQURNZzNCQUdNcHJkWFY4bC9E?=
- =?gb2312?B?SnRNZ0xKNDZuM016ejhNelNHZU0za2RIUUFJdFhnRElYdjV3TW82Vzk0T0ts?=
- =?gb2312?B?OUhQSWNwTDZNOVFkbUNsZFZhZmhkWS9COEV1S1NXcTB4VjNBTnhpZUpVbkx3?=
- =?gb2312?B?MkMrQXl5Sm94OXNMaHF5dHJsL0FWa0dSMll1cHR6TWlmekxhOThYcDQxOEFa?=
- =?gb2312?B?TjFjYXl3cU9sbzRCVFpKZkpJUzZJUkRpd2tlVXFaRVZ0eTIwazBTclh4bFI1?=
- =?gb2312?B?TUZyZDlsYTltUkNHMFRhUnAzRkxNWEoyeVNWWUFsVlNRTExqVVUvZlQrNjRq?=
- =?gb2312?B?ckIvK2tnUFpuZHh6WHNCRDRTYnUzZCt4Zk1oUSs0UTNLL05qWndvdzcvK1Q1?=
- =?gb2312?Q?q1cDqBEl?=
-x-ms-exchange-antispam-messagedata-chunkcount: 1
-x-ms-exchange-antispam-messagedata-0:
- =?gb2312?B?UkF0R1ptN3h1eTh0TE00MG1pR0tabnN0QlJ1aC8xRlpveXlXM0ZGcHBsVUE1?=
- =?gb2312?B?eFJHNXpQRjgyc2Q0L0xyTkFZQjA2MWVHbmxpdnN4V2ZVSDM2d3NGby9KNU1M?=
- =?gb2312?B?dy9OKzJKckF3NStDWnlxRnZzQWFvZFd6OVgzRUZxRTlWMlNucHFDMjh4N3FZ?=
- =?gb2312?B?ZXNUVmtBZjJpemN4ZDhLYkhQS2RnbFgwZzRUVjBMWlRTd2dQcmR4a3lBaisw?=
- =?gb2312?B?blZyeFlqa2QwRzkxTUhHaEVHbU9IUWMvMUlGRnJYREVEdTNvbE1wSFo5WURy?=
- =?gb2312?B?dzBXS0d5NGZabHowVXZKWml6MUxKRlBzOHB3YnFIc0p0Ykt3WXppVkoyQWdW?=
- =?gb2312?B?TmNMdVdqUk5LdEdWY1U4dHdOUm1nRjY1ZEhtUUFiTVFrRWFnSHAva0hrdW9x?=
- =?gb2312?B?b05qQlNiNE9nOXUrZlVoOEpES2I5UW0yQ2ZGNTl3OHJGeGw5UUtpaVVRMmp2?=
- =?gb2312?B?VEF5RWxzMjJobjVTYjZQM3d2RlRYSVB1eWV0dmsxelRHdi9GS245QnhRZHZ4?=
- =?gb2312?B?MVpIM1pPc3IxdmdHU0pUVGIrSmZHZlVUM0trZFRZcER6LzdBcXdzSzRSLzgv?=
- =?gb2312?B?UEZpclVFd2RieENZRUd6MVU0S3ZUT0RQZS9vQ1lKb2JWKzIrTFBzZEU3NmZI?=
- =?gb2312?B?RUw5UFJUaW9sWFdpNTV3YmFDL0ZVQzhuRmJrZ3pNTVVIajhtek5UbmNOcEVX?=
- =?gb2312?B?RXg4eVNSaTBpQ0ZQZjdoYXA3d3VhUmFsRzhkck9sRmI5ZHhFTndjODhlNmhk?=
- =?gb2312?B?UU5aN1UxaGpFMlZzeTNvQlc1YS93bkJjY3VlVnJZYzNvcXEyWkd4WEgvZ1JE?=
- =?gb2312?B?a3FmS2o0NDZCZVdNVS9DVkpCMFU1bW9kaHg1Y1hMVUVNNmk1bkVkVnJuc0pS?=
- =?gb2312?B?Q2JZOU5uWW8zZnlvd0kvOFI4VXd2RUMyK2ZsQ0p1dzd1KzVVRDNTdXF2Tlpz?=
- =?gb2312?B?cHAvV1prVS9JLzk5dkpmR0VNd2t6aHUrU3BBT3JCN1dBZGx5dnVxYjRkbU15?=
- =?gb2312?B?V3krMWVmZU5Ya1oxNUZ2NURoZ09oRWhGbHQ3bFQwdEwvOXNaWWM1RGdXM2Rq?=
- =?gb2312?B?Q2pPbDdjV01sNEdxMG9wdW5ZakZLTkVnNG5xYVZpL3NDVmo3MnhoUEExZFow?=
- =?gb2312?B?Sm8rWUZYMU9Ka0Y2YmdwNzA4MW9WZEMvaHV3UjFyVTczdEZlbVE5dWZJd3h1?=
- =?gb2312?B?dzVMK0ZzaWQ0L1BsZmFkZlQwUVRBUlFHWVJhQVFPVU9Ha0lMdnpuSzhzS0Fs?=
- =?gb2312?B?bTVEU0QwN2o0SVVUcElPY3Zvams1UGdCQVp6M21UeGJSNkdvUW1SNUxKK1Jj?=
- =?gb2312?B?RWdFRUNydzlnak5Qbk1XZVAvNDR6SFRpY0tmbk0zeWdZdmZrOVNuZkxNKzZH?=
- =?gb2312?B?N3NIeHVqVnArSWpqMWF4QXRJcW42VHo0bVNUdklIVXNEenZEdHVVODNQYlA5?=
- =?gb2312?B?SlphTUh4dUt1MDVvNVc4Nlp4QStJWlJWYlBZUm44Q0o5ejgwQ0pROEtud0ln?=
- =?gb2312?B?RU9qdEx5amdhRGx0aldhMFZiWVVmWDdPQzFyekYzTkEzRHJmTEE2ZGtBelha?=
- =?gb2312?B?cGdvMFlkUXo5RDVMS3RtOHNHWlJKRXI2YmVTQnRsZnJiOW9TTk92Zi9veDNY?=
- =?gb2312?B?dnVzYmlxb1NON2hkNG5NS3FhMllUWFpHa25JUjdLRENyU0trOHJmdFl1NnNV?=
- =?gb2312?B?MmJIV1MyUVVvTHVTaFN4ZUN4cHZ2Nktydjd3V3ZmZzZjdWZCU0o2ZEovWGVG?=
- =?gb2312?B?UEsrNU1oTGdEY1hhYlRXMVZ3bkZzTC96aUZveEx4YTIyaXJuc3l5UmtnVCtm?=
- =?gb2312?B?TlJHajJOSDA1MVRSenZUSTBzN2tkbWpIMjJaa1dKcVV3RjlxcUQvWlFYWXNs?=
- =?gb2312?Q?HeuET3v24PNh6?=
-Content-Type: text/plain; charset="gb2312"
-Content-Transfer-Encoding: base64
+	dkim=pass (2048-bit key, unprotected) header.d=yahoo.com header.i=@yahoo.com header.a=rsa-sha256 header.s=s2048 header.b=axzMASmo
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=yahoo.com; s=s2048;
+ t=1797141513; bh=5iOj4785dqABQ8Ymkd7GDXHlAvQrFDZcyht9P3+CnZ8=;
+ h=Subject:From:To:Cc:Date:In-Reply-To:References:Content-Type:From:Subject:Reply-To:Content-Type;
+ b=axzMASmoFyn2WFL/2xO2z61NuGRC0qDZlznk826An8xqJznzPzuWQ4yyDjdarr5eSjClQwbBxqB
+ GGN9Ugt0qE1Wr1Qh+YbWmQn6gycsyMrPu0Zu/ulbcexJpyOY6zXYyvZ4an77czWrxl/sSFh7dlHVm
+ DdzsZpGJvCi+TvABREv0VhbwpcYo00mB4CxlMQl7Jd90ari8wShnExKEK5Dg8r3zXco4nrDejU/Ur
+ I5BFVw5maaMB1SQ0qjSEgSvn034q4eAhOmM1bov4EpkeEJ4tInTUUeylkNAaok6PUTLUvZP8qVpB5
+ b4mRCOuHwOsix7PBa3nZfYh3MPJw5h1wxf1w==
+X-SONIC-DKIM-SIGN: v=1; a=rsa-sha256; c=relaxed/relaxed; d=yahoo.com; s=s2048;
+ t=1797141513; bh=qYUjPIeb4bSImZDWrj387JSNdI5oksNDaEmdTH6VfS0=;
+ h=X-Sonic-MF:Subject:From:To:Date:From:Subject; b=V5wOLfx3jJXBHdMzq0gzxWkasvM
+ CE+l6pylHRUn9766XmuG7i9gUcOtzfHqgR1/V49CQKaOFuYjisg3vMgazDTUf18eqxCPpPBqX7N67
+ wOlmXPVsjlIcXRVaRNdwvND3DvLFH9ok7fomnyIhhNScxYp/bB7732tqOyh1WgtJt8MaY43fHT17n
+ QVd5QEEkUdWsdth6GYR6Jv+0EdIeqcq0lpt4gnCgidIOMHq46vC+Mjndyguy0aScDzev4zu4pbKG9
+ jnHxtKpuO6GyF3ht63TZ2yPGKpef4jNIva+Psr3DhBhFzIASdSkr7yhgBUG4GlcJQIgezJCMcPWk1
+ vVTrpNA==
+X-YMail-OSG: BrcL8MQVM1l9iMQgTzs.tarfLR6PSrGg9tDyyt.H7sBEbG8DIdT3ABUWrs7zF5g
+ WYkt6pCIFCQPP56z3Za2NRNyA11c1iOb9CwrOfWOkIFTrkAjJlvlzQ1DL_U5TGt85wNJkql0aMy9
+ KzIvPtkI.zHbTQzBp8JLuIoXjVFrpr.UE4lcPtKYM7zpan9V8wCTIB2hfGUEKyB1ZTLHqm.nfvZ7
+ WlkleA06OYhOOE3_Wn6byiin34GOk3MgyJ.qtpRpJNH1d.9d3FSGK1rYqbiFIxXUzz_pLTqj4caS
+ nrnL.Xorov5F_hOc4_DQlDmxhQS6fdO35IikFa50Mc.Sdklbue7f8dDfTaFmFNcxbDMqTYSv.vnY
+ DEN60Lx677k5jvHnBkOiMF5tVq3vhWylz5dpfRbgdOgdg.4BFyCNuKo1.WhdEmlDPXEGfSZZpA76
+ DMMq55tffq2ZoLecfBs2ApbK_DWfoqEt66vcDBoXbL92XcqMuqUcPrlUtpD0UEL9lg51GRFEiWdu
+ U7J8X3spux5oIUtXBtAb7LfKtBEJvnf1eq4AEEivvQ8v_YJCnIva4XqZoDO6qMMbA7QmP3HgZoGv
+ wQcGA.5CFM6ajPeBUhb85CZl5MntSodGAWrifZfG1If4Q87nefpq79TN4eKemcoqAKDN_C1SvQsI
+ s1vdgbLrTpnA8W0_NVm0904fbbCu6cYE8Y8UcDuavkC32ElX2wtQXhUe06f6Ai2izkakGcsz88oa
+ IjAfX45_.dMc0e5PZApPpCbnNWPS5TVUzTTjogvXJplTYmno1_Yp8KNxyBLz_Knxcgvo0ZjN63x8
+ aU9ri31PshnBU34JsWOIBoZ5h250ycaSTEGlAfdEnm4TKd.LdzHxYb7UWBwztleVJKdBXsGMDFf4
+ urH4Ndmrb3qEh_tOZxbxGvKt24a7f36IZRhWY7jYykpYwYTNw5KZnlUf_EPTE6sKkNntc4K2CXUF
+ tmMIn8QNf.4xG7GA66walLH0XjLBn.bkMw6MStrdOa91lAvZJGtlyo3LgVZCWYIU3.5HdCfhfFBL
+ Z2rHSO8nTtUaKzX2NlPkqFGu12q86cjQveR5uwMs191zDrT8VYvL5bBw4pjZ5d0iNXa7xwP6a3uk
+ yEEdLV5R1c1I5A_NBIEnWrYx8fOI9K1jLWtCj_oJkoy1d7foNsV39bnMbAzZeXN8h8t3uBjux108
+ TlxPEE7bRTvKW1HD78zVULEnr6gIOHhTxnkpPngkrnY0k5e5jY_Fq_CXARTrijfY4RxY08gLNOsz
+ NJUdv4AIP6pS0eUSj_Q6lN7MEUIwVN0xvXEvo72PYRQmmfyk0yesHWzF82Lp2_aPUZwW1Hj5oi9d
+ cV.jiYy6wEYKnN2Qu6sO2UdzHSxiCFCQFYNTafBn7MeOxCAuVoOgJFZ4Y6P0bSbRsppCOqXp01Cc
+ olQlVOD0PD.0HCgu8EMC5ixeawJOOPjiRO69cU36oII4af5D6oVNkmUDPOEmEX3c4jE1DZjqCXda
+ HoJqcL.i0YXSRRz3X49tBpoB0TgYCOYQ8rsAW0V5RUuHp.RMBV3jWUk1UvnBDoFtc0lzfAq0HCZT
+ T8TmPv6dsKyVINucmlg_agLfKfjldQehbAg_JB_whlP7jtUH93UYg7gwb_LYD5cJT_tldQWgg5_p
+ m2mPXtrUFuJeHtQr3M8Qehcbostq9LyIzjoh8Y3.YvnfHHshiSp5rDucP2RkPs.GWI3wxxZKjxID
+ _U2bc5u_lHWZrYL0q73vv20IouXkyEpk0GBtUAMOmGzh9PxGoMIdg5J1moFKHH76oPRhu7OGosze
+ MveKkzqFxoDAKTHXwJFVDmQ70xif4d5cjXQv0C2vdRZXewEHr.vwdcotjV8ByPkcZnfaCNv.jQf6
+ KtRLMul1Bo_Wtb.eROylI.cbjmiLDwci9vnWfHRP81FJasnB_fNnw0oGt2f18VVULHVwWmRdMqZS
+ OX3iyvnA5mVvLzd6cLZvv87W6FJKnMhSIyuWPxCuQJBv7nZ5bMCvzSZfDh9wVvvFrsNt9BtP96L0
+ yaJPeUF9ydd.2n93Ge5AOq.qBUim5Kt21dard2rrnnedHu.UExWtg0tGa2e_KC_tg3y8W.QTNxeM
+ MLh9Mo.GLqw9k2K3HJy6wET_Se5PgkAvU7hLgRjtk5TIf7buwFQknL4vl0WCwREXt2.bQTTTXC.o
+ IHUTRjubvL_ZH40l1wEIggVPWoUHk7ENSjMDTSmbbrnwQ8Q2SoGh.rPlrQlIk9Y4Gg8xoQfxyXtj
+ ghSU4gHQkNtUwW0EQtcftmr83X27LapD4qYf9VQBPgbniWKm.crpOr2HeYoSY5gOsBsZ2
+X-Sonic-MF: <sallysocial-int@yahoo.com>
+X-Sonic-ID: e49b37fb-8791-45d2-b356-3b86004d6eac
+Received: from sonic.gate.mail.ne1.yahoo.com by sonic310.consmr.mail.bf2.yahoo.com with HTTP; Sun, 13 Dec 2026 05:58:33 +0000
+Received: by hermes--production-bf1-8768df57c-xzgtx (Yahoo Inc. Hermes SMTP Server) with ESMTPA ID 69ad9555c1ec3e4d0ad06b9393d9d3f0;
+          Sun, 13 Dec 2026 05:58:30 +0000 (UTC)
+Message-ID: <274d0526b487c479ee2d88d9bba76d7f201b3b8b.camel@yahoo.com>
+Subject: Re: [REGRESSION] mfd: rk8xx: Pinebook Pro (RK3399/RK808) fails to
+ power off completely since v7.3.6
+From: Sally Haj <sallysocial-int@yahoo.com>
+To: Heiko =?ISO-8859-1?Q?St=FCbner?= <heiko@sntech.de>, Eric Anderson	
+ <ejona86@gmail.com>, Lee Jones <lee@kernel.org>, Tobias Schramm	
+ <t.schramm@manjaro.org>, Sebastian Reichel <sebastian.reichel@collabora.com>
+Cc: Sasha Levin <sashal@kernel.org>, linux-rockchip@lists.infradead.org, 
+	stable@vger.kernel.org, regressions@lists.linux.dev, 
+	linux-kernel@vger.kernel.org
+Date: Sun, 13 Dec 2026 00:58:27 -0500
+In-Reply-To: <KCIqOeZDQniCrShAAuf3Ag@sntech.de>
+References: <065715c1d0a40709680e50b84bb62803a34da4fb.camel.ref@yahoo.com>
+	 <8HbMsgVVQ-up0D36Q2AbZA@sntech.de>
+	 <d4e53c81e2f79ea89d43a1011bc7522af771f967.camel@yahoo.com>
+	 <KCIqOeZDQniCrShAAuf3Ag@sntech.de>
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
+User-Agent: Evolution 3.62.1-4 
 X-Mailing-List: regressions@lists.linux.dev
 List-Id: <regressions.lists.linux.dev>
 List-Post: <mailto:regressions@lists.linux.dev>
@@ -163,54 +114,313 @@ List-Unsubscribe: <mailto:regressions+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:regressions+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-X-OriginatorOrg: sct-15-20-9412-3-msonline-outlook-b83fc.templateTenant
-X-MS-Exchange-CrossTenant-AuthAs: Internal
-X-MS-Exchange-CrossTenant-AuthSource: OSRPR01MB12031.jpnprd01.prod.outlook.com
-X-MS-Exchange-CrossTenant-RMS-PersistedConsumerOrg: 00000000-0000-0000-0000-000000000000
-X-MS-Exchange-CrossTenant-Network-Message-Id: c14add33-b32c-41c0-6165-08df58dcdcff
-X-MS-Exchange-CrossTenant-originalarrivaltime: 13 Dec 2026 05:49:33.3570
- (UTC)
-X-MS-Exchange-CrossTenant-fromentityheader: Hosted
-X-MS-Exchange-CrossTenant-id: 84df9e7f-e9f6-40af-b435-aaaaaaaaaaaa
-X-MS-Exchange-CrossTenant-rms-persistedconsumerorg: 00000000-0000-0000-0000-000000000000
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: TY3PR01MB11472
+X-Mailer: WebService/1.1.27227 mail.backend.jedi.jws.acl:role.jedi.acl.token.atz.jws.hermes.yahoo
 
-SGksCgpBZnRlciB1cGdyYWRpbmcgdG8gYSBrZXJuZWwgY29udGFpbmluZyB0aGUgY29tbWl0OgoK
-ICBCbHVldG9vdGg6IEwyQ0FQOiByZWplY3QgQlIvRURSIHNpZ25hbGluZyBwYWNrZXRzIG92ZXIg
-TVRVc2lnCgpteSBIdWF3ZWkgRnJlZUJ1ZHMgMyBoZWFkcGhvbmVzIGNhbiBubyBsb25nZXIgc3Rh
-eSBjb25uZWN0ZWQgYW5kIGF1ZGlvCnBsYXliYWNrIGlzIGNvbXBsZXRlbHkgYnJva2VuIChlbmRs
-ZXNzIGNvbm5lY3QvZGlzY29ubmVjdCBsb29wKS4KCkVudmlyb25tZW50OgotIE9TOiBVYnVudHUg
-MjQuMDQuNSBMVFMsIEJsdWVaIDUuNzIsIFBpcGVXaXJlIDEuMC41Ci0gQWRhcHRlcjogSW50ZWwg
-QVgyMDEgQmx1ZXRvb3RoICg4MDg3OjAwMjYsIGlidC0xMDQwLTQxNTAuc2ZpIHY2MC00OC4yMykK
-LSBMYXN0IGtub3duIGdvb2Qga2VybmVsOiBVYnVudHUgNi44LjAtMTQyLWdlbmVyaWMgKGFsc28g
-Ni44LjAtMTQ0LWdlbmVyaWMpCi0gQnJva2VuIGtlcm5lbHM6IFVidW50dSA2LjguMC0xNDYtZ2Vu
-ZXJpYywgVWJ1bnR1IEhXRSA3LjAuMC00NC1nZW5lcmljICg3LjAuMTQpCgpTeW1wdG9tcyAmIEhD
-SS9MMkNBUCB0cmFjZToKUmlnaHQgYWZ0ZXIgQUNMIGF1dGhlbnRpY2F0aW9uIGFuZCBlbmNyeXB0
-aW9uIHN1Y2NlZWQgKEVuY3J5cHRpb24gQ2hhbmdlIFt2MV0pLAp0aGUgSHVhd2VpIEZyZWVCdWRz
-IDMgc2VuZHMgYW4gTDJDQVAgRWNobyBSZXF1ZXN0IG9uIENJRCAweDAwMDEgd2l0aCBMMkNBUAps
-ZW5ndGggNjggYnl0ZXMgKGNvbW1hbmQgcGF5bG9hZCA2NCBieXRlcyk6CgogIDEuIEZyZWVCdWRz
-IDMgLT4gSG9zdDoKICAgICBMMkNBUCBTaWduYWxpbmcgQ2hhbm5lbCAoMHgwMDAxKSwgTGVuZ3Ro
-OiA2OAogICAgIEVjaG8gUmVxdWVzdCAoMHgwOCksIElkZW50aWZpZXI6IDB4ODEsIENvbW1hbmQg
-TGVuZ3RoOiA2NAoKICAyLiBIb3N0IC0+IEZyZWVCdWRzIDM6CiAgICAgTDJDQVAgU2lnbmFsaW5n
-IENoYW5uZWwgKDB4MDAwMSksIExlbmd0aDogOAogICAgIENvbW1hbmQgUmVqZWN0ICgweDAxKSwg
-SWRlbnRpZmllcjogMHg4MQogICAgIFJlYXNvbjogU2lnbmFsaW5nIE1UVSBleGNlZWRlZCAoMHgw
-MDAxKSwgTWF4aW11bSBTaWduYWxsaW5nIE1UVTogNDgKCiAgMy4gfjIzMCBtcyBsYXRlcjoKICAg
-ICBIQ0kgRGlzY29ubmVjdCBDb21wbGV0ZSAoMHgwNSkKICAgICBSZWFzb246IFJlbW90ZSBVc2Vy
-IFRlcm1pbmF0ZWQgQ29ubmVjdGlvbiAoMHgxMykKCkluIGJsdWV0b290aGQgbG9ncywgQTJEUC9B
-VkNUUC9IRlAgYWxsIGZhaWwgd2l0aDoKICBwcm9maWxlcy9hdWRpby9hMmRwLmM6Y29ubmVjdF9j
-YigpIEhVUCBvciBFUlIgb24gc29ja2V0OiBDb25uZWN0aW9uIHJlc2V0IGJ5IHBlZXIgKDEwNCkK
-ICBwcm9maWxlcy9hdWRpby9hdmN0cC5jOmF2Y3RwX2Nvbm5lY3RfY2IoKSBIVVAgb3IgRVJSIG9u
-IHNvY2tldDogQ29ubmVjdGlvbiByZXNldCBieSBwZWVyICgxMDQpCgpWZXJpZmljYXRpb246Ckkg
-cmVidWlsdCBibHVldG9vdGgua28gZm9yIDcuMC4wLTQ0LWdlbmVyaWMgd2l0aCB0aGUgZm9sbG93
-aW5nIG9uZS1saW5lCndvcmthcm91bmQgaW4gbmV0L2JsdWV0b290aC9sMmNhcF9jb3JlLmMgKGwy
-Y2FwX3NpZ19jaGFubmVsKToKCi0JaWYgKHNrYi0+bGVuID4gTDJDQVBfU0lHX01UVSkgeworCWlm
-IChza2ItPmxlbiA+IEwyQ0FQX1NJR19NVFUgJiYKKwkgICAgIXRlc3RfYml0KEhDSV9DT05OX0VO
-Q1JZUFQsICZoY29uLT5mbGFncykpIHsKCldpdGggdGhpcyBjaGFuZ2UsIEZyZWVCdWRzIDMgY29u
-bmVjdHMgaW1tZWRpYXRlbHkgYW5kIEEyRFAgYXVkaW8gd29ya3MKc3RhYmx5IGFnYWluLCB3aGls
-ZSB1bmVuY3J5cHRlZC91bmF1dGhlbnRpY2F0ZWQgb3ZlcnNpemVkIHNpZ25hbGluZwpwYWNrZXRz
-IGFyZSBzdGlsbCByZWplY3RlZC4KCldvdWxkIGl0IG1ha2Ugc2Vuc2UgdXBzdHJlYW0gdG8gZWl0
-aGVyIHJlc3RyaWN0IHRoZSA0OC1ieXRlIE1UVXNpZyBjaGVjawp0byB1bmVuY3J5cHRlZCBsaW5r
-cywgb3IgcmFpc2UgdGhlIGFjY2VwdGVkIEJSL0VEUiBzaWduYWxpbmcgTVRVIGFib3ZlCnRoZSA0
-OC1ieXRlIG1pbmltdW0gc28gZXhpc3RpbmcgZGV2aWNlcyBsaWtlIEh1YXdlaSBGcmVlQnVkcyAz
-IGRvIG5vdApyZWdyZXNzPwoKI3JlZ3pib3QgaW50cm9kdWNlZDogQmx1ZXRvb3RoOiBMMkNBUDog
-cmVqZWN0IEJSL0VEUiBzaWduYWxpbmcgcGFja2V0cyBvdmVyIE1UVXNpZwoKVGhhbmtzIQ==
+Hi Heiko,
+
+I built Linux 7.3.6 with only that 1-line change in
+drivers/mfd/rk8xx-core.c (SYS_OFF_PRIO_HIGH ->
+SYS_OFF_PRIO_FIRMWARE + 2, based on Debian's 7.3.6 config trimmed via
+localmodconfig) and tested it on the Pinebook Pro.
+
+Confirming the handler order via /proc/kcore before shutdown:
+
+=3D=3D=3D power_off_handler_list =3D=3D=3D
+prio=3D226 cb=3Drk808_power_off
+prio=3D225 cb=3Defi_power_off
+=3D=3D=3D power_off_prep_handler_list =3D=3D=3D
+(empty)
+
+Result of dmesg -n 7 && poweroff over the serial console:
+
+[  417.863261] kvm: exiting hardware virtualization
+[  417.864899] reboot: Power down
+
+It powered off completely and cleanly =E2=80=94 completely silent (no coil
+noise,
+tested both on AC and on battery), and a normal power-button press
+boots it
+right back up. No warnings or errors appeared after reboot: Power down
+(note: Debian's kernel config does not enable CONFIG_LOCKDEP or
+CONFIG_DEBUG_ATOMIC_SLEEP, so the disable_irq() sleep warning in
+i2c-rk3x [b] didn't trigger here).
+
+So putting rk808_power_off ahead of efi_power_off with
+SYS_OFF_PRIO_FIRMWARE + 2 fixes the power-off regression on Pinebook
+Pro.
+Happy to test any follow-up patch (including with [b] applied if you'd
+like).
+
+Thanks,
+Sally
+
+On Sat, 2026-12-12 at 15:26 +0100, Heiko St=C3=BCbner wrote:
+> Hi Sally,
+>=20
+> Am Samstag, 12. Dezember 2026, 04:16:58 Mitteleurop=C3=A4ische Normalzeit
+> schrieb Sally Haj:
+> > Hi Heiko,
+> >=20
+> > Thanks for looking into this! I connected a serial console and
+> > checked
+> > the registered power-off handlers, and it turns out your
+> > SYS_OFF_PRIO
+> > suspicion was spot on =E2=80=94 specifically, efi_power_off is preempti=
+ng
+> > rk808_power_off.
+>=20
+> Thanks a lot for diving that deep into this.
+>=20
+> Just for kicks, can you check what happens when you give the rk808
+> poweroff a SYS_OFF_PRIO_FIRMWARE + 2 ?
+>=20
+>=20
+> Like right now, psci_sys_poweroff=C2=A0 is running as SYS_OFF_PRIO_DEFAUL=
+T
+> priority (via the legacy handling) and efi_power_off is trying to get
+> in
+> front of acpi as you found out - and we sort of need to be more
+> important
+> than all of them .
+>=20
+> So it would be interesting to see what happens if we try to get in
+> front
+> of efi here ;-) .
+>=20
+>=20
+> Because while a revert might be the easy choice, this gets us back to
+> where this then fails for someone else again, so we get another
+> commit
+> in the (short) future.
+>=20
+> In the end a revert might still be the short term "solution" I guess.
+>=20
+>=20
+> And for a bit more like 2 years we have [a] doing some of the same,
+> and
+> only just stopped because of the missing spi atomic transfer (which I
+> implemented last month).
+>=20
+> Especially because of the "kill off the board power and the kernel
+> does
+> some extra steps after the prepare handler" in that patch message.
+>=20
+>=20
+> Also there is [b] to content with - some sleep issue in the i2c
+> transfer
+> that would actually send the power-off command to the pmic.
+>=20
+>=20
+> Heiko
+>=20
+>=20
+> [a]
+> https://lore.kernel.org/all/20240730180903.81688-1-sebastian.reichel@coll=
+abora.com/
+> [b]
+> https://lore.kernel.org/linux-i2c/20261127-rk3x-atomic-transfer-fix-v1-1-=
+076c94c07241@collabora.com/
+>=20
+>=20
+> > Firmware / boot environment:
+> >=20
+> > =E2=80=A2 Bootloader: U-Boot 2026.04 (Apr 11 2026) -> UEFI + GRUB
+> > =E2=80=A2 Relevant boot dmesg lines on 7.3.6:
+> > efi: EFI v2.11 by Das U-Boot
+> > efi: RTPROP=3D0xf3ea7040 SMBIOS 3.0=3D0xf4f32000 MOKvar=3D0xf3e60000
+> > INITRD=3D0xf3e3c040 RNG=3D0xf3e3b040 MEMRESERVE=3D0xf3e3a040
+> > psci: probing for conduit method from DT.
+> > psci: PSCIv1.1 detected in firmware.
+> > psci: Using standard PSCI v0.2 function IDs
+> > psci: MIGRATE_INFO_TYPE not supported.
+> > psci: SMC Calling Convention v1.5
+> > Remapping and enabling EFI services.
+> > rk808-rtc rk808-rtc.2.auto: registered as rtc0
+> >=20
+> > Serial console shutdown comparison:
+> >=20
+> > =E2=80=A2 On 7.3.5 (works, cuts power cleanly):
+> > Serial output stops immediately after systemd reaches
+> > poweroff.target =E2=80=94
+> > reboot: Power down is never printed, because rk808_power_off() cuts
+> > power during do_kernel_power_off_prepare().
+> > =E2=80=A2 On 7.3.6 with loglevel=3D7 (fails to cut power, board remains
+> > partially
+> > powered with audible coil noise):
+> > [=C2=A0 193.983334] systemd-shutdown[1]: Powering off.
+> > [=C2=A0 194.211215] xhci-hcd xhci-hcd.5.auto: remove, state 4
+> > ...
+> > [=C2=A0 194.226940] kvm: exiting hardware virtualization
+> > [=C2=A0 194.228469] reboot: Power down
+> > No error or warning is printed after reboot: Power down (nothing
+> > from
+> > rk808_power_off() or i2c-rk3x).
+> >=20
+> > Inspecting power_off_handler_list, power_off_prep_handler_list, and
+> > pm_power_off via /proc/kcore on 7.3.5 shows:
+> >=20
+> > pm_power_off =3D psci_sys_poweroff
+> > power_off_handler_list (SYS_OFF_MODE_POWER_OFF):
+> > prio=3D225=C2=A0 cb=3Defi_power_off=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=
+=C2=A0 (SYS_OFF_PRIO_FIRMWARE + 1)
+> > power_off_prep_handler_list (SYS_OFF_MODE_POWER_OFF_PREPARE):
+> > prio=3D192=C2=A0 cb=3Drk808_power_off=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0 (SY=
+S_OFF_PRIO_HIGH)
+> >=20
+> > So on this UEFI-booted Pinebook Pro:
+> >=20
+> > =E2=80=A2 efi_shutdown_init() (drivers/firmware/efi/reboot.c) registers
+> > efi_power_off in SYS_OFF_MODE_POWER_OFF at priority
+> > SYS_OFF_PRIO_FIRMWARE + 1 (225), because arm64's
+> > efi_poweroff_required()
+> > returns true whenever EFI_RUNTIME_SERVICES is enabled and U-Boot
+> > advertises EFI_RT_SUPPORTED_RESET_SYSTEM.
+> > =E2=80=A2 Commit 128115b520c6 ("mfd: rk8xx: Register poweroff handler i=
+n
+> > atomic
+> > phase") moved rk808_power_off from SYS_OFF_MODE_POWER_OFF_PREPARE
+> > into
+> > SYS_OFF_MODE_POWER_OFF at SYS_OFF_PRIO_HIGH (192).
+> > =E2=80=A2 Because 225 > 192, efi_power_off now runs before rk808_power_=
+off.
+> > U-Boot's efi_reset_system(EFI_RESET_SHUTDOWN) calls
+> > PSCI_0_2_FN_SYSTEM_OFF and spins forever (while (1);). On RK3399,
+> > TF-A's rockchip_soc_system_off() only toggles a gpio-poweroff pin
+> > (which Pinebook Pro doesn't have; it powers off via RK808 I2C), so
+> > it
+> > never powers off and never returns to Linux =E2=80=94 rk808_power_off i=
+s
+> > never
+> > reached.
+> >=20
+> > Before 128115b520c6, this was masked because rk808_power_off ran in
+> > SYS_OFF_MODE_POWER_OFF_PREPARE ahead of all SYS_OFF_MODE_POWER_OFF
+> > handlers.
+> >=20
+> > Full dmesg from 7.3.6 is attached, and I'm happy to test any patch.
+> > Thanks,
+> > Sally
+> >=20
+> >=20
+> > On Fri, 2026-12-11 at 13:05 +0100, Heiko St=C3=BCbner wrote:
+> > > Hi,
+> > >=20
+> > > Am Freitag, 11. Dezember 2026, 07:21:28 Mitteleurop=C3=A4ische
+> > > Normalzeit
+> > > schrieb Sally A.haj:
+> > > > After upgrading from Linux 7.3.5 to 7.3.6 on a Pine64 Pinebook
+> > > > Pro
+> > > > (RK3399 + RK808 PMIC), `poweroff` no longer powers the hardware
+> > > > off
+> > > > completely.
+> > >=20
+> > > This is more of a gathering of infos, where I stepped through the
+> > > code to
+> > > see what happens where:
+> > >=20
+> > > - The pinebook pro was added back in 2020 [0] with the
+> > > =C2=A0 system-power-controller property already in place
+> > > - I assume power-off worked at that point
+> > >=20
+> > > - Back then the mfd/rk808.c was still using the pm_power_off
+> > > function
+> > > =C2=A0 pointer, it was "only" converted to the sys_off_handler in 202=
+3
+> > > [1]
+> > > - the pm_power_off callback converts to sys_off_handler in the
+> > > =C2=A0 SYS_OFF_MODE_POWER_OFF + SYS_OFF_PRIO_DEFAULT stages [2]
+> > >=20
+> > > So the only difference is the SYS_OFF_PRIO-level right now,
+> > > between
+> > > working in the beginning and not-working now it seems.
+> > >=20
+> > > Sadly I don't have a Pinebook Pro myself to see what's up, so
+> > > kernel
+> > > logs would definitly be appreciated.
+> > >=20
+> > > Ideally also the ones from shutdown itself, but I don't know if
+> > > you
+> > > have a serial console on your device.
+> > >=20
+> > >=20
+> > > Heiko
+> > >=20
+> > >=20
+> > > [0]
+> > > https://git.kernel.org/pub/scm/linux/kernel/git/torvalds/linux.git/co=
+mmit/?id=3D5a65505a6988443b211d3bf3f5bb5b79907c33b9
+> > > [1]
+> > > https://git.kernel.org/pub/scm/linux/kernel/git/torvalds/linux.git/co=
+mmit/?id=3D4fec8a5a85c495851007084e632b7f3f87cb7bdb
+> > > [2]
+> > > https://git.kernel.org/pub/scm/linux/kernel/git/torvalds/linux.git/tr=
+ee/kernel/reboot.c?id=3D4fec8a5a85c495851007084e632b7f3f87cb7bdb#n650
+> > >=20
+> > > > Symptoms:
+> > > > - Userspace shutdown (systemd) completes cleanly in ~4 seconds
+> > > > and
+> > > > the
+> > > > =C2=A0 display turns off.
+> > > > - However, the board remains partially powered: faint
+> > > > electrical/coil
+> > > > =C2=A0 noise is audible from the underside of the laptop, and
+> > > > leaving
+> > > > the
+> > > > =C2=A0 laptop powered off for 2-3 days drains the battery to 0%
+> > > > (observed
+> > > > =C2=A0 twice: 33% -> 0% over 72h, and 22% -> 0% over 64h).
+> > > > - Booting back into 7.3.5 and running `poweroff` powers the
+> > > > laptop
+> > > > off
+> > > > =C2=A0 completely (completely silent).
+> > > >=20
+> > > > Hardware & environment:
+> > > > - Device: Pine64 Pinebook Pro (rk3399-pinebook-pro.dtb)
+> > > > - PMIC: Rockchip RK808 on i2c0 (i2c@ff3c0000/pmic@1b, system-
+> > > > power-
+> > > > controller)
+> > > > - Storage: NVMe SSD (BIWIN CE430T5D100-512G on RK3399 PCIe)
+> > > > - Boot: UEFI + GRUB (Debian forky/sid arm64)
+> > > > - Last known good: 7.3.5 (Debian linux-image-7.3.5+deb14-arm64
+> > > > 7.3.5-1)
+> > > > - First known bad: 7.3.6 (Debian linux-image-7.3.6+deb14-arm64
+> > > > 7.3.6-1)
+> > > >=20
+> > > > Suspected commit:
+> > > > Between 7.3.5 and 7.3.6, the only rk8xx / rk3399 poweroff
+> > > > change
+> > > > is:
+> > > > =C2=A0 128115b520c6 ("mfd: rk8xx: Register poweroff handler in
+> > > > atomic
+> > > > phase")
+> > > > =C2=A0 (backported to 7.3.6 as 725b4ba6e592)
+> > > >=20
+> > > > In 7.3.5, rk808_power_off() was registered in
+> > > > SYS_OFF_MODE_POWER_OFF_PREPARE (before syscore_shutdown() and
+> > > > local_irq_disable()), and cut power cleanly on this
+> > > > RK3399/RK808
+> > > > board.
+> > > > In 7.3.6, registering it in SYS_OFF_MODE_POWER_OFF (atomic
+> > > > phase,
+> > > > using
+> > > > i2c-rk3x polling after syscore_shutdown() /
+> > > > local_irq_disable())
+> > > > fails
+> > > > to power off the RK808 rails on Pinebook Pro.
+> > > >=20
+> > > > #regzbot introduced: 128115b520c6b61afbffd01809cfc3e8cbb78516
+> > > >=20
+> > > > Happy to test patches or collect additional debug output (e.g.
+> > > > console
+> > > > logs with `quiet` removed) if helpful.
+> > > >=20
+> > > > Thanks,
+> > > > Sally
+> > > >=20
+> > >=20
+> > >=20
+> > >=20
+> >=20
+>=20
+>=20
+>=20
