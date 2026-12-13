@@ -1,93 +1,69 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=134.147.53.149
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797194272;
-	b=3uL3VlzvlmhqieBPz2Il7Om98ybglHojaXsw0sXb4wR65MSUfezo25QjVek1lPQjJAwU
-	 TxWQvkZUq6j+ghG3IUxMNnH24eOp1hYYnrlKi9k3z0mOl3JpYJCRtTC/d7P8LMBBmQAQ0
-	 DFrOe5MVM4FgbYhq8T+DyFbWQ4xMl9fSz4dvfRDeZXk2QOZnCnK2hl9ljNxOa1LZCraEc
-	 uYd6vdWxagPxHZrd3Kg3oW8GUkUzrQDEEPPAWZgXsXc8obYpYNnlwebz70B+A3NaLrST6
-	 MD4suh4uczQLTEstX5nqwp4YDS90kt1ahHyIs8ATIUyP4EXU5dUUQVw6AAakSojl/SQ==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797194272;
-	h=DMARC-Filter:Received:DKIM-Signature:Received:X-Envelope-Sender:
-	 X-RUB-Notes:Received:X-Virus-Status:X-Virus-Scanned:Received:Received:
-	 From:To:CC:Subject:Thread-Topic:Thread-Index:Date:Message-ID:
-	 Accept-Language:Content-Language:X-MS-Has-Attach:X-MS-TNEF-Correlator:
-	 x-originating-ip:Content-Type:Content-ID:Content-Transfer-Encoding:
-	 MIME-Version;
-	bh=taodEtf1lEVc6J0vfHdzDP1ssQCeFpayTpzJzdGd9pw=;
-	b=zKA838gO/Jh+nYuINBbWecYhVCqSFb1MQVkzOsPakWn5OTTylbXYi/S8a88JlCbGno2X
-	 GnkrmnLLUKSFh6EG90YNQFtB4ZqDJjq7mLsQCjW1EEALbngMHHUnwghwQFYhDeU5zQps1
-	 QJ+hSR12IWQcy8kZiBeL7zA1UCsyMTAvgqIEenX+gVTQhPRPRhxKUzKtZygED6mJHv4Q5
-	 +Fg3JHEo7BlR+z44bLRRJ5sZ+n9y5tWsiPvGtonG2DZ/1xG+DoNLwtHtwLpRPbYp+CnzP
-	 b7/xX0mZDBFmZy7SNvpdEkD31BUSfXvdSJvfbGKjzP/SyMNHX1p2BXuEBDlM4RyNx0Q==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=ruhr-uni-bochum.de;
-	spf=pass smtp.mailfrom=ruhr-uni-bochum.de;
-	dkim=pass header.d=ruhr-uni-bochum.de header.i=@ruhr-uni-bochum.de header.a=rsa-sha256 header.s=mail-2024 header.b=P85hQyc2;
-	arc=none smtp.remote-ip=134.147.53.149
-Received: from out1.mail.ruhr-uni-bochum.de (out1.mail.ruhr-uni-bochum.de [134.147.53.149])
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=165.173.182.15
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1797196697;
+	b=wHxmLV0Uokx2XfRogxN1Cxda4wA1YJQAxzoS2HYThl1SjEd3PYGFcBOe/DU7P//e8/ls
+	 6pE1ggjbd+ewYbOKSeo6MrRxfGpWv9JR8MzkZ9OFGBkLJHUj1ZhrWXl0/1cn9ASDDx3HR
+	 XMJljMw4ANU7pRE89wnDAEIljqMITPN1QufcRP/o9dyw9VmISkMJHASshtLkKY0wRbo9A
+	 232OtNr7aZvbYX5aCEesr6d+Vy/doOIQzO+rfh5iKVZJJjm5KMQUfHqPMjQ4W+RVOAy0E
+	 YSNoO9c0aG+TeedcDwwVGfsF/WeJlVUma6m/k1SCMh6MMnq+kBOAtzVpgz7+eAAJRzg==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797196697;
+	h=DMARC-Filter:DKIM-Signature:Received:From:To:Cc:Subject:Date:
+	 Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
+	 Content-Transfer-Encoding:X-ZohoMailClient;
+	bh=Jd8FDZgRb/wBpANfV10uhGgRd6nOU5d+vqdub1vEaFc=;
+	b=ZUCQhPUGS2pVQXeTFZEN84Sx0MOarCwHUka6nWVlr0lpch+kAjKvpXOt7rO0G8tVWTWM
+	 lBGUUVoaDmUuD6dAXORIflwgUhLsQd14L6FO0MZd/HcBXvUWUbzibmt3C/37R0Bm2Gb7z
+	 jRvu36ZppuWZ0Ls3rNv9VS0Y8xlHGIm99AC8iBIAsAMdWXaY6j9BcIDyAFHQkcn5qQiOS
+	 iWVT61I6E4HDlgoLl8IQ473ufedZoDLKP4l5yR6BBe9xcQzYlV+bdFJcgHtaxm3B+Fls6
+	 KY4Pbpl79Q/56YW/eMrNeFkVJKhjzSZVygRJKKmFZrA44nZU5xN++t6LzG0VvWXQtPA==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=none header.from=yiyuzhou.io;
+	spf=pass smtp.mailfrom=yiyuzhou.io;
+	dkim=pass header.d=yiyuzhou.io header.i=@yiyuzhou.io header.a=rsa-sha256 header.s=zmail header.b=jC6CadMk;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=165.173.182.15
+Received: from sender5-op-o15.zoho.com (sender5-op-o15.zoho.com [165.173.182.15])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 514B4606A327;
-	Sun, 13 Dec 2026 20:37:50 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 514B4606A327
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=ruhr-uni-bochum.de
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=ruhr-uni-bochum.de
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D9234606A31D;
+	Sun, 13 Dec 2026 21:18:16 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D9234606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=yiyuzhou.io
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=yiyuzhou.io
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=ruhr-uni-bochum.de header.i=@ruhr-uni-bochum.de header.a=rsa-sha256 header.s=mail-2024 header.b=P85hQyc2
-Received: from mx1.mail.ruhr-uni-bochum.de (localhost [127.0.0.1])
-	by out1.mail.ruhr-uni-bochum.de (Postfix mo-ext) with ESMTP id 4jnZr73Cqbz8SMC;
-	Sun, 13 Dec 2026 21:37:43 +0100 (CET)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=ruhr-uni-bochum.de;
-	s=mail-2024; t=1797194263;
-	bh=taodEtf1lEVc6J0vfHdzDP1ssQCeFpayTpzJzdGd9pw=;
-	h=From:To:CC:Subject:Date:From;
-	b=P85hQyc26uhe9YwR1EN59Dr5b0ZHSxvNOSZl5FhkgKxojw8tU+btFFSfplcUFlWtM
-	 zaWCO+EqoZsg3Y+1aeowQbug88OOYEWU7DoDZXFlsv+TLuF8vF03Xa2TasFD8kLzGX
-	 mPOnLvCFW3CiMyjKLgj6CDg1ONFMYJ8UXSpFhGCil8T0pHtnEIiXGpmSK5QKimbMkj
-	 tqLpgfh1n9EijV2UcC3f5J7jFtPtqW9Vn6K9s8HDNON/aPhGlYrCpoabpSlSpGB3rc
-	 /cKTFPb0gwi3IplVZAVAcaayJfjltYQzlGhYEfkBWEYuJZUgmBLgoke4H3GZR1jLNg
-	 ECnGshKMs0prg==
-Received: from out1.mail.ruhr-uni-bochum.de (localhost [127.0.0.1])
-	by mx1.mail.ruhr-uni-bochum.de (Postfix idis) with ESMTP id 4jnZr71lZjz8SP3;
-	Sun, 13 Dec 2026 21:37:43 +0100 (CET)
-X-Envelope-Sender: <Robert.Externbrink@ruhr-uni-bochum.de>
-X-RUB-Notes: Internal origin=IPv6:2a05:3e00:c:100f:134:147:179:218
-Received: from mail.exchange.ruhr-uni-bochum.de (ex24srv-2.ruhr-uni-bochum.de [IPv6:2a05:3e00:c:100f:134:147:179:218])
-	by out1.mail.ruhr-uni-bochum.de (Postfix mi-int) with ESMTPS id 4jnZr52M2gz8SKN;
-	Sun, 13 Dec 2026 21:37:40 +0100 (CET)
-X-Virus-Status: Clean
-X-Virus-Scanned: clamav-milter 1.5.2 at mx1.mail.ruhr-uni-bochum.de
-Received: from ex24srv-2.ruhr-uni-bochum.de (134.147.179.218) by
- ex24srv-2.ruhr-uni-bochum.de (134.147.179.218) with Microsoft SMTP Server
- (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
- 15.2.2562.58; Sun, 13 Dec 2026 21:37:40 +0100
-Received: from ex24srv-2.ruhr-uni-bochum.de ([fe80::9cff:78ed:d8d8:1426]) by
- ex24srv-2.ruhr-uni-bochum.de ([fe80::9cff:78ed:d8d8:1426%14]) with mapi id
- 15.02.2562.058; Sun, 13 Dec 2026 21:37:40 +0100
-From: "Externbrink, Robert" <Robert.Externbrink@ruhr-uni-bochum.de>
-To: "dennis.dalessandro@cornelisnetworks.com"
-	<dennis.dalessandro@cornelisnetworks.com>, "m.szyprowski@samsung.com"
-	<m.szyprowski@samsung.com>, "robin.murphy@arm.com" <robin.murphy@arm.com>
-CC: "jgg@ziepe.ca" <jgg@ziepe.ca>, "leon@kernel.org" <leon@kernel.org>,
-	"david@kernel.org" <david@kernel.org>, "linux-rdma@vger.kernel.org"
-	<linux-rdma@vger.kernel.org>, "iommu@lists.linux.dev"
-	<iommu@lists.linux.dev>, "linux-mm@kvack.org" <linux-mm@kvack.org>,
-	"regressions@lists.linux.dev" <regressions@lists.linux.dev>
-Subject: [REGRESSION] RDMA/hfi1: eager receive mmap fails on Omni-Path 100
-Thread-Topic: [REGRESSION] RDMA/hfi1: eager receive mmap fails on Omni-Path
- 100
-Thread-Index: AQHdi0HMdAA4/L2VO0KWtb3SJ4FqtA==
-Date: Sun, 13 Dec 2026 20:37:40 +0000
-Message-ID: <da03982e-a091-4097-b431-f980e271d0e7@rub.de>
-Accept-Language: de-DE, en-US
-Content-Language: en-US
-X-MS-Has-Attach:
-X-MS-TNEF-Correlator:
-Content-Type: text/plain; charset="utf-8"
-Content-ID: <13CEAA1682733645ADA78E9607DFF3E8@ruhr-uni-bochum.de>
-Content-Transfer-Encoding: base64
+	dkim=pass (1024-bit key, unprotected) header.d=yiyuzhou.io header.i=@yiyuzhou.io header.a=rsa-sha256 header.s=zmail header.b=jC6CadMk
+ARC-Seal: i=1; a=rsa-sha256; t=1797196683; cv=none; 
+	d=zohomail.com; s=zohoarc; 
+	b=KAH1wsc8rPtdfrvizULR1P7/XeFD5AOMUsPHXy7od+qmM7N8zqYQKM+upE1mTauTLhagbb6tSdFfA48abK+djTrUOX+cFomKfASmOmvxs6gzsnohP87HnOTpKlIDBbduRQWylXWsNXKnVCNB70Iboi6I5V5YJPA1RA0FEWaPMOs=
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=zohomail.com; s=zohoarc; 
+	t=1797196683; h=Content-Transfer-Encoding:Cc:Cc:Date:Date:From:From:In-Reply-To:MIME-Version:Message-ID:Subject:Subject:To:To:Message-Id:Reply-To; 
+	bh=Jd8FDZgRb/wBpANfV10uhGgRd6nOU5d+vqdub1vEaFc=; 
+	b=kgzr6Xgjdw5Ldr3zv325Q1SBjzXQ7PXvqT2hdBzOpRmFezCgryf5CvmtqDcEYoUwEy2tGaQf/K2BdHJ3Knw0J7bE4E4UW1ZaIylGjogcId8oSzpfeszd/0Bj8vODW5oPWy3yfxqDDFcUv0BhLGEQWeuMnKodYFxkmt/7/TlVAyI=
+ARC-Authentication-Results: i=1; mx.zohomail.com;
+	dkim=pass  header.i=yiyuzhou.io;
+	spf=pass  smtp.mailfrom=yiyu@yiyuzhou.io;
+	dmarc=pass header.from=<yiyu@yiyuzhou.io>
+DKIM-Signature: a=rsa-sha256; b=jC6CadMkaJEFgSgo6Kx+kSW8/LsBt4dpWnR5nY4wEhDU26nTFU3Wif7pFNqI3vw95ZOJfasC3VpS5AmC45SMEj80SrmpizTPsMTcinjgNWrB9vBDMBgFfdwyAcKfZV0LtqvHj3jP7Z42GyXQND8xe3GOCZZg3vVyJ8IspMNYWSc=; c=relaxed/relaxed; s=zmail; d=yiyuzhou.io; v=1; bh=Jd8FDZgRb/wBpANfV10uhGgRd6nOU5d+vqdub1vEaFc=; h=Content-Description:Content-ID:Content-Type:Content-Transfer-Encoding:Cc:Date:From:In-Reply-To:List-Subscribe:List-Post:List-Owner:List-Id:List-Archive:List-Help:List-Unsubscribe:MIME-Version:Message-ID:Resent-Sender:Resent-Cc:Resent-Date:Resent-To:Reply-To:Resent-Message-ID:Resent-From:Sender:Subject:To:Date:From:Message-Id:Reply-To:Subject:To:Cc;
+Received: by smtp.zohomail.com with SMTPS id 1797196681563514.3786248962263;
+	Sun, 13 Dec 2026 13:18:01 -0800 (PST)
+From: Yiyu Zhou <yiyu@yiyuzhou.io>
+To: Saad Ahmed <saadahmedcronos@gmail.com>
+Cc: Michal Pecio <michal.pecio@gmail.com>,
+	Mathias Nyman <mathias.nyman@linux.intel.com>,
+	Greg KH <gregkh@linuxfoundation.org>,
+	Sasha Levin <sashal@kernel.org>,
+	Dennis Wissel <dennis@dsine.de>,
+	stable@vger.kernel.org,
+	patches@lists.linux.dev,
+	linux-usb@vger.kernel.org,
+	regressions@lists.linux.dev
+Subject: Re: [REGRESSION] v7.3.8: xhci: Xbox-mode switch of GameSir/Zikway, 2.4G dongle fails with -19, falls back to HID mode
+Date: Sun, 13 Dec 2026 13:18:00 -0800
+Message-ID: <20261213211800.2689178-1-yiyu@yiyuzhou.io>
+X-Mailer: git-send-email 2.56.1
+In-Reply-To: <0220a556-d06e-4022-b16b-b0886a1a0973@gmail.com>
+References: <20261204100636.290515864@linuxfoundation.org> <394c5518-a492-4bcb-8ddd-3918505873c3@gmail.com> <20261213045223.2750860-1-yiyu@yiyuzhou.io> <0220a556-d06e-4022-b16b-b0886a1a0973@gmail.com>
 X-Mailing-List: regressions@lists.linux.dev
 List-Id: <regressions.lists.linux.dev>
 List-Post: <mailto:regressions@lists.linux.dev>
@@ -97,36 +73,69 @@ List-Unsubscribe: <mailto:regressions+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:regressions+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
+Content-Transfer-Encoding: 8bit
+X-ZohoMailClient: External
 
-SGkgRGVubmlzLCBNYXJlaywgUm9iaW4gYW5kIGFsbCwNCg0KT24gdHdvIHg4Ni02NCBob3N0cyB3
-aXRoIENvcm5lbGlzIE5ldHdvcmtzIE9tbmktUGF0aCAxMDAgYWRhcHRlcnMNCihzaW5nbGUgcG9y
-dCwgUENJZSB4MTYpLCB3ZSBzZWUgbW1hcCgpIGZhaWwgd2l0aCBFSU5WQUwgZm9yIHRoZSBIRkkx
-IA0KZWFnZXIgcmVjZWl2ZSBidWZmZXIuIFRoaXMgcHJldmVudHMgYm90aCBPUFggYW5kIFBTTTIg
-ZnJvbSBpbml0aWFsaXppbmcuDQoNClRoZSBhZmZlY3RlZCBrZXJuZWwgaXMgRmVkb3JhIDcuMy44
-LTMwMC5mYzQ1Lng4Nl82NCB3aXRoIGlvbW11PXB0Lg0KVGhlIHNhbWUgb3BlcmF0aW9uIHdvcmtl
-ZCBvbiBvbmUgb2YgdGhlc2UgaG9zdHMgd2l0aCBhbiBFTDktYmFzZWQNCjUuMTQga2VybmVsLiBS
-ZWJ1aWxkaW5nIHRoZSB1bm1vZGlmaWVkIDcuMy44IEhGSTEgZHJpdmVyIGRpZCBub3QNCmNoYW5n
-ZSB0aGUgcmVzdWx0Lg0KDQpXZSBjYW4gcmVwcm9kdWNlIHRoaXMgYXMgYW4gdW5wcml2aWxlZ2Vk
-IHVzZXIgd2l0aG91dCBNUEkgb3INCmxpYmZhYnJpYy4gQWZ0ZXIgYXNzaWduaW5nIGEgY29udGV4
-dCBhbmQgcXVlcnlpbmcgSEZJMV9JT0NUTF9DVFhUX0lORk8NCmFuZCBIRkkxX0lPQ1RMX1VTRVJf
-SU5GTywgd2UgbWFwIHRoZSByZWNlaXZlIGJ1ZmZlcnMgd2l0aCBQUk9UX1JFQUQNCmFuZCBNQVBf
-U0hBUkVELiBUaGUgMjU2IEtpQiBoZWFkZXIgcXVldWUgbWFwcyBzdWNjZXNzZnVsbHkuIFRoZSA4
-IE1pQg0KZWFnZXIgbWFwcGluZyBhdCByY3ZlZ3JfYnVmYmFzZSAoMzIgeCAyNTYgS2lCKSBmYWls
-cyB3aXRoIEVJTlZBTCwNCndpdGggYW5kIHdpdGhvdXQgTUFQX0xPQ0tFRC4NCg0KSEZJMSB0ZW1w
-b3JhcmlseSBuYXJyb3dzIHRoZSBzYW1lIFZNQSBmb3IgZWFjaCBETUEgYWxsb2NhdGlvbi4gV2l0
-aA0KdGhlIFBGTiB0cmFja2luZyBpbnRyb2R1Y2VkIGJ5IGY4ZTk3NjEzZmVkMiwgdGhlIHNlY29u
-ZCBmdWxsLVZNQQ0KcmVtYXAgZW5jb3VudGVycyB0aGUgZmlyc3QgbWFwcGluZydzIHRyYWNraW5n
-IGNvbnRleHQuIEEgUUVNVSBQQ0kNCnRlc3QgcmVwcm9kdWNlcyB0aGUgZmFpbHVyZSBvbiB0aGUg
-c2Vjb25kIGFsbG9jYXRpb24gd2l0aCBkaXJlY3QgRE1BDQphbmQgSU9NTVUgcGFzc3Rocm91Z2gu
-IFRyYW5zbGF0ZWQgSU9NTVUgRE1BIHdvcmtlZCBpbiB0aGF0IHRlc3QuDQpXZSBpZGVudGlmaWVk
-IHRoZSBjb21taXQgYnkgc291cmNlIGNvbXBhcmlzb24gYW5kIHJlcHJvZHVjdGlvbi4NCldlIGhh
-dmUgbm90IGRvbmUgYSBoYXJkd2FyZSBiaXNlY3Rpb24uDQoNCldlIGhhdmUgYSB0d28tcGF0Y2gg
-UkZDIHRoYXQga2VlcHMgdGhlIFZNQSBpbnRhY3QgYW5kIG1hcHMgZWFjaA0KY29tcGxldGUgY29o
-ZXJlbnQgYWxsb2NhdGlvbiBhdCBpdHMgb3duIGFkZHJlc3MuIFdvdWxkIHlvdSBwcmVmZXIgYQ0K
-Y29tbW9uIERNQSBoZWxwZXIgZm9yIHRoaXMgb3Igc2VwYXJhdGUgRE1BIGJhY2tlbmQgb3BlcmF0
-aW9ucz8gV2hpY2gNCnRyZWUgd291bGQgYmUgdGhlIGJlc3QgZml0IGZvciB0aGUgc2VyaWVzPw0K
-DQpUaGUgcHJvcG9zZWQgcGFpciB3YXMgdGVzdGVkIHdpdGggYSB2aXJ0dWFsIFBDSSBkZXZpY2Uu
-IE9uIHRoZSByZWFsDQpPbW5pLVBhdGggMTAwIGFkYXB0ZXJzIHdlIHRlc3RlZCBzZXBhcmF0ZSBk
-cml2ZXItb25seSBjaGFuZ2VzLg0KT3BlbkFJIENvZGV4IGFzc2lzdGVkIHdpdGggdGhlIGFuYWx5
-c2lzLCBjb2RlLCB0ZXN0cyBhbmQgZHJhZnRpbmcuDQoNClRoYW5rcywNClJvYmVydCBFeHRlcm5i
-cmluaw0K
+On Sun, 13 Dec 2026 15:44:18 +0500, Saad Ahmed wrote:
+> I am attaching the logs which are unedited except for my hostname
+> and MAC address which I masked. There's dmesg, trace and lsusb
+> for each kernel I tested on.
+
+Hi Saad,
+
+Thanks, the traces answer the question from my last mail.  The dongle
+really does drop off the bus, on every kernel you tested.  From
+trace-7.3.8-arch1-1.txt, summarized:
+
+  66.150179  GET_DESCRIPTOR(DEVICE_QUALIFIER, 10) queued
+  66.151886  Stall Error
+  66.151986  same request queued again by usb_get_descriptor()
+  66.153747  port 3-2: 0x000202a0 Speed=0 Link=RxDetect PP CSC
+  66.155875  USB Transaction Error on the retry
+
+The port reports CCS=0 1.9 ms after the STALL, so the -19 from
+6895dbdc19d9 is for a device that is really gone.  The traces from
+7.3.7, the revert build and 6.18.67 show the same drop, 1.8 to 1.9 ms
+after the same STALL.
+
+What differs between the runs is what the host does next.  The time
+below is from the drop to the next "new full-speed USB device":
+
+                  config read   next
+                  before drop   enumeration   comes back as
+  7.3.7           no            10.6 s        045e:028e, xpad
+  7.3.8 + revert  no            10.8 s        045e:028e, xpad
+  7.3.8           no            0.58 s        3537:1041, HID
+  6.18.67         no            0.59 s        3537:1041, HID
+  7.3.8 + :i      yes           0.47 s        045e:028e, xpad
+
+On 7.3.7 and the revert build, the qualifier retry and then the
+configuration read each waited for the 5 s timeout before the port was
+reset, and the dongle stayed in XInput mode.  That wait is the hang
+6895dbdc19d9 removed.  6.18.67 fails the same way as 7.3.8, so 7.3.7
+working looks like a side effect of that hang.
+
+In my last mail I guessed that the qualifier request might be what
+sets this off.  It isn't: with :i there is no STALL, and the dongle
+still drops, 1.6 ms after the configuration read completes, during the
+string descriptor read that follows.  Skipping the qualifier read only
+moves the configuration read ahead of the drop.  Before the drop the
+dongle reports a 153-byte configuration; after it re-attaches, it
+reports 105 bytes in XInput mode (matching your lsusb -v) and 98 bytes
+in HID mode.
+
+Reverting would bring back the hang 6895dbdc19d9 fixed, so I'd rather
+add 045e:028e to usb_quirk_list with USB_QUIRK_DEVICE_QUALIFIER, the
+quirk you tested.  045e:028e is the Xbox 360 controller ID that many
+third-party pads reuse, but the quirk only makes check_highspeed()
+return early, so those pads would only lose the "not running at top
+speed" message.  The margin is thin, though: with :i the configuration
+read finished 1.6 ms before the drop, so it may not hold on every
+host.
+
+Michal, Mathias, would you take that quirk, or would you rather handle
+a device that drops off mid-enumeration some other way?  If the quirk
+is fine, I'll send a patch.
+
+Thanks,
+Yiyu
