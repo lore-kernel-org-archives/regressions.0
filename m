@@ -1,69 +1,159 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=165.173.182.15
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=52.103.43.17
 ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1797137562;
-	b=DcZEIh9yPNj6zR4LUFId4pZDGmss3HjsGCoX4+1zUaUvOsG7U0J7PGm0xg6zGdFfJKJQ
-	 LvQc+YcmA0GgZtwkCDiahCFCuKGfB5aCR7lFJZoL6GjcgeRdrMyTCgcV/aP+jmzLskYLG
-	 pFwfAZ+kd93ODnJdMkqErS24gYb1knoqj+Rl+OTDY/VOA2cOStc6KFoNQnG8doAjCS2Ne
-	 uWDIYv3VcWDOAmETDHedAFeOJ0MbiIIeZxsYOm8sw+E+/HumIoj01CzXr3/osVVoYZ6Ft
-	 EgfcbsulFAnHdwJ1Zof7PS6MRFktVLeFurKU/TKLQaaYfrkBMt2gwITDkg9QXQV8Vbw==
+	t=1797140978;
+	b=AnqgTl4QjAf5hfmWw0cH5PmVSrGubH/KtvuMVzRBJ42qKqNLW6JW+4EqzVJCLOXOOs14
+	 X331oC4MXWZqSouqDfG/sCzqeVMg0rcPcM9kyDjoj7ly+VkDJxqf4zdjHiyp7hUTS2lOA
+	 SGgdn65rkcI6l5OwQti0xRCRmr4VLIUl2bQKks61Quyyd/d0KItAbKxMbOgq7Yl4Efoin
+	 hHy9IlwijVuVlvpFe5Gd2fdPvSCna+l1/DjZ/zgowX/AOwahMlRsxPHbWivtP2rflvF3i
+	 FMrsHaf4evM+r0QaI4TkjNJCKySRx5NyZ6S2fdRYc8Cg8P9GDJSJM75FhjNYHZfYMjQ==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797137562;
-	h=DMARC-Filter:DKIM-Signature:Received:From:To:Cc:Subject:Date:
-	 Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
-	 Content-Transfer-Encoding:X-ZohoMailClient;
-	bh=6YkHdpxR7wdpSWAWtwjnOWV0YuFuxvrLrucpmjy6RHA=;
-	b=sBE9mC9+jWwKauqj48zULIkGLjVEGKerNuWg7CwRV3D8MnIe1AsuOLEM7f/qy5watgu5
-	 FFMeQkQEW5PmvjDJH38EpWzF9lMw/uP5N3LN51GZHMYqw/YwYk0asT1FZCSCIrOuNUCWv
-	 SXrYRd4TnFh4zRKXi04JVxMdIwAJPryBiI0byYihjAQnvTaLibDZUolVvA6k8y4i0AACT
-	 gFiW0N1QZ3qSeuDGIYEmZfwNqWi1q3Jrso6fSQGq1vWrhhqCOnzbqcBes9rxxFQYClVe4
-	 i8B2lktCtF/1J8gEqAIajQ6hztscIlp9YlrhnUnAR+FuR5f7b2KXw1p8hdhlBGGRjvA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797140978;
+	h=DMARC-Filter:DKIM-Signature:Received:Received:From:To:CC:Subject:
+	 Thread-Topic:Thread-Index:Date:Message-ID:Accept-Language:
+	 Content-Language:X-MS-Has-Attach:X-MS-TNEF-Correlator:msip_labels:
+	 x-ms-exchange-messagesentrepresentingtype:x-ms-publictraffictype:
+	 x-ms-traffictypediagnostic:x-ms-office365-filtering-correlation-id:
+	 x-microsoft-antispam:x-microsoft-antispam-message-info:
+	 x-ms-exchange-antispam-messagedata-chunkcount:
+	 x-ms-exchange-antispam-messagedata-0:Content-Type:
+	 Content-Transfer-Encoding:MIME-Version:X-OriginatorOrg:
+	 X-MS-Exchange-CrossTenant-AuthAs:X-MS-Exchange-CrossTenant-AuthSource:
+	 X-MS-Exchange-CrossTenant-RMS-PersistedConsumerOrg:
+	 X-MS-Exchange-CrossTenant-Network-Message-Id:
+	 X-MS-Exchange-CrossTenant-originalarrivaltime:
+	 X-MS-Exchange-CrossTenant-fromentityheader:
+	 X-MS-Exchange-CrossTenant-id:
+	 X-MS-Exchange-CrossTenant-rms-persistedconsumerorg:
+	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
+	bh=yxjywsCFwlVUQUhOVRAE6thHs4EzLIDOX+Pv/qD11Go=;
+	b=GDiQf6LL0T0idiXyjVqp3Uc5CKbk1fugL2hVTP4EWyP+ii9l/iBrG+ihhFo1UGxRnbfk
+	 C96ww8Z3pbY4cvfkt8sab9btxli0SJbUzh6/GHi2MqGPrkGH93bTkujg6pNRoyzAGqX3P
+	 GX2M3X+cRx7+LI4qHhwP3dXaLWYYjnOTDiktzW1iVXPKzVb9k6oQfRtOeMLbIBSOCxg+b
+	 HJd1hepEhMg9VQgZg4H8bcIQkquKgB+h0DtTSDpe2PBJjH7GsxlUDPw3BQCpHRBAV15gq
+	 Zgu2f0b1ksd/bjnJIyCqcASWOZcMfq56JkgXZzJrkESsrj5MzlFcnudDyaaf72rWu4w==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=none header.from=yiyuzhou.io;
-	spf=pass smtp.mailfrom=yiyuzhou.io;
-	dkim=pass header.d=yiyuzhou.io header.i=@yiyuzhou.io header.a=rsa-sha256 header.s=zmail header.b=Hx9EobnE;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=165.173.182.15
-Received: from sender5-op-o15.zoho.com (sender5-op-o15.zoho.com [165.173.182.15])
+	dmarc=pass header.from=live.com;
+	spf=pass smtp.mailfrom=live.com;
+	dkim=pass header.d=live.com header.i=@live.com header.a=rsa-sha256 header.s=selector1 header.b=hM4pBN2K;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=52.103.43.17
+Received: from TY3P286CU002.outbound.protection.outlook.com (mail-japaneastazolkn19010017.outbound.protection.outlook.com [52.103.43.17])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 15BEB606A31D;
-	Sun, 13 Dec 2026 04:52:41 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 15BEB606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=yiyuzhou.io
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=yiyuzhou.io
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9A658606A32D
+	for <regressions@lists.linux.dev>; Sun, 13 Dec 2026 05:49:37 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 9A658606A32D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=live.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=live.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=yiyuzhou.io header.i=@yiyuzhou.io header.a=rsa-sha256 header.s=zmail header.b=Hx9EobnE
-ARC-Seal: i=1; a=rsa-sha256; t=1797137548; cv=none; 
-	d=zohomail.com; s=zohoarc; 
-	b=LdYqzymA6nrOiS5E+Nxqe6Lb9p+CRIgdt2jPCXLgjyZ3YXm6AfkkS7tjavw8t/wsXCvrVYF4/GrAI8iH8YY5U7eAfWS2EgVxyJTUus+gM5y/Tjh6tT5WetWWZovXFqVAGRfh8evJBDnnbf79eUsb4v9UniEu+VCYbwCcH/xP2bY=
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=zohomail.com; s=zohoarc; 
-	t=1797137548; h=Content-Transfer-Encoding:Cc:Cc:Date:Date:From:From:In-Reply-To:MIME-Version:Message-ID:Subject:Subject:To:To:Message-Id:Reply-To; 
-	bh=6YkHdpxR7wdpSWAWtwjnOWV0YuFuxvrLrucpmjy6RHA=; 
-	b=QlbfW2OaslyT1wmNnRB4WtpISriqoPsEVXTifNehD0q6fVpEhRatukRZX9Wue4N1akph+a733nTPDEBUZMPli87gg6vpt96bwx0QFoMZ+eF1YTwwxdBGHsG5SQuvzwEEMG5eD886w/trFiQ3qZ5bscbO9kgLr7y+ZvkpJqbyGtQ=
-ARC-Authentication-Results: i=1; mx.zohomail.com;
-	dkim=pass  header.i=yiyuzhou.io;
-	spf=pass  smtp.mailfrom=yiyu@yiyuzhou.io;
-	dmarc=pass header.from=<yiyu@yiyuzhou.io>
-DKIM-Signature: a=rsa-sha256; b=Hx9EobnEWlvieEs7b8C/8lHXa8jLyaGQjihRM9D+EO+l9ZPTmQhsVlduLbXLE4JDCGL63HoQBQS9US58BphDhwalPn4E+OkA0kB2p/fthc1XM4kqgPd5AshHh6xjmHAokhB2bIXkCB80G9TE4KD5YsGLU1uvkSh1ymlJoEMmOzA=; c=relaxed/relaxed; s=zmail; d=yiyuzhou.io; v=1; bh=6YkHdpxR7wdpSWAWtwjnOWV0YuFuxvrLrucpmjy6RHA=; h=Content-Description:Content-ID:Content-Type:Content-Transfer-Encoding:Cc:Date:From:In-Reply-To:List-Subscribe:List-Post:List-Owner:List-Id:List-Archive:List-Help:List-Unsubscribe:MIME-Version:Message-ID:Resent-Sender:Resent-Cc:Resent-Date:Resent-To:Reply-To:Resent-Message-ID:Resent-From:Sender:Subject:To:Date:From:Message-Id:Reply-To:Subject:To:Cc;
-Received: by smtp.zohomail.com with SMTPS id 1797137544789704.3078817551079;
-	Sat, 12 Dec 2026 20:52:24 -0800 (PST)
-From: Yiyu Zhou <yiyu@yiyuzhou.io>
-To: Saad Ahmed <saadahmedcronos@gmail.com>
-Cc: Michal Pecio <michal.pecio@gmail.com>,
-	Mathias Nyman <mathias.nyman@linux.intel.com>,
-	Greg KH <gregkh@linuxfoundation.org>,
-	Sasha Levin <sashal@kernel.org>,
-	Dennis Wissel <dennis@dsine.de>,
-	stable@vger.kernel.org,
-	patches@lists.linux.dev,
-	linux-usb@vger.kernel.org,
-	regressions@lists.linux.dev
-Subject: Re: [REGRESSION] v7.3.8: xhci: Xbox-mode switch of GameSir/Zikway, 2.4G dongle fails with -19, falls back to HID mode
-Date: Sat, 12 Dec 2026 20:52:23 -0800
-Message-ID: <20261213045223.2750860-1-yiyu@yiyuzhou.io>
-X-Mailer: git-send-email 2.56.1
-In-Reply-To: <394c5518-a492-4bcb-8ddd-3918505873c3@gmail.com>
-References: <20261204100636.290515864@linuxfoundation.org> <394c5518-a492-4bcb-8ddd-3918505873c3@gmail.com>
+	dkim=pass (2048-bit key, unprotected) header.d=live.com header.i=@live.com header.a=rsa-sha256 header.s=selector1 header.b=hM4pBN2K
+ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
+ b=N4cMoMjZk4wdDui54teOteo0WeDJg+8IJinwq4IRxfyzhRugzf8HSEsnG/IVBoi7Exq5wIGUJxzmDwJeG/eP8xqfkQv8I1d7Sp2ZI0GKksIa4RS0U/JnT5GTzkADtcWddJmPFNSJEcbNZWwqMle+W/i0XzpIUILz0aq0bskyFNtQWWrrZQ9jdQg9RQMzzDpe+ivf3sGp7vWRoVCIKGrWPHahefYegLn6hp9Ccbb8vFb5tgmH4oqRzE2wu8LWWtRL3ZcYAkOraFJdQtHsKR96eq3/9+idsvDMU42YWy4v50/xUpO6doIDlig17Fa5SF7mnwD0mF4xMpwFekhXL9wsdQ==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
+ s=arcselector10001;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
+ bh=yxjywsCFwlVUQUhOVRAE6thHs4EzLIDOX+Pv/qD11Go=;
+ b=LGWIHwIz3GrrdMQqfoeHruunpbX5wauKKeoAwsdUYBasapzDBSoVWGZ8JqEuOZ2jSNm0YNFrAymTjt9q0sMlYfFwuwMnxUsoZdneIp/yqZ3R4o/DMiVjPlCMUsSOnPQu9B0YQxVbezVfJSqglcAVRME7UotYOIE0EgH5a+yQw7LzhoDyV5URHXcBW725/AKA4BJ32AwEOxZJ5nDpaFQ+ApJQInouGqOxMnCCcBOCrTX+9rK/M6SDyMLkctuNmkrG9UwO4YHB8X3bC2kmFRLuBtXrqgdXPI80vZyo2DG6i5kb6c0f4yFMcsrH4aKBsC8Wz6F6qhsJVaTesi/XZkZa+g==
+ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=none; dmarc=none;
+ dkim=none; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=live.com; s=selector1;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
+ bh=yxjywsCFwlVUQUhOVRAE6thHs4EzLIDOX+Pv/qD11Go=;
+ b=hM4pBN2KmLiPIjovjP3LiyZOKyBURdWd7B5Xr3M0lfNY+pyeLXVvxzdilfTHXMxTuW2KGA7dpWpmUSLjB39DwCWBdhCR8/u1U/yNIRoLt2Hx/uMuGffcdw3FEEv+UXSOHFE/6cQ6MRIUwn98W/0ENbotyaflPt5OYZth873XWf5XQs0Ii0Dn2uPUpDnY/yD5ET9t7P1l4j3oeDK3qhvFMsmEe7Pa0p1X1Q4wYHv6ZOaj+XqPeVVAz5xcWL85J8G2x4jIbl+hnoZxMIg6QWW8jLa8nEfQwf7ANJmM2KSu4yt+CpM8TRaRPcOrKUMRbodns5GnJIVr+vPhkQ1Z68mJGA==
+Received: from OSRPR01MB12031.jpnprd01.prod.outlook.com (2603:1096:604:235::5)
+ by TY3PR01MB11472.jpnprd01.prod.outlook.com (2603:1096:400:40a::7) with
+ Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.709.9; Sun, 13 Dec
+ 2026 05:49:33 +0000
+Received: from OSRPR01MB12031.jpnprd01.prod.outlook.com
+ ([fe80::a7b2:6cf8:4d50:bca9]) by OSRPR01MB12031.jpnprd01.prod.outlook.com
+ ([fe80::a7b2:6cf8:4d50:bca9%2]) with mapi id 15.21.0709.009; Sun, 13 Dec 2026
+ 05:49:33 +0000
+From: liao ken <lparam@live.com>
+To: "linux-bluetooth@vger.kernel.org" <linux-bluetooth@vger.kernel.org>
+CC: "regressions@lists.linux.dev" <regressions@lists.linux.dev>,
+	"luiz.dentz@gmail.com" <luiz.dentz@gmail.com>
+Subject: [REGRESSION] Bluetooth: L2CAP: MTUsig (48-byte) check breaks Huawei
+ FreeBuds 3
+Thread-Topic: [REGRESSION] Bluetooth: L2CAP: MTUsig (48-byte) check breaks
+ Huawei FreeBuds 3
+Thread-Index: AQHdisTVtKl5GyBjEk+C0VxE2NlrXQ==
+Date: Sun, 13 Dec 2026 05:49:33 +0000
+Message-ID:
+ <TYCPR01MB1202199450BAB1E7DCC3E5578A0512@TYCPR01MB12021.jpnprd01.prod.outlook.com>
+Accept-Language: zh-CN, en-US
+Content-Language: zh-CN
+X-MS-Has-Attach:
+X-MS-TNEF-Correlator:
+msip_labels:
+x-ms-exchange-messagesentrepresentingtype: 1
+x-ms-publictraffictype: Email
+x-ms-traffictypediagnostic: OSRPR01MB12031:EE_|TY3PR01MB11472:EE_
+x-ms-office365-filtering-correlation-id: c14add33-b32c-41c0-6165-08df58dcdcff
+x-microsoft-antispam:
+ BCL:0;ARA:14566002|4040399003|4140399003|39105399006|31061999003|8060799015|19110799012|24021099003|8062599012|20031999006|12121999013|7071999006|15080799012|15030799006|40105399003|3430499035|102099032|440099028|3412199025;
+x-microsoft-antispam-message-info:
+ =?gb2312?B?bFFFOFluakxYc0ZnVkZqMGRTMVltc3lYUUpYeUFONUV6dUJ1UVZzNG9KUzIy?=
+ =?gb2312?B?MThLdzRGdGFHRURlT1RvMzBhM0FhcHdOeTBVODhBMmJZM3pEMjR0Q3Z6TDgy?=
+ =?gb2312?B?bWZiQjgyNnVGZVZUdkRLY0hVS1JLYWFVM0o5bXFmdzhxR1dLbTNhaHN3NGRq?=
+ =?gb2312?B?MktxWEYxaHNQRnJCbHpYaHA1S3U0MlgwUDdQZ0RsMnNZdEZSdmNab1hxd2hJ?=
+ =?gb2312?B?ZEI3eDQ1dXkzeEg4LzJmTkY4MXdQcFE3UVFaRmNQYjBmNk5YUGlETW1tME1m?=
+ =?gb2312?B?alBKK2JRZlFGeGwwejZocEpCanlYVnR4Q1VFcldSMWRUb0lCSmNLMXBjYXQ4?=
+ =?gb2312?B?eGphbkN6VTdlZ203U3pNeUpUbWVpT202SkFTL2hNeVQ4SzhRc1BYY2Fiaitn?=
+ =?gb2312?B?SUZWYy9ueUpsb3owVjMyeTMrMXB4ZnNBQVI4cnJhak9YaUcvNUs4ZHIraXQv?=
+ =?gb2312?B?S05pOHNHTGk2cTRrdTRja01iMjZTOWJ5L09LUlRxUnRtTWt2RFArSVpxUmRm?=
+ =?gb2312?B?aWM5Yk01Y1RnVDNzUE9mTStVOE1hZTZHaE1TQVVuN2V5cndPWHJ2Sld2SGFp?=
+ =?gb2312?B?RHBvY3M2b2UrZ0N6RWdPajJQMXBOelZJdlBpREY0MDVTWlp5TDJYckZwWW9B?=
+ =?gb2312?B?QUF4anNJUWRXbWd3a0t2aWVtWmpWbW00dzU5bXF3RDNVeVZWSmtIM1p5NUVi?=
+ =?gb2312?B?Nk9wMktKTS9EV0JIWXJYWjFXaGxobVoxcUFsMUNYczBOUFFFd2hVYlFHQVVr?=
+ =?gb2312?B?U1JzRjQ3SWljWStnS3JRU1NnUkNLaEhadVd0KzVjdFhrY1JJNG5oQjVITHBT?=
+ =?gb2312?B?aXFRWFVCMVlqWEYrY05rajV0TkNvejJlOFlETnRybXRLZ0xjMFRDNElMQzds?=
+ =?gb2312?B?Nm9zR212U0NoaTluazZZQUUwQkluYUZDbkZZRy81WmFwUTVBQjRGdHJUTG13?=
+ =?gb2312?B?aFRVZ3VPVjMzMnFZYjFzcGZIdUZ5UU1SWHhCVDVIUW9XM3lxZDFOT1hLSUV3?=
+ =?gb2312?B?Yi9xQ3RFYnVOSkhIVWpqU2IxdG4wQzl3SFlGQURNZzNCQUdNcHJkWFY4bC9E?=
+ =?gb2312?B?SnRNZ0xKNDZuM016ejhNelNHZU0za2RIUUFJdFhnRElYdjV3TW82Vzk0T0ts?=
+ =?gb2312?B?OUhQSWNwTDZNOVFkbUNsZFZhZmhkWS9COEV1S1NXcTB4VjNBTnhpZUpVbkx3?=
+ =?gb2312?B?MkMrQXl5Sm94OXNMaHF5dHJsL0FWa0dSMll1cHR6TWlmekxhOThYcDQxOEFa?=
+ =?gb2312?B?TjFjYXl3cU9sbzRCVFpKZkpJUzZJUkRpd2tlVXFaRVZ0eTIwazBTclh4bFI1?=
+ =?gb2312?B?TUZyZDlsYTltUkNHMFRhUnAzRkxNWEoyeVNWWUFsVlNRTExqVVUvZlQrNjRq?=
+ =?gb2312?B?ckIvK2tnUFpuZHh6WHNCRDRTYnUzZCt4Zk1oUSs0UTNLL05qWndvdzcvK1Q1?=
+ =?gb2312?Q?q1cDqBEl?=
+x-ms-exchange-antispam-messagedata-chunkcount: 1
+x-ms-exchange-antispam-messagedata-0:
+ =?gb2312?B?UkF0R1ptN3h1eTh0TE00MG1pR0tabnN0QlJ1aC8xRlpveXlXM0ZGcHBsVUE1?=
+ =?gb2312?B?eFJHNXpQRjgyc2Q0L0xyTkFZQjA2MWVHbmxpdnN4V2ZVSDM2d3NGby9KNU1M?=
+ =?gb2312?B?dy9OKzJKckF3NStDWnlxRnZzQWFvZFd6OVgzRUZxRTlWMlNucHFDMjh4N3FZ?=
+ =?gb2312?B?ZXNUVmtBZjJpemN4ZDhLYkhQS2RnbFgwZzRUVjBMWlRTd2dQcmR4a3lBaisw?=
+ =?gb2312?B?blZyeFlqa2QwRzkxTUhHaEVHbU9IUWMvMUlGRnJYREVEdTNvbE1wSFo5WURy?=
+ =?gb2312?B?dzBXS0d5NGZabHowVXZKWml6MUxKRlBzOHB3YnFIc0p0Ykt3WXppVkoyQWdW?=
+ =?gb2312?B?TmNMdVdqUk5LdEdWY1U4dHdOUm1nRjY1ZEhtUUFiTVFrRWFnSHAva0hrdW9x?=
+ =?gb2312?B?b05qQlNiNE9nOXUrZlVoOEpES2I5UW0yQ2ZGNTl3OHJGeGw5UUtpaVVRMmp2?=
+ =?gb2312?B?VEF5RWxzMjJobjVTYjZQM3d2RlRYSVB1eWV0dmsxelRHdi9GS245QnhRZHZ4?=
+ =?gb2312?B?MVpIM1pPc3IxdmdHU0pUVGIrSmZHZlVUM0trZFRZcER6LzdBcXdzSzRSLzgv?=
+ =?gb2312?B?UEZpclVFd2RieENZRUd6MVU0S3ZUT0RQZS9vQ1lKb2JWKzIrTFBzZEU3NmZI?=
+ =?gb2312?B?RUw5UFJUaW9sWFdpNTV3YmFDL0ZVQzhuRmJrZ3pNTVVIajhtek5UbmNOcEVX?=
+ =?gb2312?B?RXg4eVNSaTBpQ0ZQZjdoYXA3d3VhUmFsRzhkck9sRmI5ZHhFTndjODhlNmhk?=
+ =?gb2312?B?UU5aN1UxaGpFMlZzeTNvQlc1YS93bkJjY3VlVnJZYzNvcXEyWkd4WEgvZ1JE?=
+ =?gb2312?B?a3FmS2o0NDZCZVdNVS9DVkpCMFU1bW9kaHg1Y1hMVUVNNmk1bkVkVnJuc0pS?=
+ =?gb2312?B?Q2JZOU5uWW8zZnlvd0kvOFI4VXd2RUMyK2ZsQ0p1dzd1KzVVRDNTdXF2Tlpz?=
+ =?gb2312?B?cHAvV1prVS9JLzk5dkpmR0VNd2t6aHUrU3BBT3JCN1dBZGx5dnVxYjRkbU15?=
+ =?gb2312?B?V3krMWVmZU5Ya1oxNUZ2NURoZ09oRWhGbHQ3bFQwdEwvOXNaWWM1RGdXM2Rq?=
+ =?gb2312?B?Q2pPbDdjV01sNEdxMG9wdW5ZakZLTkVnNG5xYVZpL3NDVmo3MnhoUEExZFow?=
+ =?gb2312?B?Sm8rWUZYMU9Ka0Y2YmdwNzA4MW9WZEMvaHV3UjFyVTczdEZlbVE5dWZJd3h1?=
+ =?gb2312?B?dzVMK0ZzaWQ0L1BsZmFkZlQwUVRBUlFHWVJhQVFPVU9Ha0lMdnpuSzhzS0Fs?=
+ =?gb2312?B?bTVEU0QwN2o0SVVUcElPY3Zvams1UGdCQVp6M21UeGJSNkdvUW1SNUxKK1Jj?=
+ =?gb2312?B?RWdFRUNydzlnak5Qbk1XZVAvNDR6SFRpY0tmbk0zeWdZdmZrOVNuZkxNKzZH?=
+ =?gb2312?B?N3NIeHVqVnArSWpqMWF4QXRJcW42VHo0bVNUdklIVXNEenZEdHVVODNQYlA5?=
+ =?gb2312?B?SlphTUh4dUt1MDVvNVc4Nlp4QStJWlJWYlBZUm44Q0o5ejgwQ0pROEtud0ln?=
+ =?gb2312?B?RU9qdEx5amdhRGx0aldhMFZiWVVmWDdPQzFyekYzTkEzRHJmTEE2ZGtBelha?=
+ =?gb2312?B?cGdvMFlkUXo5RDVMS3RtOHNHWlJKRXI2YmVTQnRsZnJiOW9TTk92Zi9veDNY?=
+ =?gb2312?B?dnVzYmlxb1NON2hkNG5NS3FhMllUWFpHa25JUjdLRENyU0trOHJmdFl1NnNV?=
+ =?gb2312?B?MmJIV1MyUVVvTHVTaFN4ZUN4cHZ2Nktydjd3V3ZmZzZjdWZCU0o2ZEovWGVG?=
+ =?gb2312?B?UEsrNU1oTGdEY1hhYlRXMVZ3bkZzTC96aUZveEx4YTIyaXJuc3l5UmtnVCtm?=
+ =?gb2312?B?TlJHajJOSDA1MVRSenZUSTBzN2tkbWpIMjJaa1dKcVV3RjlxcUQvWlFYWXNs?=
+ =?gb2312?Q?HeuET3v24PNh6?=
+Content-Type: text/plain; charset="gb2312"
+Content-Transfer-Encoding: base64
 X-Mailing-List: regressions@lists.linux.dev
 List-Id: <regressions.lists.linux.dev>
 List-Post: <mailto:regressions@lists.linux.dev>
@@ -73,86 +163,54 @@ List-Unsubscribe: <mailto:regressions+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:regressions+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
-X-ZohoMailClient: External
+X-OriginatorOrg: sct-15-20-9412-3-msonline-outlook-b83fc.templateTenant
+X-MS-Exchange-CrossTenant-AuthAs: Internal
+X-MS-Exchange-CrossTenant-AuthSource: OSRPR01MB12031.jpnprd01.prod.outlook.com
+X-MS-Exchange-CrossTenant-RMS-PersistedConsumerOrg: 00000000-0000-0000-0000-000000000000
+X-MS-Exchange-CrossTenant-Network-Message-Id: c14add33-b32c-41c0-6165-08df58dcdcff
+X-MS-Exchange-CrossTenant-originalarrivaltime: 13 Dec 2026 05:49:33.3570
+ (UTC)
+X-MS-Exchange-CrossTenant-fromentityheader: Hosted
+X-MS-Exchange-CrossTenant-id: 84df9e7f-e9f6-40af-b435-aaaaaaaaaaaa
+X-MS-Exchange-CrossTenant-rms-persistedconsumerorg: 00000000-0000-0000-0000-000000000000
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: TY3PR01MB11472
 
-On Sat, 12 Dec 2026 19:11:24 +0500, Saad Ahmed wrote:
-> With dynamic debug enabled for drivers/usb/host/xhci.c, the new check
-> in xhci_urb_enqueue() fires on the 045e:028e device immediately before
-> the -19 (7.3.8, AMD 600 series chipset controller):
->
->    18:38:39.513957 xhci-pci-prom21 0000:0e:00.0: Resetting device with slot ID 6
->    18:38:39.514226 xhci-pci-prom21 0000:0e:00.0: Can't reset device (slot ID 6) in default state
->    18:38:39.514328 xhci-pci-prom21 0000:0e:00.0: Not freeing device rings.
->    18:38:39.610742 xhci-pci-prom21 0000:0e:00.0: Can't queue urb, port disconnect or link inactive
->    18:38:39.611045 usb 6-4: New USB device found, idVendor=045e, idProduct=028e, bcdDevice= 1.10
->    18:38:39.611089 xhci-pci-prom21 0000:0e:00.0: Can't queue urb, port disconnect or link inactive
->    18:38:39.611204 xhci-pci-prom21 0000:0e:00.0: Can't queue urb, port disconnect or link inactive
->    18:38:39.611311 xhci-pci-prom21 0000:0e:00.0: Can't queue urb, port disconnect or link inactive
->    18:38:39.611415 usb 6-4: unable to read config index 0 descriptor/start: -19
-
-Hi Saad,
-
-Thanks for the report.  6895dbdc19d9 is my patch, so I'd like to track
-this down.
-
-That message comes from the check 6895dbdc19d9 added to
-xhci_urb_enqueue().  ep0 gets EP_DROP_PENDING when it halts while xhci
-thinks the port is disconnected, and new URBs are refused until the
-device is reset.  7.3.7 set the same flag in the same case, but left
-the URB waiting instead of failing it, which would match the 5 s -110
-you see there.
-
-The first refused URB is logged before "New USB device found", so ep0
-was already blocked before usb_new_device().  For this device that
-request is most likely the device qualifier read from
-check_highspeed(), which a full-speed device normally STALLs.  What I
-can't tell yet is whether the dongle really dropped off the bus at
-that point, or whether ep0 got a normal STALL while xhci still had the
-port marked as disconnected.  The lines that would show this (port
-change events with PORTSC, the transfer completion code, and "Reset
-and clean up ep0 slot 6 after disconnect") come from xhci-ring.c, so
-they are not logged when dynamic debug is only enabled for xhci.c.
-
-Could you send the following?
-
-1. The revert test Michal asked for.  In 7.3.y both commits need to
-   go, the follow-up first:
-
-     git revert 66d22556db97 9101e54f1b5c
-
-   With both reverted, the xhci code matches 7.3.7 except for comment
-   fixes.
-
-2. Complete, unedited logs from 7.3.8 and 7.3.7, using the same USB
-   port on both.  Unplug the dongle, then as root:
-
-     echo 'module xhci_hcd +p' > /proc/dynamic_debug/control
-     echo 'module usbcore +p' > /proc/dynamic_debug/control
-     echo 16384 > /sys/kernel/tracing/buffer_size_kb
-     echo > /sys/kernel/tracing/trace
-     echo 1 > /sys/kernel/tracing/events/xhci-hcd/enable
-
-   Plug the dongle in, wait about 15 seconds, then:
-
-     echo 0 > /sys/kernel/tracing/events/xhci-hcd/enable
-     dmesg > dmesg-$(uname -r).txt
-     cat /sys/kernel/tracing/trace > trace-$(uname -r).txt
-
-   Please send the whole files rather than excerpts, compressed if they
-   are too big for the list.  On 7.3.7, the output of
-   "lsusb -v -d 045e:028e" while the dongle is in XInput mode would
-   also help.
-
-3. A boot of 7.3.8 with usbcore.quirks=045e:028e:i instead of the :g
-   quirk.  This skips the device qualifier request.  If the dongle then
-   stays in XInput mode and xpad binds, that request is what sets this
-   off, and you have a workaround until it is fixed.
-
-4. If it is easy for you, a kernel older than 7.3, for example 6.18.y
-   LTS.  That would show whether the first XInput enumeration also
-   fails without the v7.3 commits listed in the Fixes: tags of
-   6895dbdc19d9.
-
-Thanks,
-Yiyu
+SGksCgpBZnRlciB1cGdyYWRpbmcgdG8gYSBrZXJuZWwgY29udGFpbmluZyB0aGUgY29tbWl0OgoK
+ICBCbHVldG9vdGg6IEwyQ0FQOiByZWplY3QgQlIvRURSIHNpZ25hbGluZyBwYWNrZXRzIG92ZXIg
+TVRVc2lnCgpteSBIdWF3ZWkgRnJlZUJ1ZHMgMyBoZWFkcGhvbmVzIGNhbiBubyBsb25nZXIgc3Rh
+eSBjb25uZWN0ZWQgYW5kIGF1ZGlvCnBsYXliYWNrIGlzIGNvbXBsZXRlbHkgYnJva2VuIChlbmRs
+ZXNzIGNvbm5lY3QvZGlzY29ubmVjdCBsb29wKS4KCkVudmlyb25tZW50OgotIE9TOiBVYnVudHUg
+MjQuMDQuNSBMVFMsIEJsdWVaIDUuNzIsIFBpcGVXaXJlIDEuMC41Ci0gQWRhcHRlcjogSW50ZWwg
+QVgyMDEgQmx1ZXRvb3RoICg4MDg3OjAwMjYsIGlidC0xMDQwLTQxNTAuc2ZpIHY2MC00OC4yMykK
+LSBMYXN0IGtub3duIGdvb2Qga2VybmVsOiBVYnVudHUgNi44LjAtMTQyLWdlbmVyaWMgKGFsc28g
+Ni44LjAtMTQ0LWdlbmVyaWMpCi0gQnJva2VuIGtlcm5lbHM6IFVidW50dSA2LjguMC0xNDYtZ2Vu
+ZXJpYywgVWJ1bnR1IEhXRSA3LjAuMC00NC1nZW5lcmljICg3LjAuMTQpCgpTeW1wdG9tcyAmIEhD
+SS9MMkNBUCB0cmFjZToKUmlnaHQgYWZ0ZXIgQUNMIGF1dGhlbnRpY2F0aW9uIGFuZCBlbmNyeXB0
+aW9uIHN1Y2NlZWQgKEVuY3J5cHRpb24gQ2hhbmdlIFt2MV0pLAp0aGUgSHVhd2VpIEZyZWVCdWRz
+IDMgc2VuZHMgYW4gTDJDQVAgRWNobyBSZXF1ZXN0IG9uIENJRCAweDAwMDEgd2l0aCBMMkNBUAps
+ZW5ndGggNjggYnl0ZXMgKGNvbW1hbmQgcGF5bG9hZCA2NCBieXRlcyk6CgogIDEuIEZyZWVCdWRz
+IDMgLT4gSG9zdDoKICAgICBMMkNBUCBTaWduYWxpbmcgQ2hhbm5lbCAoMHgwMDAxKSwgTGVuZ3Ro
+OiA2OAogICAgIEVjaG8gUmVxdWVzdCAoMHgwOCksIElkZW50aWZpZXI6IDB4ODEsIENvbW1hbmQg
+TGVuZ3RoOiA2NAoKICAyLiBIb3N0IC0+IEZyZWVCdWRzIDM6CiAgICAgTDJDQVAgU2lnbmFsaW5n
+IENoYW5uZWwgKDB4MDAwMSksIExlbmd0aDogOAogICAgIENvbW1hbmQgUmVqZWN0ICgweDAxKSwg
+SWRlbnRpZmllcjogMHg4MQogICAgIFJlYXNvbjogU2lnbmFsaW5nIE1UVSBleGNlZWRlZCAoMHgw
+MDAxKSwgTWF4aW11bSBTaWduYWxsaW5nIE1UVTogNDgKCiAgMy4gfjIzMCBtcyBsYXRlcjoKICAg
+ICBIQ0kgRGlzY29ubmVjdCBDb21wbGV0ZSAoMHgwNSkKICAgICBSZWFzb246IFJlbW90ZSBVc2Vy
+IFRlcm1pbmF0ZWQgQ29ubmVjdGlvbiAoMHgxMykKCkluIGJsdWV0b290aGQgbG9ncywgQTJEUC9B
+VkNUUC9IRlAgYWxsIGZhaWwgd2l0aDoKICBwcm9maWxlcy9hdWRpby9hMmRwLmM6Y29ubmVjdF9j
+YigpIEhVUCBvciBFUlIgb24gc29ja2V0OiBDb25uZWN0aW9uIHJlc2V0IGJ5IHBlZXIgKDEwNCkK
+ICBwcm9maWxlcy9hdWRpby9hdmN0cC5jOmF2Y3RwX2Nvbm5lY3RfY2IoKSBIVVAgb3IgRVJSIG9u
+IHNvY2tldDogQ29ubmVjdGlvbiByZXNldCBieSBwZWVyICgxMDQpCgpWZXJpZmljYXRpb246Ckkg
+cmVidWlsdCBibHVldG9vdGgua28gZm9yIDcuMC4wLTQ0LWdlbmVyaWMgd2l0aCB0aGUgZm9sbG93
+aW5nIG9uZS1saW5lCndvcmthcm91bmQgaW4gbmV0L2JsdWV0b290aC9sMmNhcF9jb3JlLmMgKGwy
+Y2FwX3NpZ19jaGFubmVsKToKCi0JaWYgKHNrYi0+bGVuID4gTDJDQVBfU0lHX01UVSkgeworCWlm
+IChza2ItPmxlbiA+IEwyQ0FQX1NJR19NVFUgJiYKKwkgICAgIXRlc3RfYml0KEhDSV9DT05OX0VO
+Q1JZUFQsICZoY29uLT5mbGFncykpIHsKCldpdGggdGhpcyBjaGFuZ2UsIEZyZWVCdWRzIDMgY29u
+bmVjdHMgaW1tZWRpYXRlbHkgYW5kIEEyRFAgYXVkaW8gd29ya3MKc3RhYmx5IGFnYWluLCB3aGls
+ZSB1bmVuY3J5cHRlZC91bmF1dGhlbnRpY2F0ZWQgb3ZlcnNpemVkIHNpZ25hbGluZwpwYWNrZXRz
+IGFyZSBzdGlsbCByZWplY3RlZC4KCldvdWxkIGl0IG1ha2Ugc2Vuc2UgdXBzdHJlYW0gdG8gZWl0
+aGVyIHJlc3RyaWN0IHRoZSA0OC1ieXRlIE1UVXNpZyBjaGVjawp0byB1bmVuY3J5cHRlZCBsaW5r
+cywgb3IgcmFpc2UgdGhlIGFjY2VwdGVkIEJSL0VEUiBzaWduYWxpbmcgTVRVIGFib3ZlCnRoZSA0
+OC1ieXRlIG1pbmltdW0gc28gZXhpc3RpbmcgZGV2aWNlcyBsaWtlIEh1YXdlaSBGcmVlQnVkcyAz
+IGRvIG5vdApyZWdyZXNzPwoKI3JlZ3pib3QgaW50cm9kdWNlZDogQmx1ZXRvb3RoOiBMMkNBUDog
+cmVqZWN0IEJSL0VEUiBzaWduYWxpbmcgcGFja2V0cyBvdmVyIE1UVXNpZwoKVGhhbmtzIQ==
