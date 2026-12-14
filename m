@@ -1,115 +1,57 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=202.12.124.152
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=109.224.244.30
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797221179;
-	b=OzYX/xS5RWumkF14Qtbzt6MyWgbRZFjX6I5vAVI5snD8fti+UsdHHJi3iRKrRc20ooTU
-	 hUp9n5+pOsFi1zOTfiuNiNTdpJwTnJosW0QcCU4kJ60PqiHvZHH0Iu0v1ik2zRCWIAOAX
-	 Bi8qgFAoUIKs/onhGwBgk6DQS7UsIswwaDlVRA6Y/qJkPsyijRbXYKXqWyBYbhR844U2F
-	 FqBu7eRsdzc1SLP0ln2dEejbSf4sBczQiceOaXaYugYUnQS8K1KKPtKv5idmJYqBcex78
-	 0Hjr2Ppqfn8H7NQNd7INGVmRRms2GLVy06zVrfRDMFJY0PFECFeyT5DekRWZxpZsKeA==
+	t=1797221539;
+	b=Bo0Ceh0gwpCsD/vxas+aubZ+PzlESwZzg3eD2X8v/u8N8Dqwkx0RlP+FvcniB1VGD3Zf
+	 8KuLURpBZtIuZJ49+Y2hB+gNQFgkQEicQ21z1tFaxzxLd/zfc/HYWmMeDOex1MZdFCSOL
+	 QrqrlqGLO0cLA7WrQgmfIFyYh+eyY4qy4Gg+ANVOfVXPve91cjNsq/Gi+VsLaIYZgIEi6
+	 Q7FLYPoZ/R0ExXbMQtCT6Yi/yngsVCkAHLOg8oltvLQD4TpdNtg6z2t4jdOUObsRQQ6S/
+	 oDv2SVW1jPZE9QlhQO9afilmI1lypSV+SOkw3MDC07bC2vbEpr9ybA7QidWmLPX0yFw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797221179;
-	h=DMARC-Filter:Received:Received:DKIM-Signature:DKIM-Signature:
-	 X-DKIM2-Info:DKIM2-Signature:X-DKIM2-Info:Message-Instance:
-	 X-ME-Sender:X-ME-Received:X-ME-Proxy-Cause:X-ME-Proxy:Feedback-ID:
-	 Received:Message-ID:Date:MIME-Version:User-Agent:Subject:To:Cc:
-	 References:Content-Language:From:In-Reply-To:Content-Type:
+	a=rsa-sha256; c=relaxed/relaxed; t=1797221539;
+	h=DMARC-Filter:DKIM-Signature:Date:To:From:Cc:Subject:Message-ID:
+	 Feedback-ID:X-Pm-Message-ID:MIME-Version:Content-Type:
 	 Content-Transfer-Encoding;
-	bh=x7i5Okg/sEEuZWKOxxJVG81Id/VRCgfeZ9LpamlSPE8=;
-	b=o0ACy6U+D42DdMZ8vKbEi74SA23XSZsPQnytXOPwv3i1KIwdRHzi/O3Kndi5OyvfXjXp
-	 sLM/3sXBPc+6jDwgEnenyHIKvvah12hUteWwYrUU2JzFWpioHsLmhaQMsAc3sTcjQH0VA
-	 wjkg3xCGEXHDd/PyMkV83ylPx57lTCJNMWGqC/5LYQdZlXkr9tM9zvweejyBZlULzLSTc
-	 8hrzTyT4vK5bd/ZXjteFQoPfH9yRz+AGc8wSYMrLLxXcq3bJ+UBTs3lf9aUQd0p17aVch
-	 XpNzRyJs58KYr03JO4mupD5reuuEYm03WC1Ftc4sQPYYebNCfbzTnLLXM64czUhvi4g==
+	bh=AgyZBFnXHEfK8IpfwsQ8dx31DdvzsqrMftLQZ5Hizbg=;
+	b=5qKS0GR9Czv7XzvMGynPWSOBkU2+3ALw3G/FwRspV/CFdb3TBs2e2GblXvsSQiw95bZ+
+	 OTAWz/7Yok6GqbTbutMnn7fXLSkXeVL5RTh276tGikEtzMKwudJuuclgsBOWn1kvs6Lg7
+	 leQ4CPmMgFCMzv1LwpaO5/4L23grNoNjX4W+7DkTNSAXJN7/kAmU4IhHAP+zz3ZNlKr6A
+	 e90pjlNRnAgq+QtetGugtKBCLhJ0j4vghV0Ea++rOGjDylZVpVDFZ1BX5zQABpp1rW+MJ
+	 Zz1hM/uaVFRz+nOPd9WU/zaWFF3WkQxEdoDz5m4SqvDZbpmP2DgQmJgFteVSK3ooHDQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=pobox.com;
-	spf=pass smtp.mailfrom=pobox.com;
-	dkim=pass header.d=pobox.com header.i=@pobox.com header.a=rsa-sha256 header.s=fm3 header.b=V62V8ZsM;
-	dkim=pass header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm1 header.b=SGD5aSeX;
-	arc=none smtp.remote-ip=202.12.124.152
-Received: from fhigh-b1-smtp.messagingengine.com (fhigh-b1-smtp.messagingengine.com [202.12.124.152])
+	dmarc=pass header.from=proton.me;
+	spf=pass smtp.mailfrom=proton.me;
+	dkim=pass header.d=proton.me header.i=@proton.me header.a=rsa-sha256 header.s=protonmail2 header.b=fnhS+B75;
+	arc=none smtp.remote-ip=109.224.244.30
+Received: from mail-24430.protonmail.ch (mail-24430.protonmail.ch [109.224.244.30])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 530F6606A329
-	for <regressions@lists.linux.dev>; Mon, 14 Dec 2026 04:06:14 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 530F6606A329
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=pobox.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=pobox.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D69E1606A329
+	for <regressions@lists.linux.dev>; Mon, 14 Dec 2026 04:12:18 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D69E1606A329
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=proton.me
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=proton.me
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=pobox.com header.i=@pobox.com header.a=rsa-sha256 header.s=fm3 header.b=V62V8ZsM;
-	dkim=pass (2048-bit key, unprotected) header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm1 header.b=SGD5aSeX
-Received: from phl-compute-10.internal (phl-compute-10.internal [10.202.2.50])
-	by mailfhigh.stl.internal (Postfix) with ESMTP id 685277A0096
-	for <regressions@lists.linux.dev>; Sun, 13 Dec 2026 23:06:13 -0500 (EST)
-Received: from phl-frontend-01 ([10.202.2.160])
-  by phl-compute-10.internal (MEProxy); Sun, 13 Dec 2026 23:06:13 -0500
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=pobox.com; h=cc
-	:cc:content-transfer-encoding:content-type:content-type:date
-	:date:from:from:in-reply-to:in-reply-to:message-id:mime-version
-	:references:reply-to:subject:subject:to:to; s=fm3; t=1797221172;
-	 x=1797307572; bh=x7i5Okg/sEEuZWKOxxJVG81Id/VRCgfeZ9LpamlSPE8=; b=
-	V62V8ZsM1mI3Oflypk3OEYJ9GYkoewNfc0/bpKeDmgPlAM8XM1ZndTKnREcjgC9R
-	Sznsd23VCHJFjJLKuGjgtBOqLqgEqRbS8k1mgSr+MBtOVlAbHbMmua5xrL7Xbs7P
-	jpL6NIoMPDeJJHZGtfx0d6JUKRqZHnJWpMJyEwcvBwjPVLfzm/J8g7nyHrJUDqz6
-	iFROwbUlMyxZN8rJ/faeXsLaj8dzVDEr/Z/YxQ1fQ6NyB17aeK/x6AMFafSggCGL
-	nBPLRiP22CbaqKrSyp2EZXpOpqdsmeDzBMrIXgy7MKSOUcaoJcP/sZj+mBHnuFTB
-	OhOLeO3N4qrCI5dJ43OZSg==
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=
-	messagingengine.com; h=cc:cc:content-transfer-encoding
-	:content-type:content-type:date:date:feedback-id:feedback-id
-	:from:from:in-reply-to:in-reply-to:message-id:mime-version
-	:references:reply-to:subject:subject:to:to:x-me-proxy
-	:x-me-sender:x-me-sender:x-sasl-enc; s=fm1; t=1797221172; x=
-	1797307572; bh=x7i5Okg/sEEuZWKOxxJVG81Id/VRCgfeZ9LpamlSPE8=; b=S
-	GD5aSeXutQt0KlCpG1TGpXsveSCESv3Q3l3LImXInwPHlsxxeTp8Ln/OAitYZ6n/
-	SDeXlcHNs3Lfmb24B6GNSF8AtV546l1VhMc+IFOumt3p9zLeZxH6fTMbBfFKtzyu
-	G0PTh4h5EYXm8ZnKYISdc8tk6rmCCVOJwNLL25h1Y7cSWm7bRik658/+1wGKc7+K
-	mML+4uEvz6ROQqKX+skXd4A+SDGO8zjJi9VLIif8hKCTQGCbC1CDZtKlocMroQgN
-	f+z4EEKtwza5N9AdHzDKrJGxFBjx+oJc/2cLK8HAbvv3fd5cSgWq2kajHrYU+qOW
-	KV9t2szm2ylNaA+klFh7g==
-X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
-	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
-	action=sign d=pobox.com a=rsa-sha256;
-DKIM2-Signature: i=1; m=1; t=1797221172; d=pobox.com;
-	mf=PGJhcnJ5bkBwb2JveC5jb20+;
-	rt=PHJlZ3Jlc3Npb25zQGxpc3RzLmxpbnV4LmRldj4=;
-	s=fm3:rsa-sha256:BY3MGXisPtsSGpLG1kUQA6m0P5dlwUgRLKjnNreJAP/TJVQ
-	4FAyLer9lAtTqtNHm3lyYmErHxR7zjTiZN+byUerc1ALUjsgPH9BwgJTbaRgklZk
-	KG0xccUcrMrsCZkXzlObxPmmcisZcecNkyiQBpuDzi+DEcR4HZ7r9ohagFHID9RZ
-	VECmp4aL7cCI/OwZLDXqSk4AKTNkP6ZfTTS6lDoPTkh+L7bbkGfTm9drp97zfk5I
-	cGPY7Hf9YHfhFBGgL1u3FknqFpWoLkObyy+wby+u3orvHLLtrZBIkTy5i9McyFqW
-	8d3pGGGYV56nfkRzcESQPDFyRQUIFH/kIWqwCZw==;
-X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
-	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
-	action=mi-m=1; hc=14;
-	hn=cc,content-language,content-transfer-encoding,content-type,
-	date,feedback-id,from,in-reply-to,message-id,mime-version,
-	references,subject,to,user-agent;
-Message-Instance: m=1; h=sha256:TA22jqS36c/Ge87UKOM8oK1Zmk06JiPm1VNFZludxJY=:epJPtFnvmZpMqLGnjZRgt1lR6cjQBu3hTYrUy55QhpI=;
-X-ME-Sender: <xms:M2sfa42DxgMUCwmFrT32VTSYgZHGc593ZVTBpxJMFI9ubktH-Ejwjg>
-    <xme:M2sfa-4b5D49CCS6CRgLVRFJBUmwZOynjTguzm_d4wtj-vFcjJfX4AjonsVmvrd52
-    I79ORtdGzwAxucn0xSGKcm9FjdVafwQGZuYeoz3n738d5pSHQHD9tu7>
-X-ME-Received: <xmr:M2sfa8Tx8KP8o1Ljo_NLQ0mR7EPkluVNFd_AtR5E2GX6AfPaHok-SL_akuFIQCQxaGeHKgTeZtyKhTHZpjXechLGYCA9SIu1>
-X-ME-Proxy-Cause: dmFkZTFz45CaMxG4A8054Zb0u1uYlaT3sQTpYJ8Nma+5OuvW+BishGPpz8oDcwnGRNoQ2H
-    sU3dgGgx6C9t7P9HbIMxecQNmR0/aNHZhHzF0nd5FjizVWmN99oNJeEqoodc2nDWeatbzs
-    DNHkhvLmbP48Viy3AUu2wzCpAz7BRfu+j6uxNQGQrCuFVh2UITO/k/YrSHhrjuEf5iSZL5
-    0L8IFR1O5OsgsJD2iFVAm1ReOJuozM/nIVjsk84qtgiw0ExOxAB/AiCUufd6etTWUCPXLQ
-    u7WbezVvS7lupCbilIT+1IOnJCoyTVwgbY3fkdaLXdRIZl0K1xrzVYacDLLa5JiZhlhjSl
-    onAOPkCEy1CLrpibr55Kw8y+8CNP0ykEDn7uhOYsKwv2J5IyXq0izCKO3lVE0LGOrFS610
-    eLtfkkgmLBNFIZw7/ObuI5fCt22zyIZeK0DHwImIT0vssgkigZL5hlJM7OW4cHApzrJLf4
-    3lkbN0Q/dBUfOcLk2tFJMl6OTXjss1wSez155eNybuure0pNk4/pbiswmk2Wzj479K5Pq9
-    JVnYLjDyWBkqiIk8ZvEcyBE1QRkZPRR7blds894q2tl5OtFgpvFLXkaRsppFcM6I9+uPZJ
-    mw/VFQk37oN+XWxDfuwpymnh4eHPzHjhrurQU5OkiS+AdrsmEMjfBO/zqMPA
-X-ME-Proxy: <xmx:M2sfa7VFK1Lhjdt_HMVMR2Kx17RFa4tomLin_pPqgocF5MN7TQAFfQ>
-    <xmx:M2sfa5Hic1woLxosPzMsZJYeE91DSUsBnGUcbSI1hOxXvDcIv6wtMg>
-    <xmx:M2sfa2ePkEHBT8_4RJJOZ5SLNJHQc96d_ziZI8E37RmftTsC548ouA>
-    <xmx:M2sfa6qm8BnuHi9m7ypSl7nqJkDvnrwE3xpMdvbacn_UPV2aIwvdUw>
-    <xmx:NGsfa3HI3ihRP5RwcfHutHwmfPm0ihFvM58ax6FkU9adUQsul29T4zOe>
-Feedback-ID: i6289494f:Fastmail
-Received: by mail.messagingengine.com (Postfix) with ESMTPA; Sun,
- 13 Dec 2026 23:06:10 -0500 (EST)
-Message-ID: <2909f352-ac2e-4f51-ad34-5f614b75b538@pobox.com>
-Date: Sun, 13 Dec 2026 20:06:09 -0800
+	dkim=pass (2048-bit key, unprotected) header.d=proton.me header.i=@proton.me header.a=rsa-sha256 header.s=protonmail2 header.b=fnhS+B75
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=proton.me;
+	s=protonmail2; t=1797221536; x=1797480736;
+	bh=AgyZBFnXHEfK8IpfwsQ8dx31DdvzsqrMftLQZ5Hizbg=;
+	h=Date:To:From:Cc:Subject:Message-ID:Feedback-ID:From:To:Cc:Date:
+	 Subject:Reply-To:Feedback-ID:Message-ID:BIMI-Selector;
+	b=fnhS+B75tPNyMCZMlFaIJkmT2DhB2q2RbYcUoBHoXT6cMNkFa76RLZlHz1gvBH2bi
+	 mrI1QrMVLz0Dz/33PsWmuJCNV6LYMHOkzwUSbGV/CSJ0yhg7bbHk+yQB488+VS+BTM
+	 II9QmvnRqzrwxXNNQMqN70LDP6pc26kfVfprvOTlHvw8q8+UY/BIODCGgksCEUzPpc
+	 glF6R3IJL+mrcgGlwGrrb/HlyU88MsFo3YbCFnnrMXorp/rjBppNtgvsIX4TZyNRW3
+	 gZ/5cWjw9uiSiWeboIR9isJMxDJtys01nLUtTJpBE9Z0S2zxy/4tSPnGypCn6d550y
+	 TSRESZlk+U3jg==
+Date: Mon, 14 Dec 2026 04:12:13 +0000
+To: "stable@vger.kernel.org" <stable@vger.kernel.org>
+From: "matt.doerr" <matt.doerr@proton.me>
+Cc: "regressions@lists.linux.dev" <regressions@lists.linux.dev>, "macro@orcam.me.uk" <macro@orcam.me.uk>
+Subject: Regression due to e9e726107170
+Message-ID: <fspGJefcb1lIGeuOswT1bKIsloYOL0r-wtq3O1oIGggfjtvuhW1J-9EYjkxRWmU12W-BgDRKYNTyGoTZNHpPu0DFb0GaCLuYmaVMaUFey6o=@proton.me>
+Feedback-ID: 241567555:user:proton
+X-Pm-Message-ID: cb818ac8e4a5ab313555c0d3f72193bc35b9bde0
 X-Mailing-List: regressions@lists.linux.dev
 List-Id: <regressions.lists.linux.dev>
 List-Post: <mailto:regressions@lists.linux.dev>
@@ -119,35 +61,147 @@ List-Unsubscribe: <mailto:regressions+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:regressions+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [regression 6.1.y] Linux kernel Oops in f2fs_issue_flush() when
- booting kernel 6.1.191 and later
-To: Sasha Levin <sashal@kernel.org>, Salvatore Bonaccorso
- <carnil@debian.org>, Vivek Goutam <vivekgoutam2003@gmail.com>,
- 1155086@bugs.debian.org, Yangtao Li <frank.li@vivo.com>,
- Chao Yu <chao@kernel.org>, Jaegeuk Kim <jaegeuk@kernel.org>
-Cc: Julian Lorentz <zsiamion@hotmail.com>, regressions@lists.linux.dev,
- stable@vger.kernel.org, linux-f2fs-devel@lists.sourceforge.net
-References: <ba94d173-a6e0-46d9-9336-77f0a50d9c07@pobox.com>
- <2026-12-13-1-daily-reply-0002@kernel.org>
-Content-Language: en-US
-From: "Barry K. Nathan" <barryn@pobox.com>
-In-Reply-To: <2026-12-13-1-daily-reply-0002@kernel.org>
-Content-Type: text/plain; charset=UTF-8; format=flowed
-Content-Transfer-Encoding: 7bit
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
 
-On 12/13/26 9:25 AM, Sasha Levin wrote:
->> 6.1.190 works for me, but 6.1.191-rc2, 6.1.194, and 6.1.195-rc2 all
->> oops when booting.
-> 
-> 6.1.191 got 967eaad1fed5 ("f2fs: fix to set flush_merge opt and show
-> noflush_merge") and 458c15dfbce6 ("f2fs: don't reset unchangable mount option
-> in f2fs_remount()") without b3d83066cbeb ("f2fs: fix to avoid NULL pointer
-> dereference in f2fs_issue_flush()"), which fixes this ro to rw remount case.
-> Every newer tree has it. I've queued it for 6.1 rather than reverting the two.
-> 
+Hello all,
 
-I just tested that patch on top of 6.1.195-rc2 and it fixes the oops.
-Thanks!
--- 
--Barry K. Nathan  <barryn@pobox.com>
+I started having an issue with two of my Dell Optiplexs starting with one o=
+f the recent stable kernel updates and finally had some time to dig into it=
+ and report it.
+
+* Dell Optiplex 790, Intel i5-2400, 4GB RAM
+* Dell Optiplex 390, Intel i3-2100, 2GB RAM
+
+I can confirm that linux-image-6.12.95+deb13-amd64 works just fine, while l=
+inux-image-6.12.96+deb13-amd64 through at least linux-image-6.12.121+deb13-=
+amd64 fail to boot.
+
+After grub, it begins loading the kernel, and before anything gets printed =
+to the screen it locks up (no screen, no keyboard, nothing). I went through=
+ the process of bisecting the kernel changes between v6.12.95 and v6.12.96 =
+using Debian's kernel config.
+
+The issue starts with this patch: e9e726107170
+
+Specifically, this change in control-flow (L110-111 on v6.12.96):
+
+```
++ pcie_capability_read_dword(dev, PCI_EXP_LNKCAP, &lnkcap);
++ if ((lnkctl2 & PCI_EXP_LNKCTL2_TLS) =3D=3D PCI_EXP_LNKCTL2_TLS_2_5GT &&
++    (lnkcap & PCI_EXP_LNKCAP_SLS) !=3D PCI_EXP_LNKCAP_SLS_2_5GB) {
+```
+
+and this call within that if-block (L115 on v6.12.96):
+
+```
+                pcie_capability_write_word(dev, PCI_EXP_LNKCTL2, lnkctl2);
+```
+
+I had used print-debugging to narrow things down a bit. With the old functi=
+on, one of the PCI devices in this machine would pass over the first if-blo=
+ck at the top of the function, and fall-through to the final ret. With the =
+`e9e726107170` patch, the device enters the revised if-block copied above a=
+nd fails on the `pcie_capability_write_word()` call.
+
+I can confirm commenting out the `pcie_capability_write_word()` call does f=
+ix the issue, as I am currently typing most of this email from a patched v6=
+.12.96 on one of the affected machines. I tested v6.12.121 with the same `p=
+cie_capability_write_word()` call commented out, however it fails to boot. =
+I have not looked yet to see what else changed in this area of the codebase=
+ in versions >6.12.96.
+
+The device, if I interpret my dmesg/ lspci correctly, is:
+
+```
+00:1c.2 PCI bridge: Intel Corporation 6 Series/C200 Series Chipset Family P=
+CI Express Root Port 3 (rev b4) (prog-if 00 [Normal decode])
+        Subsystem: Dell Device 04ad
+        Control: I/O+ Mem+ BusMaster+ SpecCycle- MemWINV- VGASnoop- ParErr-=
+ Stepping- SERR- FastB2B- DisINTx-
+        Status: Cap+ 66MHz- UDF- FastB2B- ParErr- DEVSEL=3Dfast >TAbort- <T=
+Abort- <MAbort- >SERR- <PERR- INTx-
+        Latency: 0, Cache Line Size: 64 bytes
+        Interrupt: pin C routed to IRQ 18
+        Bus: primary=3D00, secondary=3D02, subordinate=3D02, sec-latency=3D=
+0
+        I/O behind bridge: 2000-2fff [size=3D4K] [16-bit]
+        Memory behind bridge: e1000000-e19fffff [size=3D10M] [32-bit]
+        Prefetchable memory behind bridge: e0000000-e09fffff [size=3D10M] [=
+32-bit]
+        Secondary status: 66MHz- FastB2B- ParErr- DEVSEL=3Dfast >TAbort- <T=
+Abort- <MAbort- <SERR- <PERR-
+        BridgeCtl: Parity- SERR+ NoISA- VGA- VGA16- MAbort- >Reset- FastB2B=
+-
+                PriDiscTmr- SecDiscTmr- DiscTmrStat- DiscTmrSERREn-
+        Capabilities: [40] Express (v2) Root Port (Slot+), IntMsgNum 0
+                DevCap: MaxPayload 128 bytes, PhantFunc 0
+                        ExtTag- RBE+ TEE-IO-
+                DevCtl: CorrErr- NonFatalErr- FatalErr- UnsupReq-
+                        RlxdOrd- ExtTag- PhantFunc- AuxPwr- NoSnoop-
+                        MaxPayload 128 bytes, MaxReadReq 128 bytes
+                DevSta: CorrErr- NonFatalErr- FatalErr- UnsupReq- AuxPwr+ T=
+ransPend-
+                LnkCap: Port #3, Speed 5GT/s, Width x1, ASPM L0s L1, Exit L=
+atency L0s <512ns, L1 <4us
+                        ClockPM- Surprise- LLActRep+ BwNot- ASPMOptComp-
+                LnkCtl: ASPM L0s Enabled; RCB 64 bytes, LnkDisable- CommClk=
++
+                        ExtSynch- ClockPM- AutWidDis- BWInt- AutBWInt-
+                LnkSta: Speed 2.5GT/s, Width x1
+                        TrErr- Train- SlotClk+ DLActive+ BWMgmt+ ABWMgmt-
+                SltCap: AttnBtn- PwrCtrl- MRL- AttnInd- PwrInd- HotPlug+ Su=
+rprise+
+                        Slot #2, PowerLimit 10W; Interlock- NoCompl+
+                SltCtl: Enable: AttnBtn- PwrFlt- MRL- PresDet+ CmdCplt- HPI=
+rq- LinkChg-
+                        Control: AttnInd Unknown, PwrInd Unknown, Power- In=
+terlock-
+                SltSta: Status: AttnBtn- PowerFlt- MRL- CmdCplt- PresDet+ I=
+nterlock-
+                        Changed: MRL- PresDet- LinkState-
+                RootCap: CRSVisible-
+                RootCtl: ErrCorrectable- ErrNon-Fatal- ErrFatal- PMEIntEna-=
+ CRSVisible-
+                RootSta: PME ReqID 0000, PMEStatus- PMEPending-
+                DevCap2: Completion Timeout: Range BC, TimeoutDis+ NROPrPrP=
+- LTR-
+                         10BitTagComp- 10BitTagReq- OBFF Not Supported, Ext=
+Fmt- EETLPPrefix-
+                         EmergencyPowerReduction Not Supported, EmergencyPo=
+werReductionInit-
+                         FRS- LN System CLS Not Supported, TPHComp- ExtTPHC=
+omp- ARIFwd-
+                         AtomicOpsCap: Routing- 32bit- 64bit- 128bitCAS-
+                DevCtl2: Completion Timeout: 50us to 50ms, TimeoutDis- ARIF=
+wd-
+                         AtomicOpsCtl: ReqEn- EgressBlck-
+                         IDOReq- IDOCompl- LTR- EmergencyPowerReductionReq-
+                         10BitTagReq- OBFF Disabled, EETLPPrefixBlk-
+                LnkCtl2: Target Link Speed: 2.5GT/s, EnterCompliance- Speed=
+Dis-
+                         Transmit Margin: Normal Operating Range, EnterModi=
+fiedCompliance- ComplianceSOS-
+                         Compliance Preset/De-emphasis: -6dB de-emphasis, 0=
+dB preshoot
+                LnkSta2: Current De-emphasis Level: -3.5dB, EqualizationCom=
+plete- EqualizationPhase1-
+                         EqualizationPhase2- EqualizationPhase3- LinkEquali=
+zationRequest-
+                         Retimer- 2Retimers- CrosslinkRes: unsupported
+        Capabilities: [80] MSI: Enable- Count=3D1/1 Maskable- 64bit-
+                Address: 00000000  Data: 0000
+        Capabilities: [90] Subsystem: Dell Device 04ad
+        Capabilities: [a0] Power Management version 2
+                Flags: PMEClk- DSI- D1- D2- AuxCurrent=3D0mA PME(D0+,D1-,D2=
+-,D3hot+,D3cold+)
+                Status: D0 NoSoftRst- PME-Enable- DSel=3D0 DScale=3D0 PME-
+        Kernel driver in use: pcieport
+```
+
+My other optiplex has the same device inside. I am not knowledgeable enough=
+ of PCI nor this part of the kernel to attempt a proper patch. I can howeve=
+r provide more information about the machine/ command output upon request a=
+nd I can test fixes if someone is able to put one together.
+
+Thanks, Matthew
