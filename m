@@ -1,57 +1,60 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=79.135.106.102
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797287758;
-	b=XgiB7z1bGo22M0LbLGZVSEJesmOTntfZ6ohJfclVoQcINOteU5QlictkHN0PaltUrmj/
-	 OZrUjllwphbR28NAY13d30tlduwlBtRU8CXXfmoMeUmZOhHdS5vZ7OyQneBJxdLc4ULsR
-	 pxN9wiHjlN1Fv5AZpc5Dk/XpOt+4mLe0SdihlgNpDLOxNXBsLukMTrMY1R0GlGdELWKh5
-	 WOeIC9rSpJi4rwGN7pm7LRw09BGRmh63swkoXjJVNMETCw3fp3Od9+X6EEAJl/N8D6fA3
-	 KiJWpaZ0dAKyMXNIrcLEHbIQA4jvy0NFyh96EEzx02zq1IhOdjMmkmQd+9x2WFv1T+w==
+	t=1797289295;
+	b=vIuIuLSEYAIFOYNCvBIHaMpNjehR6h6AVIMmdgyZxNdTnhad/9vpFaQu8HWQo7fP1CIv
+	 f9T31C6UOmuRRRR9Qp5ShuR/1f9OlaF6Xh49blS9uIf+KmwrMrYsVzN2m9CZko3kSZPQQ
+	 11RLgHVWNSqn9UsoAVEMoQHmNWiVHpv6ierixB84tOWz57O/NQBuKq+fyRwx3jCYEbDc3
+	 cc9EoVfQKbslAQDadfCPjnccwLgFlhFpAjUUK46H6hk3ctUYuHqRAdkpJ4dJSxP1OMzv2
+	 bEnAooYfmbeE2f8JBhETBY8Kuvqg83lVSTaMDEWrEym7jRCBxFXPNUgxhadAoE6MnnA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797287758;
-	h=Received:DKIM-Signature:Received:X-Forwarded-Encrypted:
-	 X-Gm-Message-State:X-Received:Received:MIME-Version:From:Date:
-	 X-Gmail-Original-Message-ID:X-Gm-Features:Message-ID:Subject:To:Cc:
-	 Content-Type;
-	bh=2zn25MdsPkivSee0V93m7cPuDXLTajE7kzy5KjaiRyM=;
-	b=NIcTKiRx0wLd4wqJ6pVdVgbeF1+JDernSnfUyOJcPm2jho6hmNB54Nbn1ZndNeuUDuTl
-	 45s4e85lTIduyYDij6ivGUbNZ/CR51a0ssJFsm8rINrErCgD/jY9/li/GQ5gGkMz88VG+
-	 vfaTka//BQ8MD8Rn0dodRcrxukNQYPruFz5o08w8ATf8wbe7rPHq4HXnvlY9D9zrcq7Ut
-	 D03J/YQPq9DLa5L5p1MWe/j09ceqpKNf6jYWjC528Si7cqH1d1i4e4gb8/uo33GAxKl7P
-	 GkQ7jEEbV75nls/n0hsIduQt+0KnyBO6ExPT+QB+Z/uo434CDpMArdGAI7NU9MVEAYw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797289295;
+	h=DMARC-Filter:DKIM-Signature:Date:To:From:Cc:Subject:Message-ID:
+	 In-Reply-To:References:Feedback-ID:X-Pm-Message-ID:MIME-Version:
+	 Content-Type:Content-Transfer-Encoding;
+	bh=ZT9b+CjGk9A6YOH7JxNmZkSjorQB5gGIQb24FlkV64o=;
+	b=XAyccG6WYQBh5gsGC6m2djsQuil4i9xgjxAqUWVb/MJo91CBIDdjFJafdiXQcu93DRid
+	 daYKK+k85x8r690IqCaB8LyMilUN3VBbEn1EKH8B7fZKh4xcPixYxNuPv7byce48PZ7C6
+	 MNfU4Xq2DhMkgOz6srJFojqYvYWq6W5LD+2shikBhrpptkcBGQVhMn/6A3WJKJGJHzYsd
+	 vH68oaDsaIf6E6r6MALLyujP8uw0AtAdA38+2ngOkWLwBsOCUwo205wuoA6Kjrf1tgXlS
+	 6IDBG3smqIF59MSfUlZzCKQZXyqp9ak6cbgOa3MjgT2ItAf+i/sqlbNNQzQIwzEsNGQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=dLj46659;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=pass header.from=proton.me;
+	spf=pass smtp.mailfrom=proton.me;
+	dkim=pass header.d=proton.me header.i=@proton.me header.a=rsa-sha256 header.s=pzl5obnx3be2ngig4z6u6e6djy.protonmail2 header.b=lbfj10Jl;
+	arc=none smtp.remote-ip=79.135.106.102
+Received: from mail-106102.protonmail.ch (mail-106102.protonmail.ch [79.135.106.102])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3F8B9606A31D
-	for <regressions@lists.linux.dev>; Mon, 14 Dec 2026 22:35:58 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3127A606A33B
+	for <regressions@lists.linux.dev>; Mon, 14 Dec 2026 23:01:27 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 3127A606A33B
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=proton.me
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=proton.me
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=dLj46659
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 1BBD91F01567
-	for <regressions@lists.linux.dev>; Mon, 14 Dec 2026 22:35:58 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797287758;
-	bh=2zn25MdsPkivSee0V93m7cPuDXLTajE7kzy5KjaiRyM=;
-	h=From:Date:Subject:To:Cc;
-	b=dLj46659hL3Mu9EqkT9bdWJ5aGICkqNfwApkkpF6FOhPNLjM2kcJJqQXKqfLjz8z/
-	 SR+EJJ51r5v0hahiXvTFBXCr8e7iRBTBdgpJrp/JtdU6GqELMQP5zXSGSQvIUCLPnM
-	 +8zTcFFRPGCcFfyN67vgU1x58kxbEHrvQF3OJNZpAXX/d/3a0DoZT6sjLgkjPwi9Z1
-	 u2GFJeQzh71PXlInJE8bU+PTgR3PUbf0+8/6c0RK+ZYqif+iF0Q58NVbpbWZulCBRC
-	 YIisyWnQAtwl9NhJl2GGBSMv8WDNrD83LY6acVdr96u5fvZB7Du7hne6FwD+Gujfw1
-	 SU1jLKvMuN4qw==
-Received: by mail-lj1-f169.google.com with SMTP id 38308e7fff4ca-3b00573377eso1372941fa.1
-        for <regressions@lists.linux.dev>; Mon, 14 Dec 2026 14:35:58 -0800 (PST)
-X-Forwarded-Encrypted: i=1; AL+hErGM5e1tD+hn6wwJgWo7HWngWRdZ1Gy6KmT2GaFMUcHM+l9OG/BD8FwQMbrYSCJ/E/+gKYtl34mJM8PTjQ==@lists.linux.dev
-X-Gm-Message-State: AB4q+uGr5OatSU77w108v47g+OPTYle4tDsLrpcRSjWIbapYY5YLAUtp
-	lFSEAInyyq4zNzJ1JGne0HIDAh9sGjeOiOus+uSzr63ESSNa5CKpWPK1wmhJbu0+hA1nx8ekCNd
-	raozX9hJlu3IvoYftXG/FYyvqG9SGQl4=
-X-Received: by 2002:a05:651c:a348:b0:3ae:25c8:dc6e with SMTP id
- 38308e7fff4ca-3b875829253mr1451951fa.10.1797287756865; Mon, 14 Dec 2026
- 14:35:56 -0800 (PST)
-Received: from 77377267392 named unknown by gmailapi.google.com with HTTPREST;
- Mon, 14 Dec 2026 22:35:56 +0000
+	dkim=pass (2048-bit key, unprotected) header.d=proton.me header.i=@proton.me header.a=rsa-sha256 header.s=pzl5obnx3be2ngig4z6u6e6djy.protonmail2 header.b=lbfj10Jl
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=proton.me;
+	s=pzl5obnx3be2ngig4z6u6e6djy.protonmail2; t=1797289277;
+	x=1797548477; bh=ZT9b+CjGk9A6YOH7JxNmZkSjorQB5gGIQb24FlkV64o=;
+	h=Date:To:From:Cc:Subject:Message-ID:In-Reply-To:References:
+	 Feedback-ID:From:To:Cc:Date:Subject:Reply-To:Feedback-ID:
+	 Message-ID:BIMI-Selector;
+	b=lbfj10Jl1xJ/aZNDakmOJhbMyuJ0gruYSQJ7NgGIHe99oAhLm7ClAn/hzyL5uniju
+	 bipOpTabKDpP2QfRyGDTIlOgzdwhlrjE58xilX1gh25hkPBvcsJqnxAwkM6W5UEdym
+	 KLV64/l5FvSwqwD1f0DOi/ZMOVvEWy7kgI5o0Eq87zH6VedcKd7hfqZdqG6xOL0yok
+	 zWVNh1ZP8Uav3r3VI3M7qyBxEAFGR8w95+cDRMCMXqAJM6X4ABiPNiEb5RAikYNq5P
+	 1vordGtXHcpxCH4JcnT23c1gsNlU+bnJdJHDEE3j0aKH0ECJhJ1UVgqY3woYy7V2IQ
+	 P/T+lUa0sfEnA==
+Date: Mon, 14 Dec 2026 23:01:13 +0000
+To: Sasha Levin <sashal@kernel.org>
+From: "matt.doerr" <matt.doerr@proton.me>
+Cc: "stable@vger.kernel.org" <stable@vger.kernel.org>, "regressions@lists.linux.dev" <regressions@lists.linux.dev>, "macro@orcam.me.uk" <macro@orcam.me.uk>, linux-pci@vger.kernel.org, Bjorn Helgaas <bhelgaas@google.com>
+Subject: Re: Regression due to e9e726107170
+Message-ID: <6ho4QYQPlVCl8-Z4kmYbtExxRMiv-a7UeOQYEtrwc4eoVFlGqZONPsLHww9eJQ7U21O4x2hZ-BENmqNnZkFkSh-1t28YtIcEPDHFIjA6Ndc=@proton.me>
+In-Reply-To: <2026-12-14-1-daily-reply-0003@kernel.org>
+References: <fspGJefcb1lIGeuOswT1bKIsloYOL0r-wtq3O1oIGggfjtvuhW1J-9EYjkxRWmU12W-BgDRKYNTyGoTZNHpPu0DFb0GaCLuYmaVMaUFey6o=@proton.me> <2026-12-14-1-daily-reply-0003@kernel.org>
+Feedback-ID: 241567555:user:proton
+X-Pm-Message-ID: 1317d0bd47770d483a22543677fc46f45944dce5
 X-Mailing-List: regressions@lists.linux.dev
 List-Id: <regressions.lists.linux.dev>
 List-Post: <mailto:regressions@lists.linux.dev>
@@ -61,34 +64,64 @@ List-Unsubscribe: <mailto:regressions+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:regressions+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-From: tamird@kernel.org
-Date: Mon, 14 Dec 2026 22:35:56 +0000
-X-Gmail-Original-Message-ID: <CAJ-ks9k6jhiK4f=EvuMV1y=2mOFE3T=P-j-kqSaQSr=veLchhw@mail.gmail.com>
-X-Gm-Features: Aa3M54ocCVh9b18x4CDsnBKdsEGJFGnZjwwhLuz-2gNNrWxOmdqPc5Yvd5ZVFpU
-Message-ID: <CAJ-ks9k6jhiK4f=EvuMV1y=2mOFE3T=P-j-kqSaQSr=veLchhw@mail.gmail.com>
-Subject: [REGRESSION] 6.12.122: bpf_perf_event_read_value unavailable to
- tracing programs
-To: stable@vger.kernel.org
-Cc: bpf@vger.kernel.org, regressions@lists.linux.dev, 
-	gregkh@linuxfoundation.org, sashal@kernel.org, yangfeng@kylinos.cn, 
-	andrii@kernel.org
-Content-Type: text/plain; charset="UTF-8"
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
 
-Aya's integration tests started failing on 6.12.122 on both amd64
-and arm64. They passed on 6.12.121.
+> Could you check that v7.4-rc7 hangs the same way on these machines, and w=
+hether [2] fixes it?
 
-Loading a uprobe program now fails with:
+Yes I can confirm v7.4-rc7 hangs the same way. I applied the patch from [2]=
+ and then v7.4-rc7 does boot correctly.
 
-    7: (85) call bpf_perf_event_read_value#55
-    program of this type cannot use helper bpf_perf_event_read_value#55
+> That points at a second change between 6.12.96 and 6.12.121. Could you bi=
+sect that range with the write still commented out?
 
-182d92b1cad2 ("bpf: Streamline allowed helpers between tracing and
-base sets") removes BPF_FUNC_perf_event_read_value from
-bpf_tracing_func_proto(). Upstream, ae0a457f5d33 ("bpf: Make
-perf_event_read_output accessible in all program types.") had
-already added it to bpf_base_func_proto(), but that commit is
-missing from 6.12.y.
+Yes, I'll start bisecting that range
 
-Could you please backport ae0a457f5d33 to 6.12.y?
+[2] https://lore.kernel.org/all/179543878283.1348.10115969159184460350@gmai=
+l.com/
 
-#regzbot introduced: v6.12.121..v6.12.122
+Thanks, Matthew
+
+On Monday, December 14th, 2026 at 3:09 PM, Sasha Levin <sashal@kernel.org> =
+wrote:
+
+> > I can confirm that linux-image-6.12.95+deb13-amd64 works just fine,
+> > while linux-image-6.12.96+deb13-amd64 through at least
+> > linux-image-6.12.121+deb13-amd64 fail to boot.
+> [...]
+> > The issue starts with this patch: e9e726107170
+>
+> Thanks for bisecting this. The same change is in mainline as 72780f796468
+> ("PCI: Always lift 2.5GT/s restriction in PCIe failed link retraining"), =
+and
+> v7.4-rc7 still has it. It is already tracked upstream as a regression on =
+a
+> similar Intel PCH root port [1], and there is a proposed fix that restore=
+s the
+> device allowlist [2], which has no maintainer reply yet. I'd rather take =
+the
+> upstream fix on every stable tree than revert in 6.12 alone.
+>
+> Could you check that v7.4-rc7 hangs the same way on these machines, and w=
+hether
+> [2] fixes it?
+>
+> > I tested v6.12.121 with the same `pcie_capability_write_word()` call
+> > commented out, however it fails to boot.
+>
+> That points at a second change between 6.12.96 and 6.12.121. Could you bi=
+sect
+> that range with the write still commented out?
+>
+> Adding linux-pci and Bjorn.
+>
+> [1] https://lore.kernel.org/all/CALJR0nehJ5+d7MrPk8rxkNmee_1L5FFsvuF+-swK=
+1nyJ7oJJ8A@mail.gmail.com/
+> [2] https://lore.kernel.org/all/179543878283.1348.10115969159184460350@gm=
+ail.com/
+>
+> --
+> Thanks,
+> Sasha
+>
