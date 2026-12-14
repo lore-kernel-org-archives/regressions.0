@@ -1,70 +1,55 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=188.68.63.166
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797252225;
-	b=q5YrxfWRMcM2vI3T7CjIrU63fKTEBWC9irzP/z2BLptg1vLBxR//u/fYp8laL+Ympmg2
-	 xDpjUe9mSPi5xmW5SdDHOujnHwv4etCJcZm/udRIaqTggzqHcbV75csgWcYWo/Fj59DqA
-	 X8eHVkXnK3T3gSpsC9CMpPkc0ceQ4j+BVZjwMMiShqsQlr7PIFBNHwoNU6HAR/YIEB1+l
-	 JoqIPoajt86WQ94C9dtO8O3tzmyj8kvFEYT33FlYxJhk2sqEB0nsz6qcJkS5aNJlllRYM
-	 2bt3yS1Cr/fBHpjHerGoZq0b3x9Zd3VLPzilrL7jFImdqe2QcaK97sod2sWPoMvyvIg==
+	t=1797253017;
+	b=T5pGYE8n3uK7XlPXHWs2f3vRZl8RnQ0OCQkXpjIQYP92WIH/zynIOdkXbFNVsVRjaPZo
+	 WS0eTAD9Q3x7hZuevGrEi+4aDjurO/b1aLKT9yIo0pyQjOsRgpYP8poYqdcASwR33WTC/
+	 TKXj4F5cCJOPnHTQDC0I3oRKrxKhJgEKLbkXqrtiTueZ7k3dCMeLo2C66jGolaGcckIKw
+	 JnpBnJYB678Y7bVrc+yhtF2oHAw6uNalnHtKm6IZ3fLymkyUkTJiZFdB0O2QJv2pxtw4p
+	 1GdnVvFARtHCklcpaUxIfyf3F7dYIKAuDNr3ThFWFT0rUUPNcFDPT+TxQZizJ1nNpKg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797252225;
-	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:Received:
-	 Received-SPF:Message-ID:Date:MIME-Version:User-Agent:Subject:From:To:
-	 References:Content-Language:In-Reply-To:Content-Type:
-	 Content-Transfer-Encoding:X-PPP-Message-ID:X-Rspamd-Server:
-	 X-Rspamd-Queue-Id:X-NC-CID;
-	bh=L/3nYW7n2t0t6NwZZymu36EfNJ1VHlaypLbEPEeTFMw=;
-	b=bD/vk0sZBUsFX1FyLdK5YmdPnh7wr5B+jFATuwyr/OcQ8F7fRm/ebnkEEyLQqStFaIki
-	 Au8H3NpVoAjErbPG1zg6nHr3UdJ3TxOeU+4PrzGRYm0J9Hgs2THGxQk+NiuW8JCMMJtqJ
-	 sL8k4ZszrULxrnVkgPk4MEz1UY4HYd8hsSzPtCsBJt8UKDH+/dFwODwANRSv1UqiMLkhT
-	 pi7dtctyr3Ik2Tj/RJbsn5SPBeNC4B7VGy8r9LOAQfZFhvJpKvZD9jlcxVU3mWr7C8haU
-	 ZZsgAvv6tW56py5N9PvslJnqzUPPjaQV496cE+Po7sO5z7VuJ7ja0QQUP9kziULzqOg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797253017;
+	h=Received:DKIM-Signature:Received:X-Forwarded-Encrypted:
+	 X-Gm-Message-State:X-Received:MIME-Version:References:In-Reply-To:
+	 From:Date:X-Gmail-Original-Message-ID:X-Gm-Features:Message-ID:
+	 Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
+	bh=vFleMAJl3Y88xbZhRpXO/jKtxBtOLDaavTAdWzPsI+w=;
+	b=hEd4E+YmwE5W47ibhwJTpumb0m5DUI/X/muVt66DuvKWfEATa7e1m8f6N3wCcvRWh7PU
+	 jappuNCZI3QX9TvVBtHr3+KGJE5WKMmueR6KR4Ihb+ojwnSwFhDvwpD9q+C7xLXVc+tl1
+	 YWtJGss0B+Ch6UNmDfpk+ZmHYgUl8jUPcL7J21zjoD2Sj0xkN0AU88K4qdG6yxe24DYeP
+	 308Gk0UZEEkrTgx13CfNcDSQqnREK70kA1iWvklLhUIcy080Qqh2r/QUvAAZknmVQl/nx
+	 WzZefztnGD0BwtgQoZKmwbPGVrO4t12hBrLQGRWivUczlkNbmdpMAdw0efiS4YnhAVQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=leemhuis.info;
-	spf=pass smtp.mailfrom=leemhuis.info;
-	dkim=pass header.d=leemhuis.info header.i=@leemhuis.info header.a=rsa-sha256 header.s=key2 header.b=Hsvo0gBN;
-	arc=none smtp.remote-ip=188.68.63.166
-Received: from relay.yourmailgateway.de (relay.yourmailgateway.de [188.68.63.166])
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=K57SHuaa;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 80B79606A31D
-	for <regressions@lists.linux.dev>; Mon, 14 Dec 2026 12:43:44 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 80B79606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=leemhuis.info
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=leemhuis.info
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 293FA606A327
+	for <regressions@lists.linux.dev>; Mon, 14 Dec 2026 12:56:57 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=leemhuis.info header.i=@leemhuis.info header.a=rsa-sha256 header.s=key2 header.b=Hsvo0gBN
-Received: from mors-relay-8202.netcup.net (localhost [127.0.0.1])
-	by mors-relay-8202.netcup.net (Postfix) with ESMTPS id 4jp0GZ3H3Kz4FQ6
-	for <regressions@lists.linux.dev>; Mon, 14 Dec 2026 13:43:34 +0100 (CET)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=leemhuis.info;
-	s=key2; t=1797252214;
-	bh=L/3nYW7n2t0t6NwZZymu36EfNJ1VHlaypLbEPEeTFMw=;
-	h=Date:Subject:From:To:References:In-Reply-To:From;
-	b=Hsvo0gBNC5Tj7Zkr17Z/5ScsSsexIiTKlZ1GKJJ/L6OdwdWQA/JsofQB+7DjbkHR6
-	 nY9Sdiz2ix76Xkb1mEZNe0kvu3uWo5rVULFTD9imI7lxgMYTEvR7nsHcsux+aoRSop
-	 HY8BscyrHcjSgtmmn7KM5UrwIR1Jlwf3Tps6QGcYpYvBrfQ1R9t89Op/VUQAUwNrtF
-	 Vsln3IW2+eJTFTaucObJH4KNByl+oYK9tHzHadc77GeEz1DnQ8vCqB7LKgstK+txCT
-	 UxvooptQpB0J2HGzx5a+1R8XgLr0zKM7P3/PXst0SticCDJFdIhJ5thSe8E73XwNKZ
-	 vRb0U4yzmDtBw==
-Received: from policy02-mors.netcup.net (unknown [46.38.225.35])
-	by mors-relay-8202.netcup.net (Postfix) with ESMTPS id 4jp0GN144rz4H6f
-	for <regressions@lists.linux.dev>; Mon, 14 Dec 2026 13:43:24 +0100 (CET)
-Received: from mxe9fb.netcup.net (unknown [10.243.12.53])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange ECDHE (P-256) server-signature RSA-PSS (2048 bits) server-digest SHA256)
-	(No client certificate requested)
-	by policy02-mors.netcup.net (Postfix) with ESMTPS id 4jp0GQ3P8Rz8sb3
-	for <regressions@lists.linux.dev>; Mon, 14 Dec 2026 13:43:26 +0100 (CET)
-Received: from [IPV6:2a02:8108:8984:1d00:a0cf:1912:4be:477f] (unknown [IPv6:2a02:8108:8984:1d00:a0cf:1912:4be:477f])
-	by mxe9fb.netcup.net (Postfix) with ESMTPSA id CAE0A5F987
-	for <regressions@lists.linux.dev>; Mon, 14 Dec 2026 13:43:21 +0100 (CET)
-Authentication-Results: mxe9fb;
-        spf=pass (sender IP is 2a02:8108:8984:1d00:a0cf:1912:4be:477f) smtp.mailfrom=regressions@leemhuis.info smtp.helo=[IPV6:2a02:8108:8984:1d00:a0cf:1912:4be:477f]
-Received-SPF: pass (mxe9fb: connection is authenticated)
-Message-ID: <583dba51-4887-4de5-8f95-c8072b5f9bb4@leemhuis.info>
-Date: Mon, 14 Dec 2026 13:43:19 +0100
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=K57SHuaa
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id D50141F0156C
+	for <regressions@lists.linux.dev>; Mon, 14 Dec 2026 12:56:56 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797253016;
+	bh=vFleMAJl3Y88xbZhRpXO/jKtxBtOLDaavTAdWzPsI+w=;
+	h=References:In-Reply-To:From:Date:Subject:To:Cc;
+	b=K57SHuaatMRAC8cfRJ9r4ZdEAcAmWCuJG+SCupIrnlMhf5TAPbx1CqA3a36eImqrY
+	 H95cjxTayiem53Qr20Qrt6ihNi9tfSo5P9VzDgGXer0iVhA1j4HZQfRiEbltNvWUzB
+	 7U5Tnal1OYq5/SCXw9zte8n+3AyrfDMY+lYUVtki1WryH0kdX/8CnR2Z66mbO4geE3
+	 Njwz4RMEg4YU29eX7jALqwIltT8LWe91lhaeWMKw95ddM8dxL2g3tEgRiyQt/w4OzU
+	 kIejYC1pJjBNWmmCiUODDjgfMSWQKc5LbVmBYLZsZ9kSIwzWrJCqp3XKv5u7VgB4As
+	 IKChqODEZ2uhA==
+Received: by mail-lj1-f180.google.com with SMTP id 38308e7fff4ca-3b5b4497e3bso9389151fa.1
+        for <regressions@lists.linux.dev>; Mon, 14 Dec 2026 04:56:56 -0800 (PST)
+X-Forwarded-Encrypted: i=1; AL+hErFJRaSSuX7hU9LZ0XccccSzFe9uuiTy4JDNe/JDmdsKJ+hPb9fzT8QmkeArzBzaaqPRtut3mGFcglZA4w==@lists.linux.dev
+X-Gm-Message-State: AB4q+uGlL28qp47jBCWPkpgsgmVTv3rK2SjH2DGw0suyqAHvshCRjPJ1
+	+h9sE3zOaCfPflJuzTbEhhLnjxO/NpAGS2fHCz+zUHTP5SbD4dBsjWI3erBeKR2ccdpK0vtVSts
+	uH4dn+0wXEtp37Xe3Uo5XU/qx2X72btw=
+X-Received: by 2002:a05:6512:6c2:b0:5bf:d353:27ee with SMTP id
+ 2adb3069b0e04-5c5189d8b54mr1479368e87.59.1797253015234; Mon, 14 Dec 2026
+ 04:56:55 -0800 (PST)
 X-Mailing-List: regressions@lists.linux.dev
 List-Id: <regressions.lists.linux.dev>
 List-Post: <mailto:regressions@lists.linux.dev>
@@ -74,45 +59,79 @@ List-Unsubscribe: <mailto:regressions+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:regressions+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: Thread for updating minor properties of tracked regressions
- [consider ignoring it!]
-From: Thorsten Leemhuis <regressions@leemhuis.info>
-To: Linux kernel regressions list <regressions@lists.linux.dev>
-References: <fb0c84ab-5407-4a17-bbe7-832d8c4a51da@leemhuis.info>
-Content-Language: de-DE, en-US
-In-Reply-To: <fb0c84ab-5407-4a17-bbe7-832d8c4a51da@leemhuis.info>
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 7bit
-X-PPP-Message-ID: 
- <179725220200.2969499.17923873558065213006@mxe9fb.netcup.net>
-X-Rspamd-Server: rspamd-worker-8404
-X-Rspamd-Queue-Id: CAE0A5F987
-X-NC-CID: zi23VHhUmkzgtqce9kxUwpa35GApGAHkRH6ldsyCUbhGI7ZQTBI=
+References: <CAJZ5v0htQdbmWBXgVsNeH3urtDsirtYVXxcn8CWxysz_0B+96Q@mail.gmail.com>
+ <20261214035628.2306816-1-acaringi@redhat.com>
+In-Reply-To: <20261214035628.2306816-1-acaringi@redhat.com>
+From: "Rafael J. Wysocki (Intel)" <rafael@kernel.org>
+Date: Mon, 14 Dec 2026 13:56:43 +0100
+X-Gmail-Original-Message-ID: <CAJZ5v0g5sZ9kL=k-QU2rJw6o=QM_WXE82mkopN=A0dYmOc88Gg@mail.gmail.com>
+X-Gm-Features: Aa3M54oBwJOypDpxniJT_rmZnlMo51c4kqtHqimN9621HSfk2Rxhuz0nPeKzrcY
+Message-ID: <CAJZ5v0g5sZ9kL=k-QU2rJw6o=QM_WXE82mkopN=A0dYmOc88Gg@mail.gmail.com>
+Subject: Re: [REGRESSION] 6.12.119+: USB-A ports on ThinkPad T480 lose power,
+ EC.PUBS power resource left off
+To: Augusto Caringi <acaringi@redhat.com>
+Cc: linux-acpi@vger.kernel.org, rafael@kernel.org, 
+	christian.poetzsch@kernkonzept.com, mika.westerberg@linux.intel.com, 
+	sashal@kernel.org, linux-pm@vger.kernel.org, linux-i2c@vger.kernel.org, 
+	stable@vger.kernel.org, regressions@lists.linux.dev
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
 
+On Mon, Dec 14, 2026 at 4:56=E2=80=AFAM Augusto Caringi <acaringi@redhat.co=
+m> wrote:
+>
+> On Mon, Dec 08, 2026, Rafael J. Wysocki wrote:
+> > Can you please ask the reporter to simply revert 29f3bb41bb31 and retes=
+t?
+>
+> Following up on the SYNA3602 touchpad regression (BZ#2592640):
+>
+> The revert of 29f3bb41bb31 did not fix the issue as you expected.
+> Further testing identified the actual culprit:
+>
+>   bb77d679bdf6 PM: runtime: Update last_busy in rpm_resume() for active d=
+evices
+>                [ Upstream commit 55b2b8af704f ]
+>
+> A revert of this commit on 7.3.8 was tested by the reporter across
+> 4 consecutive boots, with the touchpad working correctly every time and
+> no "irq 27: nobody cared" events in any of the logs.
+>
+> Our analysis suggests the i2c_designware controller (LPSS I2C0) goes
+> through a D3cold transition during initialization after this commit,
+> at a point where i2c_dw_isr is already registered.
 
+So have you figured out why it did not happen before commit 55b2b8af704f?
 
-On 3/9/24 11:18, Thorsten Leemhuis wrote:
-> Hi! This is the start of a thread I'll use for updating minor properties
-> of regressions tracked by regzbot. Consider telling your mailer to
-> ignore this thread, the replies are unlikely to be of relevance for you,
-> but done here to ensure a public paper trail.
+It is unclear to me why updating last_busy would cause an unwanted
+suspend to occur.
 
-#regzbot report:
-https://lore.kernel.org/all/20261212224021.55341-1-shaokaixin2002@126.com/
-#regzbot introduced: 108704eecab9
-#regzbot title: ALSA: hda/realtek: headphone hiss on ThinkPad X1 Carbon
-Gen 6
-#regzbot fix: ALSA: hda/realtek: Fix headphone hiss on ThinkPad X1
-Carbon Gen 6
+> The D3cold=E2=86=92D0 resume appears to generate a spurious interrupt tha=
+t the driver cannot
+> handle,
 
-#regzbot report:
-https://lore.kernel.org/regressions/065715c1d0a40709680e50b84bb62803a34da4fb.camel@yahoo.com/
-#regzbot monitor:
-https://lore.kernel.org/all/tnhAWs22ThCmsReNhJjwWw@sntech.de/
-#regzbot fix: mfd: rk8xx: Move the poweroff handler before efi_power_off
+Which indicates a driver problem.
 
-#regzbot report:
-https://lore.kernel.org/all/CALe-fqjXwDwDmP4aq2WU3wktyOup4bCrj=hiZqDnV9OdmWnddQ@mail.gmail.com/#t
-#regzbot fix: wifi: mac80211: clear the chanreq when the interface type
-changes
+> resulting in IRQ 27 being permanently disabled and the
+> subsequent touchpad probe failing with -ETIMEDOUT. The 1000ms
+> autosuspend delay set by the driver and the ~1 second gap observed
+> between LPSS initialization and the "nobody cared" event in the boot
+> logs are consistent with this theory.
+>
+> We also noticed your patch series on linux-pm ("PM: runtime: Avoid
+> suspends without respecting autosuspend delay" and related) which may
+> address the root cause. Is the linux-pm series expected to land in
+> stable, or would reverting bb77d679bdf6 from 7.3.y be the recommended
+> short-term fix?
+
+That series has been queued up for 7.5 and may be picked up by stable,
+but does it actually make the problem go away?
+
+Anyway, it looks like this change has exposed a driver problem which
+needs to be fixed regardless of the core fixes.
+
+I'll look at it, but probably not today.
+
+For now, you may check if extending the autosuspend delay for the
+device in question (for example, making it twice as long as it is now)
+makes any difference.
