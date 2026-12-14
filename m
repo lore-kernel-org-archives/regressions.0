@@ -1,60 +1,68 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=79.135.106.102
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=198.175.65.9
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797289295;
-	b=vIuIuLSEYAIFOYNCvBIHaMpNjehR6h6AVIMmdgyZxNdTnhad/9vpFaQu8HWQo7fP1CIv
-	 f9T31C6UOmuRRRR9Qp5ShuR/1f9OlaF6Xh49blS9uIf+KmwrMrYsVzN2m9CZko3kSZPQQ
-	 11RLgHVWNSqn9UsoAVEMoQHmNWiVHpv6ierixB84tOWz57O/NQBuKq+fyRwx3jCYEbDc3
-	 cc9EoVfQKbslAQDadfCPjnccwLgFlhFpAjUUK46H6hk3ctUYuHqRAdkpJ4dJSxP1OMzv2
-	 bEnAooYfmbeE2f8JBhETBY8Kuvqg83lVSTaMDEWrEym7jRCBxFXPNUgxhadAoE6MnnA==
+	t=1797291519;
+	b=mVZdyV1hqU5WBqLJQQqXh/M0NKcFlINr4m+AIcPuU+oxJ/snxya3H64MVO9fpV/HpAe9
+	 /8/nvJvH7F/hNBkhsO5wcI1ijLVNDjQrAgxXScozocvbyEiu9QRslbziUNEqv+BQzmJ29
+	 cO4gJglRcTZFcJ/xnTYXDUp2ltkuHpY3Ku6ea5EiQAa8os3Z0Z3V5IMK/b2YpOy7km+GQ
+	 MCqV9+laJJc4qCfOGBmuN6c1NZtcJMk2mMske2uSqsJ+xO1X+XWYX8BhjrmkCXJm8eTOU
+	 CgVE7i0/cKt8jkWtRqnSwt4gYVDTiX+I5tZxrxTb3KL3LASKx4NqXpUVm3B5uSTVfhw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797289295;
-	h=DMARC-Filter:DKIM-Signature:Date:To:From:Cc:Subject:Message-ID:
-	 In-Reply-To:References:Feedback-ID:X-Pm-Message-ID:MIME-Version:
-	 Content-Type:Content-Transfer-Encoding;
-	bh=ZT9b+CjGk9A6YOH7JxNmZkSjorQB5gGIQb24FlkV64o=;
-	b=XAyccG6WYQBh5gsGC6m2djsQuil4i9xgjxAqUWVb/MJo91CBIDdjFJafdiXQcu93DRid
-	 daYKK+k85x8r690IqCaB8LyMilUN3VBbEn1EKH8B7fZKh4xcPixYxNuPv7byce48PZ7C6
-	 MNfU4Xq2DhMkgOz6srJFojqYvYWq6W5LD+2shikBhrpptkcBGQVhMn/6A3WJKJGJHzYsd
-	 vH68oaDsaIf6E6r6MALLyujP8uw0AtAdA38+2ngOkWLwBsOCUwo205wuoA6Kjrf1tgXlS
-	 6IDBG3smqIF59MSfUlZzCKQZXyqp9ak6cbgOa3MjgT2ItAf+i/sqlbNNQzQIwzEsNGQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797291519;
+	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
+	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
+	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Message-ID:Date:
+	 MIME-Version:User-Agent:Subject:To:Cc:References:Content-Language:
+	 From:In-Reply-To:Content-Type:Content-Transfer-Encoding;
+	bh=qFpC5EvRj7Om8t8xlst0jamUkcKIsVqDvs52oLvxV7o=;
+	b=B7WOLXdHkwAzMgAuMjrqF8YNZp0/pmciTm/kTpIF2nQ47icvOkSQ7iYTIM2wgNG1QxP+
+	 xiL3/x5sjgsEs0uuLjazS9tF3WyX0Dg+HeOFHd3v4K9NBr3bAvegZg4mMQomk4pkkU7eS
+	 7fhHX+fcu8zCg2+RtIxl8IaIP4ElVvgUyy/FcnfUduzrjLY0YCtVtyvlBJfSoUPQiOxPd
+	 vjHnaQArT+m6rwhJr6cPuP++z+17whDrO7xdZ5iBSf1MP084sAcz56QrEd6LoY94BCOt8
+	 AOPZ7p97hPtmJeZuZf+S09X65t9oiYeOR+jzvAYyIcZl9cKKvmd1zdcm9JPY8XytAfg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=proton.me;
-	spf=pass smtp.mailfrom=proton.me;
-	dkim=pass header.d=proton.me header.i=@proton.me header.a=rsa-sha256 header.s=pzl5obnx3be2ngig4z6u6e6djy.protonmail2 header.b=lbfj10Jl;
-	arc=none smtp.remote-ip=79.135.106.102
-Received: from mail-106102.protonmail.ch (mail-106102.protonmail.ch [79.135.106.102])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dmarc=pass header.from=linux.intel.com;
+	spf=pass smtp.mailfrom=linux.intel.com;
+	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=hBZKKn6Q;
+	arc=none smtp.remote-ip=198.175.65.9
+Received: from mgamail.intel.com (mgamail.intel.com [198.175.65.9])
+	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3127A606A33B
-	for <regressions@lists.linux.dev>; Mon, 14 Dec 2026 23:01:27 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 3127A606A33B
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=proton.me
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=proton.me
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 04E6D606A324;
+	Mon, 14 Dec 2026 23:38:37 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 04E6D606A324
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.intel.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.intel.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=proton.me header.i=@proton.me header.a=rsa-sha256 header.s=pzl5obnx3be2ngig4z6u6e6djy.protonmail2 header.b=lbfj10Jl
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=proton.me;
-	s=pzl5obnx3be2ngig4z6u6e6djy.protonmail2; t=1797289277;
-	x=1797548477; bh=ZT9b+CjGk9A6YOH7JxNmZkSjorQB5gGIQb24FlkV64o=;
-	h=Date:To:From:Cc:Subject:Message-ID:In-Reply-To:References:
-	 Feedback-ID:From:To:Cc:Date:Subject:Reply-To:Feedback-ID:
-	 Message-ID:BIMI-Selector;
-	b=lbfj10Jl1xJ/aZNDakmOJhbMyuJ0gruYSQJ7NgGIHe99oAhLm7ClAn/hzyL5uniju
-	 bipOpTabKDpP2QfRyGDTIlOgzdwhlrjE58xilX1gh25hkPBvcsJqnxAwkM6W5UEdym
-	 KLV64/l5FvSwqwD1f0DOi/ZMOVvEWy7kgI5o0Eq87zH6VedcKd7hfqZdqG6xOL0yok
-	 zWVNh1ZP8Uav3r3VI3M7qyBxEAFGR8w95+cDRMCMXqAJM6X4ABiPNiEb5RAikYNq5P
-	 1vordGtXHcpxCH4JcnT23c1gsNlU+bnJdJHDEE3j0aKH0ECJhJ1UVgqY3woYy7V2IQ
-	 P/T+lUa0sfEnA==
-Date: Mon, 14 Dec 2026 23:01:13 +0000
-To: Sasha Levin <sashal@kernel.org>
-From: "matt.doerr" <matt.doerr@proton.me>
-Cc: "stable@vger.kernel.org" <stable@vger.kernel.org>, "regressions@lists.linux.dev" <regressions@lists.linux.dev>, "macro@orcam.me.uk" <macro@orcam.me.uk>, linux-pci@vger.kernel.org, Bjorn Helgaas <bhelgaas@google.com>
-Subject: Re: Regression due to e9e726107170
-Message-ID: <6ho4QYQPlVCl8-Z4kmYbtExxRMiv-a7UeOQYEtrwc4eoVFlGqZONPsLHww9eJQ7U21O4x2hZ-BENmqNnZkFkSh-1t28YtIcEPDHFIjA6Ndc=@proton.me>
-In-Reply-To: <2026-12-14-1-daily-reply-0003@kernel.org>
-References: <fspGJefcb1lIGeuOswT1bKIsloYOL0r-wtq3O1oIGggfjtvuhW1J-9EYjkxRWmU12W-BgDRKYNTyGoTZNHpPu0DFb0GaCLuYmaVMaUFey6o=@proton.me> <2026-12-14-1-daily-reply-0003@kernel.org>
-Feedback-ID: 241567555:user:proton
-X-Pm-Message-ID: 1317d0bd47770d483a22543677fc46f45944dce5
+	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=hBZKKn6Q
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
+  t=1797291518; x=1828827518;
+  h=message-id:date:mime-version:subject:to:cc:references:
+   from:in-reply-to:content-transfer-encoding;
+  bh=qFpC5EvRj7Om8t8xlst0jamUkcKIsVqDvs52oLvxV7o=;
+  b=hBZKKn6QB65vJFX1zjsqEEGTCFlHt4qDYsLZQF5ads6LsdaYeqbvpwen
+   yDBLvGprE+JPImXmS49KyXQNOkq0MPCtxnOyJsXbNDW0f104xnW94P3i6
+   nFbRiPVXRQzAGE/uPVtjeq0XstvjLKNBHd3F2JkVATD28W2NU5+rIEglf
+   xlYVHFQwVzuocZhvHWAPHQ7NWJRwh1M8e9QcEPPkCcrOVvkERiZYcOgP2
+   2rlKp6bXOH8MxEGOXQkoB8PxGmGhb1Op0BNi/P8cDELnc8gic6q3H5JlA
+   5wnCcWtx1JlzJ1i6QAiuMdrJtMgqdiPh/0WIB2Id+6NmxUgl/nlMRatfs
+   Q==;
+X-CSE-ConnectionGUID: wo6PqShqTRCJO2ghdB6m4A==
+X-CSE-MsgGUID: vbDgN6/2RP+M4vITQMQUWQ==
+X-IronPort-AV: E=McAfee;i="6800,10657,11996"; a="6270775"
+X-IronPort-AV: E=Sophos;i="6.29,101,1794902400"; 
+   d="scan'208";a="6270775"
+Received: from fmviesa005.fm.intel.com ([10.60.135.145])
+  by orvoesa101.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 14 Dec 2026 15:38:37 -0800
+X-CSE-ConnectionGUID: /nzN0tvAROSaP+0C5CoLGQ==
+X-CSE-MsgGUID: BS98/L2FTzCoarGvyUB/tA==
+X-ExtLoop1: 1
+X-IronPort-AV: E=Sophos;i="6.29,101,1794902400"; 
+   d="scan'208";a="16890232"
+Received: from abityuts-desk1.ger.corp.intel.com (HELO [10.245.244.48]) ([10.245.244.48])
+  by smtpauth.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 14 Dec 2026 15:38:35 -0800
+Message-ID: <c77b31c9-3a86-4a18-8619-2b45451b3f92@linux.intel.com>
+Date: Tue, 15 Dec 2026 01:38:32 +0200
 X-Mailing-List: regressions@lists.linux.dev
 List-Id: <regressions.lists.linux.dev>
 List-Post: <mailto:regressions@lists.linux.dev>
@@ -64,64 +72,147 @@ List-Unsubscribe: <mailto:regressions+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:regressions+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+User-Agent: Mozilla Thunderbird
+Subject: Re: [REGRESSION] v7.3.8: xhci: Xbox-mode switch of GameSir/Zikway,
+ 2.4G dongle fails with -19, falls back to HID mode
+To: Yiyu Zhou <yiyu@yiyuzhou.io>, Saad Ahmed <saadahmedcronos@gmail.com>
+Cc: Michal Pecio <michal.pecio@gmail.com>,
+ Greg KH <gregkh@linuxfoundation.org>, Sasha Levin <sashal@kernel.org>,
+ Dennis Wissel <dennis@dsine.de>, stable@vger.kernel.org,
+ patches@lists.linux.dev, linux-usb@vger.kernel.org,
+ regressions@lists.linux.dev, Alan Stern <stern@rowland.harvard.edu>
+References: <20261204100636.290515864@linuxfoundation.org>
+ <394c5518-a492-4bcb-8ddd-3918505873c3@gmail.com>
+ <20261213045223.2750860-1-yiyu@yiyuzhou.io>
+ <0220a556-d06e-4022-b16b-b0886a1a0973@gmail.com>
+ <20261213211800.2689178-1-yiyu@yiyuzhou.io>
+Content-Language: en-US
+From: Mathias Nyman <mathias.nyman@linux.intel.com>
+In-Reply-To: <20261213211800.2689178-1-yiyu@yiyuzhou.io>
+Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Transfer-Encoding: 7bit
 
-> Could you check that v7.4-rc7 hangs the same way on these machines, and w=
-hether [2] fixes it?
+On 12/13/26 23:18, Yiyu Zhou wrote:
+> On Sun, 13 Dec 2026 15:44:18 +0500, Saad Ahmed wrote:
+>> I am attaching the logs which are unedited except for my hostname
+>> and MAC address which I masked. There's dmesg, trace and lsusb
+>> for each kernel I tested on.
+> 
+> Hi Saad,
+> 
+> Thanks, the traces answer the question from my last mail.  The dongle
+> really does drop off the bus, on every kernel you tested.  From
+> trace-7.3.8-arch1-1.txt, summarized:
+> 
+>    66.150179  GET_DESCRIPTOR(DEVICE_QUALIFIER, 10) queued
+>    66.151886  Stall Error
+>    66.151986  same request queued again by usb_get_descriptor()
+>    66.153747  port 3-2: 0x000202a0 Speed=0 Link=RxDetect PP CSC
+>    66.155875  USB Transaction Error on the retry
+> 
+> The port reports CCS=0 1.9 ms after the STALL, so the -19 from
+> 6895dbdc19d9 is for a device that is really gone.  The traces from
+> 7.3.7, the revert build and 6.18.67 show the same drop, 1.8 to 1.9 ms
+> after the same STALL.
+> 
+> What differs between the runs is what the host does next.  The time
+> below is from the drop to the next "new full-speed USB device":
+> 
+>                    config read   next
+>                    before drop   enumeration   comes back as
+>    7.3.7           no            10.6 s        045e:028e, xpad
+>    7.3.8 + revert  no            10.8 s        045e:028e, xpad
+>    7.3.8           no            0.58 s        3537:1041, HID
+>    6.18.67         no            0.59 s        3537:1041, HID
+>    7.3.8 + :i      yes           0.47 s        045e:028e, xpad
+> 
+> On 7.3.7 and the revert build, the qualifier retry and then the
+> configuration read each waited for the 5 s timeout before the port was
+> reset, and the dongle stayed in XInput mode.  That wait is the hang
+> 6895dbdc19d9 removed.  6.18.67 fails the same way as 7.3.8, so 7.3.7
+> working looks like a side effect of that hang.
+> 
+> In my last mail I guessed that the qualifier request might be what
+> sets this off.  It isn't: with :i there is no STALL, and the dongle
+> still drops, 1.6 ms after the configuration read completes, during the
+> string descriptor read that follows.  Skipping the qualifier read only
+> moves the configuration read ahead of the drop.  Before the drop the
+> dongle reports a 153-byte configuration; after it re-attaches, it
+> reports 105 bytes in XInput mode (matching your lsusb -v) and 98 bytes
+> in HID mode.
+> 
+> Reverting would bring back the hang 6895dbdc19d9 fixed, so I'd rather
+> add 045e:028e to usb_quirk_list with USB_QUIRK_DEVICE_QUALIFIER, the
+> quirk you tested.  045e:028e is the Xbox 360 controller ID that many
+> third-party pads reuse, but the quirk only makes check_highspeed()
+> return early, so those pads would only lose the "not running at top
+> speed" message.  The margin is thin, though: with :i the configuration
+> read finished 1.6 ms before the drop, so it may not hold on every
+> host.
+> 
+> Michal, Mathias, would you take that quirk, or would you rather handle
+> a device that drops off mid-enumeration some other way?  If the quirk
+> is fine, I'll send a patch.
 
-Yes I can confirm v7.4-rc7 hangs the same way. I applied the patch from [2]=
- and then v7.4-rc7 does boot correctly.
+I don't think the quirk is the right solution.
 
-> That points at a second change between 6.12.96 and 6.12.121. Could you bi=
-sect that range with the write still commented out?
+Seems that kernel v7.3.7, and 7.3.8+quirk only work based on luck, relying
+on usb core failing slow enough during enumeration so that the disconnected
+device has time to reconnect and debounce before next port init retry resets
+the device.
 
-Yes, I'll start bisecting that range
+I think USB2 devices need something around 100ms debounce before first reset.
 
-[2] https://lore.kernel.org/all/179543878283.1348.10115969159184460350@gmai=
-l.com/
+USB core doesn't really notice the disconnect mid enumeration.
+In kernel v7.3.7 the device had time to debounce until get descriptor URBs
+timed out. (5-10 sec)  before core (re-)reset the port.
+By then the port was already in 0x206e1 (connected, polling, Full-speed,
+  Connect status change) state
 
-Thanks, Matthew
+In v7.3.8 usb core immediately disables and resets the port as submit_urb()
+returns -ENODEV if link is down. So we try to reset a non-existing port
+3ms after disconnect.
 
-On Monday, December 14th, 2026 at 3:09 PM, Sasha Levin <sashal@kernel.org> =
-wrote:
+Port disconnect evet:
+   66.153747: xhci_handle_port_status: port 3-2: 0x000202a0 Speed=0 Link=RxDetect PP CSC
+Port disable (2ms after disconnect, write PED bit)
+   66.155987: xhci_portsc_writel: port 3-2: 0x000002a2 Speed=0 Link=RxDetect PP PED
+Port reset ( less than 1ms since port disable, 3ms since disconnect. write PR bit)
+   66.156103: xhci_portsc_writel: port 3-2: 0x000002b0 Speed=0 Link=RxDetect PP PR
 
-> > I can confirm that linux-image-6.12.95+deb13-amd64 works just fine,
-> > while linux-image-6.12.96+deb13-amd64 through at least
-> > linux-image-6.12.121+deb13-amd64 fail to boot.
-> [...]
-> > The issue starts with this patch: e9e726107170
->
-> Thanks for bisecting this. The same change is in mainline as 72780f796468
-> ("PCI: Always lift 2.5GT/s restriction in PCIe failed link retraining"), =
-and
-> v7.4-rc7 still has it. It is already tracked upstream as a regression on =
-a
-> similar Intel PCH root port [1], and there is a proposed fix that restore=
-s the
-> device allowlist [2], which has no maintainer reply yet. I'd rather take =
-the
-> upstream fix on every stable tree than revert in 6.12 alone.
->
-> Could you check that v7.4-rc7 hangs the same way on these machines, and w=
-hether
-> [2] fixes it?
->
-> > I tested v6.12.121 with the same `pcie_capability_write_word()` call
-> > commented out, however it fails to boot.
->
-> That points at a second change between 6.12.96 and 6.12.121. Could you bi=
-sect
-> that range with the write still commented out?
->
-> Adding linux-pci and Bjorn.
->
-> [1] https://lore.kernel.org/all/CALJR0nehJ5+d7MrPk8rxkNmee_1L5FFsvuF+-swK=
-1nyJ7oJJ8A@mail.gmail.com/
-> [2] https://lore.kernel.org/all/179543878283.1348.10115969159184460350@gm=
-ail.com/
->
-> --
-> Thanks,
-> Sasha
->
+Notice port  is still in RxDetect while we try to reset it.
+
+I asked Claude for suggestions to fix it, and result looks like something
+worth trying:
+
+diff --git a/drivers/usb/core/hub.c b/drivers/usb/core/hub.c
+index a435912c2c60..042b09019a00 100644
+--- a/drivers/usb/core/hub.c
++++ b/drivers/usb/core/hub.c
+@@ -5617,6 +5617,23 @@ static void hub_port_connect(struct usb_hub *hub, int port1, u16 portstatus,
+  		if ((status == -ENOTCONN) || (status == -ENOTSUPP))
+  			break;
+  
++		/*
++		 * Device disconnected, or disconnected and reconnected, during
++		 * enumeration. Don't retry immediately, a retry would reset the
++		 * port right when a device reconnects, without the connect
++		 * debounce. Leave the connect change pending, and let
++		 * port_event() handle it as a new connection.
++		 */
++		if (!usb_hub_port_status(hub, port1, &portstatus, &portchange) &&
++		    ((portchange & USB_PORT_STAT_C_CONNECTION) ||
++		     !(portstatus & USB_PORT_STAT_CONNECTION))) {
++			dev_dbg(&port_dev->dev,
++				"connection changed during enumeration, status %d\n",
++				status);
++			status = -ENOTCONN;
++			break;
++		}
++
+  		/* When halfway through our retry count, power-cycle the port */
+  		if (i == (PORT_INIT_TRIES - 1) / 2) {
+  			int prr_reset;
+
+Thanks
+Mathias
