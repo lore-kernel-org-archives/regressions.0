@@ -1,81 +1,81 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.48
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.49
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797268523;
-	b=ZiXo9klYuWxn4whNR3eyCrTzwR4W8TZzdxGgmXtPF4rJz3WlS3KYl+HKEKw7W8T6MNxJ
-	 4oyW0hnMZQLEVWkpsd3LibSMeN7TeHhsJXQdqaXUdMj3uFy+iAaRBka/8uM7gmXvqSqSX
-	 z4jboqOnR0fSehinISzU2gsLW5Oz7IXHqArw8ZHwY9i1MCOyXF60CJJX0DuEKMcM+n/Zm
-	 6kRGtAbncrjeJfeWvXqXJCDs8jxR3rRAZwRYOXDAGLa4nEAYLRHS+dPryuRE4TK7xYe2W
-	 kMnDCZ6+Yt/CGjSn+GENKXIdf6u9aUgH5nUN8ldQ7bs6bVS//3Nr71ENJZ9Zo59eeSw==
+	t=1797268532;
+	b=dyZMAkZOslNKT1FCIwYiK+3GyJL7ICkqxCMXQE2rZJLR5nwWtDg9ZDYLy8uOFhc58faF
+	 qYyWp70r6qmSo9oJ/FGqDggJtcfMdaqnLQgi9jLu1RVDGElWuHaQiGEtL6ysXQm2JBYi+
+	 90yNnVs+bJ79lJBOvEeXbnlpb6bcif8YNN3+31/ilZ/7zoeAjNc0dgSCxN7JL3lmxllDy
+	 waabxP7D6/5+OMqMCFCs9RoLTYVJ5C6ZPWg/Jg5iiWAVEASq3mtg/QYiH0AYFbkD+nj07
+	 aPowNj8nXxOz4LpINiw6LGZM5CZwgh6Q/BlzHx6e42u1MiR8XmGlYmB10OcOuwDAdcA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797268523;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797268532;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
 	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=9ME2dheQNrIWKTLdmZcTmq9vzmFyJDyRNNufs+1Pg/Y=;
-	b=HHM7Jxz8Vfrcn6SgWIzJTtI1FSb+w8ZD/eaaGJQjaYMh0SFGYJEPPjYQeoIb+/+/3uFZ
-	 RnvRlNzkCKG3zsLXt8flpAj8dfIxZvFk4dUk1ZxwoxeStaPio4WL6qRWIXyiLu6OBAus/
-	 bdHBYr0gJSlSBXTX7pu2Ojq0dLMNveqE3zu7+MRqbNl3VSc7DE6Lvm2DNHfgUrwppTGlW
-	 mfB5SVqSHuK0mLgPqp/K7kmBvIvSVth9OASa00KatxJW61ra3lEuIXQIKeQPz0q4xeUqU
-	 TcePIgB5zyNrBzwfJ6NPlqDooZ5yrfOfaKPJvkCcH8xmF9gQ9XBoP7TCvTGYxW7A0Cg==
+	bh=AB04JvA9kK0F2hlCMmIVibRO/AMtlfFL4hmRheOg1qY=;
+	b=wLenn3Fzj5DVtxkCkA+z7EtFpjMRdI88WozyHQdOKolEkleczQ9sCnIHQ66ZZl5db0jE
+	 X9UWquq9EDdgPcH069rCFzkaDolqCMKi0js04FOdxArYmwkex6vUpVIJzBKSbSg5PKvUy
+	 LlbQzatoYjkEOVg2PyFUuL1YWfgttdvLkVxciB0tLAmw52GsfuAUdGkfmuJCNuQvKtRLl
+	 Q8Cxti8Vm1LDs8xFSNEwy5NqRJbVqjpTdOUDdrfnXvMZRzUbK6KsmmjBIDBwWVwixiFSJ
+	 futkzzhKjbs/iCoOxZ5DWPuuaNvmWP3Gt7xNBrSOctMCAWUBg2xrZPieDCA2zglpTdg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=method-b.uk;
 	spf=pass smtp.mailfrom=method-b.uk;
-	dkim=pass header.d=method-b.uk header.i=@method-b.uk header.a=rsa-sha256 header.s=google header.b=DLu4HHOG;
-	arc=none smtp.remote-ip=209.85.221.48
-Received: from mail-wr1-f48.google.com (mail-wr1-f48.google.com [209.85.221.48])
+	dkim=pass header.d=method-b.uk header.i=@method-b.uk header.a=rsa-sha256 header.s=google header.b="Iws/EZO6";
+	arc=none smtp.remote-ip=209.85.128.49
+Received: from mail-wm1-f49.google.com (mail-wm1-f49.google.com [209.85.128.49])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4AC3F606A31D
-	for <regressions@lists.linux.dev>; Mon, 14 Dec 2026 17:15:23 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 4AC3F606A31D
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C894E606A32F
+	for <regressions@lists.linux.dev>; Mon, 14 Dec 2026 17:15:31 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C894E606A32F
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=method-b.uk
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=method-b.uk
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=method-b.uk header.i=@method-b.uk header.a=rsa-sha256 header.s=google header.b=DLu4HHOG
-Received: by mail-wr1-f48.google.com with SMTP id ffacd0b85a97d-490c3ae81d3so1876954f8f.2
-        for <regressions@lists.linux.dev>; Mon, 14 Dec 2026 09:15:23 -0800 (PST)
+	dkim=pass (1024-bit key) header.d=method-b.uk header.i=@method-b.uk header.a=rsa-sha256 header.s=google header.b=Iws/EZO6
+Received: by mail-wm1-f49.google.com with SMTP id 5b1f17b1804b1-49d05d51553so26732055e9.2
+        for <regressions@lists.linux.dev>; Mon, 14 Dec 2026 09:15:31 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=method-b.uk; s=google; t=1797268522; x=1797873322; darn=lists.linux.dev;
+        d=method-b.uk; s=google; t=1797268530; x=1797873330; darn=lists.linux.dev;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=9ME2dheQNrIWKTLdmZcTmq9vzmFyJDyRNNufs+1Pg/Y=;
-        b=DLu4HHOGTcTQeDwMhFx41/Bjvl7CvNzJ4zZqh9EN9lXxLp47eEJrIfRXoG9N+ruM3g
-         lyY2H73/SvEX+HmpEBHhS0e0B0pp41noyTzmy5xJ9PpqwbnA5TpQNxwaEW9RaZlQF78x
-         /lKOtOklwlFOGgTWQr6YX/4vL8MLlU+uWR284=
+        bh=AB04JvA9kK0F2hlCMmIVibRO/AMtlfFL4hmRheOg1qY=;
+        b=Iws/EZO6fQ1O6krLdwykBIdSJAm8MJJzXygBwx2hPwrn6rQVCBX27+knIYV0DKkUZn
+         TpvLq9RfAu7BZAK4KjIRvoo6N6yKWzZHOY+5gRMbSqjMdi/pffg6Ent/HU1ynOww43ek
+         /tlDrwkwoPH2EHpAia4KmiJrmyfHoWqPFvkmI=
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797268522; x=1797873322;
+        d=1e100.net; s=20260707; t=1797268530; x=1797873330;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
          :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=9ME2dheQNrIWKTLdmZcTmq9vzmFyJDyRNNufs+1Pg/Y=;
-        b=UZxNya/LQ17VRqkRnj9x5+O0gd5JXh5mVsg2P9BeFKzHhk4qZqQHwiWBFfYSMtvQXy
-         CL/DPzvxKFJ7FRiisJQoELA/Hlc9DX0G4nmu1ayY8U4esDi5Dt+W8vVE/B1ORJ7n9QR/
-         lMbzu92ousixFhPD1jwJ9Y9N4D/xGmfgos/eQ7sPZSDTmx/3U9YDIWz1nFqRXpeba0Y5
-         QXhaklZ3XdmrEs29JZV+30jYVJbXS/ExhrpnggUqnzo6Ddp+AUbV03BQ9uqtsgEBQcsU
-         d+LWR+MB3KbFjDmvLc7dqdb7ei41GkShJZnZ9aSOZeyoNjOKOQdjRRbbWk0vXPn9jcsX
-         PJDg==
-X-Forwarded-Encrypted: i=1; AL+hErFpdhHLGRfOFZfAOszsDX98dzmKTJt9nF5gGpySTeG+YUhd780iGBHzvdm5D19mCgC2s13ITUePS8Rl/A==@lists.linux.dev
-X-Gm-Message-State: APuU4Z/t1yjIO0P9Qyj3lDP4IcapGTUZYJJbYZu2gyWqshpxGh7osux2
-	l67tjBZ6ro6iSoQBwKtnl8ytrkGEtwUqI418aXYzzkUlvEUNmhh7SaZ5UgBvZAl9K+k=
-X-Gm-Gg: AZFdTZc1SJue6OsW3eyXDFdOAZ4IeUn3Is72qQ+Cbp2zA2lSbHiVfy6nWSHpJPw8n2w
-	fVESk4Rd5tm2GIjjsgaRQlCuOHtzuMS645/ivr6FI1EcTDqkIN3XAZC5D8eRDo/fEHlpI39Mfo3
-	QQ5GSPAbTnAf49Bqm6Nopi9IUJM4IMfWt14Xm9xdoma5jLed47X6KIv/gwffqRZJ6B1uiAg6PGE
-	BIKNNhZlrQlTTGUeO8TnQhgT1PY3EPytrhwfTMzGxwav+jD/Zc0YJS/jX0ml5Bm2dq0NKs3V1qK
-	3WeWxnX+YdHBgl64Sfc9w5fBUMHuRMAvtupAa5Ph7YND75rY0LOWSbxqWiZGAr8v4Ns8ovvowJb
-	6gHfO0utahJhwHVNnBM9x6X0zIb6A15jdjrCrXp1+mGUu7iIXd4B6I76L31oPVd9eQAeuiJIAR1
-	6NPCJxDIare4dPpgZ3Q+99ZzADe97jQnKXsmqdJYEzAp5oLVKqkvR1rl6+4BJ+U/C+QdTxzZKrg
-	kluJ0n5Pwmsut0gcP7UxyPfOV+gUCOoqFFcpImH3FfORbfSFkO0wEZJKkxQXksH6QGZ9tRibILq
-	WP1ATeHbJhGnLFgsBya8FsEx68EOeZ42i1mchtGh+K+/yu5o8+uErhMyyhbRZFbG/d69tIvU/fd
-	ATXltAfBwpfTpCC4zFwYKS2/28okhZoMyOpyN9kOVjBwo/5Y=
-X-Received: by 2002:a05:600c:468a:b0:4bb:7bee:5496 with SMTP id 5b1f17b1804b1-4bc34d238b9mr142463385e9.13.1797268521724;
-        Mon, 14 Dec 2026 09:15:21 -0800 (PST)
+        bh=AB04JvA9kK0F2hlCMmIVibRO/AMtlfFL4hmRheOg1qY=;
+        b=i3dQxEZEz3LATYIcNa5Hsl9BD2aUnQkMyHloTR9oNBSxLJSxim0j0KZPbalJFZMJz5
+         vSPEOqCsvnmjazMwnmmSL18v2OkWsdgmahffLq1q95AiLSVZgFaSyp4Dv9j7UQ/NliWq
+         l3ySE+JLqaSk7m3eCZ3f9Em/j+8GWtrMG8uUudU3xuyGHRnL5HnrUOzl2PQJ93F7wf27
+         Y9YSAEagiZJPuzC5kvFzJDPJNRVnR1RSdBPg6KLAgtJcJNOpw/KPyiYJU7ie+NWAZqj7
+         OUKt02xnJeW5Q1dmKIO5DDZ9jJGvwV55molBBcnlSpPOSa4+hOziEOVk/PvIle11iCQX
+         svJQ==
+X-Forwarded-Encrypted: i=1; AL+hErHx95FrVnQHywVTAt3jCwokbVq7CEwwHKOwZkBAsGsZVBP9Dr1HHbmOWIsLBNDZXixG95HE8J2ZWKAt+Q==@lists.linux.dev
+X-Gm-Message-State: APuU4Z/y5hng0r6uhKxrSGtYrqsSomASoYQ7jItPaeL8TYQwFx0TNyfz
+	WExrO9Ieq/lUoFuuzFtH4W4IHApQ1GP+eqBHxpDauTY64vnnyobhhm0Hji9gYJxs59A=
+X-Gm-Gg: AZFdTZeAIxu+A+bpYSE9qXjRRqddovMe5Bm+po3SK74D7+tT79MbjL3AtFZRPXSZr4G
+	t0nkx1yNV4gj4bU5yJEBypDbj8Lt1H4M53qkQPcPveLbFNuGB/bWe84emF2M/h/NvYwrpGl4Q3u
+	GsxXVITJDHZD9CjS8R2lGkk9wG1PF3NNscGH8nXu+XxXBVba42tRARMnuzD1xmSMMJGY0xYlyJ5
+	jJxhurl1iTz7wp6raLXt+SsKhhMxJqZabimfzHZbll3X88m7GFWu4pTxbCCqr0aZye2jQb5IQUn
+	SaP7LJHKZbQcpVddL6wIUHiBaDCZXBPVgyR83c/B/w94EKRb9HZP+V9lkh6tR6+HBWhA2uppBIT
+	ZDg1wM6+Xp1Q2oK4MkKhWHA3NtnSsWh89oXCNal2UyxXmYeoHR1Uc2AlBOGGb9gdxh4Zs/81GIC
+	bgLF8LCPqFRTJFlvuMWdebk0VQMKSYdsfzUKpATJrZaMVIcJHJhhIkrsckDa2Jz5rb8uWsxUuYC
+	t8l68FjgFmIm+aYHSum9Z+TQ6t5PI1fP9WLzZvLwHwGmob+skdU17TntL338nhE4zTVCMuLg0cy
+	njWOHdWAD8ren56Z/apM6pNdizRuAC9XZvHcj43PEGFOJZSrdo1YfYMl7ivdmstnCsbxwGiq991
+	nBG/Ptq4mjufgXOjVNFoDGBz75TDyOCsdCgaIuS7lhfiL6Qk=
+X-Received: by 2002:a05:600c:310f:b0:4bb:d968:7cd6 with SMTP id 5b1f17b1804b1-4bc3688d821mr123778575e9.8.1797268529438;
+        Mon, 14 Dec 2026 09:15:29 -0800 (PST)
 Received: from mbl-desktop5.home ([193.9.15.111])
-        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bd87fca15csm19546785e9.4.2026.12.14.09.15.20
+        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bd87fca15csm19546785e9.4.2026.12.14.09.15.27
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Mon, 14 Dec 2026 09:15:20 -0800 (PST)
+        Mon, 14 Dec 2026 09:15:28 -0800 (PST)
 From: Michael Mulqueen <mike@method-b.uk>
 To: Dominique Martinet <asmadeus@codewreck.org>,
 	Eric Van Hensbergen <ericvh@kernel.org>,
@@ -88,9 +88,9 @@ Cc: Christian Schoenebeck <linux_oss@crudebyte.com>,
 	linux-kernel@vger.kernel.org,
 	regressions@lists.linux.dev,
 	Michael Mulqueen <mike@method-b.uk>
-Subject: [PATCH 1/3] 9p: fix i_size update race in getattr with writeback caching
-Date: Mon, 14 Dec 2026 17:14:24 +0000
-Message-ID: <20261214171426.1490134-2-mike@method-b.uk>
+Subject: [PATCH 3/3] 9p: fix NULL deref in v9fs_vfs_getattr_dotl()
+Date: Mon, 14 Dec 2026 17:14:26 +0000
+Message-ID: <20261214171426.1490134-4-mike@method-b.uk>
 X-Mailer: git-send-email 2.53.0
 In-Reply-To: <20261214171426.1490134-1-mike@method-b.uk>
 References: <20261214171426.1490134-1-mike@method-b.uk>
@@ -105,64 +105,36 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-From: Pierre Barre <pierre@barre.sh>
+The previous patch adds two early exits that jump to the fill: label
+before st has been set, so the code there dereferences NULL. A stat()
+on a cache=loose mount hits it, and so does any
+statx(AT_STATX_DONT_SYNC), which umount(8) does on every cache mode.
 
-With writeback caching (cache=mmap), v9fs_stat2inode() and
-v9fs_stat2inode_dotl() unconditionally overwrite i_size from the server
-response, even when dirty pages may exist locally. This causes processes
-using lseek(SEEK_END) to see incorrect file sizes, leading to data
-corruption when extending files while concurrent stat() calls occur.
+Only touch st if we actually got one.
 
-Fix by passing V9FS_STAT2INODE_KEEP_ISIZE when CACHE_WRITEBACK is
-enabled to preserve the client's authoritative i_size.
-
-Fixes: d9bc0d11e33b ("fs/9p: Consolidate file operations and add readahead and writeback")
-Cc: stable@vger.kernel.org
-Signed-off-by: Pierre Barre <pierre@barre.sh>
-Link: https://lore.kernel.org/v9fs/20251227180137.730385-1-pierre@barre.sh/
-Tested-by: Michael Mulqueen <mike@method-b.uk>
 Signed-off-by: Michael Mulqueen <mike@method-b.uk>
 ---
- fs/9p/vfs_inode.c      | 7 ++++++-
- fs/9p/vfs_inode_dotl.c | 7 ++++++-
- 2 files changed, 12 insertions(+), 2 deletions(-)
+ fs/9p/vfs_inode_dotl.c | 7 ++++---
+ 1 file changed, 4 insertions(+), 3 deletions(-)
 
-diff --git a/fs/9p/vfs_inode.c b/fs/9p/vfs_inode.c
-index 73776416902c..d9207b8c2308 100644
---- a/fs/9p/vfs_inode.c
-+++ b/fs/9p/vfs_inode.c
-@@ -1016,7 +1016,12 @@ v9fs_vfs_getattr(const struct mnt_idmap *idmap, const struct path *path,
- 	if (IS_ERR(st))
- 		return PTR_ERR(st);
- 
--	v9fs_stat2inode(st, d_inode(dentry), dentry->d_sb, 0);
-+	/*
-+	 * With writeback caching, the client is authoritative for i_size.
-+	 * Don't let the server overwrite it with a potentially stale value.
-+	 */
-+	v9fs_stat2inode(st, d_inode(dentry), dentry->d_sb,
-+		(v9ses->cache & CACHE_WRITEBACK) ? V9FS_STAT2INODE_KEEP_ISIZE : 0);
- 	generic_fillattr(&nop_mnt_idmap, request_mask, d_inode(dentry), stat);
- 
- 	p9stat_free(st);
 diff --git a/fs/9p/vfs_inode_dotl.c b/fs/9p/vfs_inode_dotl.c
-index b224a0893177..2cef6af94df2 100644
+index e7b7053c82f2..69b37148d358 100644
 --- a/fs/9p/vfs_inode_dotl.c
 +++ b/fs/9p/vfs_inode_dotl.c
-@@ -471,7 +471,12 @@ v9fs_vfs_getattr_dotl(const struct mnt_idmap *idmap,
- 	if (IS_ERR(st))
- 		return PTR_ERR(st);
- 
--	v9fs_stat2inode_dotl(st, d_inode(dentry), 0);
-+	/*
-+	 * With writeback caching, the client is authoritative for i_size.
-+	 * Don't let the server overwrite it with a potentially stale value.
-+	 */
-+	v9fs_stat2inode_dotl(st, d_inode(dentry),
-+		(v9ses->cache & CACHE_WRITEBACK) ? V9FS_STAT2INODE_KEEP_ISIZE : 0);
- 	generic_fillattr(&nop_mnt_idmap, request_mask, d_inode(dentry), stat);
+@@ -492,9 +492,10 @@ v9fs_vfs_getattr_dotl(const struct mnt_idmap *idmap,
+ fill:
+ 	generic_fillattr(&nop_mnt_idmap, request_mask, inode, stat);
  	/* Change block size to what the server returned */
- 	stat->blksize = st->st_blksize;
+-	stat->blksize = st->st_blksize;
+-
+-	kfree(st);
++	if (st) {
++		stat->blksize = st->st_blksize;
++		kfree(st);
++	}
+ 	return 0;
+ }
+ 
 -- 
 2.53.0
 
