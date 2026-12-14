@@ -1,60 +1,86 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=185.70.43.97
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.53
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797263206;
-	b=TO0UVn+cgRGBs7y4NPvb0PUaRRCaYGwppBh6WYUtI2ZOuVVIVNRACzA+k4d1KWGdorsV
-	 Ktp5a6ggqEF0+fBmlqy9ql0NnyY9KKOhznMYVVpn/rBaFEOLvwLpJwrjal416kQgsxSgQ
-	 mkUti1bx6rUzCa2BTjaf5uYT/7nymZZrTcRj3ak+2gUn+u9GKPQhfsAHG/ZBsdDKT4mrD
-	 5dekVRg4NfbuUBtYQ1XdOyWZTG1DIW6PyXmmoW0ayCp5KVxOmu7H1Fg+c/KaYWzgMwFlo
-	 2pnNkQtFJL+e7Q+BCtNs61KxiH0WsEoTJe9nGKkV8BAdaCM/JoIm1466+e7N5APDuyQ==
+	t=1797263506;
+	b=BOW8nsPHNBfN5ka9hdy7Y78OWiQ1OOn7SdrZ0IBGHGlZpYnblLW/muEeZIwtUvFBTXLo
+	 CcPe6v27G7/Tskj7pLC6aUjcgAmZzQpX2RFQg49fYe+61lCm+w5GbaisIboaZUzw9PDAv
+	 nUjuxfzuFhxRVcVTEyyXPPSumbhPRfX+WD/fwX+V8NcbOBUFJZREAM1XGFU2GuefjKa/+
+	 yNlxjMPSjGXZ1UK7EnZwWUR6BLejYMn3EZltfgb1kWuJn1sWjy8nclCmOfQhndayd/D3X
+	 ghiVmP0Z5yj6fsnxtzsy5AsLfr/bp150bbEOfiLXmleQAUvSUGoN37kZZ4FgCU3UjVA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797263206;
-	h=DMARC-Filter:DKIM-Signature:Date:To:From:Cc:Subject:Message-ID:
-	 In-Reply-To:References:Feedback-ID:X-Pm-Message-ID:MIME-Version:
-	 Content-Type;
-	bh=FU5I4GCGGCeavKNMW+NadDTiHf6aAOOynV6eNwQwTtU=;
-	b=3QUf49guB9DWxwfwv+PVIv6nswZL7t0345myKge5w4Ihn2hQjazXlu1jmOUGh5D2/hqD
-	 75JIP/niChF4rcZ/PR0BPYdnj9wfe94u4Z2oDSvSX7OmKXZhxrZ+uxXqJ3mS5nTVu8Nhi
-	 HFyGCvczzkSkAFO0uBRrQTweWuQ7hTqGNmuryz7x+4zMXjxkoE151DBHPU7Yf7OELXKZv
-	 DdqiXoCIfF0u9nmXCUKpB13/ZP8PvqdRR7T1YpoQY5AWNSd7BPrFePMDzU2FHUNH8mrfI
-	 LE/GDcguGOjcQIP9S+lVHJvzOp0JBsTdZSO4MU9iZqIUNcsoRbNDDwZ9ajtGHwJLcGg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797263506;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 Message-ID:Date:MIME-Version:User-Agent:Subject:To:Cc:References:
+	 Content-Language:From:In-Reply-To:Content-Type:
+	 Content-Transfer-Encoding;
+	bh=VdktwR4eLw5owfvGClwatdYZX9PbAtmR8R6snArSl98=;
+	b=zKCv8cQI5vV56n/Huid7pPpq9uaAb6khXZ5V+NiPmLXdbpFlR7rrQUPw02KgTK+B7neQ
+	 tQ7DegaipVoLDBz7TKgaS00HlSxFKTfKO90DImISXRQfh4JcVlBKEh8erARIb/uUTbl9g
+	 /4jP5JkV6BAP0kec2/+X2JZuS81UM6yNUoaPmudrSrH5fRTWahCRNqi2X128kWUmdQTUH
+	 Ao0Goq49mHxHvYRhzYfQZK6ZZ+YFE48d+Hb9dat97xh2ZxkBOTyNXm3gzIvJER1wOshfd
+	 EBYNe3yWQ4wZr96bWTPP1Vu0a4cQ56qlz+mv2Y2xNWjw1KCiAG3YOokgNvTOwmt/wPQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=prophecytech.org;
-	spf=pass smtp.mailfrom=prophecytech.org;
-	dkim=pass header.d=prophecytech.org header.i=@prophecytech.org header.a=rsa-sha256 header.s=protonmail2 header.b=lOtlKqeB;
-	arc=none smtp.remote-ip=185.70.43.97
-Received: from mail-4397.protonmail.ch (mail-4397.protonmail.ch [185.70.43.97])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	dmarc=pass header.from=method-b.uk;
+	spf=pass smtp.mailfrom=method-b.uk;
+	dkim=pass header.d=method-b.uk header.i=@method-b.uk header.a=rsa-sha256 header.s=google header.b=H6qOMx2X;
+	arc=none smtp.remote-ip=209.85.128.53
+Received: from mail-wm1-f53.google.com (mail-wm1-f53.google.com [209.85.128.53])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6C760606A31D
-	for <regressions@lists.linux.dev>; Mon, 14 Dec 2026 15:46:45 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 6C760606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=prophecytech.org
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=prophecytech.org
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3E795606A327
+	for <regressions@lists.linux.dev>; Mon, 14 Dec 2026 15:51:46 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 3E795606A327
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=method-b.uk
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=method-b.uk
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=prophecytech.org header.i=@prophecytech.org header.a=rsa-sha256 header.s=protonmail2 header.b=lOtlKqeB
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=prophecytech.org;
-	s=protonmail2; t=1797263193; x=1797522393;
-	bh=FU5I4GCGGCeavKNMW+NadDTiHf6aAOOynV6eNwQwTtU=;
-	h=Date:To:From:Cc:Subject:Message-ID:In-Reply-To:References:
-	 Feedback-ID:From:To:Cc:Date:Subject:Reply-To:Feedback-ID:
-	 Message-ID:BIMI-Selector;
-	b=lOtlKqeB9/8WQq/p13xeTimfw20Vj4kYKkXDOZ38RYyXvi4xyUt97Mvq6S48m6hoN
-	 MToVxobSHid5gYu89kByHVm6dCMxke/nA7WXgSw4kzcyMNCRJTMPzEpY/NDw2gmVJw
-	 p9ixJvUD48KZ/tOfDD97poAkHH3Z0TdkerfS6Y20oNuLfzrEV7lLf5sdrYTYdNhkru
-	 9fziPGU9unsL1fFvFjJHSdc4YVUAmxOs5QKbcLIVHTmqk4s+UCIxvVCxnhjLqlY1dJ
-	 N4jdqQl/E8hf2ts16PUWp5KHn1uw+hFo8oegRqHgeOWzo2iWxOu+M5TRnMKU7Ogg12
-	 KN2Y9z9f7pv+g==
-Date: Mon, 14 Dec 2026 15:46:25 +0000
-To: Bjorn Helgaas <helgaas@kernel.org>
-From: Daniel Walker <daniel@prophecytech.org>
-Cc: "linux-pci@vger.kernel.org" <linux-pci@vger.kernel.org>, "regressions@lists.linux.dev" <regressions@lists.linux.dev>, Bjorn Helgaas <bhelgaas@google.com>, =?utf-8?Q?Ilpo_J=C3=A4rvinen?= <ilpo.jarvinen@linux.intel.com>, Lukas Wunner <lukas@wunner.de>, "Maciej W. Rozycki" <macro@orcam.me.uk>, "stable@vger.kernel.org" <stable@vger.kernel.org>
-Subject: Re: [REGRESSION] 7.3: NVIDIA dGPU BAR1 enumerates at 256 MiB instead of ReBAR size on Lenovo Legion 5 Pro Gen 7 (Alder Lake PEG 8086:460d); state persists across warm reboot
-Message-ID: <NDNktz1AKq7HBowBVQKaDglTkShXDUXucz_Kn2owZID07aR_jSiXOP1oDwmM-tZAdTUnrVwO5J_h4ewpdTuMQwBFht1XII2mxMiLBUMNDYc=@prophecytech.org>
-In-Reply-To: <20261206235501.GA1296680@bhelgaas>
-References: <20261206235501.GA1296680@bhelgaas>
-Feedback-ID: 123246021:user:proton
-X-Pm-Message-ID: f96cef9d41819676387134e7e2e3009ad639283d
+	dkim=pass (1024-bit key) header.d=method-b.uk header.i=@method-b.uk header.a=rsa-sha256 header.s=google header.b=H6qOMx2X
+Received: by mail-wm1-f53.google.com with SMTP id 5b1f17b1804b1-4ba013938d7so35977505e9.2
+        for <regressions@lists.linux.dev>; Mon, 14 Dec 2026 07:51:45 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=method-b.uk; s=google; t=1797263504; x=1797868304; darn=lists.linux.dev;
+        h=content-transfer-encoding:content-type:in-reply-to:from
+         :content-language:references:cc:to:subject:user-agent:mime-version
+         :date:message-id:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=VdktwR4eLw5owfvGClwatdYZX9PbAtmR8R6snArSl98=;
+        b=H6qOMx2XJdwDN0+NUA0Pw7hnborgVB8ziPMAr6MlraRz4TafcqGWq55q61S3WEUM+K
+         4BFglsSBq4MrTvsWX9mFNV5I0Hs2O6nKU7ggtQqLevneOb/JiKilai3IzpNW+y2LVikE
+         4z82YlnvG0YXzyWEA/bpm/BrUEtI7ZWTZwWro=
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797263504; x=1797868304;
+        h=content-transfer-encoding:content-type:in-reply-to:from
+         :content-language:references:cc:to:subject:user-agent:mime-version
+         :date:message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=VdktwR4eLw5owfvGClwatdYZX9PbAtmR8R6snArSl98=;
+        b=XOjBj6K4Tv0SyqmybEk7m61GF3WArwsVJ+YC0YiMMxLnRoHBBPEMt8EnRG1+IUqquc
+         ImPTbTx41L7RTc8CMx4c2aAi+Ak0nbRK09LnPW1yzjI/7i4hG9Q3idBSMmltpdUJ0bHs
+         OLAOUC40WMjHPnJc93x1xMVC8ky4N0WrQjWYLQE+/Ic8vq6Nx7Z3iW+nNwiFWbgEGHLc
+         OGWyi9Ofdqkv7A5C3DGtoepVJPkQsVTX3wGdUyWiPcXbRauugj2WhpN3Hed3W4aF+QWd
+         II0qJ366uoUfd82i1PWAYao+y78jhL4c986ZC8wRWQdItME2ysHLTFWo67dF2Jd+Be89
+         +k/A==
+X-Forwarded-Encrypted: i=1; AL+hErFPYjwORPv4QnrQMsyxVM5nNaP7QpDpyrI1EtG61waAOVzSifz1yxBmPgAVSys0n25z/8D6d+yhLgoHyQ==@lists.linux.dev
+X-Gm-Message-State: APuU4Z+eCiquTfKUoIgTSEKddMdDZO9XUgA1+E+J3ZwJB6JDLVUG21xN
+	8jkXS8x23CAkLdmS5d01ahrceorjqVRcDCPXvKZsw0oZn/W08aJCsIkFgORiBWpDSlI=
+X-Gm-Gg: AZFdTZeMUfgyeh1abKYltuC1OmBvmMNseFnM5enmycA2T22jetn7GziA27yc6Bru4Tn
+	JTUTY6qlrmVD4IjWzeCWlPx3DU9RIgJXAALCchoie9QkXUaWbwwLudEhle83YEkMdURJLl/1KxK
+	SXZbgLorACtc9RxRm7nvzaeTt4y0SR8RUXGHTR67gdVG+51VeQmtB20N5zSTJTFyDeGzYz3jNJA
+	nk5emQxx8ql2xQwxWo0h9N1/ck9octi1BH3dWUEjrKI+3cLZiV+IaE22apkjPkSG/rDHdvaY+XL
+	1QF1tK3fLKhsOhiKxi8MeFsLYZpPQHJnc0CyJarjWf1w8vGF8wKt66VDKnSRZOQPLu7eLrnu6eB
+	z3b6v0mldXZUKnirT/ZmspEFRLFIwgg8Try4c6s0Oa9ln+/hRWZQJFLHyQf1IOyMRga8oY0/V51
+	5WsWUHBbQ6om09enekPK+io+VvfxR8lrA+p3c5MtHLaCdtZIrpgXU/GsP3QiTWgows7SLISgKgD
+	bOjuZwZ+b+PWP4+0NglYYkyX1YAKD5hpvKAhirlIXKFZRzfLhtA7XPw5iG8wr/6RjIUBKEhvyuF
+	f6Vk++ikM3AJBgFuq5wOd/vjVzjdwMNbRt6rqLC9LqAH5yVWsIG5j/0iUB9zywwXVwfaD0esjq7
+	ahNfLaCnyMFu2jiP7cQnq8AyJoe0s/gZo2tjGyNZuiaQ=
+X-Received: by 2002:a05:600c:4f83:b0:4bb:5c5c:8130 with SMTP id 5b1f17b1804b1-4bc368754a5mr113560755e9.5.1797263504159;
+        Mon, 14 Dec 2026 07:51:44 -0800 (PST)
+Received: from [192.168.1.182] ([193.9.15.111])
+        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bc28ae4e83sm324195495e9.3.2026.12.14.07.51.43
+        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
+        Mon, 14 Dec 2026 07:51:43 -0800 (PST)
+Message-ID: <9adf8bde-1dfd-4b5a-9120-2c1efc5ac3ff@method-b.uk>
+Date: Mon, 14 Dec 2026 15:51:42 +0000
 X-Mailing-List: regressions@lists.linux.dev
 List-Id: <regressions.lists.linux.dev>
 List-Post: <mailto:regressions@lists.linux.dev>
@@ -64,130 +90,112 @@ List-Unsubscribe: <mailto:regressions+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:regressions+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: multipart/signed; protocol="application/pgp-signature"; micalg=pgp-sha512; boundary="------98215b9a3c1efe18cdfd709fe994e9dc70753548e1b10b825cd4b9999399bca0"; charset=utf-8
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH] 9p: fix data corruption with writeback caching during
+ concurrent stat
+To: Dominique Martinet <asmadeus@codewreck.org>,
+ David Howells <dhowells@redhat.com>
+Cc: Thorsten Leemhuis <regressions@leemhuis.info>,
+ Pierre Barre <pierre@barre.sh>, ericvh@kernel.org, lucho@ionkov.net,
+ linux_oss@crudebyte.com, v9fs@lists.linux.dev, linux-kernel@vger.kernel.org,
+ Linux kernel regressions list <regressions@lists.linux.dev>
+References: <20251227083751.715152-1-pierre@barre.sh>
+ <1667424.1771432276@warthog.procyon.org.uk>
+ <e2c960ca-7b29-45e1-b650-849fc357f8b0@method-b.uk>
+ <av2r8RSBGsPlDPPG@codewreck.org>
+ <e1ebced6-011d-497e-88c2-349fa5e2a54f@leemhuis.info>
+ <9e81be06-d779-47c4-8058-85ec4da66688@method-b.uk>
+ <axhzQFYqapjVVEUZ@codewreck.org>
+Content-Language: en-US
+From: Michael Mulqueen <mike@method-b.uk>
+In-Reply-To: <axhzQFYqapjVVEUZ@codewreck.org>
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 7bit
 
-This is an OpenPGP/MIME signed message (RFC 4880 and 3156)
---------98215b9a3c1efe18cdfd709fe994e9dc70753548e1b10b825cd4b9999399bca0
-Content-Type: multipart/mixed;boundary=---------------------f1538143f85a4eddeba99a596a9cef18
+Hi Dominique,
 
------------------------f1538143f85a4eddeba99a596a9cef18
-Content-Transfer-Encoding: quoted-printable
-Content-Type: text/plain;charset=utf-8
+Thanks. The hang reproducer is below.
 
-Agreed, the GPU isn't behaving well here. My guess is the 2.5 GT/s
-retrain resets it, so it answers with power-on defaults until its own
-init finishes. Linux never writes the ReBAR control; it goes from 0x801
-to 0xc01 by itself.
+It runs 16 concurrent O_APPEND writers against one file on a cache=mmap
+mount while another thread stats it, and prints "completed without
+hang" if it gets through. On unpatched v7.4-rc6 it hangs with all 16
+writers in the D state, with one waiting on writeback:
 
-The quirk also reads the device too early, though. PCIe r6.0 sec 6.6.1
-says to wait 100 ms after link training before config requests below a
-port faster than 5 GT/s. Here the first read comes ~30 ms after the
-retrain. Before ff8a969f7dc8, the timeouts on the empty 00:1d.0 port
-hid that.
+  [<0>] folio_wait_bit_common+0x134/0x360
+  [<0>] folio_wait_bit_killable+0x18/0x30
+  [<0>] folio_wait_writeback_killable+0x2b/0xa0
+  [<0>] netfs_perform_write+0x138/0xaf0 [netfs]
+  [<0>] netfs_buffered_write_iter_locked+0xf6/0x120 [netfs]
+  [<0>] netfs_file_write_iter+0xd6/0x1a0 [netfs]
+  [<0>] v9fs_file_write_iter+0x1b/0x40 [9p]
 
-Would you take a 100 ms wait after a successful retrain in
-pcie_failed_link_retrain()? With that wait, 10 of 10 test boots were
-good, and I've used it as my daily kernel since Dec 3. Happy to test a
-patch.
+and the other 15 are queued behind it in netfs_start_io_write().
 
-Daniel
+The requested patches will follow shortly.
 
+--- concurrent-hang-repro.py ---
+#!/usr/bin/env python3
+# Run as root; needs diod.
+import os, shutil, socket, subprocess, tempfile, threading, time
 
+base = tempfile.mkdtemp(prefix="p9h.")
+exp = base + "/export"
+mnt = base + "/mnt"
+os.mkdir(exp)
+os.mkdir(mnt)
 
-On Sunday, December 6th, 2026 at 3:55 PM, Bjorn Helgaas <helgaas@kernel.or=
-g> wrote:
+s = socket.socket()
+s.bind(("127.0.0.1", 0))
+port = s.getsockname()[1]
+s.close()
+srv = subprocess.Popen(
+    ["diod", "-f", "-n", "-l", f"127.0.0.1:{port}", "-e", exp],
+    stderr=subprocess.DEVNULL)
+for _ in range(100):
+    if srv.poll() is not None:
+        raise SystemExit("diod exited")
+    try:
+        socket.create_connection(("127.0.0.1", port), 0.2).close()
+        break
+    except OSError:
+        time.sleep(0.05)
+else:
+    srv.terminate()
+    raise SystemExit("diod failed to start")
 
-> On Fri, Dec 04, 2026 at 12:49:28AM +0000, Daniel Walker wrote:
-> > #regzbot introduced: ff8a969f7dc8
-> > #regzbot title: PCI: Legion 5 Pro Gen 7 dGPU BAR1 sized at 256 MiB sin=
-ce empty-port Target Speed quirk skip removed an incidental 2 s delay
-> >
-> > Hi,
-> >
-> > Follow-up with a cause and a tested workaround. Two corrections to my
-> > report first:
-> >
-> > - The range "v7.2..v7.3" was wrong. Mainline v7.3 is not affected as
-> >   far as I can tell; the failing kernels are the stable releases that
-> >   carry this backport:
-> >
-> >     ff8a969f7dc8 ("PCI: Skip Target Speed quirk on clamped ports
-> >     with no link")
-> >     linux-7.3.y:  6ef8cc5c3441, first in 7.3.4
-> >     linux-6.18.y: a3048a0145db, first in 6.18.63
-> >
-> > - I said the timing around the GPU port looked the same on good and
-> >   bad kernels. That came from journald receive timestamps, which
-> >   compress early boot. The real kernel timestamps differ by ~2 s.
-> >
-> > The commit itself looks correct. What it changed on this machine is
-> > how long the kernel waits before it first reads the GPU. With the
-> > real timestamps (7.2.15 vs 7.3.4, representative boots):
-> >
-> >   7.2.15:
-> >     0.5518  00:01.0: removing 2.5GT/s downstream link speed restrictio=
-n
-> >     0.5788  00:1d.0: removing 2.5GT/s downstream link speed restrictio=
-n
-> >     1.5788  00:1d.0: retraining failed
-> >     2.5828  01:00.0: [10de:25e0] ...
-> >     2.5828  01:00.0: BAR 1 [mem 0x00000000-0xffffffff 64bit pref]
-> >
-> >   7.3.4:
-> >     0.5341  00:01.0: removing 2.5GT/s downstream link speed restrictio=
-n
-> >     0.5641  01:00.0: [10de:25e0] ...
-> >     0.5642  01:00.0: BAR 1 [mem 0x00000000-0x0fffffff 64bit pref]
-> >
-> > 00:1d.0 is an empty PCH root port that happens to be scanned between
-> > the GPU's root port 00:01.0 and the GPU at 01:00.0. Its two 1 s
-> > retrain timeouts gave the GPU about 2 s after its own link retrain
-> > before the first config read. With the commit, the read comes ~30 ms
-> > after the retrain. Across my journal, every kernel without the commit
-> > (7.2.9..7.2.15, ~30 boots) was good; 7.3.4 was bad on 5 of 6 boots,
-> > and 6.18.63 was bad once.
-> >
-> > The GPU changes its own ReBAR size during that window. With an
-> > instrumented 7.3.4 (diagnostic reads only, no writes to the GPU's
-> > ReBAR control):
-> >
-> > - The first readable ReBAR control for BAR 1 after the 2.5 GT/s
-> >   retrain was 0x00000801 (256 MiB). On a failing boot it was still
-> >   0x00000801 at BAR sizing, and the sizing mask agreed (low
-> >   0xf000000c, high 0xffffffff).
-> > - With only 6ef8cc5c3441 reverted, the first readable value was
-> >   again 0x00000801, but it read 0x00000c01 (4 GiB) just before
-> >   sizing, after the 00:1d.0 timeouts. Linux did not write it.
-> >
-> > So the endpoint (or its firmware) moves from the 256 MiB default to
-> > the 4 GiB size some time after the link comes up, and 7.3.4 sizes
-> > BAR 1 before that happens.
-> =
+opts = (f"trans=tcp,port={port},version=9p2000.L,msize=524288,cache=mmap,"
+        f"aname={exp},uname=root,access=any,ignoreqv")
+subprocess.run(["mount", "-t", "9p", "-o", opts, "127.0.0.1", mnt],
+               check=True)
+log = mnt + "/app.log"
 
 
-> I don't have any ideas, but this doesn't sound right to me.  I don't
-> think it's legit for a device to autonomously change its BAR size
-> after it starts responding to config accesses.
-> =
+def poll():
+    while True:
+        try:
+            os.stat(log)
+        except OSError:
+            pass
+        time.sleep(0.05)
 
 
------------------------f1538143f85a4eddeba99a596a9cef18--
+threading.Thread(target=poll, daemon=True).start()
 
---------98215b9a3c1efe18cdfd709fe994e9dc70753548e1b10b825cd4b9999399bca0
-Content-Type: application/pgp-signature; name="signature.asc"
-Content-Description: OpenPGP digital signature
-Content-Disposition: attachment; filename="signature.asc"
+for _ in range(24):
+    try:
+        os.unlink(log)
+    except FileNotFoundError:
+        pass
+    open(log, "w").close()
+    subprocess.run(
+        ["sh", "-c",
+         f"seq 1000 | xargs -P16 -I@ sh -c 'echo xxxxxxxx >> {log}'"])
 
------BEGIN PGP SIGNATURE-----
+print("completed without hang", flush=True)
+subprocess.run(["umount", "-l", mnt], stderr=subprocess.DEVNULL)
+srv.terminate()
+shutil.rmtree(base, ignore_errors=True)
 
-wrsEARYKAG0FgmsgD0QJEIxG5w4adFS3RRQAAAAAABwAIHNhbHRAbm90YXRp
-b25zLm9wZW5wZ3Bqcy5vcmfBTQ+mb/2F9PGi0Qr6l1g5cI+thIHbHFhZnzxn
-yGXO2BYhBKmw+ejqL4ahTyV+vYxG5w4adFS3AADMngEArFYjKAjKFtHYHl5M
-UwRk7Xz2opQOzcnclqeAN7LoP/8BAO+xQemsTqm8XX6Jy6j0iXij+DzMX3hB
-+XsgZH7ivMED
-=FmUt
------END PGP SIGNATURE-----
-
-
---------98215b9a3c1efe18cdfd709fe994e9dc70753548e1b10b825cd4b9999399bca0--
+Cheers,
+Mike
 
