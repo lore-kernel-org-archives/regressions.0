@@ -1,99 +1,97 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.49
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.214.170
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797268532;
-	b=dyZMAkZOslNKT1FCIwYiK+3GyJL7ICkqxCMXQE2rZJLR5nwWtDg9ZDYLy8uOFhc58faF
-	 qYyWp70r6qmSo9oJ/FGqDggJtcfMdaqnLQgi9jLu1RVDGElWuHaQiGEtL6ysXQm2JBYi+
-	 90yNnVs+bJ79lJBOvEeXbnlpb6bcif8YNN3+31/ilZ/7zoeAjNc0dgSCxN7JL3lmxllDy
-	 waabxP7D6/5+OMqMCFCs9RoLTYVJ5C6ZPWg/Jg5iiWAVEASq3mtg/QYiH0AYFbkD+nj07
-	 aPowNj8nXxOz4LpINiw6LGZM5CZwgh6Q/BlzHx6e42u1MiR8XmGlYmB10OcOuwDAdcA==
+	t=1797270450;
+	b=ZCC27LiX+KAG3VvmStHi4VS+K+DaIEuizB3f+xLdCAc6jlXalk+cC/qZjFyM9XsLiMVQ
+	 X3UTZgbR8CcDI5EuVWAcaDa15meL/qadKg7JTEDbL8IG/iGQFh3Xc3gfHl16RmC6APtDS
+	 tR9DOfaI87wgyTnthzKztZ8KMpqqSMZ8eG7zPSVAwn6j8y65LGz2ZYMLXq715Cz0MK/dP
+	 EroR5clg0St//efinY0Nj3iY7r/YuVu+e640PmQsy7Z/IEueHmnfNkLp2CPoTYEhNAcQ3
+	 b7zJaLeYKLOtU+UWPYdkzqjVQVJhusbuWYkgEhMTrVell6mTl4z3WBs1tf27KmHADWA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797268532;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797270450;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
-	 MIME-Version:Content-Transfer-Encoding;
-	bh=AB04JvA9kK0F2hlCMmIVibRO/AMtlfFL4hmRheOg1qY=;
-	b=wLenn3Fzj5DVtxkCkA+z7EtFpjMRdI88WozyHQdOKolEkleczQ9sCnIHQ66ZZl5db0jE
-	 X9UWquq9EDdgPcH069rCFzkaDolqCMKi0js04FOdxArYmwkex6vUpVIJzBKSbSg5PKvUy
-	 LlbQzatoYjkEOVg2PyFUuL1YWfgttdvLkVxciB0tLAmw52GsfuAUdGkfmuJCNuQvKtRLl
-	 Q8Cxti8Vm1LDs8xFSNEwy5NqRJbVqjpTdOUDdrfnXvMZRzUbK6KsmmjBIDBwWVwixiFSJ
-	 futkzzhKjbs/iCoOxZ5DWPuuaNvmWP3Gt7xNBrSOctMCAWUBg2xrZPieDCA2zglpTdg==
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:Message-ID:Subject:
+	 From:To:Cc:Date:In-Reply-To:References:Content-Type:
+	 Content-Transfer-Encoding:User-Agent:MIME-Version;
+	bh=RG8Poyuqkkltsr0CQMg0N51ar50L586tW+MU2UXQO9s=;
+	b=4lvxxrzQO+IPt2bWMSDoS+b6BUUGjWBk2DkdaQdBezzk+po68uCo2TvQyfglpjcNpdbH
+	 Xi/MhgZO9gI5HmnIWBPMnRbpD2AgJdEMA9NQamELHGt7uYdLyg9SIoPp093bubUGvr8vS
+	 jCYfVDL6XgOSAWzXIAhL0eLf8DKnXZi7DWJQ6YqHUlIVYIkvao5E/vfMN/UenQotDb7mw
+	 IaHrReFfhojfMqkSxH6zR4TyWqo8cRPxvfusa14I01zXhhkbptxZOEPdwK+vChPoc+4P4
+	 tEFFUUfR4Z0oVA22nz58ul4S1GKDDtLtMBm8XFMKNrny1wmsKrXWMRKFQeoNN7FCDwQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=method-b.uk;
-	spf=pass smtp.mailfrom=method-b.uk;
-	dkim=pass header.d=method-b.uk header.i=@method-b.uk header.a=rsa-sha256 header.s=google header.b="Iws/EZO6";
-	arc=none smtp.remote-ip=209.85.128.49
-Received: from mail-wm1-f49.google.com (mail-wm1-f49.google.com [209.85.128.49])
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=FXCUNTpi;
+	arc=none smtp.remote-ip=209.85.214.170
+Received: from mail-pl1-f170.google.com (mail-pl1-f170.google.com [209.85.214.170])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C894E606A32F
-	for <regressions@lists.linux.dev>; Mon, 14 Dec 2026 17:15:31 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C894E606A32F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=method-b.uk
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=method-b.uk
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 75FCF606A31F
+	for <regressions@lists.linux.dev>; Mon, 14 Dec 2026 17:47:30 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 75FCF606A31F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=method-b.uk header.i=@method-b.uk header.a=rsa-sha256 header.s=google header.b=Iws/EZO6
-Received: by mail-wm1-f49.google.com with SMTP id 5b1f17b1804b1-49d05d51553so26732055e9.2
-        for <regressions@lists.linux.dev>; Mon, 14 Dec 2026 09:15:31 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=FXCUNTpi
+Received: by mail-pl1-f170.google.com with SMTP id d9443c01a7336-2f066274caeso23487635ad.2
+        for <regressions@lists.linux.dev>; Mon, 14 Dec 2026 09:47:30 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=method-b.uk; s=google; t=1797268530; x=1797873330; darn=lists.linux.dev;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=AB04JvA9kK0F2hlCMmIVibRO/AMtlfFL4hmRheOg1qY=;
-        b=Iws/EZO6fQ1O6krLdwykBIdSJAm8MJJzXygBwx2hPwrn6rQVCBX27+knIYV0DKkUZn
-         TpvLq9RfAu7BZAK4KjIRvoo6N6yKWzZHOY+5gRMbSqjMdi/pffg6Ent/HU1ynOww43ek
-         /tlDrwkwoPH2EHpAia4KmiJrmyfHoWqPFvkmI=
+        d=gmail.com; s=20260707; t=1797270450; x=1797875250; darn=lists.linux.dev;
+        h=mime-version:user-agent:content-transfer-encoding:content-type
+         :references:in-reply-to:date:cc:to:from:subject:message-id:from:to
+         :cc:subject:date:message-id:reply-to:content-type;
+        bh=RG8Poyuqkkltsr0CQMg0N51ar50L586tW+MU2UXQO9s=;
+        b=FXCUNTpiBsInJqGsl/Bxt1zMuSEoS693y9XBIPLYu6eMHoWYsmN9zuEaUZqJTvjZSp
+         Jy04aVRvm9S2qSsXEbrg749eo1JisNTbMjpKOAI2Zt011zWkAEQKt50ObId/NPjncjBX
+         fFVbD3zFnWpsxJNvLOvJkjXwcOMLj78Op3Dp2WnMFFwx09Cx9OUJcMV0PNm4af2jR1Vj
+         pwtKd01QggmK5BDMFz6iLU6JJLILr0cSyG1m8wOpRk/4vGnb/VrzS5L8wPin4S5kqRQU
+         wEw84QSnHMqiJxlgPbwyoiWlSGw0N4GcHO3ysamDp/rAGSwLqGrEbydKHMP7LwIqTE0E
+         lkJw==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797268530; x=1797873330;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
-         :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=AB04JvA9kK0F2hlCMmIVibRO/AMtlfFL4hmRheOg1qY=;
-        b=i3dQxEZEz3LATYIcNa5Hsl9BD2aUnQkMyHloTR9oNBSxLJSxim0j0KZPbalJFZMJz5
-         vSPEOqCsvnmjazMwnmmSL18v2OkWsdgmahffLq1q95AiLSVZgFaSyp4Dv9j7UQ/NliWq
-         l3ySE+JLqaSk7m3eCZ3f9Em/j+8GWtrMG8uUudU3xuyGHRnL5HnrUOzl2PQJ93F7wf27
-         Y9YSAEagiZJPuzC5kvFzJDPJNRVnR1RSdBPg6KLAgtJcJNOpw/KPyiYJU7ie+NWAZqj7
-         OUKt02xnJeW5Q1dmKIO5DDZ9jJGvwV55molBBcnlSpPOSa4+hOziEOVk/PvIle11iCQX
-         svJQ==
-X-Forwarded-Encrypted: i=1; AL+hErHx95FrVnQHywVTAt3jCwokbVq7CEwwHKOwZkBAsGsZVBP9Dr1HHbmOWIsLBNDZXixG95HE8J2ZWKAt+Q==@lists.linux.dev
-X-Gm-Message-State: APuU4Z/y5hng0r6uhKxrSGtYrqsSomASoYQ7jItPaeL8TYQwFx0TNyfz
-	WExrO9Ieq/lUoFuuzFtH4W4IHApQ1GP+eqBHxpDauTY64vnnyobhhm0Hji9gYJxs59A=
-X-Gm-Gg: AZFdTZeAIxu+A+bpYSE9qXjRRqddovMe5Bm+po3SK74D7+tT79MbjL3AtFZRPXSZr4G
-	t0nkx1yNV4gj4bU5yJEBypDbj8Lt1H4M53qkQPcPveLbFNuGB/bWe84emF2M/h/NvYwrpGl4Q3u
-	GsxXVITJDHZD9CjS8R2lGkk9wG1PF3NNscGH8nXu+XxXBVba42tRARMnuzD1xmSMMJGY0xYlyJ5
-	jJxhurl1iTz7wp6raLXt+SsKhhMxJqZabimfzHZbll3X88m7GFWu4pTxbCCqr0aZye2jQb5IQUn
-	SaP7LJHKZbQcpVddL6wIUHiBaDCZXBPVgyR83c/B/w94EKRb9HZP+V9lkh6tR6+HBWhA2uppBIT
-	ZDg1wM6+Xp1Q2oK4MkKhWHA3NtnSsWh89oXCNal2UyxXmYeoHR1Uc2AlBOGGb9gdxh4Zs/81GIC
-	bgLF8LCPqFRTJFlvuMWdebk0VQMKSYdsfzUKpATJrZaMVIcJHJhhIkrsckDa2Jz5rb8uWsxUuYC
-	t8l68FjgFmIm+aYHSum9Z+TQ6t5PI1fP9WLzZvLwHwGmob+skdU17TntL338nhE4zTVCMuLg0cy
-	njWOHdWAD8ren56Z/apM6pNdizRuAC9XZvHcj43PEGFOJZSrdo1YfYMl7ivdmstnCsbxwGiq991
-	nBG/Ptq4mjufgXOjVNFoDGBz75TDyOCsdCgaIuS7lhfiL6Qk=
-X-Received: by 2002:a05:600c:310f:b0:4bb:d968:7cd6 with SMTP id 5b1f17b1804b1-4bc3688d821mr123778575e9.8.1797268529438;
-        Mon, 14 Dec 2026 09:15:29 -0800 (PST)
-Received: from mbl-desktop5.home ([193.9.15.111])
-        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bd87fca15csm19546785e9.4.2026.12.14.09.15.27
+        d=1e100.net; s=20260707; t=1797270450; x=1797875250;
+        h=mime-version:user-agent:content-transfer-encoding:content-type
+         :references:in-reply-to:date:cc:to:from:subject:message-id:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=RG8Poyuqkkltsr0CQMg0N51ar50L586tW+MU2UXQO9s=;
+        b=rYqmoY11X7gZf8UPK2JxTONN3Ct7rHInrUElnuVLzgns9M2htAAhKdytsaHC1FNuHg
+         N0FvE9Xuwfx0xVep1rz7c4IsTfZ2bxm/t9BXLXd9vCuXMR73dL8t/eATAER4d9LZM8YW
+         SH8AdaQQw3vnzhhiTSruDVSxm+8L1Ml6V1eBPJn+OkbEIPaIOyJa81Kwvf85UCFSKFW1
+         /WSbQwB4ufZu7YWU3t6RpUUqAo3nQU/jG+UR/FdW5jeOilVjuhHeaxR3/cGrTDsswKvC
+         oh1xPNXvKg7mInv3YFJG7QoSFcE0+P1ttizKvRB5X4nxHwHcxMPPs9ub23plV5pmc04s
+         Vg3Q==
+X-Gm-Message-State: APuU4Z9JTNqdeaXzUUicUtEHQ2U8uJat91nF8w+QcGQYf3Bf5ywK3Mpg
+	IYgCT3iBRe7q7BCQagTuayA1qPdtcFp+nhJvuIW2aazK5pgdUcSsIzng
+X-Gm-Gg: AZFdTZeyQLuF2foRj60Sgsd6Qh8vTcW/Lb4Zz6kk7eMgrwxJiWw1/4tQMAH0FWp6UyX
+	kLPtfGc+o2ZEStYG/em0tR9rnSGik6UH32EI9Jc5OpcqvrP3HLT6dLPS5fV+l+W0pyPW/ZUP3J+
+	/JWrErII//39zEHUXWB+Qckf7p2G0mkIyJuwtA0uME8xFtJ4cLSS2Y6//C0Sm+AcUEJplHlJRIq
+	nxB8tJyN2rX2ZPuL8USI2BCLTPOOvJFQA3PyfYkrDRxXN1IcHe3GkyouE7hqBK/x7h+48KTDKZO
+	Bziuf5ZVyyzB8OuIXOocHpPDH3xYrRaVzJdQ7JCtNVUnLiEwYv8V96hjQbhQjZdc6xFJfG3mJwT
+	VdeBYROan2nTKFA75ncdf7cOAmzrC4KJNCS+55cJBrp1j7TxbG8V8gMBcfbF2tODsFosL8288DY
+	YObmGl0Fu4wm/ejnoAxmNGM7DAei1UfQ2s8toj01K8j7WK26TRA5mQMW1IyEYZh57d5FaLR9D8m
+	+n21nvQ4sC3GJEOJbqILPmbW1dnKa7ETMYYdC3xZq2lCKyl4jabpd6JG6oTMizUZhxS/xFuNhsQ
+	Ev9SaD2opP8+iuyHGr/5VLnoULsm3WWxcEmI3DiF9GL5kNlt4TPUcTD8dw==
+X-Received: by 2002:a17:902:fd8f:b0:2e6:1828:59fa with SMTP id d9443c01a7336-2f4a92b13b3mr59652515ad.18.1797270449669;
+        Mon, 14 Dec 2026 09:47:29 -0800 (PST)
+Received: from [192.168.0.226] ([38.34.87.7])
+        by smtp.gmail.com with ESMTPSA id d9443c01a7336-2f4b3b9c320sm50059745ad.64.2026.12.14.09.47.29
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Mon, 14 Dec 2026 09:15:28 -0800 (PST)
-From: Michael Mulqueen <mike@method-b.uk>
-To: Dominique Martinet <asmadeus@codewreck.org>,
-	Eric Van Hensbergen <ericvh@kernel.org>,
-	Latchesar Ionkov <lucho@ionkov.net>
-Cc: Christian Schoenebeck <linux_oss@crudebyte.com>,
-	David Howells <dhowells@redhat.com>,
-	Pierre Barre <pierre@barre.sh>,
-	Thorsten Leemhuis <regressions@leemhuis.info>,
-	v9fs@lists.linux.dev,
-	linux-kernel@vger.kernel.org,
-	regressions@lists.linux.dev,
-	Michael Mulqueen <mike@method-b.uk>
-Subject: [PATCH 3/3] 9p: fix NULL deref in v9fs_vfs_getattr_dotl()
-Date: Mon, 14 Dec 2026 17:14:26 +0000
-Message-ID: <20261214171426.1490134-4-mike@method-b.uk>
-X-Mailer: git-send-email 2.53.0
-In-Reply-To: <20261214171426.1490134-1-mike@method-b.uk>
-References: <20261214171426.1490134-1-mike@method-b.uk>
+        Mon, 14 Dec 2026 09:47:29 -0800 (PST)
+Message-ID: <776c17ab04c306fa22115c825b280b571da9820e.camel@gmail.com>
+Subject: Re: [REGRESSION] bpf: SCEV loop widening rejects packet access
+ through pkt_ptr + loop counter
+From: Eduard Zingerman <eddyz87@gmail.com>
+To: =?ISO-8859-1?Q?Aur=E9lien?= Deroide <aurelien.deroide@exoscale.ch>, 
+	bpf@vger.kernel.org, Alexei Starovoitov <ast@kernel.org>
+Cc: regressions@lists.linux.dev, Daniel Borkmann <daniel@iogearbox.net>, 
+ Andrii Nakryiko <andrii@kernel.org>
+Date: Mon, 14 Dec 2026 10:47:27 -0700
+In-Reply-To: <20261214100104.4015511-1-aurelien.deroide@exoscale.ch>
+References: <20261214100104.4015511-1-aurelien.deroide@exoscale.ch>
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
+User-Agent: Evolution 3.60.2 (3.60.2-3.fc44) 
 X-Mailing-List: regressions@lists.linux.dev
 List-Id: <regressions.lists.linux.dev>
 List-Post: <mailto:regressions@lists.linux.dev>
@@ -103,38 +101,80 @@ List-Unsubscribe: <mailto:regressions+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:regressions+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
 
-The previous patch adds two early exits that jump to the fill: label
-before st has been set, so the code there dereferences NULL. A stat()
-on a cache=loose mount hits it, and so does any
-statx(AT_STATX_DONT_SYNC), which umount(8) does on every cache mode.
+On Mon, 2026-12-14 at 11:00 +0100, Aur=C3=A9lien Deroide wrote:
+> Hi,
+>=20
+> Since v7.4-rc1 the verifier rejects XDP programs that v7.3 accepts. This
+> happens when a loop adds its counter to a packet pointer that was
+> checked against data_end before the loop. This is the shape of the
+> memcpy()/memset()/memmove() loops that aya-ebpf provides for Rust BPF
+> programs, so copies within a packet using these fail to load:
+>=20
+>   invalid access to packet, off=3D70 size=3D1, R4(id=3D1,off=3D70,r=3D0)
+>   R4 min value is outside of the allowed memory range
+>=20
+> We hit this in CI, where we load an XDP program written in Rust with
+> aya, as root, on upstream kernels. The program loads on v7.3, and
+> is rejected from v7.4-rc1 to v7.4-rc6. The program also loads correctly
+> on bpf-next.
+>=20
+> Minimal reproducer
+> =3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D
+>=20
+> This is the loop of aya-ebpf's memcpy(), 'for i in 0..n { *dest.add(i)
+> =3D *src.add(i) }', for a 6-byte copy from pkt+70 to pkt+0:
+>=20
+>   0: r2 =3D *(u32 *)(r1 + 0)       ; xdp->data
+>   1: r3 =3D *(u32 *)(r1 + 4)       ; xdp->data_end
+>   2: r4 =3D r2
+>   3: r4 +=3D 76
+>   4: if r4 > r3 goto 16          ; 76 bytes are in the packet
+>   5: r1 =3D r2                     ; dst =3D pkt + 0
+>   6: r2 +=3D 70                    ; src =3D pkt + 70
+>   7: r3 =3D 0                      ; i =3D 0
+>   8: r4 =3D r2                     ; loop head
+>   9: r4 +=3D r3                    ; src + i
+>  10: r5 =3D *(u8 *)(r4 + 0)        ; reads pkt[70..75]
+>  11: r4 =3D r1
+>  12: r4 +=3D r3                    ; dst + i
+>  13: *(u8 *)(r4 + 0) =3D r5        ; writes pkt[0..5]
+>  14: r3 +=3D 1
+>  15: if r3 < 6 goto 8
+>  16: r0 =3D 0
+>  17: exit
+>=20
+> Every access is within the 76 bytes checked at insn 4. The same
+> program is below as a selftest for verifier_scev.c.
+>=20
+> As a control program, the same 6-byte copy written with incrementing
+> pointers instead of a counter added to them still loads on v7.4-rc6.
+> Insns 0-7 are the same as above, except that insn 4 jumps to the end of
+> this shorter program:
+>=20
+>   8: r5 =3D *(u8 *)(r2 + 0)        ; loop head
+>   9: *(u8 *)(r1 + 0) =3D r5
+>  10: r2 +=3D 1                     ; src++
+>  11: r1 +=3D 1                     ; dst++
+>  12: r3 +=3D 1
+>  13: if r3 < 6 goto 8
+>=20
+> This loop is widened too, but the widened registers are the packet
+> pointers themselves, and they keep their range. With log_level 2:
+>=20
+>   loop header at 8, widening r2 to 70..75 step 1
+>   8: ... R2=3Dpkt(id=3D2,r=3D76,smin=3Dumin=3Dsmin32=3Dumin32=3D70,smax=
+=3Dumax=3Dsmax32=3Dumax32=3D75,...)
+>=20
+> r2 has the same offsets 70..75 as r4 at insn 10 of the reproducer, with
+> r=3D76 instead of r=3D0. What breaks is a widened scalar added to a packe=
+t
+> pointer that does not change in the loop.
 
-Only touch st if we actually got one.
+Bacporting [1] to the `bpf` branch helps.
+Alexei, how would you like to handle this?
 
-Signed-off-by: Michael Mulqueen <mike@method-b.uk>
----
- fs/9p/vfs_inode_dotl.c | 7 ++++---
- 1 file changed, 4 insertions(+), 3 deletions(-)
-
-diff --git a/fs/9p/vfs_inode_dotl.c b/fs/9p/vfs_inode_dotl.c
-index e7b7053c82f2..69b37148d358 100644
---- a/fs/9p/vfs_inode_dotl.c
-+++ b/fs/9p/vfs_inode_dotl.c
-@@ -492,9 +492,10 @@ v9fs_vfs_getattr_dotl(const struct mnt_idmap *idmap,
- fill:
- 	generic_fillattr(&nop_mnt_idmap, request_mask, inode, stat);
- 	/* Change block size to what the server returned */
--	stat->blksize = st->st_blksize;
--
--	kfree(st);
-+	if (st) {
-+		stat->blksize = st->st_blksize;
-+		kfree(st);
-+	}
- 	return 0;
- }
- 
--- 
-2.53.0
-
+[1] 45d59681f3cc ("bpf: Keep the range of a packet pointer when a number >=
+=3D 0 is added")
+    https://patch.msgid.link/20261103234104.208239-2-alexei.starovoitov@gma=
+il.com
