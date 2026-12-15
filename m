@@ -1,79 +1,70 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1797317874;
-	b=zyh2/Khl2JYBqi0kL7AvSNgzp4QFwnOXnvn7Yhao3mgGLdOSz1Yg5VjJPuZnW11Z2tpt
-	 N7B8iMEW7g8Co8mOlDJfX26ruWzPmjWxjB/9nTGVIpOSIBEUlk4sWsIGE9W0AtgpIQf7u
-	 g0EH8tgZ3oAxkZxp5fgAra7mAl62Odg+6R00F5Z+yxIBYRt8MLSumz6hlRuAIRNGKIvuf
-	 ez6e0wx8YZ2YVFetkoI0A63VgE61HNbwv2xtoqCbZDoXT9Tqlmczp5MGPmYSgaaJmvLef
-	 x8oQNXcQA4zNDFBeS8uk02PsxfoTQ4KpPcsJQCuqoTt6vPxDEJPQzPpdSWowJzqH62A==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797317874;
-	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
-	 Content-Type:Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=sby91O/3kXC+g5Il/zSA9qSF1ynRkofHwlm04fij2HM=;
-	b=PaGkEZip31MjIP6ZZqFU6pjozf3NCxVflN6/XXbjBwF339FTR3wlohAS2o7JfvPazz0F
-	 mA17qitjdkUJjHZRiQ12s8Y73vufOq3oqkS2t+2ql2KsgyuaDIht96Q/Wv59W2F+gbZQz
-	 hQMmNkgFvbP/rJxpiWWAdn3BbdFKtoXW6kUKBYz7hSONjWKccHyn2Tl9osNj6sB/Xh1Rb
-	 Uqw0ucNYfAQxdn93TVxCavXRm39IetEJDBmIxV88CpeBsgx6hOIqGWuUDs9g5c2WZe6Ge
-	 VC21zhkswReKaibP8j8B+cL6ZmS6aMvOe/Zy0z6ZXgoGaLlHGZv2tJprXe2WWjD8SfQ==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Wi3Q5QwA;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
-	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D965C606A32D;
-	Tue, 15 Dec 2026 06:57:54 +0000 (UTC)
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Wi3Q5QwA
-Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
-ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1797317874;
-	b=QXRERjsA/T6poCtWLGHNPZLdiO/k4negs2L9a/ePzZKJL7YQ8fBtR2MCTJECJPCVmNyF
-	 wSfjZOy4ymgzMGOQWQvV7Vs/18rRGDtI8J7LgpUJF33G2PMZ6Cm8lGpgMo2ilg+H+b9YF
-	 e+dNzJljSxIjAXarRDhH5tGGxzptKRR18FBp4wu/nwLsCeoAUdLB4k+XDlLzKnk1D9YbM
-	 8/ea6mUZOmqVV1HPZ9ZQCn6VH/CINnB0bbZTpaDwsroQLGwRvTAcnCFQ8TSRJ3FrCkkbv
-	 n8+KLKC/Km/obUAHyyLI3CHZc0+zeOAB6JYXekpIP4crILSP0oV5MY9s0bScj8JPL/w==
-ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1797317874;
-	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
-	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=sby91O/3kXC+g5Il/zSA9qSF1ynRkofHwlm04fij2HM=;
-	b=JSh/qSE1O9vgJX8cP6CS29EL7ngxg8Roc6cYC+6u0jdXpyl38fuKrGSVIxxeUNE+8KF2
-	 x7oTsdQArWSRtgbIfNKrr2vEjVxCKOdFydRKzYRL/dJVHbij2dC+PDo0P8emVTm37zSjc
-	 Xkjg1MEkvNtZIDZ3w8YtPDJv21MFB2jX+4U1Waz+r2xTs7tb5FIYQO1HPAdIDQ6cR3rKn
-	 /GCh5yezxM4W7Tg7S1PWFhcOcq3xj/bL8b/XMJD8bS85/PDCYhede9de0FvG5FTB4C59f
-	 ytr9euJog7cv9NzQVZICG2sJaBjPc/0qhy0fcrDnCWyQBgmdJOlcOp85Jpnpvp9Wg2g==
-ARC-Authentication-Results: i=1; smtp.kernel.org; 
-	arc=none smtp.remote-ip=100.80.115.77
-Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=188.68.63.174
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1797320641;
+	b=IFM1hQF1SX0F4PrwyYChnfeODAFE3hy3ll1+09q0cyEvwSI1v4VMjzJxZg6dGtH/7g89
+	 Zddf1BBOh01/OFJDZ2Jneu5+F/NdRKgnSMoHu8UIVujaeL+JMFkZ/MbTkLy+mBCh+5Lxq
+	 biIRSMvVmim7uKXewmObXRcBoQaUH5ccLHF5oknM9XUV8vlNsbS/4JXKBO+Bo62iXf6Cu
+	 N5zA8dIAPzEiDn/MqOSpxcdO7NDBqAL57gvnNENffOBqTRs80hJrKX6CJ30gI6MsWyMqX
+	 rR5TVOO9FVT0v9UIi+0wn2e198rgq+kURHETXcJ8NALet9w1jTKEHxZ/wwGehHImZQQ==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797320641;
+	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:Received:
+	 Received-SPF:Message-ID:Date:MIME-Version:User-Agent:Subject:Cc:
+	 References:From:Content-Language:To:In-Reply-To:Content-Type:
+	 Content-Transfer-Encoding:X-PPP-Message-ID:X-Rspamd-Server:
+	 X-Rspamd-Queue-Id:X-NC-CID;
+	bh=fn1Xo3C1TYDdT2rP7Uea9r4FOUjYykSqs2Mz6+Vo790=;
+	b=SCLpU9JP+UpwfHEJCOvQDrKJkdcAXC+2LYcaITq0hbYMFG6yK6uK7A/6OUPYT6LEfE05
+	 pziLCoSEToPJXG3QSM/TwQiBZ5pn9OvH1cFw0QGx9oJEf3AS2TMpCeUKYFaDe5w2QHnEq
+	 SJiRhtP34LwYCX/9H0wDymxU1MOXdkoFRYmtri8w8nmeDJrpiQZ2mVyWMYUh8UrexdtAJ
+	 R5TO/vQP7wrDY/QNVApnDfwQH19brQqE39pwhdmG54ZdGFFzc+myI0Nskd6HrYd8MyaIB
+	 kDWMDfW4YgVPrzqTCtRywt56qNjsmC7d5l5JTknChZ5ux+KzbpwKb6qhztraqhG++tw==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=leemhuis.info;
+	spf=pass smtp.mailfrom=leemhuis.info;
+	dkim=pass header.d=leemhuis.info header.i=@leemhuis.info header.a=rsa-sha256 header.s=key2 header.b=PDj24fTI;
+	arc=none smtp.remote-ip=188.68.63.174
+Received: from relay.yourmailgateway.de (relay.yourmailgateway.de [188.68.63.174])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id 097291F01565;
-	Tue, 15 Dec 2026 06:57:54 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797317874;
-	bh=sby91O/3kXC+g5Il/zSA9qSF1ynRkofHwlm04fij2HM=;
-	h=From:Date:Subject:References:In-Reply-To:To:Cc:Reply-To;
-	b=Wi3Q5QwAmQW2M4LzTX8OxfJqvZJyH5BAPX+5Fhbqea4rDIY+OsBuAYmmTlxYQt/o9
-	 7t8DQpSnmBWA5diRvcUcjVgaG+gYb0BgsA8gDJuwinNsp4QrzadLgsLb3owikdTuyD
-	 +5jlzT/4xwo8Pp9iqLKxQK9Um8VF4K29fvRElDVcf22IY6BdA81ky0ImrOXax4N4ln
-	 nvms5q5y+i3aL2xyhxKi/N5ngfAJUZN1imXuYW1qJk71bAhmx3mvZ6PHpgW3TtkGRd
-	 YBjYqOEQZAm1LfOyjnj0bAL4YKZhxqTz8YFKHWSSOs3s6J85Z5n2zSrZ4DYdFK6wzN
-	 ZMO0E2AfrM8ww==
-Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id 8A80053FF2;
-	Tue, 15 Dec 2026 06:57:53 +0000 (UTC)
-From: Rajan Yadav via B4 Relay <devnull+rajanyadav0307.gmail.com@kernel.org>
-Date: Tue, 15 Dec 2026 00:57:52 -0600
-Subject: [PATCH v3 1/3] usb: musb: sunxi: Unregister the generic PHY after
- dropping its reference
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 10D00606A31D
+	for <regressions@lists.linux.dev>; Tue, 15 Dec 2026 07:43:59 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 10D00606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=leemhuis.info
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=leemhuis.info
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key, unprotected) header.d=leemhuis.info header.i=@leemhuis.info header.a=rsa-sha256 header.s=key2 header.b=PDj24fTI
+Received: from mors-relay8204.netcup.net (localhost [127.0.0.1])
+	by mors-relay8204.netcup.net (Postfix) with ESMTPS id 4jpTZH6tplz8r4X;
+	Tue, 15 Dec 2026 07:43:51 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=leemhuis.info;
+	s=key2; t=1797320632;
+	bh=WhmDuR5CZreMA9CS4g/oEKiO/h2+01mn5z4JmRWPSS8=;
+	h=Date:Subject:Cc:References:From:To:In-Reply-To:From;
+	b=PDj24fTI3uBrzUFWJe9zUXN3Y2DihbOirHg5CFG11f/jvM/SjUJnIeFNzqaEGSo1v
+	 L3YHxCKSX5QM7DJX2E64qkjyaOZlcSO0FmalMj85+VJDw+vJdTiStN2BTXa20io8SL
+	 ko6CKQgGVOaq3McrlwfUMODK7vV+P40wS+nbifpxfFxnBIUB37TjFJGOdbqGhJFf5A
+	 e+Za3NMRfjYRid74NJEuzVAWu5gP7isy9YOTgtXHEBqOE8jiwZhcognPjBdj/s7MRP
+	 4mvacKCT8Wf2yXYA9D74rdGzdKMxHZF6nVG4svtLmLppAwf4Wcz0nqEF7TxdHS6WIm
+	 F82WK5YBvQtwQ==
+Received: from policy02-mors.netcup.net (unknown [46.38.225.35])
+	by mors-relay8204.netcup.net (Postfix) with ESMTPS id 4jpTZH6BQSz8r4N;
+	Tue, 15 Dec 2026 07:43:51 +0000 (UTC)
+Received: from mxe9fb.netcup.net (unknown [10.243.12.53])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange ECDHE (P-256) server-signature RSA-PSS (2048 bits) server-digest SHA256)
+	(No client certificate requested)
+	by policy02-mors.netcup.net (Postfix) with ESMTPS id 4jpTZH23xmz8sb7;
+	Tue, 15 Dec 2026 08:43:51 +0100 (CET)
+Received: from [IPV6:2a02:8108:8984:1d00:a0cf:1912:4be:477f] (unknown [IPv6:2a02:8108:8984:1d00:a0cf:1912:4be:477f])
+	by mxe9fb.netcup.net (Postfix) with ESMTPSA id 750EB5F989;
+	Tue, 15 Dec 2026 08:43:46 +0100 (CET)
+Authentication-Results: mxe9fb;
+        spf=pass (sender IP is 2a02:8108:8984:1d00:a0cf:1912:4be:477f) smtp.mailfrom=regressions@leemhuis.info smtp.helo=[IPV6:2a02:8108:8984:1d00:a0cf:1912:4be:477f]
+Received-SPF: pass (mxe9fb: connection is authenticated)
+Message-ID: <cc3493c0-53f4-4342-8952-90d487de0547@leemhuis.info>
+Date: Tue, 15 Dec 2026 08:43:44 +0100
 X-Mailing-List: regressions@lists.linux.dev
 List-Id: <regressions.lists.linux.dev>
 List-Post: <mailto:regressions@lists.linux.dev>
@@ -83,137 +74,93 @@ List-Unsubscribe: <mailto:regressions+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:regressions+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Message-Id: <20261215-musb-sunxi-unbind-v3-1-b3c338e97f5f@gmail.com>
-References: <20261215-musb-sunxi-unbind-v3-0-b3c338e97f5f@gmail.com>
-In-Reply-To: <20261215-musb-sunxi-unbind-v3-0-b3c338e97f5f@gmail.com>
-To: Bin Liu <b-liu@ti.com>, Greg Kroah-Hartman <gregkh@linuxfoundation.org>, 
- Chen-Yu Tsai <wens@kernel.org>, Jernej Skrabec <jernej.skrabec@gmail.com>, 
- Samuel Holland <samuel@sholland.org>
-Cc: regressions@lists.linux.dev, Zijun Hu <zijun.hu@oss.qualcomm.com>, 
- Chanwoo Choi <cw00.choi@samsung.com>, Maxime Ripard <mripard@kernel.org>, 
- linux-usb@vger.kernel.org, linux-arm-kernel@lists.infradead.org, 
- linux-sunxi@lists.linux.dev, linux-kernel@vger.kernel.org, 
- Rajan Yadav <rajanyadav0307@gmail.com>, Hans de Goede <hansg@kernel.org>, 
- stable@vger.kernel.org
-X-Mailer: b4 0.15.2
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1797317872; l=3392;
- i=rajanyadav0307@gmail.com; s=20261103; h=from:subject:message-id;
- bh=3rc4sUq1o4L8R8VAXin1ZABme3/ku32M4vpxx86RvNA=;
- b=CU2hghvhvPDoAAHYgSTcK9gaP+jzp+9Lglfemq1OahbXFVLAico2Ai0QciqfC+mM6ftyqoVnJ
- dxW4uIDiWzkDcESPnP39lDJLbd+wbn+kVpXX1jpBc3edc58qwhEjr8H
-X-Developer-Key: i=rajanyadav0307@gmail.com; a=ed25519;
- pk=4ZPeiP5qrv2b44q/Obxi2koUS70Q6npbttJnpUoTlgg=
-X-Endpoint-Received: by B4 Relay for rajanyadav0307@gmail.com/20261103 with
- auth_id=1391
-X-Original-From: Rajan Yadav <rajanyadav0307@gmail.com>
-Reply-To: rajanyadav0307@gmail.com
+User-Agent: Mozilla Thunderbird
+Subject: Re: [REGRESSION] Bluetooth: L2CAP: MTUsig (48-byte) check breaks
+ Huawei FreeBuds 3
+Cc: "regressions@lists.linux.dev" <regressions@lists.linux.dev>,
+ "linux-bluetooth@vger.kernel.org" <linux-bluetooth@vger.kernel.org>,
+ "luiz.dentz@gmail.com" <luiz.dentz@gmail.com>
+References: 
+ <TYCPR01MB1202199450BAB1E7DCC3E5578A0512@TYCPR01MB12021.jpnprd01.prod.outlook.com>
+From: Thorsten Leemhuis <regressions@leemhuis.info>
+Content-Language: de-DE, en-US
+To: liao ken <lparam@live.com>, Pavel Statsenko <past80@gmail.com>
+In-Reply-To: 
+ <TYCPR01MB1202199450BAB1E7DCC3E5578A0512@TYCPR01MB12021.jpnprd01.prod.outlook.com>
+Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 7bit
+X-PPP-Message-ID: 
+ <179732062677.2615172.13436194828753699874@mxe9fb.netcup.net>
+X-Rspamd-Server: rspamd-worker-8404
+X-Rspamd-Queue-Id: 750EB5F989
+X-NC-CID: deWsG6n77WmJvqE+ODmOS1WfEbQTyCGCllSCP8yG5tncwt6eQwA=
 
-From: Rajan Yadav <rajanyadav0307@gmail.com>
+On 12/13/26 06:49, liao ken wrote:
+> 
+> After upgrading to a kernel containing the commit:
+> 
+>   Bluetooth: L2CAP: reject BR/EDR signaling packets over MTUsig
+> 
+> my Huawei FreeBuds 3 headphones can no longer stay connected and audio
+> playback is completely broken (endless connect/disconnect loop).
 
-Unbinding musb-sunxi gives a use-after-free (v7.4-rc1, KickPi K5C):
+Thx for the report. CCing Pavel Statsenko, who reported a similar
+problem in October:
+https://lore.kernel.org/all/CAO+L2eoKQOemBKE+DpT+a5CsREhrmW16kGamN0CgtaRAAXM_ug@mail.gmail.com/
 
-  BUG: KASAN: slab-use-after-free in devm_usb_phy_release+0x2c/0x68
-  Freed by task 329: ... usb_phy_generic_unregister+0x10/0x1c
-                         sunxi_musb_remove+0x44/0x54
-  Unable to handle kernel NULL pointer dereference at virtual address 0000000000000010
+The problem with both of your reports: they use heavily patched vendor
+kernels that from a upstream perspective are ancient and EOL. You likely
+need to test if vanilla 7.4-rc7 or later are still affected if you want
+help from the Linux kernel developers.
 
-remove() unregisters the generic PHY before devres drops the
-devm_usb_get_phy() reference, so usb_put_phy() reads freed memory. The
-probe error paths do the same. The reference can't be dropped in exit()
-instead; see commit 498dbd9aea20 ("usb: musb: sunxi: Fix accessing an
-released usb phy").
+Ciao, Thorsten
 
-Let devres unregister the PHY, and add that action before
-devm_usb_get_phy(), so the reference is dropped first.
-
-Tested with KASAN on the K5C: 11 unbind/bind cycles, no report. The
-probe error paths were not tested.
-
-Fixes: 498dbd9aea20 ("usb: musb: sunxi: Fix accessing an released usb phy")
-Cc: stable@vger.kernel.org
-Signed-off-by: Rajan Yadav <rajanyadav0307@gmail.com>
----
-Changes in v3:
-- No changes.
-
-Changes in v2:
-- Rewrote the message and moved the AI note here; the code is unchanged.
-
-I used Claude Code (Anthropic, Opus 5.5) on this patch.
-It found the cause, wrote the fix and the tests.
-I reviewed the code and ran the tests on my K5C.
----
- drivers/usb/musb/sunxi.c | 25 +++++++++++++++++--------
- 1 file changed, 17 insertions(+), 8 deletions(-)
-
-diff --git a/drivers/usb/musb/sunxi.c b/drivers/usb/musb/sunxi.c
-index a17b1c150626..285bb7d510a7 100644
---- a/drivers/usb/musb/sunxi.c
-+++ b/drivers/usb/musb/sunxi.c
-@@ -674,6 +674,11 @@ static const struct musb_hdrc_config sunxi_musb_hdrc_config_4eps = {
- 	.ram_bits	= SUNXI_MUSB_RAM_BITS,
- };
- 
-+static void sunxi_musb_unregister_usb_phy(void *usb_phy)
-+{
-+	usb_phy_generic_unregister(usb_phy);
-+}
-+
- static int sunxi_musb_probe(struct platform_device *pdev)
- {
- 	struct musb_hdrc_platform_data	pdata;
-@@ -768,11 +773,21 @@ static int sunxi_musb_probe(struct platform_device *pdev)
- 		return PTR_ERR(glue->usb_phy);
- 	}
- 
-+	/*
-+	 * Registered before devm_usb_get_phy(), so that devres drops the
-+	 * reference to the PHY before the PHY device is unregistered.
-+	 */
-+	ret = devm_add_action_or_reset(&pdev->dev,
-+				       sunxi_musb_unregister_usb_phy,
-+				       glue->usb_phy);
-+	if (ret)
-+		return ret;
-+
- 	glue->xceiv = devm_usb_get_phy(&pdev->dev, USB_PHY_TYPE_USB2);
- 	if (IS_ERR(glue->xceiv)) {
- 		ret = PTR_ERR(glue->xceiv);
- 		dev_err(&pdev->dev, "Error getting usb-phy %d\n", ret);
--		goto err_unregister_usb_phy;
-+		return ret;
- 	}
- 
- 	platform_set_drvdata(pdev, glue);
-@@ -792,23 +807,17 @@ static int sunxi_musb_probe(struct platform_device *pdev)
- 	if (IS_ERR(glue->musb_pdev)) {
- 		ret = PTR_ERR(glue->musb_pdev);
- 		dev_err(&pdev->dev, "Error registering musb dev: %d\n", ret);
--		goto err_unregister_usb_phy;
-+		return ret;
- 	}
- 
- 	return 0;
--
--err_unregister_usb_phy:
--	usb_phy_generic_unregister(glue->usb_phy);
--	return ret;
- }
- 
- static void sunxi_musb_remove(struct platform_device *pdev)
- {
- 	struct sunxi_glue *glue = platform_get_drvdata(pdev);
--	struct platform_device *usb_phy = glue->usb_phy;
- 
- 	platform_device_unregister(glue->musb_pdev);
--	usb_phy_generic_unregister(usb_phy);
- }
- 
- static const struct sunxi_musb_cfg sun4i_a10_musb_cfg = {
-
--- 
-2.34.1
-
+> Environment:
+> - OS: Ubuntu 24.04.5 LTS, BlueZ 5.72, PipeWire 1.0.5
+> - Adapter: Intel AX201 Bluetooth (8087:0026, ibt-1040-4150.sfi v60-48.23)
+> - Last known good kernel: Ubuntu 6.8.0-142-generic (also 6.8.0-144-generic)
+> - Broken kernels: Ubuntu 6.8.0-146-generic, Ubuntu HWE 7.0.0-44-generic (7.0.14)
+> 
+> Symptoms & HCI/L2CAP trace:
+> Right after ACL authentication and encryption succeed (Encryption Change [v1]),
+> the Huawei FreeBuds 3 sends an L2CAP Echo Request on CID 0x0001 with L2CAP
+> length 68 bytes (command payload 64 bytes):
+> 
+>   1. FreeBuds 3 -> Host:
+>      L2CAP Signaling Channel (0x0001), Length: 68
+>      Echo Request (0x08), Identifier: 0x81, Command Length: 64
+> 
+>   2. Host -> FreeBuds 3:
+>      L2CAP Signaling Channel (0x0001), Length: 8
+>      Command Reject (0x01), Identifier: 0x81
+>      Reason: Signaling MTU exceeded (0x0001), Maximum Signalling MTU: 48
+> 
+>   3. ~230 ms later:
+>      HCI Disconnect Complete (0x05)
+>      Reason: Remote User Terminated Connection (0x13)
+> 
+> In bluetoothd logs, A2DP/AVCTP/HFP all fail with:
+>   profiles/audio/a2dp.c:connect_cb() HUP or ERR on socket: Connection reset by peer (104)
+>   profiles/audio/avctp.c:avctp_connect_cb() HUP or ERR on socket: Connection reset by peer (104)
+> 
+> Verification:
+> I rebuilt bluetooth.ko for 7.0.0-44-generic with the following one-line
+> workaround in net/bluetooth/l2cap_core.c (l2cap_sig_channel):
+> 
+> -	if (skb->len > L2CAP_SIG_MTU) {
+> +	if (skb->len > L2CAP_SIG_MTU &&
+> +	    !test_bit(HCI_CONN_ENCRYPT, &hcon->flags)) {
+> 
+> With this change, FreeBuds 3 connects immediately and A2DP audio works
+> stably again, while unencrypted/unauthenticated oversized signaling
+> packets are still rejected.
+> 
+> Would it make sense upstream to either restrict the 48-byte MTUsig check
+> to unencrypted links, or raise the accepted BR/EDR signaling MTU above
+> the 48-byte minimum so existing devices like Huawei FreeBuds 3 do not
+> regress?
+> 
+> #regzbot introduced: Bluetooth: L2CAP: reject BR/EDR signaling packets over MTUsig
+> 
+> Thanks!
 
