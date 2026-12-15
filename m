@@ -1,60 +1,101 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=79.135.106.116
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797335483;
-	b=bDv0hsdggXMh/7VFNKo84qB08WqDvdmJmCWr6Wj0p0ui+XTSsx3qPaoZPW1nqdQDoALu
-	 PipOixlqX64zeOy/JJzqo2Wgg3t9Oz0Rt94sJtJueDCQcGhWXhs30pIk6ihRIaOG/Fg6v
-	 LyUsU1646dT0BnYh4DX6i/3hbgi2K3XE4SgSO12LKgxH043LfDevqyVbWTPwdhw06ABCn
-	 WVVfoCLYoQN17St93WaScAF6Ho6Dg9LCPGqIH6aH28OvDqsvABTzy2Z75aSVXfvP4fBhs
-	 /IJGqM1gsLxyPov8WGKLR1DjxUbXLzlUCvHQ+7Hx3n2Daez3JUtpgF+UV9u2ziLFnDw==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797335483;
-	h=DMARC-Filter:DKIM-Signature:Date:To:From:Cc:Subject:Message-ID:
-	 In-Reply-To:References:Feedback-ID:X-Pm-Message-ID:MIME-Version:
-	 Content-Type:Content-Transfer-Encoding;
-	bh=u4xfAtuf6Dfqp1+6PvBXM7iqmPCitjfPdRnBblPczh4=;
-	b=IMSJjBrbf6e5KLtQWQDdOfSPEMp1CwcSW/ZIpEtk5cVrEe8sTMgWl1XGb5czktqCiQ7d
-	 7fISIpUF2CoDr/IEF3qUpfIFzLjmXPQhLEuKS3OpQPAyLIknojTSwzuUnxEaxI4wLKHhR
-	 meXPhuBjqOkNtjmKGhTrCAEe1rD+dFXDrOHfczO3zFzEaA4zj17H8W6uXuBptMsr7kYEI
-	 i2i2qLjMYcKhvhT+TXoEMD7aUSFsO1YlFcKXPP6p0EZibnptCPjs/3g1+0k+6eNEAwH1D
-	 jjILulProOZPfL3QzmLK7ZmUPW1h4BzvHHdjQVVJz6QYg8bdHrdErTJmphK+DoRze2Q==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=a7snv.com;
-	spf=pass smtp.mailfrom=a7snv.com;
-	dkim=pass header.d=a7snv.com header.i=@a7snv.com header.a=rsa-sha256 header.s=protonmail header.b=JdfGMQbz;
-	arc=none smtp.remote-ip=79.135.106.116
-Received: from mail-106116.protonmail.ch (mail-106116.protonmail.ch [79.135.106.116])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=74.125.224.48
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1797343145;
+	b=xxohStMh+Np9ElYFw4sUDI51WV5tw8wXS+mHVoEJATgAcCjBA46WWLCS17mbIzcspI/H
+	 an4pssYZzi3K76L/B3mp6R1u/VGoOzXKMN7Ljy+dxcJdSvL6vSOt6qCQZWYDjI1Y4AeaM
+	 x+6O9tKM5U3ZIAT1hZsrvp//4tMdePQqrFwUSlohsPJxjy0hjMzTKKmGT7+5aBl26Z182
+	 6+kk2QLjhFp4OXOoyNz/3eQG+TFiJxPOATZXjT+CTRfHQ7Kdeb+Svhol+RWfJOOZAPV8t
+	 Pzr6k6pM3/4Lsar9403NCHpTZZmLp/wPlxFxea70xx1q2xZyTw5fk8vFWjtaeLHCQsw==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797343145;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
+	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
+	 Message-ID:Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
+	bh=T0/PhlZlAR7pZYKXfGtdXY0fkvdJKhLLdKEzZyCZ1ko=;
+	b=Gs63pi3L0B29OcYxWU66F0PJDnxqjKqKv3oACOgCAXDFaw0xJlFp2ryeCabR3noMj1F1
+	 C9XZyKAugm038YBOGGpOlifiFANJ7HdmX8XEdpzOcnRQGjshowe1Pruo7AyJoTB9kcCBo
+	 +sSUMd2o8rCzOuetMKvPnNTWkExKt/zIbBH2tPFUmdivyZxE1inkuT7eK+uKt2AsItEG0
+	 gLHFSjz/qCIyld7LxEIssEv8UDiDqBiL7RfmDISi8as4020rQ5TU8407MrHBck3dMrOUa
+	 cE7Y75DdPMLTDN5DhxOHzGfroylzwnBsGq2nCq29X2ioQbablvB5DeaKW0ZhhiUtAyA==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b="gUdpPc/5";
+	arc=pass header.oldest-pass=0 smtp.remote-ip=74.125.224.48
+Received: from mail-yx1-f48.google.com (mail-yx1-f48.google.com [74.125.224.48])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AD66F606A332
-	for <regressions@lists.linux.dev>; Tue, 15 Dec 2026 11:51:22 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org AD66F606A332
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=a7snv.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=a7snv.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 883AF606A31D
+	for <regressions@lists.linux.dev>; Tue, 15 Dec 2026 13:59:05 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 883AF606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=a7snv.com header.i=@a7snv.com header.a=rsa-sha256 header.s=protonmail header.b=JdfGMQbz
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=a7snv.com;
-	s=protonmail; t=1797335480; x=1797594680;
-	bh=u4xfAtuf6Dfqp1+6PvBXM7iqmPCitjfPdRnBblPczh4=;
-	h=Date:To:From:Cc:Subject:Message-ID:In-Reply-To:References:
-	 Feedback-ID:From:To:Cc:Date:Subject:Reply-To:Feedback-ID:
-	 Message-ID:BIMI-Selector;
-	b=JdfGMQbzGrMx+zKcJZqRwsSkQMNl+bouH8Ls8lkCmmDjxDxArakjGqK4jTjd6vdFi
-	 53dlIGwnSUzTZ6OIijW3Rtwj0TDC3I4o4h2Q/IwtB0WXF9jq0eZQ9ms0M0ndr1ep/l
-	 zrXsJjLuGe9/3V6F9ZpL4ZfkLlXA/DsDHdBB8Lb0V3S1SF0LSe/O40ESBEbI16OUgM
-	 lbyIL8f7ginMk3QHdyZ891UDnVdG1rjwHxqPbDYS1B04bJpoi9zBlGGybMM4/yO/6W
-	 w5IfzMhIkpEwY4G9PAkC8xuNwZlsfunkmdb+lRkJArzciOl65+wTEkzaDlwIfKMm5m
-	 sjU5fwdWSZXsw==
-Date: Tue, 15 Dec 2026 11:51:14 +0000
-To: Sasha Levin <sashal@kernel.org>
-From: Yun Wang <arsenova@a7snv.com>
-Cc: stable@vger.kernel.org, Greg Kroah-Hartman <gregkh@linuxfoundation.org>, Luiz Augusto von Dentz <luiz.dentz@gmail.com>, Marcel Holtmann <marcel@holtmann.org>, Bartosz Golaszewski <brgl@kernel.org>, YuanZhe Liu <25031212351@stu.xidian.edu.cn>, ZhaoJinming <zhaojinming@uniontech.com>, Michael McAllister <me@michaelmcallister.org>, linux-bluetooth@vger.kernel.org, linux-arm-msm@vger.kernel.org, regressions@lists.linux.dev
-Subject: Re: [REGRESSION] stable 5.10+: hci_qca oops in qca_close() on unbind; please backport 21139b3ac62a
-Message-ID: <20261215115054.4052254-1-arsenova@a7snv.com>
-In-Reply-To: <2026-12-13-1-daily-reply-0001@kernel.org>
-References: <G3Xw3NyPAgmXZsDjQH4tU2uS8QdQspfzFZ7_gCKdCbvxt2UOiN87itpBBIrEBVvbcCqNSAy5pguTtfkeVdjuQUXKO8t46Xq3bloTNrM2fqI=@a7snv.com> <2026-12-13-1-daily-reply-0001@kernel.org>
-Feedback-ID: 235448903:user:proton
-X-Pm-Message-ID: b5d9a99bbb5653a56a84bd4aba653de6f516cb67
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=gUdpPc/5
+Received: by mail-yx1-f48.google.com with SMTP id 956f58d0204a3-67be9601f31so711620d50.3
+        for <regressions@lists.linux.dev>; Tue, 15 Dec 2026 05:59:05 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1797343144; cv=none;
+        d=google.com; s=arc-20260327;
+        b=l0BDl7DE5dweboHgoT/nrHaUBqI92CBxizqFypFLtBUyAk4C55XhQMIdmGdoqy20BZ
+         znS56HB+wpKRVQXqIPssBwWwxkPlutZi/5f/2Ou/nYgZ3nTpCumpdeG5uTPo86NSFihl
+         j6V4v4j23hSk+fyCkHaJ8hPNJfCO0558dC+qpNwruqjnjIaD2OL7Nnq6HbpLyMz7jadl
+         tCzy6y1AGyKTf9OYOanZNnFDevsGzeSXPpUPL3krLl32K1vPy/LAcOXYccvdMK7JGNvE
+         zRdA0o9d+R7yFJXQd/aokGKJVcZx7c24WqX8gasSVmlvLnXhx4cYiz5IL3ig/SdDcbw0
+         leFQ==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
+        h=content-transfer-encoding:cc:to:subject:message-id:date:from
+         :in-reply-to:references:mime-version:dkim-signature;
+        bh=T0/PhlZlAR7pZYKXfGtdXY0fkvdJKhLLdKEzZyCZ1ko=;
+        fh=LlETGP6YfKy7ZkqfJtWMpDS27JILMokfgIF5T5+UXco=;
+        b=rsWo1QaqEDcFq3NbqqmVexGXQ403q9FAATCkbG80WI9O3rj24VqmXAR5eQavTtLnPw
+         QguujhRyklvrojemsHyvv8zpDXc9PO+uauwfcmNJ/85kMtL5ez3F7scTMu+o/As6vmSH
+         CkMAB71guPJUzbWaoSWhtet8eub4wfhgr5JjewiTnsIVOaC4BBjvGVpXx/4hkpFky1/w
+         02abX957QDw1yDNsdddD1KDUucTPno0YkGdC9frl3D70n3oLWzqiQ2yIk1nlMvYrHliH
+         oM8aZOoXaX9Nc7IZszjdiP84DvdKlOKuHGkRmfv9V7+pydTkzL0TU6DwjsCobjOIE/9l
+         kN8w==;
+        darn=lists.linux.dev
+ARC-Authentication-Results: i=1; mx.google.com; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1797343144; x=1797947944; darn=lists.linux.dev;
+        h=content-transfer-encoding:content-type:cc:to:subject:message-id
+         :date:from:in-reply-to:references:mime-version:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=T0/PhlZlAR7pZYKXfGtdXY0fkvdJKhLLdKEzZyCZ1ko=;
+        b=gUdpPc/5oiDHDNCgvBmv+bPDzdFCY04R1VDZzsgwRrvpcF5NyAskSWMqo/Sq9FSoZx
+         5k8m6Bc+wv5Ls26MjyzQnyMkAbxAjNevD0OJ4cnSawrP/PQhEoVQrlIOKzeCdsvYPnrU
+         fCtJ5BjgRe+yYn1JbB97a2OxBb8QrHIaW2zJLgkFFJwG/DDFV0n0a0GGtqlFvKpvT3+h
+         EVY5Jvb4W4eRECD0wDJWDNLqUKuiq9CoXwN9T+4xrB3KsWSf4/ryhuvh6OxqBtFWboap
+         QQVbZGTDLYK0IuklWJj41xMvhDB4ihUkqOMf4pIGhMppOglW8Lujhc9nKxaZEJQhjkt7
+         W6AA==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797343144; x=1797947944;
+        h=content-transfer-encoding:content-type:cc:to:subject:message-id
+         :date:from:in-reply-to:references:mime-version:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=T0/PhlZlAR7pZYKXfGtdXY0fkvdJKhLLdKEzZyCZ1ko=;
+        b=Ag9bmAfNxyOYPeSJc4rXlXjOObM165G1bV/cZ6PVtzgOtiG6NiXAUnuguri7tDA07S
+         qOaTT0bwS+D97CCJgNgOex2vjKml8gIFyydzk6ZmhAuoiyus4yR5x36RwcK20ltF3/iX
+         y8Y9QhMIpHNo85gQ49yRPwmG6HkGKYxWURcXOVMQ0rVBBTcfYc2ippnD6ULZDeA9rpAu
+         2+KpkN7GYLkSL/Z8N7ocP8fpIO1p8hv5VKbvnX9aH0KagbEp5zaVMFEkm8C/OFzUeAG7
+         BuYj/Kfvz0sxwOF7VxU9OC/isrnktMkrf/3blTxQNFaZVuVRfgj1VCG5zORiCBUSVE8m
+         bAdg==
+X-Forwarded-Encrypted: i=1; AL+hErGG8hx+2K2YV8Lc4S3PxzkKBKkUJTC293nrHv20cWbLp6JaHwuglH5eAFBY7gIAKoACAAOo7i9u5/EOIA==@lists.linux.dev
+X-Gm-Message-State: AB4q+uGsVzYGo7yH6GdDrg+YF7qYiBYpGLzfcEDcfD8jaG0xIfpjpplc
+	WWVN/YrhJaeCaD+ebGf+l8lHJ5gV53QFvLjQl41f+X62B2Sv1+sTU2HGtJsgPtCJ3fY8mhByG02
+	OaWHXrUkR/GKb8YVGQb0Q08INQ8kaf6Q=
+X-Gm-Gg: AZFdTZfm0gR13qcYST4uXPGIocQIeLSjfR0bAPSmZuHf0C9l/mVdfYydpAYaeUvfwcO
+	AFn9ctKh1zpM7rTFe7JhZQlwcdW324FR1OcKJFs/7p0/zRN4M1g8zU3pLTbPe+YRpQTHXaF5uKJ
+	OSGMFbLN4tNVS6wKveddwPQ1GkNAgkNgH6mybuGRoz2QZTEymWe+QnSNQ5/TbD2OLPk66wMPyYW
+	7UYHbXEJMhMK8kz2+u2wVogzSW5rT9REF/zZxpD0FsDZB3uEg6qMnA6T2mXvuU9mYJSGvtX8XOa
+	pOf/2cXC+txE0RUQ9yxOibV01KBVxKdEUZ7M2luH249qB5YMyqAhU9sug+1dFQW4XQ7ev7mLNAS
+	RDQs95hORcnGhgvng/41K+MlI8yDDAWd0pQ3eodlM9kl1lfKD5L7JXJ3pPaYLV8pgT7m4LfECSI
+	rCC3Rb7IgyV8CwelpAoksondiHpVelkQoomGX9HetS6weJyTRGEJNbNfZc
+X-Received: by 2002:a05:690c:c4fa:b0:8b4:dd47:151f with SMTP id
+ 00721157ae682-8b77751dd45mr37954407b3.43.1797343144495; Tue, 15 Dec 2026
+ 05:59:04 -0800 (PST)
 X-Mailing-List: regressions@lists.linux.dev
 List-Id: <regressions.lists.linux.dev>
 List-Post: <mailto:regressions@lists.linux.dev>
@@ -64,77 +105,103 @@ List-Unsubscribe: <mailto:regressions+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:regressions+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=utf-8
+References: <TYCPR01MB1202199450BAB1E7DCC3E5578A0512@TYCPR01MB12021.jpnprd01.prod.outlook.com>
+In-Reply-To: <TYCPR01MB1202199450BAB1E7DCC3E5578A0512@TYCPR01MB12021.jpnprd01.prod.outlook.com>
+From: Luiz Augusto von Dentz <luiz.dentz@gmail.com>
+Date: Tue, 15 Dec 2026 08:58:52 -0500
+X-Gm-Features: Aa3M54qKzBp2KqnEHIJ3A9-PdXa1PsmCra2NMaA8JcMyZDSq6aynGvXy6h3k2Iw
+Message-ID: <CABBYNZKbzqm7T8foUdT6ZM5ct0edff6Kd-S+Cq3+ExugiP_wEg@mail.gmail.com>
+Subject: Re: [REGRESSION] Bluetooth: L2CAP: MTUsig (48-byte) check breaks
+ Huawei FreeBuds 3
+To: liao ken <lparam@live.com>
+Cc: "linux-bluetooth@vger.kernel.org" <linux-bluetooth@vger.kernel.org>, 
+	"regressions@lists.linux.dev" <regressions@lists.linux.dev>
+Content-Type: text/plain; charset="UTF-8"
 Content-Transfer-Encoding: quoted-printable
 
-On Sun, Dec 13, 2026 at 12:25:43PM -0500, Sasha Levin wrote:
-> Queued for 7.3, 6.18, 6.12, 6.6 and 6.1, thanks.
-[...]
-> Please do, a test on 7.3.y would still be welcome.
+Hi,
 
-Tested. 21139b3ac62a ("Bluetooth: hci_serdev: Fix use-after-free in
-hci_uart_unregister_device()") fixes the oops I reported, but it also
-adds a hang in a narrower case, so it needs a follow-up fix.
+On Sun, Dec 13, 2026 at 12:49=E2=80=AFAM liao ken <lparam@live.com> wrote:
+>
+> Hi,
+>
+> After upgrading to a kernel containing the commit:
+>
+>   Bluetooth: L2CAP: reject BR/EDR signaling packets over MTUsig
+>
+> my Huawei FreeBuds 3 headphones can no longer stay connected and audio
+> playback is completely broken (endless connect/disconnect loop).
+>
+> Environment:
+> - OS: Ubuntu 24.04.5 LTS, BlueZ 5.72, PipeWire 1.0.5
+> - Adapter: Intel AX201 Bluetooth (8087:0026, ibt-1040-4150.sfi v60-48.23)
+> - Last known good kernel: Ubuntu 6.8.0-142-generic (also 6.8.0-144-generi=
+c)
+> - Broken kernels: Ubuntu 6.8.0-146-generic, Ubuntu HWE 7.0.0-44-generic (=
+7.0.14)
+>
+> Symptoms & HCI/L2CAP trace:
+> Right after ACL authentication and encryption succeed (Encryption Change =
+[v1]),
+> the Huawei FreeBuds 3 sends an L2CAP Echo Request on CID 0x0001 with L2CA=
+P
+> length 68 bytes (command payload 64 bytes):
+>
+>   1. FreeBuds 3 -> Host:
+>      L2CAP Signaling Channel (0x0001), Length: 68
+>      Echo Request (0x08), Identifier: 0x81, Command Length: 64
+>
+>   2. Host -> FreeBuds 3:
+>      L2CAP Signaling Channel (0x0001), Length: 8
+>      Command Reject (0x01), Identifier: 0x81
+>      Reason: Signaling MTU exceeded (0x0001), Maximum Signalling MTU: 48
+>
+>   3. ~230 ms later:
+>      HCI Disconnect Complete (0x05)
+>      Reason: Remote User Terminated Connection (0x13)
 
-What it fixes: without it, the first unbind after setup has completed
-oopses in qca_close(). With it, unbind works with the adapter up, down,
-and with an HCI socket and the "ibs" debugfs file held open, and so do
-10 bind/unbind cycles. Tested on a OnePlus 6 (7.3.7-based kernel) and in
-arm64 QEMU with an emulated WCN3990 (7.3.8, 6.18.67, 6.12.121, 6.6.164
-and 6.1.194).
+Device seems unable to process that the MTU is 48 even though we
+inform it when rejecting. This might be because it doesn't understand
+Reason 0x01 or something. We could raise the MTU to match 68 octets,
+but other devices might require even higher MTUs.
 
-What it breaks: unbinding while the controller setup is still running can
-hang forever. The patch clears HCI_UART_PROTO_READY before
-hci_unregister_dev() waits for setup. From then on nothing is sent, and
-setup never leaves this loop in qca_set_baudrate():
+> In bluetoothd logs, A2DP/AVCTP/HFP all fail with:
+>   profiles/audio/a2dp.c:connect_cb() HUP or ERR on socket: Connection res=
+et by peer (104)
+>   profiles/audio/avctp.c:avctp_connect_cb() HUP or ERR on socket: Connect=
+ion reset by peer (104)
+>
+> Verification:
+> I rebuilt bluetooth.ko for 7.0.0-44-generic with the following one-line
+> workaround in net/bluetooth/l2cap_core.c (l2cap_sig_channel):
+>
+> -       if (skb->len > L2CAP_SIG_MTU) {
+> +       if (skb->len > L2CAP_SIG_MTU &&
+> +           !test_bit(HCI_CONN_ENCRYPT, &hcon->flags)) {
 
-=09while (!skb_queue_empty(&qca->txq))
-=09=09usleep_range(100, 200);
+Ok, so the reasoning for this change is that if the device is paired,
+we can trust it won't nest commands? Afaik, the original problem that
+the commit "Bluetooth: L2CAP: reject BR/EDR signaling packets over
+MTUsig" tried to fix was the latency buildup from processing multiple
+commands in a single command, which is allowed in BR/EDR. Therefore, a
+bigger MTU allows more commands to be nested. Is this suggesting
+different MTUs for encrypted versus unencrypted links?
 
-Boots that hung in QEMU, with up to 10 unbinds during setup per boot. The
-first two columns have the debugfs_remove_recursive() call in qca_close()
-removed, so that the original oops does not get in the way. The last one
-is 21139b3ac62a plus the backports described below:
+> With this change, FreeBuds 3 connects immediately and A2DP audio works
+> stably again, while unencrypted/unauthenticated oversized signaling
+> packets are still rejected.
+>
+> Would it make sense upstream to either restrict the 48-byte MTUsig check
+> to unencrypted links, or raise the accepted BR/EDR signaling MTU above
+> the 48-byte minimum so existing devices like Huawei FreeBuds 3 do not
+> regress?
+>
+> #regzbot introduced: Bluetooth: L2CAP: reject BR/EDR signaling packets ov=
+er MTUsig
+>
+> Thanks!
 
-              with 21139b3ac62a   without   with backports
-  v7.4-rc3         2 of 8          0 of 8         -
-  7.3.8            2 of 8          0 of 8       0 of 8
-  6.18.67          1 of 8          0 of 8       0 of 8
-  6.12.121         2 of 8          0 of 8       0 of 8
-  6.6.164          1 of 8          0 of 8       0 of 8
-  6.1.194          5 of 8          0 of 8       0 of 8
 
-The follow-up is 0b70f26a31f3 ("Bluetooth: hci_serdev: Unregister HCI
-before freeing the TX buffer"), tagged Fixes: 21139b3ac62a and
-Cc: stable. It is in the bluetooth pull request of December 7, but I do
-not see it in Linus's tree yet. It does not apply to the stable trees as
-is. The backports I tested are:
-
-- 7.3, 6.18, 6.12: these three, in this order:
-    ee43bade37c4 ("Bluetooth: hci_serdev: serialize flush with transmit
-    work")
-    62fd917f6d2d ("Bluetooth: hci_serdev: stop write_work before closing
-    the port")
-    0b70f26a31f3 (the follow-up)
-- 6.6, 6.1: only 0b70f26a31f3, adapted. The other two need
-  disable_work(), which these trees do not have.
-- 6.12, 6.6, 6.1: also 4e93c65f8782 ("Bluetooth: hci_qca: Do not write to
-  the serial port after it is closed"), which 7.3 and 6.18 already have.
-
-They also pass the normal unbind cases above on all five trees.
-
-They do not fix everything. qca_serdev_remove() still powers the chip off
-while setup may be reopening the port, and KASAN reported a
-use-after-free there in 5 of the 40 boots with the backports. This is an
-older bug: I also see it without 21139b3ac62a, in 3 of 40 boots on the
-same five trees.
-
-I would keep 21139b3ac62a queued, since the oops it fixes is much easier
-to hit, and send the backports once 0b70f26a31f3 is in mainline. If you
-would rather hold 21139b3ac62a until they can go in together, that is
-fine with me too.
 
 --=20
-Thanks,
-Yun Wang
-
+Luiz Augusto von Dentz
