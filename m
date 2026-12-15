@@ -1,61 +1,64 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797366948;
-	b=qsbX0bY2oL4EQ73A72uyv9TlniN/zIckUgk1eYuw3NHJbByuK6Wb5fi5mH4PtEW3hWNp
-	 yCpDQ2DLEnqY3EvEkYVLgieY8A6xJHGPcpU/Wsf6Bp6t00c7S0Ey4Umiwxg6mSKK4BfhS
-	 0rO8jyxJ1mPMSVy3t1Bg9dJiZFkT8N7AQ6A4s8MUii369cinMoCTs03FKhsUJBK1lg+z4
-	 SFDOwwTxOslvCWD1THfRODy+iDv004CJTD4E2cK08yYYec9K2rLG41W0r404vNJF9Agbk
-	 hTmedR0Zg5l/sfinkwWMhpN3V93l1YP2VnGKSWjz0WARvX/fwKmf2D1t781DgCdsvpQ==
+	t=1797366956;
+	b=EUlfC2fAXRGj3fiwt2V7Y0nJpMiR7iHdLnlJzmgYNE3v4V8YDI6MHxc6qe5zcl4FVdrD
+	 VulfvT4DmwSQu4oIXRxOpeTRXcUc5qNu8/hZ5NXPbpxc5UEDy/nu4lUll7zQtUKj8xRFt
+	 GopgvKFJrqzTF9FHBUg2Nv97SX1o0ax3zOfB9SGvGMWQitb7tpfH7+BLJfQuMd2gZuV9F
+	 O9bxbjj+l8gkn0+7RvfDQ3H8YaO/LXZObzo7xQ9h4d0+ghJ2OzmFWRfpdgnjHm159AaYU
+	 tM5jnX+ODTgRgGZUoafhnE/pduHNs7qGT/oa1IKJ8KMnfPUX2I/YFu9MlYnDCxQMYaw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797366948;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797366956;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding;
-	bh=p96+kQTDZYwq/e2TPP37nLce3VblztO+Pfl0Ymo7oFI=;
-	b=hBhMqIXLK5GBfHAd8JKF8B9eCHHtPhyaod6c8KzFV7jpQWIwRoP0MUhSLJ8ecv9mc63+
-	 5qulXiMS3P8Y/psQdqg+C8LSador19S29IGKk1qB00r2W2qMaIp7meE1t7CpGDEsWxML9
-	 oTWEfGMLlfazu4y9EwFf26yj5PMqq/9eWyXaFi9c9/+qVaNxiKa2B5j+gGqRrv4thfPUf
-	 ZgPJF/JSJFErxTXRjzMCD9XERLJTibyyMDVO4Db730G5xPCd7P1vtmBmd048Tket4X/tP
-	 ZmMpCzMb8qmO6d2/cP5cgpyxUbKoD5GsrZXdis5N8VHuSk05DzaNxLKqFwzzThRKqbg==
+	bh=efJU/lr+fwPBpzfNgN0LeUpxd4DS9UaHUMsoh0zYe9g=;
+	b=gz/cLjGLvQvdgofXckEZQSfShDss/xf1tGz3wxFh+BwssO1c1qnVyKESwbdEZETlC3sg
+	 p0bsBQGSFo/ClVm/GRGTvKSr9UBiERJ1NVrOeKMvSSeVzr9szDiXssP5aRibvqQs0/tI4
+	 CL2WgmzSD+wIx6/KOLTSUponf8qJZ+Hv8bPd9ROoku+vwMIiDqIbZWeDl0lozL2rSm9oZ
+	 LJjmBlfZc8pjTucBIJHGyBIGXy7zDjT7od2BvXOTrA9kgeRh/7stbQLwl+c8BE/iEQXRX
+	 cqMPPK9LYRCK4EQEnS4+8RFbHJkUxbV+uxpbEUq5P/hatUlUQQuYz/ITtYRFeFJ0gvw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=cJMEHwcx;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=XGzTNBng;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9A59E606A684;
-	Tue, 15 Dec 2026 20:35:48 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B3AF3606A31D;
+	Tue, 15 Dec 2026 20:35:56 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=cJMEHwcx
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 3498C1F01564;
-	Tue, 15 Dec 2026 20:35:47 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=XGzTNBng
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id EC2C31F01568;
+	Tue, 15 Dec 2026 20:35:54 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797366948;
-	bh=p96+kQTDZYwq/e2TPP37nLce3VblztO+Pfl0Ymo7oFI=;
+	s=k20260515; t=1797366956;
+	bh=efJU/lr+fwPBpzfNgN0LeUpxd4DS9UaHUMsoh0zYe9g=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=cJMEHwcxseIw8thLdttoKxh1UsKZ/tzLda/F2rAaZeNSVY+FobUZJkWX4NsEkChdq
-	 GxzqpUHuIj/fsdfB9vgRR0/ZcaXKTXCu5zQ+yKsyXxCmK4ctYUtx3veiSGo9nfV7bS
-	 2KMnt38tF5fZCrURCBPBIRkkVc0rDuRQZxTRQ6M83HgX7OM1OBAVRnFFyUdz8L2hBc
-	 HGPInHHJbyk0R4Oes6p+WftuLvlaNEHFuQXfGF8vkxh9jHauKfp7sfTPgjY431sNKp
-	 EusXoXfapWuhE5tdjOgvZ3zY+kSRRGfQS4QJTOeutgSCVe7E9bXrIbYmHp9ivMJqAv
-	 1vIVJAh/T2XHA==
+	b=XGzTNBng4h34d8bQh9tskcAejfp9fdcwnlvUo2KkBN0RU1FcGXe94GyUOVl+WjNF3
+	 1/tdV3fG0y6qia2JhPrdpfWGr99y1sMFqHFP1i4q/MoXn6XksIxWOfEvRIf0qoGiJO
+	 LQKU+3wbKVh4RzumpnuSKcbFIUg4L2u+CySyGD0kCkdokADWNK0Pir4q4cXtt7SX3e
+	 BzhPrz8MLtc1VIv1QKm/ZDwzW3nXGxcE40zCT+zeVM0N/ECP85YYg/u/iEQ25awmXV
+	 58YEBy7wTAOSVKsrIV2W/w/ZC+sB+0feh96IZSiIS1ke3BUx8xlhFjA+6z+T4nkonT
+	 OQ4JT+/KxMdjQ==
 From: Sasha Levin <sashal@kernel.org>
-To: stable@vger.kernel.org
+To: Yun Wang <arsenova@a7snv.com>
 Cc: Sasha Levin <sashal@kernel.org>,
-	inux-ide@vger.kernel.org,
-	regressions@lists.linux.dev,
-	Niklas Cassel <cassel@kernel.org>,
-	Damien Le Moal <dlemoal@kernel.org>,
+	stable@vger.kernel.org,
 	Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
-	Arthur Husband <artmoty@gmail.com>,
-	Mario Limonciello <mario.limonciello@amd.com>,
-	David ENJOLRAS <david.enjolras@r2s-cyberdefense.fr>
-Subject: Re: [REGRESSION] ahci: forced 32-bit DMA on JMB585 causes silent page cache corruption on Intel; please backport 6b28e0e7a073
-Date: Tue, 15 Dec 2026 15:35:25 -0500
-Message-ID: <2026-12-15-1-daily-reply-0007@kernel.org>
+	Luiz Augusto von Dentz <luiz.dentz@gmail.com>,
+	Marcel Holtmann <marcel@holtmann.org>,
+	Bartosz Golaszewski <brgl@kernel.org>,
+	YuanZhe Liu <25031212351@stu.xidian.edu.cn>,
+	ZhaoJinming <zhaojinming@uniontech.com>,
+	Michael McAllister <me@michaelmcallister.org>,
+	linux-bluetooth@vger.kernel.org,
+	linux-arm-msm@vger.kernel.org,
+	regressions@lists.linux.dev
+Subject: Re: [REGRESSION] stable 5.10+: hci_qca oops in qca_close() on unbind; please backport 21139b3ac62a
+Date: Tue, 15 Dec 2026 15:35:33 -0500
+Message-ID: <2026-12-15-1-daily-reply-0015@kernel.org>
 X-Mailer: git-send-email 2.53.0
-In-Reply-To: <PATP264MB7258ECB1A600CBA7FF91DB2C995F2@PATP264MB7258.FRAP264.PROD.OUTLOOK.COM>
-References: <PATP264MB7258ECB1A600CBA7FF91DB2C995F2@PATP264MB7258.FRAP264.PROD.OUTLOOK.COM>
+In-Reply-To: <20261215115054.4052254-1-arsenova@a7snv.com>
+References: <20261215115054.4052254-1-arsenova@a7snv.com>
 X-Mailing-List: regressions@lists.linux.dev
 List-Id: <regressions.lists.linux.dev>
 List-Post: <mailto:regressions@lists.linux.dev>
@@ -67,28 +70,12 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-> Please consider backporting upstream commit
->
->   6b28e0e7a073 ("Revert "ata: ahci: force 32-bit DMA for JMicron JMB582/JMB585"")
->
-> to the stable trees that carry the original quirk (at least 6.12.y and
-> 6.18.y, and 5.10.y if it still gets releases).
+> I would keep 21139b3ac62a queued, since the oops it fixes is much easier
+> to hit, and send the backports once 0b70f26a31f3 is in mainline. If you
+> would rather hold 21139b3ac62a until they can go in together, that is
+> fine with me too.
 
-Queued for 7.3, 6.18, 6.12 and 6.6, thanks. On 6.18, 6.12 and 6.6 the
-PCI table hunk was adjusted for the older table layout.
-
-6.1 is not taken. On 6.1 the AMD root-cause fix 4fde44822512
-("x86/PCI: Disable enhanced atomics on AMD NBIO 7.7 and 7.11") has no
-effect on NBIO 7.11 parts (Strix, Krackan, Strix Halo), because the
-x86/amd_nb PCI IDs it depends on are not in 6.1:
-
-  c64016609b6f ("x86/amd_nb: Add PCI IDs for AMD Family 1Ah-based models")
-  0e640f0a47d8 ("x86/amd_nb: Add new PCI IDs for AMD family 0x1a")
-  59c34008d3bd ("x86/amd_nb: Add new PCI IDs for AMD family 1Ah model 60h")
-
-Reverting the JMB582/585 quirk there would bring the AMD corruption back
-on those platforms. A 6.1 backport would need those IDs first, with a
-test on such a machine.
+Thanks for testing this!
 
 -- 
 Thanks,
