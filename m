@@ -1,70 +1,75 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=194.59.206.189
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=185.67.36.66
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797323396;
-	b=kMcij4NuZaWMbYLzb8D8YIfGgtDIPw3ePfZ8fKB9YFeCiLPFOLQdY3v3/erZMNHIVHQ0
-	 6TvCVIDOfsAJyBFO+EXV4+atfMXxUK0jahAzLDbH7id0jyKnVdGlcOy3fWd88oueJq2J4
-	 XCunSifFHOKeAClONyLhMyNtbWrAfleF06R6Djpkvd4s8Uv+U6W9J/DtrNiEDrJbhjful
-	 y3L6plpe7IrxIlqdcUJrO7JXfeLvvotslkcOphe1RNhvbBCUCEuoFg/AZGZruYagjy+Nt
-	 8BOxt3ldGBcmfiTIjSTMSs4agm8ByRK+qYManFmoxSqiWd4Q/jEbjWCMNzS1SNBR2OA==
+	t=1797324371;
+	b=sjMTm23h/hE+mCEe1XVe0/p/stDOQsG97lpQLCOfNZgpqBFmjnKGj27ruG0idA5QRMvk
+	 c0iPH1+UMK6HPlXT5SgavLUPhiLtx7rg8Cg4IYgLHnudyQk/fRzhY7i1OrDjeEhevYKE9
+	 Rp7fUjd4DM/fzpi+9BYn/3+FaVI64jWwRdBhUJdlJlJi/NnOQO6xZu9bDUi1PsnCGnXI1
+	 Lrrkd4I5m6p4lDD9T8yVy8qjWAmvH8XmvpMcor1RN8Nx1SFh32ofFvFq6f94pdJma6Y6W
+	 G7Fr2YEg3SrLqjTGjFw9hrY83GGL7F+j87WaMAhFbM7CTB95PGyGGtR/Xsdl6TS0Kbw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797323396;
-	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:Received:
-	 Received-SPF:Message-ID:Date:MIME-Version:User-Agent:Subject:To:Cc:
-	 References:From:Content-Language:In-Reply-To:Content-Type:
-	 Content-Transfer-Encoding:X-PPP-Message-ID:X-Rspamd-Server:
-	 X-Rspamd-Queue-Id:X-NC-CID;
-	bh=8pnN+S5Uc+teaKySDg5GDxa7046DQmUr7cuhJyz2jXk=;
-	b=dmmHRJGvnKud3esJ0GWckof7AdX5rQCoghSiUDY6fXxwoLspjoxxrQyR0jZfHCIXSbUn
-	 Iwa/Nc4k2//kj1xKgmG5jFpGkkHQWWPpopaWK0AW3I8k3HzpcUMFiDq2hmNu9W2GhR/iM
-	 j3RQbz3odvHnI2Bv/f6i7L/eddiLsFdf5/U1eYRDXKHRrYwOqqJqH+VcWGerGtBENUQX1
-	 JteoFgEaZYssdByOxhOS1RAeqltn06eNC6Xfmgr/KgAeNNWk/mnu2xq6txCemDo9fW5Wo
-	 KRkupQvyjZ8FUQLLvc0/DJJWfBW/kwEsqXvuOzSr8f94a0+9zDhcGqp13m8P4AujpMA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797324371;
+	h=DMARC-Filter:Received:DKIM-Signature:Received:Date:From:To:CC:
+	 Subject:In-Reply-To:References:Message-ID:MIME-Version:Content-Type:
+	 Content-Transfer-Encoding;
+	bh=JhHW9mdiy9DOrkrtz5Vq5pngLx+gHYcRSR3PckXdpmo=;
+	b=kd+ECoGv/bJtJjMtgqJhg1ka34mEuogCoxq8c4Cd/go344JGj7u2VISDkHzB+4+67766
+	 rokNcnCIuVG2szpypgznJl8m4q6ZF55EtgOwrmn9AHRjIMkpKlDvo4hRw0N1yyV+sNf58
+	 l66lTjCq6AmmjSuqvXSRV6FuNkzwF9aylvZKYsDlvzIvqj5oWXEUZTKmJqgiXukprE02v
+	 ZiMcIY1bDmIN9boYwT9XgRFkbuzSTUhmzyRugwFlGPHEHFTeAUoOC/UTkOcaGoCD/15tY
+	 ijPDTgGGUz+c4/MjozmBcj99/O9Pxmwe4jo4f+5WqyLaXCJv2V7OODSFJfjb/7t9c6Q==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=leemhuis.info;
-	spf=pass smtp.mailfrom=leemhuis.info;
-	dkim=pass header.d=leemhuis.info header.i=@leemhuis.info header.a=rsa-sha256 header.s=key2 header.b="GLRPsh/o";
-	arc=none smtp.remote-ip=194.59.206.189
-Received: from relay.yourmailgateway.de (relay.yourmailgateway.de [194.59.206.189])
+	dmarc=pass header.from=posteo.de;
+	spf=pass smtp.mailfrom=posteo.de;
+	dkim=pass header.d=posteo.de header.i=@posteo.de header.a=rsa-sha256 header.s=1984.8680eb header.b=D9qq3cj1;
+	arc=none smtp.remote-ip=185.67.36.66
+Received: from mout02.posteo.de (mout02.posteo.de [185.67.36.66])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EE15D606A31D
-	for <regressions@lists.linux.dev>; Tue, 15 Dec 2026 08:29:54 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org EE15D606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=leemhuis.info
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=leemhuis.info
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 883A8606A31D
+	for <regressions@lists.linux.dev>; Tue, 15 Dec 2026 08:46:10 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 883A8606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=posteo.de
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=posteo.de
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=leemhuis.info header.i=@leemhuis.info header.a=rsa-sha256 header.s=key2 header.b=GLRPsh/o
-Received: from relay02-mors.netcup.net (localhost [127.0.0.1])
-	by relay02-mors.netcup.net (Postfix) with ESMTPS id 4jpVbF4m4Zz4MCh;
-	Tue, 15 Dec 2026 09:29:45 +0100 (CET)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=leemhuis.info;
-	s=key2; t=1797323385;
-	bh=S8RdOGLu8v9YuAu25R5DArdv1yVn92GQG8+beP8GdqQ=;
-	h=Date:Subject:To:Cc:References:From:In-Reply-To:From;
-	b=GLRPsh/oQ68TdZ7PfhOp4W1UqE3bnTm3LeWxkLbcMp5M2VsDP6e9x6OFJiKO72Ig/
-	 HzuJRoBxmQ2FhMKbIhHUQJfFggJSn6VTBemmnoBsvAD+PBKIdcBIP8w2GjKiJII6nj
-	 YzPwCWNn9liLhb2t+A3OU+JCvwJO9hHnkTIO6Dkg+8TLfvLfacvz15BvXGjDR6PHfR
-	 O2YrerqaJ0AJat9mjJ7DfUwltm5d6LRzBQrrPf5a/bFhBXBv0rLfX4RkerB1JC/48l
-	 uf2sBLzhMb+qguSLw7zwfk4/Q125sguQvhPUSkzoRqfp+jGL8PixzxWixdLhKwWNni
-	 IFeTz4VCZ+wEA==
-Received: from policy02-mors.netcup.net (unknown [46.38.225.35])
-	by relay02-mors.netcup.net (Postfix) with ESMTPS id 4jpVbC2S0Dz7xGY;
-	Tue, 15 Dec 2026 09:29:43 +0100 (CET)
-Received: from mxe9fb.netcup.net (unknown [10.243.12.53])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange ECDHE (P-256) server-signature RSA-PSS (2048 bits) server-digest SHA256)
-	(No client certificate requested)
-	by policy02-mors.netcup.net (Postfix) with ESMTPS id 4jpVbB2mn5z8sZd;
-	Tue, 15 Dec 2026 09:29:42 +0100 (CET)
-Received: from [IPV6:2a02:8108:8984:1d00:a0cf:1912:4be:477f] (unknown [IPv6:2a02:8108:8984:1d00:a0cf:1912:4be:477f])
-	by mxe9fb.netcup.net (Postfix) with ESMTPSA id 1785D5FB5B;
-	Tue, 15 Dec 2026 09:29:36 +0100 (CET)
-Authentication-Results: mxe9fb;
-        spf=pass (sender IP is 2a02:8108:8984:1d00:a0cf:1912:4be:477f) smtp.mailfrom=regressions@leemhuis.info smtp.helo=[IPV6:2a02:8108:8984:1d00:a0cf:1912:4be:477f]
-Received-SPF: pass (mxe9fb: connection is authenticated)
-Message-ID: <63c8e138-e6c7-424d-a0c0-da390586557f@leemhuis.info>
-Date: Tue, 15 Dec 2026 09:29:35 +0100
+	dkim=pass (2048-bit key, unprotected) header.d=posteo.de header.i=@posteo.de header.a=rsa-sha256 header.s=1984.8680eb header.b=D9qq3cj1
+Received: from submission (posteo.de [185.67.36.169]) 
+	by mout02.posteo.de (Postfix) with ESMTPS id B26B5240106
+	for <regressions@lists.linux.dev>; Tue, 15 Dec 2026 09:46:08 +0100 (CET)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=posteo.de;
+	s=1984.8680eb; t=1797324368;
+	bh=JhHW9mdiy9DOrkrtz5Vq5pngLx+gHYcRSR3PckXdpmo=;
+	h=Date:From:To:CC:Subject:Message-ID:MIME-Version:Content-Type:
+	 Content-Transfer-Encoding:From;
+	b=D9qq3cj1hIsecfgtDtNeQZspMb1HNvXPaevxWF0HXYzvkZXuc8MPcx924G+AsT8pw
+	 JwZrvfg/73+E4ZTnCpu6OU5c3D/FpLP5hMACYN9kWlDQ7a45KthHQIAo+ka7xFvCLn
+	 W7fx3IZsPAjPGyjohQ9O4DwFJKW95UxtSWP4c6jzT/DicRRr4a7Zwo/4XK6rD/2UTG
+	 oWMo5zLiUDjNBSpvWyNhROIV4bHoQ2ydSWPTRHzXZG2PnKDJPfSffaFY8VlOX5cv+o
+	 VJmMPkW8vjeTy4g7ZDrXqvNe82JB02aqDsOu7WYXaLxh9NCPGkSNaH8YN+rfAFe+iJ
+	 wN6D55fV1RYNQ==
+Received: from customer (localhost [127.0.0.1])
+	by submission (posteo.de) with ESMTPSA id 4jpVy41cGVz9rxF;
+	Tue, 15 Dec 2026 09:46:04 +0100 (CET)
+Date: Tue, 15 Dec 2026 08:46:07 +0000
+From: Tobias Laas <tobias.laas@posteo.de>
+To: Laurence Oberman <loberman@redhat.com>
+CC: =?UTF-8?Q?=C5=81ukasz_Sobala?= <lsobala1@gmail.com>,
+ Baolu Lu <baolu.lu@linux.dev>, linux-block@vger.kernel.org,
+ linux-ide@vger.kernel.org, iommu@lists.linux.dev,
+ linux-kernel@vger.kernel.org, sashiko-reviews@lists.linux.dev,
+ Johnathan Chan <johnathanc@novasilicon.dev>,
+ =?UTF-8?Q?=C5=A0imon_Posp=C3=ADchal?= <70sp@protonmail.com>,
+ Thorsten Leemhuis <regressions@leemhuis.info>,
+ Bart Van Assche <bvanassche@acm.org>, Lu Baolu <baolu.lu@linux.intel.com>,
+ Jason Gunthorpe <jgg@ziepe.ca>, Joerg Roedel <joro@8bytes.org>,
+ Damien Le Moal <dlemoal@kernel.org>, Jens Axboe <axboe@kernel.dk>,
+ David Woodhouse <dwmw2@infradead.org>, Will Deacon <will@kernel.org>,
+ Niklas Cassel <cassel@kernel.org>, Aigeus <info@aigeus.net>,
+ regressions@lists.linux.dev
+Subject: [PATCH v5] iommu/vt-d: Disable superpages on Haswell when integrated
+In-Reply-To: <691caaea93878178f90805465a34c10e5f0d9538.camel@redhat.com>
+References: <52E424E0-407D-40B8-BEB7-B1EBBF504C55@posteo.de> <20261211230317.809355-1-lsobala1@gmail.com> <CAMmVqTFKC57F0bqvw8G6WmPAyU6m0j_MV3qgFV86XnWMB6MFtg@mail.gmail.com> <691caaea93878178f90805465a34c10e5f0d9538.camel@redhat.com>
+Message-ID: <1D6C3FC3-9A6D-4D4B-A8D9-1FC7F3D0B8A6@posteo.de>
 X-Mailing-List: regressions@lists.linux.dev
 List-Id: <regressions.lists.linux.dev>
 List-Post: <mailto:regressions@lists.linux.dev>
@@ -74,159 +79,178 @@ List-Unsubscribe: <mailto:regressions+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:regressions+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [REGRESSION] wifi: mt76: mt7925: 20 MHz rate power limits set to
- 0 at probe since "add regulatory wiphy self manager support"
-To: Will Hampson <hampsonw@gmail.com>, linux-wireless@vger.kernel.org,
- Charlie-cy Wu <Charlie-cy.Wu@mediatek.com>
-Cc: Felix Fietkau <nbd@nbd.name>, Lorenzo Bianconi <lorenzo@kernel.org>,
- Ryder Lee <ryder.lee@mediatek.com>, Shayne Chen <shayne.chen@mediatek.com>,
- Sean Wang <sean.wang@mediatek.com>, regressions@lists.linux.dev
-References: 
- <CAN=pWWT-XZaXEHeFx0dRVyKx1DOq+OGiQrxCxL=LgHXoQ2MLOw@mail.gmail.com>
-From: Thorsten Leemhuis <regressions@leemhuis.info>
-Content-Language: de-DE, en-US
-In-Reply-To: 
- <CAN=pWWT-XZaXEHeFx0dRVyKx1DOq+OGiQrxCxL=LgHXoQ2MLOw@mail.gmail.com>
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 7bit
-X-PPP-Message-ID: <179732337651.2753826.2732374903914010508@mxe9fb.netcup.net>
-X-Rspamd-Server: rspamd-worker-8404
-X-Rspamd-Queue-Id: 1785D5FB5B
-X-NC-CID: dhdq4TVgF9AkyfRLqqlXi98HzxcRvH6L+d8IHFSeswatk3B/NFw=
+Content-Type: text/plain;
+ charset=utf-8
+Content-Transfer-Encoding: quoted-printable
 
-On 12/11/26 22:13, Will Hampson wrote:
-> 
-> I used an AI coding assistant (Claude Code) for much of this work.
+Intel Haswell client processors have two DMAR units, one for the
+integrated graphics (dmar0) and one for all other devices (dmar1)=2E While
+the latter supports superpages, they must be disabled when the integrated
+graphics is enabled to avoid DMAR faults=2E According to section 3=2E1 of
+volume 1 of the Intel Haswell client datasheets (328897-010, 328901-006
+and 329001-007), the BIOS is required to disable superpages in this case,
+but unfortunately some implementations fail to do so=2E
 
-I really need to sit down and improve the documentation to make sure
-they do a better job, as one important detail is missing from your
-report (unless I missed it):
+This can result in DMAR faults such as:
+DMAR: DRHD: handling fault status reg 3
+DMAR: [DMA: Write NO_PASID] Request device [0000:00:1f=2E2] fault addr
+0xff400000 [fault reason 0x0c] non-zero reserved fields in PTE
 
-Is mainline (7.4-rc7 or later atm) still affected? At this point of the
-cycle it might be even wise to check linux-next.
+Before v6=2E13-rc1, the superpage level used was the smallest common
+denominator across all DMAR units=2E Since the Haswell graphics DMAR unit
+reports SLLPS =3D 0, superpages were not used when the integrated graphics
+was enabled=2E In this case, the BIOS exposes two DMAR units; it only
+exposes one DMAR unit when integrated graphics is disabled=2E
 
-And yes, claude maybe have looked for fixes and found none, but these
-things are sometimes (accidentally or deliberately) fixed in other
-layers and thus easy to miss for humans and AI.
+Commit c376a3456d8b ("iommu/vt-d: Remove domain_update_iommu_cap()")
+changed this by determining the supported superpage level independently
+for each DMAR unit=2E So the non-graphics DMAR unit can now use superpage
+mappings even though the graphics DMAR unit does not support them,
+resulting in the faults described above=2E
 
-BTW: Charlie-cy Wu, the culprit afaics is a commit of yours.
+Various non-graphics devices can trigger these when intel_iommu=3Don,
+including an NVIDIA GeForce GTX 970 passed through to a QEMU/KVM guest,
+an AMD Radeon RX 5500 XT, and the Intel AHCI controller (device 1f=2E2)=2E
 
-Ciao, Thorsten
+The issue is more easily triggered with commit 9b8b84879d4a ("block:
+Increase BLK_DEF_MAX_SECTORS_CAP") 6=2E17-rc1, which increased the default
+max_sectors limit from 2560 to 8192=2E Since a superpage mapping can be us=
+ed
+for I/O requests when max_sectors >=3D 4089, this change uncovers the prob=
+lem
+on my system: the kernel fails to mount the rootfs (XFS) on a SATA SSD
+connected to the Intel AHCI controller due to DMAR faults=2E
 
-> It
-> drove the bisect, wrote the test-only debugfs hook and the test fix,
-> read the traces, and drafted this report. Consider this a proof of
-> human: there is a real person behind this report, and it is not casually
-> auto-generated AI slop. The bisect and root-cause work took about 11
-> hours of active work with me in the loop, over two days and many reboots
-> of my laptop. I ran every test on my own hardware and checked the
-> results. I've been living with this bug since August, and I've tried to
-> keep this report to verified facts so it doesn't waste anyone's time.
-> I'm happy to answer questions or test patches.
-> 
-> Since Linux 7.3, Wi-Fi on my MT7925 is very slow. Pings to the access
-> point average 300 ms to 1.7 s, and tx retries and failures are very
-> high. On 7.2.x the same setup averages 8 ms. I bisected the regression
-> to:
-> 
->   e9f3f1cc133f ("wifi: mt76: mt7925: add regulatory wiphy self manager support")
-> 
-> Its parent, 9ddb7487aa7, is fast. Loading mt7925_common with
-> disable_clc=1 works around the problem. I found no fix in
-> v7.3.6..v7.4-rc6.
-> 
-> Setup
-> - Framework Laptop 13 (AMD Ryzen AI 300), MT7925 PCIe, ASIC revision 79250000
-> - Firmware: WM build 20261016233029; patch
-> mediatek/mt7925/WIFI_MT7925_PATCH_MCU_1_1_hdr.bin
-> - chip_cap = 0x132 (REGD_EN and 11D_EN set)
-> - Country "US" is set from user space, so regd_user = 1
-> - AP on 5 GHz channel 48, 80 MHz
-> 
-> Symptom
-> In the slow state, debugfs txpower_sku (units of 0.5 dBm) shows 0 for
-> every 20 MHz rate:
-> 
->   OFDM  : 0 0 0 0 0 0 0 0
->   HT20  : 0 0 0 0 0 0 0 0
->   VHT20 : 0 0 0 0 0 0 0 0 0 0 38 38
->   HE242 : 0 0 0 0 0 0 0 0 0 0 0 0
->   VHT80 : 28 ...   HE996 : 28 ...
-> 
-> In the normal state, those rows are 36 (VHT20/HE242 MCS8-9: 35).
-> 
-> Cause
-> With MT7925_REGD_SUPPORTED, the country is first applied during
-> wiphy_regulatory_register():
-> 
->   mt7925_regd_notifier("US")
->     -> mt7925_regd_update()
->       -> mt7925_mcu_regd_update()
->         -> set_clc, set_channel_domain, mt7925_set_tx_sar_pwr()
->       -> regulatory_set_wiphy_regd(US)    (asynchronous; reg_work
-> applies it later)
-> 
-> When the power limits are built, cfg80211 has not yet applied any
-> regdomain to this self-managed wiphy. So every channel still has
-> max_reg_power = 0. I logged this just before the US apply:
-> 
->   wifi-test: band 0 ch 1   max_reg_power=0 max_power=30
->   wifi-test: band 1 ch 48  max_reg_power=0 max_power=30
->   wifi-test: band 3 ch 149 max_reg_power=0 max_power=30
-> 
-> mt76_connac_get_ch_power() then returns min(2 * 0, 127) = 0.
-> mt7925_mcu_rate_txpower_band() sends a limit of 0 for every rate on
-> every channel.
-> 
-> The firmware seems to keep the lowest limit it has received. A later
-> rate-power update with real values does not raise the table. Only a new
-> CLC download resets it.
-> 
-> Before e9f3f1cc133, the notifier ran after cfg80211 had applied the US
-> database to the channels, so the same messages carried real limits.
-> 
-> Reproduction in one boot
-> All tests used the v7.3.6 mt76 driver built out of tree. I used a
-> test-only debugfs hook that calls the driver functions directly. All
-> steps ran in one boot, with the driver loaded once:
-> 
->   step                                     20 MHz rows   ping avg (50 pings)
->   after probe (stock order)                0             1772 ms
->   mt7925_mcu_set_clc(US,0) + rate power    36            9.5 ms
->   all channels max_reg_power=0 + rate power  0           271 ms
->   all channels max_reg_power=22 + rate power 0           322 ms  (stays 0)
->   mt7925_mcu_set_clc(US,0) + rate power    36            9.2 ms
-> 
-> Tested fix
-> In the notifier path (wiphy_regulatory_register holds RTNL), I applied
-> the regdomain to the wiphy synchronously before the firmware update, in
-> mt7925_regd_update():
-> 
->   wiphy_lock(wiphy);
->   ret = regulatory_set_wiphy_regd_sync(wiphy, regd);
->   wiphy_unlock(wiphy);
->   mt7925_mcu_regd_update(dev, alpha2, ENVIRON_ANY);
-> 
-> With that change, max_reg_power is 22 on every channel when the limits
-> are built. The 20 MHz rows are 36 from the start. 300 pings averaged 8.2
-> ms with 0% loss and 0 tx failures. No warnings in dmesg.
-> 
-> This was a test change, not a finished patch. It only covers the
-> notifier path. The other callers of mt7925_regd_update()
-> (mt7925_regd_init during probe, and mt7925_regd_change from scan work)
-> do not hold RTNL. A proper fix may belong elsewhere. For example,
-> mt7925_mcu_rate_txpower_band() could skip the max_reg_power clamp while
-> the regdomain is not yet applied.
-> 
-> Separately, mt7925_regd_update() hardcodes max_eirp = 22 dBm and 6 dBi
-> antenna gain for every rule. The firmware rule data may carry the real
-> values.
-> 
-> I can test patches on this hardware.
-> 
-> Thanks,
-> Will Hampson
-> 
-> #regzbot introduced: e9f3f1cc133f
+The issue can also be reproduced with the following commands:
+echo 4096 > /sys/block/sda/queue/max_sectors_kb # Only needed before
+                                                # v6=2E17-rc1
+echo 64 > /proc/sys/vm/nr_hugepages
+fio --name=3Dsp --filename=3D/dev/sda --direct=3D1 --readonly \
+    --rw=3Dread --bs=3D2M --iomem=3Dmmaphuge --iodepth=3D8 --ioengine=3Dli=
+baio \
+    --runtime=3D30 --time_based
 
+Since booting with intel_iommu=3Don,sp_off avoids the problem, disable
+superpages early during boot with a PCI class fixup when a Haswell
+integrated graphics device is present (using INTEL_HSW_IDS from
+include/drm/intel/pciids=2Eh )=2E
+
+The issue appears to be limited to Haswell client processors: earlier
+Intel Core generations do not support superpages in their IOMMUs, while
+both DMAR units support superpages starting with Broadwell=2E
+
+Tested on an ASRock H97M Pro4 mainboard (BIOS P2=2E30) with an Intel Core
+i5-4590 CPU and a Samsung SSD 860 PRO 1TB (FW: RVM02B6Q)=2E
+
+Fixes: c376a3456d8b ("iommu/vt-d: Remove domain_update_iommu_cap()")
+Reported-by: Johnathan Chan <johnathanc@novasilicon=2Edev>
+Closes: https://lore=2Ekernel=2Eorg/20260929151832=2E80069-1-johnathanc@no=
+vasilicon=2Edev
+Reported-by: =C5=A0imon Posp=C3=ADchal <70sp@protonmail=2Ecom>
+Closes: https://lore=2Ekernel=2Eorg/56ce85d5-e0b9-407c-9a86-708111a8a509@l=
+inux=2Eintel=2Ecom
+Reported-by: Aigeus <info@aigeus=2Enet>
+Closes: https://lore=2Ekernel=2Eorg/4jYFZS1pGVz2ScQ9@mailsubfra1001=2Eprot=
+onmail=2Ech
+Reported-by: Tobias Laas <tobias=2Elaas@posteo=2Ede>
+Closes: https://lore=2Ekernel=2Eorg/5ad27a97aafbc08a8702d5b90d09cd59@poste=
+o=2Ede
+Reported-by: =C5=81ukasz Sobala <lsobala1@gmail=2Ecom>
+Closes: https://lore=2Ekernel=2Eorg/CAMmVqTEg=3DiT5-MqKZpr3iKepk3RZH2qAUQJ=
+jB6ihbuFLbxAJBQ@mail=2Egmail=2Ecom
+Suggested-by: Bart Van Assche <bvanassche@acm=2Eorg>
+Suggested-by: Laurence Oberman <loberman@redhat=2Ecom>
+Suggested-by: =C5=81ukasz Sobala <lsobala1@gmail=2Ecom>
+Suggested-by: Baolu Lu <baolu=2Elu@linux=2Eintel=2Ecom>
+Link: https://askubuntu=2Ecom/q/1565093
+Link: https://bugzilla=2Ekernel=2Eorg/show_bug=2Ecgi?id=3D220693
+Link: https://bugzilla=2Ekernel=2Eorg/show_bug=2Ecgi?id=3D221545
+Link: https://bugs=2Edebian=2Eorg/1112627
+Link: https://github=2Ecom/omacom/omarchy/issues/12550
+Link: https://github=2Ecom/omacom/omarchy/issues/14160
+Link: https://lore=2Ekernel=2Eorg/03b47c34-ba4b-e91a-21a9-086dffdf8dce@yaw=
+k=2Eat
+Signed-off-by: Tobias Laas <tobias=2Elaas@posteo=2Ede>
+Co-developed-by: Johnathan Chan <johnathanc@novasilicon=2Edev>
+Signed-off-by: Johnathan Chan <johnathanc@novasilicon=2Edev>
+Co-developed-by: =C5=A0imon Posp=C3=ADchal <70sp@protonmail=2Ecom>
+Signed-off-by: =C5=A0imon Posp=C3=ADchal <70sp@protonmail=2Ecom>
+Reviewed-by: Laurence Oberman <loberman@redhat=2Ecom>
+Tested-by: =C5=81ukasz Sobala <lsobala1@gmail=2Ecom>
+Tested-by: Johnathan Chan <johnathanc@novasilicon=2Edev>
+Cc: stable@vger=2Ekernel=2Eorg
+---
+Chnages in v5:
+- Move the early return from the for loop to a separate if statement for
+  better readability (suggested by Baolu Lu)
+- Skip the quirk if no iommu was detected to avoid a misleading log entry
+  (suggested by =C5=81ukasz Sobala)
+- Add =C5=81ukasz Sobala's report
+Changes in v4:
+- Resending because my email client broke the lines incorrectly
+Changes in v3:
+- Minor update of the loop to only call risky_device when there is a match
+  to avoid warnings for devices where the quirk does not apply
+  (identified by Sashiko AI review)
+Changes in v2:
+- Fixed a logical error in the description identified by Sashiko AI review
+- Merged the 60 DECLARE_PCI_FIXUP_HEADER into a single
+  DECLARE_PCI_FIXUP_CLASS_HEADER re-using INTEL_HSW_IDS from
+  include/drm/intel/pciids=2Eh as suggested by Sashiko AI review
+---
+ drivers/iommu/intel/iommu=2Ec | 32 ++++++++++++++++++++++++++++++++
+ 1 file changed, 32 insertions(+)
+
+diff --git a/drivers/iommu/intel/iommu=2Ec b/drivers/iommu/intel/iommu=2Ec
+index 5a2e705a2f2e=2E=2Ed4a9301c0cac 100644
+--- a/drivers/iommu/intel/iommu=2Ec
++++ b/drivers/iommu/intel/iommu=2Ec
+@@ -23,6 +23,7 @@
+ #include <linux/syscore_ops=2Eh>
+ #include <linux/tboot=2Eh>
+ #include <uapi/linux/iommufd=2Eh>
++#include <drm/intel/pciids=2Eh>
+
+ #include "iommu=2Eh"
+ #include "=2E=2E/dma-iommu=2Eh"
+@@ -4143,6 +4144,37 @@ DECLARE_PCI_FIXUP_HEADER(PCI_VENDOR_ID_INTEL, 0x2e3=
+0, quirk_iommu_rwbf);
+ DECLARE_PCI_FIXUP_HEADER(PCI_VENDOR_ID_INTEL, 0x2e40, quirk_iommu_rwbf);
+ DECLARE_PCI_FIXUP_HEADER(PCI_VENDOR_ID_INTEL, 0x2e90, quirk_iommu_rwbf);
+
++#define INTEL_DEV_ID(_id, =2E=2E=2E) (_id)
++static const unsigned short intel_haswell_igfx_dev_ids[] =3D {
++	INTEL_HSW_IDS(INTEL_DEV_ID)
++};
++
++static void quirk_iommu_no_superpage(struct pci_dev *dev)
++{
++	int i;
++
++	if (!iommu_detected || !intel_iommu_superpage)
++		return;
++	/*
++	 * Haswell requires superpages to be disabled when integrated
++	 * graphics is enabled
++	 */
++	for (i =3D 0; i < ARRAY_SIZE(intel_haswell_igfx_dev_ids); i++) {
++		if (dev->device =3D=3D intel_haswell_igfx_dev_ids[i]) {
++			if (risky_device(dev))
++				return;
++
++			pci_info(dev, "Disabling IOMMU superpages\n");
++			intel_iommu_superpage =3D 0;
++			break;
++		}
++	}
++}
++
++DECLARE_PCI_FIXUP_CLASS_HEADER(PCI_VENDOR_ID_INTEL, PCI_ANY_ID,
++			       PCI_BASE_CLASS_DISPLAY, 16,
++			       quirk_iommu_no_superpage);
++
+ #define GGC 0x52
+ #define GGC_MEMORY_SIZE_MASK	(0xf << 8)
+ #define GGC_MEMORY_SIZE_NONE	(0x0 << 8)
+--=20
+2=2E47=2E3
