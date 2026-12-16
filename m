@@ -1,62 +1,62 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=57.103.66.53
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=57.103.72.53
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797424871;
-	b=4yWRLQ/PJqyTEUY1b1plxK+8sjxZSpc8/a7jLS1sYVYgFhovEB5eQrjEKj2kJCDlKi/q
-	 vclqhWRU3hjwimF9qvXe2oqWWiKjQ1/VcxsZIAUkf4nDwGDV2nwkq82S/yb5mVU+Wr10e
-	 8EKOhUn+ahepfDpFAGu1lgrA+qXrFKmdMAAJaeWCCsetukuvOwOJX3Y0wbCDtZs8ShkPR
-	 +PoBk3ZDQ6uibmWWc005x6BEovTNS3QSgULDdtoAa5Qtw2hoqKy5L1V1W1oo9vXG9TI2W
-	 +Ivq3spIBOMmy240YwaE9wYRjsDKIpc46k1vvvnklq+S3nr5KvMURNu6DO7Ea3sBpQw==
+	t=1797425242;
+	b=BGNQPZOBLn/uYWi9jVSSJWTgXGwMpE59NLSH6jnI9Y9JHp75iHMSqiD5s3JlMryH1lb9
+	 4NlU91Agl59jK3bnUBrbBaT7WLoCbAbUKfhDgbR/NqA8hksp+hV9WJKOn/MxC8I+kYOw7
+	 nR6NCVTiLurNJN3QQsuTYfbg8zRQrzSPMR1WJxQyhZP9g8pvbZim+DH6HKaMvhlwmTJka
+	 kSWhtXCaQpowiWISVCC3xX3ldeLhN9aemL6o8bKFQkGmDinrDrBni5WtxEGqz7us9x6mv
+	 wW2cnjtEECkUA81PJ3ZxqujCw0ASGOp+DRIqPBdHvGbibuWjtpAzgB5pLxnlQKurrZQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797424871;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797425242;
 	h=DMARC-Filter:Received:X-ICL-RepId:Dkim-Signature:Received:From:To:Cc:
 	 Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
-	 Content-Transfer-Encoding:X-Proofpoint-Spam-Details-Enc:
-	 X-Proofpoint-GUID:X-Proofpoint-ORIG-GUID:X-Authority-Info-Out:
+	 Content-Transfer-Encoding:X-Proofpoint-ORIG-GUID:X-Authority-Info-Out:
+	 X-Proofpoint-Spam-Details-Enc:X-Proofpoint-GUID:
 	 X-Proofpoint-Spam-Info:X-JNJ;
-	bh=zfF2JOU8oBu3bHX/QalDndA3HLObETjLezE5tf7RM+o=;
-	b=lUMbFBQ4r9LH8BhpqHRVvpAuHCEBts0YzAkj1mZxZboPNEYwjoO+/x4cVWveQ0+94jTD
-	 SUB8b7BW4pIzPYeTegqq96o3hlICWDgj0hB0PsHm3zEKV+Bx7T4UuB8WXsTCywNLiT2y1
-	 YdsF2C2eeananAV6HCcXRH9wWYGKAlUlhEVF67g/ZtbX76g0M91s66qvLFnjH3027Vjzc
-	 3YDebOOs377L82YgbqAwyFVQ+LaWoRTjlmKkoAY/wv+J6UrS7zMIQy2m9Cs4f5UxvppeE
-	 YuicZLI7kTecsmXlvL9SYrCzoiCuhkeTHjhp5O7rm/48FQ2v0D4aqUEj103i/Uw7wDA==
+	bh=VxMhXRRHjaKZ/0yo5OuKZLWqcNNTdfgiMLSp70VsG0g=;
+	b=i/mXrwtxUWVRqVXkRDPoQnlPL4Lqkv162ZwBmmlAZzFyx43GyeBkyP/N9UCRzJRIfk6F
+	 nTtTHmprvdeWZMGsi4s2mjzA0LcJUdl7jKofQa1K8yi6qyal2nv8AatuQ02ZFmhWF/XJC
+	 sX4+qK5JF56MtsTJygKUvik76oopcfk2EERK8DxcF5z32WDgLuHEu3U20JD+PST27mTJU
+	 UVaPpV3Xulp6psfZN+pvjLEaDJPhMyuLe5e07KGNI35HcRwBWq3TP7sfqiHW8XdxVYe+B
+	 IGhVoYGELfC1shMNoEaFYVDfpnKh78tWFeH3Cqm3mwU2na/rHK1COCIxVFbg0cSDALg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=icloud.com;
 	spf=pass smtp.mailfrom=icloud.com;
-	dkim=pass header.d=icloud.com header.i=@icloud.com header.a=rsa-sha256 header.s=1a1hai header.b="ohf/27dR";
-	arc=none smtp.remote-ip=57.103.66.53
-Received: from outbound.pv.icloud.com (pv-2003g-snip4-11.eps.apple.com [57.103.66.53])
+	dkim=pass header.d=icloud.com header.i=@icloud.com header.a=rsa-sha256 header.s=1a1hai header.b=wYoEceLb;
+	arc=none smtp.remote-ip=57.103.72.53
+Received: from outbound.ms.icloud.com (ms-2005e-snip4-11.eps.apple.com [57.103.72.53])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 346C3606A322
-	for <regressions@lists.linux.dev>; Wed, 16 Dec 2026 12:41:11 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 346C3606A322
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 522F1606A320
+	for <regressions@lists.linux.dev>; Wed, 16 Dec 2026 12:47:22 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 522F1606A320
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=icloud.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=icloud.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=icloud.com header.i=@icloud.com header.a=rsa-sha256 header.s=1a1hai header.b=ohf/27dR
-Received: from outbound.pv.icloud.com (unknown [127.0.0.2])
-	by p00-icloudmta-asmtp-us-west-1a-60-percent-2 (Postfix) with ESMTPS id 9402418045C9;
-	Wed, 16 Dec 2026 12:41:07 +0000 (UTC)
-X-ICL-RepId: 01a27ede-e8c5-7d78-a2ed-ed16b001de00
-Dkim-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=icloud.com; s=1a1hai; t=1797424870; x=1828960870; bh=zfF2JOU8oBu3bHX/QalDndA3HLObETjLezE5tf7RM+o=; h=From:To:Subject:Date:Message-ID:MIME-Version:x-icloud-hme; b=ohf/27dRQy3Op/c9u7zYCAbJUdjt684F4fZToJ6YYI56Fnjss6EvZeOczqoQWuTOdFC1i9uSb0pPHJ0h7dU0CoQ1IJU3HHNNc23xG0O4KtUjXp2P1YWhGFX9lFEcBNPm4ghz9nQOnAlME+34kFZ652T2pdAn2qdww3YNGEDYWnhzCuFR1FYaeaaWI8J3RGXqnPojMlM1Q3ucFMF07kxVzr3AJSPk85+NWy5Q2Pq7QdhTg//nwOQFB1CnREUeKT6RQ43mBqw62z6SxHXmFFaEEJR4BmFTR+W+VJby1ICPymblS+Ik8gcMwjzEg17vLfTMHraWQDOeINWxNTE5YHYszA==
-Received: from fedora (unknown [17.156.192.29])
-	by p00-icloudmta-asmtp-us-west-1a-60-percent-2 (Postfix) with ESMTPSA id C610A1805096;
-	Wed, 16 Dec 2026 12:41:03 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=icloud.com header.i=@icloud.com header.a=rsa-sha256 header.s=1a1hai header.b=wYoEceLb
+Received: from outbound.ms.icloud.com (unknown [127.0.0.2])
+	by p00-icloudmta-asmtp-us-west-3a-100-percent-2 (Postfix) with ESMTPS id 166EF1800237;
+	Wed, 16 Dec 2026 12:47:18 +0000 (UTC)
+X-ICL-RepId: 01a27ee4-932c-71d5-a8d5-dd39a543823b
+Dkim-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=icloud.com; s=1a1hai; t=1797425241; x=1828961241; bh=VxMhXRRHjaKZ/0yo5OuKZLWqcNNTdfgiMLSp70VsG0g=; h=From:To:Subject:Date:Message-ID:MIME-Version:x-icloud-hme; b=wYoEceLb0bTQgTOJBns3s7mTfCOhKiO6kAcqNYfbKRmvZ4pYP/NhKUyernRm7TCTzIDoqApYlleNfK8Uo3125zFd2O5etH/6iQYUQ4gBmRvELqN9mQKvRdofv2RSbNqF9dts/of1ccWYmlRoQTwOKq3dk9RzU91JqZy2PFOW4iG01jGmJFXqYdVNjUY46B3xjMMdVeBLtJ8W+8BgKSPG0iPQ/VBIZJMh8vh2HZCP+fD6Hq3DFHJNW6kyutmBcTCh8+dvGwwlB6OcFywTygFUb+q4UgSJr1mFDTXCtiI2BMkQR5UlK2i0Qv+wpqiIHGYwtiIkX/Y3FmFd8NDduNE/0A==
+Received: from fedora (unknown [17.156.208.39])
+	by p00-icloudmta-asmtp-us-west-3a-100-percent-2 (Postfix) with ESMTPSA id 044E61802283;
+	Wed, 16 Dec 2026 12:47:12 +0000 (UTC)
 From: "Yuxiang (Kurath) Ji" <kurath0307@icloud.com>
-To: Joanne Koong <joannelkoong@gmail.com>,
-	Jeff Layton <jlayton@kernel.org>
-Cc: miklos@szeredi.hu,
+To: miklos@szeredi.hu,
+	joannelkoong@gmail.com
+Cc: jlayton@kernel.org,
 	fuse-devel@lists.linux.dev,
 	regressions@lists.linux.dev,
 	linux-kernel@vger.kernel.org,
 	Eric Yun Lin Chiang <ericyunlinchiang@gmail.com>
-Subject: Re: [PATCH] fuse: keep a write-back error of the data for fsync and close in setattr
-Date: Wed, 16 Dec 2026 20:40:51 +0800
-Message-ID: <20261216124051.507342-1-kurath0307@icloud.com>
+Subject: [PATCH v2] fuse: check the file's errseq cursor in fuse_flush()
+Date: Wed, 16 Dec 2026 20:46:58 +0800
+Message-ID: <20261216124658.524628-1-kurath0307@icloud.com>
 X-Mailer: git-send-email 2.56.1
-In-Reply-To: <8329522c899cb668d073be38e43b6af6bcff26b4.camel@kernel.org>
-References: <20261201100323.2958149-1-kurath0307@icloud.com> <20261201101031.2981145-1-kurath0307@icloud.com> <CAJnrk1YRibb0Rkyej=-2v4Cop+pp+C+mrKJZd+WTvUdzztKEAQ@mail.gmail.com> <8329522c899cb668d073be38e43b6af6bcff26b4.camel@kernel.org>
+In-Reply-To: <20261201100323.2958149-1-kurath0307@icloud.com>
+References: <20261201100323.2958149-1-kurath0307@icloud.com>
 X-Mailing-List: regressions@lists.linux.dev
 List-Id: <regressions.lists.linux.dev>
 List-Post: <mailto:regressions@lists.linux.dev>
@@ -67,78 +67,122 @@ List-Owner: <mailto:regressions+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
-X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjE2MDA1MCBTYWx0ZWRfX1EmmMd0aoU52
- E44CrVmGzKV4MGy+wv4KDWvt6FabYY5bSz0LJD4j0gd48UzmdTSJuBI1a92MCU29pzjvf/rggPy
- n3rpRzXJca9SzKUnsXAh9Nv9f0Z/Qnl9PqGen5saJiMK60oTOeyJjY7v6YZ6x02heL3/FqYErAk
- qk3OtNPxeMcrQWJK3yP1iDpd+qDS11cfdjaiwZNDZqPlQD2wJ7ftmgfsNTzaGoBmqzeuxjAdDn8
- i+7Rb1szNq6dlxcqgWDMKx+m+lFdGYMGyNmEJMg1iix1f/3NiX+xtPDDDZ0EUzSGv4WoZ0Kq7PV
- vvHu9RSVzZUedXRFzSDbwLJadAbLYYkLun/yYIDXlCzW4/n2GQCALQhqOqV2Pg=
-X-Proofpoint-GUID: VRiPyTTvywGgXXfPVf17gCA1pVaoQilw
-X-Proofpoint-ORIG-GUID: VRiPyTTvywGgXXfPVf17gCA1pVaoQilw
-X-Authority-Info-Out: v=2.4 cv=YYAodARf c=1 sm=1 tr=0 ts=6b2286e4
- cx=c_apl:c_pps:t_out a=aW9mcIavGNWWFvFFKOxBSA==:117
- a=aW9mcIavGNWWFvFFKOxBSA==:17 a=KCK4-79IMmdzQhB2:21 a=pUM-KoujPXoA:10
- a=x7bEGLp0ZPQA:10 a=O1aR1u3RWL4A:10 a=VkNPw1HP01LnGYTKEx00:22
- a=AZoGnDOZhPiq548KR6q9:22 a=CDQGe5fn93Z7WzS2Hg05:22 a=3zowN696CWo5Z4lfMLUA:9
-X-Proofpoint-Spam-Info: AW1haW4tMjYxMjE2MDA1MCBTYWx0ZWRfX7m2WV/dY3uBr
- NXCodP/Q1g+QZvUVauWhT8cDQDtyWh2eZWGk1t5ZYBriVhDkWXQFl8RiYehswS/QNbVk/XeNFhT
- uE2ia0YqdLda7i43PJWX9I0vNbAbhuc=
-X-JNJ: AAAAAAAB7q5lAquu5vhKMJB586OlD/zxyp41ZJkFB1s+CpF9UexjRNXGPe+7f2PyQ/9VTD
- SICZj9gbI8Lqw1smSiyQXOUpDzEKAxJDILs0uBa6j3AcNCIt8OzyVZMIM4FKHOfZnKVrfD
- p7fg8a6j4QMF/dK1XxF1byKh+Yo8PAsPLvjUVfmlOoT2tfR/xy2y7akClFjLpIDH/bAWXM
- F1kY8nz610mrKkiNdukDtk43A10NwP/UBvgKCRonK+YnrIv8nkCgC63XXuvZ1gbh/w4zdp
- 4UBegojHlVMjFLAQ7RP8i6B0pjAE6C7Vw0+zjRoVRD7MKH7cVw3jBTQnm79NxY4awwNP8M
- 8V7aWaFNAlXYMQRumxp2EnhhLdj0nHRGothcWgc5YrfifBwMSzt+ZKYiac8zuFmCmAdjAa
- O0Wxi/y78Vp4aBOn/40QyGX5InCxoB9igBIhyiC8Pdzniew5Dh5ZWn7tssGNtbPJXZ9M9D
- uqzZh6+CU7miti04GQMV0bbA+jn4/Dy5dzN6ttgL3tMpa4W6itU8zwrzCp9wNadPOHRKMp
- qYAowdWt0GOFOOIhQ46oHjHUAnPMuhoH3XpUYcxkKHYvw7Q5GPweJZE7qHey2v12oZDJcE
- PSj65FLLWVzYovYnGzIvImbqjDvK+G9aQi5cjyKorEGeP6bQNBFftKNsfALWnW2GUJ2nJF
- 8fdRJW08m0rHCYTgr2fr5LBBVRWHydeSahuWe4c/tyDIjm6e55/bQNaHWSCWxaxWpY24Gy
- bMbL2OX4ATdf8VCR8P7hsrOH8cMfVfnW/HCJiHhcVzgBjYx71TzhzKKeyaHjLjpTSVzXX6
- ist5Nt+Sng6RbdY3oZvTV32s+zJJg+4xx/pDhXmnEvd2ZLHianc5H7oFSQbrM5sE1nMT9+
- cixSjchZgDSJBQk2TgPS87zkJVDyrZPDFvd73E1PhoWMWNoA0mu4qHOHNPTrNxqhT/tsbb
- vJkhgVbI9YamgQuocSaXUXtRAngL/nnBAsBR4ZAXMXL2euMaN38bfj55C9B7XQ8cuzCg03
- e9Oy6SZtzTDpPDvRHe4c7OlNMRp5C7V2vk/rUJ+mUUMI+dT+ZdfaoZqYtY7CizfqCb4sQh
- p09ttci6/sdM85kxQf4Z6PbNvk0jh4k5613jpFNabyedwWpVAO7yFgAw0z1xL1DrUkROUq
- /wAl2AlxR+iYfDo/PF8wth1FzYAkvMYfmcl4oNqcyS1rzit5IEojXptZQJqJns0MSEnZT7
- uLq/jmhTj+2u9o7rHm1J5T4K8X83+wPU66Me57Tfnnb3YZz3yP1zdS6BiUHRp79XlNMPIN
- d4SPpcVUpRwg==
+X-Proofpoint-ORIG-GUID: GFkQo6VkTbjxLdLm4r6hpHcTGqJ_nfFJ
+X-Authority-Info-Out: v=2.4 cv=Du/Da2/+ c=1 sm=1 tr=0 ts=6b228858
+ cx=c_apl:c_pps:t_out a=kRaGL2Q7qLiahLf3O6OaIA==:117
+ a=kRaGL2Q7qLiahLf3O6OaIA==:17 a=pUM-KoujPXoA:10 a=x7bEGLp0ZPQA:10
+ a=O1aR1u3RWL4A:10 a=VkNPw1HP01LnGYTKEx00:22 a=wbbCu9YnSpm8ZdSLOl1R:22
+ a=__9QxtVTdCNDNBp0H-tI:22 a=VwQbUJbxAAAA:8 a=v3ZZPjhaAAAA:8 a=pGLkceISAAAA:8
+ a=qlH5jJQ--GXQXiI9uTkA:9
+X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjE2MDA1MCBTYWx0ZWRfX6rBYmJXg2AAi
+ Ae5jqzHDczYoiKPSXItY33rl3gfACOnOIqZ8oe0d/N8sTzHL2bEYlcCeJxBJEe553B9skt5xKkh
+ SfxeSYOdFD5NU0XM3n7PyYjs82rQFyz2drU1ezy8EZxAuTt0+OFGlQmjR2KDSyGgnKTnE8XlRZb
+ 1gHFEeQfRqqB/a6hgSha+QH8Z3AgUZ9uK0BvN7IY8T1LfYOFBCVdBIwOZ9AD+hJVtRfPfyZABBA
+ IKJqN4bMH2aS6D3hIeUz0dY0rDRZ3yuFS30CEnKvlWOn+rW4zVF4gBiCQCSloZomuJrhXMOBXlA
+ b8wr77Ae49jDPxGzBbgImEilUxaZVIw2lSekpKkLBTyx+Q/DDO3bKUg6Pl14+U=
+X-Proofpoint-GUID: GFkQo6VkTbjxLdLm4r6hpHcTGqJ_nfFJ
+X-Proofpoint-Spam-Info: AW1haW4tMjYxMjE2MDA1MCBTYWx0ZWRfX5vZCh+Oq0jrf
+ mVEkjCrAn+iYQ/GL++/9eUFyYUGZDR+w85vP9DG3zSapdWDXnQigY54vke1cUwCl+7HPJIvUE90
+ f2TJGBczkcDxTvF3WB+AtdoF3rQvpVo=
+X-JNJ: AAAAAAABmIL8enU/OoFGMOIUVdUZKtRDTp+HKI7uGn4ZPWgZqy6QoTBl9aAvd01A+3Ltds
+ Ww2zho8KP7mO2QZUUjQ3NfOTMuU1xkFqS2tB2KLOwTc90M+BigA58hN0kiDCBLk90cRdaF
+ 5Np0kjFIKKEElR3JAb4QPFNEMptSg3zIlvTVZ25P24z1UzSuXBu0WJsvMBTCeU5Du7wS0N
+ uVyOTU3ghfaJuk0HFaerU6321NGBqNOS1or2xGLb8/YBAYlgAJ4wnwoIwgITp7DlIhTGhp
+ EBVXLWiE4iLoKFiqk+4hcVKWleAj3FcBydpaZ7QOIbn/69FVZ2zkH3b60cC2KKzqft9C4q
+ pavsWj8udsTUV/rXbQ1mtwUNeIbebvVpv6VRSVYQPgHTgB3FBuZ+C4ERVC08/58fOZxUL4
+ Yj9CfHsKbC4ig1ongA12hsV401im7IHTW64BGbSSFU5mHNzZc9Lv7GPTMCGFBxZhPZWJYX
+ 4gntlvfQwaRw/aWh/SkVzNL0LNpEHk7ha471ZMqXk2e1vMa6TQpRTjnXoYR1Y38XeMRBHC
+ hYgrC2PSzVmjzDAhLyBC0rQx03FkZ7DozxrMOGauKZmK9sRB6giv1B1Z4LCPrBuFJ0/VEr
+ jn3i4vh4zVJ7e4JJqJeo128W6DRXm6evLfnF83ek+Tfpd8oILIR5pBHIJzc/Dt8aVBTn+E
+ 4nQz2FcF6a75obbKdI+GTjQ/W5oOehrDxNV9WibCV+N1IOr1LS4/e+jdLAXobrzHDBbCn1
+ N2lSjLKKO0QOx8xNWeKRRcVWVQyz4L4gRRO7oCrOcsQcNm48q0c4HhkcBez9AGgiKOht/C
+ F2dAxy693ft2Yf5mz8soBW9+3hNFtUEb9V5z+lq54rr4fIMe/gZgeRmfvVIux/NtIqCQJ4
+ MwUcNFzoZYtymt8t+zk+BNN8dM00VaDP4c8RQQDA+StReQ13+K/hxJZpIMRGXd4eOV/E/u
+ 5yguHrr2LcH6QfFcfea/W9Vkder2VsgvvTyJRCeW+FlLozNg15nrh6DNY+NkgWrf4MfwoA
+ z6ZhVp2GufbDDsXNsKeMRrV+OdyS9YoLsCQcnkCNUXUpSlqDQb+BvDA8a9gV7nzqqfAJa1
+ P+eN09Y4nDsg7b47U0aVeKOqiOOK3kRDoQlZhZofVknlUTWI7Fo7P4Lb2vKunidI8RmsuS
+ Wb3hpXzFbOFIJCKoTrCArrpatRYhbfe02aYBQ7ySB2faSBL8ezgm/v250a6N9J3nk/+PYq
+ BNrmZPcChXYaotkks4NQiz6xPTq8Vt6OLt045rfID4GZ5TOMU+t4YJmPKVe6EVuKdXXFol
+ xxlNZbAVrcuHw=
 
-On Tue, Dec 15, 2026 at 11:36 AM Joanne Koong wrote:
-> fsync() should already report this without the patch, since it uses
-> errseq (see file_check_and_advance_wb_err() in fuse_fsync()). Could
-> you confirm with your test?
+fuse_flush() reports a write-back error at close() through the
+mapping's AS_EIO/AS_ENOSPC flags.  Another call whose write-out waits
+for the data and checks those flags clears them, and the close() that
+follows returns 0.  Since commit 0c58a97f919c ("fuse: remove tmp folio
+for writebacks and internal rb tree") the write-back of a page ends
+only when the server has answered, so these write-outs now take the
+error of data written just before them:
 
-Yes, fsync() still gets ENOSPC there, only close() loses it.
+ - the write-out before a SETATTR that changes mode, owner or times
+   (fuse_do_setattr()), for futimens() and fchmod();
+ - fuse_writeback_range(), for copy_file_range() with the file as
+   source or destination and for fallocate() with PUNCH_HOLE or
+   ZERO_RANGE.
 
-> I think this was already possible before commit 0c58a97f919c (eg mv
-> writes out a large file, background writeback sends it to the server
-> and the server fails some of the writes, then the write-out in
-> futimens() consumes the err, close() returns 0 and mv removes the
-> source). THe commit didn't introduce the data loss but it made it much
-> easier to hit.
+Before that commit the same happened when background write-back had
+failed before the write-out, and it still happens after an fsync()
+through another file.  A program that treats a failure to set times
+as cosmetic, such as mv across file systems, then takes its data for
+stored and removes the source.
 
-Right, I can reproduce that on the parent too.
+Check the file's errseq cursor as well, for a file opened for writing,
+so that close() reports the error whichever call took it from the
+flags.  Check it without advancing it: a duplicate or a forked child
+shares the file, and its close must not take the error from the
+writer's fsync().
 
-> Could you check the file's errseq in fuse_flush() instead, eg
->
->            err = filemap_check_errors(file->f_mapping);
->            if (file->f_mode & FMODE_WRITE)
->                    err = filemap_check_wb_err(file->f_mapping,
->                                               READ_ONCE(file->f_wb_err)) ?: err;
+Found with a test FUSE file system that fails write-back requests, and
+reproduced with fuse-overlayfs over a full upper directory.  Assisted
+by Claude Code.
 
-Thanks, that works, and it also covers copy_file_range() and
-fallocate().  I'll send it as v2 in this thread.
+Tested on v7.4-rc7 in an x86_64 KVM guest with fuse-overlayfs 1.16
+over a full tmpfs: close() now returns ENOSPC after each of the calls
+above, after a failed background write-back followed by futimens(),
+and after an fsync() through another file, where it returned 0; mv
+reports the failed close, exits 1 and keeps its source.  A close()
+after the writer's own fsync() still returns 0, and the writer's
+fsync() still returns ENOSPC after a duplicate's close, a child's
+close or a child's exit.  A program that checks both the attribute
+call and close() sees the error from both.
 
-On Tue, 2026-12-15 at 14:50 -0500, Jeff Layton wrote:
-> I disagree. Reporting writeback errors at close() is unreliable. It's
-> not required by POSIX and since most filesystems don't wait for
-> writeback you can never know whether the error will occur after the
-> close() has returned.
+Fixes: 0c58a97f919c ("fuse: remove tmp folio for writebacks and internal rb tree")
+Closes: https://lore.kernel.org/r/20261201100323.2958149-1-kurath0307@icloud.com/
+Suggested-by: Joanne Koong <joannelkoong@gmail.com>
+Signed-off-by: Yuxiang (Kurath) Ji <kurath0307@icloud.com>
+---
 
-fuse_flush() already writes the file out, waits for the server and
-reports these errors at close(); v2 only stops other calls from
-clearing them first.  mv doesn't call fsync(), so close() is where it
-finds out.
+Notes:
+    v2: check the file's errseq cursor in fuse_flush() instead of keeping
+    the error on the mapping in fuse_do_setattr() (Joanne Koong); this
+    also covers copy_file_range() and fallocate() (Eric Yun Lin Chiang)
+    and a failed background write-back.
+    v1: https://lore.kernel.org/r/20261201101031.2981145-1-kurath0307@icloud.com/
 
-Yuxiang
+ fs/fuse/file.c | 11 +++++++++++
+ 1 file changed, 11 insertions(+)
+
+diff --git a/fs/fuse/file.c b/fs/fuse/file.c
+index c64b2a8b5..2780322fc 100644
+--- a/fs/fuse/file.c
++++ b/fs/fuse/file.c
+@@ -492,6 +492,17 @@ static int fuse_flush(struct file *file, fl_owner_t id)
+ 		return err;
+ 
+ 	err = filemap_check_errors(file->f_mapping);
++	/*
++	 * A write-out made for another call (before a SETATTR, in
++	 * fuse_writeback_range(), or for an fsync() through another file) may
++	 * have taken a write-back error from the mapping's flags.  The file's
++	 * errseq cursor still sees it.  Check it without advancing it, so that
++	 * the close of a duplicate or of a forked child does not take the
++	 * error from the writer's fsync().
++	 */
++	if (file->f_mode & FMODE_WRITE)
++		err = filemap_check_wb_err(file->f_mapping,
++					   READ_ONCE(file->f_wb_err)) ?: err;
+ 	if (err)
+ 		return err;
+ 
+-- 
+2.56.1
+
