@@ -1,101 +1,79 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=74.125.82.51
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1797446486;
-	b=z+Jw+B4/yaNw67rfSfQ75chArGtpCUsWU4UJTZ7OJ+OkMQ2lZuqpL6Jr7DLUFp54ElQy
-	 0dqHm8EenaPXv0f/Ee7LDaOV2xUW+W8wAT8bcxfORNeVT0F0RI+2cPi6O6u4RWkiU29zX
-	 uOPweYT2FYXBiYSA+HooY6WEOp7JFkaRHSOkxno8Ie60uFyDVMIoeMo98PTwgTfD1AM6w
-	 JE5xZAfEB3UzsE830iZGrMzaDZ6ie47pPyXjW3mqF6mOYofgjsQe+aElGeuPUJYAd1VZn
-	 o26ZOda8L9uRLREzeVOZ5T98OHAUrwktEKBqegHXUkB4BIdRLPl1zLKoFJPxd66mAEg==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797446486;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
-	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
-	 Message-ID:Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
-	bh=qJ9lTRM30g9iisSi5upzIHH/vxw6UvlEPowfW9xZArw=;
-	b=Tw6OMhL3IAAECZiAUZWtA41+pN7GrQH2PnfYTSChBc+8dd6QYadXjcK+l/cCowLbCj4N
-	 FK9VQdA8mqRUjABHXQ4oxhGEyI+8a4NCpMQEsBlMh50mt99B0Trj3Mf9w473S0GbYrCJ/
-	 evKbePD48CJBKUO3dZESFJ3+uz/b+Vz66DoKPMxUVP3ExjjizW4ObPxmVZDUOAk/Oo1JB
-	 9SiNWufNuFrmMWmzWHlat6ST3DgkCOJiDUQi+UY16nh6yqDoCVOHiPI6FjYKH7ZRSeNOS
-	 Rb1DZnFjR6KglJxnjjefzEH55tlv+Sc9seXHaA8K0EN2FdMaCVlwc1xwlDW9nffyNow==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=0mcXgpMR;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=74.125.82.51
-Received: from mail-dl1-f51.google.com (mail-dl1-f51.google.com [74.125.82.51])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=103.168.172.137
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1797449206;
+	b=JFFYXwaa96VksdRE1Cx1mIojkDS0GEHP4AypoW5lUWReMIaBNDW95eiRkTme4RMED3Iu
+	 suktv4tDWTIzq5hvgsozHxs3/cI20GD01QvYxKaXIDUhUMyO3cgEabTJu9xZOzuapGTqs
+	 oNL3hpSLsjupUlFYCFzgGhXim440/dgAYiwyRhtWrFRWDw99bkM3bwKJ103oXVFoC3zUt
+	 GKkTCUOnzlUjV9Ll8ReIQ0K+mScCGFTp3qvY68+xop+2blSUoVvVqRWA7PY56IGkjy9VE
+	 MuBTWCxZk71Xt9nTnHEM4U8AMUZNzkEI+UzT35/ska638XdU13WdwqnIlw73AwQPIrw==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797449206;
+	h=DMARC-Filter:Received:Received:DKIM-Signature:X-ME-Sender:
+	 X-ME-Proxy-Cause:X-ME-Proxy:Feedback-ID:Received:X-Mailer:
+	 MIME-Version:Date:From:To:Cc:Message-Id:In-Reply-To:References:
+	 Subject:Content-Type:Content-Transfer-Encoding;
+	bh=1A0qFKUH65GvBP9xVPxNkwZ14fEFcB7a+iTkGcKk9iU=;
+	b=yiHiVL/j0cCuJ1mU1GxUq6ZGt8NwWwPuRoOSji8yZMrvY940Boe4ZMUXQzKYofBATzrT
+	 VCJnmgUDIKGI16t4cQZnTx++TXXdYsftpDWU/r2uYUZS7rQpQbykRLHV9YuC7IaVHN/wq
+	 eRbt29iuA3XISst8ieY9hJts2NZCbpjMNOfilc2S9JyZBMGvQ5L6njqXKz6FFv4QSwOhI
+	 kgI2jK4VtNXteFeHqVzwbfvOhiW6gMLE8LZAtGROXyTXYqwKjg5q/RWVoarz9iwSFXm1o
+	 kBtO9cJp0Lwbte3p+befrT/KxnPVi1h06KmYyE4t0wGgZ+utgjGiIBYGYu6yy5KpXfw==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=fail header.from=linux-m68k.org;
+	spf=none smtp.mailfrom=linux-m68k.org;
+	dkim=pass header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm1 header.b=zs6SZuay;
+	arc=none smtp.remote-ip=103.168.172.137
+Received: from flow-a2-smtp.messagingengine.com (flow-a2-smtp.messagingengine.com [103.168.172.137])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AF26C606A322
-	for <regressions@lists.linux.dev>; Wed, 16 Dec 2026 18:41:25 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org AF26C606A322
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 95803606A31D
+	for <regressions@lists.linux.dev>; Wed, 16 Dec 2026 19:26:45 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 95803606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=fail (p=none dis=none) header.from=linux-m68k.org
+Authentication-Results: smtp.subspace.kernel.org; spf=none smtp.mailfrom=linux-m68k.org
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=0mcXgpMR
-Received: by mail-dl1-f51.google.com with SMTP id a92af1059eb24-1b7839816d1so2937264c88.1
-        for <regressions@lists.linux.dev>; Wed, 16 Dec 2026 10:41:25 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1797446485; cv=none;
-        d=google.com; s=arc-20260327;
-        b=pcfT2x/r7TlKOg4Xa3NadVckbUC4VUQ9lMdyzk5zJe1Px99AQ4JQSc4pKYWBX3Hd5P
-         i0U/R9j6Pmu0y/OqCSEiO69I1nTC5k+d48s+Hl6J+37n2rFtvIgrZ0g8exK/FBw2CjJN
-         9OvB5+KCL45ghNACebJqiheH65wjizHQji2QhVh36xclsdprXy7fsr/tG5E71usP8nrZ
-         hLeAddkMXl2X1Y3aRaHVHRkb5hhZkM7k8nn+IgKrwLTW5sV7RnXVc5enh3iimGSQz6oL
-         fEm5duZ+7araXV3Q5ZF5OYH3m7SRJ50+8sfLNRCJEvq0ydqO+yV9FrjOi/aDwJgZ6pGD
-         yCog==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
-        h=content-transfer-encoding:cc:to:subject:message-id:date:from
-         :in-reply-to:references:mime-version:dkim-signature;
-        bh=qJ9lTRM30g9iisSi5upzIHH/vxw6UvlEPowfW9xZArw=;
-        fh=FrTR8ikW4+bIzupF2ka6xm6v5gDK1F6aO8+xNWpDCco=;
-        b=NAhEYXiFTAu+r3r0neoH0BeSvKUXPmMjnzV/F/iRS6PpkysQh0GOcY/K6bHvCMiZ4H
-         DJtJO1lR5AM5CQTM387E/lOMqTzApDTQErXGo0wI1pE7855gn5yWk0GbIXTCIC9NFPrS
-         9uHKGfmM55wwxTtv0GbwZcSlH8wDr+L53xqEVfYLbYb57SSejHWbeQ0c65yITjTItEDa
-         3va18ExYWv1sN6FowR/ENSbJ20NK7ClpVTl1StG0Nmu1vp7jnBvDC9MmwI1bDT/H2Qqy
-         zhSARoc8dBgfG3ISxlpGUi1tDPi8OBKcTajF6Uy/B+mu0PRmKsSRe/y+lryabEJZKU8A
-         AETw==;
-        darn=lists.linux.dev
-ARC-Authentication-Results: i=1; mx.google.com; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797446485; x=1798051285; darn=lists.linux.dev;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=qJ9lTRM30g9iisSi5upzIHH/vxw6UvlEPowfW9xZArw=;
-        b=0mcXgpMRlYELrNDC39MfjKpUJgnRymavXbHVTw1tJsujj2elZ9t9jiBhTy7rOE6eQi
-         XNCy0z69Y27PQabMmCA7WNpq5cGsmBey6eFAi1Y/rNwbgIrvlqPbqFkqLJ9WvzNsyTJA
-         SHb8IgH6p1pikpNxKAN3aYECL2a1UiG4Y/RIJWSGONy7rvdSIYaSEPysFBMETrVMTn+l
-         TMx0PGW6r/TIJyO7CTTbgUIcmc9ysHgw0rypRqlf5eLotOXF7luFJSpq26NqYz9AUeDS
-         q6LfQP2gnBIt+mH4FwVzfhNAXyP0kzSrK8HvKGq6fo+GHkiBzBRpA4AVd9+HdfWUai4i
-         J99g==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797446485; x=1798051285;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=qJ9lTRM30g9iisSi5upzIHH/vxw6UvlEPowfW9xZArw=;
-        b=PMCEXHpIE5avmGJjLcDQAAAjAw+lR4SuO+3c/L4bke8kPIrDygudSs3g8ATx0DRbni
-         x7taaBwsGj9d41aW2g/1QjhIj8GSfor5Rp38GGE6ZQhHIbc7y6P5QrDkSj6IN8WX8JNQ
-         Aoj3/gH21r3Amr7Svu2rxYBdXQeIBAKG5993FadWiq/opLaUnKZGoqYKWuBdlVODia15
-         Zdh1S3Fo9j3mpxFa3e6Zr4uddXpKm4rQp2xd1jBTBP/+qh52eHbZ0nTwl5MwksWlKYMV
-         mpHlxmRCy4U8t4Fmu2SzpYBFVHtmINJwpc4hPDg7/aSXRvqASZCdNNq2kWOhccXoATcW
-         utHw==
-X-Forwarded-Encrypted: i=1; AL+hErELe6LcbmbMlujWX8fHDQGRZMqmfmwBHHjKbPi5BxWt2lajcjEdasy/vQKW6bfbVCHYhEfGiATHu1SPbQ==@lists.linux.dev
-X-Gm-Message-State: AB4q+uHzhP0FctxFRKpaf09H8dCtvkiD+3wljhAsMj6vKfITejNgrUTd
-	HkXmxpBdj8tPYvvhfJbor93NU4GDtPQO9ukwHb2uj8v8H2kvDaArM04KWgBp3T1NEdgz+mMwX5k
-	+cYvF2/+a0U9QfUywDr1XRrbWhepc7P0=
-X-Gm-Gg: AZFdTZdtBl6acqpBTIfUMw28hTuh0VwZUUxRXGRYsQ7J3RWul2ju/mp3xEsVomf6a0N
-	SOPlNZtzKJty6mkbgryh4Os1y0KIqg0T2UfifsmHMvv8eWaEotp7fWVmLIPM/j+2TfCC8HB/fQj
-	6pq1NlG6EcF6fLh9hV9/cn9/WUzeHv0P5OkHzuClXzxsFiO71HGcfK/4Rs+QSu7Mz2ukDOUlkCj
-	51Kur9qmxNuH90hv4UYP56TSYeJYCquDtGYDVlHZhWgJ0bYsEmfdjvvg2wvunu+sL74BpQUnFHv
-	XezfDRQaiptQCvXaSYqEsG7V4GUKyPs3uwXLdnYohaNbUjvbXj80iadmUv43w69Zm+0ARo7l9sD
-	IXn5MPLY5ILwXVtPjcn7QrXt+Ty71ZtfokL+/xs+ydq0m10LDTi6oYsRR/MrAwqIWv4F+M8xDQi
-	0EvQUUpQxAsxR9r6s=
-X-Received: by 2002:a05:7022:282:10b0:1b6:2f95:597c with SMTP id
- a92af1059eb24-1b8ec2c5beemr3032670c88.21.1797446484597; Wed, 16 Dec 2026
- 10:41:24 -0800 (PST)
+	dkim=pass (2048-bit key, unprotected) header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm1 header.b=zs6SZuay
+Received: from ams-compute-02.internal (ams-compute-02.internal [10.64.2.62])
+	by mailflow.phl.internal (Postfix) with ESMTP id BACB5138016A;
+	Wed, 16 Dec 2026 14:26:43 -0500 (EST)
+Received: from ams-imap-13 ([10.64.2.33])
+  by ams-compute-02.internal (MEProxy); Wed, 16 Dec 2026 14:26:44 -0500
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=
+	messagingengine.com; h=cc:cc:content-transfer-encoding
+	:content-type:content-type:date:date:feedback-id:feedback-id
+	:from:from:in-reply-to:in-reply-to:message-id:mime-version
+	:references:reply-to:subject:subject:to:to:x-me-proxy
+	:x-me-sender:x-me-sender:x-sasl-enc; s=fm1; t=1797449203; x=
+	1797452803; bh=1A0qFKUH65GvBP9xVPxNkwZ14fEFcB7a+iTkGcKk9iU=; b=z
+	s6SZuayDHBpk89KnTYZ3Ukp/qQXc6XJadJQn8Cu80jZtQKWQqRpWXPol3MLuxAUj
+	l1GFP7lxWYD/CT176pYPOuPMkaLGTrIqFmrPp4hhgV53/SZH1MHefa4p4CLxZP8R
+	ZdByHvIZB/MEykwnc3f4gA1qvGnIRisZpebgeEDtGhn7jeOBifd09zqSUL2qQmEc
+	VXxPYmygfLmVN1PIpUAG0T/qI3XtrtVzz1DrHqImv2TXR6x6XoYlQWOC2v6cu1yH
+	bOx9keF/agzSbEl2aJN0HAwEIM/7CKt1aSCCmU6Rq1UDpVyO1CpzzoTPBECgY3+J
+	JubjbDwZM6PEJVcrYAeYg==
+X-ME-Sender: <xms:7-Uia01IB_iUgeWHrthYUcjjQec5LLA6BdAVFh14FsiouqwFTu6Y_w>
+    <xme:7-Uia57KmW4X1FmK2LboOXYQ6afqr98g-evklg9yEaIHcDiCAUfd8bqLy747E4x9S
+    aWsJ03QnmBjdzFhI9jK-KYSWbqVA6xQloODvBlcwFvew_SO25nxmPzD>
+X-ME-Proxy-Cause: dmFkZTE6+IqSeg37YPIVD3x10izR7A8xz3ihFVw6zKnywZIfcN5aNIWU5hTSKpMs7LIozB
+    1TVomk/aFNDN8pHnCTAQMSzTsyaKn1zhc+sFxj+TMbrk0yecWryXZtBM0S2WeBGcsVYkmG
+    X8RVVDGr5mted1biP0we9xCCGLAbG6/EHRlEB6BW+k4c8QcJkSTBkN/7Ip44kAooRiZAXz
+    p0GZgDhCUe3yA7jVgVT/NTfiG27XbnfFa4z3mnMVtThdOq8uA8chcVIbTn4cqu+eSy6ypM
+    TzB4R6VwCC+TopOnvwcnsiDSVkEeomCJnCGbMN8T3gGfg6ql/2/1pjID65eiFR1JB5eiCD
+    4sryE5iBz66Eu470u4MrPmfbtAhrpv99rLYfdfDb1C5P0ezxw63Nk8dR5niBmSpR6pL+jE
+    RvbHMcmU5JrOyNnNrCD22QJ72NLHEEP/Sp6lvmVXgnvmOtSd4REmIIWaTxQmDB0K8eYjig
+    4qWPbXbxDWOlqHM1C6DV/hG3WPQOSyFMk8BG0lQURrIqmjv/xGOiDaPOk2g9ClzM4/qs5U
+    pulYyRt5vDxxzw/dCwbdAt/9aDijBz5/o0xDrPCXS92PoeuyGpmOjmEvjgHQFjPMrn4e19
+    /83sRy/c18hny91650Ex99uF5Yr6hhI8PS2UZZzHA3kKaM/PfGrwUXbcRmPg
+X-ME-Proxy: <xmx:8eUia1ntnfKmoYoYf-FiW7MdvUz4ttNYPKrBMyeyaS6Px0Zre0o63w>
+    <xmx:8eUiazblO186DsPztbVUYj2C34m04YLqZT8zZvxzm9YclLWFZADXTg>
+    <xmx:8eUia_TwVAWWSZo9k8M74qgH73QKIJZzEY93wp3GV6-nssEIj72d4A>
+    <xmx:8eUia1uFIlzUd5pLekRoiEGXWOspc3eSK6zcasl4KCUt907Vx_jKGw>
+    <xmx:8uUia_mQ_7WyilHk5zOzGzSRW_HEehYDr3QRmGM7-R0rMFYWZvA1CfQO>
+Feedback-ID: i59e84a84:Fastmail
+Received: by mailuser.ams.internal (Postfix, from userid 501)
+	id 01188F8009C; Wed, 16 Dec 2026 14:26:39 -0500 (EST)
+X-Mailer: MessagingEngine.com Webmail Interface
 X-Mailing-List: regressions@lists.linux.dev
 List-Id: <regressions.lists.linux.dev>
 List-Post: <mailto:regressions@lists.linux.dev>
@@ -105,94 +83,65 @@ List-Unsubscribe: <mailto:regressions+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:regressions+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-References: <CAC0=j05ND84d_Fe_FoFcKGVSK=oE07rBr7nQPnLSQWpb0bPmKQ@mail.gmail.com>
- <CAJZ5v0jjfPcZX18rU=kqQZFAHqa7GFQBJpjn6w3T5UOyBYY4Ew@mail.gmail.com>
- <CAC0=j07nyMQudxDCwgZMMNrwaOUHsx+DMbPqSprACTY8zcTK+g@mail.gmail.com> <CAJZ5v0iZKeRPogmZZs=JHEF1kzneDmp25Wd92Q-30ML+aGSnFQ@mail.gmail.com>
-In-Reply-To: <CAJZ5v0iZKeRPogmZZs=JHEF1kzneDmp25Wd92Q-30ML+aGSnFQ@mail.gmail.com>
-From: R H <rhaag71@gmail.com>
-Date: Wed, 16 Dec 2026 13:41:13 -0500
-X-Gm-Features: Aa3M54pn-AGwj7oR4BaMveWSG116KGELR4I4YMMlCHNjuhbqlBSF7bn2vwaohDg
-Message-ID: <CAC0=j0663XA=giCNK96icZsK82G4g+xKN50qfWKZSOs-FuQMow@mail.gmail.com>
-Subject: Re: [REGRESSION] 6.f12.119+: USB-A ports on ThinkPad T480 lose power,
- EC.PUBS power resource left off
-To: "Rafael J. Wysocki (Intel)" <rafael@kernel.org>
-Cc: christian.poetzsch@kernkonzept.com, linux-acpi@vger.kernel.org, 
-	linux-usb@vger.kernel.org, regressions@lists.linux.dev, 
-	stable@vger.kernel.org, Sasha Levin <sashal@kernel.org>
-Content-Type: text/plain; charset="UTF-8"
+Date: Wed, 16 Dec 2026 20:26:20 +0100
+From: "Geert Uytterhoeven" <geert@linux-m68k.org>
+To: =?UTF-8?Q?Uwe_Kleine-K=C3=B6nig?= <u.kleine-koenig@baylibre.com>
+Cc: "Linux Next Mailing List" <linux-next@vger.kernel.org>,
+ "Linux Kernel Mailing List" <linux-kernel@vger.kernel.org>,
+ regressions@lists.linux.dev, "Arnd Bergmann" <arnd@arndb.de>,
+ "Thomas Huth" <thuth@redhat.com>, "Daniel Palmer" <daniel@0x0f.com>,
+ "Mark Brown" <broonie@kernel.org>
+Message-Id: <0449b3f3-0195-4189-9a2e-06edd5c3457a@app.fastmail.com>
+In-Reply-To: <ayLK_VgvwdSZITco@monoceros>
+References: <ayK0NugVhE9_u9Vt@sirena.org.uk> <ayLK_VgvwdSZITco@monoceros>
+Subject: Re: [REGRESSION] Re: linux-next: Tree for Dec 16
+Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
 
- Hi Rafael,
+Hi Uwe,
 
-I can confirm that the USB power regression is resolved on my ThinkPad
-T470p with the Debian 6.12.122-1 kernel (6.12.122+deb13-amd64).
-
-Physical acceptance testing included:
-
-Booting on AC and battery power.
-USB flash drive and external hard drive enumeration.
-USB hot-plug following AC disconnection and reconnection.
-Suspend and resume on both AC and battery power.
-Lid-open wakeup.
-Hibernation and restoration on both AC and battery power.
-
-All passed. External USB power and enumeration are functioning normal
-now, and no related kernel errors were observed.
-
-Thanks to all of you for resolving the issue. I appreciate the time
-and the hard work that goes into it.
-
-Rob
-DIM8 Labs
-
-On Tue, Dec 8, 2026 at 2:25=E2=80=AFPM Rafael J. Wysocki (Intel)
-<rafael@kernel.org> wrote:
+On Wed, Dec 16, 2026, at 18:44, Uwe Kleine-K=C3=B6nig wrote:
+> next-20261216 fails to build ARCH=3Dm68k allmodconfig. The culprit is
 >
-> On Tue, Dec 8, 2026 at 6:23=E2=80=AFPM R H <rhaag71@gmail.com> wrote:
-> >
-> > Hi Rafael,
-> >
-> > I collected the requested diagnostic log on the ThinkPad T470p running
-> > 6.12.121+deb13-amd64 with the following kernel parameters:
-> >
-> > dyndbg=3D"file device_pm.c +p; file glue.c +p" log_buf_len=3D16M
-> >
-> > I verified that dynamic debugging was enabled for both source files
-> > through /proc/dynamic_debug/control.
-> >
-> > Additional testing produced the following results:
-> >
-> > - Boot on AC power: external USB nonfunctional.
-> > - Disconnect AC power: no change.
-> > - Warm reboot on battery power: external USB nonfunctional.
-> > - Connect AC adapter with USB flash drive inserted: no change.
-> > - Disconnect AC adapter again: no change.
-> >
-> > Both USB root hubs and the internal USB devices remain visible
-> > throughout testing. External devices fail to enumerate, and an
-> > external LaCie drive shows no indication of receiving power.
-> >
-> > Unlike the reported T480 behavior, the failure is present immediately
-> > following a battery-powered warm reboot on this T470p. I have not yet
-> > tested a completely cold boot on battery power.
-> >
-> > The attached compressed dmesg log contains the complete boot log with
-> > the requested debugging enabled, along with test markers identifying
-> > the AC power transitions and USB tests.
-> >
-> > External USB functionality is restored when booting kernel 6.12.118.
-> >
-> > Please let me know if additional diagnostics or patch testing would be =
-helpful.
+> fafe6f4bfbb5 ("m68k: Add helpers to read and write the 68060's PCR")
 >
-> Thanks for the information!
+> (from
+> ssh://git@gitolite.kernel.org/pub/scm/linux/kernel/git/geert/linux-m68=
+k.git=20
+> for-next
+> )
 >
-> I think I understand the problem, please see:
+> conflicting with
 >
-> https://lore.kernel.org/linux-acpi/CAJZ5v0jWJev99c7XEZfJ9owsLdaPAfKGsqfCa=
-Rw7ptF=3De1zyFQ@mail.gmail.com/
+> 625b37748a14 ("treewide: Stop defining __ASSEMBLY__ for assembler file=
+s")
 >
-> and my recommendation is to drop the problematic commits from 6.12.y
-> because they turn out to depend on other changes not present there.
->
-> Thanks!
+> (from
+> https://git.kernel.org/pub/scm/linux/kernel/git/arnd/asm-generic master
+> ). The first introduces a new section protected by `__ASSEMBLY__` and =
+the
+> second (together with it's parent) is changing `__ASSEMBLY__` to
+> `__ASSEMBLER__`.
+
+Thanks for your report!
+
+> This can be fixed by using `__ASSEMBLER__` in the m68k tree without
+> further coordination (as this is provided by the toolchain and doesn't
+> rely on changes from Arnd's tree).
+
+I believe I have already fixed that yesterday?
+=20
+Gr{oetje,eeting}s,
+
+                                                Geert
+
+--
+Geert Uytterhoeven -- There's lots of Linux beyond ia32 -- geert@linux-m=
+68k.org
+
+In personal conversations with technical people, I call myself a hacker.=
+ But
+when I'm talking to journalists I just say "programmer" or something lik=
+e that.
+                                                            -- Linus Tor=
+valds
