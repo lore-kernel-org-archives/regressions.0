@@ -1,69 +1,62 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=192.198.163.12
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=57.103.88.231
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797436720;
-	b=z2OuVay+QC0Kkclm75LCMrbd2FKV8RKFcOggwWuwMsKYgp3/Jmyk13fp4S5w5RNgygoP
-	 bs0VlCRsohYp/jwF18V27TG9p72p8jxsyKikzkIM59cJDXii8BmckrRz0MChSFgY1Kd+B
-	 1GFe1wAjWNzvY9zXjdZAJlTXAw7ImIfGWbn7woSlSSMII6CX51+0ZdJ10oanZ9ixQgnWv
-	 g9WRFwKGNSjgWpd7xnGWcPWLdTSWjN/V3IUyxcBNEHPYGAG1XriZ4HKwLwiM+dDlHmSrU
-	 l7LtI8dy39O76qrobkNE/IhncDek5PMdN2vIDwZDZtUktve3jD6UQqG7cuUCmoWd3mQ==
+	t=1797438776;
+	b=G6QJod7J0lT5C/OpgW9dS3UQa3eIuWi6+k0QS52ozEHHJhcax9lAtgL7ANYlGyTRFjjE
+	 X+1fRJodSBxK23P39WwzElnJJV2v+hPT2PTZRtjuDs4p6w1sgwNl4UTFdAH0PjZkK1fDh
+	 4BWRTh/VBu1CnFjRPWceB7L5uSvhmSuLZFV4mzO5E7sak+EjI1qEgZqFQXxzdklvhrtD3
+	 HwiRG1eS+pXUXJ5v99m3+kYYJ1YahW/1UDzCpkSwoUEitHd03B7CjpIRC2NuXkJUaDTHa
+	 YeIQffvZ/FtkR7jqzUCPoo/T48+XjbE5TAPBlzMRf+WylFHcWJ2hSqiUNNmMN09/xtQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797436720;
-	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
-	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
-	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Content-Type:
-	 Message-ID:Date:MIME-Version:User-Agent:Subject:To:Cc:References:
-	 Content-Language:From:In-Reply-To;
-	bh=P7TRSMY1XcE5c0GujAzWUDd7nKV63EU3f5ZurvHWsAE=;
-	b=lXNfDCi09ahBk/SnX4VdnflkCIJFHbuED25bgKB0+0NWFR4PVOg5zbpoq5E16Zy5ogma
-	 Byv5hInT12eP4FZVWtxD788GfRTcXZltrZyqFXG6hj5BKlgueU69xibGa3mcipYvbwbWp
-	 NoM8E5I4DAxc1ZQrjrDeGOpVXzjnqLfiONBFMkpn5ECG6q+oRl+N6NB1Pm3KJe/PYZYyW
-	 pOp5f9C3L89KKPl/+jreHFeWJLNDpF4qUIIgfOGkhiNq3ksgA2vpL8/vy1Frna9kV6SdS
-	 oV89TSGjty6YPURJqVSRSAYzjeYlsjBuv7XzEpbSw3DlAoVL9yi6CsvepqDlL09zCKw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797438776;
+	h=DMARC-Filter:Received:X-ICL-RepId:Dkim-Signature:Received:From:To:Cc:
+	 Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
+	 Content-Transfer-Encoding:X-Proofpoint-Spam-Details-Enc:
+	 X-Authority-Info-Out:X-Proofpoint-Spam-Info:X-Proofpoint-GUID:
+	 X-Proofpoint-ORIG-GUID:X-JNJ;
+	bh=YF8G19JZhQNjde+Zevzk6uRkyI0OFCTbSJtE5SSt3f4=;
+	b=Tc4qzYpd/v1RA76alCzT77Dwb/k0SfgCfLQKTjkrP6W8SNnWaerjUDwISApKjt6pO4GL
+	 OIJRdE5+ss3uDECRnXcV8voH6hB0bMAiidHGGxE7TdWxh2ki2ff+Sig3/2ocBSpPa7sxq
+	 +b56I9dC6fbzWQC/Zc7LECGCEGK7bZ7m12k5b4ZxV4M8b1Vju/x1zfhL16IzDHjY4JZDi
+	 jrZmZQMdlXWk3/WHB73FmPO2IMkF3RNACjboa7bkZJV7PT6FKVLCOEF+lTXO5dl8RaBGA
+	 E1gTw2WLenRPmaRCTjMSSwRsZd/9kkHWXDdEdCkMO0GXSdL0X+fXUvGvuJzMjM8aq+Q==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linux.intel.com;
-	spf=pass smtp.mailfrom=linux.intel.com;
-	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=ZoTtauVo;
-	arc=none smtp.remote-ip=192.198.163.12
-Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.12])
-	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
+	dmarc=pass header.from=icloud.com;
+	spf=pass smtp.mailfrom=icloud.com;
+	dkim=pass header.d=icloud.com header.i=@icloud.com header.a=rsa-sha256 header.s=1a1hai header.b=fKZNRFFX;
+	arc=none smtp.remote-ip=57.103.88.231
+Received: from outbound.ci.icloud.com (ci-2002j-snip4-11.eps.apple.com [57.103.88.231])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 73BDE606A320
-	for <regressions@lists.linux.dev>; Wed, 16 Dec 2026 15:58:39 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 73BDE606A320
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.intel.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.intel.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E43E1606A322
+	for <regressions@lists.linux.dev>; Wed, 16 Dec 2026 16:32:55 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E43E1606A322
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=icloud.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=icloud.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=ZoTtauVo
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
-  t=1797436720; x=1828972720;
-  h=message-id:date:mime-version:subject:to:cc:references:
-   from:in-reply-to;
-  bh=P7TRSMY1XcE5c0GujAzWUDd7nKV63EU3f5ZurvHWsAE=;
-  b=ZoTtauVoUsFKJbE3gZfOo9tPQLUEPKue38V0Sfri5gIoN7cHD5G/CobE
-   hdRm+xTWu905Tx7c0usv4JRq2cVgFvSNtx6maroS3YI38/0LAoKINpYpp
-   e3K0ONAwB18SEvOEhHB/x3bLOuYjqGQU52NXOH7Tbw/+4AW6QXqB7zQ0t
-   Z/qOkrYy0Ntb2v5/w6qS9ZbwZYUKVxP9ZbYMdOqBLZGN6DmHfZPm1Vba4
-   L94lcrBbzfThOxW4/a0xY8n//ave2DYCR5aVYA6/BXqrl5ASkPxYudOqf
-   uhzgacwFQBtclIaSdfMNrSEL6HALhF55V4kq3gIV9t3xPSfQUnHj+OYdD
-   g==;
-X-CSE-ConnectionGUID: SQF6WtrrSFaz4FFpbg3ZgA==
-X-CSE-MsgGUID: K5BCJ2HdSomWwf9w2kc+hw==
-X-IronPort-AV: E=McAfee;i="6800,10657,11998"; a="6435360"
-X-IronPort-AV: E=Sophos;i="6.29,107,1794902400"; 
-   d="scan'208,223";a="6435360"
-Received: from fmviesa006.fm.intel.com ([10.60.135.146])
-  by fmvoesa106.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 16 Dec 2026 07:58:38 -0800
-X-CSE-ConnectionGUID: PiYtHba5RiSMZ9+9PD5shw==
-X-CSE-MsgGUID: tEztyY9sQFuIo2NXWZGAiQ==
-X-ExtLoop1: 1
-X-IronPort-AV: E=Sophos;i="6.29,107,1794902400"; 
-   d="scan'208,223";a="17890767"
-Received: from kniemiec-mobl1.ger.corp.intel.com (HELO [10.245.245.11]) ([10.245.245.11])
-  by smtpauth.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 16 Dec 2026 07:58:36 -0800
-Content-Type: multipart/mixed; boundary="------------BJbYi66E1QTSsI5Quc4tLnfw"
-Message-ID: <2059bd96-d139-4d62-8640-4c0f3a7f38dd@linux.intel.com>
-Date: Wed, 16 Dec 2026 17:58:33 +0200
+	dkim=pass (2048-bit key) header.d=icloud.com header.i=@icloud.com header.a=rsa-sha256 header.s=1a1hai header.b=fKZNRFFX
+Received: from outbound.ci.icloud.com (unknown [127.0.0.2])
+	by p00-icloudmta-asmtp-us-central-1k-100-percent-10 (Postfix) with ESMTPS id 6203D18001AC;
+	Wed, 16 Dec 2026 16:32:52 +0000 (UTC)
+X-ICL-RepId: 01a27fb3-1450-7d62-b9d7-fc6198cd5adf
+Dkim-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=icloud.com; s=1a1hai; t=1797438774; x=1828974774; bh=YF8G19JZhQNjde+Zevzk6uRkyI0OFCTbSJtE5SSt3f4=; h=From:To:Subject:Date:Message-ID:MIME-Version:x-icloud-hme; b=fKZNRFFXQ8vRdwiao/o0O5NbdZ3QevoKtRBPkBmxvbq6gHt0cNjcO1xpX2VtA5XQdT/FQpuC0brLeUW5LPRXs1qTb/PbwayZw0cstiwbHl2Z3kzVLYi1PJSGP+SJZUwzKvKfB2yaMGgnJDc0WRmp98rR4L3AUSUoEeiYtHqNFawRz3yblyi03PDWsnNvKj3X/EuNxnfmVa798Yn5wAgpMXT5YpxZJQBckknTmIoImZL1YwQrcTc3Zcm0I46JKWn7Ioqq2NTdbQv4OYmNJr5nI7yciklTM0dwver3dQMOIyGgS3ZYdM6eu1P26qeHGj10xHkp2H2LttF1WHbTiumGgQ==
+Received: from fedora (unknown [17.57.156.36])
+	by p00-icloudmta-asmtp-us-central-1k-100-percent-10 (Postfix) with ESMTPSA id BEF77180011F;
+	Wed, 16 Dec 2026 16:32:48 +0000 (UTC)
+From: "Yuxiang (Kurath) Ji" <kurath0307@icloud.com>
+To: Jeff Layton <jlayton@kernel.org>
+Cc: Joanne Koong <joannelkoong@gmail.com>,
+	miklos@szeredi.hu,
+	fuse-devel@lists.linux.dev,
+	regressions@lists.linux.dev,
+	linux-kernel@vger.kernel.org,
+	Eric Yun Lin Chiang <ericyunlinchiang@gmail.com>
+Subject: Re: [PATCH] fuse: keep a write-back error of the data for fsync and close in setattr
+Date: Thu, 17 Dec 2026 00:32:36 +0800
+Message-ID: <20261216163236.1102750-1-kurath0307@icloud.com>
+X-Mailer: git-send-email 2.56.1
+In-Reply-To: <1a792b5bea799a1cc5a1fbe6678ae3592d6213ed.camel@kernel.org>
+References: <20261201100323.2958149-1-kurath0307@icloud.com> <20261201101031.2981145-1-kurath0307@icloud.com> <CAJnrk1YRibb0Rkyej=-2v4Cop+pp+C+mrKJZd+WTvUdzztKEAQ@mail.gmail.com> <8329522c899cb668d073be38e43b6af6bcff26b4.camel@kernel.org> <20261216124051.507342-1-kurath0307@icloud.com> <1a792b5bea799a1cc5a1fbe6678ae3592d6213ed.camel@kernel.org>
 X-Mailing-List: regressions@lists.linux.dev
 List-Id: <regressions.lists.linux.dev>
 List-Post: <mailto:regressions@lists.linux.dev>
@@ -73,175 +66,48 @@ List-Unsubscribe: <mailto:regressions+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:regressions+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [REGRESSION] Sony VAIO SVP13215PXB hangs at xHCI handoff on
- 6.18.67
-To: Michal Pecio <michal.pecio@gmail.com>,
- Antoine Leung <leungantoine@gmail.com>
-Cc: Mathias Nyman <mathias.nyman@intel.com>, linux-usb@vger.kernel.org,
- stable@vger.kernel.org, regressions@lists.linux.dev,
- Mario Limonciello <superm1@kernel.org>
-References: <CALwWL8V4ttU5127i8RnjnFcP9dAgSCFrEL1462pHq_P4nf8TRw@mail.gmail.com>
- <20261211231225.5c512aff.michal.pecio@gmail.com>
-Content-Language: en-US
-From: Mathias Nyman <mathias.nyman@linux.intel.com>
-In-Reply-To: <20261211231225.5c512aff.michal.pecio@gmail.com>
+Content-Transfer-Encoding: 8bit
+X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjE2MDA2NSBTYWx0ZWRfX2DVuPhYt1BHS
+ o6shQHi2tO40ct3/sMmHyt7QDbi8XrIs+0ULCkwCrIU+ufULiBT2Yz6/W2j6CI0j0aggGAfe1Nb
+ pLHyuoxwrGPiq6qUmDzkfb3YDSSfB/Y03R4oLDoi38wsFDUgPhUtmS7HddKQcxxL83cGc5gEeRs
+ TaljSp1zClEyNNMuiAh4Gk38vzI6z1FtxgdcABJS14ebrGHGvMjK2sBMyFZ5rmE4yO13GTJCFMk
+ U+i/B6zGfbGEsLvt3TAXyCAKx+sZPywsJP8I3Ym+deiY2bnJNc/0SzGKZYw/euk6fopRttsQlBu
+ QIdFPa+TW2v3WkT72q+ArEIVnkKcnYuXd+rdooId21xBaHfRtNdkYKXsCSsFPA=
+X-Authority-Info-Out: v=2.4 cv=cNt1IVeN c=1 sm=1 tr=0 ts=6b22bd35
+ cx=c_apl:c_pps:t_out a=2G65uMN5HjSv0sBfM2Yj2w==:117
+ a=2G65uMN5HjSv0sBfM2Yj2w==:17 a=KCK4-79IMmdzQhB2:21 a=pUM-KoujPXoA:10
+ a=x7bEGLp0ZPQA:10 a=O1aR1u3RWL4A:10 a=VkNPw1HP01LnGYTKEx00:22
+ a=EYaFdmsEC1CjpenOt5ir:22 a=0doQT5ECK9Mog167zfvZ:22 a=XoG4Upmuxn2EuZwh5hoA:9
+X-Proofpoint-Spam-Info: AW1haW4tMjYxMjE2MDA2NSBTYWx0ZWRfX+YbzHMpQGLGt
+ 9/e5dPxQMH+2puppVR9p7w982ha0ja0pwRsJykuA838GTohApPTgl/A2sgY8Wylmc0DdrqLnSyq
+ 7LPTpDIGuI/gjQAxwDDGn0+Qkq9HWAQ=
+X-Proofpoint-GUID: rfRuqe2u0r4KRwwiukw_Et1_jMbPOu45
+X-Proofpoint-ORIG-GUID: rfRuqe2u0r4KRwwiukw_Et1_jMbPOu45
+X-JNJ: AAAAAAABl9eSeq4oZ1zrEKLb+eeb3t8tz7QuhNnLugzTWZmKG778vMCyY3ELjEp1LVPgZz
+ jrzNZSG+6GfnHskdN7HepDvLuRlD5Pq5SsYXcGrOwucYUzyt1OE1m4yMvm/IbgYSKzNPKp
+ Pk+ZN89FPc3cIUq4SpqzLsy6CoGcgQIUU1h6Hh9K7K3T+oziHqKIx17deHmPWIFFV3Adng
+ eux/gjIqxHGWprqhu3eAraHpBcWsGwaxDt/XLhcqASmbH9dbCjVljZ0sVX0GkT8cEnoILQ
+ IIUcG7Z7WUJTqTrAx93eK/0/7BS1kE4scuizmvPG73FsInSizcvNPEw6kepLoeQ2fDgE2E
+ nOtItCZIsXpxqTaSBmkTLqvWM9DRfeP7eZxWyUFuDVXQrNISuC/AwI00Vb9sbRdVjjRBbK
+ ntIDtsFdATGjlz7cktAsnZNnI8P5HdeVzwOXSL01QF1v2pPsq7artY5/nrOWgVoXssNIB+
+ 2h4y0/15NL9zpp6bV2bRFF7LxsxB4Rd3lgNDK73YwVUHcGw10P/vFRqj/QTgaEH9Xi/jf/
+ bCZqTNwHhmGHyBbFXl60vaPYZst/XvsIPanhVQbstPuUgq17jhcn34t83V9Uk3vNWwsHAU
+ KQyRTwTKQwZN6HqbGO1bxAlOB49w6Rm0fEi9oaZmqP7Jf3wlTKxJTMCejjqDAFqqRHOzkS
+ Vm8QDEKQ2qdzPwTxQoDt5lT1++SfjFHX0CVEcVEAzVnQlLMg7AiWyPpiFFBNc2lmzMdiVQ
+ KMjNgUAH5sWOMEqa2NQcwFjVrWfZ1C8M5haE93uinnkQm8Hr1lsEKYTShM4qKSl5PGw/eF
+ B392E9Xbp03/t71PjO6e+yJX+CgMthfFcbyXtvmKel+emKFJBJuAwIAYGRrF6mZLVLQo41
+ KigTYYxB4sZM8emVW3Q09NtRtuGTGmMEAUIH6qbvpfxAwFKeonKHgxRPsIbT7H89MzCAMi
+ r4Q9lAKFyYFC1+wcGUp1p9hUH39wNpUdAkQumtFVXjLXFFNKDr210h/oSa18K6mI9pXno1
+ /ZJbiXFrd5CT2Kp5l1YnbxjYGyNfXnSRXEnZUqlLnBM/ZHQIdXfqdWUhqoDgbvT1udZrMy
+ 1IzeD4Iruck7cIAtyqHnMfHkJrbEtbHFM7aHNrG8Qb3kYbB7XxUHoyiYJIHPzRfbuXEExr
+ QaxqQXxhdrw+bdXksxkaICR5dh60/zXG1XE4I8LV5ygEs4/ynmSybtls7ao2qpqI4ucnqq
+ HkTtesdRQ/aZBBPAOE8qeTjaORKixDElXggwwqxfI3R3snKDEHsJewylxxByBh53BUC7ZE
+ i00rUpw6IdhKNXjB/q
 
-This is a multi-part message in MIME format.
---------------BJbYi66E1QTSsI5Quc4tLnfw
-Content-Type: text/plain; charset=UTF-8; format=flowed
-Content-Transfer-Encoding: 7bit
+On Wed, 2026-12-16 at 09:13 -0500, Jeff Layton wrote:
+> I'd probably consider this a bug in mv. It should do an fsync() and
+> stop the silly practice of trying to catch errors at close().
 
-On 12/12/26 00:12, Michal Pecio wrote:
-> On Fri, 11 Dec 2026 02:50:19 -0500, Antoine Leung wrote:
->> Hi,
->>
->> A Sony VAIO Pro 13 (SVP13215PXB) hangs during a cold boot from its
->> internal SSD with Arch 6.18.67-1-lts. Arch 6.18.65-1-lts cold-boots
->> on the same machine.
->>
->>    BIOS          AMI R1021V7 (2013-08-08), x86-64 UEFI
->>    USB           0000:00:14.0 Intel 8 Series xHCI [8086:9c31] rev 04
->>    Subsystem     Sony [104d:90b6]
->>
->> Both LTS boot entries used systemd-boot, separate kernel and initramfs
->> images, and the same kernel arguments. Both initramfs images were built
->> without the mkinitcpio kms hook. The trace arguments were
->>
->>    ignore_loglevel efi=debug earlycon=efifb initcall_debug keep_bootcon
->>
->> On 6.18.67 the screen stopped at these lines, before mounting root.
->>
->>    [23.147164] calling  pci_apply_final_quirks+0x0/0x140 @ 1
->>    [23.167759] pci 0000:00:14.0: calling  quirk_usb_early_handoff+0x0/0x7a0 @ 1
->>
->> On 6.18.65 the saved kernel log shows the same PCI fixup returning and
->> xHCI registering its buses. The machine then reaches login.
->>
->>    [53.059351] pci 0000:00:14.0: calling  quirk_usb_early_handoff+0x0/0x7f0 @ 1
->>    [53.060053] initcall pci_apply_final_quirks+0x0/0x140 returned 0
->> after 103361 usecs
->>    [53.072092] xhci_hcd 0000:00:14.0: new USB bus registered, assigned
->> bus number 2
->>
->> Arch 7.3.8-arch1-1 also hangs with separate kernel and initramfs files.
->> Arch 7.3.6-arch1-2 boots the same SSD. The trace above is from LTS.
->>
->> The suspect is upstream commit 555040535119 ("usb: pci-quirks: always
->> assert xHCI OS ownership"), backported to 6.18.66 as fc92d5c22a91 and
->> 7.3.7 as 2d181665cbb9.
-> 
-> Hi,
-> 
-> That's very likely the case and it seems to be happening on other> machines too.
-> 
->> The evidence so far is from the released Arch kernels. A single-
->> commit revert would help confirm the cause.
-> 
-> No doubt about it :)
-> 
-> But the culprit is almost guaranteed to be this commit. If you can test
-> kernel patches, you could try the workaround proposed here:
-> 
-> https://lore.kernel.org/linux-usb/e40869c6-cc42-4175-983e-79527f888f82@kernel.org/
-> 
-> If this (or something else) doesn't work for you and others, I guess
-> 555040535119 will end up on the chopping block...
-There is one more attempt to solve it before reverting that commit.
+That makes sense, I'll bring the fsync() point to coreutils.
 
-https://lore.kernel.org/linux-usb/83d130ff-0bdb-4961-821d-5c70cf126282@linux.intel.com/
-
-Any chanhce you could try it out?
-Same code attached as a proper patch for convenience
-
-Thanks
-Mathias
---------------BJbYi66E1QTSsI5Quc4tLnfw
-Content-Type: text/x-patch; charset=UTF-8;
- name="0001-usb-pci-quirks-avoid-writing-a-stale-xHCI-BIOS-Owned.patch"
-Content-Disposition: attachment;
- filename*0="0001-usb-pci-quirks-avoid-writing-a-stale-xHCI-BIOS-Owned.pa";
- filename*1="tch"
-Content-Transfer-Encoding: base64
-
-RnJvbSA4MDQ2MGFmZTgxMDRhZjlmZTE2MzMwOWE1OWZiMDY2MjIzYzQzOTBiIE1vbiBTZXAg
-MTcgMDA6MDA6MDAgMjAwMQpGcm9tOiBNYXRoaWFzIE55bWFuIDxtYXRoaWFzLm55bWFuQGxp
-bnV4LmludGVsLmNvbT4KRGF0ZTogV2VkLCAxNiBEZWMgMjAyNiAxNjoyMDowMCArMDIwMApT
-dWJqZWN0OiBbUEFUQ0hdIHVzYjogcGNpLXF1aXJrczogYXZvaWQgd3JpdGluZyBhIHN0YWxl
-IHhIQ0kgQklPUyBPd25lZCBiaXQgaW4KIGhhbmRvZmYKCnF1aXJrX3VzYl9oYW5kb2ZmX3ho
-Y2koKSBzZXRzIHRoZSBIQyBPUyBPd25lZCBzZW1hcGhvcmUgd2l0aCBhIDMyLWJpdApyZWFk
-LW1vZGlmeS13cml0ZSBvZiBVU0JMRUdTVVAuIElmIGZpcm13YXJlIGNsZWFycyBIQyBCSU9T
-IE93bmVkIGJldHdlZW4KdGhlIHJlYWQgYW5kIHRoZSB3cml0ZSwgdGhlIHdyaXRlIHNldHMg
-aXQgYWdhaW4uIFRoZSBoYW5kb2ZmIHRoZW4gdGltZXMKb3V0LCBhbmQgdGhlIGRyaXZlciBm
-b3JjZXMgQklPUyBPd25lZCBjbGVhciBhZnRlciBhIG9uZSBzZWNvbmQgZGVsYXkuCgpXcml0
-ZSBvbmx5IFVTQkxFR1NVUCBieXRlIDMsIHdoaWNoIGhvbGRzIEhDIE9TIE93bmVkLCBzbyB0
-aGUgSEMgQklPUwpPd25lZCBiaXQgaW4gYnl0ZSAyIGlzIG5ldmVyIHdyaXR0ZW4uIFRoZSBF
-SENJIGhhbmRvZmYgd3JpdGVzIGl0cyBPUwpzZW1hcGhvcmUgYnl0ZSB0aGUgc2FtZSB3YXku
-CgpTaW5jZSBjb21taXQgNTU1MDQwNTM1MTE5ICgidXNiOiBwY2ktcXVpcmtzOiBhbHdheXMg
-YXNzZXJ0IHhIQ0kgT1MKb3duZXJzaGlwIikgT1MgT3duZWQgaXMgYXNzZXJ0ZWQgZXZlbiBp
-ZiBCSU9TIGRvZXMgbm90IG93biB0aGUgaG9zdApjb250cm9sbGVyLiBJbiB0aGF0IGNhc2Ug
-b25seSBhc3NlcnQgaXQgaWYgT1MgT3duZWQgaXMgbm90IGFscmVhZHkgc2V0LAphbmQgbm8g
-U01JcyBhcmUgZW5hYmxlZCBvciBwZW5kaW5nIGluIFVTQkxFR0NUTFNUUywgYXMgdGhlIG93
-bmVyc2hpcApjaGFuZ2UgY291bGQgdHJpZ2dlciBhbiBTTUkuCgpVU0JMRUdDVExTVFMgaXMg
-bm93IHJlYWQgYmVmb3JlIHRoZSBoYW5kb2ZmIHRvIGNoZWNrIHRoZSBTTUkgYml0cywgYW5k
-CnJlYWQgYWdhaW4gYWZ0ZXIgYSBoYW5kb2ZmLCBhcyBCSU9TIG1heSBjaGFuZ2UgaXQgZHVy
-aW5nIHRoZSBoYW5kb2ZmLgoKU2lnbmVkLW9mZi1ieTogTWF0aGlhcyBOeW1hbiA8bWF0aGlh
-cy5ueW1hbkBsaW51eC5pbnRlbC5jb20+Ci0tLQogZHJpdmVycy91c2IvaG9zdC9wY2ktcXVp
-cmtzLmMgfCAzNCArKysrKysrKysrKysrKysrKysrKysrKysrLS0tLS0tLS0tCiAxIGZpbGUg
-Y2hhbmdlZCwgMjUgaW5zZXJ0aW9ucygrKSwgOSBkZWxldGlvbnMoLSkKCmRpZmYgLS1naXQg
-YS9kcml2ZXJzL3VzYi9ob3N0L3BjaS1xdWlya3MuYyBiL2RyaXZlcnMvdXNiL2hvc3QvcGNp
-LXF1aXJrcy5jCmluZGV4IDZhNDBkM2FiNDNiNS4uNWZjN2E0MDA3YTViIDEwMDY0NAotLS0g
-YS9kcml2ZXJzL3VzYi9ob3N0L3BjaS1xdWlya3MuYworKysgYi9kcml2ZXJzL3VzYi9ob3N0
-L3BjaS1xdWlya3MuYwpAQCAtMTE2OCw3ICsxMTY4LDcgQEAgc3RhdGljIHZvaWQgcXVpcmtf
-dXNiX2hhbmRvZmZfeGhjaShzdHJ1Y3QgcGNpX2RldiAqcGRldikKIAl2b2lkIF9faW9tZW0g
-KmJhc2U7CiAJaW50IGV4dF9jYXBfb2Zmc2V0OwogCXZvaWQgX19pb21lbSAqb3BfcmVnX2Jh
-c2U7Ci0JdTMyIHZhbDsKKwl1MzIgdmFsLCBjdGxzdHM7CiAJaW50IHRpbWVvdXQ7CiAJaW50
-IGxlbiA9IHBjaV9yZXNvdXJjZV9sZW4ocGRldiwgMCk7CiAKQEAgLTExOTQsNiArMTE5NCw3
-IEBAIHN0YXRpYyB2b2lkIHF1aXJrX3VzYl9oYW5kb2ZmX3hoY2koc3RydWN0IHBjaV9kZXYg
-KnBkZXYpCiAJCWdvdG8gaW91bm1hcDsKIAl9CiAJdmFsID0gcmVhZGwoYmFzZSArIGV4dF9j
-YXBfb2Zmc2V0KTsKKwlkZXZfaW5mbygmcGRldi0+ZGV2LCAiVVNCTEVHU1VQICUwOHhcbiIs
-IHZhbCk7CiAKIAkvKiBBdXRvIGhhbmRvZmYgbmV2ZXIgd29ya2VkIGZvciB0aGVzZSBkZXZp
-Y2VzLiBGb3JjZSBpdCBhbmQgY29udGludWUgKi8KIAlpZiAoKHBkZXYtPnZlbmRvciA9PSBQ
-Q0lfVkVORE9SX0lEX1RJICYmCkBAIC0xMjAyLDEyICsxMjAzLDI2IEBAIHN0YXRpYyB2b2lk
-IHF1aXJrX3VzYl9oYW5kb2ZmX3hoY2koc3RydWN0IHBjaV9kZXYgKnBkZXYpCiAJCQkgJiYg
-cGRldi0+ZGV2aWNlID09IDB4MDAxNCkpIHsKIAkJdmFsID0gKHZhbCB8IFhIQ0lfSENfT1Nf
-T1dORUQpICYgflhIQ0lfSENfQklPU19PV05FRDsKIAkJd3JpdGVsKHZhbCwgYmFzZSArIGV4
-dF9jYXBfb2Zmc2V0KTsKLQl9IGVsc2UgeworCX0KKworCWN0bHN0cyA9IHJlYWRsKGJhc2Ug
-KyBleHRfY2FwX29mZnNldCArIFhIQ0lfTEVHQUNZX0NPTlRST0xfT0ZGU0VUKTsKKwlkZXZf
-aW5mbygmcGRldi0+ZGV2LCAiVVNCTEVHQ1RMU1RTICUwOHhcbiIsIGN0bHN0cyk7CisKKwkv
-KgorCSAqIFBlcmZvcm0gdGhlIHN0YW5kYXJkIGhhbmRvZmYgaWYgQklPUyBvd25zIHRoZSBI
-Qy4gSWYgbmVpdGhlciBCSU9TCisJICogbm9yIE9TIG93bnMgaXQsIG9ubHkgYXNzZXJ0IE9T
-IG93bmVyc2hpcCBpZiBubyBTTUlzIGFyZSBlbmFibGVkIG9yCisJICogcGVuZGluZywgYXMg
-dGhlIG93bmVyc2hpcCBjaGFuZ2UgY291bGQgdHJpZ2dlciBvbmUuCisJICogTGVhdmUgT1Mg
-b3duZXJzaGlwIHNldCB0byBrZWVwIHRoZSBCSU9TIGF0IGJheSBkdXJpbmcgc3Vic2VxdWVu
-dAorCSAqIHN1c3BlbmRzLgorCSAqLworCWlmICgodmFsICYgWEhDSV9IQ19CSU9TX09XTkVE
-KSB8fAorCSAgICAoISh2YWwgJiBYSENJX0hDX09TX09XTkVEKSAmJiAhKGN0bHN0cyAmIH5Y
-SENJX0xFR0FDWV9ESVNBQkxFX1NNSSkpKSB7CiAJCS8qCi0JCSAqIFBlcmZvcm0gdGhlIHN0
-YW5kYXJkIGhhbmRvZmYgYW5kIGxlYXZlIE9TIG93bmVyc2hpcCBzZXQgdG8KLQkJICoga2Vl
-cCB0aGUgQklPUyBhdCBiYXkgZHVyaW5nIHN1YnNlcXVlbnQgc3VzcGVuZHMuCisJCSAqIEhD
-IE9TIE93bmVkIGlzIGJpdCAwIG9mIFVTQkxFR1NVUCBieXRlIDMuIFdyaXRlIG9ubHkgdGhh
-dAorCQkgKiBieXRlLCB3cml0aW5nIHRoZSB3aG9sZSByZWdpc3RlciBjb3VsZCB3cml0ZSBi
-YWNrIGEgc3RhbGUKKwkJICogSEMgQklPUyBPd25lZCBiaXQgaWYgQklPUyBjbGVhcmVkIGl0
-IGFmdGVyIGl0IHdhcyByZWFkLgogCQkgKi8KLQkJd3JpdGVsKHZhbCB8IFhIQ0lfSENfT1Nf
-T1dORUQsIGJhc2UgKyBleHRfY2FwX29mZnNldCk7CisJCXdyaXRlYihYSENJX0hDX09TX09X
-TkVEID4+IDI0LCBiYXNlICsgZXh0X2NhcF9vZmZzZXQgKyAzKTsKIAogCQkvKiBXYWl0IGZv
-ciAxIHNlY29uZCB3aXRoIDEwIG1pY3Jvc2Vjb25kIHBvbGxpbmcgaW50ZXJ2YWwgKi8KIAkJ
-dGltZW91dCA9IGhhbmRzaGFrZShiYXNlICsgZXh0X2NhcF9vZmZzZXQsIFhIQ0lfSENfQklP
-U19PV05FRCwKQEAgLTEyMjUsMTUgKzEyNDAsMTYgQEAgc3RhdGljIHZvaWQgcXVpcmtfdXNi
-X2hhbmRvZmZfeGhjaShzdHJ1Y3QgcGNpX2RldiAqcGRldikKIAkJCSAgICAgICB+WEhDSV9I
-Q19CSU9TX09XTkVELAogCQkJICAgICAgIGJhc2UgKyBleHRfY2FwX29mZnNldCk7CiAJCX0K
-KwkJLyogQklPUyBtYXkgaGF2ZSBjaGFuZ2VkIFVTQkxFR0NUTFNUUyBkdXJpbmcgdGhlIGhh
-bmRvZmYgKi8KKwkJY3Rsc3RzID0gcmVhZGwoYmFzZSArIGV4dF9jYXBfb2Zmc2V0ICsgWEhD
-SV9MRUdBQ1lfQ09OVFJPTF9PRkZTRVQpOwogCX0KIAotCXZhbCA9IHJlYWRsKGJhc2UgKyBl
-eHRfY2FwX29mZnNldCArIFhIQ0lfTEVHQUNZX0NPTlRST0xfT0ZGU0VUKTsKIAkvKiBNYXNr
-IG9mZiAodHVybiBvZmYpIGFueSBlbmFibGVkIFNNSXMgKi8KLQl2YWwgJj0gWEhDSV9MRUdB
-Q1lfRElTQUJMRV9TTUk7CisJY3Rsc3RzICY9IFhIQ0lfTEVHQUNZX0RJU0FCTEVfU01JOwog
-CS8qIE1hc2sgYWxsIFNNSSBldmVudHMgYml0cywgUlcxQyAqLwotCXZhbCB8PSBYSENJX0xF
-R0FDWV9TTUlfRVZFTlRTOworCWN0bHN0cyB8PSBYSENJX0xFR0FDWV9TTUlfRVZFTlRTOwog
-CS8qIERpc2FibGUgYW55IEJJT1MgU01JcyBhbmQgY2xlYXIgYWxsIFNNSSBldmVudHMqLwot
-CXdyaXRlbCh2YWwsIGJhc2UgKyBleHRfY2FwX29mZnNldCArIFhIQ0lfTEVHQUNZX0NPTlRS
-T0xfT0ZGU0VUKTsKKwl3cml0ZWwoY3Rsc3RzLCBiYXNlICsgZXh0X2NhcF9vZmZzZXQgKyBY
-SENJX0xFR0FDWV9DT05UUk9MX09GRlNFVCk7CiAKIGhjX2luaXQ6CiAJaWYgKHBkZXYtPnZl
-bmRvciA9PSBQQ0lfVkVORE9SX0lEX0lOVEVMKQotLSAKMi40My4wCgo=
-
---------------BJbYi66E1QTSsI5Quc4tLnfw--
+Yuxiang
