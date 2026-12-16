@@ -1,102 +1,69 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.128.176
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1797435382;
-	b=MccIac2yDtsP8fumuR8EOPfxoi556VW1mTE5mAO5Du+DmcEO4A169WqnZt9Bw8D6E+4n
-	 UiuqWW7kpE+bgbY9TyUgu02TvPmVD3bgpILmOeFxTcbt28JFLfAzvmOm164YEeqYGCy/f
-	 yFl6AAgA0Q5YN3uswovF8M0VlIXX3W6Xyrh/7oTgQGIE0/cdyzL9IDX8mQ1D45TAQKlQs
-	 dvNM+6HSAypiwBYyFq/uPkYH4hTkrNz429lB7EXdSr9arVPtoyYycBCDZHs4zmOHp2oVq
-	 /nbeEeHIQI9QED7jCKzjy6JA+/34BcMV+K2NLbH+KQv645JugeINtiXopq39lRNgL+Q==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797435382;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
-	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
-	 Message-ID:Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
-	bh=M6Un2soRYO9n/PtupQzFzMK/sWnNDB40RwdLo2XcoFk=;
-	b=wP+jCPilrh3QZf1meqGGoT8KimN+S0DKhMAeeQr6gFxgqGeQ5NgiaijR7939AhOKjbL8
-	 XURvVtUGhM+MPmzmIiGO6OPqB5jCe2mlKKOCEt+KhwDCjOUiebLu1WN1RmZWEA24FgzC5
-	 HZSajfULJwB7IDK132foKSRW4Rn/5BSAOAtu48NhIbijBvr7LyulZQzZrW1X8U/+8DeSc
-	 1Y7xLU+sZ5kOpvmeaETTWUPWoy4Cw+Mg1K/b7sA65HN9xqJTqxuPB64iiZySkeYvgkdXa
-	 K0uOCxTIpUv6dNzUEgYm+45w+X11nFsfavLBE0Z3FBv++53Uiw8Wy8eUbbuE2RyV27A==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=XYGOXGzv;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.128.176
-Received: from mail-yw1-f176.google.com (mail-yw1-f176.google.com [209.85.128.176])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=192.198.163.12
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1797436720;
+	b=z2OuVay+QC0Kkclm75LCMrbd2FKV8RKFcOggwWuwMsKYgp3/Jmyk13fp4S5w5RNgygoP
+	 bs0VlCRsohYp/jwF18V27TG9p72p8jxsyKikzkIM59cJDXii8BmckrRz0MChSFgY1Kd+B
+	 1GFe1wAjWNzvY9zXjdZAJlTXAw7ImIfGWbn7woSlSSMII6CX51+0ZdJ10oanZ9ixQgnWv
+	 g9WRFwKGNSjgWpd7xnGWcPWLdTSWjN/V3IUyxcBNEHPYGAG1XriZ4HKwLwiM+dDlHmSrU
+	 l7LtI8dy39O76qrobkNE/IhncDek5PMdN2vIDwZDZtUktve3jD6UQqG7cuUCmoWd3mQ==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797436720;
+	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
+	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
+	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Content-Type:
+	 Message-ID:Date:MIME-Version:User-Agent:Subject:To:Cc:References:
+	 Content-Language:From:In-Reply-To;
+	bh=P7TRSMY1XcE5c0GujAzWUDd7nKV63EU3f5ZurvHWsAE=;
+	b=lXNfDCi09ahBk/SnX4VdnflkCIJFHbuED25bgKB0+0NWFR4PVOg5zbpoq5E16Zy5ogma
+	 Byv5hInT12eP4FZVWtxD788GfRTcXZltrZyqFXG6hj5BKlgueU69xibGa3mcipYvbwbWp
+	 NoM8E5I4DAxc1ZQrjrDeGOpVXzjnqLfiONBFMkpn5ECG6q+oRl+N6NB1Pm3KJe/PYZYyW
+	 pOp5f9C3L89KKPl/+jreHFeWJLNDpF4qUIIgfOGkhiNq3ksgA2vpL8/vy1Frna9kV6SdS
+	 oV89TSGjty6YPURJqVSRSAYzjeYlsjBuv7XzEpbSw3DlAoVL9yi6CsvepqDlL09zCKw==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=linux.intel.com;
+	spf=pass smtp.mailfrom=linux.intel.com;
+	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=ZoTtauVo;
+	arc=none smtp.remote-ip=192.198.163.12
+Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.12])
+	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0D222606A322
-	for <regressions@lists.linux.dev>; Wed, 16 Dec 2026 15:36:21 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 0D222606A322
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 73BDE606A320
+	for <regressions@lists.linux.dev>; Wed, 16 Dec 2026 15:58:39 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 73BDE606A320
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.intel.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.intel.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=XYGOXGzv
-Received: by mail-yw1-f176.google.com with SMTP id 00721157ae682-8b76a7ecf59so22230927b3.2
-        for <regressions@lists.linux.dev>; Wed, 16 Dec 2026 07:36:21 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1797435381; cv=none;
-        d=google.com; s=arc-20260327;
-        b=eZM4BM2yN56btKtb3wEbunteJzzJd+bQZNQ04uPl7EvSRnyUMRntPcUt7whM3Y2aUB
-         eAIHAdQjG2tk2QfbjBakR2fsVKuHZqzuMNMqqO5V0QpZ9pJeYRgIug79JOgMJ00p3G9R
-         MSGsvg3DDhtATgPXDj3Ud3dQf1nEzWvJNHZAH6bFh6OsFwVQ8bSgeGwl3tabgV9YZ4C8
-         DGbL68rC0mbvPRlf7ZyOIc7lP8EhcteQo96ZKTnoxoGoDzj/D0c8caKVOqRf6AMZ4DXL
-         fTqxajIFIvY0/b//t88RoECoKTiWFogOIlNKTHLE1TL3CSi4H4SriSBtHQuzlFvf0usU
-         iWdA==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
-        h=content-transfer-encoding:cc:to:subject:message-id:date:from
-         :in-reply-to:references:mime-version:dkim-signature;
-        bh=M6Un2soRYO9n/PtupQzFzMK/sWnNDB40RwdLo2XcoFk=;
-        fh=Hbd6hiYX0d78Mma/Sx3X/8dQ6RsJM94xVX9WHS83ams=;
-        b=FF1lqOlWUbYFXJ6KpdqHJbHoByaV29ZBl3IvxppZ7FPvBdW1geICzb8oIX9wyEasvm
-         juukkVvrbGm7tCmedxxsxiCc1qdTtpVIjwSJh/Mem0VmRblEvgA6FdEjnBmkjChEkEN1
-         fF7AS3c9P31WmX0D8R6ujl27my4Sz9nTGSKZ/SF/LLoz3cYBZyagsXxDnfYzdKBspaWe
-         C8r1hwRn4w87ETgW3x/ebP+NQvjETI2GP6KtCKS4+O+lHZkmMg7mJGV95eOLwZ/A8jkY
-         rSxSA4kdRkQ0X9E7a/bKZjItE6pUJU9HTHDjgl7eO9c8P9Lg2iympnzyp4lRXGyDi0/r
-         Cb9A==;
-        darn=lists.linux.dev
-ARC-Authentication-Results: i=1; mx.google.com; arc=none
+	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=ZoTtauVo
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797435381; x=1798040181; darn=lists.linux.dev;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=M6Un2soRYO9n/PtupQzFzMK/sWnNDB40RwdLo2XcoFk=;
-        b=XYGOXGzvoLm/weFZAp021WgFzKrpMEgBDDDWmtTeCoDlEkEpKvngmjmmOOn3nsmDQR
-         SkrFFJ91lSm6Tr459U/n0G9/SBvkIpbojNTLURLI62O2jezwqjZ6l/prnSb378SVlkVx
-         UEkXN/J2gpp4CHu3Vs3BfwwPcB3pxtHUkzK/ncxr53wxQc5Wd2HqtN3c+8zPhZ7wchF/
-         Tr5NfkHLldbU2K+AhIJsZ1I9YHSK5XtahddqRpvmqikPG1u5WCv4xR4C4he7/zLfvGoQ
-         FWMtyXsnjNMXmPp6QNy0ZDpzieLXVvJ0z/WxN90P1UyDWknuEQDd3fPsxuoZUfVgOFEd
-         Oz2Q==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797435381; x=1798040181;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=M6Un2soRYO9n/PtupQzFzMK/sWnNDB40RwdLo2XcoFk=;
-        b=uuwYGfdPJj4ZsTv1ZqxjzC69oXvoCY2iZ2+w9xtGFtL4S1qqKM8+BMXElcnzuARI2G
-         oC0kH4MYxz2AP7h5fEdcN4tKUi0PUXiQaJ+W1/77GVqyKtsp5NU+B4nm6px5wmlfqvFW
-         ec4WrKtC8n9lOqp3jQSi5L54A2l9MxqcUzJTJeeO11wk+elg4QF6qfGj/zGH9rEYtqE4
-         9W9vuMaDpQICfMZN6MkilOwpMhLmyY7+jdPiMOHH/6FQiayaBYA0X4c398O2x4yYdZn5
-         ILuq1QK+cO4dyS5BMtSiedGABJi5+MK0GWs4nF/1907Ql0tcPEJeLS2hz68n9D8X/kQC
-         5Bvw==
-X-Forwarded-Encrypted: i=1; AL+hErEAzYa4NymlYK0ZP3IpnVMGHIWxf1JQFY6r6boYKuLazzBuDTfByNPsYS6AJgLFDXDjtiB7O+B13Z2nxw==@lists.linux.dev
-X-Gm-Message-State: AB4q+uH7WZLN7L4K+XVY+O5WUViPDCmfg3502i+sJIFodFcw3RNXhDDo
-	ZLstIljDjJkQyGe5WTpuR5ZAv5hnnb825RG2XDRvhW1d4EBQRNiPiE2shsFOaNXeXJhrXxACm1d
-	3GNPqNyQLlq77uWa3sShBCS3uuLGXd/E=
-X-Gm-Gg: AZFdTZeNnlKaHeCGmCJxqKfCIjfpEOOBd+Hd8Xbf31m9Lv8k+Da18VQpMiMsjZo3QrU
-	g0zT07+wyA6z9LWL4/up2NQmxh7EVr8dpWnMtHH+sqIBVqS8YTEunMPJqv3+FaXz0Y/lDOot2Cs
-	dewod/xS6RHxc/19qPoZ83GqwY4A+P0Bd4Jw73/z1S8UMtk/XCwMzhNo8ApzhRRol6DxX7PonUG
-	tLvFTq5zokAPmeUArLjKw1aEilzcUTlacg3NMm4p8qOq/O5yfhhtYR0HJP3o4kW3jb45gsJS+Z9
-	A8x+2ELIJNb2bK9jZ3q6slvif3W0J+4i5E52NckocEVIp27Xj+vrRrmI0/kwWWBJjwjPqbRvkvi
-	zWSGFJEcJvOQuuCQPUMTdVjbnFCLIbYsOmSnN3mBxRrUXN1WLoYAc+vw/SFixew7cg24B6lY1qh
-	sshtqgJZQDO2eR8wQYBXA5rSYRdLaPPpLI1p/OYksIKfYzmoHOUqPbWeVeugywzhWI9Vlkg1MIw
-	asgCw==
-X-Received: by 2002:a05:690e:1915:b0:680:a818:5791 with SMTP id
- 956f58d0204a3-680a81857e1mr808223d50.113.1797435380822; Wed, 16 Dec 2026
- 07:36:20 -0800 (PST)
+  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
+  t=1797436720; x=1828972720;
+  h=message-id:date:mime-version:subject:to:cc:references:
+   from:in-reply-to;
+  bh=P7TRSMY1XcE5c0GujAzWUDd7nKV63EU3f5ZurvHWsAE=;
+  b=ZoTtauVoUsFKJbE3gZfOo9tPQLUEPKue38V0Sfri5gIoN7cHD5G/CobE
+   hdRm+xTWu905Tx7c0usv4JRq2cVgFvSNtx6maroS3YI38/0LAoKINpYpp
+   e3K0ONAwB18SEvOEhHB/x3bLOuYjqGQU52NXOH7Tbw/+4AW6QXqB7zQ0t
+   Z/qOkrYy0Ntb2v5/w6qS9ZbwZYUKVxP9ZbYMdOqBLZGN6DmHfZPm1Vba4
+   L94lcrBbzfThOxW4/a0xY8n//ave2DYCR5aVYA6/BXqrl5ASkPxYudOqf
+   uhzgacwFQBtclIaSdfMNrSEL6HALhF55V4kq3gIV9t3xPSfQUnHj+OYdD
+   g==;
+X-CSE-ConnectionGUID: SQF6WtrrSFaz4FFpbg3ZgA==
+X-CSE-MsgGUID: K5BCJ2HdSomWwf9w2kc+hw==
+X-IronPort-AV: E=McAfee;i="6800,10657,11998"; a="6435360"
+X-IronPort-AV: E=Sophos;i="6.29,107,1794902400"; 
+   d="scan'208,223";a="6435360"
+Received: from fmviesa006.fm.intel.com ([10.60.135.146])
+  by fmvoesa106.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 16 Dec 2026 07:58:38 -0800
+X-CSE-ConnectionGUID: PiYtHba5RiSMZ9+9PD5shw==
+X-CSE-MsgGUID: tEztyY9sQFuIo2NXWZGAiQ==
+X-ExtLoop1: 1
+X-IronPort-AV: E=Sophos;i="6.29,107,1794902400"; 
+   d="scan'208,223";a="17890767"
+Received: from kniemiec-mobl1.ger.corp.intel.com (HELO [10.245.245.11]) ([10.245.245.11])
+  by smtpauth.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 16 Dec 2026 07:58:36 -0800
+Content-Type: multipart/mixed; boundary="------------BJbYi66E1QTSsI5Quc4tLnfw"
+Message-ID: <2059bd96-d139-4d62-8640-4c0f3a7f38dd@linux.intel.com>
+Date: Wed, 16 Dec 2026 17:58:33 +0200
 X-Mailing-List: regressions@lists.linux.dev
 List-Id: <regressions.lists.linux.dev>
 List-Post: <mailto:regressions@lists.linux.dev>
@@ -106,168 +73,175 @@ List-Unsubscribe: <mailto:regressions+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:regressions+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-References: <TYCPR01MB1202199450BAB1E7DCC3E5578A0512@TYCPR01MB12021.jpnprd01.prod.outlook.com>
- <CABBYNZKbzqm7T8foUdT6ZM5ct0edff6Kd-S+Cq3+ExugiP_wEg@mail.gmail.com> <TYCPR01MB120215FE27348986EDF7D8E4CA05E2@TYCPR01MB12021.jpnprd01.prod.outlook.com>
-In-Reply-To: <TYCPR01MB120215FE27348986EDF7D8E4CA05E2@TYCPR01MB12021.jpnprd01.prod.outlook.com>
-From: Luiz Augusto von Dentz <luiz.dentz@gmail.com>
-Date: Wed, 16 Dec 2026 10:36:09 -0500
-X-Gm-Features: Aa3M54rUJKaoy78TOWJRMO1VffPF9C1rchijykL4rUROCNzv9YqFPyMYzeCP00Y
-Message-ID: <CABBYNZK9wN0PH7pA5Fb8wsE37HQX21jhbcOvK91sRC7dynVzqQ@mail.gmail.com>
-Subject: Re: [REGRESSION] Bluetooth: L2CAP: MTUsig (48-byte) check breaks
- Huawei FreeBuds 3
-To: liao ken <lparam@live.com>
-Cc: "linux-bluetooth@vger.kernel.org" <linux-bluetooth@vger.kernel.org>, 
-	"regressions@lists.linux.dev" <regressions@lists.linux.dev>
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
+User-Agent: Mozilla Thunderbird
+Subject: Re: [REGRESSION] Sony VAIO SVP13215PXB hangs at xHCI handoff on
+ 6.18.67
+To: Michal Pecio <michal.pecio@gmail.com>,
+ Antoine Leung <leungantoine@gmail.com>
+Cc: Mathias Nyman <mathias.nyman@intel.com>, linux-usb@vger.kernel.org,
+ stable@vger.kernel.org, regressions@lists.linux.dev,
+ Mario Limonciello <superm1@kernel.org>
+References: <CALwWL8V4ttU5127i8RnjnFcP9dAgSCFrEL1462pHq_P4nf8TRw@mail.gmail.com>
+ <20261211231225.5c512aff.michal.pecio@gmail.com>
+Content-Language: en-US
+From: Mathias Nyman <mathias.nyman@linux.intel.com>
+In-Reply-To: <20261211231225.5c512aff.michal.pecio@gmail.com>
 
-Hi Liao,
+This is a multi-part message in MIME format.
+--------------BJbYi66E1QTSsI5Quc4tLnfw
+Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Transfer-Encoding: 7bit
 
-On Wed, Dec 16, 2026 at 9:59=E2=80=AFAM liao ken <lparam@live.com> wrote:
->
+On 12/12/26 00:12, Michal Pecio wrote:
+> On Fri, 11 Dec 2026 02:50:19 -0500, Antoine Leung wrote:
+>> Hi,
+>>
+>> A Sony VAIO Pro 13 (SVP13215PXB) hangs during a cold boot from its
+>> internal SSD with Arch 6.18.67-1-lts. Arch 6.18.65-1-lts cold-boots
+>> on the same machine.
+>>
+>>    BIOS          AMI R1021V7 (2013-08-08), x86-64 UEFI
+>>    USB           0000:00:14.0 Intel 8 Series xHCI [8086:9c31] rev 04
+>>    Subsystem     Sony [104d:90b6]
+>>
+>> Both LTS boot entries used systemd-boot, separate kernel and initramfs
+>> images, and the same kernel arguments. Both initramfs images were built
+>> without the mkinitcpio kms hook. The trace arguments were
+>>
+>>    ignore_loglevel efi=debug earlycon=efifb initcall_debug keep_bootcon
+>>
+>> On 6.18.67 the screen stopped at these lines, before mounting root.
+>>
+>>    [23.147164] calling  pci_apply_final_quirks+0x0/0x140 @ 1
+>>    [23.167759] pci 0000:00:14.0: calling  quirk_usb_early_handoff+0x0/0x7a0 @ 1
+>>
+>> On 6.18.65 the saved kernel log shows the same PCI fixup returning and
+>> xHCI registering its buses. The machine then reaches login.
+>>
+>>    [53.059351] pci 0000:00:14.0: calling  quirk_usb_early_handoff+0x0/0x7f0 @ 1
+>>    [53.060053] initcall pci_apply_final_quirks+0x0/0x140 returned 0
+>> after 103361 usecs
+>>    [53.072092] xhci_hcd 0000:00:14.0: new USB bus registered, assigned
+>> bus number 2
+>>
+>> Arch 7.3.8-arch1-1 also hangs with separate kernel and initramfs files.
+>> Arch 7.3.6-arch1-2 boots the same SSD. The trace above is from LTS.
+>>
+>> The suspect is upstream commit 555040535119 ("usb: pci-quirks: always
+>> assert xHCI OS ownership"), backported to 6.18.66 as fc92d5c22a91 and
+>> 7.3.7 as 2d181665cbb9.
+> 
 > Hi,
->
-> Thanks for the reply. To clarify, the HCI_CONN_ENCRYPT check was only a
-> quick local workaround to confirm the regression on my hardware without
-> reopening unauthenticated access -- I wasn't suggesting that encrypted
-> vs. unencrypted links should have different MTUsig limits upstream.
->
-> If the main concern is latency buildup / amplification from packing many
-> commands into a single BR/EDR signaling packet, it may be worth noting
-> that what Huawei FreeBuds 3 sends is a *single* command (one L2CAP Echo
-> Request with a 64-byte payload, 68 bytes total), not multiple nested
-> commands.
->
-> Since 48 octets is the minimum MTUsig in the spec rather than a strict
-> maximum, would it make more sense to bound the number of commands
-> processed per signaling packet in the l2cap_sig_channel() loop (and/or
-> raise L2CAP_SIG_MTU above 48, e.g., to 128 or 672)? That would directly
-> prevent multi-command amplification on both encrypted and unencrypted
-> links without breaking devices that send a single >48-byte Echo Request.
+> 
+> That's very likely the case and it seems to be happening on other> machines too.
+> 
+>> The evidence so far is from the released Arch kernels. A single-
+>> commit revert would help confirm the cause.
+> 
+> No doubt about it :)
+> 
+> But the culprit is almost guaranteed to be this commit. If you can test
+> kernel patches, you could try the workaround proposed here:
+> 
+> https://lore.kernel.org/linux-usb/e40869c6-cc42-4175-983e-79527f888f82@kernel.org/
+> 
+> If this (or something else) doesn't work for you and others, I guess
+> 555040535119 will end up on the chopping block...
+There is one more attempt to solve it before reverting that commit.
 
-I guess there is no error code to notify the remote end that it can
-only combine a certain number of commands; that would definitely be
-better, which is why we limited it by MTU. But I think it wouldn't be
-interoperable with devices that have no idea the new error exists so
-we would probably have similar problems with devices that nest
-multiple commands.
+https://lore.kernel.org/linux-usb/83d130ff-0bdb-4961-821d-5c70cf126282@linux.intel.com/
 
-Btw, I have no idea why someone would send an Echo command, or why
-that would cause a disconnection if it's rejected for the valid reason
-of an unsupported MTU. As far as I can remember, no profile uses Echo
-commands; it's more of a low-level testing command that we don't even
-allow userspace to send as a client.
+Any chanhce you could try it out?
+Same code attached as a proper patch for convenience
 
-> I'm happy to test any patch you prefer on the FreeBuds 3 here.
+Thanks
+Mathias
+--------------BJbYi66E1QTSsI5Quc4tLnfw
+Content-Type: text/x-patch; charset=UTF-8;
+ name="0001-usb-pci-quirks-avoid-writing-a-stale-xHCI-BIOS-Owned.patch"
+Content-Disposition: attachment;
+ filename*0="0001-usb-pci-quirks-avoid-writing-a-stale-xHCI-BIOS-Owned.pa";
+ filename*1="tch"
+Content-Transfer-Encoding: base64
 
-Or perhaps contact them saying Echo commands shall not be used in productio=
-n?
+RnJvbSA4MDQ2MGFmZTgxMDRhZjlmZTE2MzMwOWE1OWZiMDY2MjIzYzQzOTBiIE1vbiBTZXAg
+MTcgMDA6MDA6MDAgMjAwMQpGcm9tOiBNYXRoaWFzIE55bWFuIDxtYXRoaWFzLm55bWFuQGxp
+bnV4LmludGVsLmNvbT4KRGF0ZTogV2VkLCAxNiBEZWMgMjAyNiAxNjoyMDowMCArMDIwMApT
+dWJqZWN0OiBbUEFUQ0hdIHVzYjogcGNpLXF1aXJrczogYXZvaWQgd3JpdGluZyBhIHN0YWxl
+IHhIQ0kgQklPUyBPd25lZCBiaXQgaW4KIGhhbmRvZmYKCnF1aXJrX3VzYl9oYW5kb2ZmX3ho
+Y2koKSBzZXRzIHRoZSBIQyBPUyBPd25lZCBzZW1hcGhvcmUgd2l0aCBhIDMyLWJpdApyZWFk
+LW1vZGlmeS13cml0ZSBvZiBVU0JMRUdTVVAuIElmIGZpcm13YXJlIGNsZWFycyBIQyBCSU9T
+IE93bmVkIGJldHdlZW4KdGhlIHJlYWQgYW5kIHRoZSB3cml0ZSwgdGhlIHdyaXRlIHNldHMg
+aXQgYWdhaW4uIFRoZSBoYW5kb2ZmIHRoZW4gdGltZXMKb3V0LCBhbmQgdGhlIGRyaXZlciBm
+b3JjZXMgQklPUyBPd25lZCBjbGVhciBhZnRlciBhIG9uZSBzZWNvbmQgZGVsYXkuCgpXcml0
+ZSBvbmx5IFVTQkxFR1NVUCBieXRlIDMsIHdoaWNoIGhvbGRzIEhDIE9TIE93bmVkLCBzbyB0
+aGUgSEMgQklPUwpPd25lZCBiaXQgaW4gYnl0ZSAyIGlzIG5ldmVyIHdyaXR0ZW4uIFRoZSBF
+SENJIGhhbmRvZmYgd3JpdGVzIGl0cyBPUwpzZW1hcGhvcmUgYnl0ZSB0aGUgc2FtZSB3YXku
+CgpTaW5jZSBjb21taXQgNTU1MDQwNTM1MTE5ICgidXNiOiBwY2ktcXVpcmtzOiBhbHdheXMg
+YXNzZXJ0IHhIQ0kgT1MKb3duZXJzaGlwIikgT1MgT3duZWQgaXMgYXNzZXJ0ZWQgZXZlbiBp
+ZiBCSU9TIGRvZXMgbm90IG93biB0aGUgaG9zdApjb250cm9sbGVyLiBJbiB0aGF0IGNhc2Ug
+b25seSBhc3NlcnQgaXQgaWYgT1MgT3duZWQgaXMgbm90IGFscmVhZHkgc2V0LAphbmQgbm8g
+U01JcyBhcmUgZW5hYmxlZCBvciBwZW5kaW5nIGluIFVTQkxFR0NUTFNUUywgYXMgdGhlIG93
+bmVyc2hpcApjaGFuZ2UgY291bGQgdHJpZ2dlciBhbiBTTUkuCgpVU0JMRUdDVExTVFMgaXMg
+bm93IHJlYWQgYmVmb3JlIHRoZSBoYW5kb2ZmIHRvIGNoZWNrIHRoZSBTTUkgYml0cywgYW5k
+CnJlYWQgYWdhaW4gYWZ0ZXIgYSBoYW5kb2ZmLCBhcyBCSU9TIG1heSBjaGFuZ2UgaXQgZHVy
+aW5nIHRoZSBoYW5kb2ZmLgoKU2lnbmVkLW9mZi1ieTogTWF0aGlhcyBOeW1hbiA8bWF0aGlh
+cy5ueW1hbkBsaW51eC5pbnRlbC5jb20+Ci0tLQogZHJpdmVycy91c2IvaG9zdC9wY2ktcXVp
+cmtzLmMgfCAzNCArKysrKysrKysrKysrKysrKysrKysrKysrLS0tLS0tLS0tCiAxIGZpbGUg
+Y2hhbmdlZCwgMjUgaW5zZXJ0aW9ucygrKSwgOSBkZWxldGlvbnMoLSkKCmRpZmYgLS1naXQg
+YS9kcml2ZXJzL3VzYi9ob3N0L3BjaS1xdWlya3MuYyBiL2RyaXZlcnMvdXNiL2hvc3QvcGNp
+LXF1aXJrcy5jCmluZGV4IDZhNDBkM2FiNDNiNS4uNWZjN2E0MDA3YTViIDEwMDY0NAotLS0g
+YS9kcml2ZXJzL3VzYi9ob3N0L3BjaS1xdWlya3MuYworKysgYi9kcml2ZXJzL3VzYi9ob3N0
+L3BjaS1xdWlya3MuYwpAQCAtMTE2OCw3ICsxMTY4LDcgQEAgc3RhdGljIHZvaWQgcXVpcmtf
+dXNiX2hhbmRvZmZfeGhjaShzdHJ1Y3QgcGNpX2RldiAqcGRldikKIAl2b2lkIF9faW9tZW0g
+KmJhc2U7CiAJaW50IGV4dF9jYXBfb2Zmc2V0OwogCXZvaWQgX19pb21lbSAqb3BfcmVnX2Jh
+c2U7Ci0JdTMyIHZhbDsKKwl1MzIgdmFsLCBjdGxzdHM7CiAJaW50IHRpbWVvdXQ7CiAJaW50
+IGxlbiA9IHBjaV9yZXNvdXJjZV9sZW4ocGRldiwgMCk7CiAKQEAgLTExOTQsNiArMTE5NCw3
+IEBAIHN0YXRpYyB2b2lkIHF1aXJrX3VzYl9oYW5kb2ZmX3hoY2koc3RydWN0IHBjaV9kZXYg
+KnBkZXYpCiAJCWdvdG8gaW91bm1hcDsKIAl9CiAJdmFsID0gcmVhZGwoYmFzZSArIGV4dF9j
+YXBfb2Zmc2V0KTsKKwlkZXZfaW5mbygmcGRldi0+ZGV2LCAiVVNCTEVHU1VQICUwOHhcbiIs
+IHZhbCk7CiAKIAkvKiBBdXRvIGhhbmRvZmYgbmV2ZXIgd29ya2VkIGZvciB0aGVzZSBkZXZp
+Y2VzLiBGb3JjZSBpdCBhbmQgY29udGludWUgKi8KIAlpZiAoKHBkZXYtPnZlbmRvciA9PSBQ
+Q0lfVkVORE9SX0lEX1RJICYmCkBAIC0xMjAyLDEyICsxMjAzLDI2IEBAIHN0YXRpYyB2b2lk
+IHF1aXJrX3VzYl9oYW5kb2ZmX3hoY2koc3RydWN0IHBjaV9kZXYgKnBkZXYpCiAJCQkgJiYg
+cGRldi0+ZGV2aWNlID09IDB4MDAxNCkpIHsKIAkJdmFsID0gKHZhbCB8IFhIQ0lfSENfT1Nf
+T1dORUQpICYgflhIQ0lfSENfQklPU19PV05FRDsKIAkJd3JpdGVsKHZhbCwgYmFzZSArIGV4
+dF9jYXBfb2Zmc2V0KTsKLQl9IGVsc2UgeworCX0KKworCWN0bHN0cyA9IHJlYWRsKGJhc2Ug
+KyBleHRfY2FwX29mZnNldCArIFhIQ0lfTEVHQUNZX0NPTlRST0xfT0ZGU0VUKTsKKwlkZXZf
+aW5mbygmcGRldi0+ZGV2LCAiVVNCTEVHQ1RMU1RTICUwOHhcbiIsIGN0bHN0cyk7CisKKwkv
+KgorCSAqIFBlcmZvcm0gdGhlIHN0YW5kYXJkIGhhbmRvZmYgaWYgQklPUyBvd25zIHRoZSBI
+Qy4gSWYgbmVpdGhlciBCSU9TCisJICogbm9yIE9TIG93bnMgaXQsIG9ubHkgYXNzZXJ0IE9T
+IG93bmVyc2hpcCBpZiBubyBTTUlzIGFyZSBlbmFibGVkIG9yCisJICogcGVuZGluZywgYXMg
+dGhlIG93bmVyc2hpcCBjaGFuZ2UgY291bGQgdHJpZ2dlciBvbmUuCisJICogTGVhdmUgT1Mg
+b3duZXJzaGlwIHNldCB0byBrZWVwIHRoZSBCSU9TIGF0IGJheSBkdXJpbmcgc3Vic2VxdWVu
+dAorCSAqIHN1c3BlbmRzLgorCSAqLworCWlmICgodmFsICYgWEhDSV9IQ19CSU9TX09XTkVE
+KSB8fAorCSAgICAoISh2YWwgJiBYSENJX0hDX09TX09XTkVEKSAmJiAhKGN0bHN0cyAmIH5Y
+SENJX0xFR0FDWV9ESVNBQkxFX1NNSSkpKSB7CiAJCS8qCi0JCSAqIFBlcmZvcm0gdGhlIHN0
+YW5kYXJkIGhhbmRvZmYgYW5kIGxlYXZlIE9TIG93bmVyc2hpcCBzZXQgdG8KLQkJICoga2Vl
+cCB0aGUgQklPUyBhdCBiYXkgZHVyaW5nIHN1YnNlcXVlbnQgc3VzcGVuZHMuCisJCSAqIEhD
+IE9TIE93bmVkIGlzIGJpdCAwIG9mIFVTQkxFR1NVUCBieXRlIDMuIFdyaXRlIG9ubHkgdGhh
+dAorCQkgKiBieXRlLCB3cml0aW5nIHRoZSB3aG9sZSByZWdpc3RlciBjb3VsZCB3cml0ZSBi
+YWNrIGEgc3RhbGUKKwkJICogSEMgQklPUyBPd25lZCBiaXQgaWYgQklPUyBjbGVhcmVkIGl0
+IGFmdGVyIGl0IHdhcyByZWFkLgogCQkgKi8KLQkJd3JpdGVsKHZhbCB8IFhIQ0lfSENfT1Nf
+T1dORUQsIGJhc2UgKyBleHRfY2FwX29mZnNldCk7CisJCXdyaXRlYihYSENJX0hDX09TX09X
+TkVEID4+IDI0LCBiYXNlICsgZXh0X2NhcF9vZmZzZXQgKyAzKTsKIAogCQkvKiBXYWl0IGZv
+ciAxIHNlY29uZCB3aXRoIDEwIG1pY3Jvc2Vjb25kIHBvbGxpbmcgaW50ZXJ2YWwgKi8KIAkJ
+dGltZW91dCA9IGhhbmRzaGFrZShiYXNlICsgZXh0X2NhcF9vZmZzZXQsIFhIQ0lfSENfQklP
+U19PV05FRCwKQEAgLTEyMjUsMTUgKzEyNDAsMTYgQEAgc3RhdGljIHZvaWQgcXVpcmtfdXNi
+X2hhbmRvZmZfeGhjaShzdHJ1Y3QgcGNpX2RldiAqcGRldikKIAkJCSAgICAgICB+WEhDSV9I
+Q19CSU9TX09XTkVELAogCQkJICAgICAgIGJhc2UgKyBleHRfY2FwX29mZnNldCk7CiAJCX0K
+KwkJLyogQklPUyBtYXkgaGF2ZSBjaGFuZ2VkIFVTQkxFR0NUTFNUUyBkdXJpbmcgdGhlIGhh
+bmRvZmYgKi8KKwkJY3Rsc3RzID0gcmVhZGwoYmFzZSArIGV4dF9jYXBfb2Zmc2V0ICsgWEhD
+SV9MRUdBQ1lfQ09OVFJPTF9PRkZTRVQpOwogCX0KIAotCXZhbCA9IHJlYWRsKGJhc2UgKyBl
+eHRfY2FwX29mZnNldCArIFhIQ0lfTEVHQUNZX0NPTlRST0xfT0ZGU0VUKTsKIAkvKiBNYXNr
+IG9mZiAodHVybiBvZmYpIGFueSBlbmFibGVkIFNNSXMgKi8KLQl2YWwgJj0gWEhDSV9MRUdB
+Q1lfRElTQUJMRV9TTUk7CisJY3Rsc3RzICY9IFhIQ0lfTEVHQUNZX0RJU0FCTEVfU01JOwog
+CS8qIE1hc2sgYWxsIFNNSSBldmVudHMgYml0cywgUlcxQyAqLwotCXZhbCB8PSBYSENJX0xF
+R0FDWV9TTUlfRVZFTlRTOworCWN0bHN0cyB8PSBYSENJX0xFR0FDWV9TTUlfRVZFTlRTOwog
+CS8qIERpc2FibGUgYW55IEJJT1MgU01JcyBhbmQgY2xlYXIgYWxsIFNNSSBldmVudHMqLwot
+CXdyaXRlbCh2YWwsIGJhc2UgKyBleHRfY2FwX29mZnNldCArIFhIQ0lfTEVHQUNZX0NPTlRS
+T0xfT0ZGU0VUKTsKKwl3cml0ZWwoY3Rsc3RzLCBiYXNlICsgZXh0X2NhcF9vZmZzZXQgKyBY
+SENJX0xFR0FDWV9DT05UUk9MX09GRlNFVCk7CiAKIGhjX2luaXQ6CiAJaWYgKHBkZXYtPnZl
+bmRvciA9PSBQQ0lfVkVORE9SX0lEX0lOVEVMKQotLSAKMi40My4wCgo=
 
-> Thanks!
->
-> ________________________________________
-> =E5=8F=91=E4=BB=B6=E4=BA=BA: Luiz Augusto von Dentz <luiz.dentz@gmail.com=
->
-> =E5=8F=91=E9=80=81=E6=97=B6=E9=97=B4: 2026=E5=B9=B412=E6=9C=8815=E6=97=A5=
- 21:58
-> =E6=94=B6=E4=BB=B6=E4=BA=BA: liao ken
-> =E6=8A=84=E9=80=81: linux-bluetooth@vger.kernel.org; regressions@lists.li=
-nux.dev
-> =E4=B8=BB=E9=A2=98: Re: [REGRESSION] Bluetooth: L2CAP: MTUsig (48-byte) c=
-heck breaks Huawei FreeBuds 3
->
-> Hi,
->
-> On Sun, Dec 13, 2026 at 12:49=E2=80=AFAM liao ken <lparam@live.com> wrote=
-:
-> >
-> > Hi,
-> >
-> > After upgrading to a kernel containing the commit:
-> >
-> >   Bluetooth: L2CAP: reject BR/EDR signaling packets over MTUsig
-> >
-> > my Huawei FreeBuds 3 headphones can no longer stay connected and audio
-> > playback is completely broken (endless connect/disconnect loop).
-> >
-> > Environment:
-> > - OS: Ubuntu 24.04.5 LTS, BlueZ 5.72, PipeWire 1.0.5
-> > - Adapter: Intel AX201 Bluetooth (8087:0026, ibt-1040-4150.sfi v60-48.2=
-3)
-> > - Last known good kernel: Ubuntu 6.8.0-142-generic (also 6.8.0-144-gene=
-ric)
-> > - Broken kernels: Ubuntu 6.8.0-146-generic, Ubuntu HWE 7.0.0-44-generic=
- (7.0.14)
-> >
-> > Symptoms & HCI/L2CAP trace:
-> > Right after ACL authentication and encryption succeed (Encryption Chang=
-e [v1]),
-> > the Huawei FreeBuds 3 sends an L2CAP Echo Request on CID 0x0001 with L2=
-CAP
-> > length 68 bytes (command payload 64 bytes):
-> >
-> >   1. FreeBuds 3 -> Host:
-> >      L2CAP Signaling Channel (0x0001), Length: 68
-> >      Echo Request (0x08), Identifier: 0x81, Command Length: 64
-> >
-> >   2. Host -> FreeBuds 3:
-> >      L2CAP Signaling Channel (0x0001), Length: 8
-> >      Command Reject (0x01), Identifier: 0x81
-> >      Reason: Signaling MTU exceeded (0x0001), Maximum Signalling MTU: 4=
-8
-> >
-> >   3. ~230 ms later:
-> >      HCI Disconnect Complete (0x05)
-> >      Reason: Remote User Terminated Connection (0x13)
->
-> Device seems unable to process that the MTU is 48 even though we
-> inform it when rejecting. This might be because it doesn't understand
-> Reason 0x01 or something. We could raise the MTU to match 68 octets,
-> but other devices might require even higher MTUs.
->
-> > In bluetoothd logs, A2DP/AVCTP/HFP all fail with:
-> >   profiles/audio/a2dp.c:connect_cb() HUP or ERR on socket: Connection r=
-eset by peer (104)
-> >   profiles/audio/avctp.c:avctp_connect_cb() HUP or ERR on socket: Conne=
-ction reset by peer (104)
-> >
-> > Verification:
-> > I rebuilt bluetooth.ko for 7.0.0-44-generic with the following one-line
-> > workaround in net/bluetooth/l2cap_core.c (l2cap_sig_channel):
-> >
-> > -       if (skb->len > L2CAP_SIG_MTU) {
-> > +       if (skb->len > L2CAP_SIG_MTU &&
-> > +           !test_bit(HCI_CONN_ENCRYPT, &hcon->flags)) {
->
-> Ok, so the reasoning for this change is that if the device is paired,
-> we can trust it won't nest commands? Afaik, the original problem that
-> the commit "Bluetooth: L2CAP: reject BR/EDR signaling packets over
-> MTUsig" tried to fix was the latency buildup from processing multiple
-> commands in a single command, which is allowed in BR/EDR. Therefore, a
-> bigger MTU allows more commands to be nested. Is this suggesting
-> different MTUs for encrypted versus unencrypted links?
->
-> > With this change, FreeBuds 3 connects immediately and A2DP audio works
-> > stably again, while unencrypted/unauthenticated oversized signaling
-> > packets are still rejected.
-> >
-> > Would it make sense upstream to either restrict the 48-byte MTUsig chec=
-k
-> > to unencrypted links, or raise the accepted BR/EDR signaling MTU above
-> > the 48-byte minimum so existing devices like Huawei FreeBuds 3 do not
-> > regress?
-> >
-> > #regzbot introduced: Bluetooth: L2CAP: reject BR/EDR signaling packets =
-over MTUsig
-> >
-> > Thanks!
->
->
->
-> --
-> Luiz Augusto von Dentz
-
-
-
---=20
-Luiz Augusto von Dentz
+--------------BJbYi66E1QTSsI5Quc4tLnfw--
