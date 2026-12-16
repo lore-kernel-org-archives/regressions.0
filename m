@@ -1,102 +1,75 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.182
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=185.244.194.184
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797416539;
-	b=E4Ekm98dr0I7ivihXAHdRbRvNSOOK6jX5px9QWd5WbrnR97mHTAUUD8/6cOqegwSWYGN
-	 mqul9zHUkRynTijthxa2Za+TSkfuF7ud4RLsZDlIfNTNLQ8Y+I/KuhfRrnMGHFsq2tHc1
-	 K5MHSjeldQl7ti4fdTao7sYKFmfmzXZW+reADcV+L0ohNPpSr8ggP/bDI7M31QEOeeNjX
-	 qKg2IkvJroLhazhzOqSt+SiQxRxJvkzL5Kqt3nhKeerQhsaHWP4TdfXujCchXtKnPZFS+
-	 Zb/mOq3b421Ot1utgQrramHNRVvPTMDJjPFtzhxTsXUv9KW2kxZJ2ZVQvpzHqUijDVg==
+	t=1797421094;
+	b=FuiBikoHyGk5wat3PJq8eBpcOwaX9J/G3Y4FlpSmRoUjPCY2xw1AoImGMT1YUEVaGPwj
+	 eZTchsJ8I1gqz0n6GPpeFzkMD8zGV3JRz2fvNWabeb2YHn8VsUZ4ANLFtVEaIcXibGbA6
+	 U5eRawlLZW1lok8ApUeWFccDVwIkbzMdPBlRt9nOhLyPUq1Lm6bYf6Ih56ZejkkFdo5yJ
+	 xO8VYdN+viKePhwpOhjn/u+x8GMiOtuFVw292X9GZTloCPEf27Hj0p4k4fIKKHqeMORb0
+	 Se9z/Cy75GrbeFaK0g+VmQS8Ut9LR2Chh0Y5E6mb9Vnhcmoj3zjCod7qq++aHRRI2YA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797416539;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
-	 Content-Transfer-Encoding;
-	bh=iby5U5041y+B0OrNjjXD6YkFO59823EU6M7yT9XQPsk=;
-	b=gEaeA56vc8riP/OMm5Sbs4iJTixKgXSCUPtJrs0d5mk+ViUJ5BYXcgy7RNUELQgGEbP2
-	 d3UuGS5jbG2wWhBT4mM+6itEdM1Rz0wiguD8B80ZdCJl9J18SJM7lDQnpYgOckb2OHXqi
-	 n6dLi+mbSuL+QnxtP+Du6/Nbien3ntUBfZGMsYb+WKgt2fWLCY3vTx30ioRggdgNkoaG1
-	 4JU/39GrEB134VgXHjOtKirJ8dqqSaiXl7cSPJ29unlo+HDodiz2KR28QirdzKuIf0BUG
-	 9Ci21eK2skweXgTiriEm4LUpQ0/0zLqvYeSzHQX4BRkwxipQSkWn9+x9suiKVBcgdzQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797421094;
+	h=DMARC-Filter:Received:DKIM-Signature:Received:X-Virus-Scanned:
+	 X-Spam-Flag:X-Spam-Score:X-Spam-Level:X-Spam-Status:Received:Received:
+	 Received-SPF:Message-ID:Date:MIME-Version:User-Agent:Subject:To:Cc:
+	 References:From:Content-Language:In-Reply-To:Content-Type:
+	 Content-Transfer-Encoding:X-PPP-Message-ID:X-Rspamd-Server:
+	 X-Rspamd-Queue-Id:X-NC-CID;
+	bh=8a5f4ZMdm3WySX1b0Kjumfn+GBviruxMWX3fv9Rzl6g=;
+	b=kO9YC+rLeKbrkuipuJRMRZFipP7z6e/ugtLy5oOhUmnbAPDkDt8sthYvGcEGSyPCmcyF
+	 aiIxeircId1oBBqiwYwUMlKGOYoTOgd3l4EadhYnMmQoF4GNvsrnj7bwwCsd1qq+yiPFX
+	 ul02mU7DD6EaVgT+vf6nt4zq48fiXXyc53b5r86OheSeVpkt7Qao0pewO94aTC67cNLHX
+	 fUtlz5BknSbzaerXHi8P1w0/kbaJaQCn4VWDL5SYmdfwLHwQZ20EESiYVhzwRc/Zmn19m
+	 6rlmV66iC7puRSu1+Vfv887VdjL0DfdCmYSdLkk00C27DowKMVPmqxy9cg0szh7CCQA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=CKsk3wYn;
-	arc=none smtp.remote-ip=74.125.82.182
-Received: from mail-dy1-f182.google.com (mail-dy1-f182.google.com [74.125.82.182])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	dmarc=pass header.from=leemhuis.info;
+	spf=pass smtp.mailfrom=leemhuis.info;
+	dkim=pass header.d=leemhuis.info header.i=@leemhuis.info header.a=rsa-sha256 header.s=key2 header.b=ZadIBb4V;
+	arc=none smtp.remote-ip=185.244.194.184
+Received: from relay.yourmailgateway.de (relay.yourmailgateway.de [185.244.194.184])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B9797606A324
-	for <regressions@lists.linux.dev>; Wed, 16 Dec 2026 10:22:18 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B9797606A324
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4D3CA606A321
+	for <regressions@lists.linux.dev>; Wed, 16 Dec 2026 11:38:12 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 4D3CA606A321
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=leemhuis.info
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=leemhuis.info
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=CKsk3wYn
-Received: by mail-dy1-f182.google.com with SMTP id 5a478bee46e88-38a4e434818so1067552eec.0
-        for <regressions@lists.linux.dev>; Wed, 16 Dec 2026 02:22:18 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797416538; x=1798021338; darn=lists.linux.dev;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=iby5U5041y+B0OrNjjXD6YkFO59823EU6M7yT9XQPsk=;
-        b=CKsk3wYnLOHAbUnAN+ESOKdX9fB1nsvFPWPxZQSPA6xyL3AAxW+qkk01Gk4UK8a3Wd
-         /RbC0eicvnPh3fcXGcd/c1B9wGBGYFJz6TX9VgptQeogEvtxydrwNlryl7CDJrA2qJ9L
-         ZmVjVJLK2qF1VBlLIUX6lXCYe+lcsr7W7v6sLSfUBv3Gs5TVbdUaDv2Ga+8DcbJBq4Ap
-         gv9RKCMridP/vVexGtJHuGy7cC1owlwBZMlT5svleLmqTwKleEd23YFXw3PH28RAtGBY
-         diFCs6OAow0zKqxR+L2KarPv0dHkwOcAf0wu5KTnZwpU0u+OixMFcJNdqy5fLqpzKjol
-         pv4w==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797416538; x=1798021338;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=iby5U5041y+B0OrNjjXD6YkFO59823EU6M7yT9XQPsk=;
-        b=Sgovfd8oBs0TPVdfF4thyKNLlysoxVbUl9SBzG8N1q7WpaOCvKE6Dg7QWu640/XP23
-         EoqFMQhKH2DJkeVLVchO2J6DRU8zRVTPlzN1ixrIlN0zJoHv3C+NlL1VFd3oKcsCvKu/
-         BcElTsd/lIOLO/9WNEZMKTpuIkyuALQ7Wegp/nqE8iTXZDYssqDBU3+uStcaPmubv7nJ
-         c0SHVbXGIWxVv9zIZ3APS+dz0Ule82yb/PFeeeKI6kPUuJu3ayrMp4N3XrG+U+Qjo1Gq
-         Dxm5eMSSrhOTSXVYJJ0JG90h9OsmT6bNb2hbiJPyBfYi4ppBm25XlsOAnAMJbuIMAWZA
-         Ff+w==
-X-Forwarded-Encrypted: i=1; AL+hErGZ4kg5oXp/0imwZj4AjEOGHg3r7YhAbXNWwu76NEBpgqi0PyMZaQdtyFQNy7gi/7tVO+HlSg4MLnuv2g==@lists.linux.dev
-X-Gm-Message-State: AB4q+uEr1cpvV5qwxtw0A8K6E4cxxKXfTTRpa/IT9+2LYtPRk3wE7IGv
-	kfBBXrPUtKdv7yN++9ToJdRpbg9mLt+VG+Gqai3tkRPcu7yHpQQZHzvv
-X-Gm-Gg: AZFdTZd6cy1xvhA8KjqiBrxuLXAiNTlktMVnn8AH2AMiLCoPth6MGXGBZc+k6uSoStg
-	UUquB6m5op3Wdbe4qgsfhlmZ3XyMGUgW7ZLxkLbh08yaTdV/7B2luVBfvUrRQdW7MqgNZnVncGN
-	wpzw3KB0cez7L3uBQMTAWSCIkMQtMqNVhynAa/LwAuAcYaOomQeNqMTeY/J84I6jvEw9C8y2+0y
-	Ije5DO8Viumi9rkCMgDPrCl/QEz9N44+cxjBFeacvSUpkoXSYFMKarAr2H4btazqR65995Mg1D3
-	SF+lx0DGfrhPhxCg2KvmHTHcc+OQUeVY1KlBWH4DsS26NV3BdP3RyLWMIysHJsHTGBZL5XlcehT
-	oOcLYLZ6553iNo2y+9HxBYpqK8EdWEDkUd+wzSRwgNOtWb2ytjQlittcyV6VWY0LJ3Qp8PPiCLQ
-	Ub2TMDOrYE6QmgUhTmKqtx9IRY8hyN1QItnrKqmb9sf2Qh6qI310kqevsAZakntl5+DiXWw6s6k
-	/HuEMClGAVkWSkcQCEcCrYFbLHxsmSmcE6ilV5E7Sx00MqqMpQ/bU6M70YpOAzSGgGoy68ni4ZB
-	ly9b0ZmNSKmMPE3DD+J2Qxx+RWp8Mg6eaSh9beLr3swMgaBkGaTeGyl/A6BAGfa4QTKzQA1WcuR
-	N2SKAO8SQgz0lhVOuivYtFf6HjMDf8mlIgLZDFS76IkxVx1Dazan0Y2grpebkvhjTSOKiFVt3Ki
-	5Fwt5tofVmiE24YG5x3Gw=
-X-Received: by 2002:a05:7300:c011:10b0:386:ea18:7868 with SMTP id 5a478bee46e88-38a5745e9a5mr1863043eec.2.1797416537551;
-        Wed, 16 Dec 2026 02:22:17 -0800 (PST)
-Received: from Developer ([102.70.116.82])
-        by smtp.gmail.com with ESMTPSA id a92af1059eb24-1b7841c23f6sm10212603c88.11.2026.12.16.02.22.08
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Wed, 16 Dec 2026 02:22:17 -0800 (PST)
-From: Seke Kazuru <kazuruuni@gmail.com>
-To: Mike Rapoport <rppt@kernel.org>,
-	Pasha Tatashin <pasha.tatashin@soleen.com>,
-	Pratyush Yadav <pratyush@kernel.org>,
-	Rob Herring <robh@kernel.org>,
-	Saravana Kannan <saravanak@kernel.org>
-Cc: Alexander Graf <graf@amazon.com>,
-	Chen Pei <cp0613@linux.alibaba.com>,
-	kexec@lists.infradead.org,
-	linux-mm@kvack.org,
-	devicetree@vger.kernel.org,
-	linux-riscv@lists.infradead.org,
-	regressions@lists.linux.dev,
-	linux-kernel@vger.kernel.org
-Subject: [PATCH] kho: restore the linux,kho-scratch device tree property name
-Date: Wed, 16 Dec 2026 12:21:59 +0200
-Message-ID: <20261216102159.1434-1-kazuruuni@gmail.com>
-X-Mailer: git-send-email 2.51.0.windows.1
+	dkim=pass (2048-bit key, unprotected) header.d=leemhuis.info header.i=@leemhuis.info header.a=rsa-sha256 header.s=key2 header.b=ZadIBb4V
+Received: from relay01-mors.netcup.net (localhost [127.0.0.1])
+	by relay01-mors.netcup.net (Postfix) with ESMTPS id 4jqBk35Rkhz9Lhf;
+	Wed, 16 Dec 2026 12:38:03 +0100 (CET)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=leemhuis.info;
+	s=key2; t=1797421083;
+	bh=31uyoy24foLqDJge3owy5JVhsk6U9uk1r3HZCvEOalY=;
+	h=Date:Subject:To:Cc:References:From:In-Reply-To:From;
+	b=ZadIBb4VwE0eixPUrASzjIxts33g0ygxxSV+XDmGTwo5DtCXKmJHMbQZ4Rs5smvRl
+	 psgwLM+/MsU2Awn1dLHm8+MZYbCZqRxZpfi+qlK/1eFJYObhHLB3Toa4WLBIhgZ3DI
+	 Wf3KorZxy4d03Z0Dxhsg5FCjkSVN8hwwxAwtyMnq6ss2WVxjIZznY6NXHcZoWg7v8G
+	 ynS2w+y9Egtr8231s73an7j3bqj0fkZvkBgDBqKfJBPL/Ichls10t7d/MZZYmV/pgj
+	 QTtB6IFs+++QTjU+tNHPnN9LPsnaCCrn2T02uHJe/eZuOmOfA2bAowlEGWnSL4E8rF
+	 GklO1eKYzEEPw==
+Received: from policy01-mors.netcup.net (unknown [46.38.225.35])
+	by relay01-mors.netcup.net (Postfix) with ESMTPS id 4jqBk34j92z7yks;
+	Wed, 16 Dec 2026 12:38:03 +0100 (CET)
+X-Virus-Scanned: Debian amavisd-new at policy01-mors.netcup.net
+X-Spam-Flag: NO
+X-Spam-Score: -2.899
+X-Spam-Level: 
+Received: from mxe9fb.netcup.net (unknown [10.243.12.53])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange ECDHE (P-256) server-signature RSA-PSS (2048 bits) server-digest SHA256)
+	(No client certificate requested)
+	by policy01-mors.netcup.net (Postfix) with ESMTPS id 4jqBk11tZcz8vLx;
+	Wed, 16 Dec 2026 12:38:01 +0100 (CET)
+Received: from [IPV6:2a02:8108:8984:1d00:a0cf:1912:4be:477f] (unknown [IPv6:2a02:8108:8984:1d00:a0cf:1912:4be:477f])
+	by mxe9fb.netcup.net (Postfix) with ESMTPSA id 2339F5FBE9;
+	Wed, 16 Dec 2026 12:37:51 +0100 (CET)
+Authentication-Results: mxe9fb;
+        spf=pass (sender IP is 2a02:8108:8984:1d00:a0cf:1912:4be:477f) smtp.mailfrom=regressions@leemhuis.info smtp.helo=[IPV6:2a02:8108:8984:1d00:a0cf:1912:4be:477f]
+Received-SPF: pass (mxe9fb: connection is authenticated)
+Message-ID: <19158dbd-ad05-4d25-8b64-790f16654b16@leemhuis.info>
+Date: Wed, 16 Dec 2026 12:37:45 +0100
 X-Mailing-List: regressions@lists.linux.dev
 List-Id: <regressions.lists.linux.dev>
 List-Post: <mailto:regressions@lists.linux.dev>
@@ -106,112 +79,181 @@ List-Unsubscribe: <mailto:regressions+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:regressions+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH] platform/x86/amd/pmc: Don't delay again after an aborted
+ s2idle entry
+To: =?UTF-8?B?VG9tYXN6IErDs8W6d2lr?= <tj@tjozwik.eu>,
+ Hans de Goede <hansg@kernel.org>,
+ =?UTF-8?Q?Ilpo_J=C3=A4rvinen?= <ilpo.jarvinen@linux.intel.com>,
+ Shyam Sundar S K <Shyam-sundar.S-k@amd.com>
+Cc: Mario Limonciello <mario.limonciello@amd.com>,
+ Daniel Gibson <daniel@gibson.sh>, "Rafael J. Wysocki" <rafael@kernel.org>,
+ platform-driver-x86@vger.kernel.org, linux-pm@vger.kernel.org,
+ regressions@lists.linux.dev, stable@vger.kernel.org
+References: <20261206230214.67295-1-tj@tjozwik.eu>
+From: Thorsten Leemhuis <regressions@leemhuis.info>
+Content-Language: de-DE, en-US
+In-Reply-To: <20261206230214.67295-1-tj@tjozwik.eu>
+Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
+X-PPP-Message-ID: <179742107168.3462008.7228603925034438850@mxe9fb.netcup.net>
+X-Rspamd-Server: rspamd-worker-8404
+X-Rspamd-Queue-Id: 2339F5FBE9
+X-NC-CID: GGbMvNhJKwxMym2JI984U65yBib3Pe6KRvW751zJnYc0S0rDa7M=
 
-Commit 8ebd2eb87f50 ("kho: rename KHO scratch to KHO bootmem") also
-renamed the /chosen property that carries the KHO boot memory range,
-from "linux,kho-scratch" to "linux,kho-bootmem". The writer
-(drivers/of/kexec.c) and the reader (drivers/of/fdt.c) were changed
-together, so a kernel only finds the range when the previous kernel
-uses the same name.
+On 07.12.26 00:00, Tomasz Jóźwik wrote:
+> Since commit 0c2c928ea7d3 ("platform/x86/amd: Stop counting intermediate
+> cycles with metrics table"), amd_pmc_s2idle_check() sleeps for 2.5s on
+> every intermediate wakeup.
+> 
+> A wakeup event that arrives during that delay, such as an EC SCI, makes
+> s2idle_enter() bail out without entering a HW sleep cycle. After the EC
+> event has been handled, s2idle_loop() calls amd_pmc_s2idle_check() again,
+> which delays again. If the EC raises SCIs more often than every 2.5s
+> while the system is awake, this repeats until the next real wakeup, and
+> the system never gets back into HW sleep.
+> 
+> This happens on an Acer Aspire A14-61M (Krackan), whose EC keeps sending
+> UCSI notifications about every 0.6s. Since the above commit, suspend
+> there no longer reaches HW sleep after the first intermediate wakeup,
+> the fans keep spinning, and amd_pmc reports "Last suspend didn't reach
+> deepest state" on resume.
+> 
+> No HW sleep cycle happens between a check that returns with a wakeup
+> already pending and the next check, so the time since the last HW sleep
+> cycle has already been covered by the previous check. Record whether a
+> wakeup is pending at the end of amd_pmc_s2idle_check() and skip the
+> delay in the next check in that case. Every intermediate wakeup that can
+> follow a HW sleep cycle is still delayed.
+> 
+> Fixes: 0c2c928ea7d3 ("platform/x86/amd: Stop counting intermediate cycles with metrics table")
 
-The property is part of the handover between two different kernels.
-A v7.3 kernel writes "linux,kho-scratch". v7.4-rc7 looks only for
-"linux,kho-bootmem", does not find it, and early_init_dt_check_kho()
-returns without calling kho_populate(). The new kernel then boots as
-if from a cold boot, and the preserved state is lost without a
-message. A kexec from v7.4-rc7 back to v7.3 fails in the same way.
-The KHO and LUO compatible strings are equal in both kernels, so
-nothing refuses the pair. x86 is not affected, since it passes the
-range in setup_data.
+Wondering if this fix for a 7.4-rc1 regression feel through the cracks.
+Merging it now might be too dangerous for the problem it solves, but I
+guess it would likely be good to ensure it gets in for 7.5-rc1.
 
-The /chosen binding in dt-schema documents "linux,kho-scratch", and
-no released kernel writes "linux,kho-bootmem". Restore the old name in
-both places, with a comment so that the name is not changed again. The
-rest of the rename stays.
+Or were there reasons why nobody looked into this? Is this maybe fixed
+already in mainline and/or next? @Tomasz: was slightly unwise to submit
+this like you did with the focus on a stable series: it's best (or kinda
+required) to focus on mainline and next in a case like this, as some
+other change might fix something like this accidentally or deliberately.
 
-Tested on QEMU arm64 (virt) with the liveupdate selftest
-luo_kexec_simple: with this patch the preserved session is retrieved
-after a kexec from v7.3.8 into v7.4-rc7 and back; without it, neither
-direction retrieves it.
+Ciao, Thorsten
 
-The fault was found with a cross-version live update test harness
-written for an ongoing study. The harness, this patch and its
-changelog were prepared with an AI coding assistant (Claude Code,
-Anthropic) and reviewed by the submitter.
 
-Fixes: 8ebd2eb87f50 ("kho: rename KHO scratch to KHO bootmem")
-
-Signed-off-by: Seke Kazuru <kazuruuni@gmail.com>
-
----
-Found by a cross-version live update test (v7.3.8 and v7.4-rc6/rc7 on
-QEMU arm64, liveupdate selftest luo_kexec_simple): no KHO or LUO line
-in the receiving kernel and the preserved session missing, while
-same-version runs and x86_64 across the same versions pass.
-
-The sashiko review of v2 3/4 flagged a mismatch between the writer
-and the reader of this property inside one kernel. 8ebd2eb87f50
-renames both, which moves the mismatch to the handover between a
-v7.3 and a v7.4 kernel.
-
-The riscv KHO series in review uses the same code in drivers/of, so
-this patch covers it as well:
-https://lore.kernel.org/all/20261106071459.2003-1-cp0613@linux.alibaba.com
-
-Not done: real arm64 hardware, and kernels other than v7.3.8 and
-v7.4-rc7.
-
-The same series renamed kho_scratch= to kho_bootmem= with no alias,
-as the sashiko review of v2 4/4 noted, so an old kho_scratch=
-setting is now passed to init. Happy to send an alias if wanted.
-
-#regzbot introduced: 8ebd2eb87f50
-
- drivers/of/fdt.c   | 3 ++-
- drivers/of/kexec.c | 5 +++--
- 2 files changed, 5 insertions(+), 3 deletions(-)
-
-diff --git a/drivers/of/fdt.c b/drivers/of/fdt.c
-index ecc923102..46d9375d5 100644
---- a/drivers/of/fdt.c
-+++ b/drivers/of/fdt.c
-@@ -938,7 +938,8 @@ static void __init early_init_dt_check_kho(void)
- 				      &fdt_start, &fdt_size))
- 		return;
- 
--	if (!of_flat_dt_get_addr_size(node, "linux,kho-bootmem",
-+	/* Set by the previous kernel, which may be older: keep the name. */
-+	if (!of_flat_dt_get_addr_size(node, "linux,kho-scratch",
- 				      &bootmem_start, &bootmem_size))
- 		return;
- 
-diff --git a/drivers/of/kexec.c b/drivers/of/kexec.c
-index bb4e0d9bf..2f5b904aa 100644
---- a/drivers/of/kexec.c
-+++ b/drivers/of/kexec.c
-@@ -267,7 +267,8 @@ static int kho_add_chosen(const struct kimage *image, void *fdt, int chosen_node
- 	ret = fdt_delprop(fdt, chosen_node, "linux,kho-fdt");
- 	if (ret && ret != -FDT_ERR_NOTFOUND)
- 		return ret;
--	ret = fdt_delprop(fdt, chosen_node, "linux,kho-bootmem");
-+	/* Read by the next kernel, which may be older: keep the name. */
-+	ret = fdt_delprop(fdt, chosen_node, "linux,kho-scratch");
- 	if (ret && ret != -FDT_ERR_NOTFOUND)
- 		return ret;
- 
-@@ -285,7 +286,7 @@ static int kho_add_chosen(const struct kimage *image, void *fdt, int chosen_node
- 				       fdt_mem, fdt_len);
- 	if (ret)
- 		return ret;
--	ret = fdt_appendprop_addrrange(fdt, 0, chosen_node, "linux,kho-bootmem",
-+	ret = fdt_appendprop_addrrange(fdt, 0, chosen_node, "linux,kho-scratch",
- 				       bootmem_arr, bootmem_len);
- 
- #endif /* CONFIG_KEXEC_HANDOVER */
-
-base-commit: 0c2bc7e77f8a46125d6da37a048612fe7dd4be24
--- 
-2.43.0
-
+> Cc: stable@vger.kernel.org
+> Signed-off-by: Tomasz Jóźwik <tj@tjozwik.eu>
+> ---
+> Notes:
+> - Tested on v7.3.7 (Fedora 7.3.7-300.fc45) on the Acer above, while the
+>   EC was sending SCIs every ~0.6s. Three suspends of 399s, 1108s and 69s
+>   spent 398.6s, 1106.9s and 68.5s in HW sleep, with no "didn't reach
+>   deepest state" warning. The first two ran an earlier version of this
+>   patch without the reset in amd_pmc_s2idle_prepare().
+> - With pm_debug_messages, they had 1, 5 and 1 intermediate wakeups from
+>   EC SCIs right after entry. In 5 of them, the SCI was already pending
+>   when the previous check returned, so there was no delay. Twice the SCI
+>   came in only after the previous check had returned, and the next check
+>   delayed by 2.5s. Another SCI arrived during each of these delays, so
+>   the check after it didn't delay, and the system got back into HW
+>   sleep. Without this patch, that check delays again, and with SCIs
+>   every ~0.6s so does every following one.
+> - Ubuntu lists 0c2c928ea7d3 as the fix for resume hangs with a
+>   Thunderbolt dock plugged in during s2idle (LP: #2168944). I couldn't
+>   test that case. This patch keeps the delay for every intermediate
+>   wakeup that can follow a HW sleep cycle.
+> - pm_wakeup_pending() has a side effect while userspace uses
+>   /sys/power/wakeup_count: the first call that sees a new wakeup event
+>   clears events_check_enabled. If such an event arrives during the
+>   delay, the call added here consumes it instead of s2idle_enter().
+>   Such an event doesn't resume the system without this patch either:
+>   s2idle_enter() bails out once, and acpi_s2idle_wake() doesn't see it
+>   anymore. With this patch, the HW sleep cycle is entered right away
+>   instead, and the next intermediate wakeup isn't delayed. Checking only
+>   pm_abort_suspend would avoid that, but needs a new helper in the PM
+>   core. I can add one if preferred.
+> 
+>  drivers/platform/x86/amd/pmc/pmc.c | 32 ++++++++++++++++++++++++++++--
+>  drivers/platform/x86/amd/pmc/pmc.h |  1 +
+>  2 files changed, 31 insertions(+), 2 deletions(-)
+> 
+> diff --git a/drivers/platform/x86/amd/pmc/pmc.c b/drivers/platform/x86/amd/pmc/pmc.c
+> index 67731cd7c02b..7a6a9539030c 100644
+> --- a/drivers/platform/x86/amd/pmc/pmc.c
+> +++ b/drivers/platform/x86/amd/pmc/pmc.c
+> @@ -703,6 +703,26 @@ static int amd_pmc_verify_czn_rtc(struct amd_pmc_dev *pdev, u32 *arg)
+>  	return rc;
+>  }
+>  
+> +static bool amd_pmc_intermediate_wakeup_need_delay(struct amd_pmc_dev *pdev)
+> +{
+> +	/*
+> +	 * Starting a new HW sleep cycle right after waking from one
+> +	 * can cause electrical problems triggering the over voltage protection.
+> +	 * That is avoided by delaying the next suspend a bit, see also
+> +	 * https://lore.kernel.org/all/20250414162446.3853194-1-superm1@kernel.org/
+> +	 *
+> +	 * The first check of a suspend doesn't follow a HW sleep cycle. Neither
+> +	 * does a check after a wakeup that was already pending when the
+> +	 * previous check returned: s2idle_enter() bailed out without entering a
+> +	 * HW sleep cycle then, and the previous check already covered the time
+> +	 * since the last one. Delaying again in that case would keep the system
+> +	 * out of HW sleep entirely if wakeup events (e.g. EC SCIs) arrive more
+> +	 * often than the delay.
+> +	 */
+> +	return !pdev->is_first_check_after_suspend &&
+> +	       !pdev->wakeup_pending_after_check;
+> +}
+> +
+>  static bool amd_pmc_want_suspend_delay(struct amd_pmc_dev *pdev)
+>  {
+>  	/*
+> @@ -762,8 +782,9 @@ static void amd_pmc_s2idle_prepare(void)
+>  	int rc;
+>  	u32 arg = 1;
+>  
+> -	/* Reset this variable because this is a fresh suspend */
+> +	/* Reset these variables because this is a fresh suspend */
+>  	pdev->is_first_check_after_suspend = true;
+> +	pdev->wakeup_pending_after_check = false;
+>  
+>  	/* Reset and Start SMU logging - to monitor the s0i3 stats */
+>  	amd_pmc_setup_smu_logging(pdev);
+> @@ -793,7 +814,7 @@ static void amd_pmc_s2idle_check(void)
+>  	struct amd_pmc_dev *pdev = &pmc;
+>  	int rc;
+>  
+> -	if (!pdev->is_first_check_after_suspend ||
+> +	if (amd_pmc_intermediate_wakeup_need_delay(pdev) ||
+>  	    amd_pmc_want_suspend_delay(pdev))
+>  		msleep(2500);
+>  
+> @@ -806,6 +827,13 @@ static void amd_pmc_s2idle_check(void)
+>  
+>  	/* remember that first check after suspend is done (until next prepare) */
+>  	pdev->is_first_check_after_suspend = false;
+> +
+> +	/*
+> +	 * A wakeup event that is already pending here (e.g. one that arrived
+> +	 * during the delay above) makes s2idle_enter() bail out without
+> +	 * entering a HW sleep cycle.
+> +	 */
+> +	pdev->wakeup_pending_after_check = pm_wakeup_pending();
+>  }
+>  
+>  static int amd_pmc_dump_data(struct amd_pmc_dev *pdev)
+> diff --git a/drivers/platform/x86/amd/pmc/pmc.h b/drivers/platform/x86/amd/pmc/pmc.h
+> index 4633abf2cca1..f18d78b19c12 100644
+> --- a/drivers/platform/x86/amd/pmc/pmc.h
+> +++ b/drivers/platform/x86/amd/pmc/pmc.h
+> @@ -137,6 +137,7 @@ struct amd_pmc_dev {
+>  	struct quirk_entry *quirks;
+>  	bool disable_8042_wakeup;
+>  	bool is_first_check_after_suspend;
+> +	bool wakeup_pending_after_check;
+>  	struct amd_mp2_dev *mp2;
+>  	struct stb_arg stb_arg;
+>  	const struct amd_pmc_cpu_info *cpu_info;
+> 
+> base-commit: 55b53566aca7ffffa2b0447ffc02e6b1dabca634
 
