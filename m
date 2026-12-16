@@ -1,68 +1,74 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=192.198.163.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=188.68.63.162
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797407610;
-	b=nZ5VtTwarr+rt07RTPP0qShBnVVdKDIaXDE4SvT/tihrH82GqMPKCtCHLpxdGOfGlXly
-	 +8Tx4HznOqelKeiypNmHEMhg75vIIBXPv8mv2+zAsHRUFkgHf48vUn2G0isqOQ+3CUvuA
-	 JCLfo//olJl7oGKZevcdqvabPmZMOw3zwt9U9utiIkgO3X/TJI8Z5XQ7tyJH7LKJoOkXM
-	 Flk5M3Pz6eImwYi+bZ0GXfBNCjLVxouwqhr9El1fo663Wslr25ZY6oRJ0KrCRf7enXI+L
-	 VoLH6bavRAtxQRTUT9qCm9BZ+CpQxk5sIzSxJir4g4ywHsCHoGCRJQZMEB4xEyz/3rQ==
+	t=1797412784;
+	b=wpjWD5QqwNGj6OKM54/BGuVdh1vNiccjyvZDePAA1YEcVvHLSEJtGp/XPy3bUKVEVdB+
+	 z+G0gM5lZMse1dwOFN3hZ2sq4JAG4ROn1IzqzQuSnvXY4y74UrTijU2v0T8vjlELN/iBA
+	 UmBgQfKaWUn6TaGnrQnqaAOMLx27rwNmHUzTroMlTLEK5PQOSlRobC3D+0JxP2V8XE7C9
+	 l188YacUx5MrYUEiNrAbzf+xnzQdcjS8L6WUHmPCjlyauXZIk3hEKmztENCweUUn+/7Uf
+	 mmsn5j3AvwAK1hgi0fjrdajejJFitwU9bI+7T09wcz3S8E5BSlYzb7foQGZi4o1Vgdw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797407610;
-	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
-	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
-	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Message-ID:Date:
-	 MIME-Version:User-Agent:Cc:Subject:To:References:Content-Language:
-	 From:In-Reply-To:Content-Type:Content-Transfer-Encoding;
-	bh=1xuPV70wweryijx40/hzPY7QbK+rwJ6m4gLhFFZlWQY=;
-	b=nPtdI889v0Sr3oJLX65XPTxdI57QURgMAsjrfP+v0IzJ0aI4Pgv+lgya28qONgr5+9Sq
-	 NBBT8apzpaGMbATepFDpR/VjveNUQI1YK3oHG/f/dhFzHkN379mgZ1wtpR/11HW/9auBR
-	 hlwWyzhop9Dcho+tzmLN8qTPujnCmmFpRsQvI3zAgH+TwGRlvbqQOgBJQpQi3YzUHfsZh
-	 PH8BDSjGE4XYeB+lHM9GzxmO07YMottGBwGjYhjFVWbSpv1OGakg2AtJ3SrbRurtaEZxR
-	 P7swBproL6tKsAG9TWF+28u7cVBYFVHAzj0zCXzHdjax7H3u7PUeG3K6qhq2xouFXvA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797412784;
+	h=DMARC-Filter:Received:DKIM-Signature:Received:X-Virus-Scanned:
+	 X-Spam-Flag:X-Spam-Score:X-Spam-Level:X-Spam-Status:Received:Received:
+	 Received-SPF:Message-ID:Date:MIME-Version:User-Agent:Subject:To:Cc:
+	 References:From:Content-Language:In-Reply-To:Content-Type:
+	 Content-Transfer-Encoding:X-PPP-Message-ID:X-NC-CID;
+	bh=Ubjrc/id7W1kVKtFpo4xkPMSlfo3eL9xdkdPpY+bpGQ=;
+	b=IBFy8Xkw5GpxB5CQKiN/muHyEPLAevmBhEEM8RNJzQAx8SbKF3vuiCcJjQFxT507WhvT
+	 CtqZf1qogn9JnftDxQETO83rILdst4JPETFNLiU9xjwrrf12kg+nXMkap0dRtiiiikC7z
+	 Z3osyiHI1IvGiu0DlJdfuDWkh92I8UB0D+xM36U9q2O2ZZdvIiplWX62F9Qf0yRvf2bSO
+	 dnCd+8U8398P3ODdoNHJTn72Cx5Aj10xqeV9eQY9h3SZ1PLBF9RZnH+gJDENXVzGFqs/a
+	 ytn73ZLpETD1mtvEBUQs2hLfbfJCgnS6KmsY1O9ObpyRLCx5JyLkXhDBqkLsIwCHsbg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linux.intel.com;
-	spf=pass smtp.mailfrom=linux.intel.com;
-	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=Jrs3xFIG;
-	arc=none smtp.remote-ip=192.198.163.18
-Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.18])
-	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
+	dmarc=pass header.from=leemhuis.info;
+	spf=pass smtp.mailfrom=leemhuis.info;
+	dkim=pass header.d=leemhuis.info header.i=@leemhuis.info header.a=rsa-sha256 header.s=key2 header.b=Tj8U6nRB;
+	arc=none smtp.remote-ip=188.68.63.162
+Received: from relay.yourmailgateway.de (relay.yourmailgateway.de [188.68.63.162])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2C2BD606A32D;
-	Wed, 16 Dec 2026 07:53:29 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 2C2BD606A32D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.intel.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.intel.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5C4F5606A321
+	for <regressions@lists.linux.dev>; Wed, 16 Dec 2026 09:19:42 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 5C4F5606A321
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=leemhuis.info
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=leemhuis.info
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=Jrs3xFIG
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
-  t=1797407610; x=1828943610;
-  h=message-id:date:mime-version:cc:subject:to:references:
-   from:in-reply-to:content-transfer-encoding;
-  bh=1xuPV70wweryijx40/hzPY7QbK+rwJ6m4gLhFFZlWQY=;
-  b=Jrs3xFIGmgL+Yr9H43IpWJ8fWbVZJ5aZbSOAUqetz96znFAv9XLfWKFO
-   qezK5rllp8/StNEKOprvEqLDUwT8yqkSwxhUw9lfBFYWykfLJ1PVQS3h1
-   cPHHpBJ+3EcI0aGxKuqGOBSIjPRBjW+sa5Le6OYZ99gYZLd/E3i4Ucs7m
-   PSVMZE+lPso31p3iqUgf4L315UMLnn0RKx/BXo5vf37oNReftrAWlAR45
-   EkIw8/+FZoMX8sxZRs5eFM98zq+zHGCEPRdUcylVaJbB1l1wfSHWBXlZP
-   4Pfjz2pJ1sIlE/UPekqO8uKNCirjm0OSdtW8N0/fn3r8cvkO80VODUzWH
-   g==;
-X-CSE-ConnectionGUID: bWix7/RJS+OJTJK4Ks4n3w==
-X-CSE-MsgGUID: pe/ovp2NRm6oMIP7FK19fg==
-X-IronPort-AV: E=McAfee;i="6800,10657,11997"; a="6488739"
-X-IronPort-AV: E=Sophos;i="6.29,106,1794902400"; 
-   d="scan'208";a="6488739"
-Received: from fmviesa013.fm.intel.com ([10.60.135.153])
-  by fmvoesa112.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 15 Dec 2026 23:53:28 -0800
-X-CSE-ConnectionGUID: GRl1fRncS5+GtZZWFw4UAw==
-X-CSE-MsgGUID: +9TUoE4rSi2KV5BfcPttPA==
-X-ExtLoop1: 1
-X-IronPort-AV: E=Sophos;i="6.29,106,1794902400"; 
-   d="scan'208";a="19258320"
-Received: from unknown (HELO [10.238.1.144]) ([10.238.1.144])
-  by smtpauth.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 15 Dec 2026 23:53:23 -0800
-Message-ID: <3fbda995-3f70-4a8a-b699-76b9d7ba6a73@linux.intel.com>
-Date: Wed, 16 Dec 2026 15:53:20 +0800
+	dkim=pass (2048-bit key, unprotected) header.d=leemhuis.info header.i=@leemhuis.info header.a=rsa-sha256 header.s=key2 header.b=Tj8U6nRB
+Received: from mors-relay-8201.netcup.net (localhost [127.0.0.1])
+	by mors-relay-8201.netcup.net (Postfix) with ESMTPS id 4jq7fN21Djz436n;
+	Wed, 16 Dec 2026 10:19:40 +0100 (CET)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=leemhuis.info;
+	s=key2; t=1797412780;
+	bh=eg4G9FnujXm4io7BioBSva8zxbtItWFsS2HIIs+rAfs=;
+	h=Date:Subject:To:Cc:References:From:In-Reply-To:From;
+	b=Tj8U6nRBdv/yj02dxEjydSTclKapaHAhF+6PlQA8PbBASV1G0BTiC3Zlkgh6S9E7f
+	 IZe2oAnXyb9WVNFk5vC6jjlhFK/tD9Om79CCyYpqBd2M3Q79oITsqheSuNUJJY6TED
+	 8Z8tRxvJ28+hQLTtZEivDINPDeoxNFozDxUygCjKFOkDLZUXURaA8Oumr/5Sxr/KKa
+	 1dD4JmnR79LlH1vGjCxu2eQ2A1bA78oPRSURYwF9/kFyRSiFNT8nalqoAZ5B03bG0H
+	 8MMywufdX4DIOtBcLsgobBWC3jTdsn+fU+HQGducF4GC/+lvHZnDqQV50upsV4yDna
+	 bJ6+vCV64qCqg==
+Received: from policy01-mors.netcup.net (unknown [46.38.225.35])
+	by mors-relay-8201.netcup.net (Postfix) with ESMTPS id 4jq7fD4xXgz4NTt;
+	Wed, 16 Dec 2026 10:19:32 +0100 (CET)
+X-Virus-Scanned: Debian amavisd-new at policy01-mors.netcup.net
+X-Spam-Flag: NO
+X-Spam-Score: -2.901
+X-Spam-Level: 
+Received: from mxe9fb.netcup.net (unknown [10.243.12.53])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange ECDHE (P-256) server-signature RSA-PSS (2048 bits) server-digest SHA256)
+	(No client certificate requested)
+	by policy01-mors.netcup.net (Postfix) with ESMTPS id 4jq7fC2gP3z8v5n;
+	Wed, 16 Dec 2026 10:19:31 +0100 (CET)
+Received: from [IPV6:2a02:8108:8984:1d00:a0cf:1912:4be:477f] (unknown [IPv6:2a02:8108:8984:1d00:a0cf:1912:4be:477f])
+	by mxe9fb.netcup.net (Postfix) with ESMTPSA id BD2575FB65;
+	Wed, 16 Dec 2026 10:19:22 +0100 (CET)
+Authentication-Results: mxe9fb;
+        spf=pass (sender IP is 2a02:8108:8984:1d00:a0cf:1912:4be:477f) smtp.mailfrom=regressions@leemhuis.info smtp.helo=[IPV6:2a02:8108:8984:1d00:a0cf:1912:4be:477f]
+Received-SPF: pass (mxe9fb: connection is authenticated)
+Message-ID: <c83f740c-eab3-4cc9-b9e8-a540a74b7eb9@leemhuis.info>
+Date: Wed, 16 Dec 2026 10:19:21 +0100
 X-Mailing-List: regressions@lists.linux.dev
 List-Id: <regressions.lists.linux.dev>
 List-Post: <mailto:regressions@lists.linux.dev>
@@ -73,142 +79,95 @@ List-Owner: <mailto:regressions+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
 User-Agent: Mozilla Thunderbird
-Cc: baolu.lu@linux.intel.com, =?UTF-8?Q?=C5=81ukasz_Sobala?=
- <lsobala1@gmail.com>, Baolu Lu <baolu.lu@linux.dev>,
- linux-block@vger.kernel.org, linux-ide@vger.kernel.org,
- iommu@lists.linux.dev, linux-kernel@vger.kernel.org,
- sashiko-reviews@lists.linux.dev, Johnathan Chan
- <johnathanc@novasilicon.dev>, =?UTF-8?B?xaBpbW9uIFBvc3DDrWNoYWw=?=
- <70sp@protonmail.com>, Thorsten Leemhuis <regressions@leemhuis.info>,
- Bart Van Assche <bvanassche@acm.org>, Jason Gunthorpe <jgg@ziepe.ca>,
- Joerg Roedel <joro@8bytes.org>, Damien Le Moal <dlemoal@kernel.org>,
- Jens Axboe <axboe@kernel.dk>, David Woodhouse <dwmw2@infradead.org>,
- Will Deacon <will@kernel.org>, Niklas Cassel <cassel@kernel.org>,
- Aigeus <info@aigeus.net>, regressions@lists.linux.dev
-Subject: Re: [PATCH v5] iommu/vt-d: Disable superpages on Haswell when
- integrated
-To: Tobias Laas <tobias.laas@posteo.de>,
- Laurence Oberman <loberman@redhat.com>
-References: <52E424E0-407D-40B8-BEB7-B1EBBF504C55@posteo.de>
- <20261211230317.809355-1-lsobala1@gmail.com>
- <CAMmVqTFKC57F0bqvw8G6WmPAyU6m0j_MV3qgFV86XnWMB6MFtg@mail.gmail.com>
- <691caaea93878178f90805465a34c10e5f0d9538.camel@redhat.com>
- <1D6C3FC3-9A6D-4D4B-A8D9-1FC7F3D0B8A6@posteo.de>
-Content-Language: en-US
-From: Baolu Lu <baolu.lu@linux.intel.com>
-In-Reply-To: <1D6C3FC3-9A6D-4D4B-A8D9-1FC7F3D0B8A6@posteo.de>
-Content-Type: text/plain; charset=UTF-8; format=flowed
-Content-Transfer-Encoding: 8bit
+Subject: Re: [REGRESSION] mt7925e: Failed to start WM firmware on 7.3.8, works
+ on 7.3.7
+To: Mirian Shilakadze <mirian@msh.ge>, linux-wireless@vger.kernel.org
+Cc: regressions@lists.linux.dev, linux-bluetooth@vger.kernel.org
+References: <7da849d9-0030-4562-aef7-7c065bc67dcd@msh.ge>
+From: Thorsten Leemhuis <regressions@leemhuis.info>
+Content-Language: de-DE, en-US
+In-Reply-To: <7da849d9-0030-4562-aef7-7c065bc67dcd@msh.ge>
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 7bit
+X-PPP-Message-ID: <179741276306.3213970.8634004386226152436@mxe9fb.netcup.net>
+X-NC-CID: 6VRrcPoWIN3bfP5uC02TotFc75eGnDmWf075rpe0f1eTmFfynSs=
 
-On 12/15/2026 4:46 PM, Tobias Laas wrote:
-> Intel Haswell client processors have two DMAR units, one for the
-> integrated graphics (dmar0) and one for all other devices (dmar1). While
-> the latter supports superpages, they must be disabled when the integrated
-> graphics is enabled to avoid DMAR faults. According to section 3.1 of
-> volume 1 of the Intel Haswell client datasheets (328897-010, 328901-006
-> and 329001-007), the BIOS is required to disable superpages in this case,
-> but unfortunately some implementations fail to do so.
+On 12/13/26 04:15, Mirian Shilakadze wrote:
 > 
-> This can result in DMAR faults such as:
-> DMAR: DRHD: handling fault status reg 3
-> DMAR: [DMA: Write NO_PASID] Request device [0000:00:1f.2] fault addr
-> 0xff400000 [fault reason 0x0c] non-zero reserved fields in PTE
+> After upgrading from 7.3.7 to 7.3.8 (Arch Linux, linux 7.3.7.arch1-1 ->
+> 7.3.8.arch1-1), both functions of my MediaTek MT7925 combo card stopped
+> working:
 > 
-> Before v6.13-rc1, the superpage level used was the smallest common
-> denominator across all DMAR units. Since the Haswell graphics DMAR unit
-> reports SLLPS = 0, superpages were not used when the integrated graphics
-> was enabled. In this case, the BIOS exposes two DMAR units; it only
-> exposes one DMAR unit when integrated graphics is disabled.
+>   - Wi-Fi (PCIe, mt7925e): "Failed to send firmware" / "Failed to start
+>     WM firmware", followed by AMD-Vi IO_PAGE_FAULTs and "hardware init
+>     failed". No wlan interface is created.
 > 
-> Commit c376a3456d8b ("iommu/vt-d: Remove domain_update_iommu_cap()")
-> changed this by determining the supported superpage level independently
-> for each DMAR unit. So the non-graphics DMAR unit can now use superpage
-> mappings even though the graphics DMAR unit does not support them,
-> resulting in the faults described above.
-> 
-> Various non-graphics devices can trigger these when intel_iommu=on,
-> including an NVIDIA GeForce GTX 970 passed through to a QEMU/KVM guest,
-> an AMD Radeon RX 5500 XT, and the Intel AHCI controller (device 1f.2).
-> 
-> The issue is more easily triggered with commit 9b8b84879d4a ("block:
-> Increase BLK_DEF_MAX_SECTORS_CAP") 6.17-rc1, which increased the default
-> max_sectors limit from 2560 to 8192. Since a superpage mapping can be used
-> for I/O requests when max_sectors >= 4089, this change uncovers the problem
-> on my system: the kernel fails to mount the rootfs (XFS) on a SATA SSD
-> connected to the Intel AHCI controller due to DMAR faults.
-> 
-> The issue can also be reproduced with the following commands:
-> echo 4096 > /sys/block/sda/queue/max_sectors_kb # Only needed before
->                                                  # v6.17-rc1
-> echo 64 > /proc/sys/vm/nr_hugepages
-> fio --name=sp --filename=/dev/sda --direct=1 --readonly \
->      --rw=read --bs=2M --iomem=mmaphuge --iodepth=8 --ioengine=libaio \
->      --runtime=30 --time_based
-> 
-> Since booting with intel_iommu=on,sp_off avoids the problem, disable
-> superpages early during boot with a PCI class fixup when a Haswell
-> integrated graphics device is present (using INTEL_HSW_IDS from
-> include/drm/intel/pciids.h ).
-> 
-> The issue appears to be limited to Haswell client processors: earlier
-> Intel Core generations do not support superpages in their IOMMUs, while
-> both DMAR units support superpages starting with Broadwell.
-> 
-> Tested on an ASRock H97M Pro4 mainboard (BIOS P2.30) with an Intel Core
-> i5-4590 CPU and a Samsung SSD 860 PRO 1TB (FW: RVM02B6Q).
-> 
-> Fixes: c376a3456d8b ("iommu/vt-d: Remove domain_update_iommu_cap()")
-> Reported-by: Johnathan Chan<johnathanc@novasilicon.dev>
-> Closes:https://lore.kernel.org/20260929151832.80069-1-johnathanc@novasilicon.dev
-> Reported-by: Šimon Pospíchal<70sp@protonmail.com>
-> Closes:https://lore.kernel.org/56ce85d5-e0b9-407c-9a86-708111a8a509@linux.intel.com
-> Reported-by: Aigeus<info@aigeus.net>
-> Closes:https://lore.kernel.org/4jYFZS1pGVz2ScQ9@mailsubfra1001.protonmail.ch
-> Reported-by: Tobias Laas<tobias.laas@posteo.de>
-> Closes:https://lore.kernel.org/5ad27a97aafbc08a8702d5b90d09cd59@posteo.de
-> Reported-by: Łukasz Sobala<lsobala1@gmail.com>
-> Closes:https://lore.kernel.org/CAMmVqTEg=iT5- 
-> MqKZpr3iKepk3RZH2qAUQJjB6ihbuFLbxAJBQ@mail.gmail.com
-> Suggested-by: Bart Van Assche<bvanassche@acm.org>
-> Suggested-by: Laurence Oberman<loberman@redhat.com>
-> Suggested-by: Łukasz Sobala<lsobala1@gmail.com>
-> Suggested-by: Baolu Lu<baolu.lu@linux.intel.com>
-> Link:https://askubuntu.com/q/1565093
-> Link:https://bugzilla.kernel.org/show_bug.cgi?id=220693
-> Link:https://bugzilla.kernel.org/show_bug.cgi?id=221545
-> Link:https://bugs.debian.org/1112627
-> Link:https://github.com/omacom/omarchy/issues/12550
-> Link:https://github.com/omacom/omarchy/issues/14160
-> Link:https://lore.kernel.org/03b47c34-ba4b-e91a-21a9-086dffdf8dce@yawk.at
-> Signed-off-by: Tobias Laas<tobias.laas@posteo.de>
-> Co-developed-by: Johnathan Chan<johnathanc@novasilicon.dev>
-> Signed-off-by: Johnathan Chan<johnathanc@novasilicon.dev>
-> Co-developed-by: Šimon Pospíchal<70sp@protonmail.com>
-> Signed-off-by: Šimon Pospíchal<70sp@protonmail.com>
-> Reviewed-by: Laurence Oberman<loberman@redhat.com>
-> Tested-by: Łukasz Sobala<lsobala1@gmail.com>
-> Tested-by: Johnathan Chan<johnathanc@novasilicon.dev>
-> Cc:stable@vger.kernel.org
-> ---
-> Chnages in v5:
-> - Move the early return from the for loop to a separate if statement for
->    better readability (suggested by Baolu Lu)
-> - Skip the quirk if no iommu was detected to avoid a misleading log entry
->    (suggested by Łukasz Sobala)
-> - Add Łukasz Sobala's report
-> Changes in v4:
-> - Resending because my email client broke the lines incorrectly
-> Changes in v3:
-> - Minor update of the loop to only call risky_device when there is a match
->    to avoid warnings for devices where the quirk does not apply
->    (identified by Sashiko AI review)
-> Changes in v2:
-> - Fixed a logical error in the description identified by Sashiko AI review
-> - Merged the 60 DECLARE_PCI_FIXUP_HEADER into a single
->    DECLARE_PCI_FIXUP_CLASS_HEADER re-using INTEL_HSW_IDS from
->    include/drm/intel/pciids.h as suggested by Sashiko AI review
-> ---
->   drivers/iommu/intel/iommu.c | 32 ++++++++++++++++++++++++++++++++
->   1 file changed, 32 insertions(+)
+>   - Bluetooth (USB, btusb): the device never enumerates. Repeated
+>     "device descriptor read/64, error -110" and "device not accepting
+>     address, error -71". This also delays boot by about 60 seconds.
 
-Queued for iommu/next. Thanks!
+Thx for your report. FWIW, reporting mulitple problems in one mail most
+of the time is a terrible idea -- unless they have the same cause, which
+might or might not be the case here, as it lacks a bisection. The report
+also lacks a crucial information: if mainline (7.4-rc7 or later right
+now) is affected, too. All that can cause nobody to reply -- which is
+the case here.
+
+To sort this out, please test latest mainline -- and if it is still
+affected, bisect 7.3.y:
+
+https://docs.kernel.org/admin-guide/verify-bugs-and-bisect-regressions.html
+
+Ciao, Thorsten
+
+> Booting 7.3.7 again fixes both immediately. linux-firmware was not
+> changed between the working and broken boots, so this looks like a
+> kernel regression. Reproduced on two consecutive boots with 7.3.8.
+> 
+> Hardware:
+>   Board:      ASUS PRIME X870-P WIFI (BIOS 1006)
+>   CPU:        AMD Ryzen 7 9800X3D (IOMMU enabled, default settings)
+>   Wi-Fi:      MEDIATEK MT7925 802.11be 160MHz 2x2 PCIe [14c3:7925],
+>               at 0000:07:00.0
+>   Bluetooth:  13d3:3602 IMC Networks Wireless_Device (MediaTek),
+>               USB on xhci-pci-prom21
+> 
+> Software:
+>   Working:    linux 7.3.7.arch1-1
+>   Broken:     linux 7.3.8.arch1-1
+>   Firmware:   linux-firmware-mediatek 20261124-1 (same on both)
+>               HW/SW Version 0x8a108a10, Build Time 20261016232915a
+>               WM Build Time 20261016233029
+> 
+> Log excerpt from 7.3.8 (broken):
+> 
+>   usb 8-2: device descriptor read/64, error -110
+>   usb 8-2: Device not responding to setup address.
+>   usb 8-2: device not accepting address 4, error -71
+>   usb 8-2: device not accepting address 5, error -71
+>   mt7925e 0000:07:00.0: ASIC revision: 79250000
+>   mt7925e 0000:07:00.0: Loading firmware patch:
+>     mediatek/mt7925/WIFI_MT7925_PATCH_MCU_1_1_hdr.bin
+>   mt7925e 0000:07:00.0: WM Firmware Version: ____000000,
+>     Build Time: 20261016233029
+>   mt7925e 0000:07:00.0: Failed to send firmware.
+>   mt7925e 0000:07:00.0: Failed to start WM firmware
+>   mt7925e 0000:07:00.0: AMD-Vi: Event logged [IO_PAGE_FAULT
+>     domain=0x0014 address=0xffa30040 flags=0x0000]
+>   (about 40 IO_PAGE_FAULT lines)
+>   mt7925e 0000:07:00.0: hardware init failed
+> 
+> On 7.3.7 the same USB device enumerates instantly (idVendor=13d3,
+> idProduct=3602) and mt7925e initialises normally.
+> 
+> Attached are kernel logs from a broken and a working boot, filtered to
+> mt7925 / USB / xhci / btusb / IOMMU lines. Full logs are available on
+> request.
+> 
+> I'm happy to test patches or a newer kernel.
+> 
+> #regzbot introduced: v7.3.7..v7.3.8
+> 
+> Best regards,
+> Mirian
+
