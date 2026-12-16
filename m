@@ -1,69 +1,68 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=188.68.61.103
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=34.202.193.197
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797423326;
-	b=ijbwDBSDsGuFF8F3nncT+F0YImW9DiTooFd2II67E9oEAa0/KRD2oA75ezrICtxTzLIv
-	 kAKTJ7EciLFPlEIFe/NXVkwA3YTNMErRKUvoZmcfh4PzgEBazDp1DgvWH7v9aUh7OCrpE
-	 qyQ7R3DmCueN38XKs7DiF2LaW3qSZ8WDAls9QNjeOE7vFatRtZOQQwbTjAK1xzibYJ3it
-	 yFPG083g0WiwO/urpiEuUQ2TZneYkPvrmOvWLsTPW8ubcSvRuC9h2Ky0JDjiH1cx1o7ns
-	 adJrHj7z4/+d25ze/R6wfd2rGSLA4fEepZcRgAhn5cerRd2ZCrMiniAKvpgvI09jdXw==
+	t=1797424188;
+	b=nhxH541dUw2rkdIAEvgplStaJuhG2TdhXdYef1cn2V2ELOCaodQXsbYeefUklC3apjl2
+	 4muO58zx4fHGS1OYIIm/yB1exdTOZ+CwsztbO6dUDLllp3fSMBdh47ENNBaj3Aif1yBO/
+	 Hi+xBm9IzolroJ37QY3oY2k79FoqM8wQVhapRqgb79Cls8GLJVZVVE00HtTM5I/Ymafrr
+	 OKgDxV0S0eFqAHxfb/JuB9H/3aIdf+Xl+T25Uhdj0gEVZ5ojFicXiMKg+Tu6E8bItvwIh
+	 O7JFl85pA75gEdjDzIFs9mhZt/vqT/dXmbmbz53Ea6R2jT8k+2dqCDRz9rJqjmHtbQQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797423326;
-	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:Received:
-	 Received-SPF:Message-ID:Date:MIME-Version:User-Agent:Subject:To:Cc:
-	 References:From:Content-Language:In-Reply-To:Content-Type:
-	 Content-Transfer-Encoding:X-PPP-Message-ID:X-NC-CID;
-	bh=yM6HC29B8l9tMPRKtoWNAdEA2hyKusGEFaxZEs81h44=;
-	b=JBlQVP41aEP9q/PGRmIyOVqM6DMzMqbIJh0QmQUwQVSNnG8mk9VTtynHdsZIH4Yn/LW7
-	 AM4mM4fA/VNxj4ebh68Wf0rmrB8JO9tFChvTPdcOBa57DWUjr/MjGZm7V+EvH7HGbVftg
-	 6/r4342uTWz3rN7AxcSrj0iLihNLPMKssq3h9Rq4zFuE5ESZv4E572cIL90q67SAL0Y/n
-	 zvH30pVtRmWpqL8Ciqc3nOT1dFmNQyYHY9oR4VtguVn7vi0s8LOj3zwtfsfPmRoLGmE87
-	 J7he2IF32SzYAku2/D03wIR3QjvOAubRent4gT9pqhjAxIZxP9/m0l7qlqY/mHaA3vA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797424188;
+	h=DMARC-Filter:DKIM-Signature:DKIM-Signature:Feedback-ID:
+	 X-Pm-Original-To:Received:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
+	 In-Reply-To:References:MIME-Version:Content-Type:
+	 Content-Transfer-Encoding:X-MIME-Autoconverted;
+	bh=exLgJLEduDFqGjVusC65ZCOvycjsSKCNm87w0kSUjLs=;
+	b=LWnIThqa4N3LM40h8HDtekXY3zr39maQ8lTXE9uk1bQyNmV+JjWqXPVkBbc1kbCdzp5R
+	 igCRlXTeKmfH85eJ7fPa799g8/RNwzfvY9DzuLxyeQHiIKAOiwXhxHdDzcPO8K8fQlYgA
+	 MnSiO3ipG9SQurOBjlL0+0+UTah5vNOKeCSMuLQmRsMFC8hHsHdL2pRZ5PkGBMG/Ar0X3
+	 DXJJvpLn3hOXVIJlaSl2GpFkpS/+8lMVW1/jslZDXY2dx1FQ27P1MIwIe0Nc4AuxjwIOa
+	 X1CE/oES9tuXFWKtL7NGuGleoNvLtXSgc+CPjz4iShs1iHsmr8xUCsuMjBQnoSai6Sw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=leemhuis.info;
-	spf=pass smtp.mailfrom=leemhuis.info;
-	dkim=pass header.d=leemhuis.info header.i=@leemhuis.info header.a=rsa-sha256 header.s=key2 header.b=FWjjdCfB;
-	arc=none smtp.remote-ip=188.68.61.103
-Received: from relay.yourmailgateway.de (relay.yourmailgateway.de [188.68.61.103])
+	dmarc=pass header.from=tjozwik.eu;
+	spf=pass smtp.mailfrom=tjozwik.eu;
+	dkim=pass header.d=tjozwik.eu header.i=@tjozwik.eu header.a=rsa-sha256 header.s=purelymail2 header.b=e1eaaYBs;
+	dkim=pass header.d=purelymail.com header.i=@purelymail.com header.a=rsa-sha256 header.s=purelymail2 header.b="Vz/T3I64";
+	arc=none smtp.remote-ip=34.202.193.197
+Received: from sendmail.purelymail.com (sendmail.purelymail.com [34.202.193.197])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 84D58606A329
-	for <regressions@lists.linux.dev>; Wed, 16 Dec 2026 12:15:25 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 84D58606A329
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=leemhuis.info
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=leemhuis.info
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9D5DE606A31D
+	for <regressions@lists.linux.dev>; Wed, 16 Dec 2026 12:29:47 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 9D5DE606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=tjozwik.eu
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=tjozwik.eu
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=leemhuis.info header.i=@leemhuis.info header.a=rsa-sha256 header.s=key2 header.b=FWjjdCfB
-Received: from mors-relay-8403.netcup.net (localhost [127.0.0.1])
-	by mors-relay-8403.netcup.net (Postfix) with ESMTPS id 4jqCY21fKcz8QHt;
-	Wed, 16 Dec 2026 13:15:18 +0100 (CET)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=leemhuis.info;
-	s=key2; t=1797423318;
-	bh=IVx0dVAsGyJllcrR42etP/swasnIG3Fw/SdrC1hIDJc=;
-	h=Date:Subject:To:Cc:References:From:In-Reply-To:From;
-	b=FWjjdCfBq0IKPrc6wAze/wrGVKcUO91QfaV8slLHquwcSAqVFwBKMuIqzDM6znyzR
-	 wrAluo+WaUCqHVkuBE2wQ2KXXxdA5nCXL26UeOY3uCzmWbEeENBqyFdw9KYjFvoqzh
-	 QU9vaEQ3Z68Dg4ulGDIYDfQNpMnnVQ9gqMRwOpRkW9xlJlCyEdCKdtUOcpwnubDzm/
-	 oqx+HwJ8ObVuTIjZh3V4N06sQsO84v1hJUI2JxEmdvTBA1upXwqm36txxR/rvM62ug
-	 oZiAKI7FHc1LpR5af9zlbYUDXKUAOkEFaP7mnNHNZbhMyBh6UR7AXbotYhbdnwc6cj
-	 jhnx9maVZGatw==
-Received: from policy02-mors.netcup.net (unknown [46.38.225.35])
-	by mors-relay-8403.netcup.net (Postfix) with ESMTPS id 4jqCY12fwYz8HPv;
-	Wed, 16 Dec 2026 13:15:17 +0100 (CET)
-Received: from mxe9fb.netcup.net (unknown [10.243.12.53])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange ECDHE (P-256) server-signature RSA-PSS (2048 bits) server-digest SHA256)
-	(No client certificate requested)
-	by policy02-mors.netcup.net (Postfix) with ESMTPS id 4jqCXz1t16z8sb9;
-	Wed, 16 Dec 2026 13:15:15 +0100 (CET)
-Received: from [IPV6:2a02:8108:8984:1d00:a0cf:1912:4be:477f] (unknown [IPv6:2a02:8108:8984:1d00:a0cf:1912:4be:477f])
-	by mxe9fb.netcup.net (Postfix) with ESMTPSA id 5A8165FBAF;
-	Wed, 16 Dec 2026 13:15:06 +0100 (CET)
-Authentication-Results: mxe9fb;
-        spf=pass (sender IP is 2a02:8108:8984:1d00:a0cf:1912:4be:477f) smtp.mailfrom=regressions@leemhuis.info smtp.helo=[IPV6:2a02:8108:8984:1d00:a0cf:1912:4be:477f]
-Received-SPF: pass (mxe9fb: connection is authenticated)
-Message-ID: <3396a2d0-13a8-4405-bb0d-4e4ed1b29b5c@leemhuis.info>
-Date: Wed, 16 Dec 2026 13:15:06 +0100
+	dkim=pass (2048-bit key, unprotected) header.d=tjozwik.eu header.i=@tjozwik.eu header.a=rsa-sha256 header.s=purelymail2 header.b=e1eaaYBs;
+	dkim=pass (2048-bit key, unprotected) header.d=purelymail.com header.i=@purelymail.com header.a=rsa-sha256 header.s=purelymail2 header.b=Vz/T3I64
+DKIM-Signature: a=rsa-sha256; b=e1eaaYBsdNPxGTHJ5K76WnkVuktv0ygbc+NJo0Pk2rCLb8QNiXNW6nNvUr1EUbIwSuRVhsR1BBBFAp6nXcbiojO6SwGFzrecPttF8muevnWqbgOU7hWUnJSEaT+ya5QAXF9DMqQE9N9lqkg2k4t8bHEw8LWob03Q4UNY31V/c/83VMk/nVeHkJDI53UTRW1MF58s93mT1QxM9X8NkVgkdoYLQBvg8H+O8+2fQa7KohLctuXS8BrKf4Fx5lixFI04PmLwAOaYkkYteXR+efRE3Z7xCZ3tS8mg97IFEQ0B4TXzrT7NdvJp19kg8jNGgpFf6esW/Zp0s726WcITOYFhWw==; s=purelymail2; d=tjozwik.eu; v=1; bh=exLgJLEduDFqGjVusC65ZCOvycjsSKCNm87w0kSUjLs=; h=Received:From:To:Subject:Date:Message-ID;
+DKIM-Signature: a=rsa-sha256; b=Vz/T3I64BzgH7TZvv8YsI8QamUJhoDtIW8Nd2Xhxi8rYJAKoXTUJDF8pY6QFPwmL6UQhU1/zVupmnfCcKyRrEj++jI0vR5EN1/lScCN91G6pJLZ3v10Ut5MGqIpltM+TU27xy/sEbO33A00mkeZvawsEqkXHl6HcQXmqKAgU0WWhngXrptZQaTtNxV6zbzA98YYlrkB5mJlU0UbMOFa3a4hxfz/881bvu7nC9M9vY1o1JeQQYHqEwtSVjhMjTi073xj0bSPOGHScJZ1O9+0if1aleG9OtF+tsgfQvHVFMWl5kXtRz9aHX8ownyxKFoZ1gXwvnXMAxShf+86XIgymmw==; s=purelymail2; d=purelymail.com; v=1; bh=exLgJLEduDFqGjVusC65ZCOvycjsSKCNm87w0kSUjLs=; h=Feedback-ID:Received:From:To:Subject:Date:Message-ID;
+Feedback-ID: 1868138:1540:null:purelymail
+X-Pm-Original-To: regressions@lists.linux.dev
+Authentication-Results: purelymail.com; auth=pass
+Received: by smtp.purelymail.com (Purelymail SMTP) with ESMTPSA id 1675913429;
+          (version=TLSv1.3 cipher=TLS_AES_256_GCM_SHA384);
+          Wed, 16 Dec 2026 12:29:01 +0000 (UTC)
+From: =?UTF-8?q?Tomasz=20J=C3=B3=C5=BAwik?= <tj@tjozwik.eu>
+To: =?UTF-8?q?Ilpo=20J=C3=A4rvinen?= <ilpo.jarvinen@linux.intel.com>
+Cc: =?UTF-8?q?Tomasz=20J=C3=B3=C5=BAwik?= <tj@tjozwik.eu>,
+	Thorsten Leemhuis <regressions@leemhuis.info>,
+	Mario Limonciello <mario.limonciello@amd.com>,
+	Hans de Goede <hansg@kernel.org>,
+	Shyam Sundar S K <Shyam-sundar.S-k@amd.com>,
+	Daniel Gibson <daniel@gibson.sh>,
+	"Rafael J. Wysocki" <rafael@kernel.org>,
+	platform-driver-x86@vger.kernel.org,
+	linux-pm@vger.kernel.org,
+	regressions@lists.linux.dev,
+	stable@vger.kernel.org
+Subject: Re: [PATCH] platform/x86/amd/pmc: Don't delay again after an aborted s2idle entry
+Date: Wed, 16 Dec 2026 13:24:13 +0100
+Message-ID: <20261216122734.70823-1-tj@tjozwik.eu>
+X-Mailer: git-send-email 2.56.1
+In-Reply-To: <02befa6b-0137-8027-615f-b40ebe33e13d@linux.intel.com>
+References: <20261206230214.67295-1-tj@tjozwik.eu> <19158dbd-ad05-4d25-8b64-790f16654b16@leemhuis.info> <02befa6b-0137-8027-615f-b40ebe33e13d@linux.intel.com>
 X-Mailing-List: regressions@lists.linux.dev
 List-Id: <regressions.lists.linux.dev>
 List-Post: <mailto:regressions@lists.linux.dev>
@@ -73,73 +72,25 @@ List-Unsubscribe: <mailto:regressions+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:regressions+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH] platform/x86/amd/pmc: Don't delay again after an aborted
- s2idle entry
-To: =?UTF-8?Q?Ilpo_J=C3=A4rvinen?= <ilpo.jarvinen@linux.intel.com>,
- Mario Limonciello <mario.limonciello@amd.com>
-Cc: =?UTF-8?B?VG9tYXN6IErDs8W6d2lr?= <tj@tjozwik.eu>,
- Hans de Goede <hansg@kernel.org>, Shyam Sundar S K
- <Shyam-sundar.S-k@amd.com>, Daniel Gibson <daniel@gibson.sh>,
- "Rafael J. Wysocki" <rafael@kernel.org>,
- platform-driver-x86@vger.kernel.org, linux-pm@vger.kernel.org,
- regressions@lists.linux.dev, stable@vger.kernel.org
-References: <20261206230214.67295-1-tj@tjozwik.eu>
- <19158dbd-ad05-4d25-8b64-790f16654b16@leemhuis.info>
- <02befa6b-0137-8027-615f-b40ebe33e13d@linux.intel.com>
-From: Thorsten Leemhuis <regressions@leemhuis.info>
-Content-Language: de-DE, en-US
-In-Reply-To: <02befa6b-0137-8027-615f-b40ebe33e13d@linux.intel.com>
 Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 8bit
-X-PPP-Message-ID: <179742330688.3537284.4877904360023666632@mxe9fb.netcup.net>
-X-NC-CID: WxAY0+GFs2NiNL3nmUOuk3Qw0T9mZT7E2kkiaV+XQ+WvNoaNEDo=
+Content-Transfer-Encoding: quoted-printable
+X-MIME-Autoconverted: from 8bit to quoted-printable by Purelymail
 
-On 16.12.26 12:44, Ilpo Järvinen wrote:
+On Wed, 16 Dec 2026, Ilpo J=C3=A4rvinen wrote:
 > On Wed, 16 Dec 2026, Thorsten Leemhuis wrote:
->> On 07.12.26 00:00, Tomasz Jóźwik wrote:
->>> Since commit 0c2c928ea7d3 ("platform/x86/amd: Stop counting intermediate
->>> cycles with metrics table"), amd_pmc_s2idle_check() sleeps for 2.5s on
->>> every intermediate wakeup.
->>>
->>> A wakeup event that arrives during that delay, such as an EC SCI, makes
->>> s2idle_enter() bail out without entering a HW sleep cycle. After the EC
->>> event has been handled, s2idle_loop() calls amd_pmc_s2idle_check() again,
->>> which delays again. If the EC raises SCIs more often than every 2.5s
->>> while the system is awake, this repeats until the next real wakeup, and
->>> the system never gets back into HW sleep.
->>>
->>> This happens on an Acer Aspire A14-61M (Krackan), whose EC keeps sending
->>> UCSI notifications about every 0.6s. Since the above commit, suspend
->>> there no longer reaches HW sleep after the first intermediate wakeup,
->>> the fans keep spinning, and amd_pmc reports "Last suspend didn't reach
->>> deepest state" on resume.
->>>
->>> No HW sleep cycle happens between a check that returns with a wakeup
->>> already pending and the next check, so the time since the last HW sleep
->>> cycle has already been covered by the previous check. Record whether a
->>> wakeup is pending at the end of amd_pmc_s2idle_check() and skip the
->>> delay in the next check in that case. Every intermediate wakeup that can
->>> follow a HW sleep cycle is still delayed.
->>>
->>> Fixes: 0c2c928ea7d3 ("platform/x86/amd: Stop counting intermediate cycles with metrics table")
->>
->> Wondering if this fix for a 7.4-rc1 regression feel through the cracks.
->> Merging it now might be too dangerous for the problem it solves, but I
->> guess it would likely be good to ensure it gets in for 7.5-rc1.
->>
->> Or were there reasons why nobody looked into this? Is this maybe fixed
->> already in mainline and/or next?
-> 
-> Not fixed.
-> 
-> I've waited for some comment on this (mainly from Mario who did take part 
-> in the earlier change discussions) because this area has been tweaked 
-> again and again so I don't want to act hastily to add to that pile with 
-> something we have to change in the next turn again.
+>> [...] it's best (or kinda required) to focus on mainline and next [...]
 
-Understood, that' how it is sometimes. Thx for replying! And with a bit
-of luck this will get things rolling now, too. :-D
+Thanks, Thorsten, noted. I should have said so in the notes: the patch
+is against mainline, and before sending it I checked that the issue
+wasn't fixed in v7.4-rc5, linux-next or the pdx86 for-next branch. I
+tested on 7.3.7 only because that's where I hit it, after 0c2c928ea7d3
+was backported to 7.3.4. I can also test on current mainline if that
+helps.
 
-Ciao, THorsten
+Ilpo, understood. If Mario prefers a different approach, I'm happy to
+rework the patch or to test an alternative fix. The EC on this laptop
+sends an SCI about every 0.6s while awake, so it reproduces the problem
+reliably.
 
+Thanks,
+Tomasz
