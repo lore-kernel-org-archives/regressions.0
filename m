@@ -1,62 +1,55 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=57.103.88.231
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797438776;
-	b=G6QJod7J0lT5C/OpgW9dS3UQa3eIuWi6+k0QS52ozEHHJhcax9lAtgL7ANYlGyTRFjjE
-	 X+1fRJodSBxK23P39WwzElnJJV2v+hPT2PTZRtjuDs4p6w1sgwNl4UTFdAH0PjZkK1fDh
-	 4BWRTh/VBu1CnFjRPWceB7L5uSvhmSuLZFV4mzO5E7sak+EjI1qEgZqFQXxzdklvhrtD3
-	 HwiRG1eS+pXUXJ5v99m3+kYYJ1YahW/1UDzCpkSwoUEitHd03B7CjpIRC2NuXkJUaDTHa
-	 YeIQffvZ/FtkR7jqzUCPoo/T48+XjbE5TAPBlzMRf+WylFHcWJ2hSqiUNNmMN09/xtQ==
+	t=1797439748;
+	b=h7Lp5UltUPXMwYptT+5BNsFyEDpE/q7bX4F3nUJS2sPxrNJ7VoXnbKSO5oGD7T+ez2hv
+	 UT4igPpVc8ZELsQNCjIfsi7+1O1/S8n+erM2T3ZZvgIhP+YG0bBRIk40vcg7yUENsXzG4
+	 r8tTk43dhrhA7DbfRTHvxf0OZ3N1SzdltPkguJHtyPuFz8CHLuL2jptd7yjUjOAsXajCP
+	 4DCMkhE/r4gWrdxeyJXEV/TJklzuH8N/mWf5lvf8QQ814eF04QNCjlS/B2/6FIpnHKZsM
+	 iCDauDJ559SB/BmCakj7nMhsGkKwXoTO3CjVdpr7JV5i8XUxKrwgzzwnhZVSDs0F7fQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797438776;
-	h=DMARC-Filter:Received:X-ICL-RepId:Dkim-Signature:Received:From:To:Cc:
-	 Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
-	 Content-Transfer-Encoding:X-Proofpoint-Spam-Details-Enc:
-	 X-Authority-Info-Out:X-Proofpoint-Spam-Info:X-Proofpoint-GUID:
-	 X-Proofpoint-ORIG-GUID:X-JNJ;
-	bh=YF8G19JZhQNjde+Zevzk6uRkyI0OFCTbSJtE5SSt3f4=;
-	b=Tc4qzYpd/v1RA76alCzT77Dwb/k0SfgCfLQKTjkrP6W8SNnWaerjUDwISApKjt6pO4GL
-	 OIJRdE5+ss3uDECRnXcV8voH6hB0bMAiidHGGxE7TdWxh2ki2ff+Sig3/2ocBSpPa7sxq
-	 +b56I9dC6fbzWQC/Zc7LECGCEGK7bZ7m12k5b4ZxV4M8b1Vju/x1zfhL16IzDHjY4JZDi
-	 jrZmZQMdlXWk3/WHB73FmPO2IMkF3RNACjboa7bkZJV7PT6FKVLCOEF+lTXO5dl8RaBGA
-	 E1gTw2WLenRPmaRCTjMSSwRsZd/9kkHWXDdEdCkMO0GXSdL0X+fXUvGvuJzMjM8aq+Q==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797439748;
+	h=Received:DKIM-Signature:Received:X-Forwarded-Encrypted:
+	 X-Gm-Message-State:X-Received:MIME-Version:References:In-Reply-To:
+	 From:Date:X-Gmail-Original-Message-ID:X-Gm-Features:Message-ID:
+	 Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
+	bh=a/PWw4RBa6DDY8gWb63ryS3YJ6EdnWZT7fZ9lYO0JI0=;
+	b=0PI7Zd4ZwM0xmOjkykoi8Q+XIQcxlLJxCRAM5zjoS+1OKfKNIBb/W6cG+qzUsP7O9T8z
+	 rnCu3N/aD2KO1f0LC4IGnSW4Zkpogg6FCshxNHBXZqDPtGH/UjFuzwjS+nQGzUNZ5BQlW
+	 pUG1XfF7vKNY7JR0HDy4SaGGvh3JEzsStWFJGyKzV+ceIfahjQ1ajNdIANyQn+G17ETwA
+	 jaLQKoTOtjusEovN7ltTiuZBxkDPM/C7oH3CNMs3tcgZv9dKqF23UTK6eFR/lOdulWq2P
+	 oEattCgcfXYjVHOdPYESPM7ObKSYWVO0P4mzjGmqycZSb6rG7x2SjKK676Dq912iO4w==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=icloud.com;
-	spf=pass smtp.mailfrom=icloud.com;
-	dkim=pass header.d=icloud.com header.i=@icloud.com header.a=rsa-sha256 header.s=1a1hai header.b=fKZNRFFX;
-	arc=none smtp.remote-ip=57.103.88.231
-Received: from outbound.ci.icloud.com (ci-2002j-snip4-11.eps.apple.com [57.103.88.231])
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=URiH28MH;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E43E1606A322
-	for <regressions@lists.linux.dev>; Wed, 16 Dec 2026 16:32:55 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E43E1606A322
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=icloud.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=icloud.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 77174606A327
+	for <regressions@lists.linux.dev>; Wed, 16 Dec 2026 16:49:08 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=icloud.com header.i=@icloud.com header.a=rsa-sha256 header.s=1a1hai header.b=fKZNRFFX
-Received: from outbound.ci.icloud.com (unknown [127.0.0.2])
-	by p00-icloudmta-asmtp-us-central-1k-100-percent-10 (Postfix) with ESMTPS id 6203D18001AC;
-	Wed, 16 Dec 2026 16:32:52 +0000 (UTC)
-X-ICL-RepId: 01a27fb3-1450-7d62-b9d7-fc6198cd5adf
-Dkim-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=icloud.com; s=1a1hai; t=1797438774; x=1828974774; bh=YF8G19JZhQNjde+Zevzk6uRkyI0OFCTbSJtE5SSt3f4=; h=From:To:Subject:Date:Message-ID:MIME-Version:x-icloud-hme; b=fKZNRFFXQ8vRdwiao/o0O5NbdZ3QevoKtRBPkBmxvbq6gHt0cNjcO1xpX2VtA5XQdT/FQpuC0brLeUW5LPRXs1qTb/PbwayZw0cstiwbHl2Z3kzVLYi1PJSGP+SJZUwzKvKfB2yaMGgnJDc0WRmp98rR4L3AUSUoEeiYtHqNFawRz3yblyi03PDWsnNvKj3X/EuNxnfmVa798Yn5wAgpMXT5YpxZJQBckknTmIoImZL1YwQrcTc3Zcm0I46JKWn7Ioqq2NTdbQv4OYmNJr5nI7yciklTM0dwver3dQMOIyGgS3ZYdM6eu1P26qeHGj10xHkp2H2LttF1WHbTiumGgQ==
-Received: from fedora (unknown [17.57.156.36])
-	by p00-icloudmta-asmtp-us-central-1k-100-percent-10 (Postfix) with ESMTPSA id BEF77180011F;
-	Wed, 16 Dec 2026 16:32:48 +0000 (UTC)
-From: "Yuxiang (Kurath) Ji" <kurath0307@icloud.com>
-To: Jeff Layton <jlayton@kernel.org>
-Cc: Joanne Koong <joannelkoong@gmail.com>,
-	miklos@szeredi.hu,
-	fuse-devel@lists.linux.dev,
-	regressions@lists.linux.dev,
-	linux-kernel@vger.kernel.org,
-	Eric Yun Lin Chiang <ericyunlinchiang@gmail.com>
-Subject: Re: [PATCH] fuse: keep a write-back error of the data for fsync and close in setattr
-Date: Thu, 17 Dec 2026 00:32:36 +0800
-Message-ID: <20261216163236.1102750-1-kurath0307@icloud.com>
-X-Mailer: git-send-email 2.56.1
-In-Reply-To: <1a792b5bea799a1cc5a1fbe6678ae3592d6213ed.camel@kernel.org>
-References: <20261201100323.2958149-1-kurath0307@icloud.com> <20261201101031.2981145-1-kurath0307@icloud.com> <CAJnrk1YRibb0Rkyej=-2v4Cop+pp+C+mrKJZd+WTvUdzztKEAQ@mail.gmail.com> <8329522c899cb668d073be38e43b6af6bcff26b4.camel@kernel.org> <20261216124051.507342-1-kurath0307@icloud.com> <1a792b5bea799a1cc5a1fbe6678ae3592d6213ed.camel@kernel.org>
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=URiH28MH
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 53DCC1F01562
+	for <regressions@lists.linux.dev>; Wed, 16 Dec 2026 16:49:08 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797439748;
+	bh=a/PWw4RBa6DDY8gWb63ryS3YJ6EdnWZT7fZ9lYO0JI0=;
+	h=References:In-Reply-To:From:Date:Subject:To:Cc;
+	b=URiH28MHPNVsOmlpXeeuGnCaC+/qSPy+RJFvu3ajAPgNNu57ltgiEc4UzhXaTCd6W
+	 v/xPx2dH7oXlaFW7/DXYtMeNbpW8y7ZGjXv6NN8unwTCDqFsKOHy42qYhc1DQIzMuc
+	 MzB0T7w6XyrdI+PoQUEmkHD3Ib8/RpJMawObrfdePvO0iLmx4RHQHCC3oGxDSqpnun
+	 rYP6GIDcIuJqWmue5WAL9PzNHNUhJyeAXcPDOvMmb2u0vhOK10F8qIT92AQtcIJf3F
+	 LwkDIHs2UW4r8okdDIUvHbZ8eGtrifKJFC/fFNt22Y7628gWA5x9w7yHUJ29cNVAW3
+	 rNAtw1m/Bkeew==
+Received: by mail-lf1-f43.google.com with SMTP id 2adb3069b0e04-5c3a2d841cdso2107632e87.2
+        for <regressions@lists.linux.dev>; Wed, 16 Dec 2026 08:49:08 -0800 (PST)
+X-Forwarded-Encrypted: i=1; AL+hErEdYOCDxnJRL5ocQC2LBeel4mfuXrtknS6l/1XCL120426sbiHT7ArKyShG229tnvLzUHy4ciq5VL9XBA==@lists.linux.dev
+X-Gm-Message-State: AB4q+uER3k6Ag0QSBJfloKPu1ILJtTcH1bE+Ufr1ElFU5vSYVLhK/vjp
+	kgYHDpPkSpwaJLgzUXSUsV8fkgix6uVlt+TqBwbEmltJ56Vsd/UHgyVbXyJfqk6r4E51CKAjXcT
+	uKqeO6LbXxNeh1qybIIl7cYdeURvcrOY=
+X-Received: by 2002:a05:6512:31d5:b0:5bf:fd1e:1677 with SMTP id
+ 2adb3069b0e04-5c54bff6ed4mr947851e87.63.1797439746806; Wed, 16 Dec 2026
+ 08:49:06 -0800 (PST)
 X-Mailing-List: regressions@lists.linux.dev
 List-Id: <regressions.lists.linux.dev>
 List-Post: <mailto:regressions@lists.linux.dev>
@@ -66,48 +59,66 @@ List-Unsubscribe: <mailto:regressions+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:regressions+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
-X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjE2MDA2NSBTYWx0ZWRfX2DVuPhYt1BHS
- o6shQHi2tO40ct3/sMmHyt7QDbi8XrIs+0ULCkwCrIU+ufULiBT2Yz6/W2j6CI0j0aggGAfe1Nb
- pLHyuoxwrGPiq6qUmDzkfb3YDSSfB/Y03R4oLDoi38wsFDUgPhUtmS7HddKQcxxL83cGc5gEeRs
- TaljSp1zClEyNNMuiAh4Gk38vzI6z1FtxgdcABJS14ebrGHGvMjK2sBMyFZ5rmE4yO13GTJCFMk
- U+i/B6zGfbGEsLvt3TAXyCAKx+sZPywsJP8I3Ym+deiY2bnJNc/0SzGKZYw/euk6fopRttsQlBu
- QIdFPa+TW2v3WkT72q+ArEIVnkKcnYuXd+rdooId21xBaHfRtNdkYKXsCSsFPA=
-X-Authority-Info-Out: v=2.4 cv=cNt1IVeN c=1 sm=1 tr=0 ts=6b22bd35
- cx=c_apl:c_pps:t_out a=2G65uMN5HjSv0sBfM2Yj2w==:117
- a=2G65uMN5HjSv0sBfM2Yj2w==:17 a=KCK4-79IMmdzQhB2:21 a=pUM-KoujPXoA:10
- a=x7bEGLp0ZPQA:10 a=O1aR1u3RWL4A:10 a=VkNPw1HP01LnGYTKEx00:22
- a=EYaFdmsEC1CjpenOt5ir:22 a=0doQT5ECK9Mog167zfvZ:22 a=XoG4Upmuxn2EuZwh5hoA:9
-X-Proofpoint-Spam-Info: AW1haW4tMjYxMjE2MDA2NSBTYWx0ZWRfX+YbzHMpQGLGt
- 9/e5dPxQMH+2puppVR9p7w982ha0ja0pwRsJykuA838GTohApPTgl/A2sgY8Wylmc0DdrqLnSyq
- 7LPTpDIGuI/gjQAxwDDGn0+Qkq9HWAQ=
-X-Proofpoint-GUID: rfRuqe2u0r4KRwwiukw_Et1_jMbPOu45
-X-Proofpoint-ORIG-GUID: rfRuqe2u0r4KRwwiukw_Et1_jMbPOu45
-X-JNJ: AAAAAAABl9eSeq4oZ1zrEKLb+eeb3t8tz7QuhNnLugzTWZmKG778vMCyY3ELjEp1LVPgZz
- jrzNZSG+6GfnHskdN7HepDvLuRlD5Pq5SsYXcGrOwucYUzyt1OE1m4yMvm/IbgYSKzNPKp
- Pk+ZN89FPc3cIUq4SpqzLsy6CoGcgQIUU1h6Hh9K7K3T+oziHqKIx17deHmPWIFFV3Adng
- eux/gjIqxHGWprqhu3eAraHpBcWsGwaxDt/XLhcqASmbH9dbCjVljZ0sVX0GkT8cEnoILQ
- IIUcG7Z7WUJTqTrAx93eK/0/7BS1kE4scuizmvPG73FsInSizcvNPEw6kepLoeQ2fDgE2E
- nOtItCZIsXpxqTaSBmkTLqvWM9DRfeP7eZxWyUFuDVXQrNISuC/AwI00Vb9sbRdVjjRBbK
- ntIDtsFdATGjlz7cktAsnZNnI8P5HdeVzwOXSL01QF1v2pPsq7artY5/nrOWgVoXssNIB+
- 2h4y0/15NL9zpp6bV2bRFF7LxsxB4Rd3lgNDK73YwVUHcGw10P/vFRqj/QTgaEH9Xi/jf/
- bCZqTNwHhmGHyBbFXl60vaPYZst/XvsIPanhVQbstPuUgq17jhcn34t83V9Uk3vNWwsHAU
- KQyRTwTKQwZN6HqbGO1bxAlOB49w6Rm0fEi9oaZmqP7Jf3wlTKxJTMCejjqDAFqqRHOzkS
- Vm8QDEKQ2qdzPwTxQoDt5lT1++SfjFHX0CVEcVEAzVnQlLMg7AiWyPpiFFBNc2lmzMdiVQ
- KMjNgUAH5sWOMEqa2NQcwFjVrWfZ1C8M5haE93uinnkQm8Hr1lsEKYTShM4qKSl5PGw/eF
- B392E9Xbp03/t71PjO6e+yJX+CgMthfFcbyXtvmKel+emKFJBJuAwIAYGRrF6mZLVLQo41
- KigTYYxB4sZM8emVW3Q09NtRtuGTGmMEAUIH6qbvpfxAwFKeonKHgxRPsIbT7H89MzCAMi
- r4Q9lAKFyYFC1+wcGUp1p9hUH39wNpUdAkQumtFVXjLXFFNKDr210h/oSa18K6mI9pXno1
- /ZJbiXFrd5CT2Kp5l1YnbxjYGyNfXnSRXEnZUqlLnBM/ZHQIdXfqdWUhqoDgbvT1udZrMy
- 1IzeD4Iruck7cIAtyqHnMfHkJrbEtbHFM7aHNrG8Qb3kYbB7XxUHoyiYJIHPzRfbuXEExr
- QaxqQXxhdrw+bdXksxkaICR5dh60/zXG1XE4I8LV5ygEs4/ynmSybtls7ao2qpqI4ucnqq
- HkTtesdRQ/aZBBPAOE8qeTjaORKixDElXggwwqxfI3R3snKDEHsJewylxxByBh53BUC7ZE
- i00rUpw6IdhKNXjB/q
+References: <CAJZ5v0htQdbmWBXgVsNeH3urtDsirtYVXxcn8CWxysz_0B+96Q@mail.gmail.com>
+ <20261214035628.2306816-1-acaringi@redhat.com> <CAJZ5v0g5sZ9kL=k-QU2rJw6o=QM_WXE82mkopN=A0dYmOc88Gg@mail.gmail.com>
+In-Reply-To: <CAJZ5v0g5sZ9kL=k-QU2rJw6o=QM_WXE82mkopN=A0dYmOc88Gg@mail.gmail.com>
+From: "Rafael J. Wysocki (Intel)" <rafael@kernel.org>
+Date: Wed, 16 Dec 2026 17:48:54 +0100
+X-Gmail-Original-Message-ID: <CAJZ5v0iTve0_1H4geQ=OkYdqKrAHX2Z1pDmYq-Rk0e79B9mf7Q@mail.gmail.com>
+X-Gm-Features: Aa3M54oBpclhVGRjF9OhVUpm-kTqj6AfhbMiV6lH5FxRV3iCA8_9742XyHRQJv8
+Message-ID: <CAJZ5v0iTve0_1H4geQ=OkYdqKrAHX2Z1pDmYq-Rk0e79B9mf7Q@mail.gmail.com>
+Subject: Re: [REGRESSION] 6.12.119+: USB-A ports on ThinkPad T480 lose power,
+ EC.PUBS power resource left off
+To: Augusto Caringi <acaringi@redhat.com>
+Cc: linux-acpi@vger.kernel.org, christian.poetzsch@kernkonzept.com, 
+	mika.westerberg@linux.intel.com, sashal@kernel.org, linux-pm@vger.kernel.org, 
+	linux-i2c@vger.kernel.org, stable@vger.kernel.org, 
+	regressions@lists.linux.dev
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
 
-On Wed, 2026-12-16 at 09:13 -0500, Jeff Layton wrote:
-> I'd probably consider this a bug in mv. It should do an fsync() and
-> stop the silly practice of trying to catch errors at close().
+On Mon, Dec 14, 2026 at 1:56=E2=80=AFPM Rafael J. Wysocki (Intel)
+<rafael@kernel.org> wrote:
+>
+> On Mon, Dec 14, 2026 at 4:56=E2=80=AFAM Augusto Caringi <acaringi@redhat.=
+com> wrote:
+> >
+> > On Mon, Dec 08, 2026, Rafael J. Wysocki wrote:
+> > > Can you please ask the reporter to simply revert 29f3bb41bb31 and ret=
+est?
+> >
+> > Following up on the SYNA3602 touchpad regression (BZ#2592640):
+> >
+> > The revert of 29f3bb41bb31 did not fix the issue as you expected.
+> > Further testing identified the actual culprit:
+> >
+> >   bb77d679bdf6 PM: runtime: Update last_busy in rpm_resume() for active=
+ devices
+> >                [ Upstream commit 55b2b8af704f ]
+> >
+> > A revert of this commit on 7.3.8 was tested by the reporter across
+> > 4 consecutive boots, with the touchpad working correctly every time and
+> > no "irq 27: nobody cared" events in any of the logs.
+> >
+> > Our analysis suggests the i2c_designware controller (LPSS I2C0) goes
+> > through a D3cold transition during initialization after this commit,
+> > at a point where i2c_dw_isr is already registered.
+>
+> So have you figured out why it did not happen before commit 55b2b8af704f?
+>
+> It is unclear to me why updating last_busy would cause an unwanted
+> suspend to occur.
+>
+> > The D3cold=E2=86=92D0 resume appears to generate a spurious interrupt t=
+hat the driver cannot
+> > handle,
+>
+> Which indicates a driver problem.
+>
+> > resulting in IRQ 27 being permanently disabled and the
+> > subsequent touchpad probe failing with -ETIMEDOUT. The 1000ms
+> > autosuspend delay set by the driver and the ~1 second gap observed
+> > between LPSS initialization and the "nobody cared" event in the boot
+> > logs are consistent with this theory.
 
-That makes sense, I'll bring the fsync() point to coreutils.
-
-Yuxiang
+Is the i2c_designware controller a platform device or a PCI device?
