@@ -1,84 +1,94 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.45
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=170.10.129.124
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797533946;
-	b=lW7zRnqhkg0iqveIIBvPHx1KYhAvHoARiBIeLfKpTYRCx3RZpKw7tAaOHivMZp1c14+L
-	 7aMwjh4hatHCSUpbUkp6/qOH8zH6S/rSgfcC8qrwyo1ylKuVWqxTAbcOLnWFklRsnj1Sl
-	 4k3DmsfmaUSNhspbo+q0DygiY/rZlzpeTBeIrd7KjA4Q2UK/NxDJkWK1FAUO5IuZ6bBHc
-	 6X9LHe0yN/4WAgC90FE7yhpvf5V+2Gbh85Lp/yCtkZid5fQhOvXILPssRz1Y472lq5Rai
-	 3LXh8z57EpekjszBKS8v8Q9DN1srPKHvX6YpncMSyAYOFKPzRKFYUCTLzz+LEurrwCA==
+	t=1797534121;
+	b=KudaD8Ye9yCJqvJkoe6eGmI5BVIdf8EQnDZcxDoqVBUBVArpVPIw/pk+ghnunQkMN/ml
+	 uDvZD8a7JiWthjtT+eBaVXsEy9Y0BvntAxT7YH2SxqP3Q636J7RyaphM23iFxbg7de7b9
+	 NafOl95d1iuj6ZRu7jzdQ6jn8BtiE5Hw4zY1nn0kLNYsc28KHGR7jQGyEvp7dokd9S+rL
+	 OBMxqe+3N+HdEQLjzTc195pUPi4BPcT1cnHxOF0SYSyTwa91wS7vRrKKM1iCkdVT1gawd
+	 uz9klvoPjbxoiQGBImhCu1dnOfPjAosxZtU9T1V0xVrYmZuYaF1jE2fucoEqyiYmuIw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797533946;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:Content-Type:
-	 MIME-Version:Content-Transfer-Encoding:Subject:From:To:Cc:Reply-To:
-	 Date:Message-ID;
-	bh=1PccgOp2zLuIqqD+NWxwzmMlv7fqn8X7Xc2F8JAfxUM=;
-	b=C9qDf+v7p8Hg36gPNmrQGUddaSckPPa16hLmE3ov0JfKxAWc2mDdIw4rzWjHgVHDmQC+
-	 Z1f5+x4e9qBjPA6b6r48+6i7BZJ8P5eJOjt1LEBPyXj8AI2BenuQ2Wa5eUWi+hnTwYdKo
-	 z3W2ZN/Ext8YvQxbp3cBw0mQrxjVaKXyza2Hg62lfpOPWEBkbHyuVOR1Wtmo4cwnA97Nn
-	 yPy2dG2mFObjd0mhK+bEwpBXLBiOWB1p0928zHN8ibOjxiZdvY5ATsprS1SBtBsNr2e5V
-	 UloKmpPl2Wq/+EfG/WXTlhxILxiUZL10rNXB6ebmetkMcTA6IzOVy/8PaIBVxEHFQ3A==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797534121;
+	h=DMARC-Filter:DKIM-Signature:Received:X-MC-Unique:
+	 X-Mimecast-MFC-AGG-ID:Received:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
+	 X-Received:Received:Message-ID:Date:MIME-Version:User-Agent:Subject:
+	 To:Cc:References:From:In-Reply-To:X-Mimecast-Spam-Score:
+	 X-Mimecast-MFC-PROC-ID:X-Mimecast-Originator:Content-Language:
+	 Content-Type:Content-Transfer-Encoding;
+	bh=Kx7/LzlL5BXJuBo/8k/8ZkWT+yb9JAh9QHjx1JLOT2Y=;
+	b=h+9VY6erCXVmH3SMUELmUkUd/Dyg0FbgR/vqpAMFjbEvyeGQUQnuPWo029WwXpPY5vyn
+	 O4mZ/u3ENP0/wE5UAdc+dyPo+WBTNfGA7KojEQeFBDyYpl+ncBTdpYB7Z4jZDTznWZ7PI
+	 cBpKQQNTou88BhDXpbxdT4/3Os2XGF9E6AiwxrDEOi1V+ZIbxQ4Le+hz9yzi75rUWrc3t
+	 WWic1pZ214L8oZs68EmGIp+bNzsXbg3IfqC/aV5qiffQKXLpDwzWKAtEQPOxsNF9rdwKG
+	 hlAv4DQh2L2RhbswQDdEVCET9CXnresfpNHt2EnV3NW0JGCISFg4NbliXaoXUAyM+wQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=kernelci.org;
-	spf=pass smtp.mailfrom=kernelci.org;
-	dkim=pass header.d=kernelci.org header.i=@kernelci.org header.a=rsa-sha256 header.s=google header.b=AdKiVw4E;
-	arc=none smtp.remote-ip=74.125.82.45
-Received: from mail-dl1-f45.google.com (mail-dl1-f45.google.com [74.125.82.45])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	dmarc=pass header.from=redhat.com;
+	spf=pass smtp.mailfrom=redhat.com;
+	dkim=pass header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=SECEZ0pT;
+	arc=none smtp.remote-ip=170.10.129.124
+Received: from us-smtp-delivery-124.mimecast.com (us-smtp-delivery-124.mimecast.com [170.10.129.124])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BE6A3606A323
-	for <regressions@lists.linux.dev>; Thu, 17 Dec 2026 18:59:05 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org BE6A3606A323
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=kernelci.org
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=kernelci.org
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 45859606A339
+	for <regressions@lists.linux.dev>; Thu, 17 Dec 2026 19:02:01 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 45859606A339
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=redhat.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=redhat.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=kernelci.org header.i=@kernelci.org header.a=rsa-sha256 header.s=google header.b=AdKiVw4E
-Received: by mail-dl1-f45.google.com with SMTP id a92af1059eb24-1b5d5f5a5adso1459394c88.1
-        for <regressions@lists.linux.dev>; Thu, 17 Dec 2026 10:59:05 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=kernelci.org; s=google; t=1797533945; x=1798138745; darn=lists.linux.dev;
-        h=message-id:date:reply-to:cc:to:from:subject
-         :content-transfer-encoding:mime-version:content-type:from:to:cc
-         :subject:date:message-id:reply-to:content-type;
-        bh=1PccgOp2zLuIqqD+NWxwzmMlv7fqn8X7Xc2F8JAfxUM=;
-        b=AdKiVw4EIj8mObM+vdpBYUSouemSa9E0olJ+2apyFuNsvT2E7WwHmZS3gEgOjQ+rUI
-         neZXewogDb8yKvLb1EcvBXACSksL41Qre6I8s1kYGIhpMTW46eopFTEZb5SMdxENxqYj
-         K7Jpmv7M08UxW/8xIJDxlWolLK1lBE79bt6zXeoUDwiEy7PDpV/WN+vviboSFkYjtUPj
-         dYKIpZpx6ptAXVIJ80kaM+OOMN8nyvR1BbKwVNtmyWd9zY7EO8pymWo14oinD5gThKBt
-         E8VUQFNuLgGfTtz3B+QSMLSMieCu0udBYQsec3cQoK0xn10Fe97UU9d5m9fb9lHqRJAU
-         9SZA==
+	dkim=pass (1024-bit key) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=SECEZ0pT
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=redhat.com;
+	s=mimecast20190719; t=1797534120;
+	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
+	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
+	 content-transfer-encoding:content-transfer-encoding:
+	 in-reply-to:in-reply-to:references:references;
+	bh=Kx7/LzlL5BXJuBo/8k/8ZkWT+yb9JAh9QHjx1JLOT2Y=;
+	b=SECEZ0pTw5KTX0v3ve29MJDQ5Y/RArbTywA2cd8YSQrd6ApC04KHuitQ8AAU6r2BjcVusd
+	TJuXgiYOhZ5DZNaz3af4+P8cLJZVA8C1XRP7L7jjW6srp0YruvWSi8u+RuaMJSmNt5rnSU
+	jcsO9W+FUruyh2rm/8ade9s075aBu24=
+Received: from mail-wr1-f71.google.com (mail-wr1-f71.google.com
+ [209.85.221.71]) by relay.mimecast.com with ESMTP with STARTTLS
+ (version=TLSv1.3, cipher=TLS_AES_256_GCM_SHA384) id
+ us-mta-365-y7GacmG0PYOd7wsBKVIHsw-1; Thu, 17 Dec 2026 19:01:56 +0000
+X-MC-Unique: y7GacmG0PYOd7wsBKVIHsw-1
+X-Mimecast-MFC-AGG-ID: y7GacmG0PYOd7wsBKVIHsw_1797534115
+Received: by mail-wr1-f71.google.com with SMTP id ffacd0b85a97d-4ecee62ec4eso213167f8f.3
+        for <regressions@lists.linux.dev>; Thu, 17 Dec 2026 11:01:55 -0800 (PST)
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797533945; x=1798138745;
-        h=message-id:date:reply-to:cc:to:from:subject
-         :content-transfer-encoding:mime-version:content-type:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=1PccgOp2zLuIqqD+NWxwzmMlv7fqn8X7Xc2F8JAfxUM=;
-        b=oczmI6kHlPI+7rzzqnkQLhmhn7RPFExnO5XANVcBUztwS5yu8ISLC5j5p4oi65Tsvc
-         4Qw0LDsCDhmyfKTxOKwmYuWaC5FTWQCWMrOjdqFe3iAlKEMjnzcPweujKbBnKci0b49S
-         PLw0FpcdwZJxcahzUNyuaWZxTy3t2tJcOvaQxJBg8NeKiBknpGi/fiMO6pdx9Z7QPoNz
-         J4QLv7kMVpTEnU/7f1mniRnIfdahO9m8sHKwqQzedRD+tCJo+AsdRIJbOA9ebs3e/v3G
-         5b8XEhN2+IR627IHyX1nNhQla6MGtrCpOY+sUZV+ErWV5fFKp+n1QYTO3rnmDP4jXuYI
-         Bi/A==
-X-Gm-Message-State: AB4q+uE6YX99O3Vkg8VKgkD3DiLjZaDivEHTrRsCyVCEm3Yl6mfDdFpJ
-	QXLssbKRkGpl9NGbGU1rhnOF/+fN/E+inoxlbXESE5PXThBUSxVM4FOY56eUFsUVBt8=
-X-Gm-Gg: AZFdTZeWedOoY1ALff3hGp8CllfVH4JcHVZbY+8IL7P/tp3CU3zqnpOVP6fIEu573CP
-	AZGdAb8h+3X3PE7b9/8NWzrlF4gH7mXLIvM3WryhrZ5et6kfqqxrnZyYNmojOS51Y8hXjtNnMVE
-	INqCxVOugf9qp+1LVb3QGYTPy3nxPXc9nvzLjXKrHAk7KZbbsz3TutclAyoytyEA8zNvOM+FIYc
-	t4cWd5X6M9UG1fWQS/oIwTTYUYbjkuGwOiBQwQVpv4i5gGYuxB1NxOzEUZj+3hRJpiu0W0cSyO3
-	wp7n1cZAYOMb3QLtoIK3DiNmmH5++NJe6exPIGqj/grfrwoAPrwGoXmIFBcGwmOpvwyHuJgdyL8
-	krf7SSAwxX6geu0QnREw1SDyyQVHtVU5Tj5uLJxNNuj9zsN1r3cILK0td1/l4tVMqp+VzYSVIDk
-	RAgKlaim7H/urduLFvlCPJlt7r2+uBQsan4VlhoQU+0Iv72JxT/kyWdaIYewfm9VWyZpH0Skw3A
-	DFUSjAcM7dx+Kb8RBUNaQBlTvicqPIJZodwXCnWWaGC9B3upeXM4KRF9S1Uy4PeZ4oBer7SRB3L
-	hd/uMDLRBNDtOnBNE7zaZ6XOP2/MVrn3zvL61FecIk4=
-X-Received: by 2002:a05:7022:b153:20b0:1bb:388e:31be with SMTP id a92af1059eb24-1bc0a2241cdmr2595593c88.7.1797533944676;
-        Thu, 17 Dec 2026 10:59:04 -0800 (PST)
-Received: from 9d4d863af3b0 ([20.38.40.137])
-        by smtp.gmail.com with ESMTPSA id a92af1059eb24-1b784187b93sm19353789c88.5.2026.12.17.10.59.04
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Thu, 17 Dec 2026 10:59:04 -0800 (PST)
-Content-Type: text/plain; charset="utf-8"
+        d=1e100.net; s=20260707; t=1797534115; x=1798138915;
+        h=content-transfer-encoding:content-type:in-reply-to:from
+         :content-language:references:cc:to:subject:user-agent:mime-version
+         :date:message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=Kx7/LzlL5BXJuBo/8k/8ZkWT+yb9JAh9QHjx1JLOT2Y=;
+        b=v7A7RF7xxBm9sfoZ9dVm5IZJEZfdHzJo5Umu/aYAeEd94Kbq/vKl96yHNks0p03/yd
+         tBG13j1KoSlygR7APYMM4vpeDoxzwbZHc6KPLOdLfChyPSHKV9FYTcFMXqEv1DVp3U71
+         22JFFBHfg1eb6KX5FehrPAI+NxTvf0S92C6OovgU/dONsEj4wDBj4Cm6239j+/CNA3Y+
+         PbFRqU5SCSRkoSAvdaJh5lw4UL/Qtcfz5KACysVjYprx19FyElee4K2C1IiR72k/Gjs6
+         DJDe8EtVfjprsdBNYFyanOnZ0l1bS3yDPfIVq5C64K9LkVl3S4CbYiRBy/NHiWz2u3kH
+         MPzQ==
+X-Forwarded-Encrypted: i=1; AL+hErHJ9npqnMcpQ99O17xSqG8tkwwf05c7gxPTZ01FD+eFbp86n5DHdMmGVZR6NTEApSM8b94OhIFMTKBU+A==@lists.linux.dev
+X-Gm-Message-State: AB4q+uGuumTRtRQRIKzOWjMQFYvNb0jADgadi02wb3kbwe5R2c/fg/8B
+	cOgqp96G9ETV9e8KnjltS9xf7h3zYg9n/PTK7XPrrYU2zZmC3lr9lFFIi0i1qTmGSMN0wNDRniY
+	zWVpBUQfl60i6cuVLtitJZPyIZmrnrBTwiR3kZORaADs1ChlBmD9UQAZM6Oam8ytd
+X-Gm-Gg: AZFdTZfD1vDBbwyHlEGgNu3cGdz6sa38ym6AXRufY5qBIe87SynlxJgq5xToOwLjbcD
+	S0fO4Ny29Vk0Qg9WKZzrhWkudPDeW5K9Ub9FRzkkJlMAF+6g3nyBuPVdJVFR1AIml5U5WuOrroP
+	srSuh5Uvr12kv/TTPY4sPhZhFFjH5j4TTQlCBK3iU8pm2qD8FzzOX9pGaXiBrM5nSIb/2E7zGon
+	XHUvSV8Rp/bOpf53Z+409WmL1+7Octe0ky5arzPPKaH6X693R47xEvzZlfRmhnc8m/HZeGcNI1b
+	FOuoam0UR9xiawSXAkJ0c1kdXNYylyJ9y4BqCKwz9VI0p5LfArxcNkdVltfbUzT56wVpzSCcczG
+	GS2yzzuVnM5A5JrlvvB+IP8TISjU1PT5jWtlwzj5ogXlAGo/kCsWdnMmEkWF9C1MGSjIDJSvYVj
+	qgVV2kFXcBJY+eQ3A3hzd4PsE2UgZPSeuJDcxqEBP77aiJuMH5ntqcuj4=
+X-Received: by 2002:a05:6000:40cc:b0:4e8:fa8c:7b77 with SMTP id ffacd0b85a97d-4ec1c92bb30mr5546840f8f.17.1797534114682;
+        Thu, 17 Dec 2026 11:01:54 -0800 (PST)
+X-Received: by 2002:a05:6000:40cc:b0:4e8:fa8c:7b77 with SMTP id ffacd0b85a97d-4ec1c92bb30mr5546778f8f.17.1797534114173;
+        Thu, 17 Dec 2026 11:01:54 -0800 (PST)
+Received: from [192.168.88.30] (ip231-128-192-82.pool-bba.aruba.it. [82.192.128.231])
+        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4eca70db00bsm3867245f8f.1.2026.12.17.11.01.53
+        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
+        Thu, 17 Dec 2026 11:01:53 -0800 (PST)
+Message-ID: <6b5ebc6a-9aec-4cb3-a797-d332bec6343d@redhat.com>
+Date: Thu, 17 Dec 2026 20:01:52 +0100
 X-Mailing-List: regressions@lists.linux.dev
 List-Id: <regressions.lists.linux.dev>
 List-Post: <mailto:regressions@lists.linux.dev>
@@ -88,57 +98,72 @@ List-Unsubscribe: <mailto:regressions+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:regressions+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 7bit
-Subject: [REGRESSION] mainline/master: (build)Error in
- /tmp/kci/kernel_build/python/failed-syscalls.py.mypy_log (...
-From: KernelCI bot <bot@kernelci.org>
-To: kernelci-results@groups.io
-Cc: regressions@lists.linux.dev, broonie@kernel.org
-Reply-To: kernelci@lists.linux.dev
-Date: Thu, 17 Dec 2026 18:59:04 -0000
-Message-ID: <179753394376.375020.10948290744845791217@kernelci.org>
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH] Bluetooth: btusb: Fix broken HFP over HCI data path for
+ Intel 8087:0a2a
+To: Luiz Augusto von Dentz <luiz.dentz@gmail.com>
+Cc: Zijun Hu <zijun_hu@icloud.com>, Zijun Hu <zijun.hu@oss.qualcomm.com>,
+ Luiz Augusto von Dentz <luiz.von.dentz@intel.com>,
+ linux-bluetooth@vger.kernel.org, linux-kernel@vger.kernel.org,
+ stable@vger.kernel.org, Marcel Holtmann <marcel@holtmann.org>,
+ regressions@lists.linux.dev, Kiran K <kiran.k@intel.com>,
+ Adam Reeve <adreeve@gmail.com>, Jakub Kicinski <kuba@kernel.org>,
+ Willem de Bruijn <willemb@google.com>
+References: <20261215-fix_hfp_0a2a-v1-1-c9462f4592d7@oss.qualcomm.com>
+ <24b3c354-8d55-4d8d-98e3-1ce91e572f55@redhat.com>
+ <CABBYNZKUhAXdLTjNWDGbdAo43nD5=c_s+8HQ56LjRxoE_L-nxw@mail.gmail.com>
+From: Paolo Abeni <pabeni@redhat.com>
+In-Reply-To: <CABBYNZKUhAXdLTjNWDGbdAo43nD5=c_s+8HQ56LjRxoE_L-nxw@mail.gmail.com>
+X-Mimecast-Spam-Score: 0
+X-Mimecast-MFC-PROC-ID: 4mEEqZUKuJjgRZKDhf8mDI2s35oJOQjErJI8PHVB84A_1797534115
+X-Mimecast-Originator: redhat.com
+Content-Language: en-US
+Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Transfer-Encoding: 8bit
 
-Cc from: regression/mainline.yaml
+On 12/17/26 19:43, Luiz Augusto von Dentz wrote:
+> Hi Paolo,
+> 
+> On Thu, Dec 17, 2026 at 1:37 PM Paolo Abeni <pabeni@redhat.com> wrote:
+>>
+>> Hi Luiz,
+>>
+>> On 12/16/26 03:31, Zijun Hu wrote:
+>>> Broken HFP over HCI data path is also reported for the Intel btusb
+>>> controller 8087:0a2a
+>>>
+>>> Core spec requires [Input|Output]_Transport_Unit_Size of
+>>> HCI_Enhanced_Setup_Synchronous_Connection to be 0 for HCI data path,
+>>> but this controller rejects 0 with "Invalid HCI Command Parameters".
+>>>
+>>> Fix by setting HCI_QUIRK_BROKEN_HCI_TRANSPORT_UNIT_SIZE for this
+>>> controller.
+>>>
+>>> Fixes: 3efdadae3a25 ("Bluetooth: hci_conn: Fix SCO/eSCO Transport_Unit_Size for HCI data path")
+>>> Cc: stable@vger.kernel.org
+>>> Cc: regressions@lists.linux.dev
+>>> Cc: Kiran K <kiran.k@intel.com>
+>>> Reported-by: Adam Reeve <adreeve@gmail.com>
+>>> Closes: https://lore.kernel.org/all/20261216005717.114512-1-adreeve@gmail.com/
+>>> Closes: https://bugzilla.redhat.com/show_bug.cgi?id=2596766
+>>> Signed-off-by: Zijun Hu <zijun.hu@oss.qualcomm.com>
+>> This fixes one of the few known 7.4 regressions. Since we are closing the net-rc8 PR
+>> right now, do you have any objections if we pick the fix directly in the net tree,
+>> with your ack?
+> 
+> Ack, please go ahead and pick this one. I assume the one from the
+> Fixes tag has also been merged for 7.4, right?
+BTW the fix does not apply cleanly to net, because we don't have:
 
-New build issue found on mainline/master:
+	{ USB_DEVICE(0x8087, 0x0a2b), .driver_info = BTUSB_INTEL_COMBINED |
+					     BTUSB_BROKEN_HCI_TU_SIZE },
+//                                          this ^^^^
+	{ USB_DEVICE(0x8087, 0x0aa7), .driver_info = BTUSB_INTEL_COMBINED |
+						     BTUSB_BROKEN_HCI_TU_SIZE |
+// 						and this ^^^
 
----
-Error in /tmp/kci/kernel_build/python/failed-syscalls.py.mypy_log (Build:92) [logspec:kbuild,kbuild.other]
----
+are that somewhat related fixes or we can ignore?
 
-Log excerpt:
-=====================================================
-make[3]: *** [Build:92: /tmp/kci/kernel_build/python/failed-syscalls.py.mypy_log] Error 1
+Thanks,
 
-=====================================================
-
-When fixing this issue, please attribute this report according to the
-patch submission rules:
-
-Reported-by: kernelci.org bot <bot@kernelci.org>
-Link: https://lore.kernel.org/all/179753394376.375020.10948290744845791217@kernelci.org/
-
-For complete logs and details about the environment used, see the issue
-on the KernelCI dashboard:
-
-- dashboard: https://d.kernelci.org/i/maestro:087c98e278171c6a1b1c38546210602be09632f3
-- giturl: https://git.kernel.org/pub/scm/linux/kernel/git/torvalds/linux.git
-- commit HEAD:  14f0bcf3021bd53d58a5a0edaa37c64521f9c6f0
-
-# Builds where the incident occurred:
-
-## defconfig+lab-setup+perf+perf-arm64 on (arm64):
-- compiler: gcc-14
-- config: None
-- dashboard: https://d.kernelci.org/build/maestro:6b24203a503285801335efed
-
-#regzbot introduced: 0c2bc7e77f8a46125d6da37a048612fe7dd4be24..14f0bcf3021bd53d58a5a0edaa37c64521f9c6f0
-#regzbot link: https://d.kernelci.org/i/maestro:087c98e278171c6a1b1c38546210602be09632f3
-
-#kernelci issue maestro:087c98e278171c6a1b1c38546210602be09632f3
-
---
-This is an experimental report format. Please send feedback in!
-Talk to us at kernelci@lists.linux.dev
-
-Made with love by the KernelCI team - https://kernelci.org
+Paolo
