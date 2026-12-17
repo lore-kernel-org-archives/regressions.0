@@ -1,55 +1,55 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797519777;
-	b=ZdCFGjbPDEnK3Muc081WAp6BcdnLp3Qg2uzvu48ZtZ5incIMlgSG2vOima0ZuF0MjHtJ
-	 wdzbOx4Z0d0WAn6dxG4ioG5eos3KmjNVGD9LDGyi9sf+yGuRU+09rG+1ZgUspCE1SE3aD
-	 /LdvgbaFeGIna5tIZf6iFNlnMrmWjMNqt4zcDqoawPHAE5HxWMuB6TmEANAAXmhlsdyJY
-	 uxy2l4rSE6WAY/CSeK5G1BrdONANam2ROXha3k9QOk0JIATwukoP3plZxtK8Hv/z9sagA
-	 /5vXzGn9Cvi0pX/1uk2TFmcP++aY8iqyNKT7DKeXKbpi0ocuyAp9wzq5ZKZl3iSpe4Q==
+	t=1797520930;
+	b=Gad2f4ajE0CbW5BUGsy0A531fPhAi6kDw+7+dC8LkabWUD3hWvOdOLCYGaXjiZ7IKSUk
+	 djHVlilSg4dCEkWYg97GYWP9usnqwlFGTIGnNos++2bqB4AZ2ajp+/IVi5VSVtcfObF3W
+	 rSZk04KRg6WodI40hvfNLTywqGzz1/AcAMUEDIHZMLa+AKNAHSlQTbjMtkjilLfDPJAN7
+	 w2eUxBBDbhAMAMOtSgWB5YHcMDZdydww7BhBba43/WAmt9XPM29Ub8is5bvxL7mYsU1sk
+	 0rAo9th+p0hGGaaWg87zjSy4B5mWdcwf01w9ay37EhJf3Dq+i08j8jr2tlRsquJTT7g==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797519777;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797520930;
 	h=Received:DKIM-Signature:Received:X-Forwarded-Encrypted:
 	 X-Gm-Message-State:X-Received:MIME-Version:References:In-Reply-To:
 	 From:Date:X-Gmail-Original-Message-ID:X-Gm-Features:Message-ID:
 	 Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
-	bh=RjukrjeN5h0NuPU8bzgoM4b8x1fm8P+mrKbtftgBmDE=;
-	b=VnhQH4q0Z9W/rIIFaUxkQNHQLIuhYv05ythrgPsjgewoQxfj/g+Ykzv1fEbQnHxn+qu8
-	 mrnCNCIkmYNqAi9nikJlTzsDmclf745o9jnRMYuqIp6c+WjkiYCZtHLW34J8IaWkAaxn+
-	 aWhDKLUoYu3cqUmxDKdODPbiV/oArFPuTk9QmpNQb7rT0Bbnjc5UEibuuMEEC/hpwfPPr
-	 FBbn1/iaPQtRCQtcFd5BnTtZ5PFqJUKznaSaGriGB+2N8o0McPpHztuuh/oOKo6Y3yFte
-	 ihLfVDdLIy9lnzMaSpaaufYG3tRVeg6KZMuiSptU/QvAxrMD3ntdf7LH55SOPmcnS0g==
+	bh=aCuVkBwUgPEfUc6RzrQAU19AA6NwYS1qLecQcABXHAQ=;
+	b=QCoaOSZzDweM6WYSDN8EPHwu7ouZ/kTQ2vHZNEZY7dkJTmvq7vpphr9TyZi8Lk5BmvsR
+	 N0tWDymKVu9OHquaj3vn8KKlxaMiEc6f4MmkG8M7S/nGQu7GshKKpBAE6q3zwqKkBjU7v
+	 VrqyvG6B60KGUX7g5htguFMb9ZFnn+5G70A9rndwaV5RGx4GCNzmsdOFwEZ7taXJ1nmvR
+	 XPddMVB70HgHV/8wwSswQ5ahrDaSrXdItasBzwYuvXzSCtnGSn6yIpXDudGogQab34WOk
+	 k27Lp4QWcIo1jH31Z+d8j5YJByCX4X3M89yX/XYnuiSG4FCMIRq9iqMTiymV+v3u0Jg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=OVywE5cc;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=mFn8SMK4;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5A03A606A32C
-	for <regressions@lists.linux.dev>; Thu, 17 Dec 2026 15:02:57 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 19D8B606A332
+	for <regressions@lists.linux.dev>; Thu, 17 Dec 2026 15:22:09 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=OVywE5cc
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 0F92C1F01564
-	for <regressions@lists.linux.dev>; Thu, 17 Dec 2026 15:02:57 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=mFn8SMK4
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 9FECC1F000DB
+	for <regressions@lists.linux.dev>; Thu, 17 Dec 2026 15:22:09 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797519777;
-	bh=RjukrjeN5h0NuPU8bzgoM4b8x1fm8P+mrKbtftgBmDE=;
+	s=k20260515; t=1797520929;
+	bh=aCuVkBwUgPEfUc6RzrQAU19AA6NwYS1qLecQcABXHAQ=;
 	h=References:In-Reply-To:From:Date:Subject:To:Cc;
-	b=OVywE5ccaeojjGlqS1uMb4FBNHHN+d3VhijiuxxOuyxIuL/hz3AugO3/FzcxFLIr6
-	 BOgJ/vRGcYHy4QMu1tQfCZh9KcKE33qGHu1probcw8+vTCUZxmZYVbn+OlXiUUcbnY
-	 1ZW/NHWlKSATqtX85JtWV2cFxN8o77S8B6TMSnvm+ysS2FyJu/ANCcDD3k7ha7Z9Ed
-	 RM7rcyonjWCcy0Hxvnwq0iWwJwzt+IV9GTR//4A+NS+QDsH6ZW0vD5HPxYXGOq6epp
-	 dltoMRdozn+xN0e9xiAhXWcmtHiC7C8SMpPGOgtPdB/qVZv8kIgJ7eAd7xe2Cx6k+E
-	 nb2L1j68MDN3w==
-Received: by mail-ed1-f49.google.com with SMTP id 4fb4d7f45d1cf-6c930481f2cso1260877a12.0
-        for <regressions@lists.linux.dev>; Thu, 17 Dec 2026 07:02:56 -0800 (PST)
-X-Forwarded-Encrypted: i=1; AL+hErHhcdRwhMI2qvRwn1Fyj7cpE4tS7GWTVcqIVh8/KKyTmDpz3VwNc0rF5nd+BJKXVjaYJsNuTo3wo1wocw==@lists.linux.dev
-X-Gm-Message-State: AB4q+uEW7mWJ6beQ7rIRBJCUqO1GUJelmbwfUfOkGeQScttqmXb3VFs/
-	ZnsDyVJYh1QDQgZqQOfSlDLakqTb8ZagtnX/rZ15OPfbGK3+x660xcf0N/oySOMJ/9QltblkFof
-	XQdmM2AWI1ooEBg/IwRotci9RkLlBeg==
-X-Received: by 2002:a05:6402:2710:b0:6bc:a8dc:54d9 with SMTP id
- 4fb4d7f45d1cf-6cb345d6ad2mr1192111a12.22.1797519775598; Thu, 17 Dec 2026
- 07:02:55 -0800 (PST)
+	b=mFn8SMK4CW7KS8MaBhJDPf4p4kO0KD/gU1KE/7tMO5k3/eNFcqckdhUac0PlwcIiv
+	 1rJLDz+D8VLIUF0uxeoF3JjdrwQuwYZyt0GCbBzmW3kop9IEyHZbImWiQKRBDTvVbr
+	 jx8YOAC3KUIh6H1dZJZqvoMcaWNztF+cOAODB+Huf+tdCZz/fW22xSo1ffMHvDkIt7
+	 IZdxzlno/jX/VCir318BZOtKSENb2HFPBbrk5GYaxHxRc4yw9P/8N+K0smv/9SOLPT
+	 WXT0MzXhSjww9+TNcvb/F9fDsQOPU+gGpe0A+Pcxcxi/jC4LQSGsSom4CUFZtJeS/W
+	 f7DkOtx4Ok3Og==
+Received: by mail-lj1-f172.google.com with SMTP id 38308e7fff4ca-3b0310a1be0so9276281fa.0
+        for <regressions@lists.linux.dev>; Thu, 17 Dec 2026 07:22:09 -0800 (PST)
+X-Forwarded-Encrypted: i=1; AL+hErFOhkWh7/toBuOIOe7cOOA0aQ0s4to0rVzQL5kUXefR/yRG4cju55HJxunXm1mqIW95tJyA+V37YQhfPQ==@lists.linux.dev
+X-Gm-Message-State: AB4q+uHoM8GO25DQroXzns+V7gMMAHdMqmihHe5DXaIUfQHmbOAPFhbw
+	A2gGadLrO3owrdsDuTpDLdhdMmoAZY72cUtrsly4gnJND16XzbPh6RS4trsiawII7BbCMeixXCy
+	jcMLe+B6KaH7cymi8e40nTOPdo1fDlnA=
+X-Received: by 2002:a05:6512:3e0f:b0:5c3:bbf6:48bb with SMTP id
+ 2adb3069b0e04-5c55aef59d8mr583608e87.11.1797520928089; Thu, 17 Dec 2026
+ 07:22:08 -0800 (PST)
 X-Mailing-List: regressions@lists.linux.dev
 List-Id: <regressions.lists.linux.dev>
 List-Post: <mailto:regressions@lists.linux.dev>
@@ -59,61 +59,119 @@ List-Unsubscribe: <mailto:regressions+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:regressions+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-References: <20261216102159.1434-1-kazuruuni@gmail.com>
-In-Reply-To: <20261216102159.1434-1-kazuruuni@gmail.com>
-From: Rob Herring <robh@kernel.org>
-Date: Thu, 17 Dec 2026 09:02:43 -0600
-X-Gmail-Original-Message-ID: <CAL_Jsq+3MBrU14r+Zr1XvvqHc_0nSR-+sAPWCQ0q-7xree9L2w@mail.gmail.com>
-X-Gm-Features: Aa3M54qUiNoYaPa3HnDqLZs3V2C7gLPvsiDIeewj5bCLoUuaYMnuVAMsLQu30Nc
-Message-ID: <CAL_Jsq+3MBrU14r+Zr1XvvqHc_0nSR-+sAPWCQ0q-7xree9L2w@mail.gmail.com>
-Subject: Re: [PATCH] kho: restore the linux,kho-scratch device tree property name
-To: Seke Kazuru <kazuruuni@gmail.com>
-Cc: Mike Rapoport <rppt@kernel.org>, Pasha Tatashin <pasha.tatashin@soleen.com>, 
-	Pratyush Yadav <pratyush@kernel.org>, Saravana Kannan <saravanak@kernel.org>, 
-	Alexander Graf <graf@amazon.com>, Chen Pei <cp0613@linux.alibaba.com>, kexec@lists.infradead.org, 
-	linux-mm@kvack.org, devicetree@vger.kernel.org, 
-	linux-riscv@lists.infradead.org, regressions@lists.linux.dev, 
-	linux-kernel@vger.kernel.org
+References: <CAJZ5v0htQdbmWBXgVsNeH3urtDsirtYVXxcn8CWxysz_0B+96Q@mail.gmail.com>
+ <20261214035628.2306816-1-acaringi@redhat.com> <CAJZ5v0g5sZ9kL=k-QU2rJw6o=QM_WXE82mkopN=A0dYmOc88Gg@mail.gmail.com>
+ <CAJZ5v0iTve0_1H4geQ=OkYdqKrAHX2Z1pDmYq-Rk0e79B9mf7Q@mail.gmail.com> <CAJZ5v0iF6e+3--mLy7xhfYQW0280cr+G-1EVB3BHYBBdMQeUwg@mail.gmail.com>
+In-Reply-To: <CAJZ5v0iF6e+3--mLy7xhfYQW0280cr+G-1EVB3BHYBBdMQeUwg@mail.gmail.com>
+From: "Rafael J. Wysocki (Intel)" <rafael@kernel.org>
+Date: Thu, 17 Dec 2026 16:21:55 +0100
+X-Gmail-Original-Message-ID: <CAJZ5v0iHf2dpEuqLMVehiXv2p6woZJ3bLsztX8RxpyZjZrL6Tg@mail.gmail.com>
+X-Gm-Features: Aa3M54pSmUmzxLipZYLIk4NoMXc_8v_6Nn72ZwBzvd_Eo5VyJy52XluK6XK3Go0
+Message-ID: <CAJZ5v0iHf2dpEuqLMVehiXv2p6woZJ3bLsztX8RxpyZjZrL6Tg@mail.gmail.com>
+Subject: Re: [REGRESSION] 6.12.119+: USB-A ports on ThinkPad T480 lose power,
+ EC.PUBS power resource left off
+To: Augusto Caringi <acaringi@redhat.com>
+Cc: linux-acpi@vger.kernel.org, christian.poetzsch@kernkonzept.com, 
+	mika.westerberg@linux.intel.com, sashal@kernel.org, linux-pm@vger.kernel.org, 
+	linux-i2c@vger.kernel.org, stable@vger.kernel.org, 
+	regressions@lists.linux.dev, Brian Norris <briannorris@chromium.org>, 
+	Andy Shevchenko <andriy.shevchenko@linux.intel.com>, 
+	Heikki Krogerus <heikki.krogerus@linux.intel.com>, Andi Shyti <andi.shyti@kernel.org>
 Content-Type: text/plain; charset="UTF-8"
 Content-Transfer-Encoding: quoted-printable
 
-On Wed, Dec 16, 2026 at 4:22=E2=80=AFAM Seke Kazuru <kazuruuni@gmail.com> w=
-rote:
+On Wed, Dec 16, 2026 at 8:33=E2=80=AFPM Rafael J. Wysocki (Intel)
+<rafael@kernel.org> wrote:
 >
-> Commit 8ebd2eb87f50 ("kho: rename KHO scratch to KHO bootmem") also
-> renamed the /chosen property that carries the KHO boot memory range,
-> from "linux,kho-scratch" to "linux,kho-bootmem". The writer
-> (drivers/of/kexec.c) and the reader (drivers/of/fdt.c) were changed
-> together, so a kernel only finds the range when the previous kernel
-> uses the same name.
+> On Wed, Dec 16, 2026 at 5:48=E2=80=AFPM Rafael J. Wysocki (Intel)
+> <rafael@kernel.org> wrote:
+> >
+> > On Mon, Dec 14, 2026 at 1:56=E2=80=AFPM Rafael J. Wysocki (Intel)
+> > <rafael@kernel.org> wrote:
+> > >
+> > > On Mon, Dec 14, 2026 at 4:56=E2=80=AFAM Augusto Caringi <acaringi@red=
+hat.com> wrote:
+> > > >
+> > > > On Mon, Dec 08, 2026, Rafael J. Wysocki wrote:
+> > > > > Can you please ask the reporter to simply revert 29f3bb41bb31 and=
+ retest?
+> > > >
+> > > > Following up on the SYNA3602 touchpad regression (BZ#2592640):
+> > > >
+> > > > The revert of 29f3bb41bb31 did not fix the issue as you expected.
+> > > > Further testing identified the actual culprit:
+> > > >
+> > > >   bb77d679bdf6 PM: runtime: Update last_busy in rpm_resume() for ac=
+tive devices
+> > > >                [ Upstream commit 55b2b8af704f ]
+> > > >
+> > > > A revert of this commit on 7.3.8 was tested by the reporter across
+> > > > 4 consecutive boots, with the touchpad working correctly every time=
+ and
+> > > > no "irq 27: nobody cared" events in any of the logs.
+> > > >
+> > > > Our analysis suggests the i2c_designware controller (LPSS I2C0) goe=
+s
+> > > > through a D3cold transition during initialization after this commit=
+,
+> > > > at a point where i2c_dw_isr is already registered.
+> > >
+> > > So have you figured out why it did not happen before commit 55b2b8af7=
+04f?
+> > >
+> > > It is unclear to me why updating last_busy would cause an unwanted
+> > > suspend to occur.
+> > >
+> > > > The D3cold=E2=86=92D0 resume appears to generate a spurious interru=
+pt that the driver cannot
+> > > > handle,
+> > >
+> > > Which indicates a driver problem.
+> > >
+> > > > resulting in IRQ 27 being permanently disabled and the
+> > > > subsequent touchpad probe failing with -ETIMEDOUT. The 1000ms
+> > > > autosuspend delay set by the driver and the ~1 second gap observed
+> > > > between LPSS initialization and the "nobody cared" event in the boo=
+t
+> > > > logs are consistent with this theory.
+> >
+> > Is the i2c_designware controller a platform device or a PCI device?
 >
-> The property is part of the handover between two different kernels.
-> A v7.3 kernel writes "linux,kho-scratch". v7.4-rc7 looks only for
-> "linux,kho-bootmem", does not find it, and early_init_dt_check_kho()
-> returns without calling kho_populate(). The new kernel then boots as
-> if from a cold boot, and the preserved state is lost without a
-> message. A kexec from v7.4-rc7 back to v7.3 fails in the same way.
-> The KHO and LUO compatible strings are equal in both kernels, so
-> nothing refuses the pair. x86 is not affected, since it passes the
-> range in setup_data.
+> I gather from the logs attached to
+> https://bugzilla.redhat.com/show_bug.cgi?id=3D2592640 that it is a
+> platform device.
 >
-> The /chosen binding in dt-schema documents "linux,kho-scratch", and
-> no released kernel writes "linux,kho-bootmem". Restore the old name in
-> both places, with a comment so that the name is not changed again. The
-> rest of the rename stays.
+> In that case, the reason why it works without commit bb77d679bdf6 is
+> probably because dw_i2c_plat_probe() doesn't update last_busy (and the
+> driver never updates last_busy directly at all AFAICS).  Since
+> last_busy is zero and the device is active to start with, the
+> PM_RUNTIME_ACQUIRE() in i2c_dw_probe() doesn't cause an autosuspend
+> timer to be started and the device remains active till the first
+> transfer.
 >
-> Tested on QEMU arm64 (virt) with the liveupdate selftest
-> luo_kexec_simple: with this patch the preserved session is retrieved
-> after a kexec from v7.3.8 into v7.4-rc7 and back; without it, neither
-> direction retrieves it.
+> With that commit in place, PM_RUNTIME_ACQUIRE() itself updates
+> last_busy which allows an autosuspend timer to start, so the device
+> gets suspended and receives an interrupt while suspended.
 >
-> The fault was found with a cross-version live update test harness
-> written for an ongoing study. The harness, this patch and its
-> changelog were prepared with an AI coding assistant (Claude Code,
-> Anthropic) and reviewed by the submitter.
+> If I'm not mistaken, the attached (untested) patch should make the
+> symptom go away.
+>
+> The expectation in the driver seems to be that the device will not be
+> suspended if it was active to start with and last_busy was never
+> updated, but if user space flips power/control auto -> on -> auto in
+> the meantime, it will cause the device to suspend, so the expectation
+> has never been actually correct.
+>
+> If the driver wants the device to never suspend before the first
+> transfer, it needs to ensure that explicitly.
 
-The incompatibility was discussed during review of the rename and it
-was a conscious decision that compatibility was not needed. Are you
-saying that was wrong and there's real users in production?
+AFAICS, there's no proper synchronization between i2c_dw_isr_master()
+(in particular) and i2c_dw_runtime_suspend().  The
+pm_runtime_suspended() check in i2c_dw_isr_master() is racy and the
+driver uses autosuspend, which means that an autosuspend timer may
+trigger when interrupt processing is in progress.
 
-Rob
+I think that i2c_dw_probe() should just leave the device's runtime PM
+counter at 1 until the above is addressed properly.
+
+Thanks!
