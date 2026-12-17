@@ -1,55 +1,96 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.52
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797520930;
-	b=Gad2f4ajE0CbW5BUGsy0A531fPhAi6kDw+7+dC8LkabWUD3hWvOdOLCYGaXjiZ7IKSUk
-	 djHVlilSg4dCEkWYg97GYWP9usnqwlFGTIGnNos++2bqB4AZ2ajp+/IVi5VSVtcfObF3W
-	 rSZk04KRg6WodI40hvfNLTywqGzz1/AcAMUEDIHZMLa+AKNAHSlQTbjMtkjilLfDPJAN7
-	 w2eUxBBDbhAMAMOtSgWB5YHcMDZdydww7BhBba43/WAmt9XPM29Ub8is5bvxL7mYsU1sk
-	 0rAo9th+p0hGGaaWg87zjSy4B5mWdcwf01w9ay37EhJf3Dq+i08j8jr2tlRsquJTT7g==
+	t=1797522545;
+	b=irjrqzAu8JsGInKKfhr7oYrug71GwKWIudgOpheTfKIBgD1NvnzYAysVUbz4oXkCiIya
+	 KF5SXI66waOfYdXdcb/YCvzaQKTkE4lPRqj1CVh4DToMELOzyJTs08YvHxa8aFqxIAsUD
+	 Hl2kb9OoKhXGYW2kutwahG62+NbDN34tK0isbSoQcCIMVoWuNGveZni/65oBh4AxtiUBw
+	 Hhm86wqD5/bKcfY7h/v/scIQC50eXP6PkW8I+rv9OEo1Z56wCXzPpNzfV1T/bUnE44GuA
+	 1g139IYJSMd8+LR5sHEi2vmiYSw1vrCFSaRzOM+3hlZ/loFloC5Hn18vMdZ+ZlG/mCg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797520930;
-	h=Received:DKIM-Signature:Received:X-Forwarded-Encrypted:
-	 X-Gm-Message-State:X-Received:MIME-Version:References:In-Reply-To:
-	 From:Date:X-Gmail-Original-Message-ID:X-Gm-Features:Message-ID:
-	 Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
-	bh=aCuVkBwUgPEfUc6RzrQAU19AA6NwYS1qLecQcABXHAQ=;
-	b=QCoaOSZzDweM6WYSDN8EPHwu7ouZ/kTQ2vHZNEZY7dkJTmvq7vpphr9TyZi8Lk5BmvsR
-	 N0tWDymKVu9OHquaj3vn8KKlxaMiEc6f4MmkG8M7S/nGQu7GshKKpBAE6q3zwqKkBjU7v
-	 VrqyvG6B60KGUX7g5htguFMb9ZFnn+5G70A9rndwaV5RGx4GCNzmsdOFwEZ7taXJ1nmvR
-	 XPddMVB70HgHV/8wwSswQ5ahrDaSrXdItasBzwYuvXzSCtnGSn6yIpXDudGogQab34WOk
-	 k27Lp4QWcIo1jH31Z+d8j5YJByCX4X3M89yX/XYnuiSG4FCMIRq9iqMTiymV+v3u0Jg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797522545;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 Date:From:To:Cc:Subject:Message-ID:In-Reply-To:References:
+	 MIME-Version:Content-Type:Content-Transfer-Encoding;
+	bh=jqhuBOHlK/a5xVkqHdUX8MhIlHDAdkfsE7dzHzK00ZA=;
+	b=5qDhCP2rbnrZtRW0nHw25lxg0KNyzr/EPKEPNNLcZfyt/zD4JsGgRXpHDbBoYi3G+WgC
+	 uKr4s1db+O3Tj4qhmzxMHt+rFTyzVUE+Hm8R/QfH1FwBGBQQuPRV8kuKx9vs64qxTgiuB
+	 K14xGAjuEm6MfUNmLPz9HrohuqCLclZItYIRYzXRfpzngSmgb2PegTtHmlEnK50zET52d
+	 yg4RLojgKJmzCG6jNwpSHsIaqt0YZDiJqjqSTdx5rdh4F0Tfk0vXc60+EFQXLFzc6e/XJ
+	 T+r8SzzBys61TshdPIpUZK5Z2J4H8MEM2IczesuUjnPuuUStlSaMduTdtrrBrTlPkSQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=mFn8SMK4;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b="xE/SaPay";
+	arc=none smtp.remote-ip=209.85.128.52
+Received: from mail-wm1-f52.google.com (mail-wm1-f52.google.com [209.85.128.52])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 19D8B606A332
-	for <regressions@lists.linux.dev>; Thu, 17 Dec 2026 15:22:09 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 35512606A31D
+	for <regressions@lists.linux.dev>; Thu, 17 Dec 2026 15:49:05 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 35512606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=mFn8SMK4
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 9FECC1F000DB
-	for <regressions@lists.linux.dev>; Thu, 17 Dec 2026 15:22:09 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797520929;
-	bh=aCuVkBwUgPEfUc6RzrQAU19AA6NwYS1qLecQcABXHAQ=;
-	h=References:In-Reply-To:From:Date:Subject:To:Cc;
-	b=mFn8SMK4CW7KS8MaBhJDPf4p4kO0KD/gU1KE/7tMO5k3/eNFcqckdhUac0PlwcIiv
-	 1rJLDz+D8VLIUF0uxeoF3JjdrwQuwYZyt0GCbBzmW3kop9IEyHZbImWiQKRBDTvVbr
-	 jx8YOAC3KUIh6H1dZJZqvoMcaWNztF+cOAODB+Huf+tdCZz/fW22xSo1ffMHvDkIt7
-	 IZdxzlno/jX/VCir318BZOtKSENb2HFPBbrk5GYaxHxRc4yw9P/8N+K0smv/9SOLPT
-	 WXT0MzXhSjww9+TNcvb/F9fDsQOPU+gGpe0A+Pcxcxi/jC4LQSGsSom4CUFZtJeS/W
-	 f7DkOtx4Ok3Og==
-Received: by mail-lj1-f172.google.com with SMTP id 38308e7fff4ca-3b0310a1be0so9276281fa.0
-        for <regressions@lists.linux.dev>; Thu, 17 Dec 2026 07:22:09 -0800 (PST)
-X-Forwarded-Encrypted: i=1; AL+hErFOhkWh7/toBuOIOe7cOOA0aQ0s4to0rVzQL5kUXefR/yRG4cju55HJxunXm1mqIW95tJyA+V37YQhfPQ==@lists.linux.dev
-X-Gm-Message-State: AB4q+uHoM8GO25DQroXzns+V7gMMAHdMqmihHe5DXaIUfQHmbOAPFhbw
-	A2gGadLrO3owrdsDuTpDLdhdMmoAZY72cUtrsly4gnJND16XzbPh6RS4trsiawII7BbCMeixXCy
-	jcMLe+B6KaH7cymi8e40nTOPdo1fDlnA=
-X-Received: by 2002:a05:6512:3e0f:b0:5c3:bbf6:48bb with SMTP id
- 2adb3069b0e04-5c55aef59d8mr583608e87.11.1797520928089; Thu, 17 Dec 2026
- 07:22:08 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=xE/SaPay
+Received: by mail-wm1-f52.google.com with SMTP id 5b1f17b1804b1-4bc28257948so7464995e9.3
+        for <regressions@lists.linux.dev>; Thu, 17 Dec 2026 07:49:05 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1797522544; x=1798127344; darn=lists.linux.dev;
+        h=content-transfer-encoding:content-type:mime-version:references
+         :in-reply-to:message-id:subject:cc:to:from:date:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=jqhuBOHlK/a5xVkqHdUX8MhIlHDAdkfsE7dzHzK00ZA=;
+        b=xE/SaPayEHDBQq1FbsoRPxfrDBC8OxGn9BCiuSo2AFcjfKuCRIAmKGDM1rmrRmC8g5
+         E8lY0qUUabHfbu96QOe7nJZQXpUPbhnlyPu+dNiJyb0MY8jGAraSy7PVqxOm3Dfj6bCw
+         NtKEadTwGVeS0SJj0BFXUyQ/jZvVnkM/u1f/YnnicML61Co9+fdwg3jxkVGGcYyi2Jov
+         xCCCQnkDxPhFR2M23DqNcrOkhNATn17TlpoHlhPO5QY+8riEOnwl4WDP+1zKGhfBWTDs
+         l68ekPmZY8b5KzJyKwoAfMZdjzJzDYAsE5j/QlQ5dEvkZ+x1G+sFmr9+r4r2a85qI1bD
+         De8Q==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797522544; x=1798127344;
+        h=content-transfer-encoding:content-type:mime-version:references
+         :in-reply-to:message-id:subject:cc:to:from:date:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=jqhuBOHlK/a5xVkqHdUX8MhIlHDAdkfsE7dzHzK00ZA=;
+        b=Lk84mmcO+Te7gLaw7myEVIfks7wfDoKnpXilGgeJzM28ZGBwitIzpR5yyayNxQXT5E
+         E6NqwkaIgReYtvjOqNqXovagjlEeRi377iZCrJa4UYjeT/IJonA1o1rX6iBQZf/mOO/9
+         5h+k/JCrSfa8e2zq0/UiT1enSJZGr0IHg2nsL6zO9gEZ0xpcxex+XqlKYaGZe8MMChJS
+         nWRwVo+WIT5iauWgt53RyDhWIry9CyBSKTCI7P/gXBi70CSxsGJFV1unFBVFvYooK7Fo
+         j9/5emCSx+oGj/3yzUlxrLdzZyQgGIUiBpodefGEo6ZVGXkbibzglStcUhN7judaSEwm
+         C6ew==
+X-Forwarded-Encrypted: i=1; AL+hErEtoIaicoYNoAfqIn/VK2xvF5sOie22QmHaU1hcbiCyA9vio2sYbbqRF87bFWozZNJJ5upe80rvKgyE6w==@lists.linux.dev
+X-Gm-Message-State: AB4q+uHNORRbyzlv0hshOcQLibaKo61GXlBn7x7Dyk04V27Wc32fL4CK
+	JH38hLZC8hnGO7HaEKIgIjpONloBC54AlxekaJiAcJnxAOWJn/HQ8LNr
+X-Gm-Gg: AZFdTZciECX+aZ5rhInriXARP9ln6UPM0wXoZ8wYtyQS68UXDOuET5LaBRrt7EQRGda
+	Efb46waQMNDPrQL4L9bSqOhmKG+8MdC/O213PuM2segSaGL5r5AALM0iftRyRZ+GxvqfAXiKWS9
+	CGWMOOT9t2yI0bMhP2yZK7rYCrbDXAakPExF8szjOtpH0RaXdMlpd1qRNzjcBGJfk0eKvJ2A1k0
+	B6e2Ae0p9/iuCUjEJTwfm07FroNvYSWc/QORdHJ8H5eeqCLNCiml2/D7Fw3qfDfte7fOJIZoeFb
+	o4luPJRfM7uVWiYW0CjQ9UUfEsUWSZSnb9sX4M093paNwG53KDWcwZVpHn1R7fIktCDqmgMHGZ8
+	eEuxn7OILLu5dDOmy0kHLCq+3MB+QZUbuKwxlnqtKQeH6w/24ellgdGEL0woaz7cXpYpZqbAyPs
+	LwIXVi3ZbiHRLvoanYrDFTR/5OYCIHuRTMQ4t3+4g52aU9vXSDbiVYy3RGXsy/bxjFVRslfmTMH
+	KWatAATwdCdYsc/EHLY0w5hs+ARj9xoTVbN88EelcaZhj008mk90+PbfTPVrA43zENEcCzpAl3k
+	Ra4aCrBRZWlJVn12U/uEPGyf3MXUgJzMM57wLUGYyB0fzxHoi2AebWx0HCNqgC6mDTgR0D+AVB5
+	rAvr4UjuB
+X-Received: by 2002:a05:600c:4f4d:b0:4bd:9129:6750 with SMTP id 5b1f17b1804b1-4bd9e0dbf05mr42355955e9.23.1797522543552;
+        Thu, 17 Dec 2026 07:49:03 -0800 (PST)
+Received: from foxbook (bgt136.neoplus.adsl.tpnet.pl. [83.28.83.136])
+        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bd89790d6esm252936985e9.8.2026.12.17.07.49.02
+        (version=TLS1_2 cipher=AES128-SHA bits=128/128);
+        Thu, 17 Dec 2026 07:49:02 -0800 (PST)
+Date: Thu, 17 Dec 2026 16:49:10 +0100
+From: Michal Pecio <michal.pecio@gmail.com>
+To: Andriy Nesterenko <nesterenko.andre@gmail.com>
+Cc: mathias.nyman@linux.intel.com, linux-usb@vger.kernel.org,
+ stable@vger.kernel.org, regressions@lists.linux.dev, superm1@kernel.org,
+ leungantoine@gmail.com
+Subject: Re: [REGRESSION] Sony VAIO SVP13215PXB hangs at xHCI handoff on
+ 6.18.67
+Message-ID: <20261217164910.7e56bb68.michal.pecio@gmail.com>
+In-Reply-To: <CAKt-kUCh+y9BeCnUE0S7j8kk9BFifVHUd-7kBRrbyGvhhxu57Q@mail.gmail.com>
+References: <CAKt-kUCh+y9BeCnUE0S7j8kk9BFifVHUd-7kBRrbyGvhhxu57Q@mail.gmail.com>
 X-Mailing-List: regressions@lists.linux.dev
 List-Id: <regressions.lists.linux.dev>
 List-Post: <mailto:regressions@lists.linux.dev>
@@ -59,119 +100,47 @@ List-Unsubscribe: <mailto:regressions+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:regressions+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-References: <CAJZ5v0htQdbmWBXgVsNeH3urtDsirtYVXxcn8CWxysz_0B+96Q@mail.gmail.com>
- <20261214035628.2306816-1-acaringi@redhat.com> <CAJZ5v0g5sZ9kL=k-QU2rJw6o=QM_WXE82mkopN=A0dYmOc88Gg@mail.gmail.com>
- <CAJZ5v0iTve0_1H4geQ=OkYdqKrAHX2Z1pDmYq-Rk0e79B9mf7Q@mail.gmail.com> <CAJZ5v0iF6e+3--mLy7xhfYQW0280cr+G-1EVB3BHYBBdMQeUwg@mail.gmail.com>
-In-Reply-To: <CAJZ5v0iF6e+3--mLy7xhfYQW0280cr+G-1EVB3BHYBBdMQeUwg@mail.gmail.com>
-From: "Rafael J. Wysocki (Intel)" <rafael@kernel.org>
-Date: Thu, 17 Dec 2026 16:21:55 +0100
-X-Gmail-Original-Message-ID: <CAJZ5v0iHf2dpEuqLMVehiXv2p6woZJ3bLsztX8RxpyZjZrL6Tg@mail.gmail.com>
-X-Gm-Features: Aa3M54pSmUmzxLipZYLIk4NoMXc_8v_6Nn72ZwBzvd_Eo5VyJy52XluK6XK3Go0
-Message-ID: <CAJZ5v0iHf2dpEuqLMVehiXv2p6woZJ3bLsztX8RxpyZjZrL6Tg@mail.gmail.com>
-Subject: Re: [REGRESSION] 6.12.119+: USB-A ports on ThinkPad T480 lose power,
- EC.PUBS power resource left off
-To: Augusto Caringi <acaringi@redhat.com>
-Cc: linux-acpi@vger.kernel.org, christian.poetzsch@kernkonzept.com, 
-	mika.westerberg@linux.intel.com, sashal@kernel.org, linux-pm@vger.kernel.org, 
-	linux-i2c@vger.kernel.org, stable@vger.kernel.org, 
-	regressions@lists.linux.dev, Brian Norris <briannorris@chromium.org>, 
-	Andy Shevchenko <andriy.shevchenko@linux.intel.com>, 
-	Heikki Krogerus <heikki.krogerus@linux.intel.com>, Andi Shyti <andi.shyti@kernel.org>
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
+Content-Type: text/plain; charset=US-ASCII
+Content-Transfer-Encoding: 7bit
 
-On Wed, Dec 16, 2026 at 8:33=E2=80=AFPM Rafael J. Wysocki (Intel)
-<rafael@kernel.org> wrote:
->
-> On Wed, Dec 16, 2026 at 5:48=E2=80=AFPM Rafael J. Wysocki (Intel)
-> <rafael@kernel.org> wrote:
-> >
-> > On Mon, Dec 14, 2026 at 1:56=E2=80=AFPM Rafael J. Wysocki (Intel)
-> > <rafael@kernel.org> wrote:
-> > >
-> > > On Mon, Dec 14, 2026 at 4:56=E2=80=AFAM Augusto Caringi <acaringi@red=
-hat.com> wrote:
-> > > >
-> > > > On Mon, Dec 08, 2026, Rafael J. Wysocki wrote:
-> > > > > Can you please ask the reporter to simply revert 29f3bb41bb31 and=
- retest?
-> > > >
-> > > > Following up on the SYNA3602 touchpad regression (BZ#2592640):
-> > > >
-> > > > The revert of 29f3bb41bb31 did not fix the issue as you expected.
-> > > > Further testing identified the actual culprit:
-> > > >
-> > > >   bb77d679bdf6 PM: runtime: Update last_busy in rpm_resume() for ac=
-tive devices
-> > > >                [ Upstream commit 55b2b8af704f ]
-> > > >
-> > > > A revert of this commit on 7.3.8 was tested by the reporter across
-> > > > 4 consecutive boots, with the touchpad working correctly every time=
- and
-> > > > no "irq 27: nobody cared" events in any of the logs.
-> > > >
-> > > > Our analysis suggests the i2c_designware controller (LPSS I2C0) goe=
-s
-> > > > through a D3cold transition during initialization after this commit=
-,
-> > > > at a point where i2c_dw_isr is already registered.
-> > >
-> > > So have you figured out why it did not happen before commit 55b2b8af7=
-04f?
-> > >
-> > > It is unclear to me why updating last_busy would cause an unwanted
-> > > suspend to occur.
-> > >
-> > > > The D3cold=E2=86=92D0 resume appears to generate a spurious interru=
-pt that the driver cannot
-> > > > handle,
-> > >
-> > > Which indicates a driver problem.
-> > >
-> > > > resulting in IRQ 27 being permanently disabled and the
-> > > > subsequent touchpad probe failing with -ETIMEDOUT. The 1000ms
-> > > > autosuspend delay set by the driver and the ~1 second gap observed
-> > > > between LPSS initialization and the "nobody cared" event in the boo=
-t
-> > > > logs are consistent with this theory.
-> >
-> > Is the i2c_designware controller a platform device or a PCI device?
->
-> I gather from the logs attached to
-> https://bugzilla.redhat.com/show_bug.cgi?id=3D2592640 that it is a
-> platform device.
->
-> In that case, the reason why it works without commit bb77d679bdf6 is
-> probably because dw_i2c_plat_probe() doesn't update last_busy (and the
-> driver never updates last_busy directly at all AFAICS).  Since
-> last_busy is zero and the device is active to start with, the
-> PM_RUNTIME_ACQUIRE() in i2c_dw_probe() doesn't cause an autosuspend
-> timer to be started and the device remains active till the first
-> transfer.
->
-> With that commit in place, PM_RUNTIME_ACQUIRE() itself updates
-> last_busy which allows an autosuspend timer to start, so the device
-> gets suspended and receives an interrupt while suspended.
->
-> If I'm not mistaken, the attached (untested) patch should make the
-> symptom go away.
->
-> The expectation in the driver seems to be that the device will not be
-> suspended if it was active to start with and last_busy was never
-> updated, but if user space flips power/control auto -> on -> auto in
-> the meantime, it will cause the device to suspend, so the expectation
-> has never been actually correct.
->
-> If the driver wants the device to never suspend before the first
-> transfer, it needs to ensure that explicitly.
+Hi,
 
-AFAICS, there's no proper synchronization between i2c_dw_isr_master()
-(in particular) and i2c_dw_runtime_suspend().  The
-pm_runtime_suspended() check in i2c_dw_isr_master() is racy and the
-driver uses autosuspend, which means that an autosuspend timer may
-trigger when interrupt processing is in progress.
+On Thu, 17 Dec 2026 10:16:10 -0500, Andriy Nesterenko wrote:
+> On 6.12.121 a USB Bluetooth dongle (2357:0604) in an external port is
+> never enumerated. The internal Bluetooth (0a5c:21e6, 1-1.4 behind the
+> EHCI rate-matching hub) still enumerates. The kernel log shows no USB
+> error, no handoff warning and no "HC died" message. The controllers
+> probe identically on both kernels, e.g.:
+> 
+> xhci_hcd 0000:00:14.0: hcc params 0x20007181 hci version 0x100 quirks
+> 0x000000000000b930
+> 
+> The only difference in the USB part of the boot log is that the dongle
+> line is missing on 6.12.121. On 6.12.118 it shows up on the EHCI side:
+> 
+> usb 1-1.2: new full-speed USB device number 3 using ehci-pci
+> usb 1-1.2: New USB device found, idVendor=2357, idProduct=0604, bcdDevice=
+> 2.00
 
-I think that i2c_dw_probe() should just leave the device's runtime PM
-counter at 1 until the above is addressed properly.
+A bit odd that touching xHCI would affect EHCI, but a buggy BIOS might
+cause any sort of trouble, I guess.
 
-Thanks!
+> Between 6.12.118 and 6.12.121, the only changes to
+> drivers/usb/host/pci-quirks.c that I could find are:
+> 
+> 6.12.119 e93731c29f74 ("USB: pci-quirks: Release EHCI device reference")
+> 6.12.120 555040535119 ("usb: pci-quirks: always assert xHCI OS ownership")
+> 
+> Given the reports in this thread, 555040535119 looks like the more
+> likely cause, but I have not bisected or tested a revert yet.
+> 
+> Mathias, I saw your proposed patch ("usb: pci-quirks: avoid writing a
+> stale xHCI BIOS Owned bit in handoff"). This box is a home server, so I
+> cannot easily build and boot test kernels on it right now, but I can
+> boot a Debian kernel that carries a fix or a revert and report back.
+
+If your distribution offers such packages, you could also test .119 and
+.120 releases to narrow down the range of suspects.
+
+Regards,
+Michal
