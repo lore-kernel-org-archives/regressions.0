@@ -1,55 +1,102 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797535474;
-	b=cmBZizKcfGRNdpq2nNGgqJuxxF8C8fJZLU+4P395SW/j7UlWF1aWRC5Mhq/7yaqIgdsF
-	 31vrKfr++YJBnmmH4x/Z7WieLPEm0INrzAMbHXrpInwkrjVtEYtBzKnMlzDwpW+yW4cW6
-	 gBqoSBfdmVHBufosC+prliBff3D2bXzJBxbqzUC3NAIhSLWRN7P7mopVAO1iOP+XDm/xj
-	 yXjAkIGgfg6MneG+M3iZvYqf3G4EmilxFzm5ryvtmVX+FWfb9wGMab0cxXzgk3fvLoOvw
-	 4wprS+zXLrDcOPCchwwL9y2xxrZmp6jgv0+99uj8DmDcvftm1a4+FONVCNbl5VvJHtg==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797535474;
-	h=Received:DKIM-Signature:Received:X-Forwarded-Encrypted:
-	 X-Gm-Message-State:X-Received:MIME-Version:References:In-Reply-To:
-	 From:Date:X-Gmail-Original-Message-ID:X-Gm-Features:Message-ID:
-	 Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
-	bh=IjujnWmP00qF51NvF4yMOCBKrb+3TKn5XcgptVBc3lQ=;
-	b=GaRGB7deZYfaj1Z98Mb2B8U6Eu4bGwP+YQ5bXZYuD4ENVdNilECmGQa0JxUcnxOIIfq8
-	 v6bucIDUocuCT/s2HMYmRktP/8Nq8NwVQcgV5GeVYm4AEp2ERH+vtTdeckCEFmnwA9fcK
-	 vtUlYzCPjFFe0LwX5B9vb0jchsO4BsVgGzXSmOmSn2bVvbiydqwSRfouV6m8FoRm7kLcs
-	 IFZ7arfmfH2jBvqLdRoP3IjOX+t7c/6tOb+oAeQ4DphL+xIMtX/yIT8/3jgAzdY5Y8PhA
-	 CIVLXyB/rmCA8982E4gWv68kzPvUgkuaGtjFCTMpzF9iePUa00BIaqzf35EGYKBUOMw==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ITFqOeeO;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=74.125.224.47
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1797540924;
+	b=CHo2kOhTQDORrsWGsMfRFaWUiT3mAUt8U1pO6lhRHCmoulqpXDsqvvEz73P53YsP2BjI
+	 BAtwOPzpfFFYT4z38ChYO+0KOSqRnGUXEMkZzgQcy2YsmLa9so/W8M5ZXtMgcsRXUEYT2
+	 hi6DeU/NcagWgoslyOrTwMuQWWrAcfkSfMZaEX1O4GM0lS/bqxKemEGtI489Nuqymggck
+	 9jjjdC3CU79Rm7BJnS1YT79SOlAfC9DSfDJlLThhxEuCUQtv4iKG5tX6xlZ4K0q/wFy4u
+	 sRHORN6FJkOcKUp5TvfZYTr+IP7CwgXHUBB2r8F2HC14pwMbsNM2od9PIyijA28Pl2g==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797540924;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
+	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
+	 Message-ID:Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
+	bh=iLgy1dRfzZyLPdEXhJpVgcvkUbnagS3SfmS/YziblA0=;
+	b=lXBuSu74Y9629sh6KGfDQmO7UeIwrqyh9el/0/GSuLCsYlxBUqFHueJv5L0sA4DmsawE
+	 DW5Df4BtzXC9z9D42/qYmkGFiYVocMlM5GaliWRVr8Hr3TMV/oIimS9NCwn//ccqa3ND3
+	 iUGDFOrIaHvRZnco5iTl7kR742O+3PPAtnt0gzsecxCQf412s7lC3pmk54PnUgOfoSlaL
+	 t1uglRVOgbCU8NF7Kny+ipixEZdA9DILhWS4SGG9fhOuSa/7c1Sb6mO61lpShjyL9w4Kj
+	 i7QFVeT5h9Bfudq9ryPeOpXV17UGL0Wk6gU0q2UdcCd4HOubwu9FN4TpTQnw7l2hvUw==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=CE35Rl2v;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=74.125.224.47
+Received: from mail-yx1-f47.google.com (mail-yx1-f47.google.com [74.125.224.47])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C7A00606A32F
-	for <regressions@lists.linux.dev>; Thu, 17 Dec 2026 19:24:34 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2902F606A32D
+	for <regressions@lists.linux.dev>; Thu, 17 Dec 2026 20:55:24 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 2902F606A32D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ITFqOeeO
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 64EC51F000E8
-	for <regressions@lists.linux.dev>; Thu, 17 Dec 2026 19:24:34 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797535474;
-	bh=IjujnWmP00qF51NvF4yMOCBKrb+3TKn5XcgptVBc3lQ=;
-	h=References:In-Reply-To:From:Date:Subject:To:Cc;
-	b=ITFqOeeOLFm6gZZf9j6zMlVOS2Didj64vy7jPZyiiom+3aFwIlPsw2Sj7xMQeOwDA
-	 EnkiS7oivW1dt/QvEnGiZAgm1Oag3NKHtL/Wz1DlYNiao4PspFCjNN92DvyoJI8GBd
-	 vfinthZGg7ucSCuS6Y07ix3ZcXw3w3QIgRt5f5kBHITEQJqc7/8kExVcsb61arBwUW
-	 04zFkVtqr0EGZMzA5i8r39jwcQlGGx9/BTUOlMoiOPNj+RCNcpNDot8WLe55qeQn/A
-	 w0GuP+5eqjSm/uLEO/mKZOgof/dYoxrt2dLSMLu7JwMbQmyBwoshIDoepgioDkCp6U
-	 /TI9wki5Lt6QQ==
-Received: by mail-lj1-f171.google.com with SMTP id 38308e7fff4ca-3aff2ab0808so10651711fa.0
-        for <regressions@lists.linux.dev>; Thu, 17 Dec 2026 11:24:34 -0800 (PST)
-X-Forwarded-Encrypted: i=1; AL+hErF641ixDUZy/sAZK5JHH7NMwA/iEcGw8Cl7DqnbfwU0uvf/wAQKeh87qW9E0PXOwwHXzXv4RCGSA0K6Ig==@lists.linux.dev
-X-Gm-Message-State: AB4q+uH3SZdcLXzFsEnLzRppTLZtPrphQAH10CcO3/TtSFJlZCss3Hmq
-	uxSOmuOxTDUXyvvPiCDubJa/u/DhEfi9F7DMVUHByQKoH5sl+zYWaAENZHzsllJf6iYfENSBqNY
-	d3T6yLIpZaPkpBZtF9pmbUAxDV5FLVK4=
-X-Received: by 2002:a05:6512:31cf:b0:5c5:5249:1807 with SMTP id
- 2adb3069b0e04-5c55af17aafmr739682e87.38.1797535472793; Thu, 17 Dec 2026
- 11:24:32 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=CE35Rl2v
+Received: by mail-yx1-f47.google.com with SMTP id 956f58d0204a3-680b0717916so1292607d50.1
+        for <regressions@lists.linux.dev>; Thu, 17 Dec 2026 12:55:24 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1797540922; cv=none;
+        d=google.com; s=arc-20260327;
+        b=gmYJW/pBhd5mtHILy6Y0/vhTpeHgYhzVzoKkmIHe0hKuc3PuHOPK1bG4ss9q9FlO0j
+         xSBuA2U+YxVP6xyjiaB47Cc0l4WnXgk7Mq1SVd/qkwzELTGjufqeAoOues7XrmqP8irk
+         nWqYscKL28sjVg2K7C7WrfzKZU1SelZwNBf6YV+NPWpVPPhO3ThYvfgdhb+ODtPiLbxe
+         9o3JMGwamub8mtGnQGIoy4YUJ1QYQx8OdXZvuh5wKzydnIz1bRCSl17slOngFEfmdwDs
+         1sRX230qh7gIXN7gKMTEjKdwahrS8WaZU0VLKQ8buHYLHKfqfw5sX6KHugWB1nOGgVhf
+         IGxw==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
+        h=content-transfer-encoding:cc:to:subject:message-id:date:from
+         :in-reply-to:references:mime-version:dkim-signature;
+        bh=iLgy1dRfzZyLPdEXhJpVgcvkUbnagS3SfmS/YziblA0=;
+        fh=QqjJpWltrumFZWcxue/WmaRFk7G/VnN5wbI7MrYWxL0=;
+        b=fiuA6CnZRQhd2V3baG100JqwHyK5hfgaTFIM3Wh9m8I9G6mK97GvaqFt4KrPQbi51M
+         DS75tvWbdfAzcDPYlhI6d3VAV6+h+i/stjRrXfLzuOxitzI1dA50ftLJmDISHLJM7Hsj
+         UL2uW8rQFB+s/NNVw08mPuOhXqOvOM4kZ06YmMH0xwDvwtrgBVSMBh9gk9oJhDjt73DC
+         60CdGDYzGZaMpOMUh0urLr5fJ5n91wSbAKaRSKWcQQFpPkjgB3qisR/T8jh3apduHKVn
+         rXgMNdTKZVnlzO+GPwKuS7xd1bP5ghTdNjvPrH7bO+ouZtK85/xhymAbZ5UY1CwMoXin
+         w5Ew==;
+        darn=lists.linux.dev
+ARC-Authentication-Results: i=1; mx.google.com; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1797540922; x=1798145722; darn=lists.linux.dev;
+        h=content-transfer-encoding:content-type:cc:to:subject:message-id
+         :date:from:in-reply-to:references:mime-version:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=iLgy1dRfzZyLPdEXhJpVgcvkUbnagS3SfmS/YziblA0=;
+        b=CE35Rl2vkTCyCSBxlo67ApjHVAOG6pG/Tg1c0YjECc8lH4erynCIkSY3MRbcTfsEW6
+         vySRAM9UOuSJ0IbxBvXnOOAA5R3Tr6fHICHDDJIqKM4s4DSy92PuSyQwmZHSS9QnyONS
+         OwmFtVf2odqs4YiPtEalNz2465S6MmCZpA5bXGZ6iNpE3DfFGHU/q/27AWxlCEqPvmTI
+         5u26Zp4fbSZ0YF+0stlFkpdlF/xoFjtZpqdg+dg/ypQyTHAmKTM/0QFIv6wN/eQO0WZL
+         +KnthKgN5G/qO4Bfc4QwovdvTP4zkk/hkdkvfQxcRQMvhL6LIxUmvhaYoNbOrIPiIY5z
+         mp5w==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797540922; x=1798145722;
+        h=content-transfer-encoding:content-type:cc:to:subject:message-id
+         :date:from:in-reply-to:references:mime-version:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=iLgy1dRfzZyLPdEXhJpVgcvkUbnagS3SfmS/YziblA0=;
+        b=CMIaT3u8V7Jnl/E3COSQBxLGdhoGuL9py6xNKn3CK5ZCMIMKa199tdTsOR09pkgLaD
+         ZnmWS6fhV7aQMHo370J9IIgjlVWVRUinIcyN0q09BCKPuOWZIAlDMZb7UloPwIWLEcoP
+         mVH0DGlpzhapX5acgrtqYR7CnDLB2tfKKXDghY/E+AMLlK233FTPvRE+Bw6NIYm9wU8H
+         j+PrNoJC+f6aohBhYD1oai6eajQjifBPEBlqk7KPiw28bwlUQfiaqkTNISViLbqcbG0/
+         wdY6TFMjh6ZLXfwqBYK/7ksB8fxxncepk9YnWVIjGDkFWxVh1YpWu7GV8Bt29FQJJxgs
+         9C8w==
+X-Forwarded-Encrypted: i=1; AL+hErEs56hxMAWnYoV2NGpwPlnGCxkrJU20mpEfXxAEipw85wmBoVArUyDk1rJNoLgLwmwCIH/y5IRRVNtKEQ==@lists.linux.dev
+X-Gm-Message-State: AB4q+uE0IYaj4Bs6x5LIR2J0JaWTbQm/kwCehHbs3nB6WClLOE7LA5uH
+	qYrX5mpufzld1HrsPK1pK0Xj1qiJOpHOckg7iZBoAFXmrJo1PEGdQneJs465xdWperIAl7KntK7
+	Xhz6nCr7e4DQHHIxoT2gV+lY3ksXzFDc=
+X-Gm-Gg: AZFdTZctPn4jIqD97RcW/T5cOjoPJb088rSpSC9Is+hhabKOKVSbmr6sZyJZzy3mInU
+	wLSMOWJPGc5C6smRRysC6WJTVp/Io32GTZi+1Vp41RDmZ4GWfBDhgBLpMLTRMDZOBwhurzXa9y8
+	LwTRppSpXWs8BhkFLWyMDnGwIOJAYdcqOdfVoWw0LgXrvUJYCsf5LtcmvEHNi0MqhJqMHVjKmzX
+	jbUguVv2l04a1l7MU8j8E/rnjwKwBGk52ejqVIeL8iq99GHwqLVeCOt3Sw+fzj1ZMJL2QRP3oxY
+	heSNmmQDleVPCgWt7trxVfaAC/GwA0qzh7UWO+Q0+XuV1OZ2eqWF3jRysMinW2uqAfsCyH7vTnN
+	Y5subd6wpgPp9yauhkhzFqGxkb1f6zMRw5ghNf9r96tPZ7iiqghcHsI0vBXkOJ9JcYw7xuSfX0V
+	YnhRUckJ3WDgy3wiHO3sBDLLyjmpQKiHr0HcJZTBtqnMah5JXg96x0hrn0ijncXtmUOrDGqTNJf
+	9oixt5T
+X-Received: by 2002:a05:690e:4199:b0:680:c94e:c2d9 with SMTP id
+ 956f58d0204a3-680c94ecc09mr412450d50.26.1797540922576; Thu, 17 Dec 2026
+ 12:55:22 -0800 (PST)
 X-Mailing-List: regressions@lists.linux.dev
 List-Id: <regressions.lists.linux.dev>
 List-Post: <mailto:regressions@lists.linux.dev>
@@ -59,147 +106,95 @@ List-Unsubscribe: <mailto:regressions+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:regressions+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-References: <CAJZ5v0htQdbmWBXgVsNeH3urtDsirtYVXxcn8CWxysz_0B+96Q@mail.gmail.com>
- <20261214035628.2306816-1-acaringi@redhat.com> <CAJZ5v0g5sZ9kL=k-QU2rJw6o=QM_WXE82mkopN=A0dYmOc88Gg@mail.gmail.com>
- <CAJZ5v0iTve0_1H4geQ=OkYdqKrAHX2Z1pDmYq-Rk0e79B9mf7Q@mail.gmail.com>
- <CAJZ5v0iF6e+3--mLy7xhfYQW0280cr+G-1EVB3BHYBBdMQeUwg@mail.gmail.com>
- <CAJZ5v0iHf2dpEuqLMVehiXv2p6woZJ3bLsztX8RxpyZjZrL6Tg@mail.gmail.com> <ayQyh-CFDAVJEjTz@black.igk.intel.com>
-In-Reply-To: <ayQyh-CFDAVJEjTz@black.igk.intel.com>
-From: "Rafael J. Wysocki (Intel)" <rafael@kernel.org>
-Date: Thu, 17 Dec 2026 20:24:20 +0100
-X-Gmail-Original-Message-ID: <CAJZ5v0hqW59GNk5Dk5OtJvoA_mFzm2m3rZx87akp6y-nDrgyUg@mail.gmail.com>
-X-Gm-Features: Aa3M54rDJpNnQZ0uqhfyVI2PxkKillcFJtkFtrrx_ZpAmuZnBSbshFCDwRO9Hl8
-Message-ID: <CAJZ5v0hqW59GNk5Dk5OtJvoA_mFzm2m3rZx87akp6y-nDrgyUg@mail.gmail.com>
-Subject: Re: [REGRESSION] 6.12.119+: USB-A ports on ThinkPad T480 lose power,
- EC.PUBS power resource left off
-To: Heikki Krogerus <heikki.krogerus@linux.intel.com>
-Cc: "Rafael J. Wysocki (Intel)" <rafael@kernel.org>, Augusto Caringi <acaringi@redhat.com>, linux-acpi@vger.kernel.org, 
-	christian.poetzsch@kernkonzept.com, mika.westerberg@linux.intel.com, 
-	sashal@kernel.org, linux-pm@vger.kernel.org, linux-i2c@vger.kernel.org, 
-	stable@vger.kernel.org, regressions@lists.linux.dev, 
-	Brian Norris <briannorris@chromium.org>, 
-	Andy Shevchenko <andriy.shevchenko@linux.intel.com>, Andi Shyti <andi.shyti@kernel.org>
+References: <20261215-fix_hfp_0a2a-v1-1-c9462f4592d7@oss.qualcomm.com>
+ <24b3c354-8d55-4d8d-98e3-1ce91e572f55@redhat.com> <CABBYNZKUhAXdLTjNWDGbdAo43nD5=c_s+8HQ56LjRxoE_L-nxw@mail.gmail.com>
+ <6b5ebc6a-9aec-4cb3-a797-d332bec6343d@redhat.com> <90d678e0-c07a-4080-9bdc-c6ce3cf2e97e@redhat.com>
+In-Reply-To: <90d678e0-c07a-4080-9bdc-c6ce3cf2e97e@redhat.com>
+From: Luiz Augusto von Dentz <luiz.dentz@gmail.com>
+Date: Thu, 17 Dec 2026 15:55:10 -0500
+X-Gm-Features: Aa3M54rJ4yaYXjSvqjYuqSp2RZt2Bk1mgfQDJGW2NhefCtvteQqFFUTs-XfTlvY
+Message-ID: <CABBYNZL7cPwFFrf2EMRpswTrKOzHwL8gn9+EmUVz1TGYxGUZQQ@mail.gmail.com>
+Subject: Re: [PATCH] Bluetooth: btusb: Fix broken HFP over HCI data path for
+ Intel 8087:0a2a
+To: Paolo Abeni <pabeni@redhat.com>
+Cc: Zijun Hu <zijun_hu@icloud.com>, Zijun Hu <zijun.hu@oss.qualcomm.com>, 
+	Luiz Augusto von Dentz <luiz.von.dentz@intel.com>, linux-bluetooth@vger.kernel.org, 
+	linux-kernel@vger.kernel.org, stable@vger.kernel.org, 
+	Marcel Holtmann <marcel@holtmann.org>, regressions@lists.linux.dev, 
+	Kiran K <kiran.k@intel.com>, Adam Reeve <adreeve@gmail.com>, Jakub Kicinski <kuba@kernel.org>, 
+	Willem de Bruijn <willemb@google.com>
 Content-Type: text/plain; charset="UTF-8"
 Content-Transfer-Encoding: quoted-printable
 
-On Thu, Dec 17, 2026 at 8:05=E2=80=AFPM Heikki Krogerus
-<heikki.krogerus@linux.intel.com> wrote:
+Hi Paolo,
+
+On Thu, Dec 17, 2026 at 2:21=E2=80=AFPM Paolo Abeni <pabeni@redhat.com> wro=
+te:
 >
-> On Thu, Dec 17, 2026 at 04:21:55PM +0100, Rafael J. Wysocki (Intel) wrote=
-:
-> > On Wed, Dec 16, 2026 at 8:33=E2=80=AFPM Rafael J. Wysocki (Intel)
-> > <rafael@kernel.org> wrote:
-> > >
-> > > On Wed, Dec 16, 2026 at 5:48=E2=80=AFPM Rafael J. Wysocki (Intel)
-> > > <rafael@kernel.org> wrote:
-> > > >
-> > > > On Mon, Dec 14, 2026 at 1:56=E2=80=AFPM Rafael J. Wysocki (Intel)
-> > > > <rafael@kernel.org> wrote:
-> > > > >
-> > > > > On Mon, Dec 14, 2026 at 4:56=E2=80=AFAM Augusto Caringi <acaringi=
-@redhat.com> wrote:
-> > > > > >
-> > > > > > On Mon, Dec 08, 2026, Rafael J. Wysocki wrote:
-> > > > > > > Can you please ask the reporter to simply revert 29f3bb41bb31=
- and retest?
-> > > > > >
-> > > > > > Following up on the SYNA3602 touchpad regression (BZ#2592640):
-> > > > > >
-> > > > > > The revert of 29f3bb41bb31 did not fix the issue as you expecte=
-d.
-> > > > > > Further testing identified the actual culprit:
-> > > > > >
-> > > > > >   bb77d679bdf6 PM: runtime: Update last_busy in rpm_resume() fo=
-r active devices
-> > > > > >                [ Upstream commit 55b2b8af704f ]
-> > > > > >
-> > > > > > A revert of this commit on 7.3.8 was tested by the reporter acr=
-oss
-> > > > > > 4 consecutive boots, with the touchpad working correctly every =
-time and
-> > > > > > no "irq 27: nobody cared" events in any of the logs.
-> > > > > >
-> > > > > > Our analysis suggests the i2c_designware controller (LPSS I2C0)=
- goes
-> > > > > > through a D3cold transition during initialization after this co=
-mmit,
-> > > > > > at a point where i2c_dw_isr is already registered.
-> > > > >
-> > > > > So have you figured out why it did not happen before commit 55b2b=
-8af704f?
-> > > > >
-> > > > > It is unclear to me why updating last_busy would cause an unwante=
-d
-> > > > > suspend to occur.
-> > > > >
-> > > > > > The D3cold=E2=86=92D0 resume appears to generate a spurious int=
-errupt that the driver cannot
-> > > > > > handle,
-> > > > >
-> > > > > Which indicates a driver problem.
-> > > > >
-> > > > > > resulting in IRQ 27 being permanently disabled and the
-> > > > > > subsequent touchpad probe failing with -ETIMEDOUT. The 1000ms
-> > > > > > autosuspend delay set by the driver and the ~1 second gap obser=
-ved
-> > > > > > between LPSS initialization and the "nobody cared" event in the=
- boot
-> > > > > > logs are consistent with this theory.
-> > > >
-> > > > Is the i2c_designware controller a platform device or a PCI device?
-> > >
-> > > I gather from the logs attached to
-> > > https://bugzilla.redhat.com/show_bug.cgi?id=3D2592640 that it is a
-> > > platform device.
-> > >
-> > > In that case, the reason why it works without commit bb77d679bdf6 is
-> > > probably because dw_i2c_plat_probe() doesn't update last_busy (and th=
-e
-> > > driver never updates last_busy directly at all AFAICS).  Since
-> > > last_busy is zero and the device is active to start with, the
-> > > PM_RUNTIME_ACQUIRE() in i2c_dw_probe() doesn't cause an autosuspend
-> > > timer to be started and the device remains active till the first
-> > > transfer.
-> > >
-> > > With that commit in place, PM_RUNTIME_ACQUIRE() itself updates
-> > > last_busy which allows an autosuspend timer to start, so the device
-> > > gets suspended and receives an interrupt while suspended.
-> > >
-> > > If I'm not mistaken, the attached (untested) patch should make the
-> > > symptom go away.
-> > >
-> > > The expectation in the driver seems to be that the device will not be
-> > > suspended if it was active to start with and last_busy was never
-> > > updated, but if user space flips power/control auto -> on -> auto in
-> > > the meantime, it will cause the device to suspend, so the expectation
-> > > has never been actually correct.
-> > >
-> > > If the driver wants the device to never suspend before the first
-> > > transfer, it needs to ensure that explicitly.
+> On 12/17/26 20:01, Paolo Abeni wrote:
+> > On 12/17/26 19:43, Luiz Augusto von Dentz wrote:
+> >> Hi Paolo,
+> >>
+> >> On Thu, Dec 17, 2026 at 1:37=E2=80=AFPM Paolo Abeni <pabeni@redhat.com=
+> wrote:
+> >>>
+> >>> Hi Luiz,
+> >>>
+> >>> On 12/16/26 03:31, Zijun Hu wrote:
+> >>>> Broken HFP over HCI data path is also reported for the Intel btusb
+> >>>> controller 8087:0a2a
+> >>>>
+> >>>> Core spec requires [Input|Output]_Transport_Unit_Size of
+> >>>> HCI_Enhanced_Setup_Synchronous_Connection to be 0 for HCI data path,
+> >>>> but this controller rejects 0 with "Invalid HCI Command Parameters".
+> >>>>
+> >>>> Fix by setting HCI_QUIRK_BROKEN_HCI_TRANSPORT_UNIT_SIZE for this
+> >>>> controller.
+> >>>>
+> >>>> Fixes: 3efdadae3a25 ("Bluetooth: hci_conn: Fix SCO/eSCO Transport_Un=
+it_Size for HCI data path")
+> >>>> Cc: stable@vger.kernel.org
+> >>>> Cc: regressions@lists.linux.dev
+> >>>> Cc: Kiran K <kiran.k@intel.com>
+> >>>> Reported-by: Adam Reeve <adreeve@gmail.com>
+> >>>> Closes: https://lore.kernel.org/all/20261216005717.114512-1-adreeve@=
+gmail.com/
+> >>>> Closes: https://bugzilla.redhat.com/show_bug.cgi?id=3D2596766
+> >>>> Signed-off-by: Zijun Hu <zijun.hu@oss.qualcomm.com>
+> >>> This fixes one of the few known 7.4 regressions. Since we are closing=
+ the net-rc8 PR
+> >>> right now, do you have any objections if we pick the fix directly in =
+the net tree,
+> >>> with your ack?
+> >>
+> >> Ack, please go ahead and pick this one. I assume the one from the
+> >> Fixes tag has also been merged for 7.4, right?
+> > BTW the fix does not apply cleanly to net, because we don't have:
 > >
-> > AFAICS, there's no proper synchronization between i2c_dw_isr_master()
-> > (in particular) and i2c_dw_runtime_suspend().  The
-> > pm_runtime_suspended() check in i2c_dw_isr_master() is racy and the
-> > driver uses autosuspend, which means that an autosuspend timer may
-> > trigger when interrupt processing is in progress.
+> >      { USB_DEVICE(0x8087, 0x0a2b), .driver_info =3D BTUSB_INTEL_COMBINE=
+D |
+> >                           BTUSB_BROKEN_HCI_TU_SIZE },
+> > //                                          this ^^^^
+> >      { USB_DEVICE(0x8087, 0x0aa7), .driver_info =3D BTUSB_INTEL_COMBINE=
+D |
+> >                               BTUSB_BROKEN_HCI_TU_SIZE |
+> > //                         and this ^^^
 > >
-> > I think that i2c_dw_probe() should just leave the device's runtime PM
-> > counter at 1 until the above is addressed properly.
+> > are that somewhat related fixes or we can ignore?
+> ah it looks like it depends (builds fails otherwise) on:
 >
-> I only started looking at this issue, so no answers yet, but git-blame
-> gives me a problematic commit beec6b0a30da ("i2c: designware: Use
-> PM_RUNTIME_ACQUIRE()/PM_RUNTIME_ACQUIRE_ERR()").
+> https://lore.kernel.org/all/20261213-fix_hfp-v2-0-2c796cdbe391@oss.qualco=
+mm.com/
 >
-> I don't yet know if it has any effect to this issue, maybe not, but it
-> changes the behaviour, and IMO should be just reverted.
+> I guess we would need a small PR with all the tree patches, directly pick=
+ them
+> all, or eventually accept the regression.
 
-Indeed, reverting commit beec6b0a30da would address the observed
-symptom if I'm not mistaken, although replacing it with
+Yeah, it needs 8ea8d85924c3 ("Bluetooth: btusb: Fix broken HFP over
+HCI data path for Intel controllers"), it looks like that we missed it
+as a Fixes tag, anyway I would carry both since there are 3 hardware
+variant affected, first 2 were fixed by the commit above and then
+latter another variant was found with the same problem.
 
-guard(pm_runtime_noresume)(dev->dev);
-
-would be even better.
-
-However, it would not address the general interrupt handler vs runtime
-suspend callback synchronization issue, which might still occur if
-events did not line up properly.
+--=20
+Luiz Augusto von Dentz
