@@ -1,90 +1,47 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.208.46
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797513126;
-	b=BdgRiAn0o1mBFt0YHRRG2bjzSbfVUlyNKOauyn8Ws05Fdtcrvcuwv9t+DiQuAENRNAP6
-	 M4NxeC5NVLlKEdIPpR2n8FCVuOBjLuOLdp4BgpaLmLKvRU5HSdEneR3rVpx8O76wJHvOl
-	 3C212vi5yIWszXCvBynypm6UFUGIcpp/nulPaEnlmmEu/2FzEw8gdRdvfhsIyt5idQyhl
-	 yAY54nf0OtOXMXg+SSMw2rH9CsFm0tGl+W2k/SDdZmwEpKlGS7UJ2RELTD+/PX+s/+ffV
-	 OKYUfa4da3/AGhDvTxzh6blId4aOLIBH7VDTysUR9oCOT/gqtaT1CoRRfuP58f8Wywg==
+	t=1797514150;
+	b=aMX2XNuzTb9lPbdxg0T1rMFbfrdbGANgqbmXM9o30qT1KUQSzXoR7KmpD8JQarcvYr6I
+	 Q/A1kl9SCNdwxGvseADZqtIey/PlmgZbz8XK+MYTFkcfmv3ywsILA3RUPvJz37WUkysgD
+	 MLFu2isQQQhGU/Cd4L9Ro8BfblTYrU8YIm4Xkym0oaIp8EpSh5KrXU8RRWqEi3Z52zMb/
+	 U3lFgOLRU6j/dSHzVMHRtETclulJTvBsxtzHFlMNpPoXy4Yb+9xfezTrGOgLI4ymPRRm7
+	 7p5b/pJuMPw8U+xfVm6sSmWhzf03w5VdtpVRxdQc+yFPgytvrCUpsQ6aAETL9Ilx8Ng==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797513126;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 Message-ID:Date:MIME-Version:User-Agent:Subject:To:Cc:References:
-	 Content-Language:From:In-Reply-To:Content-Type:
-	 Content-Transfer-Encoding;
-	bh=XlYZIKFgjCKC+zplrmn91QY3GsPRkuyXCH6nLCv8i7U=;
-	b=SZeT+08+jeQ4La8Ica7u752yt655Gp9c4o1iZf66yuXCLD3wfKJMFosit6edMo0KmIrG
-	 8wCgBuRXIe7HWN0qetxEk+ukR8RF08TVk3yhFkVRihnJfewdnXe4hm/pZkxG1fx0ILMGJ
-	 jr8q1Bf+pvCOpEHH46/SVL1R/DZ+vMVOo3JroSD5PsnKsiAkVnYONOfOPqwwn4iyVX75p
-	 UAdrYkI84BV+AEcaptJaVZ7su+gl5Tpy2P4CCGLATW7RauKDIITrnMUVcVbnnt3RXhJ+i
-	 lYwABI9DTkppuUhtpQwKJ4k1qfrckGvoxnxHMyINpfNhjm/fOQHK+Is4lA0jXB9BSLg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797514150;
+	h=Received:DKIM-Signature:Content-Type:Message-ID:Date:MIME-Version:
+	 Subject:To:Cc:References:Content-Language:From:In-Reply-To;
+	bh=mhpapJj6GLKLrXK1CE20SddtPWfMfvJbTKJMc9CwsBY=;
+	b=xlNldxIZT/orit5TPO8kH9xq+sl+YlzNRM3d5uBx2Iol11TyGP7Laln6wd4nVqDGFg0f
+	 26ZlXQuE4DzSL76cGzjtn3RkEOI7rU4P6I6y0vBfEKhfmRtRrauYvO+h4DNACLNrsxgCl
+	 eEULoHjGSoTa3d9+MUsmDd65y9dnu2JuyQ9HIWLxPZl0LXduLvg3p39uLAckPLhKZcKJO
+	 W0/JGDDN4Zd19e8C4g7ttTYP2OmmdfjLVzrFtvik1lH5YrHdityLc3ZhyOswokhMZDBA0
+	 kUwPTyc2bo/rtLPDkxX3ZCE6olpgLVvQPMcjAH0jHlI66zpk3iyxSoDu6OxK1lJ6Xag==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=dec+feLU;
-	arc=none smtp.remote-ip=209.85.208.46
-Received: from mail-ed1-f46.google.com (mail-ed1-f46.google.com [209.85.208.46])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=DHzr8Hk3;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 88AA1606A323
-	for <regressions@lists.linux.dev>; Thu, 17 Dec 2026 13:12:06 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 88AA1606A323
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 496EC606A323;
+	Thu, 17 Dec 2026 13:29:10 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=dec+feLU
-Received: by mail-ed1-f46.google.com with SMTP id 4fb4d7f45d1cf-6c8208ceb8dso1111961a12.1
-        for <regressions@lists.linux.dev>; Thu, 17 Dec 2026 05:12:06 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797513125; x=1798117925; darn=lists.linux.dev;
-        h=content-transfer-encoding:content-type:in-reply-to:from
-         :content-language:references:cc:to:subject:user-agent:mime-version
-         :date:message-id:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=XlYZIKFgjCKC+zplrmn91QY3GsPRkuyXCH6nLCv8i7U=;
-        b=dec+feLUobcuZw6bzQNQqgxpP/hv+cXleMHdtc91E6Ylx/nD7ybOSiLpLXZY3eMXck
-         NXid71FD46HvNuFko/I7bn/DfSYa7jQtFm4PKdgCGRge0SoX7VxlCX7+HVWMghUnAWBU
-         qboSV78WK91fe7omIT/UeNjo1wWFeyyMzoH4cn335IgOQfnjLAf2wNfPreLJTZQY8wpT
-         T3dRjNIblbMo/gGgfgYwjESfglSUqfedjRzCnCfF/7bfO8vPAFgeFBwRb+JNNWxg2NQ3
-         rhVOQ+9+78sjo0+ECgaRLQrq8y8ai6yjTsWvdkgxy8+8NXU/ZV05vYndOfBLatitQfNK
-         me9g==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797513125; x=1798117925;
-        h=content-transfer-encoding:content-type:in-reply-to:from
-         :content-language:references:cc:to:subject:user-agent:mime-version
-         :date:message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=XlYZIKFgjCKC+zplrmn91QY3GsPRkuyXCH6nLCv8i7U=;
-        b=kdCyLPOuPcsldSMm5JSO4ChGxMA6zSQvZYQ4UQNLzuw1lA5QItCzfGJeDPoMn8EeLW
-         jo7khx0Exf+ZSvAPaeOJydkwBv9J3sXk9i78s8+C1LaMrDxP4n2ICH+7NUeymtsYEsSC
-         +1pOnNMaTMSwiifKTan/TkGLMkY+P+VjzSOq/ThYLD8sw7MpO7oXY1sI6Qx4O6g4ZrVV
-         l+XYx0H5VXjW7lpwXa2Bd4hs8gu3dsdjBNsdLkuxoxp4uBbMxyOiwAc5/nvdEuwkMs2l
-         HR36Mo6vhNJeomeD53vUxF7S3tvSF+JOexn65IuIJxOhEQraydgo55xzgFWLsDhGvA/c
-         VU4g==
-X-Forwarded-Encrypted: i=1; AL+hErFjLU16sopA9Fg0cNdV7gzkkJpjJmDR+Q7ZkQr8EYHF/igVEpM1jxlnvGb1ae7psZd/WqvJmW8OVJKEbA==@lists.linux.dev
-X-Gm-Message-State: AB4q+uEu+O21UifzEj8Ql0c7y0wHOLxhhf1yjZ+B3TNMiwcAxWmFUKxA
-	kcRdh/tv8CacJX8qdOI4m5gSUnsE9tyt31NR6dVIOFhFDalN9hsha1l6
-X-Gm-Gg: AZFdTZcIoRCLZZfERtXa0+xmomashMF5AwSIcRnONXVG8zhShdPx5noiHFtINTVJrNF
-	fa3qczUuTtAP8QOgD4NrW8RxpwUxAHefGxzsJ8/RWwfxvSTdPHj+6m4WTN6HCm12/tuEyhwjp3q
-	NIt88gEon9oMqlPXOCVM5HePFyKHRhjfUdMBHepi6aanMgQttLYnTEzanAyfJvVKh/GbA+av1p6
-	pAZz04czqssScdKZzsR9Znq7/ABSOm7/IxJoSKE+6KFP+H46pfjczD3jcF5akRmvb4OV4O3dYjw
-	ueZtreKlDG3IaBHcFF+OcCE8bQk4ON9iE7R+0vmQFPumehKP5KW3XU/cee3NAMJttwG2DtmV+EB
-	JK3Nz44sZR8MVgjye4Vxadx9qRaMJWBD3nq54U3/RMT8aHhFwJTgNHSSb4r0qe5txW9C/6I/V1g
-	wxeBUwcOXSmcNQ9Qm+bfxC7t8tDCYmiHlc2t2GNKVrhyuYP00HAER8uxpv76pxDRTYGaFGIKsDo
-	3G71zE4zP2bvezIBAptgqljQHvXw9GbWWdSdGH+XtFvBtUt2NPCmBKH5ZJY0llqkn1VMhomULuL
-	J13lfmf7Ktaptw4eHkISTJpt4z6qhHs7R4lXkmpMpGonNsyEqtsNwcD7L7XQTfYI7gXDVLUSSGf
-	U71+BV93DjlBEsw/ZJ2IfXkWx7dmNhPW7LwWnaYxUfbAQJWmoZQRqLXEYQ9lWxyeHqijnPPeWsD
-	fkKksVjEHg+nKFzLvfcHbtc10=
-X-Received: by 2002:a05:6402:13c7:b0:6c7:6604:5673 with SMTP id 4fb4d7f45d1cf-6cb34d8fd1amr1136414a12.7.1797513124718;
-        Thu, 17 Dec 2026 05:12:04 -0800 (PST)
-Received: from ?IPV6:2001:9b1:4012:dd00:7078:c9a5:6da6:c135? ([2001:9b1:4012:dd00:7078:c9a5:6da6:c135])
-        by smtp.gmail.com with ESMTPSA id 4fb4d7f45d1cf-6c805b28459sm2914861a12.15.2026.12.17.05.12.03
-        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
-        Thu, 17 Dec 2026 05:12:04 -0800 (PST)
-Message-ID: <06dc9634-b170-4355-a1ac-dd1ddf711fec@gmail.com>
-Date: Thu, 17 Dec 2026 14:12:03 +0100
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=DHzr8Hk3
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 664EE1F01565;
+	Thu, 17 Dec 2026 13:29:08 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797514150;
+	bh=mhpapJj6GLKLrXK1CE20SddtPWfMfvJbTKJMc9CwsBY=;
+	h=Date:Subject:To:Cc:References:From:In-Reply-To;
+	b=DHzr8Hk3ulK16Yd9uciuf2UrygC8u0pQoTNtV/+0UXYqr7j0NnP+7rMkV+cXtRjbl
+	 UrnupNz7nfO0fTmAUCWpuv7hzaoxHpAK14P+7FXwYg45nndpvpSbZplg6JAqPIX3ea
+	 UuqoOyjgbJEUH1bNiCMqhUoR9rH262bkubaJQU5ECEr35301uIu1tfU8zvBC2TmBHT
+	 NBxvww2xWfzOnm42/xM7DaPHaibQGFCQp7FNeiKw4UkTOFVrTVxlT0zXadyoaDcA4i
+	 zKbs0GTvWIJsMC+bfPwRycMLFD5aIkGy4hE7Nq5t7jkA3sP7SmyvNd7Wy/7HwYHSDB
+	 PJqx6UuDWSFLQ==
+Content-Type: multipart/mixed; boundary="------------PBAqTLlhRfNAjqiw2vjusvvE"
+Message-ID: <70034779-ba76-4797-ab19-aa464fed68f0@kernel.org>
+Date: Thu, 17 Dec 2026 14:29:04 +0100
 X-Mailing-List: regressions@lists.linux.dev
 List-Id: <regressions.lists.linux.dev>
 List-Post: <mailto:regressions@lists.linux.dev>
@@ -94,53 +51,99 @@ List-Unsubscribe: <mailto:regressions+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:regressions+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH wireless] wifi: rtw89: 8852a: correct reported RX freq to
- prevent mac80211 drops
-To: Thorsten Leemhuis <regressions@leemhuis.info>
-Cc: Ping-Ke Shih <pkshih@realtek.com>, Benjamin Berg
- <benjamin.berg@intel.com>, Johannes Berg <johannes@sipsolutions.net>,
- linux-wireless@vger.kernel.org, regressions@lists.linux.dev
-References: <ffebe6f4-e8a2-4e5d-918a-d7e27ccddb68@gmail.com>
- <5e72f496-1dbe-42af-b9d7-b8b47f52fc58@leemhuis.info>
+Subject: Re: [REGRESSION] PipeWire startup delay after d1706f9da9f4
+To: German Pacenza <germanp1982@gmail.com>,
+ Thorsten Leemhuis <regressions@leemhuis.info>
+Cc: linux-pm@vger.kernel.org, driver-core@lists.linux.dev,
+ regressions@lists.linux.dev, LKML <linux-kernel@vger.kernel.org>,
+ "Rafael J. Wysocki" <rafael@kernel.org>
+References: <CAMkDn1mSpwRn8Aggg-rbDh+Ck8YC72g8LvkuMF5738nJBHurGA@mail.gmail.com>
+ <6bf3c23d-b6a3-4932-8cdc-a6956191bb9e@leemhuis.info>
+ <5183fe3d-766f-43b5-aebd-e47b2358b1c1@kernel.org>
+ <CAMkDn1m_GAsunRW__EvDL-3nyedviArhc+M-3WP1awi_kuwXWg@mail.gmail.com>
+ <56abfef7-b463-4800-97dc-f6f53204206c@kernel.org>
+ <CAMkDn1=U0uMOODsjPz6q9rJUV1ezFtuvaBEpLbAGT2pyHYUNPQ@mail.gmail.com>
 Content-Language: en-US
-From: =?UTF-8?Q?Fredrik_S=C3=B6derstr=C3=B6m?= <tirithen@gmail.com>
-In-Reply-To: <5e72f496-1dbe-42af-b9d7-b8b47f52fc58@leemhuis.info>
+From: Joshua Crofts <crofts@kernel.org>
+In-Reply-To: <CAMkDn1=U0uMOODsjPz6q9rJUV1ezFtuvaBEpLbAGT2pyHYUNPQ@mail.gmail.com>
+
+This is a multi-part message in MIME format.
+--------------PBAqTLlhRfNAjqiw2vjusvvE
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 7bit
 
-On 12/17/26 07:54, Thorsten Leemhuis wrote:
-> There is a discussion about problems caused by that commit including a
-> proposed fix here:
->
-> [PATCH REGRESSION] wifi: mac80211: also accept RX frames reported on
-> channel center frequency
-> https://lore.kernel.org/linux-wireless/20261203-wifi-breakage-7-4-rc1-v1-1-c11ca35ceb89@gmail.com/
->
-> Does that resolve all your problems as well or is yours something
-> completely or partially different?
+On 17-Dec-26 13:40, German Pacenza wrote:
+>> Hi German, sorry for the late reply.
+>>
+>> Thanks for this. One last check - could you run the following commands on the bad kernel
+>> and the reverted kernel?
+>>
+>> grep . /sys/bus/hdaudio/devices/*/power/control /sys/bus/hdaudio/devices/*/power/autosuspend_delay_ms
+>> dmesg | grep -iE 'hda|snd|reconfig'
+>> cat /sys/module/snd_hda_intel/parameters/power_save
+>>
+>> Thanks!
+> 
+> Sure:
+> 
+> ------------------------------------------------------------------------------------------------
+> GOOD 7.3.9 (from manjaro)
+> 
+> $ grep . /sys/bus/hdaudio/devices/*/power/control
+> /sys/bus/hdaudio/devices/*/power/autosuspend_delay_ms
+> /sys/bus/hdaudio/devices/hdaudioC0D0/power/control:auto
+> /sys/bus/hdaudio/devices/hdaudioC0D0/power/autosuspend_delay_ms:10000
 
-Hi Thorsten,
+Excellent. This narrows it down to the behaviour of the sound/hda, as autosuspend
+is configured on the child codec device and the codec driver can be unbound and
+rebound via sysfs - which causes pm_runtime_reinit() to be called - only for it
+to re-enable runtime PM without re-enabling autosuspend.
 
-Yes, I just tested Catalin's mac80211 patch on vanilla v7.4-rc7
-(taint=0, unpatched rtw89) on my RTL8852AE and it fixes the scan-time
-drops as well: gateway ping loss during Wi-Fi scans (iw scan trigger,
-45 pings per scan) went from 45% (74/135 over 3 scans) to 0% (225/225
-over 5 scans), matching the 0% (225/225) result with my rtw8852a patch.
+I've attached a patch that should resolve this issue, can you please test it?
+If all goes well I'll send it to the sound subsystem.
 
-The main difference from Catalin's report is the hardware and trigger:
-his was on Wi-Fi 7 (RTL8922AE) after power-save, while mine is on
-Wi-Fi 6 (RTL8852AE) during scans. Since 2e57a53c00d8 covers rtw8922a
-and rtw8922d (and is not in v7.4-rc7), RTL8852AE still needs either
-the mac80211 change or the rtw8852a update to work cleanly on 7.4.
+Thanks.
 
-Either approach could work well for me, and I am happy to test any
-patch on this laptop.
+-- 
+Kind regards,
+Joshua Crofts
+--------------PBAqTLlhRfNAjqiw2vjusvvE
+Content-Type: text/plain; charset=UTF-8; name="sound_autosuspend_fix.patch"
+Content-Disposition: attachment; filename="sound_autosuspend_fix.patch"
+Content-Transfer-Encoding: base64
 
-It does not resolve everything, though: even with the scan drops fixed,
-I still saw intermittent Wi-Fi stalls on 7.4-rc7 compared to 7.3.8. I
-suspect the new P2P-device change (69628cef92cf) may be involved, but I
-have not nailed it down yet; I am testing with it reverted now and will
-open a separate report if confirmed.
+ZGlmZiAtLWdpdCBhL2luY2x1ZGUvc291bmQvaGRhX2NvZGVjLmggYi9pbmNsdWRlL3NvdW5k
+L2hkYV9jb2RlYy5oCmluZGV4IGM3ZjI5YWQ2NGUwMi4uMWE2MDk2ODM5NTBjIDEwMDY0NAot
+LS0gYS9pbmNsdWRlL3NvdW5kL2hkYV9jb2RlYy5oCisrKyBiL2luY2x1ZGUvc291bmQvaGRh
+X2NvZGVjLmgKQEAgLTI1Myw2ICsyNTMsNyBAQCBzdHJ1Y3QgaGRhX2NvZGVjIHsKIAl1bnNp
+Z25lZCBpbnQgZHVtcF9jb2VmOjE7IC8qIGR1bXAgcHJvY2Vzc2luZyBjb2VmcyBpbiBjb2Rl
+YyBwcm9jIGZpbGUgKi8KIAl1bnNpZ25lZCBpbnQgcG93ZXJfc2F2ZV9ub2RlOjE7IC8qIGFk
+dmFuY2VkIFBNIGZvciBlYWNoIHdpZGdldCAqLwogCXVuc2lnbmVkIGludCBhdXRvX3J1bnRp
+bWVfcG06MTsgLyogZW5hYmxlIGF1dG9tYXRpYyBjb2RlYyBydW50aW1lIHBtICovCisJdW5z
+aWduZWQgaW50IHVzZV9hdXRvc3VzcGVuZDoxOyAvKiByZXN0b3JlIGF1dG9zdXNwZW5kIG9u
+IHJlYmluZCAqLwogCXVuc2lnbmVkIGludCBmb3JjZV9waW5fcHJlZml4OjE7IC8qIEFkZCBs
+b2NhdGlvbiBwcmVmaXggKi8KIAl1bnNpZ25lZCBpbnQgbGlua19kb3duX2F0X3N1c3BlbmQ6
+MTsgLyogbGluayBkb3duIGF0IHJ1bnRpbWUgc3VzcGVuZCAqLwogCXVuc2lnbmVkIGludCBy
+ZWxheGVkX3Jlc3VtZToxOwkvKiBkb24ndCByZXN1bWUgZm9yY2libHkgZm9yIGphY2sgKi8K
+ZGlmZiAtLWdpdCBhL3NvdW5kL2hkYS9jb21tb24vY29kZWMuYyBiL3NvdW5kL2hkYS9jb21t
+b24vY29kZWMuYwppbmRleCBlMzY3Y2MxYzZlNzguLjI5NmU5MjNmYTM0ZiAxMDA2NDQKLS0t
+IGEvc291bmQvaGRhL2NvbW1vbi9jb2RlYy5jCisrKyBiL3NvdW5kL2hkYS9jb21tb24vY29k
+ZWMuYwpAQCAtODE4LDYgKzgxOCwxMCBAQCB2b2lkIHNuZF9oZGFfY29kZWNfcmVnaXN0ZXIo
+c3RydWN0IGhkYV9jb2RlYyAqY29kZWMpCiAJCXJldHVybjsKIAlpZiAoZGV2aWNlX2lzX3Jl
+Z2lzdGVyZWQoaGRhX2NvZGVjX2Rldihjb2RlYykpKSB7CiAJCXNuZF9oZGFfY29kZWNfZGlz
+cGxheV9wb3dlcihjb2RlYywgdHJ1ZSk7CisKKwkJaWYgKGNvZGVjLT51c2VfYXV0b3N1c3Bl
+bmQpCisJCQlwbV9ydW50aW1lX3VzZV9hdXRvc3VzcGVuZChoZGFfY29kZWNfZGV2KGNvZGVj
+KSk7CisKIAkJcG1fcnVudGltZV9lbmFibGUoaGRhX2NvZGVjX2Rldihjb2RlYykpOwogCQkv
+KiBpdCB3YXMgcG93ZXJlZCB1cCBpbiBzbmRfaGRhX2NvZGVjX25ldygpLCBub3cgYWxsIGRv
+bmUgKi8KIAkJc25kX2hkYV9wb3dlcl9kb3duKGNvZGVjKTsKQEAgLTM0NDcsMTIgKzM0NTEs
+MTQgQEAgdm9pZCBzbmRfaGRhX2NvZGVjX3NldF9wb3dlcl9zYXZlKHN0cnVjdCBoZGFfY29k
+ZWMgKmNvZGVjLCBpbnQgZGVsYXkpCiAJCWRlbGF5ID0gMzAwMDsKIAogCWlmIChkZWxheSA+
+IDApIHsKKwkJY29kZWMtPnVzZV9hdXRvc3VzcGVuZCA9IDE7CiAJCXBtX3J1bnRpbWVfc2V0
+X2F1dG9zdXNwZW5kX2RlbGF5KGRldiwgZGVsYXkpOwogCQlwbV9ydW50aW1lX3VzZV9hdXRv
+c3VzcGVuZChkZXYpOwogCQlwbV9ydW50aW1lX2FsbG93KGRldik7CiAJCWlmICghcG1fcnVu
+dGltZV9zdXNwZW5kZWQoZGV2KSkKIAkJCXBtX3J1bnRpbWVfbWFya19sYXN0X2J1c3koZGV2
+KTsKIAl9IGVsc2UgeworCQljb2RlYy0+dXNlX2F1dG9zdXNwZW5kID0gMDsKIAkJcG1fcnVu
+dGltZV9kb250X3VzZV9hdXRvc3VzcGVuZChkZXYpOwogCQlwbV9ydW50aW1lX2ZvcmJpZChk
+ZXYpOwogCX0K
 
-/ Fredrik
+--------------PBAqTLlhRfNAjqiw2vjusvvE--
