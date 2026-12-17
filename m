@@ -1,102 +1,88 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=74.125.224.47
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1797540924;
-	b=CHo2kOhTQDORrsWGsMfRFaWUiT3mAUt8U1pO6lhRHCmoulqpXDsqvvEz73P53YsP2BjI
-	 BAtwOPzpfFFYT4z38ChYO+0KOSqRnGUXEMkZzgQcy2YsmLa9so/W8M5ZXtMgcsRXUEYT2
-	 hi6DeU/NcagWgoslyOrTwMuQWWrAcfkSfMZaEX1O4GM0lS/bqxKemEGtI489Nuqymggck
-	 9jjjdC3CU79Rm7BJnS1YT79SOlAfC9DSfDJlLThhxEuCUQtv4iKG5tX6xlZ4K0q/wFy4u
-	 sRHORN6FJkOcKUp5TvfZYTr+IP7CwgXHUBB2r8F2HC14pwMbsNM2od9PIyijA28Pl2g==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797540924;
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.167.45
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1797545844;
+	b=CU8ffGjKy1ifAD74eIT3I6Z06BFGVRpTaX1//M1V2tZKBwKnSncWCZHouogbeND7KHGs
+	 DTM+Gax1ryW9EoPVtbGEGHtQ5AXmUDLiK1vnxDnl/eieMcqs0xt2vtMGnvSm8kZa4IhZc
+	 TGq46wl1h3NqbbBRSfnq9GoIkaxn3rvNjmIAZ41o5FnG5VrGmZxVJyZ6VQGiEvlgmMm93
+	 eD3sZbkVUCKus2giQFCOKZIawel2HXwG4EgiePtYQLiEzmTlbQUQuMQZ7BX1jOgNEwa28
+	 PHc/zCtG3iZaQaSERyY7YH2W4YREwCaassF1vs/hO2Q+wzninRIyBNKpjRbZxYym9nQ==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797545844;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
-	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
-	 Message-ID:Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
-	bh=iLgy1dRfzZyLPdEXhJpVgcvkUbnagS3SfmS/YziblA0=;
-	b=lXBuSu74Y9629sh6KGfDQmO7UeIwrqyh9el/0/GSuLCsYlxBUqFHueJv5L0sA4DmsawE
-	 DW5Df4BtzXC9z9D42/qYmkGFiYVocMlM5GaliWRVr8Hr3TMV/oIimS9NCwn//ccqa3ND3
-	 iUGDFOrIaHvRZnco5iTl7kR742O+3PPAtnt0gzsecxCQf412s7lC3pmk54PnUgOfoSlaL
-	 t1uglRVOgbCU8NF7Kny+ipixEZdA9DILhWS4SGG9fhOuSa/7c1Sb6mO61lpShjyL9w4Kj
-	 i7QFVeT5h9Bfudq9ryPeOpXV17UGL0Wk6gU0q2UdcCd4HOubwu9FN4TpTQnw7l2hvUw==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 Message-ID:Date:MIME-Version:User-Agent:From:Subject:To:Cc:
+	 Content-Language:Content-Type:Content-Transfer-Encoding;
+	bh=pLhrqaui50KkWdFtoshwLXd3TF25m8nTjBQZoTnVaP8=;
+	b=f8+pwOzLf8sFHGKki4kOczZLn9wCJZNO9yhTBwHii+7Dvj4u6bP56w9aZYlB7ogFk31P
+	 zumBFsy0PdFtOS0hSBle3GzOswKLClB2wTUBeIlnhuYfP6UvNE7TJe4kqej4Rluftd00H
+	 neBgb/Jsn7A195mvjBTkhOAcepN3fnhWdVEzkFLq88+I5Gut1VAyN4fnHFBTq3Kdp9CB1
+	 hUpuqIp4Gf+UaY7XG7nKsOkyenLIxg1Z+gcw9mGdHgKI4dVQdxydnKkp/xfVex2lyazut
+	 iwZJId7wHN2bStePATjTn3heO3fUtVtpVpw1eXQVr1CJpsf4tVOdDJMTqoRVq57HViA==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=CE35Rl2v;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=74.125.224.47
-Received: from mail-yx1-f47.google.com (mail-yx1-f47.google.com [74.125.224.47])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=syOQMXqM;
+	arc=none smtp.remote-ip=209.85.167.45
+Received: from mail-lf1-f45.google.com (mail-lf1-f45.google.com [209.85.167.45])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2902F606A32D
-	for <regressions@lists.linux.dev>; Thu, 17 Dec 2026 20:55:24 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 2902F606A32D
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 68E11606A31D
+	for <regressions@lists.linux.dev>; Thu, 17 Dec 2026 22:17:24 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 68E11606A31D
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=CE35Rl2v
-Received: by mail-yx1-f47.google.com with SMTP id 956f58d0204a3-680b0717916so1292607d50.1
-        for <regressions@lists.linux.dev>; Thu, 17 Dec 2026 12:55:24 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1797540922; cv=none;
-        d=google.com; s=arc-20260327;
-        b=gmYJW/pBhd5mtHILy6Y0/vhTpeHgYhzVzoKkmIHe0hKuc3PuHOPK1bG4ss9q9FlO0j
-         xSBuA2U+YxVP6xyjiaB47Cc0l4WnXgk7Mq1SVd/qkwzELTGjufqeAoOues7XrmqP8irk
-         nWqYscKL28sjVg2K7C7WrfzKZU1SelZwNBf6YV+NPWpVPPhO3ThYvfgdhb+ODtPiLbxe
-         9o3JMGwamub8mtGnQGIoy4YUJ1QYQx8OdXZvuh5wKzydnIz1bRCSl17slOngFEfmdwDs
-         1sRX230qh7gIXN7gKMTEjKdwahrS8WaZU0VLKQ8buHYLHKfqfw5sX6KHugWB1nOGgVhf
-         IGxw==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
-        h=content-transfer-encoding:cc:to:subject:message-id:date:from
-         :in-reply-to:references:mime-version:dkim-signature;
-        bh=iLgy1dRfzZyLPdEXhJpVgcvkUbnagS3SfmS/YziblA0=;
-        fh=QqjJpWltrumFZWcxue/WmaRFk7G/VnN5wbI7MrYWxL0=;
-        b=fiuA6CnZRQhd2V3baG100JqwHyK5hfgaTFIM3Wh9m8I9G6mK97GvaqFt4KrPQbi51M
-         DS75tvWbdfAzcDPYlhI6d3VAV6+h+i/stjRrXfLzuOxitzI1dA50ftLJmDISHLJM7Hsj
-         UL2uW8rQFB+s/NNVw08mPuOhXqOvOM4kZ06YmMH0xwDvwtrgBVSMBh9gk9oJhDjt73DC
-         60CdGDYzGZaMpOMUh0urLr5fJ5n91wSbAKaRSKWcQQFpPkjgB3qisR/T8jh3apduHKVn
-         rXgMNdTKZVnlzO+GPwKuS7xd1bP5ghTdNjvPrH7bO+ouZtK85/xhymAbZ5UY1CwMoXin
-         w5Ew==;
-        darn=lists.linux.dev
-ARC-Authentication-Results: i=1; mx.google.com; arc=none
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=syOQMXqM
+Received: by mail-lf1-f45.google.com with SMTP id 2adb3069b0e04-5c3a5476ed9so897893e87.1
+        for <regressions@lists.linux.dev>; Thu, 17 Dec 2026 14:17:24 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797540922; x=1798145722; darn=lists.linux.dev;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=iLgy1dRfzZyLPdEXhJpVgcvkUbnagS3SfmS/YziblA0=;
-        b=CE35Rl2vkTCyCSBxlo67ApjHVAOG6pG/Tg1c0YjECc8lH4erynCIkSY3MRbcTfsEW6
-         vySRAM9UOuSJ0IbxBvXnOOAA5R3Tr6fHICHDDJIqKM4s4DSy92PuSyQwmZHSS9QnyONS
-         OwmFtVf2odqs4YiPtEalNz2465S6MmCZpA5bXGZ6iNpE3DfFGHU/q/27AWxlCEqPvmTI
-         5u26Zp4fbSZ0YF+0stlFkpdlF/xoFjtZpqdg+dg/ypQyTHAmKTM/0QFIv6wN/eQO0WZL
-         +KnthKgN5G/qO4Bfc4QwovdvTP4zkk/hkdkvfQxcRQMvhL6LIxUmvhaYoNbOrIPiIY5z
-         mp5w==
+        d=gmail.com; s=20260707; t=1797545842; x=1798150642; darn=lists.linux.dev;
+        h=content-transfer-encoding:content-type:content-language:cc:to
+         :subject:from:user-agent:mime-version:date:message-id:from:to:cc
+         :subject:date:message-id:reply-to:content-type;
+        bh=pLhrqaui50KkWdFtoshwLXd3TF25m8nTjBQZoTnVaP8=;
+        b=syOQMXqME6X+rfGk9LqV6ImAXKnzbGJKucvmJTObCDnxaHy0PQCitRhAzRtMtlzv7q
+         gWsAEUyM4w0jOssArfSYf6PeqYSSscNt9dxY4UvkJpC7e7rWTNHcuDRFPgx6BgM2MM3W
+         4ToVXWl9zQMXgEoma+VoXA75xN9Caq1BVY2aev6UD+UgCAe18ZYXBZr0che6YuAxw9vz
+         zmOHOeFzTRhq1r3NTpMBxseqECKRGR+xBA4V3DUi6zx9dA74L5xCAWFC3Y0Xb1cl37WO
+         4TnKQuQUM4hZE3sNDEua2Iik4fCaDopIczVoWD9lmPp4Mr+1HoCNN3FW3DogXXXIMN5O
+         PyQQ==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797540922; x=1798145722;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:x-gm-gg
+        d=1e100.net; s=20260707; t=1797545842; x=1798150642;
+        h=content-transfer-encoding:content-type:content-language:cc:to
+         :subject:from:user-agent:mime-version:date:message-id:x-gm-gg
          :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=iLgy1dRfzZyLPdEXhJpVgcvkUbnagS3SfmS/YziblA0=;
-        b=CMIaT3u8V7Jnl/E3COSQBxLGdhoGuL9py6xNKn3CK5ZCMIMKa199tdTsOR09pkgLaD
-         ZnmWS6fhV7aQMHo370J9IIgjlVWVRUinIcyN0q09BCKPuOWZIAlDMZb7UloPwIWLEcoP
-         mVH0DGlpzhapX5acgrtqYR7CnDLB2tfKKXDghY/E+AMLlK233FTPvRE+Bw6NIYm9wU8H
-         j+PrNoJC+f6aohBhYD1oai6eajQjifBPEBlqk7KPiw28bwlUQfiaqkTNISViLbqcbG0/
-         wdY6TFMjh6ZLXfwqBYK/7ksB8fxxncepk9YnWVIjGDkFWxVh1YpWu7GV8Bt29FQJJxgs
-         9C8w==
-X-Forwarded-Encrypted: i=1; AL+hErEs56hxMAWnYoV2NGpwPlnGCxkrJU20mpEfXxAEipw85wmBoVArUyDk1rJNoLgLwmwCIH/y5IRRVNtKEQ==@lists.linux.dev
-X-Gm-Message-State: AB4q+uE0IYaj4Bs6x5LIR2J0JaWTbQm/kwCehHbs3nB6WClLOE7LA5uH
-	qYrX5mpufzld1HrsPK1pK0Xj1qiJOpHOckg7iZBoAFXmrJo1PEGdQneJs465xdWperIAl7KntK7
-	Xhz6nCr7e4DQHHIxoT2gV+lY3ksXzFDc=
-X-Gm-Gg: AZFdTZctPn4jIqD97RcW/T5cOjoPJb088rSpSC9Is+hhabKOKVSbmr6sZyJZzy3mInU
-	wLSMOWJPGc5C6smRRysC6WJTVp/Io32GTZi+1Vp41RDmZ4GWfBDhgBLpMLTRMDZOBwhurzXa9y8
-	LwTRppSpXWs8BhkFLWyMDnGwIOJAYdcqOdfVoWw0LgXrvUJYCsf5LtcmvEHNi0MqhJqMHVjKmzX
-	jbUguVv2l04a1l7MU8j8E/rnjwKwBGk52ejqVIeL8iq99GHwqLVeCOt3Sw+fzj1ZMJL2QRP3oxY
-	heSNmmQDleVPCgWt7trxVfaAC/GwA0qzh7UWO+Q0+XuV1OZ2eqWF3jRysMinW2uqAfsCyH7vTnN
-	Y5subd6wpgPp9yauhkhzFqGxkb1f6zMRw5ghNf9r96tPZ7iiqghcHsI0vBXkOJ9JcYw7xuSfX0V
-	YnhRUckJ3WDgy3wiHO3sBDLLyjmpQKiHr0HcJZTBtqnMah5JXg96x0hrn0ijncXtmUOrDGqTNJf
-	9oixt5T
-X-Received: by 2002:a05:690e:4199:b0:680:c94e:c2d9 with SMTP id
- 956f58d0204a3-680c94ecc09mr412450d50.26.1797540922576; Thu, 17 Dec 2026
- 12:55:22 -0800 (PST)
+        bh=pLhrqaui50KkWdFtoshwLXd3TF25m8nTjBQZoTnVaP8=;
+        b=R+F+Emt/fN+/x9Tl3JsRxK8uxOG+o7Nm9MEiwRPsGtXmHqCunc3s6busbCpDt4gWi2
+         ytdcs8lnpWqBHbSwIGfr69ML+QLomhAkrN41XCPV/dAoTW2u4jdrZ8ZhR4SbhfqnZ7Hu
+         stHjlJY6EzIzojZNPjEJCNlDVevZi/ctIupCVy6VdEZHRFaWZEaUigUNDrM3Sy+wdD1S
+         gtAbU+dN6oQYAcoIMX/k+jXFzEtd8akXuUIqOqvjmilRTKYdr0hPq9xbyci/+24smO5f
+         tr9obqmxY03YKrzsL8NaIKzoSx01Dpg/SoiPiVAaew92T/sTgmzmk/uwU9ZO68/j85p9
+         WPfg==
+X-Forwarded-Encrypted: i=1; AL+hErEKyq+cGN6AVUw/3cACMuPSAwzYJrsmxVEeDWFps/EvpSLh1xOx2zlAoCWRlSJXLVFrXKvn2ZiSleiGAQ==@lists.linux.dev
+X-Gm-Message-State: AB4q+uFAvyoMse4Pp71y/bcZV1eyPOYVJL+uk49aKwLexc0p8SbRtRWE
+	prw1ca3m3yHREqO93zt5TWy3K7N/dw6yqhYLiKkfKbdKXGi0QOUkVpBY
+X-Gm-Gg: AZFdTZdxGuHgzy+k4nmfInwRW1CdYVCoBTgMmehBjXPe6j2rFg6MTXn7EppFrmORx1t
+	KoGnDpPeQGv34mHG3sx+rXhHmcXLJjriin+w7YDDxSfk8HMq8CyxxTWFo1Wnx5psvvAIHouDcs+
+	Sakqi2dNzN8lsWVCnq5H6lerbiC5E090KbSE8LzykVZLtpPWb1Ibfd7Txz085yz7KgLe9Jda6Il
+	0QEmVwCF1IAMOWjzJxLVky+CGnNCep6UBz0M4ff2W+0q/w8JH4LS6LXCUdR5ZDVl29m3jNXwBh5
+	NHYgmTuKUhlJFuViLlmbgT0PFW8z/wjmD3x/q/JAXeZQJBeqLhZcDdnlFg+y4p5Y5yVFWtbQR6j
+	Tnqh4BY2VvQZDFRd42pCHTtBZBffgw0pH983nLNAEEeWZ19z2CmgeFinmfLjp2pULmwTpDY26A4
+	TpkXd/EyqI+8nLONCiRTLVzOyz6WDmeHWR7AxaATifwq6RKjfUakx7RGxljE+hv+7PzqaOUJBez
+	fKNUk1/OHwncGObZg77OvGGnZWuCtvQFNE1Q1ZHr/U3lWIlL2lJWkmoKZYMtHzrrWoeIotRcrqt
+	+W91Uai025mZ8W5sASqWmrmXh67HpCM+gBFlAn9baCtHJakUBb6FFNhyl8NwMnaQdpA1hvZkvFK
+	guOf1m3NbFroL6gVlK3rrStmX8RuBbxaZPVpnMgXG/Di0a1x6DkATUdeM9RN5CIO3caIizM0NK2
+	gOIr84vE3IbjPw/l/kD51CdBg=
+X-Received: by 2002:a05:6512:a88:b0:5c5:9b4:b485 with SMTP id 2adb3069b0e04-5c55ac75919mr881536e87.1.1797545842248;
+        Thu, 17 Dec 2026 14:17:22 -0800 (PST)
+Received: from ?IPV6:2001:9b1:4012:dd00:7078:c9a5:6da6:c135? ([2001:9b1:4012:dd00:7078:c9a5:6da6:c135])
+        by smtp.gmail.com with ESMTPSA id 2adb3069b0e04-5c56af7c7b2sm107695e87.12.2026.12.17.14.17.21
+        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
+        Thu, 17 Dec 2026 14:17:21 -0800 (PST)
+Message-ID: <38ee62aa-a3d6-4fe2-9645-4ca904207b5f@gmail.com>
+Date: Thu, 17 Dec 2026 23:17:20 +0100
 X-Mailing-List: regressions@lists.linux.dev
 List-Id: <regressions.lists.linux.dev>
 List-Post: <mailto:regressions@lists.linux.dev>
@@ -106,95 +92,102 @@ List-Unsubscribe: <mailto:regressions+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:regressions+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-References: <20261215-fix_hfp_0a2a-v1-1-c9462f4592d7@oss.qualcomm.com>
- <24b3c354-8d55-4d8d-98e3-1ce91e572f55@redhat.com> <CABBYNZKUhAXdLTjNWDGbdAo43nD5=c_s+8HQ56LjRxoE_L-nxw@mail.gmail.com>
- <6b5ebc6a-9aec-4cb3-a797-d332bec6343d@redhat.com> <90d678e0-c07a-4080-9bdc-c6ce3cf2e97e@redhat.com>
-In-Reply-To: <90d678e0-c07a-4080-9bdc-c6ce3cf2e97e@redhat.com>
-From: Luiz Augusto von Dentz <luiz.dentz@gmail.com>
-Date: Thu, 17 Dec 2026 15:55:10 -0500
-X-Gm-Features: Aa3M54rJ4yaYXjSvqjYuqSp2RZt2Bk1mgfQDJGW2NhefCtvteQqFFUTs-XfTlvY
-Message-ID: <CABBYNZL7cPwFFrf2EMRpswTrKOzHwL8gn9+EmUVz1TGYxGUZQQ@mail.gmail.com>
-Subject: Re: [PATCH] Bluetooth: btusb: Fix broken HFP over HCI data path for
- Intel 8087:0a2a
-To: Paolo Abeni <pabeni@redhat.com>
-Cc: Zijun Hu <zijun_hu@icloud.com>, Zijun Hu <zijun.hu@oss.qualcomm.com>, 
-	Luiz Augusto von Dentz <luiz.von.dentz@intel.com>, linux-bluetooth@vger.kernel.org, 
-	linux-kernel@vger.kernel.org, stable@vger.kernel.org, 
-	Marcel Holtmann <marcel@holtmann.org>, regressions@lists.linux.dev, 
-	Kiran K <kiran.k@intel.com>, Adam Reeve <adreeve@gmail.com>, Jakub Kicinski <kuba@kernel.org>, 
-	Willem de Bruijn <willemb@google.com>
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
+User-Agent: Mozilla Thunderbird
+From: =?UTF-8?Q?Fredrik_S=C3=B6derstr=C3=B6m?= <tirithen@gmail.com>
+Subject: [REGRESSION] wifi: rtw89: P2P-device shadows STA in ADDR_CAM on
+ RTL8852AE
+To: Ping-Ke Shih <pkshih@realtek.com>
+Cc: Po-Hao Huang <phhuang@realtek.com>, Zong-Zhe Yang
+ <kevin_yang@realtek.com>, linux-wireless@vger.kernel.org,
+ regressions@lists.linux.dev
+Content-Language: en-US
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 7bit
 
-Hi Paolo,
+Hi Ping-Ke, Po-Hao, and Zong-Zhe,
 
-On Thu, Dec 17, 2026 at 2:21=E2=80=AFPM Paolo Abeni <pabeni@redhat.com> wro=
-te:
->
-> On 12/17/26 20:01, Paolo Abeni wrote:
-> > On 12/17/26 19:43, Luiz Augusto von Dentz wrote:
-> >> Hi Paolo,
-> >>
-> >> On Thu, Dec 17, 2026 at 1:37=E2=80=AFPM Paolo Abeni <pabeni@redhat.com=
-> wrote:
-> >>>
-> >>> Hi Luiz,
-> >>>
-> >>> On 12/16/26 03:31, Zijun Hu wrote:
-> >>>> Broken HFP over HCI data path is also reported for the Intel btusb
-> >>>> controller 8087:0a2a
-> >>>>
-> >>>> Core spec requires [Input|Output]_Transport_Unit_Size of
-> >>>> HCI_Enhanced_Setup_Synchronous_Connection to be 0 for HCI data path,
-> >>>> but this controller rejects 0 with "Invalid HCI Command Parameters".
-> >>>>
-> >>>> Fix by setting HCI_QUIRK_BROKEN_HCI_TRANSPORT_UNIT_SIZE for this
-> >>>> controller.
-> >>>>
-> >>>> Fixes: 3efdadae3a25 ("Bluetooth: hci_conn: Fix SCO/eSCO Transport_Un=
-it_Size for HCI data path")
-> >>>> Cc: stable@vger.kernel.org
-> >>>> Cc: regressions@lists.linux.dev
-> >>>> Cc: Kiran K <kiran.k@intel.com>
-> >>>> Reported-by: Adam Reeve <adreeve@gmail.com>
-> >>>> Closes: https://lore.kernel.org/all/20261216005717.114512-1-adreeve@=
-gmail.com/
-> >>>> Closes: https://bugzilla.redhat.com/show_bug.cgi?id=3D2596766
-> >>>> Signed-off-by: Zijun Hu <zijun.hu@oss.qualcomm.com>
-> >>> This fixes one of the few known 7.4 regressions. Since we are closing=
- the net-rc8 PR
-> >>> right now, do you have any objections if we pick the fix directly in =
-the net tree,
-> >>> with your ack?
-> >>
-> >> Ack, please go ahead and pick this one. I assume the one from the
-> >> Fixes tag has also been merged for 7.4, right?
-> > BTW the fix does not apply cleanly to net, because we don't have:
-> >
-> >      { USB_DEVICE(0x8087, 0x0a2b), .driver_info =3D BTUSB_INTEL_COMBINE=
-D |
-> >                           BTUSB_BROKEN_HCI_TU_SIZE },
-> > //                                          this ^^^^
-> >      { USB_DEVICE(0x8087, 0x0aa7), .driver_info =3D BTUSB_INTEL_COMBINE=
-D |
-> >                               BTUSB_BROKEN_HCI_TU_SIZE |
-> > //                         and this ^^^
-> >
-> > are that somewhat related fixes or we can ignore?
-> ah it looks like it depends (builds fails otherwise) on:
->
-> https://lore.kernel.org/all/20261213-fix_hfp-v2-0-2c796cdbe391@oss.qualco=
-mm.com/
->
-> I guess we would need a small PR with all the tree patches, directly pick=
- them
-> all, or eventually accept the regression.
+Wi-Fi on my Lenovo Yoga Slim 7 Carbon 14ACN6 (82L0, Realtek RTL8852AE)
+works fine on Arch Linux v7.3.8 (7.3.8-arch1-1), but regressed on
+untouched vanilla v7.4-rc7 (not tainted) using the same firmware and
+userspace. Besides a separate 5 GHz scan frequency bug [1], I tracked
+this second regression via git log and confirmed by reverting commit
+69628cef92cf ("wifi: rtw89: add p2p device declaration").
 
-Yeah, it needs 8ea8d85924c3 ("Bluetooth: btusb: Fix broken HFP over
-HCI data path for Intel controllers"), it looks like that we missed it
-as a Fixes tag, anyway I would carry both since there are 3 hardware
-variant affected, first 2 were fixed by the commit above and then
-latter another variant was found with the same problem.
+In short, wpa_supplicant now creates a P2P-device interface sharing the
+same MAC address as wlp2s0. Under NetworkManager, P2P-device takes
+ADDR_CAM slot 0 ahead of wlp2s0 in slot 1 on connect, and this ordering
+persists across wpa_supplicant restarts or wlp2s0 down/up. Incoming
+unicast frames match the P2P-device entry first: since it has no
+encryption keys, hardware decryption is bypassed (falling back to
+software decryption on the CPU), and RX rate reporting for wlp2s0 stays
+at 0.
 
---=20
-Luiz Augusto von Dentz
+Environment:
+- Card: RTL8852AE [10ec:8852] (CV: 1, RFE: 1), fw 0.13.36.2
+  (linux-firmware-realtek 20261124-1, identical on v7.3.8 and v7.4-rc7)
+- Userspace: Arch Linux x86_64, wpa_supplicant 2.12,
+  NetworkManager 1.58.1
+- Network: 5 GHz WPA3 (80 MHz, ch 52)
+
+Observed on vanilla v7.4-rc7 (reproduces automatically on connect under
+NetworkManager):
+- iw dev (excerpted, MAC masked identically on both interfaces):
+    Unnamed/non-netdev interface
+            wdev 0x900000002
+            addr xx:xx:xx:xx:xx:ff
+            type P2P-device
+    Interface wlp2s0
+            wdev 0x900000001
+            addr xx:xx:xx:xx:xx:ff
+            type managed
+- /sys/kernel/debug/ieee80211/phy*/rtw89/stations (excerpted, verbatim
+  fields, MAC masked):
+    VIF xx:xx:xx:xx:xx:ff
+        [0] xx:xx:xx:xx:xx:ff
+            bssid_cam_idx=1
+            addr_cam_idx=1
+            sec_cam_bitmap=25 00 00 00 00 00 00 00
+    VIF xx:xx:xx:xx:xx:ff
+        [1] xx:xx:xx:xx:xx:ff
+            bssid_cam_idx=0
+            addr_cam_idx=0
+            sec_cam_bitmap=00 00 00 00 00 00 00 00
+- ftrace during a 25-ping test: 31/40 calls to
+  ieee80211_crypto_ccmp_decrypt invoked software aead_decrypt.
+- rtw89/phy_info: RX rate [0, 0]: Legacy 0 BW:20 (hw_rate=0x0)
+- rtw89/btc_info: [port_0] rx[rate:0/busy_level:0/drop:0]
+
+Deleting P2P-device live on vanilla v7.4-rc7 ("iw wdev 0x900000002
+del", without reconnecting) immediately fixes all three metrics
+(software decryption fallback, phy_info, and btc_info), even with wlp2s0
+staying in addr_cam_idx=1:
+- ftrace during a 25-ping test: 0/27 calls to
+  ieee80211_crypto_ccmp_decrypt invoked software aead_decrypt.
+- rtw89/phy_info: RX rate [0, 0]: HE 1SS MCS-11 GI:0.8 BW:80
+  (hw_rate=0x18b)
+- rtw89/btc_info: [port_0] rx[rate:395/busy_level:0/drop:0]
+
+Reverting 69628cef92cf also resolves the issue. As a diagnostic test
+(not proposed as a fix), keeping P2P-device enabled on the same MAC and
+allocating NL80211_IFTYPE_P2P_DEVICE from the end of ADDR_CAM so wlp2s0
+precedes P2P-device (slot 0 vs slot 127 on RTL8852AE) also restored
+hardware decryption and RX rates across wpa_supplicant restarts,
+disconnect/idle, and a ~2-hour suspend.
+
+Note on [1]: Bug [1] only drops frames during scans, so the untouched
+vanilla v7.4-rc7 reproducer and "iw wdev del" A/B test above were run
+with zero patches. The revert and slot-127 tests were run alongside a
+fix for [1] so multi-hour and scan testing could run cleanly.
+
+I only have RTL8852AE hardware and did not test Wi-Fi Direct peer
+traffic or Wi-Fi 7 MLO. Happy to test any patch or suggestion on this
+laptop.
+
+/ Fredrik
+
+[1] https://lore.kernel.org/linux-wireless/06dc9634-b170-4355-a1ac-dd1ddf711fec@gmail.com/
+
+AI disclosure: An AI assistant (Antigravity/Gemini) helped analyze logs
+and draft this report. I ran all builds and hardware tests myself.
+
+#regzbot introduced: 69628cef92cf
