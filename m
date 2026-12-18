@@ -1,75 +1,55 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=188.68.63.162
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797598382;
-	b=bTvLgQt46WuoXi/0/BAwkya2Ta1cSNNObBWevw3HSxCf7XmCHXe9yMVf6i1PmxtOVDCw
-	 TOBEfZhCG6YYiqcNslxT/2sEZISOxm1zleL3vhvs+sVJ2cPQF35N3Uu3NoZXGAIxhsI7w
-	 dWPtjvREcergFsZBRAIm5qpRFWDRg5IaArENNlptZUeDc+COcRNU+rdFZW6fFPs78idYG
-	 ve/ubfHPmNytt53+w3al6sbTJsXNrQxzQVvgk5FE6R+AQHuUCGKWIQ0e89jeoHzqrP5W0
-	 yokMOt9NBQSr8xjP3yWa/1XjNE8KwZbFv4MyXpZQ814+6AQQhkUy0EjfFBioDLzyqzg==
+	t=1797600175;
+	b=EqD4uC/xy8tTLH7fa7Xw7DHHH8Dt8qJDf2AMMBiaVCBckK3fkZEPMxjOpvc8ZQbKFl/V
+	 DnhribG3FQ7dBE34JALmVqauKOQTwLnEWJKvyKDYAsPX/NjbjFwcIP7RCWpxskY5/1BNv
+	 DUofySut01JVkmYtOfRUEkc9kFfiEyW7YkAru3bNZBl7O9UZHU2Y9NcPRV2lpVR7qi4Vc
+	 Vkyk/pZ6PHzRK6chI99u2p+aIL1uzpycTimdFnxXxhVTcdEyVYbPy+8MwjKZHtOGBF0QM
+	 OHG3iGmoy9XaMKwQBAvSGnQDakZmafxSLHLq6AMCid8MBPJom8GeVkf30+pWBxwrCvg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797598382;
-	h=DMARC-Filter:Received:DKIM-Signature:Received:X-Virus-Scanned:
-	 X-Spam-Flag:X-Spam-Score:X-Spam-Level:X-Spam-Status:Received:Received:
-	 Received-SPF:Message-ID:Date:MIME-Version:User-Agent:Subject:To:Cc:
-	 References:From:Content-Language:In-Reply-To:Content-Type:
-	 Content-Transfer-Encoding:X-PPP-Message-ID:X-Rspamd-Server:
-	 X-Rspamd-Queue-Id:X-Rspamd-Action:X-NC-CID;
-	bh=fvIV8mIAqH0IGZtQ4dJgjhB6CHHOZnGyLgmHVHMsu5w=;
-	b=vvw3/f5ubnzOIjZdC1cNc13N83VYwLW+X8gjY87M4wbCsQU4wiBtDmpkeWuodFicSbE7
-	 UuqA8vxlqqmsn39eDteLwqF8hqcqq4i1l1JRF7ujhm2VJ54bZgdAYUkhghZ8Adr3t4eSJ
-	 fF/uFUgJtfwyDldkh3HFunx/BQmbW+b0ZSNL5NxsUb+s7oM+/LuZa5jye7QltgZvKy7RI
-	 jutwnvYt1rBp1uhQV7gPvW3eg/javMr2f7FyJXkyrvZyiuOUeVUgkxdniTq8qZsP+q5vI
-	 BEQtMAILfdI6L0h4hHPLH0a4PzkSe0bVpdlNfaiaWtQqiurEvk6+tEc29+IBAfTTflA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797600175;
+	h=Received:DKIM-Signature:Received:X-Forwarded-Encrypted:
+	 X-Gm-Message-State:X-Received:MIME-Version:References:In-Reply-To:
+	 From:Date:X-Gmail-Original-Message-ID:X-Gm-Features:Message-ID:
+	 Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
+	bh=V4DqPNQK8L6e53NAVHJiY7Zxgx0Ih86DNwoelwbMHWc=;
+	b=etOXWcrAhTrcE8JRTJxRcec/14BGQ+QsQOikL18Mae2IXYtDyn23KSqnFxD5Dq/GYQsH
+	 qKV/XFyNf0JB5RIpZ3nPiawRZaMk9mmsKGymNN7HEkTJW7bcPuCKOtvyxaY2oersFJsXr
+	 ApULuLCqr6ZriFaUyJ1nrRA2tlZ0HH2D63Ir4sNOJn1ZAomveXx/Sdpg8mTgFOZ3d1Ym/
+	 dpzSa26ER/czkN57Kr3LvF+R5Anr8jhLAwJBPg+V+T2tZNCWCAX0sO2RlREOLOJt6eLsd
+	 QMzm97siRK4vamMWPxuvQMzHi0v0yH8X9DAh8S+i05qMtFVR1fPLTcpxS7I+N775UQg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=leemhuis.info;
-	spf=pass smtp.mailfrom=leemhuis.info;
-	dkim=pass header.d=leemhuis.info header.i=@leemhuis.info header.a=rsa-sha256 header.s=key2 header.b=Zn99bFLe;
-	arc=none smtp.remote-ip=188.68.63.162
-Received: from relay.yourmailgateway.de (relay.yourmailgateway.de [188.68.63.162])
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=OVE+D09k;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C73BC606A6A9
-	for <regressions@lists.linux.dev>; Fri, 18 Dec 2026 12:53:00 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C73BC606A6A9
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=leemhuis.info
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=leemhuis.info
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E8223606A32E
+	for <regressions@lists.linux.dev>; Fri, 18 Dec 2026 13:22:54 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=leemhuis.info header.i=@leemhuis.info header.a=rsa-sha256 header.s=key2 header.b=Zn99bFLe
-Received: from mors-relay-8201.netcup.net (localhost [127.0.0.1])
-	by mors-relay-8201.netcup.net (Postfix) with ESMTPS id 4jrSGw4KCqz4KQL;
-	Fri, 18 Dec 2026 13:52:24 +0100 (CET)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=leemhuis.info;
-	s=key2; t=1797598344;
-	bh=fZTbnpDJNq11J/FmnEm4gbBbD4LL71GyKncOCVLwdhg=;
-	h=Date:Subject:To:Cc:References:From:In-Reply-To:From;
-	b=Zn99bFLeGHj305b81FCyvF1+KoTkz4GrupVN+PkWLmcPoJGcLxTAyYuYm7GKKKgtV
-	 krq5Pb+zxh+EIGeICDQ91K4KFCl5z/sV0YfrkQO1yXWvkKhY2y++kebVdIHskYzFZX
-	 nDmx3yTa26Es+fuGgD5hYg6MSKepsnO3HTE913F0RBJI5AGjiDnwVUWqSxKhds156Z
-	 9zVyNbjF2+FWUNaevbw6S8ecICZJezbN0cHYijQK0ahYiLq+aLCluCyHQ8KADgo2k+
-	 FVJrpt92IU4leuTSGqEXhCqtOVNhrlgw1J9RVufzf3rqbbP8bboie2poJv2fl2cjYV
-	 7ZSc09dP9wwWQ==
-Received: from policy01-mors.netcup.net (unknown [46.38.225.35])
-	by mors-relay-8201.netcup.net (Postfix) with ESMTPS id 4jrSGw3Zxgz4KNJ;
-	Fri, 18 Dec 2026 13:52:24 +0100 (CET)
-X-Virus-Scanned: Debian amavisd-new at policy01-mors.netcup.net
-X-Spam-Flag: NO
-X-Spam-Score: -2.901
-X-Spam-Level: 
-Received: from mxe9fb.netcup.net (unknown [10.243.12.53])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange ECDHE (P-256) server-signature RSA-PSS (2048 bits) server-digest SHA256)
-	(No client certificate requested)
-	by policy01-mors.netcup.net (Postfix) with ESMTPS id 4jrSGv2gP4z8vL9;
-	Fri, 18 Dec 2026 13:52:23 +0100 (CET)
-Received: from [IPV6:2a02:8108:8984:1d00:a0cf:1912:4be:477f] (unknown [IPv6:2a02:8108:8984:1d00:a0cf:1912:4be:477f])
-	by mxe9fb.netcup.net (Postfix) with ESMTPSA id 9172F5F8BB;
-	Fri, 18 Dec 2026 13:52:22 +0100 (CET)
-Authentication-Results: mxe9fb;
-        spf=pass (sender IP is 2a02:8108:8984:1d00:a0cf:1912:4be:477f) smtp.mailfrom=regressions@leemhuis.info smtp.helo=[IPV6:2a02:8108:8984:1d00:a0cf:1912:4be:477f]
-Received-SPF: pass (mxe9fb: connection is authenticated)
-Message-ID: <65a289c8-7707-4f6c-98ba-8d7c1a87f14e@leemhuis.info>
-Date: Fri, 18 Dec 2026 13:52:21 +0100
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=OVE+D09k
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id C46231F00AE9
+	for <regressions@lists.linux.dev>; Fri, 18 Dec 2026 13:22:54 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797600174;
+	bh=V4DqPNQK8L6e53NAVHJiY7Zxgx0Ih86DNwoelwbMHWc=;
+	h=References:In-Reply-To:From:Date:Subject:To:Cc;
+	b=OVE+D09knRNNjo2EKvj0eNEUkD7w5gDXHINkbgJEA5ZsEfkqmOhqnEqZD8jyAXCe1
+	 r7AppW3VsFs8Kkadbm97jc+lh1WX7r30FD4/Wz7zZfrK6Mo78kqGY00zaFeCruyXp+
+	 lu5iFHQ7/UqYPkjSlvhkrlaEEXS9asSj/XL9n12/2tw0JmbsRR8zD9HLLQ01dfiNrb
+	 eXLE9QfCM066ErUelbnkGUrzclyT8m7/GcEF5dpCNjknZSXrLQ1v8uYBtppvF3CJVp
+	 5fomigER0MPMM9QD45TYTB7O8Osg91fJY8BhCUU3cwQap5OrWgYA29SF5r/xmUx8nh
+	 hFavnBoPqckpQ==
+Received: by mail-lj1-f172.google.com with SMTP id 38308e7fff4ca-3aff917a861so16269751fa.2
+        for <regressions@lists.linux.dev>; Fri, 18 Dec 2026 05:22:54 -0800 (PST)
+X-Forwarded-Encrypted: i=1; AL+hErEdrSGBRWDV0FhSOpJ9L2olWGIi1KXS6+bZHuRmHrv6J3AvZprAOOvtz/2uhI0DoCVA/+O7omR6e/URug==@lists.linux.dev
+X-Gm-Message-State: AB4q+uEkaLl/ngFf8PGHXHLjITmOIS689XS2xNPfNnFu0T+p5Jc3eMYD
+	0nEMIYviYMz4qGRSsXhra6Ee41E72xJvxUyxBLBaqDmVWc4MCo1likTqisHggvR92b9K9CiIwaA
+	D/bg1Y/qOzqugceH7/kHGGUgwwHYaCug=
+X-Received: by 2002:a05:651c:1b06:b0:3b0:205e:f42c with SMTP id
+ 38308e7fff4ca-3bcde2fe46dmr6044521fa.5.1797600173129; Fri, 18 Dec 2026
+ 05:22:53 -0800 (PST)
 X-Mailing-List: regressions@lists.linux.dev
 List-Id: <regressions.lists.linux.dev>
 List-Post: <mailto:regressions@lists.linux.dev>
@@ -79,45 +59,117 @@ List-Unsubscribe: <mailto:regressions+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:regressions+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [REGRESSION] xhci: UVC webcam broken on AMD 800-series chipset
- since "usb: pci-quirks: always assert xHCI OS ownership"
-To: Christoph Krc <christoph@krc.cc>, linux-usb@vger.kernel.org,
- regressions@lists.linux.dev
-Cc: Rishabh Jain <rishabh.jain1198@gmail.com>,
- Mathias Nyman <mathias.nyman@linux.intel.com>,
- Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
- Mario Limonciello <mario.limonciello@amd.com>
-References: <caba4f94-7995-4e11-898a-f282c76cda21@krc.cc>
-From: Thorsten Leemhuis <regressions@leemhuis.info>
-Content-Language: de-DE, en-US
-In-Reply-To: <caba4f94-7995-4e11-898a-f282c76cda21@krc.cc>
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 7bit
-X-PPP-Message-ID: 
- <179759834301.1261476.12581676090449982279@mxe9fb.netcup.net>
-X-Rspamd-Server: rspamd-worker-8403
-X-Rspamd-Queue-Id: 9172F5F8BB
-X-Rspamd-Action: no action
-X-NC-CID: AScbM1aic74sDy4EHUFz6eeRFkOi9AyGIMjf+rdKekm6lw4VDeg=
+References: <CAJZ5v0htQdbmWBXgVsNeH3urtDsirtYVXxcn8CWxysz_0B+96Q@mail.gmail.com>
+ <20261214035628.2306816-1-acaringi@redhat.com> <CAJZ5v0g5sZ9kL=k-QU2rJw6o=QM_WXE82mkopN=A0dYmOc88Gg@mail.gmail.com>
+ <CAJZ5v0iTve0_1H4geQ=OkYdqKrAHX2Z1pDmYq-Rk0e79B9mf7Q@mail.gmail.com>
+ <CAJZ5v0iF6e+3--mLy7xhfYQW0280cr+G-1EVB3BHYBBdMQeUwg@mail.gmail.com>
+ <CAJZ5v0iHf2dpEuqLMVehiXv2p6woZJ3bLsztX8RxpyZjZrL6Tg@mail.gmail.com>
+ <ayQyh-CFDAVJEjTz@black.igk.intel.com> <CAJZ5v0hqW59GNk5Dk5OtJvoA_mFzm2m3rZx87akp6y-nDrgyUg@mail.gmail.com>
+ <ayUqP3pmUdgm1eWk@black.igk.intel.com>
+In-Reply-To: <ayUqP3pmUdgm1eWk@black.igk.intel.com>
+From: "Rafael J. Wysocki (Intel)" <rafael@kernel.org>
+Date: Fri, 18 Dec 2026 14:22:39 +0100
+X-Gmail-Original-Message-ID: <CAJZ5v0gXO3NEV7jKCDw7ztGrKMQnPhnMh0V=k8Q2Xi2Gz2JcaA@mail.gmail.com>
+X-Gm-Features: Aa3M54qt3SyksAfEnUTrmaw1sxJ6XP0-jmqibn4Ghrtj4YgI8TK4PI13QoXH_dI
+Message-ID: <CAJZ5v0gXO3NEV7jKCDw7ztGrKMQnPhnMh0V=k8Q2Xi2Gz2JcaA@mail.gmail.com>
+Subject: Re: [REGRESSION] 6.12.119+: USB-A ports on ThinkPad T480 lose power,
+ EC.PUBS power resource left off
+To: Heikki Krogerus <heikki.krogerus@linux.intel.com>
+Cc: "Rafael J. Wysocki (Intel)" <rafael@kernel.org>, Augusto Caringi <acaringi@redhat.com>, linux-acpi@vger.kernel.org, 
+	christian.poetzsch@kernkonzept.com, mika.westerberg@linux.intel.com, 
+	sashal@kernel.org, linux-pm@vger.kernel.org, linux-i2c@vger.kernel.org, 
+	stable@vger.kernel.org, regressions@lists.linux.dev, 
+	Brian Norris <briannorris@chromium.org>, 
+	Andy Shevchenko <andriy.shevchenko@linux.intel.com>, Andi Shyti <andi.shyti@kernel.org>
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
 
-On 18.12.26 12:55, Christoph Krc wrote:
-> 
-> commit 5550405351199fe78f4a3cd606c07f5ad7220e1b ("usb: pci-quirks: always
-> assert xHCI OS ownership") breaks USB 3 UVC webcam streaming on AMD
-> 800-series chipset xHCI [1022:43fd] (ASUS X870E-E, Logitech BRIO).
-> Fedora 7.3.6 works, 7.3.7+ fails with "ep 2 status 13 not part of TD".
-> USBLEGSUP goes from 0x00000801 (7.3.6) to 0x01000801 (7.3.9).
-> Same report from other users: https://github.com/CachyOS/linux-cachyos/
-> issues/1159
-> 
-> #regzbot introduced: 5550405351199fe78f4a3cd606c07f5ad7220e1b
-thx for the report, a revert for that commit is pending and already in
--next:
+On Fri, Dec 18, 2026 at 1:42=E2=80=AFPM Heikki Krogerus
+<heikki.krogerus@linux.intel.com> wrote:
+>
+> > > I only started looking at this issue, so no answers yet, but git-blam=
+e
+> > > gives me a problematic commit beec6b0a30da ("i2c: designware: Use
+> > > PM_RUNTIME_ACQUIRE()/PM_RUNTIME_ACQUIRE_ERR()").
+> > >
+> > > I don't yet know if it has any effect to this issue, maybe not, but i=
+t
+> > > changes the behaviour, and IMO should be just reverted.
+> >
+> > Indeed, reverting commit beec6b0a30da would address the observed
+> > symptom if I'm not mistaken, although replacing it with
+> >
+> > guard(pm_runtime_noresume)(dev->dev);
+> >
+> > would be even better.
+>
+> I agree.
 
-https://lore.kernel.org/all/20261215-usb-xhci-handoff-smi-v1-1-3588c433ee8f@amd.com/
+OK, do you want me to send a patch doing that?
 
-Ciao, Thorsten
+> > However, it would not address the general interrupt handler vs runtime
+> > suspend callback synchronization issue, which might still occur if
+> > events did not line up properly.
+>
+> I'm not sure I understand? The interrupts are enabled only when there
+> is a transfer after the PM counter has been incremented. When the
+> transfer completes, the interrupts are disabled, and the PM counter
+> should get decremented.
 
-#regzbot dup:
-https://lore.kernel.org/stable/323f7fe3-6fbf-45ed-8665-313753e45dd6@delta4.net/
+OK, I missed that part.
+
+However, it looks like the probe leaves interrupts enabled.  Otherwise
+the issue at hand (dropping an interrupt on the floor after probe)
+would not have been observed.
+
+> i2c_dw_xfer()
+>         # Increment the PM counter
+>         PM_RUNTIME_ACQUIRE_AUTOSUSPEND()
+>
+>         # Enable interrupts
+>         __i2c_dw_write_irq_mask(DW_IC_INTR_MASTER_MASK)
+>
+>                 # Process interrupts
+>                 i2c_dw_isr_master()
+>                 ...
+>                 i2c_dw_isr_master
+>                 ...
+>
+>         # Disable interrupts
+>         __i2c_dw_write_irq_mask(0)
+>
+>         # Done, the PM counter is decremented
+>
+> The pm_runtime_suspended() call in i2c_dw_isr_master() seems to be
+> there to cover shared interrupts, but I'm not sure it works like that,
+> so that probable needs to be fixed. However, the normal flow looks
+> correct to me. Maybe I'm missing something?
+
+The pm_runtime_suspended() call in i2c_dw_isr_master() most likely
+causes an interrupt is dropped, for example in
+
+https://bugzilla-attachments.redhat.com/attachment.cgi?id=3D2165085
+
+Dec 08 16:35:38 kernel: irq 27: nobody cared (try booting with the
+"irqpoll" option)
+
+as the following messages:
+
+Dec 08 16:35:38 kernel: ACPI: \_SB_.PC00.I2C0: Power state change: D3hot ->=
+ D0
+Dec 08 16:35:38 kernel: ACPI: \_SB_.PC00.I2C0: Power state changed to D0
+
+indicate a transition of the controller to D0 and it previously went to D3h=
+ot:
+
+Dec 08 16:35:37 kernel: ACPI: \_SB_.PC00.I2C0: Power state changed to D3hot
+
+So it looks like an interrupt triggers more or less at resume time,
+but before pm_runtime_suspended() in i2c_dw_isr_master() can see the
+change of the runtime PM status, so IRQ_NONE is returned.
+
+Reverting commit beec6b0a30da will effectively case the controller to
+remain in D0 until i2c_dw_xfer() runs for the first time, which
+prevents the above from happening, but only so long as user space
+doesn't play with power/control in sysfs for the controller in the
+meantime.
