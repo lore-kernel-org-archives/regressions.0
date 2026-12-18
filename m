@@ -1,90 +1,90 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.218.49
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.218.45
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797610809;
-	b=yx+WVcf3Yj2MlPF1MYmJEqv0zzZk5QUjVMDeh9zo48OUxcg2hrqBmE1N2Q6ASClAhXY1
-	 r9O2wIeWeacoqe+sOFBbRpSuTMz97LlQ9780kev56I7/vHn4OhwfR9gqQoIBeCDjpymrH
-	 dmJkUL2gzT7FDKcJ3VhdRTLcxaNH0YzCcqWE1pqNMw7XJqqHXYQhQWmT2qFriBtIUP6mY
-	 dAsaCmr33Gfhf4coHGyuaXpVXo1QubJU2snPZMDpgX+CcJLmrpVW6f7mhAbrX6JgEsqxr
-	 rLryHhxfrERAgIrgEYqYLjNNFFL3Fa1QoxGrvUGo2kz/eUsfQVEQFF3bhb0c4ulfVew==
+	t=1797610910;
+	b=fjBSfN8xOvZserpSeeum+EJZ1oAF8er1VxB+QeONW9Ss74wUoVz7Zi2BgDFrdYZG/wmc
+	 rj/zy2mtPBaHTjNmj+5sqMWtdI3pwgUZNwTJeFpP864JrHK63feBFJElbCzYzNVMVJEvQ
+	 ofqcMD3049xHPVt0TpAcDHEHS5UXd64rCmrBHa3D0zi61ojtPb4Hnl/+t7G1Q43j3titE
+	 b8m93LMJ5xX89wfKv4QONQ/l3mh5kfaA07sPpni0mfY+J3niaokZZ+rLjWmvukOCEzHf9
+	 E5fXiHQlIybqURfm/Q+NKYI1kvlNHYM8rMdJCx56PpKWDrAbsoxS0cDmAswwB1xNubQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797610809;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797610910;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
 	 Message-ID:Date:MIME-Version:User-Agent:Subject:To:Cc:References:
 	 Content-Language:From:In-Reply-To:Content-Type:
 	 Content-Transfer-Encoding;
-	bh=YZLRsiA0v0qTUCTsBCSfvZXE0XaF2KZjr5WuFd7Us90=;
-	b=sXetUCXajO25czJG+EthPOfonrb85IvGLnqJ95B0eaPfg6obJnTqnwNpfoGFXcd6952n
-	 FKEeQGkRwQ214iaG6FO3IAlgEHj+6/ToulAPGoipDgXoGV5Ct8slW1Ml0qS6WkhIYZYYG
-	 oNsr27h5bInLFUD8PCE8fxcDEovJseKZR9Dvx10TP2wy8/Il1IbU1badFburT1RFawlNm
-	 lMDWFLjeyM+ReJzxaSMvn7vY/W9OcM493vI4aZDqFVgeBtdym2c20W1xCKT9vgYKg9N13
-	 UJILI1fy/zATsHpHZclWRHsB+mrQTMN+v+wiKM1O3t/Hkn70FEQa4lw9xpCYoHVHSGw==
+	bh=FSCGS+/jaXrySp+zgYzp3R/Hi4by7KmYa6eRW86A61w=;
+	b=h2A6BAgSO+za7WnzoLzsmaCGKtcS7EegX8sJLgqZeeutvywPKUzg4uJG+glQrN3ronl1
+	 66GBht7ZSdZqF+nf9q94osBVfriVWw/AQcEnLZbMw1xvDQcY6AtCjMVjlF25lyldcIIlp
+	 wxKmavFSpj0wUUnRYTxUbcUx88L+F0/mphR8kumjO4bBsUxitHRzL6GqKnWeszzOaDyl+
+	 hkHJNs1rxYtOIaqpnYFICpexM8VH8lEdajXbRpFLdMsp0QIbva5YqjRa6EFuHdDKZLhko
+	 XUXgy1Lz45IrxZheMEBGb0UNQ6vgtJvAs92LYY2qpQmopDlF8FcbOS6Sb3ff1tiB08w==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b="b/g2bLEr";
-	arc=none smtp.remote-ip=209.85.218.49
-Received: from mail-ej1-f49.google.com (mail-ej1-f49.google.com [209.85.218.49])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=FmRlhqdw;
+	arc=none smtp.remote-ip=209.85.218.45
+Received: from mail-ej1-f45.google.com (mail-ej1-f45.google.com [209.85.218.45])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C36AD606A680
-	for <regressions@lists.linux.dev>; Fri, 18 Dec 2026 16:20:08 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C36AD606A680
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E4894606A68E
+	for <regressions@lists.linux.dev>; Fri, 18 Dec 2026 16:21:49 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E4894606A68E
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=b/g2bLEr
-Received: by mail-ej1-f49.google.com with SMTP id a640c23a62f3a-c516a192844so320463566b.1
-        for <regressions@lists.linux.dev>; Fri, 18 Dec 2026 08:20:08 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=FmRlhqdw
+Received: by mail-ej1-f45.google.com with SMTP id a640c23a62f3a-c55995a9ca3so295077366b.1
+        for <regressions@lists.linux.dev>; Fri, 18 Dec 2026 08:21:49 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797610807; x=1798215607; darn=lists.linux.dev;
+        d=gmail.com; s=20260707; t=1797610908; x=1798215708; darn=lists.linux.dev;
         h=content-transfer-encoding:content-type:in-reply-to:from
          :content-language:references:cc:to:subject:user-agent:mime-version
          :date:message-id:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=YZLRsiA0v0qTUCTsBCSfvZXE0XaF2KZjr5WuFd7Us90=;
-        b=b/g2bLErtneitik30mG0XEJq8AiUptQot5AvGJAy31z/NsRiwPQ3EKWVaSoTshBvob
-         7BDIP05NXjvbS94LVlU0Kmii6WNp3J5644uFe80IwP5EA5AKdZJV47EbevSM2jbFzC6c
-         5CbGt5qNqRy0HihZ9EQAhYgC1O0uKDsYqJ72N3SkB2VTsSk6T3PwQUjlT4YCM1EjpoQs
-         Ulk5l2a2BbG9X+LiZeHmEeictZ0zoST3X4uUPyA+fMGKJtg+YxLOI58KNKVuU83tY/9J
-         jtVBQpdkmosQqHQxBadP3O17vOykKjSwwcwD73ho8Bti78me0lpvx0RnijSgjl2hQoJk
-         vqJw==
+        bh=FSCGS+/jaXrySp+zgYzp3R/Hi4by7KmYa6eRW86A61w=;
+        b=FmRlhqdwJuNzmhIclhOCewc8iY/RIfx4j2IM/bQcuGJZqGI8XcaiVdaa0Xgn816kmq
+         Shmzoeqtmn5BZnGOMlFIAuSlK7EoMChYWZVNrDX4aqXd7+S8CB9+LmQjpTUcrzqnKRI5
+         aRTGQHoC6WNjhptGsTQoIQ3xas8B7/ovjW4M1Pqpjvm62M2uBzC3LD4DpmfHvHE4FHIH
+         lwMwmutTfMFXqI/aeQ9Ra7HdIn+Rj8HROmxszSWuUKdWQ49VmWO4kT351Ml5DI9X0wsO
+         67T3tH+n9dbDuHHyH52FOx4L28cqImgYmH4rFsiXuLl9skatPj7hOEK08OEjfjIkxKg+
+         orYQ==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797610807; x=1798215607;
+        d=1e100.net; s=20260707; t=1797610908; x=1798215708;
         h=content-transfer-encoding:content-type:in-reply-to:from
          :content-language:references:cc:to:subject:user-agent:mime-version
          :date:message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=YZLRsiA0v0qTUCTsBCSfvZXE0XaF2KZjr5WuFd7Us90=;
-        b=kjtZfiq+M2Br7CBWWY9qNmD18hQXPC6amAC0F86UPAR5qqcy0zLlwPluPs+BYqBakK
-         U/XjofDGt+by5nJC816+B5SvJZpMAxyLSuVhNKDYtZlBoNTB6Z+jL1PcuFgGF6H09+uQ
-         z1J8PCSdNfIMpkJ75XZfMO2+pEP5b0YAwbjfyGYxW/dhfQr2oBVZlIlQAEtz2QKsArxa
-         JR1NoT1uAoGCczcGVRaCSuiwbZmRewWPYSBizI2yY96y4UWUT8uua2O0e8uR+8H/y5af
-         EErUY9x8yhITzSCcR7WcM2R9+KcPJzcpGh+pJ1YmzmHh7+FvlAa9EOOuEsjwakuG1Dk6
-         /Hjw==
-X-Forwarded-Encrypted: i=1; AL+hErGhVL+URXQX0y+MF1zRCQbKAxQe++62ZO7lnLYzqh/zYAUjCV5qUlMGhVrov+7UQudLMPoXBaxoG/ODBA==@lists.linux.dev
-X-Gm-Message-State: AB4q+uHyLEX8i4O+eY0hQ0MGFpudzOqrjjmm/R9Qd5zQWSok5t1Oowp6
-	68JvKDwJrHIO+F52c+ar2osqniz7mrL+7rR/2YKEokDi+7FOuIQgOvB8
-X-Gm-Gg: AZFdTZejRLBtv+p/qaOa+47JwTawZ5A+hjU+DaQvJobL1AhXyN0IJakrgEq9VepvizB
-	r+zT41PCa+F1X4Q3JHg8Xv2/9DtWrDcfwyhIRxvmU6t4LTC7eKz5TkqatBw0kjmCLaPDNldcA/f
-	mpQyAB4//Z53zQ0NUa3OarQNgJMyaXmlSLNVKvl19UIL6HmwCpf8CEbGCWIVX2CkyknmxP9vdOc
-	uJd2u2x3IblBJ0BlatCSRtKiFrHDsYoMO6iiDsT+G8KPokHHQMf/HIH7g00ElfnKte6XHHqToYu
-	PhkOmfFX2UGo/MIpmD33LlacRKYO/yoDcwJ0Y9x4BIewTWS8jWXlnPCd8UomBs9NU1eLv4EovLG
-	0718QvUrq9m+GmhMp/uf+cNt9i51NF1VZNFnNWq/jLEohfrUh9FAV0avyHY+AWikUdzdEhZ1kOe
-	gMc/9eNBm5TPDE51VQ2wDsKZZXlE8mC/Gy7MmyjysSuUoPrVTD33b99p6irOiPmEiNwazjkjv16
-	87fdpO7V2pKNr2kdZ7QvIdQ2G9Dyb09gqAA0lXxS9Adc4zLrXt5CR1JPrE7QyfkGw9pm2SUCtIK
-	lLVngaUNrZupptO8NRTtZE5rJvWRMKHMaqwWgqSx3MBI7DOd53C/txihqvbLt5zJ2g+bTbJvhCQ
-	pVvNmInKuEpQOmXdMpjg1/2dOevZGs4FOaJ3QbCKzJmQk2RpLOTcY3fpzHE37NLTxMbWW1NNMEf
-	NIlD2wF/wunTLsoOpQsmAf9UM=
-X-Received: by 2002:a17:907:b40e:b0:c56:4e60:6165 with SMTP id a640c23a62f3a-c56bf43f352mr231544566b.1.1797610806739;
-        Fri, 18 Dec 2026 08:20:06 -0800 (PST)
+        bh=FSCGS+/jaXrySp+zgYzp3R/Hi4by7KmYa6eRW86A61w=;
+        b=aM+F49ZZs/LDMedX2I3elHa3FtcGew8+2ADqn3YVDmaeYVplDhpocZbwTixlPntOFP
+         +mD9YkJZOSi9gytLMmpj+5PKRjcuXAn4+fsPy1VDORi7seuhib49PlGVd0rJ9y3JHsBc
+         F1xFJ/bzqzx95RVjgrgiIx9Uiy01sbU+2zI+G0zeMM+k4VDzvZl1Eiw6vJqjwLkoLLRc
+         zV+U4U2u09RzoPv94p5DJZem2gNvUFmYuZC8Z657lUfeJqDnb4CNmjXBnJUUfrP0mKrG
+         beyDWQjHI+YHf0Vu7TLR9aq9Qqo+/39b0XDBG1/iMGfHMvvV+K7uGzrgOYapI9GyNTn0
+         Qidw==
+X-Forwarded-Encrypted: i=1; AL+hErGfBOYnQkLxveWVOl83SIivr5FMY6o/Cg7IFm0hXppjQNBlRTY/CaMZm51/oNA0AlpLeAECWAU2kXxq+w==@lists.linux.dev
+X-Gm-Message-State: AB4q+uE1j2Swd3g60cN60PU2NUFNW/NIzEp+Jcn6DKYviAYPGhzTXSzv
+	3IQb00ly5rVd+G1i/KDTZmsPc08DJXVQ2TJ5HaXSyp5jq7XkmX3v9t6irpbGHdZvVHM=
+X-Gm-Gg: AZFdTZdADPfPm01qenv3YwT0Kqp8ieqXIZkLca/Ue5WlAhbbYhKTMkMLQzpf8dr/QSn
+	Qo/aIJGCHIJehE8F6lkKnOuiUsnE6qR97EWJopNxEFF/gZH3Ec2I0PfZ6RuzXwPDNBsZaLanCd3
+	ZamSTxViup30mNGibwtJjVlb2Lmk1P/CAavVyQCG3JF/kRFh5cRaOqTMSLOfytJqVrFjpgJV0IY
+	YTCbLqMhUjDDdfH3bG8CHjr56ERwrAWpIIRWR7uX1YuDC1JIYmtF05P/RUIOuWYG7Y9CRwdiWWN
+	ivawesuQV/MZwjHrlsarbQmfQCBDkR//ZNDkGAR0/dXI/SYpNjd1K8ib9JC2LtZ2xuHlyqeCbCz
+	hQGUnAUeU9Ca8XDVfOEHl3FUANkkzsxCuNmAz+17ZH+CuZya2wj/2muxya6gkQHPM/rcSwHiG0m
+	MFjm5XxzOX8vUwzpra2bJnetggMTeJpzTUsHOzf/K09Hc03KUjxNK6iOwBRlKobjau4bRtqALqk
+	cUVucgSX56VVrr8lsL4q9x9nuW6djtTHghBcULbRUziQ+k2+TjLXly4aBtpyYks0k3ViqkiZf3T
+	AsiQrOTIqCSinShwcu8KeC4NuiuEsK50lJloNx+XxORwNbwnqfSRZecYJC/hnSo6ASuHCWjxqiI
+	KCR32NbmB2qDfwgcb0KBly9FAC6IiHCg5VVSHPniQ7IsbhEG8JKEfh6+8V0y6P5kv0crO7jE6vq
+	WLrStayAPANR8xLIF4ltmA+Ck=
+X-Received: by 2002:a17:907:940a:b0:c55:92bb:2368 with SMTP id a640c23a62f3a-c56a326feefmr466092266b.1.1797610908042;
+        Fri, 18 Dec 2026 08:21:48 -0800 (PST)
 Received: from ?IPV6:2001:9b1:4012:dd00:7078:c9a5:6da6:c135? ([2001:9b1:4012:dd00:7078:c9a5:6da6:c135])
-        by smtp.gmail.com with ESMTPSA id a640c23a62f3a-c5670ecefe1sm273497166b.54.2026.12.18.08.20.05
+        by smtp.gmail.com with ESMTPSA id a640c23a62f3a-c5670ef3dbesm278362166b.70.2026.12.18.08.21.47
         (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
-        Fri, 18 Dec 2026 08:20:06 -0800 (PST)
-Message-ID: <e47da7e0-6e1a-4cce-9114-233ea5eda20b@gmail.com>
-Date: Fri, 18 Dec 2026 17:20:05 +0100
+        Fri, 18 Dec 2026 08:21:47 -0800 (PST)
+Message-ID: <927457f2-2f45-437f-8f1c-73c5436d1be2@gmail.com>
+Date: Fri, 18 Dec 2026 17:21:46 +0100
 X-Mailing-List: regressions@lists.linux.dev
 List-Id: <regressions.lists.linux.dev>
 List-Post: <mailto:regressions@lists.linux.dev>
@@ -95,55 +95,53 @@ List-Owner: <mailto:regressions+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
 User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH wireless] wifi: rtw89: 8852a: correct reported RX freq to
- prevent mac80211 drops
-To: Ping-Ke Shih <pkshih@realtek.com>,
- Thorsten Leemhuis <regressions@leemhuis.info>
-Cc: Benjamin Berg <benjamin.berg@intel.com>,
- Johannes Berg <johannes@sipsolutions.net>,
+Subject: Re: [REGRESSION] wifi: rtw89: P2P-device shadows STA in ADDR_CAM on
+ RTL8852AE
+To: Ping-Ke Shih <pkshih@realtek.com>
+Cc: Bernie Huang <phhuang@realtek.com>, Zong-Zhe Yang
+ <kevin_yang@realtek.com>,
  "linux-wireless@vger.kernel.org" <linux-wireless@vger.kernel.org>,
  "regressions@lists.linux.dev" <regressions@lists.linux.dev>
-References: <ffebe6f4-e8a2-4e5d-918a-d7e27ccddb68@gmail.com>
- <5e72f496-1dbe-42af-b9d7-b8b47f52fc58@leemhuis.info>
- <06dc9634-b170-4355-a1ac-dd1ddf711fec@gmail.com>
- <93d611aa170a47039f873152b5833f42@realtek.com>
+References: <38ee62aa-a3d6-4fe2-9645-4ca904207b5f@gmail.com>
+ <b259e31df5644450840b49be5ca03fbc@realtek.com>
 Content-Language: en-US
 From: =?UTF-8?Q?Fredrik_S=C3=B6derstr=C3=B6m?= <tirithen@gmail.com>
-In-Reply-To: <93d611aa170a47039f873152b5833f42@realtek.com>
+In-Reply-To: <b259e31df5644450840b49be5ca03fbc@realtek.com>
 Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 8bit
+Content-Transfer-Encoding: 7bit
 
-On Fri, 18 Dec 2026 00:45:26 +0000, Ping-Ke Shih wrote:
-> In 2e57a53c00d8, I only thought power-save case (and a little MCC case) as
-> a quick workaround, but I missed the case of scanning while connected.
-> I think this case can affect all WiFi 6 chips, so we propose a way as
-> below to be a workaround. Please test if this can help.
+On Fri, 18 Dec 2026 02:54:15 +0000, Ping-Ke Shih wrote:
+> Please help to test if the change below can help.
 
 Hi Ping-Ke,
 
-Yes, your core.h patch fixes the scan-time RX drops on my RTL8852AE
-(Lenovo Yoga Slim 7 Carbon 14ACN6, vanilla v7.4-rc7, taint=0,
-fw 0.13.36.2, 5 GHz ch 52, 80 MHz, WPA3). All tests ran on battery
-with default Wi-Fi power-save enabled.
+Thanks for the patch. I tested it on vanilla v7.4-rc7 (RTL8852AE, on
+battery with default Wi-Fi power-save enabled) and ran into two issues:
 
-Because the separate P2P-device ADDR_CAM issue [1] also causes drops
-during scans on this laptop, I tested your patch alone (no other kernel
-changes) both after deleting P2P-device live ("iw wdev <id> del") and
-after s2idle resume where wlp2s0 is not shadowed:
+1. The posted patch fails to load the driver (no wlp2s0 interface):
 
-- Scan gateway pings (2 scans x 50 pings @ 0.1s): 18/100 unpatched vs
-  99/100 with your patch (and 98-100/100 across reassoc, link bounce,
-  BT coex, and SER L1 recovery).
-- Active traffic during scans: ARP (1/10 -> 10/10), DNS (0/3 -> 3/3),
-  and 25 MB HTTPS downloads no longer time out.
-- Neighbor scans still see both 2.4 GHz and 5 GHz networks normally.
+  wiphy->addresses && !is_zero_ether_addr(wiphy->perm_addr) && memcmp(wiphy->perm_addr, wiphy->addresses[0].addr, ETH_ALEN)
+  WARNING: net/wireless/core.c:1012 at wiphy_register+0x219/0xb40 [cfg80211]
+  rtw89_8852ae 0000:02:00.0: probe with driver rtw89_8852ae failed with error -22
 
-In short, this workaround resolves the scan-time drops cleanly on
-RTL8852AE. I am also happy to test the firmware fix once it is ready.
+2. After adjusting addresses[] locally so 3 addresses register (tested
+at taint=0), wlp2s0 and P2P-device still end up on the same MAC under
+NetworkManager:
 
-Tested-by: Fredrik Söderström <tirithen@gmail.com>
+- NetworkManager sets a random MAC on wlp2s0 while scanning.
+- P2P-device is created during that window and gets the permanent MAC.
+- On connect, NetworkManager resets wlp2s0 back to its permanent MAC,
+  so both interfaces share the same MAC again and the same symptoms
+  remain (ADDR_CAM slot 0 shadowing, hw_rate=0x0, SW decrypt fallback).
 
-[1] https://lore.kernel.org/linux-wireless/38ee62aa-a3d6-4fe2-9645-4ca904207b5f@gmail.com/
+As a local test on top of that, also checking dev->perm_addr in
+mac80211's ieee80211_assign_perm_addr() kept wlp2s0 and P2P-device on
+separate MACs and restored hardware decryption and RX rates (tested
+across reconnects and suspend). I do not know mac80211 well enough to
+recommend that as the right upstream fix, so I am only sharing it as a
+clue.
+
+Happy to test a v2 patch on this laptop.
 
 AI disclosure: An AI assistant (Antigravity/Gemini) helped analyze logs
 and draft this reply. I ran all builds and hardware tests myself.
