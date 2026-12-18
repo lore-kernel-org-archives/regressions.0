@@ -1,75 +1,70 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=185.244.194.184
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=188.68.61.103
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797575491;
-	b=LAMeV2cQPQjhde86NZhWVhnpY/Igi3dGi4GncDNNTp8i+YKY44c5kM/hakUhePq7onuC
-	 yUoNvLDTA+cd+MOkieiC3/Mb9MyJYirGyfKp2L1pSRPR3Dyo2rnzbRS2I0gyCfrzCWddg
-	 gPtDk9pgHmCCRO/Qn+4u4mQWGQQRfP+osv2H56rYXReA3/qx9EThENasE27jU85YU9ThI
-	 SV53RgFBiz9KGSGIOmlaZ1Fyw3l9aQyYvdsUYpgfKfiwPkJ0zQLx+lpYkmF6SMydLpJCi
-	 GPL1oiLBgAHxFY5a5jwv7PTRIi96HDPfeCIxenOB3RP0AyspmGQhVwN5xjA2xXw6nqA==
+	t=1797578692;
+	b=YAkKCn/l9JvvRJQFL4gy4nGjoo1A5+/o/11iw4UJIkgn203JmbgczNCTA2RqhBeZEsfj
+	 gHqtp4j57l8iZXJUcni3U9CX0at+vtACHcChs9fCsvpHPQz909H6gICrKHOmJoUQwA28S
+	 bXIuTfYMVMSYq3YRJIk7A2tMJDUVn27OsCs4BN2uddsZHLWd75TXDW1WGcZEI39odCmjs
+	 l+I2s5QppoIHxV0wIguuLt183r2yj8W+KeueDoolwhOpZ/o+/7FybXBD0LSVbltRv1G6O
+	 mjqwgz7MNqBOI0Cc9W+QGCR5JrZYOGRH8tl/NPC96Bx/ekSZMWkDAnqI0z22cMhIBvA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797575491;
-	h=DMARC-Filter:Received:DKIM-Signature:Received:X-Virus-Scanned:
-	 X-Spam-Flag:X-Spam-Score:X-Spam-Level:X-Spam-Status:Received:Received:
-	 Received-SPF:Message-ID:Date:MIME-Version:User-Agent:Subject:To:Cc:
-	 References:From:Content-Language:In-Reply-To:Content-Type:
+	a=rsa-sha256; c=relaxed/relaxed; t=1797578692;
+	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:Received:
+	 Received-SPF:Message-ID:Date:MIME-Version:User-Agent:From:Subject:To:
+	 References:Content-Language:In-Reply-To:Content-Type:
 	 Content-Transfer-Encoding:X-PPP-Message-ID:X-Rspamd-Server:
 	 X-Rspamd-Queue-Id:X-NC-CID;
-	bh=jSIEUKuc3CMnennciPhJr7tbdFmN1AMR11h0yRELags=;
-	b=JJQUjdEUE/CMBgd9bcp57NluZqFB1+g/dBWKY1tPlZzdjlPL1ayzmnoXqGDAzHAh2/uw
-	 XPAU5o1sQ9LphIPQq6mG6sCAEng2qE9EqGgWmYe1VBW1Uhd1hx7bxTAuHcJh3K8zKBEQY
-	 dDpk1PiFVmDtkVApzacNgeJptJ1EDxcqg7AI2e0aScL9KMe3kuMMYbyEqVnPC1TBLCk82
-	 uqJwVi81kUykXYlVUroMas4e5yeot+l4QzhM4euHn4A4J8D61qdV6y/ukqY8T3Xj/hC3c
-	 wsvsGr92rDaSj1MgaFT5vqu1RwFXCOi3MCwD00K4gVNmyo/gxRY7GtdyGGKndp16/Ug==
+	bh=4nfyWJFlcegAM1q9NmD5sV5KbCp4Q4D/SvRxKqwf7Lc=;
+	b=Ikvmnf5g8QO9BisBmyiFmUDko8Oeag4FA244x7cX4RJ3lgTd4AN1oDSPKM0K8q27+YHl
+	 BL7mkfZ3dgB90jWgUiEri12xSx+VHSQcgUKMJzVNmzLiH0WKYdbDISBF0y7QDUZjO1bNZ
+	 kW4DOdyYY4Ck6TSP0fzptgmpuJjrwTsKd9G5UK4LvNEOenksalfsbFt4Ahj6qQqbhEBjp
+	 IfNouzxC7v4S4LG9c+QtHOAOR5tw6cB69iASHFFzA/Hicrjni6MxnPnUDfZpuqNjgfF4c
+	 GVSCxpNQwyT9A6LedLqr7wASQekwkHrOeq2B0dHAYjx9ltKjjDw8/2xedNHsQEI8A7g==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=leemhuis.info;
 	spf=pass smtp.mailfrom=leemhuis.info;
-	dkim=pass header.d=leemhuis.info header.i=@leemhuis.info header.a=rsa-sha256 header.s=key2 header.b=NDFtE+zh;
-	arc=none smtp.remote-ip=185.244.194.184
-Received: from relay.yourmailgateway.de (relay.yourmailgateway.de [185.244.194.184])
+	dkim=pass header.d=leemhuis.info header.i=@leemhuis.info header.a=rsa-sha256 header.s=key2 header.b=hCoTfZb1;
+	arc=none smtp.remote-ip=188.68.61.103
+Received: from relay.yourmailgateway.de (relay.yourmailgateway.de [188.68.61.103])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AC48A606A33B
-	for <regressions@lists.linux.dev>; Fri, 18 Dec 2026 06:31:29 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org AC48A606A33B
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 74392606A33C
+	for <regressions@lists.linux.dev>; Fri, 18 Dec 2026 07:24:51 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 74392606A33C
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=leemhuis.info
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=leemhuis.info
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=leemhuis.info header.i=@leemhuis.info header.a=rsa-sha256 header.s=key2 header.b=NDFtE+zh
-Received: from relay01-mors.netcup.net (localhost [127.0.0.1])
-	by relay01-mors.netcup.net (Postfix) with ESMTPS id 4jrHpN08NGz9FDZ;
-	Fri, 18 Dec 2026 07:30:36 +0100 (CET)
+	dkim=pass (2048-bit key, unprotected) header.d=leemhuis.info header.i=@leemhuis.info header.a=rsa-sha256 header.s=key2 header.b=hCoTfZb1
+Received: from mors-relay-8403.netcup.net (localhost [127.0.0.1])
+	by mors-relay-8403.netcup.net (Postfix) with ESMTPS id 4jrK080Z56z8Mnc
+	for <regressions@lists.linux.dev>; Fri, 18 Dec 2026 08:24:08 +0100 (CET)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=leemhuis.info;
-	s=key2; t=1797575436;
-	bh=BQkvJaXJQg97p0VjSHSWriSa8dDc2PPHYYtt67UI3BQ=;
-	h=Date:Subject:To:Cc:References:From:In-Reply-To:From;
-	b=NDFtE+zh0ADctb7VedyJ9oOodLNSAw/LILTvVuuDiilDQxlID3uKmyxREL8ZeiTUM
-	 iVehsiklN9iAUuHnRI23VmP6/+8/4LjzYnvy1UAOob4UPtm8r/tLYprC+eCBoECQkZ
-	 X2fzM/2ABnxXv4XqTd0S/rSdvOjz6vxrgagyMsWx03/hjhjOibj4kv+ckyudH24Pnt
-	 ECRDhTiZTvda8vfrWeP+IGRnNT71fd66g8+odFYrG23WJE30kLKBvTPwChDkR9lj+C
-	 0PThLbWoqyJ3jzVqo/P708uFXYvGYcdjInOScv4aibY7w5FwRKJdPfEtVqX4vvvNan
-	 7s8bMqj+3fmMA==
-Received: from policy01-mors.netcup.net (unknown [46.38.225.35])
-	by relay01-mors.netcup.net (Postfix) with ESMTPS id 4jrHpM6RgZz7wWM;
-	Fri, 18 Dec 2026 07:30:35 +0100 (CET)
-X-Virus-Scanned: Debian amavisd-new at policy01-mors.netcup.net
-X-Spam-Flag: NO
-X-Spam-Score: -2.898
-X-Spam-Level: 
+	s=key2; t=1797578648;
+	bh=4nfyWJFlcegAM1q9NmD5sV5KbCp4Q4D/SvRxKqwf7Lc=;
+	h=Date:From:Subject:To:References:In-Reply-To:From;
+	b=hCoTfZb1/fWTHGdJq7S1Ot/xVY/YeYLc7cjXB7xKYutTnkwaMlMRuxZAOJiscbUGW
+	 7DVlZiGFNtBv4htQ51mtGN/0YxAGiaSfaGFiBT/yVXz5KeTxvEYqb3ypXZYTloK2FJ
+	 Txkb/SPNhdxnUuXlcI45FBt7ErxFNTbDksFmoUewFW0ab3GlmzXahBMgINPMi5LuGe
+	 Su25Ezp8uFfwHJny99RQatg/2zcWAubuiaaziuZSUunxoEWsJNjiIP4MI5DUNoiWOA
+	 5SituY0C3z8eUiOO3x326qsbvyhbcU1Yl99mKs9mlWOOlUYL5q8VY7aNSf/S+rEXG4
+	 cniRh7tsbmxWQ==
+Received: from policy02-mors.netcup.net (unknown [46.38.225.35])
+	by mors-relay-8403.netcup.net (Postfix) with ESMTPS id 4jrK076xqyz8MmR
+	for <regressions@lists.linux.dev>; Fri, 18 Dec 2026 08:24:07 +0100 (CET)
 Received: from mxe9fb.netcup.net (unknown [10.243.12.53])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange ECDHE (P-256) server-signature RSA-PSS (2048 bits) server-digest SHA256)
 	(No client certificate requested)
-	by policy01-mors.netcup.net (Postfix) with ESMTPS id 4jrHpK3Ddlz8vJd;
-	Fri, 18 Dec 2026 07:30:32 +0100 (CET)
+	by policy02-mors.netcup.net (Postfix) with ESMTPS id 4jrK075LKBz8sb7
+	for <regressions@lists.linux.dev>; Fri, 18 Dec 2026 08:24:07 +0100 (CET)
 Received: from [IPV6:2a02:8108:8984:1d00:a0cf:1912:4be:477f] (unknown [IPv6:2a02:8108:8984:1d00:a0cf:1912:4be:477f])
-	by mxe9fb.netcup.net (Postfix) with ESMTPSA id 24EB15F94C;
-	Fri, 18 Dec 2026 07:30:22 +0100 (CET)
+	by mxe9fb.netcup.net (Postfix) with ESMTPSA id C35075F8BB
+	for <regressions@lists.linux.dev>; Fri, 18 Dec 2026 08:24:01 +0100 (CET)
 Authentication-Results: mxe9fb;
         spf=pass (sender IP is 2a02:8108:8984:1d00:a0cf:1912:4be:477f) smtp.mailfrom=regressions@leemhuis.info smtp.helo=[IPV6:2a02:8108:8984:1d00:a0cf:1912:4be:477f]
 Received-SPF: pass (mxe9fb: connection is authenticated)
-Message-ID: <678d13a2-3e70-4e50-a7c7-c0dd4dab469b@leemhuis.info>
-Date: Fri, 18 Dec 2026 07:30:21 +0100
+Message-ID: <cb2246e4-5c9b-4944-94b6-e01ac0360016@leemhuis.info>
+Date: Fri, 18 Dec 2026 08:24:01 +0100
 X-Mailing-List: regressions@lists.linux.dev
 List-Id: <regressions.lists.linux.dev>
 List-Post: <mailto:regressions@lists.linux.dev>
@@ -80,149 +75,48 @@ List-Owner: <mailto:regressions+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
 User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH net] r8169: suspend and resume phylink during system sleep
-To: Ian Fyffe <kernel@fyffe.ca>, netdev@vger.kernel.org,
- regressions@lists.linux.dev
-Cc: Heiner Kallweit <hkallweit1@gmail.com>, nic_swsd@realtek.com,
- Andrew Lunn <andrew+netdev@lunn.ch>, "David S. Miller"
- <davem@davemloft.net>, Eric Dumazet <edumazet@kernel.org>,
- Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>,
- Russell King <linux@armlinux.org.uk>, Javen Xu <javen_xu@realsil.com.cn>,
- Brian Norris <briannorris@chromium.org>
-References: <20261218010636.260827-1-kernel@fyffe.ca>
 From: Thorsten Leemhuis <regressions@leemhuis.info>
+Subject: Re: Thread for updating minor properties of tracked regressions
+ [consider ignoring it!]
+To: Linux kernel regressions list <regressions@lists.linux.dev>
+References: <fb0c84ab-5407-4a17-bbe7-832d8c4a51da@leemhuis.info>
 Content-Language: de-DE, en-US
-In-Reply-To: <20261218010636.260827-1-kernel@fyffe.ca>
+In-Reply-To: <fb0c84ab-5407-4a17-bbe7-832d8c4a51da@leemhuis.info>
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 7bit
-X-PPP-Message-ID: <179757542416.515187.12522815641260053226@mxe9fb.netcup.net>
+X-PPP-Message-ID: <179757864205.625722.5826574585081636335@mxe9fb.netcup.net>
 X-Rspamd-Server: rspamd-worker-8404
-X-Rspamd-Queue-Id: 24EB15F94C
-X-NC-CID: C4Ct21khMgQF64QHTDMspdSROxwLR0kA7ZlB9V6vMBLozSQgWkg=
+X-Rspamd-Queue-Id: C35075F8BB
+X-NC-CID: vh1Gw/do87q/gNZ92Z/BC5LqqCsxIDNME3YO/1uQkaK0b0ygrC4=
 
-On 18.12.26 02:06, Ian Fyffe wrote:
-> I noticed SMB transfers topping out at about 12 MB/s after resume on
-> an RTL8125B. With Wake-on-LAN disabled, a link that was up at 2.5Gbps
-> before suspend to RAM comes back at 100Mbps, even though both ends
-> still advertise 2.5Gbps. No link change is logged across the resume.
-> Bringing the interface down and up restores the original speed. I
-> reproduced this on v7.4-rc7 and net, and on net also with a 1Gbps
-> link, which drops to 100Mbps the same way.
-> 
-> Before commit 8a3c76523e44 ("r8169: add support for phylink"),
-> rtl8169_down() stopped the PHY and rtl8169_up() started it again.
-> These functions also run during system suspend and resume. The
-> conversion moved link management to the close and open paths, leaving
-> phylink running across system sleep.
 
-A fix for that culprit that sounds related was posted by Brian and
-merged for net-next; does it solve your problem as well, or is your
-problem a completely or partially different one?
 
-r8169: convert to runtime PM autosuspend and drop runtime_idle
-https://lore.kernel.org/all/20261201115920.net-next.2.I545ce58606cd838e64ebecc272cf6fe982729d69@changeid/
+On 09.03.24 11:18, Thorsten Leemhuis wrote:
+> Hi! This is the start of a thread I'll use for updating minor properties
+> of regressions tracked by regzbot. Consider telling your mailer to
+> ignore this thread, the replies are unlikely to be of relevance for you,
+> but done here to ensure a public paper trail.
 
-Ciao, Thorsten
+#regzbot report: https://lore.kernel.org/lkml/ayLK_VgvwdSZITco@monoceros/
+#regzbot resolve: was already fixed at time of reporting
 
-> Since r8169 sets mac_managed_pm, phylib does not stop the PHY on its
-> own. On resume rtl8169_init_phy() resets the PHY while phylink still
-> has its pre-suspend link state. Why the link ends up at 100Mbps in
-> particular is unclear.
-> 
-> Suspend phylink before shutting down the device and resume it after
-> bringing the device back up, provided the interface is running. Pass
-> false for mac_wol since r8169 handles WoL in rtl_prepare_power_down()
-> and stopping link management did not prevent WoL before the
-> conversion. Runtime PM is not changed.
-> 
-> With the fix, the RTL8125B came back at its original link speed after
-> suspend to RAM at both 2.5Gbps and 1Gbps with WoL disabled, and each
-> resume logged the link going down and coming back up. I also verified
-> wakeup by magic packet and bringing the interface up after suspending
-> with it down. I did not run kernel selftests.
-> 
-> Claude Code analyzed the source, wrote the patch and ran
-> the build checks. Codex reviewed the patch, and both tools
-> drafted versions of this description. I reproduced the bug, ran the
-> hardware tests, reviewed the change and edited the description.
-> 
-> Fixes: 8a3c76523e44 ("r8169: add support for phylink")
-> Signed-off-by: Ian Fyffe <kernel@fyffe.ca>
-> ---
-> The offending commit was identified by comparing the v7.3 and v7.4
-> sources, not by bisecting. The kernel logs on my machine agree:
-> about 20 resumes on v7.3 logged "Link is Up - 2.5Gbps/Full",
-> while 13 resumes on v7.4-rc5 logged no link change at all.
-> 
-> On the unpatched kernel the interface stays operationally up across
-> suspend, only the speed is affected. Restarting autonegotiation with
-> "ethtool -r" does not restore the speed, and phylib then reports a
-> downshift from 2.5Gbps to 100Mbps. If WoL is enabled, the link comes
-> back at 2.5Gbps without the patch, but without any link change being
-> logged.
-> 
-> All tests used the same RTL8125B (XID 641) and suspend to RAM (deep).
-> The kernels were built from net at v7.4-rc6-298-gc4d02c5edb, and the
-> patch also applies cleanly to current net.
-> 
->                               Unpatched net       Patched net
->   WoL off, 2.5Gbps            100Mbps (2/2)       2.5Gbps (3/3)
->   WoL off, 1Gbps              100Mbps (1/1)       1Gbps (1/1)
->   WoL on, 2.5Gbps             2.5Gbps (2/2)       2.5Gbps (2/2)
-> 
-> Unpatched v7.4-rc7 also came back at 100Mbps (2/2).
-> 
-> With the patch, every resume with the interface up logged link down
-> on suspend and link up at the original speed after resume. A magic
-> packet woke the machine with WoL enabled and did not wake it with WoL
-> disabled. dmesg showed no warnings, though the kernel was built
-> without lockdep.
-> 
-> W=1 builds of r8169_main.o with allmodconfig and allyesconfig and
-> checkpatch --strict were clean. I did not run sparse or test s2idle,
-> hibernation, other chips or unplugging the cable during suspend.
-> 
->  drivers/net/ethernet/realtek/r8169_main.c | 13 ++++++++++++-
->  1 file changed, 12 insertions(+), 1 deletion(-)
-> 
-> diff --git a/drivers/net/ethernet/realtek/r8169_main.c b/drivers/net/ethernet/realtek/r8169_main.c
-> index 1da64c6e39..2fddd0ffd0 100644
-> --- a/drivers/net/ethernet/realtek/r8169_main.c
-> +++ b/drivers/net/ethernet/realtek/r8169_main.c
-> @@ -5951,6 +5951,9 @@ static int rtl8169_suspend(struct device *device)
->  	struct rtl8169_private *tp = dev_get_drvdata(device);
->  
->  	rtnl_lock();
-> +	/* mac_managed_pm is set, so phylib won't stop the PHY for us */
-> +	if (netif_running(tp->dev))
-> +		phylink_suspend(tp->phylink, false);
->  	rtl8169_net_suspend(tp);
->  	if (!device_may_wakeup(tp_to_dev(tp)))
->  		clk_disable_unprepare(tp->clk);
-> @@ -5962,6 +5965,7 @@ static int rtl8169_suspend(struct device *device)
->  static int rtl8169_resume(struct device *device)
->  {
->  	struct rtl8169_private *tp = dev_get_drvdata(device);
-> +	int ret;
->  
->  	if (!device_may_wakeup(tp_to_dev(tp)))
->  		clk_prepare_enable(tp->clk);
-> @@ -5972,7 +5976,14 @@ static int rtl8169_resume(struct device *device)
->  	if (rtl_is_8116af(tp))
->  		rtl_lowpower_hidden_functions(tp->pci_dev);
->  
-> -	return rtl8169_runtime_resume(device);
-> +	ret = rtl8169_runtime_resume(device);
-> +
-> +	rtnl_lock();
-> +	if (netif_running(tp->dev))
-> +		phylink_resume(tp->phylink);
-> +	rtnl_unlock();
-> +
-> +	return ret;
->  }
->  
->  static int rtl8169_runtime_suspend(struct device *device)
-> 
-> base-commit: c4d02c5edb1218ccb97c886b0ba2034689c677dc
+#regzbot report:
+https://lore.kernel.org/regressions/179580954555.221446.8765451637967038515@kernelci.org/
+#regzbot dup:
+https://lore.kernel.org/all/179753394376.375020.10948290744845791217@kernelci.org/
 
+#regzbot report:
+https://lore.kernel.org/all/20261218010636.260827-1-kernel@fyffe.ca/
+#regzbot introduced: 8a3c76523e44
+#regzbot title: r8169: transfers topping out at about 12 MB/s after resume
+
+#regzbot report:
+https://lore.kernel.org/all/ffebe6f4-e8a2-4e5d-918a-d7e27ccddb68@gmail.com/
+#regzbot introduced: 6d531b9af16e
+#regzbot title: wifi: rtw89: 8852a: Wi-Fi 7 mac80211 drops
+
+#regzbot report: https://bugzilla.redhat.com/show_bug.cgi?id=2592640
+#regzbot introduced: beec6b0a30da
+#regzbot title: i2c: designware: touchpad fails to probe on 3 out of 4 boots
+#regzbot monitor:
+https://lore.kernel.org/all/20261214035628.2306816-1-acaringi@redhat.com/
