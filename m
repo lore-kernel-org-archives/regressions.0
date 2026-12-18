@@ -1,55 +1,90 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.169
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797600175;
-	b=EqD4uC/xy8tTLH7fa7Xw7DHHH8Dt8qJDf2AMMBiaVCBckK3fkZEPMxjOpvc8ZQbKFl/V
-	 DnhribG3FQ7dBE34JALmVqauKOQTwLnEWJKvyKDYAsPX/NjbjFwcIP7RCWpxskY5/1BNv
-	 DUofySut01JVkmYtOfRUEkc9kFfiEyW7YkAru3bNZBl7O9UZHU2Y9NcPRV2lpVR7qi4Vc
-	 Vkyk/pZ6PHzRK6chI99u2p+aIL1uzpycTimdFnxXxhVTcdEyVYbPy+8MwjKZHtOGBF0QM
-	 OHG3iGmoy9XaMKwQBAvSGnQDakZmafxSLHLq6AMCid8MBPJom8GeVkf30+pWBxwrCvg==
+	t=1797602421;
+	b=Cw1+Y1FFC6hGQK5sNQ0VQi4063a4ME/Ak7HP4sSiqx5qdySCRQqWP6MporgUxZM+CuZs
+	 skn1RQhzTh8p5G92xd8bEDepsZIPWIODunYZVb8wkaW2JqE33KFHZsGJO72Hb2Tmdupo8
+	 Kc5npCv78W5Cjo6r4URdjJB+FUN5vL00UpsI9PyXowIpsro6yLWGCcEQzpj3LfxrImtJF
+	 ttGMlLIwm0gNrqB7JO863v0upMvzzSBFdOhujP7ClfSBHujlsQpYtFrJX73ShctlcFGAb
+	 OT8qvkhe0QZIhA6XTlZpWiQIC5UliWpFw96tagVJg+joyBkoSwwauoVcjvrNtPYmp3w==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797600175;
-	h=Received:DKIM-Signature:Received:X-Forwarded-Encrypted:
-	 X-Gm-Message-State:X-Received:MIME-Version:References:In-Reply-To:
-	 From:Date:X-Gmail-Original-Message-ID:X-Gm-Features:Message-ID:
-	 Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
-	bh=V4DqPNQK8L6e53NAVHJiY7Zxgx0Ih86DNwoelwbMHWc=;
-	b=etOXWcrAhTrcE8JRTJxRcec/14BGQ+QsQOikL18Mae2IXYtDyn23KSqnFxD5Dq/GYQsH
-	 qKV/XFyNf0JB5RIpZ3nPiawRZaMk9mmsKGymNN7HEkTJW7bcPuCKOtvyxaY2oersFJsXr
-	 ApULuLCqr6ZriFaUyJ1nrRA2tlZ0HH2D63Ir4sNOJn1ZAomveXx/Sdpg8mTgFOZ3d1Ym/
-	 dpzSa26ER/czkN57Kr3LvF+R5Anr8jhLAwJBPg+V+T2tZNCWCAX0sO2RlREOLOJt6eLsd
-	 QMzm97siRK4vamMWPxuvQMzHi0v0yH8X9DAh8S+i05qMtFVR1fPLTcpxS7I+N775UQg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797602421;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 Message-ID:Date:MIME-Version:User-Agent:To:Cc:References:Subject:
+	 Content-Language:From:In-Reply-To:Content-Type:
+	 Content-Transfer-Encoding;
+	bh=HOpjtId/AuxdEiql6ulREaRQV1iyxHsuFmqYZhMOS8s=;
+	b=UEpAqUPQj5kBvsI2GOAqbooym7oT3WuFNWR9wHVzcMlqkOT4D40UWEuwLzejpMg/tY6R
+	 b3RzJKGuiNV5IvAClIdyyBQ7M+oi72A+bdVMZPNsjMkUXIoVsFNxM+PTbfAimLJzO5Z/7
+	 i2EKEkfVSMKqnGVyZykPzt4tbF2o0cRj6ePyuywJYtxyiHkViSMlZKJmDmSey5+sRDcIm
+	 b3mXPvmfFBJ5oSdOs9UYpfY89xjzJY+gyIL7WuAUcckoGxxWStf5J8T541nsf/vaV1rmm
+	 vvgIbcKvDy2qor8KZ42f5zRlU8XU98t+5eigCQ/LJdI0zSgVJJAUYNckcVhnZ+6Psiw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=OVE+D09k;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=kernel.dk;
+	spf=pass smtp.mailfrom=kernel.dk;
+	dkim=pass header.d=kernel.dk header.i=@kernel.dk header.a=rsa-sha256 header.s=google header.b=LTzllJ2s;
+	arc=none smtp.remote-ip=74.125.82.169
+Received: from mail-dy1-f169.google.com (mail-dy1-f169.google.com [74.125.82.169])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E8223606A32E
-	for <regressions@lists.linux.dev>; Fri, 18 Dec 2026 13:22:54 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4FFB1606A33D
+	for <regressions@lists.linux.dev>; Fri, 18 Dec 2026 14:00:21 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 4FFB1606A33D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=kernel.dk
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=kernel.dk
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=OVE+D09k
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id C46231F00AE9
-	for <regressions@lists.linux.dev>; Fri, 18 Dec 2026 13:22:54 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797600174;
-	bh=V4DqPNQK8L6e53NAVHJiY7Zxgx0Ih86DNwoelwbMHWc=;
-	h=References:In-Reply-To:From:Date:Subject:To:Cc;
-	b=OVE+D09knRNNjo2EKvj0eNEUkD7w5gDXHINkbgJEA5ZsEfkqmOhqnEqZD8jyAXCe1
-	 r7AppW3VsFs8Kkadbm97jc+lh1WX7r30FD4/Wz7zZfrK6Mo78kqGY00zaFeCruyXp+
-	 lu5iFHQ7/UqYPkjSlvhkrlaEEXS9asSj/XL9n12/2tw0JmbsRR8zD9HLLQ01dfiNrb
-	 eXLE9QfCM066ErUelbnkGUrzclyT8m7/GcEF5dpCNjknZSXrLQ1v8uYBtppvF3CJVp
-	 5fomigER0MPMM9QD45TYTB7O8Osg91fJY8BhCUU3cwQap5OrWgYA29SF5r/xmUx8nh
-	 hFavnBoPqckpQ==
-Received: by mail-lj1-f172.google.com with SMTP id 38308e7fff4ca-3aff917a861so16269751fa.2
-        for <regressions@lists.linux.dev>; Fri, 18 Dec 2026 05:22:54 -0800 (PST)
-X-Forwarded-Encrypted: i=1; AL+hErEdrSGBRWDV0FhSOpJ9L2olWGIi1KXS6+bZHuRmHrv6J3AvZprAOOvtz/2uhI0DoCVA/+O7omR6e/URug==@lists.linux.dev
-X-Gm-Message-State: AB4q+uEkaLl/ngFf8PGHXHLjITmOIS689XS2xNPfNnFu0T+p5Jc3eMYD
-	0nEMIYviYMz4qGRSsXhra6Ee41E72xJvxUyxBLBaqDmVWc4MCo1likTqisHggvR92b9K9CiIwaA
-	D/bg1Y/qOzqugceH7/kHGGUgwwHYaCug=
-X-Received: by 2002:a05:651c:1b06:b0:3b0:205e:f42c with SMTP id
- 38308e7fff4ca-3bcde2fe46dmr6044521fa.5.1797600173129; Fri, 18 Dec 2026
- 05:22:53 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=kernel.dk header.i=@kernel.dk header.a=rsa-sha256 header.s=google header.b=LTzllJ2s
+Received: by mail-dy1-f169.google.com with SMTP id 5a478bee46e88-3869f03af6aso821479eec.1
+        for <regressions@lists.linux.dev>; Fri, 18 Dec 2026 06:00:21 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=kernel.dk; s=google; t=1797602420; x=1798207220; darn=lists.linux.dev;
+        h=content-transfer-encoding:content-type:in-reply-to:from
+         :content-language:subject:references:cc:to:user-agent:mime-version
+         :date:message-id:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=HOpjtId/AuxdEiql6ulREaRQV1iyxHsuFmqYZhMOS8s=;
+        b=LTzllJ2skuy05wXQ8RkSG7rQcUrpqEy1ZHdBkd5fVEgrZbe4aqYWXBP1803LcpviaW
+         NjOBNQh8yZQUfO6UX1AW4hm2Qr2E+dCSvDAk83fyy3TfprWOHvfJzusT7VKCalY4FLS0
+         qZN3CKu5kDNi37osZ6P6kXqt6Sf/RHM4vsmsa3C+qsYkqcJvzWEav6frItU+/61lT6ui
+         RCOww5dD/CY0jO1pBgm5EWockEAsqJyzC9FdO5hl6LqjOUrSxVDz3wv79RZ+fwaVxJ/+
+         h3gbCPprovslewnl1M5EjH3IQ1tytsEN4wCtG30y67pehBJHf6vHGYwagYNJZP8ejBX/
+         CtRA==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797602420; x=1798207220;
+        h=content-transfer-encoding:content-type:in-reply-to:from
+         :content-language:subject:references:cc:to:user-agent:mime-version
+         :date:message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=HOpjtId/AuxdEiql6ulREaRQV1iyxHsuFmqYZhMOS8s=;
+        b=d/5dGNiDIwf0jY4rr7QZ9qnPkh5D5qaywOHjaV7vsUw29GM7D6nHy+Xb+gmaSj7M+R
+         8WlAzGFkUQBxRE2KIqxWtG0ReuPaFvSSWWPmb4CQqrfAlNnX7/IOYE7+wKR3udz8peKd
+         dIYkFIbjcV38PPMGVbv301wC6I9pdIG72cUu8U7RDlsjnRB0gtxz277lC+zvKwPrX/S7
+         s65Cp/DXQmuTf2nJ8Mst/TgxyvyDPq3gIykpTtyGiJAG4QLS3cur1u/z+DDYE1zz4f7V
+         UnpPdxeZzR2sBhAFIceCf7VMwYDCSWqMFRkKjkNAQEUePt8Bb5Ff9HYyTKmIJmD2Ciw3
+         OD/g==
+X-Forwarded-Encrypted: i=1; AL+hErG7LfxTwcwbwsvT6mxIsxZJqvc+6v8Jt46xrl/PP2awFrwXL5TMFTZUgLJ7VO9pwj3Lthm5x08xoGE4tw==@lists.linux.dev
+X-Gm-Message-State: AB4q+uFslYsRg0YUyd6W/sSsGu3FlpE9SO5zB26emscZCIvFL0mwMHJ+
+	4pGmNcemBC51cTmvTlm66ubR3OfcZCoI98T0C9ztDab6oBeZE/G7VnWZp4sJ8iW3vYMUs0neVwd
+	BCy0h7xo=
+X-Gm-Gg: AZFdTZcl2BLrqKRh+NulFOB8QEjHHmCnvukrgLexqqSoFhEXsfjBXm9vUMhEJfPAV0t
+	9rVj1KFmYE1vHjZIdC95b6Govd5RwZe6UJB0S3xnuEdB3pkITxKr6QCz6Vt+S3+OEBp9QgL4bJa
+	tuUEyfH3h3CV7L313KUtD9r2b3IXb+mGuCiPrZjzV7IG80JGBt0dxuO8vMXO6Mit7tmO4N6a1mC
+	Zikwr7OpM/RiOurOQHtYoz1rqbtvb57RpkU8DFbaI/Acup2Lytr2ZC40Ltfph36/gFUif+DUzvE
+	0Jr2YNfGocKKla880P8jDFUDsr7nQqQn3uGf+EXlXklsN+g6nKXl5BKwvNaSFXWPkMrnb3vpiES
+	kwVdtwqQsbkCrtyK9q198YHONSqdoDRUVdGW/4oV9bZaeVVjiNE/gKEQ9CylF2pla7HsEMt80sB
+	h4N8doK4vyJxIe9QEn6ecQd6SZ1+dH6/a2xKtjk2BU339568K7vgHtBaKnjumVYW7j/9lkUcqHK
+	oVl2WW8OhYy9QNi6gxGoY0WWgi/udB6YJ6mY7iY7mjksw86ppEB5KxrA4aR7sVdI8Tn2EVneAz1
+	q9WhSyArW1GebS8S4yah9d4mbU6xDK1fJE5uL9L1pjZH/NAoxTTTdIeSJut+5fck3g8BWHjIW1Y
+	4byGHoaavvl63EksLjg7CTyaL5OC1tDVnV7F2T0pRnyR4m2vV79TM6JPSMyigN/Ze+z9sJhY=
+X-Received: by 2002:a05:7300:1485:b0:38a:2582:f241 with SMTP id 5a478bee46e88-38a658dff0emr10036874eec.8.1797602420234;
+        Fri, 18 Dec 2026 06:00:20 -0800 (PST)
+Received: from [192.168.1.142] ([198.8.77.135])
+        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-38a414b0710sm28610306eec.0.2026.12.18.06.00.19
+        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
+        Fri, 18 Dec 2026 06:00:19 -0800 (PST)
+Message-ID: <6e9428cf-632c-4546-ad13-d2c4f2ce3ae5@kernel.dk>
+Date: Fri, 18 Dec 2026 07:00:18 -0700
 X-Mailing-List: regressions@lists.linux.dev
 List-Id: <regressions.lists.linux.dev>
 List-Post: <mailto:regressions@lists.linux.dev>
@@ -59,117 +94,87 @@ List-Unsubscribe: <mailto:regressions+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:regressions+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-References: <CAJZ5v0htQdbmWBXgVsNeH3urtDsirtYVXxcn8CWxysz_0B+96Q@mail.gmail.com>
- <20261214035628.2306816-1-acaringi@redhat.com> <CAJZ5v0g5sZ9kL=k-QU2rJw6o=QM_WXE82mkopN=A0dYmOc88Gg@mail.gmail.com>
- <CAJZ5v0iTve0_1H4geQ=OkYdqKrAHX2Z1pDmYq-Rk0e79B9mf7Q@mail.gmail.com>
- <CAJZ5v0iF6e+3--mLy7xhfYQW0280cr+G-1EVB3BHYBBdMQeUwg@mail.gmail.com>
- <CAJZ5v0iHf2dpEuqLMVehiXv2p6woZJ3bLsztX8RxpyZjZrL6Tg@mail.gmail.com>
- <ayQyh-CFDAVJEjTz@black.igk.intel.com> <CAJZ5v0hqW59GNk5Dk5OtJvoA_mFzm2m3rZx87akp6y-nDrgyUg@mail.gmail.com>
- <ayUqP3pmUdgm1eWk@black.igk.intel.com>
-In-Reply-To: <ayUqP3pmUdgm1eWk@black.igk.intel.com>
-From: "Rafael J. Wysocki (Intel)" <rafael@kernel.org>
-Date: Fri, 18 Dec 2026 14:22:39 +0100
-X-Gmail-Original-Message-ID: <CAJZ5v0gXO3NEV7jKCDw7ztGrKMQnPhnMh0V=k8Q2Xi2Gz2JcaA@mail.gmail.com>
-X-Gm-Features: Aa3M54qt3SyksAfEnUTrmaw1sxJ6XP0-jmqibn4Ghrtj4YgI8TK4PI13QoXH_dI
-Message-ID: <CAJZ5v0gXO3NEV7jKCDw7ztGrKMQnPhnMh0V=k8Q2Xi2Gz2JcaA@mail.gmail.com>
-Subject: Re: [REGRESSION] 6.12.119+: USB-A ports on ThinkPad T480 lose power,
- EC.PUBS power resource left off
-To: Heikki Krogerus <heikki.krogerus@linux.intel.com>
-Cc: "Rafael J. Wysocki (Intel)" <rafael@kernel.org>, Augusto Caringi <acaringi@redhat.com>, linux-acpi@vger.kernel.org, 
-	christian.poetzsch@kernkonzept.com, mika.westerberg@linux.intel.com, 
-	sashal@kernel.org, linux-pm@vger.kernel.org, linux-i2c@vger.kernel.org, 
-	stable@vger.kernel.org, regressions@lists.linux.dev, 
-	Brian Norris <briannorris@chromium.org>, 
-	Andy Shevchenko <andriy.shevchenko@linux.intel.com>, Andi Shyti <andi.shyti@kernel.org>
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
+User-Agent: Mozilla Thunderbird
+To: frederic.nass@clyso.com
+Cc: linux-block@vger.kernel.org, tom.leiming@gmail.com, djwong@kernel.org,
+ hch@lst.de, mcgrof@kernel.org, tz2294@columbia.edu, luckilystar08@gmail.com,
+ contact@tobast.fr, idryomov@gmail.com, ceph-devel@vger.kernel.org,
+ regressions@lists.linux.dev, stable@vger.kernel.org
+References: <20261218080359.19123-1-frederic.nass@clyso.com>
+Subject: Re: [PATCH] block: don't take i_rwsem in blkdev_llseek()
+Content-Language: en-US
+From: Jens Axboe <axboe@kernel.dk>
+In-Reply-To: <20261218080359.19123-1-frederic.nass@clyso.com>
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 7bit
 
-On Fri, Dec 18, 2026 at 1:42=E2=80=AFPM Heikki Krogerus
-<heikki.krogerus@linux.intel.com> wrote:
->
-> > > I only started looking at this issue, so no answers yet, but git-blam=
-e
-> > > gives me a problematic commit beec6b0a30da ("i2c: designware: Use
-> > > PM_RUNTIME_ACQUIRE()/PM_RUNTIME_ACQUIRE_ERR()").
-> > >
-> > > I don't yet know if it has any effect to this issue, maybe not, but i=
-t
-> > > changes the behaviour, and IMO should be just reverted.
-> >
-> > Indeed, reverting commit beec6b0a30da would address the observed
-> > symptom if I'm not mistaken, although replacing it with
-> >
-> > guard(pm_runtime_noresume)(dev->dev);
-> >
-> > would be even better.
->
-> I agree.
+What follows below is an LLM review of the patch.
 
-OK, do you want me to send a patch doing that?
+> blkdev_llseek() does not need the lock.  It only passes the device size
+> to fixed_size_llseek().  i_size_read() is safe without i_rwsem, and the
+> size of a block device is updated under bd_size_lock rather than
+> i_rwsem, so the lock never made the size stable in the first place.
+> The file position is handled by generic_file_llseek_size(), which takes
+> f_lock for SEEK_CUR where needed.
 
-> > However, it would not address the general interrupt handler vs runtime
-> > suspend callback synchronization issue, which might still occur if
-> > events did not line up properly.
->
-> I'm not sure I understand? The interrupts are enabled only when there
-> is a transfer after the PM counter has been incremented. When the
-> transfer completes, the interrupts are disabled, and the PM counter
-> should get decremented.
+The last sentence doesn't hold for block devices on current kernels.
+Since da06e3c51794 ("fs: don't needlessly acquire f_lock", v6.15),
+generic_file_llseek_size() only takes f_lock when
+file_seek_cur_needs_f_lock() says so:
 
-OK, I missed that part.
+	bool file_seek_cur_needs_f_lock(struct file *file)
+	{
+		if (!(file->f_mode & FMODE_ATOMIC_POS) &&
+		    !file->f_op->iterate_shared)
+			return false;
+		...
+		return true;
+	}
 
-However, it looks like the probe leaves interrupts enabled.  Otherwise
-the issue at hand (dropping an interrupt on the floor after probe)
-would not have been observed.
+A block device file has neither FMODE_ATOMIC_POS (do_dentry_open() sets
+it for regular files and directories only) nor ->iterate_shared, so
+SEEK_CUR does
 
-> i2c_dw_xfer()
->         # Increment the PM counter
->         PM_RUNTIME_ACQUIRE_AUTOSUSPEND()
->
->         # Enable interrupts
->         __i2c_dw_write_irq_mask(DW_IC_INTR_MASTER_MASK)
->
->                 # Process interrupts
->                 i2c_dw_isr_master()
->                 ...
->                 i2c_dw_isr_master
->                 ...
->
->         # Disable interrupts
->         __i2c_dw_write_irq_mask(0)
->
->         # Done, the PM counter is decremented
->
-> The pm_runtime_suspended() call in i2c_dw_isr_master() seems to be
-> there to cover shared interrupts, but I'm not sure it works like that,
-> so that probable needs to be fixed. However, the normal flow looks
-> correct to me. Maybe I'm missing something?
+	return vfs_setpos(file, file->f_pos + offset, maxsize);
 
-The pm_runtime_suspended() call in i2c_dw_isr_master() most likely
-causes an interrupt is dropped, for example in
+with no lock at all, and fdget_pos() doesn't take f_pos_lock for it
+either.  Until now i_rwsem was the only thing that made concurrent
+lseek(fd, n, SEEK_CUR) calls on a shared file description atomic
+against each other for a block device.
 
-https://bugzilla-attachments.redhat.com/attachment.cgi?id=3D2165085
+> -	inode_lock(bd_inode);
+> -	retval = fixed_size_llseek(file, offset, whence, i_size_read(bd_inode));
+> -	inode_unlock(bd_inode);
+> -	return retval;
+> +	return fixed_size_llseek(file, offset, whence, i_size_read(bd_inode));
 
-Dec 08 16:35:38 kernel: irq 27: nobody cared (try booting with the
-"irqpoll" option)
+So with this applied, relative seeks from threads sharing one fd can
+lose updates.  8 threads each doing 1,000,000 lseek(fd, 1, SEEK_CUR)
+on one fd of a null_blk device, starting from offset 0, three runs
+each:
 
-as the following messages:
+	before: final offset 8000000, 8000000, 8000000
+	after:  final offset 7981144, 7995894, 7989816
 
-Dec 08 16:35:38 kernel: ACPI: \_SB_.PC00.I2C0: Power state change: D3hot ->=
- D0
-Dec 08 16:35:38 kernel: ACPI: \_SB_.PC00.I2C0: Power state changed to D0
+This is the same as what every other non-regular file using
+generic_file_llseek_size() gets since v6.15, and read()/write() on a
+shared block device fd never updated f_pos under a lock either, so it
+may well be acceptable.  But it is a change in behaviour and not what
+the commit message says.  Can the commit message say what actually
+happens, and that the SEEK_CUR serialization goes away?  Trees without
+da06e3c51794 (6.1.y, 6.6.y, 6.12.y) still take f_lock unconditionally
+there, so the sentence is right for those and they keep the old
+behaviour.
 
-indicate a transition of the controller to D0 and it previously went to D3h=
-ot:
+If the serialization should be kept, taking file->f_lock around the
+SEEK_CUR update in blkdev_llseek() would do it without waiting for
+I/O.
 
-Dec 08 16:35:37 kernel: ACPI: \_SB_.PC00.I2C0: Power state changed to D3hot
+The rest looks right to me: i_size_read() doesn't need i_rwsem, the
+bdev size is written under bd_size_lock, and nothing llseek touches is
+changed by set_blocksize().  The Fixes: tag is correct.
 
-So it looks like an interrupt triggers more or less at resume time,
-but before pm_runtime_suspended() in i2c_dw_isr_master() can see the
-change of the runtime PM status, so IRQ_NONE is returned.
 
-Reverting commit beec6b0a30da will effectively case the controller to
-remain in D0 until i2c_dw_xfer() runs for the first time, which
-prevents the above from happening, but only so long as user space
-doesn't play with power/control in sysfs for the controller in the
-meantime.
+-- 
+Jens Axboe
+
