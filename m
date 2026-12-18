@@ -1,90 +1,75 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=198.175.65.10
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=188.68.63.162
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797597765;
-	b=R+gt+ucqCaqyXUAMgqYTO7QPJ/Kekqo29PFhD8Q0Z+OhQzhWcQmwb53AlZa0FFrcLStE
-	 w/GfoXJAJyIgsf/ngiTrrSiLbi9L1g2JiHOOkAawzxD+yJ0vCCfI+gjky+D3+ArF4IZ5M
-	 9zbKZICHeNOJU3a5aT9BfTLjPNMX8ar12hR1fy2VszxqoW61tjpfsNWsYCeQ8G6QqYwRv
-	 9GzrhwtArCfeMrT25+FmfJ9b1cpJh5Y9jgFOp/ExrZ4AL0Vj2xRXlaAfkoLGxKjDZPbPu
-	 gK3jugyZvhszyu4CVFHheWLgPmustg4kCmE1ZOJG6CzWeRgbRXUM/qp+BIPmzjvpdqQ==
+	t=1797598382;
+	b=bTvLgQt46WuoXi/0/BAwkya2Ta1cSNNObBWevw3HSxCf7XmCHXe9yMVf6i1PmxtOVDCw
+	 TOBEfZhCG6YYiqcNslxT/2sEZISOxm1zleL3vhvs+sVJ2cPQF35N3Uu3NoZXGAIxhsI7w
+	 dWPtjvREcergFsZBRAIm5qpRFWDRg5IaArENNlptZUeDc+COcRNU+rdFZW6fFPs78idYG
+	 ve/ubfHPmNytt53+w3al6sbTJsXNrQxzQVvgk5FE6R+AQHuUCGKWIQ0e89jeoHzqrP5W0
+	 yokMOt9NBQSr8xjP3yWa/1XjNE8KwZbFv4MyXpZQ814+6AQQhkUy0EjfFBioDLzyqzg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797597765;
-	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
-	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
-	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Received:Date:From:To:
-	 Cc:Subject:Message-ID:References:MIME-Version:Content-Type:
-	 Content-Disposition:In-Reply-To;
-	bh=/2dHQqg/AnCq8OLQ38HRjkcMQJYr1VtiD7fkuwJhNi8=;
-	b=2Jnu6E5hIpVv3KPZyxsT8zvR7eMWlJKKdgsV1H0jDQc6bFVk8ooybYu8WeM0GtoySofy
-	 KjK5ECtmEftsxD8WIjil6xvY3a3Q35noAJka9bK4R5KNYLZjXYsGwaTjHUa634dxpUCt6
-	 LLtUv4wgf7o9TdW3Y/sVU+FcYixVjT5MOngpHuz+vPOJETiSvBkbo6FZkWqnFyxB+VxGi
-	 WMIDfSl/aMg3tgj8rTH623JYyVPo1LsSX4YMsh+Qp0BXPIYxaUN0jNbAJ2IX37ldKIcXi
-	 EqfBa3R47pYdMR7xFO9s8do8xZl+msXSbYPXjqwCT1WVK/R7PYjbgaCbf/aQVMxobdw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797598382;
+	h=DMARC-Filter:Received:DKIM-Signature:Received:X-Virus-Scanned:
+	 X-Spam-Flag:X-Spam-Score:X-Spam-Level:X-Spam-Status:Received:Received:
+	 Received-SPF:Message-ID:Date:MIME-Version:User-Agent:Subject:To:Cc:
+	 References:From:Content-Language:In-Reply-To:Content-Type:
+	 Content-Transfer-Encoding:X-PPP-Message-ID:X-Rspamd-Server:
+	 X-Rspamd-Queue-Id:X-Rspamd-Action:X-NC-CID;
+	bh=fvIV8mIAqH0IGZtQ4dJgjhB6CHHOZnGyLgmHVHMsu5w=;
+	b=vvw3/f5ubnzOIjZdC1cNc13N83VYwLW+X8gjY87M4wbCsQU4wiBtDmpkeWuodFicSbE7
+	 UuqA8vxlqqmsn39eDteLwqF8hqcqq4i1l1JRF7ujhm2VJ54bZgdAYUkhghZ8Adr3t4eSJ
+	 fF/uFUgJtfwyDldkh3HFunx/BQmbW+b0ZSNL5NxsUb+s7oM+/LuZa5jye7QltgZvKy7RI
+	 jutwnvYt1rBp1uhQV7gPvW3eg/javMr2f7FyJXkyrvZyiuOUeVUgkxdniTq8qZsP+q5vI
+	 BEQtMAILfdI6L0h4hHPLH0a4PzkSe0bVpdlNfaiaWtQqiurEvk6+tEc29+IBAfTTflA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linux.intel.com;
-	spf=pass smtp.mailfrom=linux.intel.com;
-	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=nx87WlqC;
-	arc=none smtp.remote-ip=198.175.65.10
-Received: from mgamail.intel.com (mgamail.intel.com [198.175.65.10])
-	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
+	dmarc=pass header.from=leemhuis.info;
+	spf=pass smtp.mailfrom=leemhuis.info;
+	dkim=pass header.d=leemhuis.info header.i=@leemhuis.info header.a=rsa-sha256 header.s=key2 header.b=Zn99bFLe;
+	arc=none smtp.remote-ip=188.68.63.162
+Received: from relay.yourmailgateway.de (relay.yourmailgateway.de [188.68.63.162])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3C8A5606A6A5
-	for <regressions@lists.linux.dev>; Fri, 18 Dec 2026 12:42:43 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 3C8A5606A6A5
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.intel.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.intel.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C73BC606A6A9
+	for <regressions@lists.linux.dev>; Fri, 18 Dec 2026 12:53:00 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C73BC606A6A9
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=leemhuis.info
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=leemhuis.info
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=nx87WlqC
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
-  t=1797597764; x=1829133764;
-  h=date:from:to:cc:subject:message-id:references:
-   mime-version:in-reply-to;
-  bh=/2dHQqg/AnCq8OLQ38HRjkcMQJYr1VtiD7fkuwJhNi8=;
-  b=nx87WlqCSbhG3RauRKwAhrtLGG8DWBLMBcdNr7Mca/dN+hVH6gMS/QDs
-   tCeKtFuQ0/aQJzaLHXYlx43+rLABsDIrgt+Ei6rI25xV2kaDhk+YYCkDr
-   mPbVFH93I72zXcwVepKeKL6rYkg+2/AizHx0WW7laWocEpqUH48zyLA6M
-   GwtuCFvYQEiygJcNQe4N7X73AEh6ChXFtYwMybXutatEFQzMfUkhhf9Rp
-   /oRJnbUTH9imzB3FudheZWYFd0qJrA2Hy8DtdJ1VZs+RLQ1xYLpC2eiZq
-   e+BqW0Ae6DvmpB+HzumcBKGmTeG8/Q4sJGHPHqH4yJyIHyLHklbWoef2W
-   g==;
-X-CSE-ConnectionGUID: 47G2LFE+QUyaVtF848k1fw==
-X-CSE-MsgGUID: K+v4olt3T5ObLP9vYgyPeA==
-X-IronPort-AV: E=McAfee;i="6800,10657,12000"; a="6713241"
-X-IronPort-AV: E=Sophos;i="6.29,107,1794902400"; 
-   d="scan'208";a="6713241"
-Received: from fmviesa005.fm.intel.com ([10.60.135.145])
-  by orvoesa102.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 18 Dec 2026 04:42:43 -0800
-X-CSE-ConnectionGUID: UKwT3Qz1Sim/SH8/YLYE5g==
-X-CSE-MsgGUID: uWCZLS4ZQF2d9hvGyUnFag==
-X-ExtLoop1: 1
-X-IronPort-AV: E=Sophos;i="6.29,107,1794902400"; 
-   d="scan'208";a="18055781"
-Received: from black.igk.intel.com ([10.91.253.5])
-  by fmviesa005.fm.intel.com with ESMTP; 18 Dec 2026 04:42:40 -0800
-Received: by black.igk.intel.com (Postfix, from userid 1008)
-	id 1D0BF99; Fri, 18 Dec 2026 13:42:39 +0100 (CET)
-Date: Fri, 18 Dec 2026 13:42:39 +0100
-From: Heikki Krogerus <heikki.krogerus@linux.intel.com>
-To: "Rafael J. Wysocki (Intel)" <rafael@kernel.org>
-Cc: Augusto Caringi <acaringi@redhat.com>, linux-acpi@vger.kernel.org,
-	christian.poetzsch@kernkonzept.com, mika.westerberg@linux.intel.com,
-	sashal@kernel.org, linux-pm@vger.kernel.org,
-	linux-i2c@vger.kernel.org, stable@vger.kernel.org,
-	regressions@lists.linux.dev,
-	Brian Norris <briannorris@chromium.org>,
-	Andy Shevchenko <andriy.shevchenko@linux.intel.com>,
-	Andi Shyti <andi.shyti@kernel.org>
-Subject: Re: [REGRESSION] 6.12.119+: USB-A ports on ThinkPad T480 lose power,
- EC.PUBS power resource left off
-Message-ID: <ayUqP3pmUdgm1eWk@black.igk.intel.com>
-References: <CAJZ5v0htQdbmWBXgVsNeH3urtDsirtYVXxcn8CWxysz_0B+96Q@mail.gmail.com>
- <20261214035628.2306816-1-acaringi@redhat.com>
- <CAJZ5v0g5sZ9kL=k-QU2rJw6o=QM_WXE82mkopN=A0dYmOc88Gg@mail.gmail.com>
- <CAJZ5v0iTve0_1H4geQ=OkYdqKrAHX2Z1pDmYq-Rk0e79B9mf7Q@mail.gmail.com>
- <CAJZ5v0iF6e+3--mLy7xhfYQW0280cr+G-1EVB3BHYBBdMQeUwg@mail.gmail.com>
- <CAJZ5v0iHf2dpEuqLMVehiXv2p6woZJ3bLsztX8RxpyZjZrL6Tg@mail.gmail.com>
- <ayQyh-CFDAVJEjTz@black.igk.intel.com>
- <CAJZ5v0hqW59GNk5Dk5OtJvoA_mFzm2m3rZx87akp6y-nDrgyUg@mail.gmail.com>
+	dkim=pass (2048-bit key, unprotected) header.d=leemhuis.info header.i=@leemhuis.info header.a=rsa-sha256 header.s=key2 header.b=Zn99bFLe
+Received: from mors-relay-8201.netcup.net (localhost [127.0.0.1])
+	by mors-relay-8201.netcup.net (Postfix) with ESMTPS id 4jrSGw4KCqz4KQL;
+	Fri, 18 Dec 2026 13:52:24 +0100 (CET)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=leemhuis.info;
+	s=key2; t=1797598344;
+	bh=fZTbnpDJNq11J/FmnEm4gbBbD4LL71GyKncOCVLwdhg=;
+	h=Date:Subject:To:Cc:References:From:In-Reply-To:From;
+	b=Zn99bFLeGHj305b81FCyvF1+KoTkz4GrupVN+PkWLmcPoJGcLxTAyYuYm7GKKKgtV
+	 krq5Pb+zxh+EIGeICDQ91K4KFCl5z/sV0YfrkQO1yXWvkKhY2y++kebVdIHskYzFZX
+	 nDmx3yTa26Es+fuGgD5hYg6MSKepsnO3HTE913F0RBJI5AGjiDnwVUWqSxKhds156Z
+	 9zVyNbjF2+FWUNaevbw6S8ecICZJezbN0cHYijQK0ahYiLq+aLCluCyHQ8KADgo2k+
+	 FVJrpt92IU4leuTSGqEXhCqtOVNhrlgw1J9RVufzf3rqbbP8bboie2poJv2fl2cjYV
+	 7ZSc09dP9wwWQ==
+Received: from policy01-mors.netcup.net (unknown [46.38.225.35])
+	by mors-relay-8201.netcup.net (Postfix) with ESMTPS id 4jrSGw3Zxgz4KNJ;
+	Fri, 18 Dec 2026 13:52:24 +0100 (CET)
+X-Virus-Scanned: Debian amavisd-new at policy01-mors.netcup.net
+X-Spam-Flag: NO
+X-Spam-Score: -2.901
+X-Spam-Level: 
+Received: from mxe9fb.netcup.net (unknown [10.243.12.53])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange ECDHE (P-256) server-signature RSA-PSS (2048 bits) server-digest SHA256)
+	(No client certificate requested)
+	by policy01-mors.netcup.net (Postfix) with ESMTPS id 4jrSGv2gP4z8vL9;
+	Fri, 18 Dec 2026 13:52:23 +0100 (CET)
+Received: from [IPV6:2a02:8108:8984:1d00:a0cf:1912:4be:477f] (unknown [IPv6:2a02:8108:8984:1d00:a0cf:1912:4be:477f])
+	by mxe9fb.netcup.net (Postfix) with ESMTPSA id 9172F5F8BB;
+	Fri, 18 Dec 2026 13:52:22 +0100 (CET)
+Authentication-Results: mxe9fb;
+        spf=pass (sender IP is 2a02:8108:8984:1d00:a0cf:1912:4be:477f) smtp.mailfrom=regressions@leemhuis.info smtp.helo=[IPV6:2a02:8108:8984:1d00:a0cf:1912:4be:477f]
+Received-SPF: pass (mxe9fb: connection is authenticated)
+Message-ID: <65a289c8-7707-4f6c-98ba-8d7c1a87f14e@leemhuis.info>
+Date: Fri, 18 Dec 2026 13:52:21 +0100
 X-Mailing-List: regressions@lists.linux.dev
 List-Id: <regressions.lists.linux.dev>
 List-Post: <mailto:regressions@lists.linux.dev>
@@ -94,59 +79,45 @@ List-Unsubscribe: <mailto:regressions+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:regressions+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <CAJZ5v0hqW59GNk5Dk5OtJvoA_mFzm2m3rZx87akp6y-nDrgyUg@mail.gmail.com>
+User-Agent: Mozilla Thunderbird
+Subject: Re: [REGRESSION] xhci: UVC webcam broken on AMD 800-series chipset
+ since "usb: pci-quirks: always assert xHCI OS ownership"
+To: Christoph Krc <christoph@krc.cc>, linux-usb@vger.kernel.org,
+ regressions@lists.linux.dev
+Cc: Rishabh Jain <rishabh.jain1198@gmail.com>,
+ Mathias Nyman <mathias.nyman@linux.intel.com>,
+ Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
+ Mario Limonciello <mario.limonciello@amd.com>
+References: <caba4f94-7995-4e11-898a-f282c76cda21@krc.cc>
+From: Thorsten Leemhuis <regressions@leemhuis.info>
+Content-Language: de-DE, en-US
+In-Reply-To: <caba4f94-7995-4e11-898a-f282c76cda21@krc.cc>
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 7bit
+X-PPP-Message-ID: 
+ <179759834301.1261476.12581676090449982279@mxe9fb.netcup.net>
+X-Rspamd-Server: rspamd-worker-8403
+X-Rspamd-Queue-Id: 9172F5F8BB
+X-Rspamd-Action: no action
+X-NC-CID: AScbM1aic74sDy4EHUFz6eeRFkOi9AyGIMjf+rdKekm6lw4VDeg=
 
-> > I only started looking at this issue, so no answers yet, but git-blame
-> > gives me a problematic commit beec6b0a30da ("i2c: designware: Use
-> > PM_RUNTIME_ACQUIRE()/PM_RUNTIME_ACQUIRE_ERR()").
-> >
-> > I don't yet know if it has any effect to this issue, maybe not, but it
-> > changes the behaviour, and IMO should be just reverted.
+On 18.12.26 12:55, Christoph Krc wrote:
 > 
-> Indeed, reverting commit beec6b0a30da would address the observed
-> symptom if I'm not mistaken, although replacing it with
+> commit 5550405351199fe78f4a3cd606c07f5ad7220e1b ("usb: pci-quirks: always
+> assert xHCI OS ownership") breaks USB 3 UVC webcam streaming on AMD
+> 800-series chipset xHCI [1022:43fd] (ASUS X870E-E, Logitech BRIO).
+> Fedora 7.3.6 works, 7.3.7+ fails with "ep 2 status 13 not part of TD".
+> USBLEGSUP goes from 0x00000801 (7.3.6) to 0x01000801 (7.3.9).
+> Same report from other users: https://github.com/CachyOS/linux-cachyos/
+> issues/1159
 > 
-> guard(pm_runtime_noresume)(dev->dev);
-> 
-> would be even better.
+> #regzbot introduced: 5550405351199fe78f4a3cd606c07f5ad7220e1b
+thx for the report, a revert for that commit is pending and already in
+-next:
 
-I agree.
+https://lore.kernel.org/all/20261215-usb-xhci-handoff-smi-v1-1-3588c433ee8f@amd.com/
 
-> However, it would not address the general interrupt handler vs runtime
-> suspend callback synchronization issue, which might still occur if
-> events did not line up properly.
+Ciao, Thorsten
 
-I'm not sure I understand? The interrupts are enabled only when there
-is a transfer after the PM counter has been incremented. When the
-transfer completes, the interrupts are disabled, and the PM counter
-should get decremented.
-
-i2c_dw_xfer()
-        # Increment the PM counter
-        PM_RUNTIME_ACQUIRE_AUTOSUSPEND()
-
-        # Enable interrupts
-        __i2c_dw_write_irq_mask(DW_IC_INTR_MASTER_MASK)
-
-                # Process interrupts
-                i2c_dw_isr_master()
-                ...
-                i2c_dw_isr_master
-                ...
-
-        # Disable interrupts
-        __i2c_dw_write_irq_mask(0)
-
-        # Done, the PM counter is decremented
-
-The pm_runtime_suspended() call in i2c_dw_isr_master() seems to be
-there to cover shared interrupts, but I'm not sure it works like that,
-so that probable needs to be fixed. However, the normal flow looks
-correct to me. Maybe I'm missing something?
-
-Thanks,
-
--- 
-heikki
+#regzbot dup:
+https://lore.kernel.org/stable/323f7fe3-6fbf-45ed-8665-313753e45dd6@delta4.net/
