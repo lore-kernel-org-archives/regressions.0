@@ -1,107 +1,55 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.208.51
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797620676;
-	b=e6NQZhqsYmQELb4iF+ZE2cXhgBKpq80Uui7AxaaV4f1FvhP8pfyQRvdiD9TvqiLlGvsr
-	 9ZUoaV+1WRqJOYHiK6k3owR2ZBj7nHzj+XeNWB1RiENPlqWSKcXRfweA/2iNEOD8K11cn
-	 KaQcYnZXkYNCd3IAIzDOOqUHDo4a/0AxFpObPLEcXU/pcccT9n+/WsJRgKkBNXIDauT7x
-	 WU53BM7fI0Ssp/JNvZkDueiGk8UszZMgZRe5PHoJOz77koM2TR/AE9KVGa3Awrgwbf160
-	 O3Uh+2kEdqpEFD4a69wAN55NQYQqF+VgEeInMtaYaGBt+34Z+6Wcf5m1kBpOmPwE2Dw==
+	t=1797622792;
+	b=XRj9rwszVzymc3tJ4ZRkBmAEwLGBGdqVX+U6VYWhm8McYcT301TJfX1C/fuEWzPFcx9I
+	 2AdiSjypUbdEKPi7H9jJUoDOVtYLUkbJliOgZG6YY0Sto6R9VPwACDvyD/BL4+3fjV0Ni
+	 agRI88ZyOYXMhi60J97W5D6w4mqBwjalE2nYURc33MKlBAKXoxES8PF44PedJT+JacrjZ
+	 UQnEWQb3tPz8lZl6XdzrpRRdkEZrQaEGD6K5/W21NedIUZguHan65x2jQDh6AsKG3k1oY
+	 C33zJABxt4N2Em2yNpoKMajz66/rVpZqh2bLenZIz+veoxnbhiEYB6edAbxmnLKL3Xw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797620676;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
-	 MIME-Version:Content-Type:Content-Transfer-Encoding;
-	bh=za8gmA8+PNv3oAOOAj1kkP6GZlROWj8KTM6TKPr0H6w=;
-	b=lw064YXyn6LJVmBAqF6miEEbAvvah3amIMh7N44MJaFmIKk2uDpif/lwAUbcJGehuL7o
-	 t7GJZKfUqYkpysnedfRmN1dekwYywdRtdqIQwX2JgV755T6owMeTR+fqXJX85RmK3jWXF
-	 GhmuhGt2aIDydDNYjAAP2JZgfGa3mpKJohB8PIjIgixP1Sjj561UlrvcEWPdL9x+T7EUz
-	 /0Qjvv2Ssxx1NqL/BCzujiWE79B6H8tRHzCgORSvUqaVlBU8UGZBHDb/Jpw3IDZE/2Ie4
-	 PpuzSnkLpL+j4J4E2rbmeiFw264Zkj1HWkzsvvQZuOD4bxzEp6+CElxzXiVUz7gzJOw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797622792;
+	h=Received:DKIM-Signature:Received:X-Forwarded-Encrypted:
+	 X-Gm-Message-State:X-Received:MIME-Version:References:In-Reply-To:
+	 From:Date:X-Gmail-Original-Message-ID:X-Gm-Features:Message-ID:
+	 Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
+	bh=frZ/4QecIfp0KuqgzmOg7FdqT3LY7nhC3HDIyNS3EcA=;
+	b=pw94hQ60FqtUz1n2MA54DdIaG/VSnq0z09NeH5GLouTfrdXaN3bYY1AK5+LfYRLworww
+	 JU35JU7YQt4dqfMGAKs9rM6AW5+6F0c48ECZH0a60PkzapWAVTHugTnUHTGaC3IcA+Z5A
+	 iIZs6wF2vXxqFBzoVsHZmeZRu5KxsF5edIt9ql3YrZCCNf/6lHRm+zrPGFZD/njX/4ZNf
+	 hdpHAdqRY+NhlvKhKSHYqj0uq9lYF5ujGoBds/oPJI6EWzFbxMrDElTqPEFE/8GYCJvJr
+	 GN9smYz+jG1v5C80BHS6UlPXS8dRRQMFyAFep3z5YOi/qPuZs1GsD3LpOKWwerzmlZw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=sTdJwV1p;
-	arc=none smtp.remote-ip=209.85.208.51
-Received: from mail-ed1-f51.google.com (mail-ed1-f51.google.com [209.85.208.51])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Su3z0m3Z;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BB48B606A69F
-	for <regressions@lists.linux.dev>; Fri, 18 Dec 2026 19:04:35 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org BB48B606A69F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E130E606A333
+	for <regressions@lists.linux.dev>; Fri, 18 Dec 2026 19:39:51 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=sTdJwV1p
-Received: by mail-ed1-f51.google.com with SMTP id 4fb4d7f45d1cf-6b7ddb99db4so2877579a12.0
-        for <regressions@lists.linux.dev>; Fri, 18 Dec 2026 11:04:35 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797620674; x=1798225474; darn=lists.linux.dev;
-        h=content-transfer-encoding:content-type:mime-version:references
-         :in-reply-to:message-id:date:subject:cc:to:from:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=za8gmA8+PNv3oAOOAj1kkP6GZlROWj8KTM6TKPr0H6w=;
-        b=sTdJwV1p5CvWzSR7qDO/0Okuv0NbVPRez5JMFJzEEU5G7VXS9p3/++xLoUrDqd52Ik
-         tKqclzArXNJ2kzcCBpSrZ1LBWe9YHPsUCRwedLq7h/OSDXhAudgw5d2G+FFIb2BOpCZq
-         FrEEU6ycu0nyrzQ4mA1u1XmD4h32iHAadUEC72QXXbEnoHne6SN28e7YLx6k0h9q0xAD
-         Yl5mz6/JSNYbAVVI56INcouI1wpPaL2kt/V275k28VmacDy2AraKd3O2jUhDH5YhPlzk
-         e+qjksUTYdTfL/K6I3FTEGxE1zgbQh3LJCWxfSoI3/gHyVFpKd0+C3RD34fhwADz+xMf
-         kCPA==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797620674; x=1798225474;
-        h=content-transfer-encoding:content-type:mime-version:references
-         :in-reply-to:message-id:date:subject:cc:to:from:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=za8gmA8+PNv3oAOOAj1kkP6GZlROWj8KTM6TKPr0H6w=;
-        b=MQiEUakS85WLrYxVgz5nPEg975GwDmTdilG3lk8r/pWgPtxG1s9ejKOuGyXAYdowaB
-         mrFSTukgfy8uhthDBaP+DSnOnQQypPERA2egJvP9GMFkze/timTpXv38rF3h93wZd2uX
-         3i2N10w8+bgaZp8ACid3hCWak0B8ZFbh1aKEePpOjTKYy8yfURyqZuSn6J/YhmcCUvpZ
-         PvV+CuUNjDdW56/wzVIAkl7oXxL9ZTrX3j9wd89XFMnsbWarbBjGWReHT+ipUGe7sItd
-         XHMCg9Sfz64btZM32Mx3qtXhuZR3Jn/nuMW5fTdsnRDXYKyp5GZdrVvDtVk5eRsiCWKs
-         55CQ==
-X-Forwarded-Encrypted: i=1; AL+hErGVVTF0gDGuH3nmOGO0/DDDIZQBuOXQmy1T9j511ZTmh0jlCDwsgT2wZe4ond1rVDeEhTDilq+sosELGw==@lists.linux.dev
-X-Gm-Message-State: AB4q+uGVYD0jyusFZWA49pSRJOd140s9aW6/hbEDYdxBFKgSD7rP4QaX
-	AwUXGi3W0JiMToSNoZ3kfyVCylcigcJpN7zn+kLs+RqhpC+sNQalvh7m
-X-Gm-Gg: AZFdTZf8JM2nC6ldKbMpQCiDDlQmPAtztwckLqtWpJiUhK7HGRtHzbZjTlmorYl6qkc
-	ams+AJcetQ8UtqwaZt5cXYsvZvwal8c27IXNfyxsJcrsIuGqSgtao80DnZoItjx43x6l1L77Piv
-	F7pWMFrdSQdOIvvsM1DVjpfI03N8uFOI4wo+eeqX881MCdYne/Yp83YmMr9vYwlVzSQZ0GoOq6B
-	DWEGdxMpnP/6EgwSN+c+fB86V6Q5/+fc6ds1V+1OXpM+KV+mbWHNW2EY20LKja+3mEsdLkhPFmW
-	N9/5RLtMAXxHdTng15qjBlBCVvAg0WuiSpE/ed5HwNmgRVGSkLWrfrKqnhUegROvgqZ33iJfIh8
-	3CkpO8yKIkRrz4KKEUMGFTEnqhZzjsPlnnTuy/EELhoGc34QlTbT7VeZhnVusUn9XOHpZQT+3ln
-	jddkYQ7Duix35mfuTbrOp9m27rl4kuoaL1dtIBlXyHBbXLZvXE/ag1HuB5Tbp7qnQSVOPTwMN+3
-	t0qGlznj4Im1nHgxTZl69mvKOVQ+/ySLYx+6QGwxGqPVqY8zqTFlLuANS7ma+7alfmHWxZHreES
-	A9uRlZfLEPo0B1grZl2NZrXDcNv5dNlevTvxj9e3LvKypIdUiWB6rZa1BBKnZbC1zI+D1O/anBO
-	Fa+G1ND9v+qxxNH7dHP1sxWiQoI2c3+jDg0Tv
-X-Received: by 2002:a05:6402:1e88:b0:6b7:d22b:c3ed with SMTP id 4fb4d7f45d1cf-6ccb0133cbemr2015845a12.27.1797620674020;
-        Fri, 18 Dec 2026 11:04:34 -0800 (PST)
-Received: from maven.tailfd215.ts.net (2e09bc65.bb.online.no. [46.9.188.101])
-        by smtp.gmail.com with ESMTPSA id 4fb4d7f45d1cf-6c805650e85sm4066146a12.6.2026.12.18.11.04.31
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Fri, 18 Dec 2026 11:04:33 -0800 (PST)
-From: =?UTF-8?q?Bj=C3=B8rnar=20Snoksrud?= <snoksrud@gmail.com>
-To: alexander.duyck@gmail.com
-Cc: andrew+netdev@lunn.ch,
-	davem@davemloft.net,
-	edumazet@google.com,
-	horms@kernel.org,
-	kernel-team@meta.com,
-	kuba@kernel.org,
-	netdev@vger.kernel.org,
-	pabeni@redhat.com,
-	tactii@gmail.com,
-	willemb@google.com,
-	joshwash@google.com,
-	hramamurthy@google.com,
-	regressions@lists.linux.dev,
-	stable@vger.kernel.org
-Subject: [REGRESSION] gve HW-GRO packets dropped when forwarded, since "net: Segment CHECKSUM_UNNECESSARY GSO skbs other than fraglist"
-Date: Fri, 18 Dec 2026 20:04:25 +0100
-Message-ID: <20261218190426.4108813-1-snoksrud@gmail.com>
-X-Mailer: git-send-email 2.48.1
-In-Reply-To: <179372577673.49909.11253315483074546903.stgit@ahduyck-xeon-server.home.arpa>
-References: <179372577673.49909.11253315483074546903.stgit@ahduyck-xeon-server.home.arpa>
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Su3z0m3Z
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id AAC991F008B5
+	for <regressions@lists.linux.dev>; Fri, 18 Dec 2026 19:39:51 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797622791;
+	bh=frZ/4QecIfp0KuqgzmOg7FdqT3LY7nhC3HDIyNS3EcA=;
+	h=References:In-Reply-To:From:Date:Subject:To:Cc;
+	b=Su3z0m3Z4QXU0Hmw9yntBROLKNdF6k4I9TXN48Eutvd62Rtu5o5BSAsWbC83+sWkT
+	 WEQ9SPy/sERz1bNdJMOc2LtvE1mEpkwIMShxPzsKNnccLO2lqvdUl7qZQZlZ1POhvB
+	 tN25CEJdnLA+QquHxy/yDSvAcYZ/4GQflKqFo4Ti6WNgz1zdUYPZn8w2iNhF39LqM5
+	 r73kUuBifVZ2hKO48kqkjA076pYXhFujssQQGD1WDYhoQaFh77B1TLb+XBFgvjcHBO
+	 3oghTdt4A7K1rHbkr4+XecoN0ATo1lphHWA3mGlzzjChmXlfkcYL+VOUGnxdSfYTK/
+	 50dn8lfxtjUDg==
+Received: by mail-lf1-f54.google.com with SMTP id 2adb3069b0e04-5c3a2476ee5so1673756e87.1
+        for <regressions@lists.linux.dev>; Fri, 18 Dec 2026 11:39:51 -0800 (PST)
+X-Forwarded-Encrypted: i=1; AL+hErGao5UkwdWsttGWsB6G0NEmSdGKPulVxglBDtWyi6fmGYfRqBG4vpDRsvkuh95C+orZIQHJGTPGx4VJew==@lists.linux.dev
+X-Gm-Message-State: AB4q+uE/T3iMlaR16kr/ACmkCHy0x2K/3wnhbM6q7N6sx+bvm2w5kPBm
+	B+APNUK7kPa9CO0KHUtKXegcB94YEPGcLR4Gv8hdjA7tNQcDE8iS02FZ+GTC79KzxMUUEysAARN
+	YYxzfNWfoBXeZxe3BueD/eKm181a8jA8=
+X-Received: by 2002:a05:6512:3f28:b0:5c0:165:16c3 with SMTP id
+ 2adb3069b0e04-5c55af2c135mr1774645e87.64.1797622789961; Fri, 18 Dec 2026
+ 11:39:49 -0800 (PST)
 X-Mailing-List: regressions@lists.linux.dev
 List-Id: <regressions.lists.linux.dev>
 List-Post: <mailto:regressions@lists.linux.dev>
@@ -111,100 +59,195 @@ List-Unsubscribe: <mailto:regressions+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:regressions+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 8bit
+References: <CAJZ5v0htQdbmWBXgVsNeH3urtDsirtYVXxcn8CWxysz_0B+96Q@mail.gmail.com>
+ <20261214035628.2306816-1-acaringi@redhat.com> <CAJZ5v0g5sZ9kL=k-QU2rJw6o=QM_WXE82mkopN=A0dYmOc88Gg@mail.gmail.com>
+ <CAJZ5v0iTve0_1H4geQ=OkYdqKrAHX2Z1pDmYq-Rk0e79B9mf7Q@mail.gmail.com>
+ <CAJZ5v0iF6e+3--mLy7xhfYQW0280cr+G-1EVB3BHYBBdMQeUwg@mail.gmail.com>
+ <CAJZ5v0iHf2dpEuqLMVehiXv2p6woZJ3bLsztX8RxpyZjZrL6Tg@mail.gmail.com>
+ <ayQyh-CFDAVJEjTz@black.igk.intel.com> <CAJZ5v0hqW59GNk5Dk5OtJvoA_mFzm2m3rZx87akp6y-nDrgyUg@mail.gmail.com>
+ <ayUqP3pmUdgm1eWk@black.igk.intel.com> <CAJZ5v0gXO3NEV7jKCDw7ztGrKMQnPhnMh0V=k8Q2Xi2Gz2JcaA@mail.gmail.com>
+ <ayVYHNIcaa5gXYgH@black.igk.intel.com> <CAJZ5v0hfZ4w9mjSViHGLbWa4waBQ1jYBbXfDBVTAj1KcWpV5Vg@mail.gmail.com>
+In-Reply-To: <CAJZ5v0hfZ4w9mjSViHGLbWa4waBQ1jYBbXfDBVTAj1KcWpV5Vg@mail.gmail.com>
+From: "Rafael J. Wysocki (Intel)" <rafael@kernel.org>
+Date: Fri, 18 Dec 2026 20:39:36 +0100
+X-Gmail-Original-Message-ID: <CAJZ5v0ht-V132bM1kXhRd4WW40iAC_QTvkFks0Mr6u_a69z6+w@mail.gmail.com>
+X-Gm-Features: Aa3M54rq7lgLhlMXG29LRrXvOGkzKVW2hj13Ca6npdaDqQRp-uf7gsR_h8bypH0
+Message-ID: <CAJZ5v0ht-V132bM1kXhRd4WW40iAC_QTvkFks0Mr6u_a69z6+w@mail.gmail.com>
+Subject: Re: [REGRESSION] 6.12.119+: USB-A ports on ThinkPad T480 lose power,
+ EC.PUBS power resource left off
+To: Heikki Krogerus <heikki.krogerus@linux.intel.com>
+Cc: Andy Shevchenko <andriy.shevchenko@linux.intel.com>, 
+	Augusto Caringi <acaringi@redhat.com>, linux-acpi@vger.kernel.org, 
+	christian.poetzsch@kernkonzept.com, mika.westerberg@linux.intel.com, 
+	sashal@kernel.org, linux-pm@vger.kernel.org, linux-i2c@vger.kernel.org, 
+	stable@vger.kernel.org, regressions@lists.linux.dev, 
+	Brian Norris <briannorris@chromium.org>, Andi Shyti <andi.shyti@kernel.org>
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
 
-Hi,
+On Fri, Dec 18, 2026 at 7:24=E2=80=AFPM Rafael J. Wysocki (Intel)
+<rafael@kernel.org> wrote:
+>
+> On Fri, Dec 18, 2026 at 4:58=E2=80=AFPM Heikki Krogerus
+> <heikki.krogerus@linux.intel.com> wrote:
+> >
+> > On Fri, Dec 18, 2026 at 02:22:39PM +0100, Rafael J. Wysocki (Intel) wro=
+te:
+> > > On Fri, Dec 18, 2026 at 1:42=E2=80=AFPM Heikki Krogerus
+> > > <heikki.krogerus@linux.intel.com> wrote:
+> > > >
+> > > > > > I only started looking at this issue, so no answers yet, but gi=
+t-blame
+> > > > > > gives me a problematic commit beec6b0a30da ("i2c: designware: U=
+se
+> > > > > > PM_RUNTIME_ACQUIRE()/PM_RUNTIME_ACQUIRE_ERR()").
+> > > > > >
+> > > > > > I don't yet know if it has any effect to this issue, maybe not,=
+ but it
+> > > > > > changes the behaviour, and IMO should be just reverted.
+> > > > >
+> > > > > Indeed, reverting commit beec6b0a30da would address the observed
+> > > > > symptom if I'm not mistaken, although replacing it with
+> > > > >
+> > > > > guard(pm_runtime_noresume)(dev->dev);
+> > > > >
+> > > > > would be even better.
+> > > >
+> > > > I agree.
+> > >
+> > > OK, do you want me to send a patch doing that?
+> >
+> > Hold on. I'm still not sure I understand everything. :)
+> >
+> > That hack was originally introduced in commit cd998ded5c12 ("i2c:
+> > designware: Prevent runtime suspend during adapter registration"), and
+> > it appears to be just an optimisation. So do we need it at all,
+> > especially if it hides issues like this?
+>
+> I'd say not necessarily if the suspend vs interrupts issue is addressed.
+>
+> It is also a questionable optimization because it may cause a
+> controller that is never in use to never suspend.
+>
+> I think that commit beec6b0a30da ("i2c: designware: Use
+> PM_RUNTIME_ACQUIRE()/PM_RUNTIME_ACQUIRE_ERR()") was an improvement in
+> that respect, but by allowing the controller to autosuspend after
+> probe it uncovered the suspend vs interrupts issue.
+>
+> > > > > However, it would not address the general interrupt handler vs ru=
+ntime
+> > > > > suspend callback synchronization issue, which might still occur i=
+f
+> > > > > events did not line up properly.
+> > > >
+> > > > I'm not sure I understand? The interrupts are enabled only when the=
+re
+> > > > is a transfer after the PM counter has been incremented. When the
+> > > > transfer completes, the interrupts are disabled, and the PM counter
+> > > > should get decremented.
+> > >
+> > > OK, I missed that part.
+> > >
+> > > However, it looks like the probe leaves interrupts enabled.  Otherwis=
+e
+> > > the issue at hand (dropping an interrupt on the floor after probe)
+> > > would not have been observed.
+> >
+> > No, the driver is unconditionally masking all the interrupts in
+> > probe. If the interrupt is still firing, it's because a i2c child
+> > device driver has started a transfer, or it's a spurious interrupt.
+>
+> I think it is because an i2c child device driver has started a
+> transfer, but I'm not sure what the exact sequence of events is.
+>
+> Suspend disables the controller AFAICS, so what happens when a
+> transfer is started while it is suspended?
+>
+> > > > i2c_dw_xfer()
+> > > >         # Increment the PM counter
+> > > >         PM_RUNTIME_ACQUIRE_AUTOSUSPEND()
+> > > >
+> > > >         # Enable interrupts
+> > > >         __i2c_dw_write_irq_mask(DW_IC_INTR_MASTER_MASK)
+> > > >
+> > > >                 # Process interrupts
+> > > >                 i2c_dw_isr_master()
+> > > >                 ...
+> > > >                 i2c_dw_isr_master
+> > > >                 ...
+> > > >
+> > > >         # Disable interrupts
+> > > >         __i2c_dw_write_irq_mask(0)
+> > > >
+> > > >         # Done, the PM counter is decremented
+> > > >
+> > > > The pm_runtime_suspended() call in i2c_dw_isr_master() seems to be
+> > > > there to cover shared interrupts, but I'm not sure it works like th=
+at,
+> > > > so that probable needs to be fixed. However, the normal flow looks
+> > > > correct to me. Maybe I'm missing something?
+> > >
+> > > The pm_runtime_suspended() call in i2c_dw_isr_master() most likely
+> > > causes an interrupt is dropped, for example in
+> > >
+> > > https://bugzilla-attachments.redhat.com/attachment.cgi?id=3D2165085
+> > >
+> > > Dec 08 16:35:38 kernel: irq 27: nobody cared (try booting with the
+> > > "irqpoll" option)
+> > >
+> > > as the following messages:
+> > >
+> > > Dec 08 16:35:38 kernel: ACPI: \_SB_.PC00.I2C0: Power state change: D3=
+hot -> D0
+> > > Dec 08 16:35:38 kernel: ACPI: \_SB_.PC00.I2C0: Power state changed to=
+ D0
+> > >
+> > > indicate a transition of the controller to D0 and it previously went =
+to D3hot:
+> > >
+> > > Dec 08 16:35:37 kernel: ACPI: \_SB_.PC00.I2C0: Power state changed to=
+ D3hot
+> > >
+> > > So it looks like an interrupt triggers more or less at resume time,
+> > > but before pm_runtime_suspended() in i2c_dw_isr_master() can see the
+> > > change of the runtime PM status, so IRQ_NONE is returned.
+> >
+> > I would like to get a confirmation that a transfer has really been
+> > started when this happens. Otherwise there should be no interrupts
+> > coming to the driver.
+>
+> Let me paste the relevant log snippet without the call trace:
 
-Regression report for
-https://patch.msgid.link/179372577673.49909.11253315483074546903.stgit@ahduyck-xeon-server.home.arpa
+But the call trace really is interesting:
 
-Since 6.18.66, TCP traffic that a GCE host forwards from its gVNIC (gve)
-into a bridge is mostly dropped while hardware GRO is on. Downloads in
-guests behind the host stall; the host's own traffic is unaffected.
-Reverting fdca4b030c78 ("net: Segment CHECKSUM_UNNECESSARY GSO skbs
-other than fraglist"), 90428ca0f2c7 in 6.18.y, on top of 6.18.68 fixes
-it.
+Dec 08 16:35:38 kernel:  ? arch_exit_to_user_mode_prepare.isra.0+0x84/0xa0
+Dec 08 16:35:38 kernel:  ? do_syscall_64+0xff/0x4a0
+Dec 08 16:35:38 kernel:  ? move_addr_to_user+0xd6/0x120
+Dec 08 16:35:38 kernel:  ? ____sys_recvmsg+0x10e/0x200
+Dec 08 16:35:38 kernel:  ? ___sys_recvmsg+0xd8/0x110
+Dec 08 16:35:38 kernel:  ? __sys_recvmsg+0xa1/0x100
 
-Setup: one GCE c4-highcpu-2 VM, gve in DQO RDA queue format,
-rx-gro-hw on (the default). It booted two kernels built from the same
-6.18.68 source and config; the only difference is that the second one
-has 90428ca0f2c7 reverted. The host routes into a bridge with an IPv4
-address, a veth into a netns is a bridge port, and egress is
-MASQUERADEd out eth0. The script below sets this up and downloads a
-154 MB file over HTTPS in the netns.
+So it looks like i2c_dw_isr_master() didn't even reach the
+pm_runtime_suspended() check.  It returned IRQ_NONE after the
+regmap_read() calls which may very well be because the device was in a
+low-power state at that point.
 
-kernel           gro-hw  download         br tx   br drops
-6.18.68          on      stalled, 0.4 MB  ~120    14-19
-6.18.68          off     1.2-1.9 s        ~38k    0
-6.18.68 -revert  on      0.9-1.3 s        ~9.5k   0
-6.18.68 -revert  off     0.4-0.6 s        18-33k  0
+Dec 08 16:35:38 kernel:  ? _regmap_read+0x60/0x140
+Dec 08 16:35:38 kernel:  ? regmap_read+0x59/0x80
+Dec 08 16:35:38 kernel:  ? i2c_dw_isr_master+0x54/0x120
+Dec 08 16:35:38 kernel:  ? eoi_ioapic_pin+0x29/0x140
+Dec 08 16:35:38 kernel:  ? sched_clock+0x11/0x30
+Dec 08 16:35:38 kernel:  ? sched_clock_cpu+0xf/0x230
+Dec 08 16:35:38 kernel:  ? handle_fasteoi_irq+0xea/0x1f0
+Dec 08 16:35:38 kernel:  ? sched_clock_cpu+0xf/0x230
+Dec 08 16:35:38 kernel:  ? irqentry_exit+0x45/0x740
+Dec 08 16:35:38 kernel:  ? do_syscall_64+0x37/0x4a0
+Dec 08 16:35:38 kernel:  entry_SYSCALL_64_after_hwframe+0x76/0x7e
 
-(download: 154 MB, 90 s limit, two runs each; br: bridge tx_packets
-and tx_dropped deltas; -revert: 6.18.68 with only 90428ca0f2c7
-reverted)
+So it looks like the interrupt occurred when the controller was really
+off with interrupts masked, so it really looks spurious to me.
 
-I have not tried mainline. On our staging hosts, where we first saw
-this (c4-highcpu-8, also gve DQO), 6.18.64 was fine and 6.18.68 is not.
-There the drops are tx_dropped on the bridge device, with none on the
-veth port behind it, and a skb:kfree_skb trace puts them in
-validate_xmit_skb with reason NOT_SPECIFIED.
+But this means that the controller generates those spurious interrupts
+when it is runtime-suspended after probe in 3 boots out of 4.
 
-gve's RSC path matches what the patch now resegments:
-gve_rx_skb_csum() sets CHECKSUM_UNNECESSARY, and gve_rx_complete_rsc()
-sets gso_type SKB_GSO_TCPV4/6 and gso_size but leaves gso_segs at 0.
-The commit message says IP forwarding and bridging turn LRO off, but
-they leave NETIF_F_GRO_HW on, so these aggregates do reach a forwarding
-transmit path. With the revert they pass through the bridge unsegmented,
-as before (the lower tx packet count above). I have not worked out why
-the software segmentation of them fails, so whether the fix belongs in
-gve or in the core I'll leave to you. As a workaround we turn rx-gro-hw
-off on these hosts.
-
-#regzbot introduced: 90428ca0f2c7
-
-Reproducer (run as root on a gve host; eth0 is the gve uplink):
-
-#!/usr/bin/env bash
-# Usage: repro.sh [URL]   (root; eth0 is the gve uplink)
-set -uo pipefail
-URL=${1:-https://cdn.kernel.org/pub/linux/kernel/v6.x/linux-6.18.tar.xz}
-HOST=$(echo "$URL" | sed -E 's#https://([^/]+)/.*#\1#')
-NAT="-s 10.99.0.0/30 -o eth0 -j MASQUERADE"
-cleanup() {
-  ip netns del gvr 2>/dev/null
-  ip link del br-gvr 2>/dev/null
-  iptables -w -t nat -D POSTROUTING $NAT 2>/dev/null
-  iptables -w -D FORWARD -i br-gvr -j ACCEPT 2>/dev/null
-  iptables -w -D FORWARD -o br-gvr -j ACCEPT 2>/dev/null
-}
-cleanup
-sysctl -qw net.ipv4.ip_forward=1
-ip link add br-gvr type bridge
-ip addr add 10.99.0.1/30 dev br-gvr
-ip link set br-gvr up
-ip netns add gvr
-ip link add vh-gvr type veth peer name vg netns gvr
-ip link set vh-gvr master br-gvr up
-ip -n gvr addr add 10.99.0.2/30 dev vg
-ip -n gvr link set vg up
-ip -n gvr link set lo up
-ip -n gvr route add default via 10.99.0.1
-iptables -w -t nat -A POSTROUTING $NAT
-iptables -w -I FORWARD 1 -i br-gvr -j ACCEPT
-iptables -w -I FORWARD 1 -o br-gvr -j ACCEPT
-IP=$(getent ahostsv4 "$HOST" | awk 'NR==1{print $1}')
-S=/sys/class/net/br-gvr/statistics
-d0=$(cat $S/tx_dropped); p0=$(cat $S/tx_packets)
-FMT='%{http_code} bytes=%{size_download} secs=%{time_total}'
-res=$(ip netns exec gvr curl -s -o /dev/null --max-time 90 \
-        --resolve "$HOST:443:$IP" -w "$FMT" "$URL" \
-      || echo "curl-exit=$?")
-d1=$(cat $S/tx_dropped); p1=$(cat $S/tx_packets)
-gro=$(ethtool -k eth0 | awk '/^rx-gro-hw/{print $2}')
-echo "kernel=$(uname -r) rx-gro-hw=$gro $res"
-echo "bridge_tx=$((p1-p0)) bridge_tx_dropped=$((d1-d0))"
-cleanup
-
-Thanks,
-Bjørnar
+What can we do about that?
