@@ -1,60 +1,54 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=217.140.110.172
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=212.3.242.97
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797593331;
-	b=IgbPzMcZjJIb9j97Khpxp0O+HqILTVgbqBFJjPyYSBlMa0Eq0ECaZZSeIzfFRFOTULXR
-	 156AoXgwEz1Rn8ysqAhLETp+QF7W7Wqr2MyssDuFALgTvvg5JsQb4dgWdPdni9LrF0dXJ
-	 FO/w5Xq6CMEAyZv2nl3IecUtgKukDAPk2zufKDZ1Nya/VDak5kVA8gqvgfvR4BUoYyl/G
-	 kazHhMbCZBngM5EY6eQIHnD4KYxD6Sq2NbZN081NHwwTV40PMPe0t/RXzOERzhQbpDs31
-	 rp0IVgX5oJKDxh9nvw02NxQWcmIJuOXvZ/lqWmYjiDrW9O9Bfa6iEYKBZMYpEaSbfbA==
+	t=1797594963;
+	b=0ReBC6MSkFyZlLZ3OPa0gTSNyWTlJEMq2HRT9CrvQs2kwmvt5IWcz0yQeWnR9OZHluFD
+	 lVpKkdy6Xd/JR6UwX3lQ8RLn0FudKDMDAQ6XWQvhqlJ96oLLWwMXyz1Gs/jOmOPwNX+bQ
+	 a1E0g9oJib+5raliddQT8znVSz4aZjm709pi6g/xYXYUnqXVlyS6wbdnk1NTl0wyPyNS1
+	 RMnSt7w4443ggB98ALKB/3XuMShU/Oh6BjT6frp820RHD1eVFlNOvbGvH6A2fBGP8mcW9
+	 u/jGze6Rzw6lUcb5a2aLmlrxHiiD77r7o/FWEdEq+fX+IP/uXaQkhDGAdUzJpNpp2qw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797593331;
-	h=DMARC-Filter:Received:Received:DKIM-Signature:Date:From:To:Cc:
-	 Subject:Message-ID:References:MIME-Version:Content-Type:
-	 Content-Disposition:In-Reply-To;
-	bh=EZjuXza/GbYUnZtLe7Nk0zrRSMmxWdRcaLSCiav5AME=;
-	b=jH4Xr/c6vN+LdCgVTfHIfv7iENEE6qIVO0HT0JzxoFt62MiJKyXRC+nwpkf6p982qbHR
-	 i5zMRdMnB9JXAJXm0iHTTuNp7eJ2XOm4//6y1SJHb6y4YokEZ9Yui5IKzw9RFUlBjGBfc
-	 dCE0RDWZqFZkLKqj0eiSh/gqSYJTgw9RW//jnwhaCucQZCA/2c9oB4BQRq6ErpnvtXuMS
-	 gkL6k6TL7R03r8n8lzYNxAUOaA+sS9dlw3QuLQLMriSSyDhWaAsSErCKpYqIi02cpJn2u
-	 oa3+u6XOmA83EbwLkmlOd1qVs1HPC0J0os4OlRXcPmWG9pKpPnNruK8peaGooqZQ8gw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797594963;
+	h=DMARC-Filter:Received:DKIM-Signature:Received:Message-ID:Date:
+	 MIME-Version:User-Agent:Content-Language:To:Cc:From:Subject:
+	 Content-Type:Content-Transfer-Encoding:X-CO-INDEX;
+	bh=qMoAxiy7EEyUOXnT3Dl/gzJMJhWFjhpjOwNDPZ2AlfI=;
+	b=san55rhco2XWcOLJmNAxTFdPQkrLYHZFxJCfPYq4XhE5/yzZiv5yMw5+B6y8fV/JyA7q
+	 +rtzIk1qTsMopiyc4iHBrW1OqpFN6v/vrwTEpdNGKXO1HjFXAM7+qDbbOzYpc5ixOdGTr
+	 gqFxTvuKj6bNCHUasoPRmU2hCjlsYMMHWNcg6rgah84qjAGaFqkx30/E4QBQUjYHrXK5n
+	 2vo5ojbviUeKqt8+GNz1T/wc2eI7OZ16Y5188sMrjdWblpZxyFedEvE0SOaisfLJlHYIv
+	 ol4QbKeL5bfaDcxCNyMFDFs020g/Xvop2VcQx7ksaqXru+N8FA2oPpDWe1fKJvmcDvg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=arm.com;
-	spf=pass smtp.mailfrom=arm.com;
-	dkim=pass header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b=N81mHxbQ;
-	arc=none smtp.remote-ip=217.140.110.172
-Received: from foss.arm.com (foss.arm.com [217.140.110.172])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id 52A32606A32E
-	for <regressions@lists.linux.dev>; Fri, 18 Dec 2026 11:28:51 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 52A32606A32E
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=arm.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=arm.com
+	dmarc=pass header.from=krc.cc;
+	spf=pass smtp.mailfrom=krc.cc;
+	dkim=pass header.d=krc.cc header.i=christoph@krc.cc header.a=rsa-sha256 header.s=20250425-j9c1 header.b=LC2QiR2P;
+	arc=none smtp.remote-ip=212.3.242.97
+Received: from mailout-l3b-97.contactoffice.com (mailout-l3b-97.contactoffice.com [212.3.242.97])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	(No client certificate requested)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6FEBE606A6BB
+	for <regressions@lists.linux.dev>; Fri, 18 Dec 2026 11:56:02 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 6FEBE606A6BB
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=krc.cc
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=krc.cc
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b=N81mHxbQ
-Received: from usa-sjc-imap-foss1.foss.arm.com (unknown [10.121.207.14])
-	by usa-sjc-mx-foss1.foss.arm.com (Postfix) with ESMTP id F1000143D;
-	Fri, 18 Dec 2026 03:28:40 -0800 (PST)
-Received: from pluto (usa-sjc-mx-foss1.foss.arm.com [172.31.20.19])
-	by usa-sjc-imap-foss1.foss.arm.com (Postfix) with ESMTPSA id 43A1C3F632;
-	Fri, 18 Dec 2026 03:28:42 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=simple/simple; d=arm.com; s=foss;
-	t=1797593323; bh=RocN15QCzx66f9wPpZJJEXoR7/r1a3J2QWH96Lngclc=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To:From;
-	b=N81mHxbQdQJ4bmnKYRZ0/9zX0PPaU8STw47FcYDcFNRUA5iyAPZyn2mNpMol6Z27y
-	 7YuLKYzGktLcCCrraiGP8GYzBxjgkytlWOlysK+puo26GAMn/wXaBGp97QxxBZoGUX
-	 oWLUVi/QZE6+gUvz8E8FI9NZANAXuC6CDkX0A0pM=
-Date: Fri, 18 Dec 2026 11:28:35 +0000
-From: Cristian Marussi <cristian.marussi@arm.com>
-To: Sasha Levin <sashal@kernel.org>
-Cc: Cristian Marussi <cristian.marussi@arm.com>,
-	Sudeep Holla <sudeep.holla@kernel.org>,
-	Heiko Stuebner <heiko@sntech.de>, Lucas Tanure <tanure@linux.com>,
-	arm-scmi@vger.kernel.org, linux-rockchip@lists.infradead.org,
-	linux-arm-kernel@lists.infradead.org, linux-kernel@vger.kernel.org,
-	regressions@lists.linux.dev
-Subject: Re: [REGRESSION] linux-next: SCMI clocks missing on RK3576 and
- RK3568 since next-20261126
-Message-ID: <ayUY49nfszyvFZlX@pluto>
-References: <20261213173925.1577264-1-sashal@kernel.org>
+	dkim=pass (2048-bit key, unprotected) header.d=krc.cc header.i=christoph@krc.cc header.a=rsa-sha256 header.s=20250425-j9c1 header.b=LC2QiR2P
+Received: from smtpauth1.co-bxl (smtpauth1.co-bxl [10.2.0.15])
+	by mailout-l3b-97.contactoffice.com (Postfix) with ESMTP id DC87DD75;
+	Fri, 18 Dec 2026 12:55:53 +0100 (CET)
+DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed; t=1797594950;
+	s=20250425-j9c1; d=krc.cc; i=christoph@krc.cc;
+	h=Content-Transfer-Encoding:Content-Type:Subject:From:Cc:To:MIME-Version:Date:Message-ID;
+	bh=qMoAxiy7EEyUOXnT3Dl/gzJMJhWFjhpjOwNDPZ2AlfI=;
+	b=LC2QiR2P/MX/9tuMpnYmeP0qiOcnPsgNXAx4kRBYpXi8hU5KxIZcj8PbSY745lD0
+	jnNUXwaGt5QL0imuLIrZOZ20rLYF1Y/gOHlz6a9veFD1+bjM+rjHfonLVpNo29rHFOR
+	sDmiTuk4jOg6KJB/U5Gvxn+fWOQwXkN5SDzhh5Za8yS185BQKLUA6WDp0kPJoxdxudL
+	SEQm3O52sh6F1yC5FaeFX1ecpNek6z4w0UeoYjeDuLoRbwoy/wUHbWG3l5oGu9g5vfJ
+	rdC8Pw4JJD7rWtX5PrgmlMbtVyEoCbOI4CLfhuu5ZOVanQVeR0gzBiMsolI9hGL8BPo
+	M6hj60AsCQ==
+Received: by smtp.mailfence.com with ESMTPSA ; Fri, 18 Dec 2026 12:55:49 +0100 (CET)
+Message-ID: <caba4f94-7995-4e11-898a-f282c76cda21@krc.cc>
+Date: Fri, 18 Dec 2026 12:55:50 +0100 (CET)
 X-Mailing-List: regressions@lists.linux.dev
 List-Id: <regressions.lists.linux.dev>
 List-Post: <mailto:regressions@lists.linux.dev>
@@ -64,88 +58,30 @@ List-Unsubscribe: <mailto:regressions+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:regressions+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <20261213173925.1577264-1-sashal@kernel.org>
+User-Agent: Mozilla Thunderbird
+Content-Language: en-US
+To: linux-usb@vger.kernel.org, regressions@lists.linux.dev
+Cc: Rishabh Jain <rishabh.jain1198@gmail.com>,
+ Mathias Nyman <mathias.nyman@linux.intel.com>,
+ Greg Kroah-Hartman <gregkh@linuxfoundation.org>
+From: Christoph Krc <christoph@krc.cc>
+Subject: [REGRESSION] xhci: UVC webcam broken on AMD 800-series chipset since
+ "usb: pci-quirks: always assert xHCI OS ownership"
+Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Transfer-Encoding: 7bit
+X-CO-INDEX: ovEb4rsAiQEUdpCQcx8SwnAvPKIaSuiGnsVHvAu9sN8=
 
-On Sun, Dec 13, 2026 at 12:39:25PM -0500, Sasha Levin wrote:
-> Hi Cristian, Sudeep,
+Hi,
 
-Hi Sasha,
+commit 5550405351199fe78f4a3cd606c07f5ad7220e1b ("usb: pci-quirks: always
+assert xHCI OS ownership") breaks USB 3 UVC webcam streaming on AMD
+800-series chipset xHCI [1022:43fd] (ASUS X870E-E, Logitech BRIO).
+Fedora 7.3.6 works, 7.3.7+ fails with "ep 2 status 13 not part of TD".
+USBLEGSUP goes from 0x00000801 (7.3.6) to 0x01000801 (7.3.9).
+Same report from other users: 
+https://github.com/CachyOS/linux-cachyos/issues/1159
 
-just spotted this mail of yours now somehow...
+#regzbot introduced: 5550405351199fe78f4a3cd606c07f5ad7220e1b
 
-> 
-> Since next-20261126 cpufreq does not register on two of the Rockchip
-> boards in KernelCI, rk3576-rock-4d (BL31 v2.12.0) and rk3568-rock3a:
-> 
->   cpufreq: cpufreq_policy_online: ->get() failed
->   [once per CPU]
->   cpufreq-dt cpufreq-dt: failed register driver: -19
-> 
-> On the rk3568 panfrost also reports "clock rate = 0" for its SCMI clock,
-> it was 594000000. next-20261125 and mainline are fine on both boards,
-> and so is rk3588-rock-5b, which runs BL31 v2.15.0.
-> 
-> This looks like the Amlogic report [1] again. TF-A's drivers/scmi-msg
-> reports clock protocol 2.0 up to v2.13, but its CLOCK_ATTRIBUTES reply
-> has no clock_enable_latency:
-> 
->   #define SCMI_PROTOCOL_VERSION_CLOCK	0x20000U
-> 
->   struct scmi_clock_attributes_p2a {
->   	int32_t status;
->   	uint32_t attributes;
->   	char clock_name[SCMI_CLOCK_NAME_LENGTH_MAX];
->   };
-> 
-> v2.14 reports 3.0 and has the field. With 5b07c36129e7 ("firmware: arm:
-> scmi: Add centralized detection of truncated replies") a 20 byte reply
-> to the 24 byte request is an error, so CLOCK_ATTRIBUTES fails for every
-> clock, clk-scmi registers none of them and the consumers get a NULL clk.
-> 37032253839a ("firmware: arm: scmi: quirk: Allow CLOCK_ATTRIBUTES with
-> missing latency") only matches "AMLOGIC", and the vendor here is:
-> 
->   arm-scmi arm-scmi.0.auto: SCMI Protocol v2.0 'rockchip:' Firmware version 0x0
-
-Yes that was the fear a bunch of vendors using a buggy and unversioned
-FW (0x0) notr only AMLOGIC...
-
-> 
-> I don't have the boards, so I have not seen the "Truncated reply" line
-> itself, and I can't tell what the rk3568 firmware is built from. This is
-> from the KernelCI logs and the TF-A source.
-> 
-> Without cpufreq the rock-4d takes 23 seconds instead of 7 from /init to
-> the first module probes.
-
-I may have some rockchip to try, I'll give it a try next days...
-
-> 
-> As this is the upstream scmi-msg code, other firmware built on TF-A
-> v2.13 or older should reply the same way, whatever vendor string it has.
-> 
-
-The problem in all of this is that the FW is NOT versioned in a way that
-is visible to the SCMI stack, so we can only apply Quirks by Vendor string...
-...or just use a catch all NULL vendor string for anybody, that would mean,
-though that the quirk itself is meaningless and we allow any current and
-future FW to just be out of spec...(unless we consider now 0x0 the buggy
-version for these vendors and believe future FW release will fix the bug and
-the versioning...based on experience I am not so much of a believer regarding
-FW matters :P)
-
-> next-20261211, rk3576-rock-4d:
-> https://files.kernelci.org/baseline-nfs-arm64-6b1c66d61849c4b872ff69a2/log.txt.gz
-> mainline, rk3576-rock-4d:
-> https://files.kernelci.org/baseline-nfs-arm64-6b1e1c961849c4b8720b1282/log.txt.gz
-> next-20261211, rk3568-rock3a:
-> https://files.kernelci.org/baseline-arm64-pengutronix-6b1c67381849c4b872ff6c6f/log.txt.gz
-> next-20261211, rk3588-rock-5b:
-> https://files.kernelci.org/baseline-nfs-arm64-6b1c66d71849c4b872ff69a5/log.txt.gz
-> 
-> [1] https://lore.kernel.org/arm-scmi/CAJX_Q+21a1UVE1CCXEGQc4-pdgu_fu32ohxspg5h=Sw7zPdKdQ@mail.gmail.com/
-> 
-
-Thanks for the report,
-Cristian
+BR
+Christoph Krc
