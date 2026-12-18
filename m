@@ -1,90 +1,99 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.169
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.47
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797602421;
-	b=Cw1+Y1FFC6hGQK5sNQ0VQi4063a4ME/Ak7HP4sSiqx5qdySCRQqWP6MporgUxZM+CuZs
-	 skn1RQhzTh8p5G92xd8bEDepsZIPWIODunYZVb8wkaW2JqE33KFHZsGJO72Hb2Tmdupo8
-	 Kc5npCv78W5Cjo6r4URdjJB+FUN5vL00UpsI9PyXowIpsro6yLWGCcEQzpj3LfxrImtJF
-	 ttGMlLIwm0gNrqB7JO863v0upMvzzSBFdOhujP7ClfSBHujlsQpYtFrJX73ShctlcFGAb
-	 OT8qvkhe0QZIhA6XTlZpWiQIC5UliWpFw96tagVJg+joyBkoSwwauoVcjvrNtPYmp3w==
+	t=1797604757;
+	b=Fd1Ct4by1WqBm+dYaFdpqP81uIrsxD65jp/SBTbbsVK0Nx9F7L26ND072XNYZgi2wIZ8
+	 pXPeLjpbwDnXZLgYcRJXjHyZqmSnxWQdIs2YH5esCpxTJw7fWeZYf2PsMliXJFaIdnPNR
+	 Atn2lxiGGl28zKVVPM2s31YzOsw477pMgD9aZZ+oOgmYustVcvP6QyF/rLiKxgfcwZ5Vi
+	 hqMo0PPJHFxgmYA9oySV5hBVfQyC39SRr9jDTkrIdYjFiToS/TSIIX/S+ZZwJ53+OzXLo
+	 TC92X+uulDavCg0LNlaD+LEhAjyzGis/7J7akU7dGMkFETrbi413KK/hmHT7doXKK/A==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797602421;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797604757;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 Message-ID:Date:MIME-Version:User-Agent:To:Cc:References:Subject:
-	 Content-Language:From:In-Reply-To:Content-Type:
-	 Content-Transfer-Encoding;
-	bh=HOpjtId/AuxdEiql6ulREaRQV1iyxHsuFmqYZhMOS8s=;
-	b=UEpAqUPQj5kBvsI2GOAqbooym7oT3WuFNWR9wHVzcMlqkOT4D40UWEuwLzejpMg/tY6R
-	 b3RzJKGuiNV5IvAClIdyyBQ7M+oi72A+bdVMZPNsjMkUXIoVsFNxM+PTbfAimLJzO5Z/7
-	 i2EKEkfVSMKqnGVyZykPzt4tbF2o0cRj6ePyuywJYtxyiHkViSMlZKJmDmSey5+sRDcIm
-	 b3mXPvmfFBJ5oSdOs9UYpfY89xjzJY+gyIL7WuAUcckoGxxWStf5J8T541nsf/vaV1rmm
-	 vvgIbcKvDy2qor8KZ42f5zRlU8XU98t+5eigCQ/LJdI0zSgVJJAUYNckcVhnZ+6Psiw==
+	 Date:From:To:Cc:Subject:Message-ID:In-Reply-To:References:
+	 MIME-Version:Content-Type:Content-Transfer-Encoding;
+	bh=c7r4CP90tn0an55WsQUEyCCHSfhdJ1X4MT6brk5PWrM=;
+	b=BnHPzDmtHC7b/koH1URvf+XQmlXh8FKfBrx8wv+YtUe1j/3KKqPoFXEZxsOIt2rMKUkf
+	 QZIOmbLJpcQ8xj+gFwPlD+C5IueIPcWBqvO/ItTX1hxxDKeTobfPJ7MmttQr91FjMLL1D
+	 jQB0KxJht/i5xoVJj7tJY1T2gy8KLLGN0lvaPea1G19X0UAmfNCsDgImxwhIm6nQ0Oqud
+	 bpT1q+wM8+cXg7AeVwLhZsUSzoo9NDFoA25jpyhMroQEm1/R2j3eoAm3JPUb9waoMfoNz
+	 MioVX2ffJi7RWq29dfsPERxJSddx76ueKQrLTl0vpOzKw4KiAmv7FcOWPD0wJIDExcQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=kernel.dk;
-	spf=pass smtp.mailfrom=kernel.dk;
-	dkim=pass header.d=kernel.dk header.i=@kernel.dk header.a=rsa-sha256 header.s=google header.b=LTzllJ2s;
-	arc=none smtp.remote-ip=74.125.82.169
-Received: from mail-dy1-f169.google.com (mail-dy1-f169.google.com [74.125.82.169])
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=HSNys7Ud;
+	arc=none smtp.remote-ip=209.85.128.47
+Received: from mail-wm1-f47.google.com (mail-wm1-f47.google.com [209.85.128.47])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4FFB1606A33D
-	for <regressions@lists.linux.dev>; Fri, 18 Dec 2026 14:00:21 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 4FFB1606A33D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=kernel.dk
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=kernel.dk
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B034A606A331
+	for <regressions@lists.linux.dev>; Fri, 18 Dec 2026 14:39:16 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B034A606A331
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.dk header.i=@kernel.dk header.a=rsa-sha256 header.s=google header.b=LTzllJ2s
-Received: by mail-dy1-f169.google.com with SMTP id 5a478bee46e88-3869f03af6aso821479eec.1
-        for <regressions@lists.linux.dev>; Fri, 18 Dec 2026 06:00:21 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=HSNys7Ud
+Received: by mail-wm1-f47.google.com with SMTP id 5b1f17b1804b1-4bc28257948so15321325e9.3
+        for <regressions@lists.linux.dev>; Fri, 18 Dec 2026 06:39:16 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=kernel.dk; s=google; t=1797602420; x=1798207220; darn=lists.linux.dev;
-        h=content-transfer-encoding:content-type:in-reply-to:from
-         :content-language:subject:references:cc:to:user-agent:mime-version
-         :date:message-id:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=HOpjtId/AuxdEiql6ulREaRQV1iyxHsuFmqYZhMOS8s=;
-        b=LTzllJ2skuy05wXQ8RkSG7rQcUrpqEy1ZHdBkd5fVEgrZbe4aqYWXBP1803LcpviaW
-         NjOBNQh8yZQUfO6UX1AW4hm2Qr2E+dCSvDAk83fyy3TfprWOHvfJzusT7VKCalY4FLS0
-         qZN3CKu5kDNi37osZ6P6kXqt6Sf/RHM4vsmsa3C+qsYkqcJvzWEav6frItU+/61lT6ui
-         RCOww5dD/CY0jO1pBgm5EWockEAsqJyzC9FdO5hl6LqjOUrSxVDz3wv79RZ+fwaVxJ/+
-         h3gbCPprovslewnl1M5EjH3IQ1tytsEN4wCtG30y67pehBJHf6vHGYwagYNJZP8ejBX/
-         CtRA==
+        d=gmail.com; s=20260707; t=1797604755; x=1798209555; darn=lists.linux.dev;
+        h=content-transfer-encoding:content-type:mime-version:references
+         :in-reply-to:message-id:subject:cc:to:from:date:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=c7r4CP90tn0an55WsQUEyCCHSfhdJ1X4MT6brk5PWrM=;
+        b=HSNys7UdQToi2LDbfHxAckTzX8BoFRf9HxODsSDdxsA/kQwz4u3p3q1+AuOLgRdpuL
+         J/VrJa70K4gm7fGsLvy3ttlXCMNdjt0Gap7mGazSH7vSd9zXWY1v7NZKi/CQRVnGh/Da
+         CQwvtuxaplHWniUgU5cp2Ws/eEiGQ/yweW8U/35irCbSRYLAEAkXFLQKVAiQa//jtdSj
+         6E+6mNQjvvv1VNDGk3lCs+J8xOZ/dEnLVfToKTcwD1HJVf09OQ/mWe5kR6LV8lfiWRHp
+         O3mIGuCUxKsJKhtuEXu4VdAI2AYvT7jok65PYI3ZLTyCWMkbDHCrrweIx6+dv0MCQ2Mb
+         cnoQ==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797602420; x=1798207220;
-        h=content-transfer-encoding:content-type:in-reply-to:from
-         :content-language:subject:references:cc:to:user-agent:mime-version
-         :date:message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=HOpjtId/AuxdEiql6ulREaRQV1iyxHsuFmqYZhMOS8s=;
-        b=d/5dGNiDIwf0jY4rr7QZ9qnPkh5D5qaywOHjaV7vsUw29GM7D6nHy+Xb+gmaSj7M+R
-         8WlAzGFkUQBxRE2KIqxWtG0ReuPaFvSSWWPmb4CQqrfAlNnX7/IOYE7+wKR3udz8peKd
-         dIYkFIbjcV38PPMGVbv301wC6I9pdIG72cUu8U7RDlsjnRB0gtxz277lC+zvKwPrX/S7
-         s65Cp/DXQmuTf2nJ8Mst/TgxyvyDPq3gIykpTtyGiJAG4QLS3cur1u/z+DDYE1zz4f7V
-         UnpPdxeZzR2sBhAFIceCf7VMwYDCSWqMFRkKjkNAQEUePt8Bb5Ff9HYyTKmIJmD2Ciw3
-         OD/g==
-X-Forwarded-Encrypted: i=1; AL+hErG7LfxTwcwbwsvT6mxIsxZJqvc+6v8Jt46xrl/PP2awFrwXL5TMFTZUgLJ7VO9pwj3Lthm5x08xoGE4tw==@lists.linux.dev
-X-Gm-Message-State: AB4q+uFslYsRg0YUyd6W/sSsGu3FlpE9SO5zB26emscZCIvFL0mwMHJ+
-	4pGmNcemBC51cTmvTlm66ubR3OfcZCoI98T0C9ztDab6oBeZE/G7VnWZp4sJ8iW3vYMUs0neVwd
-	BCy0h7xo=
-X-Gm-Gg: AZFdTZcl2BLrqKRh+NulFOB8QEjHHmCnvukrgLexqqSoFhEXsfjBXm9vUMhEJfPAV0t
-	9rVj1KFmYE1vHjZIdC95b6Govd5RwZe6UJB0S3xnuEdB3pkITxKr6QCz6Vt+S3+OEBp9QgL4bJa
-	tuUEyfH3h3CV7L313KUtD9r2b3IXb+mGuCiPrZjzV7IG80JGBt0dxuO8vMXO6Mit7tmO4N6a1mC
-	Zikwr7OpM/RiOurOQHtYoz1rqbtvb57RpkU8DFbaI/Acup2Lytr2ZC40Ltfph36/gFUif+DUzvE
-	0Jr2YNfGocKKla880P8jDFUDsr7nQqQn3uGf+EXlXklsN+g6nKXl5BKwvNaSFXWPkMrnb3vpiES
-	kwVdtwqQsbkCrtyK9q198YHONSqdoDRUVdGW/4oV9bZaeVVjiNE/gKEQ9CylF2pla7HsEMt80sB
-	h4N8doK4vyJxIe9QEn6ecQd6SZ1+dH6/a2xKtjk2BU339568K7vgHtBaKnjumVYW7j/9lkUcqHK
-	oVl2WW8OhYy9QNi6gxGoY0WWgi/udB6YJ6mY7iY7mjksw86ppEB5KxrA4aR7sVdI8Tn2EVneAz1
-	q9WhSyArW1GebS8S4yah9d4mbU6xDK1fJE5uL9L1pjZH/NAoxTTTdIeSJut+5fck3g8BWHjIW1Y
-	4byGHoaavvl63EksLjg7CTyaL5OC1tDVnV7F2T0pRnyR4m2vV79TM6JPSMyigN/Ze+z9sJhY=
-X-Received: by 2002:a05:7300:1485:b0:38a:2582:f241 with SMTP id 5a478bee46e88-38a658dff0emr10036874eec.8.1797602420234;
-        Fri, 18 Dec 2026 06:00:20 -0800 (PST)
-Received: from [192.168.1.142] ([198.8.77.135])
-        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-38a414b0710sm28610306eec.0.2026.12.18.06.00.19
-        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
-        Fri, 18 Dec 2026 06:00:19 -0800 (PST)
-Message-ID: <6e9428cf-632c-4546-ad13-d2c4f2ce3ae5@kernel.dk>
-Date: Fri, 18 Dec 2026 07:00:18 -0700
+        d=1e100.net; s=20260707; t=1797604755; x=1798209555;
+        h=content-transfer-encoding:content-type:mime-version:references
+         :in-reply-to:message-id:subject:cc:to:from:date:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=c7r4CP90tn0an55WsQUEyCCHSfhdJ1X4MT6brk5PWrM=;
+        b=R9y7Hwpqn0L5/OjYoomY4IiSoLJWrmmhfjCxnfvIHYFLKx7b1E5dKizkiRA4zgw+O7
+         Wzlp5Tcd0HcUGUq8l6magIXhjZ5fXETg/ymtL/UnDPU+71VPUDaZ7sy78NfnvxtzVbuQ
+         8l472SSBIh+7NZwtHSrtXC5O+Y05icxvWnDt9b2D0BsfpIEUxAxbobL9kpMN5ZHndAkn
+         rGd54EeIJa4BGETml4KMUuupv1EIUYS2Jt6flhO6XajkM5bL6BMek/ThPXzj0u8MAP/6
+         CA5gIRsvEYkuirFAP+l8SpA2gmZOMOvUIaqXtkC4B4gJtnIgTgdfGYXNlRZ5U7CQZAal
+         Nkvw==
+X-Forwarded-Encrypted: i=1; AL+hErE62TJkihRbwDWTKl8hdK3YSsayQANiuBoETYHAMgdRxiWDUdHuo7Hj/oLcQckDtxXYNMaFEIEELixUjg==@lists.linux.dev
+X-Gm-Message-State: AB4q+uGRInGvqD62D6dBxT+B2NO9SpuqZJCu6s675NIoMWClvYnFPYYw
+	t0KbtQ7DwvLT3St/6ow97NlCe/xs1sO+cs3VAfMCE2qSMroOI0fTbHwK
+X-Gm-Gg: AZFdTZdmecdky0pUS8X8HZwaDqCxZPizHWoTOJ/Q71hZUmUJ0UCqD0CP0ztMB+KSWrX
+	Hv4q7x0VRzu91ghgXoQmioLsgcft7R7A5PfoIrJAgwsWc0CWq8NYEvo27CnsquAzUN+unuEh7xP
+	AVYXSRAKZiUVJ+8k8Wm9Wly+7shqkUKXfhZkaZbpIl+9PWDud/9RrYq+u9DVPIc2M0C7Y6a/QgH
+	unQQtG385dmjBEg4ZYumyl5vT8v8HaOgn78JnhyQ2jiNTwBvAlco2DXdfcLS1s3Jr9GIcTbpXnc
+	tZGk435rstkdsYTeC5/CQwFnPUPEa2K5QzCtePwuCEfksSiEHQttjXfeyae1ZSdR+wP+qC7JbDY
+	uniUJkSV1oD/YDgnorLGapjSkZcXTfl0ptD383R2yYCf0M3D268iPzCDaBTqMI7E2aMh5jyQFOT
+	v7VsUbU338usxlLxIFZ9lUtP01btUjV4ucsGzi58uQEIWlDPqgDgT8j+60pK+/AGpFKqh8faayn
+	6etX0FDMcydT5AhD5SEt34Qx1s9U4jXT4iN8Vje0xsuXHdZUySwafK6RHHoueiifV47vDVUtw0l
+	Ahp8Aur366aLF5xp9sYrYlSgSVqIhqp9g0uzTHMRoj9To+8SDyh8iICjzQ==
+X-Received: by 2002:a05:600c:8b32:b0:4bb:6847:791f with SMTP id 5b1f17b1804b1-4bda5f440f0mr41675125e9.7.1797604754770;
+        Fri, 18 Dec 2026 06:39:14 -0800 (PST)
+Received: from foxbook (bff8.neoplus.adsl.tpnet.pl. [83.28.43.8])
+        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bda84c0980sm15139965e9.1.2026.12.18.06.39.13
+        (version=TLS1_2 cipher=AES128-SHA bits=128/128);
+        Fri, 18 Dec 2026 06:39:14 -0800 (PST)
+Date: Fri, 18 Dec 2026 15:39:22 +0100
+From: Michal Pecio <michal.pecio@gmail.com>
+To: Colin Miller <jearil@gmail.com>
+Cc: superm1@kernel.org, acaringi@redhat.com, bhelgaas@google.com,
+ gregkh@linuxfoundation.org, linux-pci@vger.kernel.org,
+ linux-usb@vger.kernel.org, mathias.nyman@linux.intel.com,
+ niklas.neronin@linux.intel.com, philipp.plocke@delta4.net,
+ rishabh.jain1198@gmail.com, regressions@lists.linux.dev,
+ stable@vger.kernel.org
+Subject: Re: [REGRESSION] xhci: poweroff warm-reboots on AMD B550/Cezanne
+ since "usb: pci-quirks: always assert xHCI OS ownership"
+Message-ID: <20261218153922.7c9ce73c.michal.pecio@gmail.com>
+In-Reply-To: <20261218014519.33726-1-jearil@gmail.com>
+References: <6162c0ea-22c8-423b-821a-ece4e3a1d809@kernel.org>
+	<20261218014519.33726-1-jearil@gmail.com>
 X-Mailing-List: regressions@lists.linux.dev
 List-Id: <regressions.lists.linux.dev>
 List-Post: <mailto:regressions@lists.linux.dev>
@@ -94,87 +103,83 @@ List-Unsubscribe: <mailto:regressions+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:regressions+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-To: frederic.nass@clyso.com
-Cc: linux-block@vger.kernel.org, tom.leiming@gmail.com, djwong@kernel.org,
- hch@lst.de, mcgrof@kernel.org, tz2294@columbia.edu, luckilystar08@gmail.com,
- contact@tobast.fr, idryomov@gmail.com, ceph-devel@vger.kernel.org,
- regressions@lists.linux.dev, stable@vger.kernel.org
-References: <20261218080359.19123-1-frederic.nass@clyso.com>
-Subject: Re: [PATCH] block: don't take i_rwsem in blkdev_llseek()
-Content-Language: en-US
-From: Jens Axboe <axboe@kernel.dk>
-In-Reply-To: <20261218080359.19123-1-frederic.nass@clyso.com>
-Content-Type: text/plain; charset=UTF-8
+Content-Type: text/plain; charset=US-ASCII
 Content-Transfer-Encoding: 7bit
 
-What follows below is an LLM review of the patch.
+On Thu, 17 Dec 2026 17:45:19 -0800, Colin Miller wrote:
+> Before this comes back, here is a problem with it that isn't about
+> shutdown: on AMD 800 Series chipset xHCI [1022:43fd], UVC webcams
+> stop receiving any frames while the system is running. Reverting
+> 5550405351199 on top of 7.3.9 fixes it, so a fix that only changes
+> the shutdown path would leave this broken.
 
-> blkdev_llseek() does not need the lock.  It only passes the device size
-> to fixed_size_llseek().  i_size_read() is safe without i_rwsem, and the
-> size of a block device is updated under bd_size_lock rather than
-> i_rwsem, so the lock never made the size stable in the first place.
-> The file position is handled by generic_file_llseek_size(), which takes
-> f_lock for SEEK_CUR where needed.
+Hi,
 
-The last sentence doesn't hold for block devices on current kernels.
-Since da06e3c51794 ("fs: don't needlessly acquire f_lock", v6.15),
-generic_file_llseek_size() only takes f_lock when
-file_seek_cur_needs_f_lock() says so:
+This is absolutely bizarre, OS-owned bit was never supposed to have
+any effect on transfers. Are these controllers functioning normally
+except for USB 3.0 cameras?
 
-	bool file_seek_cur_needs_f_lock(struct file *file)
-	{
-		if (!(file->f_mode & FMODE_ATOMIC_POS) &&
-		    !file->f_op->iterate_shared)
-			return false;
-		...
-		return true;
-	}
+If 5550405351199 has any effect on your system, it means that the bit
+is initially clear and we set it. Could you check what happens if the
+bit is cleared again after setting it during suspend? We want this bit
+to be set *at least* during suspend on some AMD systems.
 
-A block device file has neither FMODE_ATOMIC_POS (do_dentry_open() sets
-it for regular files and directories only) nor ->iterate_shared, so
-SEEK_CUR does
+If possible, please try this alternative patch on top of the revert:
+https://lore.kernel.org/linux-usb/20261217181101.62faeb4e.michal.pecio@gmail.com/
 
-	return vfs_setpos(file, file->f_pos + offset, maxsize);
+Will the cemare still work after a suspend cycle?
 
-with no lock at all, and fdget_pos() doesn't take f_pos_lock for it
-either.  Until now i_rwsem was the only thing that made concurrent
-lseek(fd, n, SEEK_CUR) calls on a shared file description atomic
-against each other for a block device.
+> The camera enumerates and VIDIOC_STREAMON succeeds, but VIDIOC_DQBUF
+> keeps returning EAGAIN and no frame ever completes. With uvcvideo
+> trace=0xc98, the driver selects alt setting 8, allocates 5 URBs of
+> 32x9216 bytes, and then logs nothing else. dmesg fills with about
+> 1000 lines per attempt (stock 7.3.9, Razer Kiyo Pro on 0e:00.0):
+> 
+>   xhci_hcd 0000:0e:00.0: Event dma 0x00000000fe068670 for ep 2 status 13 not part of TD at 00000000fe068660 - 00000000fe068660
+>   xhci_hcd 0000:0e:00.0: Event dma 0x00000000fe068680 for ep 2 status 13 not part of TD at 00000000fe068660 - 00000000fe068660
+>   xhci_hcd 0000:0e:00.0: Event dma 0x00000000fe0686a0 for ep 2 status 13 not part of TD at 00000000fe068660 - 00000000fe068660
+> 
+> The same happens with a Logitech BRIO on the second chipset
+> controller, 10:00.0. Kiyo Pro: directly on a root port, 5000M.
+> BRIO: behind two hubs, 5000M.
 
-> -	inode_lock(bd_inode);
-> -	retval = fixed_size_llseek(file, offset, whence, i_size_read(bd_inode));
-> -	inode_unlock(bd_inode);
-> -	return retval;
-> +	return fixed_size_llseek(file, offset, whence, i_size_read(bd_inode));
+This looks like a known bug of ASMedia controllers, discussed here:
+https://lore.kernel.org/linux-usb/179751008263.7.15277554674109182992.1869300770@yasunobu.dev/T/#m46b22cd10fd593d3389cac5536aaf18e15b45a53
 
-So with this applied, relative seeks from threads sharing one fd can
-lose updates.  8 threads each doing 1,000,000 lseek(fd, 1, SEEK_CUR)
-on one fd of a null_blk device, starting from offset 0, three runs
-each:
+I'm shocked that it would have anything to do with USBLEGSUP.
 
-	before: final offset 8000000, 8000000, 8000000
-	after:  final offset 7981144, 7995894, 7989816
+A quick test shows that clearing the bit on my ASM3142 and ASM3242
+doesn't solve the problem (the bit is already set by BIOS). I will
+later retest in an old machine whose BIOS lacks xHCI support.
 
-This is the same as what every other non-regular file using
-generic_file_llseek_size() gets since v6.15, and read()/write() on a
-shared block device fd never updated f_pos under a lock either, so it
-may well be acceptable.  But it is a change in behaviour and not what
-the commit message says.  Can the commit message say what actually
-happens, and that the SEEK_CUR serialization goes away?  Trees without
-da06e3c51794 (6.1.y, 6.6.y, 6.12.y) still take f_lock unconditionally
-there, so the sentence is right for those and they keep the old
-behaviour.
+> No boot logged "xHCI BIOS handoff failed", so HC BIOS Owned is
+> presumably already clear at handoff here, as on Philipp's machine.
+> I can't read USBLEGSUP/USBLEGCTLSTS from user space (lockdown under
+> Secure Boot), but I can run a debug patch that prints them.
 
-If the serialization should be kept, taking file->f_lock around the
-SEEK_CUR update in blkdev_llseek() would do it without waiting for
-I/O.
+That could potentially be useful to know.
 
-The rest looks right to me: i_size_read() doesn't need i_rwsem, the
-bdev size is written under bd_size_lock, and nothing llseek touches is
-changed by set_blocksize().  The Fixes: tag is correct.
+Has the BIOS enabled SMI on ownership request, or is it purely xHCI
+chip firmware madness?
 
+Did you see logs about quirk_usb_early_handoff taking long time?
 
--- 
-Jens Axboe
+> One more observation, which I can't attribute: on the revert kernel,
+> the first Kiyo Pro capture after boot timed out on SET_CUR probe
+> control (-110). About 30 seconds later 0e:00.0 died ("xHCI host
+> controller not responding, assume dead"). After a PCI remove/rescan
+> and re-plugging the camera, it worked as above and hasn't happened
+> again. This camera is known for firmware hangs, so it may be
+> unrelated.
 
+ASMedia controllers are flakey like that, probably unrelated. But if
+you still have a log of that glitch, please post it.
+
+> During all of these runs the kernel was
+> tainted (P, O) by the NVIDIA 620.85.02 module. I can retest untainted,
+> or with a vanilla or mainline build, if that would help.
+
+I sincerely *hope* that NVIDIA drivers would have no effect...
+
+Regards,
+Michal
