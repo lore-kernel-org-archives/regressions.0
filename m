@@ -1,101 +1,100 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.208.46
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1797608155;
-	b=TYVN553WT2yyWgJ0L5hzCpUfz39Tx4UR6N+xzssFg3j+4KjFyp9jXpb6af634MEBqKZ7
-	 w9ycvd3MXROCWLehcP02hUwgWdOCUw8I6LBNrc5KIyk5/5Avd4bss/ewyrrNpjqHTlj7Y
-	 r2JYJujXPU3DJJOcvQj7B/MZNDScmJ0gP0Hj2a2NHbdUTtKiMwgykK6hlVmghP5hb097Y
-	 fqykRlBBKKFmR5+57Ji0pRrfQFEoOlTiJsroZC/IEqGZZYsXW0VPbNNHgGAYqU2gEpdns
-	 LUQa0LVgcNxtr70NIEzWB/WD0ZqTX/Wt2EQ7Xgx5ZsPvHsIFGM3DjZvYHMlyhwnn5mg==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797608155;
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.160.41
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1797608566;
+	b=0uaxxX+yBUWaT+2FUZgtgKCQM1lbklUW2u/zZO7It0pDU/y4+j3u2gY1+on+3LEr9Rl9
+	 LW2lm8nxsRsq4BqavZJCI4nWhFF7xvURLnOjgCd6cdmNT8U7PX31xngS1dg0Cy9yx20Wo
+	 zYJNcIVHOnxtIkFGivj1t2WA3zFPP0uY1KtVXB6AhLyCoPpEJ+1ifIU5k+hu0NOk5eUM3
+	 C0Q6umzLpwpyibz8bdsHuaJCw+DBTjs+1y1Ub8he9b2bqs4UFGdDflViZICG5+T7cGY9h
+	 EX+9T/jHzwn+2x9YSEVHA8SX+yBzOjvOTFbmmzZs0sJQsBHn/B7pMDliXBuiuUaRJ4Q==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797608566;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
-	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
-	 Message-ID:Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
-	bh=/QsnjLhZkvOAJ9Q+dhZP0AQV2DkK6GWIYty455FnySU=;
-	b=wLhzAtG7IUoL6pcahtgrVIfjtHt/XKET7a8MRfQW6v4TbmYQS6zgHVUbhHhN7UCed2OR
-	 IP8Q4X7zdz0SORG1cOKVOI6sFScewRRFeahI/Q06XzOY1GoLJuSMgGOv8pCFpqgpR6gDB
-	 Z714QQAPFGoeRIvr0oTm6bDyM+u6gz27dde8umPTklEnZdiUdf0GmL7gFNgSqzi5bU3Vf
-	 xZ4riwtuTbdJxnZIwcpbdvpwY6MJPgue0/4EObN1V7XRfIOnlx80K7Mh+3+1/X7HSBN4n
-	 8AbB2f7v5+t88UvW5K44/JtG9ll8lU/teminzZqIaNBYBcbjTYq6OefxhLBoKXWWnmw==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=clyso.com;
-	spf=pass smtp.mailfrom=clyso.com;
-	dkim=pass header.d=clyso.com header.i=@clyso.com header.a=rsa-sha256 header.s=google header.b=K3CgWPTF;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.208.46
-Received: from mail-ed1-f46.google.com (mail-ed1-f46.google.com [209.85.208.46])
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:In-Reply-To:References:Subject:Message-Id:Date:
+	 MIME-Version:Content-Type:Content-Transfer-Encoding:X-Mailer;
+	bh=Cqm6n3i/17C7ogbSf4SpVaj3atXRd2lSuR4sptuJfxk=;
+	b=OrsE8yDi3LgKu9eZ2ZyiO/Z76h0behG2aSpK8ez1IR9l5i+RvTdumk2TO43aow/ZxlY2
+	 GZ5z4MFMzs1b29LaQiCegRVZUkKqQAPAxPLVrc/1dajMXGp0YtGjCNqaRdZTpYFIRBJPr
+	 eH9YBTZ5ok85sph84mqKLeMeyvND4UHC2p9Jr9c9yNnfhtICpvClU8hVszbfLR7Gu0XXJ
+	 X+0usnjzrPWv3yv6Iwe7WcHqS7hUKmkESCEglmd3/bOdaWkFbNR8vqSGp60r5UL2MkjoQ
+	 KpWZRR189YIXnS5ZEEpXZd9E/JQHB25TUzt3Kjq0rnp7uV77C0kv1k58LoQbOQtJZUA==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=kernel.dk;
+	spf=pass smtp.mailfrom=kernel.dk;
+	dkim=pass header.d=kernel.dk header.i=@kernel.dk header.a=rsa-sha256 header.s=google header.b=kAwktF7v;
+	arc=none smtp.remote-ip=209.85.160.41
+Received: from mail-oa1-f41.google.com (mail-oa1-f41.google.com [209.85.160.41])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 17036606A337
-	for <regressions@lists.linux.dev>; Fri, 18 Dec 2026 15:35:54 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 17036606A337
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=clyso.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=clyso.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B75A2606A32F
+	for <regressions@lists.linux.dev>; Fri, 18 Dec 2026 15:42:45 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B75A2606A32F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=kernel.dk
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=kernel.dk
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=clyso.com header.i=@clyso.com header.a=rsa-sha256 header.s=google header.b=K3CgWPTF
-Received: by mail-ed1-f46.google.com with SMTP id 4fb4d7f45d1cf-6b47c1a3c74so2816667a12.3
-        for <regressions@lists.linux.dev>; Fri, 18 Dec 2026 07:35:54 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1797608153; cv=none;
-        d=google.com; s=arc-20260327;
-        b=GdyUG8iKM4UquGIPm/0ZXjuK7MCMyHZVOKIiDUg6Z4WqZOAoWXRZv6tvHmFRJ6vRlZ
-         02t0WqTuAdr/j2KGMb70LPCO8sl8136gRmwtccPRlFC9Cwp3ow6zuuI3QHFIPf3AC0RX
-         tEbJ91lyWcpFgGr9tsXHDGqhwRZ62HKSCR7zrJWsw0JP8m0W0G1wpsnYvORdqarW7AQ2
-         iSrJln//muM8+FsXBz6js3U8hA9PguWS67bHl5DEftjLjGKrNBZlBlohkM7OYNtx8WXU
-         WBQYbuE7DgQNtLKFrDY103P7zNEF2vwRtOQGGup6w+kDuhmqCciTI3C2Ntomp1v9Fvp7
-         1Uvw==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
-        h=content-transfer-encoding:cc:to:subject:message-id:date:from
-         :in-reply-to:references:mime-version:dkim-signature;
-        bh=/QsnjLhZkvOAJ9Q+dhZP0AQV2DkK6GWIYty455FnySU=;
-        fh=cJBaXAWoKeFu3d12rk1/IkpxfPLxY7jD9/J8M6Pej/8=;
-        b=PgEYBKmg4RWbUufjN1wYVi0JSH/yL0tj2Eq2SiuMIdLRXUEuGafzhTnEN69R46f0g3
-         r2LGKBH74mGCS/0V7E5c+znwl4ryghqhzsZuKSiy/Xr2PApFIuydfHIDJpbInl/y3YhY
-         ekFYAcDvYqbCRji13+U/qq3PDGEP2wdkpWRSKUogL94+BaC3+mu9PgBYe4njxWpnYG/L
-         DJ+g05BXOGsgFyOJezywvPUYmUTwnUXVJ/5zIlpO815HlQpS+reHyqHDfC657nlda03w
-         6wguyUXgDkazXT3AqKdynMZ3537Me9KTuIugq1FvX98ObW+YvmtTzJtcGmmevzvrC6fN
-         kiEg==;
-        darn=lists.linux.dev
-ARC-Authentication-Results: i=1; mx.google.com; arc=none
+	dkim=pass (2048-bit key) header.d=kernel.dk header.i=@kernel.dk header.a=rsa-sha256 header.s=google header.b=kAwktF7v
+Received: by mail-oa1-f41.google.com with SMTP id 586e51a60fabf-46556b9e02cso626689fac.1
+        for <regressions@lists.linux.dev>; Fri, 18 Dec 2026 07:42:45 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=clyso.com; s=google; t=1797608153; x=1798212953; darn=lists.linux.dev;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=/QsnjLhZkvOAJ9Q+dhZP0AQV2DkK6GWIYty455FnySU=;
-        b=K3CgWPTFqjtGUxq6r3B0uqeGwGJsHTrDYtQ6fwoZs5HraDOL6wOGS6QdKMeqmbzYll
-         tPq1vnumt3OWXxDlIKwVmIBhEYqUtmAGkXUlEj6k1pG31p+QiPGlPZOaJB6idtOP6S7L
-         Kq/MCBhApdbZAKF8pJcXV3OaJjSQpIKXELFOpLUKpBgNA8UG3xFZ3dN1OO0aDGx+nHkL
-         RPoaE9PJhJD4uI1ZQ+D1CKis58lufeCuNHoGCv5vbAz8g8kP7agA1xMBq/Ixk+BSL4mB
-         hbwE0/8cGcl66Lm0/umElsmoeOQ6QPhTr2hhR2nz8iN5K5qLPicTuKw0iph0NLCj7N1b
-         Q2Og==
+        d=kernel.dk; s=google; t=1797608565; x=1798213365; darn=lists.linux.dev;
+        h=content-transfer-encoding:content-type:mime-version:date:message-id
+         :subject:references:in-reply-to:cc:to:from:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=Cqm6n3i/17C7ogbSf4SpVaj3atXRd2lSuR4sptuJfxk=;
+        b=kAwktF7vrZ7Ig/TLCTbX1YL/RWv1ahK1jroboqAgc+nLhycyzqMBsx8M0C37LVrMsY
+         QcpdqAfBd0y/yFvrJHi4JCXmisaFDMNdBWe8bpgWypckbvFoIEtrjhGmNn2iIn9TG3sB
+         nFyP2ua3VPn2XBFxCMBwQHTXVZre4sisORT6gym0XCwClVH4/CEVB+QmDQzRKukIo/DK
+         KMfUN6P5BXWxxptCxhCdSPdNaNZPOijjdHPj+BeVw1qx4I+CHI1WpnS8v3ZICra7PDhY
+         y5hI2y0QIyq9FoRyhsvIrDlJsT+wBrGQ9wXrd9Y69JQmThRfy6+/tR2M0YvAQ9p8aLdA
+         pRIQ==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797608153; x=1798212953;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:x-gm-gg
+        d=1e100.net; s=20260707; t=1797608565; x=1798213365;
+        h=content-transfer-encoding:content-type:mime-version:date:message-id
+         :subject:references:in-reply-to:cc:to:from:x-gm-gg
          :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=/QsnjLhZkvOAJ9Q+dhZP0AQV2DkK6GWIYty455FnySU=;
-        b=z68EsybrkfUYIcASWpL6SV8jbrNsoQxTmMHFk/422hadxabb355HCbdArUBocS/6NX
-         xWWrAr5gxwrk7kdp5EGw+Wfue8Z/UMgR8fZ615SbPnd4PWn2R12Auxt1Bok7fxikNKuY
-         v6yHiewnkfcIMt0CCQYaSjdbaEuyLIJK0fZ7Ad42VPT4NqFsKbNDpC9+0j0dSu4FLxWn
-         1P3JXm5cgkoUu4umlJ56h0iAtAcEJ3H9TAZO3DRcZkVWum5WRIbS7OKhsZAKXtZ1AwhD
-         bbUq4rzAHw2VRuHgmvaGz9h7Xw02MrWB3meNUi5hFkRnO0TEntAlyDiGg7nACCwnTpU2
-         P9Gg==
-X-Forwarded-Encrypted: i=1; AL+hErG90a1Jy1e1iCT5CZYIr3Si3woOd0RHcrLGwZNRh13G5LPz/yYEvdH5RRtIF+1MRQJkDPJFZaZTRk/G9A==@lists.linux.dev
-X-Gm-Message-State: AB4q+uFByVmEcrrEJZdUJ0RDNyusFx0KYZflFMJ1GaWi9r4CT3becO0I
-	Ks5sQGHrW5YqrvBj1a6hd4SxrX+RKpKyhLID+OSuYLjAWPHn6fQTzoFpYrY7yFXSxMzwnnC3/H5
-	Dnm86uVaNWRtCejGOVf3T6Ho2LQCaA8AtWieya/DHTg==
-X-Gm-Gg: AZFdTZc4YhGdfR/iNbNvhNeegC3zijY9JB8z82hvfveZOfLg69uEx+agM26SExDCwHi
-	u3E/Jf55Zw1McgDxwHDKdunn7ylHrh4el9AxbK4/h/furWv7JlNb0stWTg4jee7r96i4jTSNonl
-	8A63MBhXB8LEIk9t556oIwnIlSWIlpsRZgbzFWblYvr7lNI4s4HoZP9uAw7X1cdXy1/+ViiaQnY
-	ASTo8GfZGPDfPwEzbP74VppZcXUfUBie/Pn91qLQK1C+4GB5RU1r8E6u45gaSLTNqlfT38gPkdD
-	7yXuWPOGqxMY3yqdSVmlP9aKysB+9cqylVc5DppaW1nch7q7LOqkyPqfugaX7/N40ptf8YbLFmj
-	KrkLDFhdRm2Nom582YKzlh0aeu5wTtmxXSu2mqOVTcKEO0t1DXGP/Dg29iQfYxjfpR80hEsbvd2
-	spNm+VAq6+GnmJWVWvHLsPAyveYAh+ydAvT4H7P8lv81ioNV8Mhic3Xvf/JwzdzAE5bvEr
-X-Received: by 2002:a05:6402:3991:b0:6bc:919d:107c with SMTP id
- 4fb4d7f45d1cf-6cb344dc1c2mr3721239a12.14.1797608153481; Fri, 18 Dec 2026
- 07:35:53 -0800 (PST)
+        bh=Cqm6n3i/17C7ogbSf4SpVaj3atXRd2lSuR4sptuJfxk=;
+        b=mNva76GAsl5WWx1hp5CXAmYkt+y5HNARaUmOAk0nwSbUTj7ut6WMwG920meD8UBitJ
+         cKDcSx33jKJUb8afSK6/DRsyP4L57K6KVej7/StuRA+q76Vey2WrOsz280GFmNCQTXpZ
+         WbCgEM8iLCt0zbhPml9D8uUld2cxPQjGf80ZZM02MR/K8GFdODG5ypRuReiSV6/OcJvF
+         UGBYdkjFp5IugAFaTmi/fkPccfF7tP5C5BodJx/MH0aG95l7MhHQPPZCh77Ve5PlsFNH
+         T/KTte/1AVJy5RGqVea70wmaIZVU8fbiDEoHNDA6WKFfskrvtbkP1+9Ugp4J3EAj2AGq
+         jH2Q==
+X-Forwarded-Encrypted: i=1; AL+hErGsIx73HaOUvva1Ka11gYIYWjjB2EgNf5n/fjEzt2nHifF+dvQBdxqGbbK8l/Y8HGYjmVozhtvCUNTjkA==@lists.linux.dev
+X-Gm-Message-State: AB4q+uGD3Ma65q6LYLeoNpAYkXgAdNvcQGzI9R6jdIjhdollHXvcFWAv
+	RsDCGh5UBMFR4oAhe4b0n2Xn6iAPP31wORD5igzGvyMCJNFMSHV6PqrGDMW+YiA1hRq8+MQtaFu
+	ZeH4h0pY=
+X-Gm-Gg: AZFdTZcqZX9/JoZLdk9e7H7cAdFHVj5J8ANF3nJ1+wydwkQ5DYtEI0f/iamB1N7pw6J
+	UZINvMMR9QAsVDNmXcPODVtU7Z+9ca3oTWNuAXs5KKaBvF5nBCdwoeouj3YAtJEQDrlEJi7RCVd
+	67tdVMzd4lOQ8Kx6Ye8xnPLdToK8FwEgBtB0JifL2WdvYXHqTNREzoZVC7YJ/fLVPuJqr0lHdox
+	Vx6UAlV61/iMwYVjDdEGLDWLueBm46jYrAjcLYoXkmojeWWGYh/ZfZncXmmAY7jTBfMXJjfdu7+
+	sXHdDUb2GapEHmqpboCiXmmA8i81hkzPeJeuVllKTwdQxMtGogUYnsr29ZMJo5fl5dT7xMLKAKq
+	T6stsPCvJfOCKWRDO7cM602fyyoK8aoH5QUcNy5OUhAsDZDviiy9NOQTwg7VoSm5F+nBtR8Ig5O
+	aAm8iCpowFsSQoGTmD3Cy77brXwYAOXIQcBpc825qeP4eptNXJh6tyAwnqDrKa3DG7SqAO2+x02
+	n2j93Lfbqv53y2Nl8cfuclCnXExT4ZUEQ9Zbp+vhHIaTWl9mI3sy86Yx9m8fdpwL5ZVxAtFAk2K
+	MwXkh2rzk7cM+Y6nk1u5XsUqrxgKPB2gIimV+aVVcsJKpLiLcG7JpDbOv/OAQCFwDhN4RN+JNDB
+	KbFlM2IZXxzqDV1f7qcCh86lq2kDVAZDzvqKcUL+gCInIp2qpZOY1QLrfTVBhP6v5wN+8
+X-Received: by 2002:a05:6871:7516:b0:4a8:15a:b062 with SMTP id 586e51a60fabf-51112181cd9mr177787fac.25.1797608564708;
+        Fri, 18 Dec 2026 07:42:44 -0800 (PST)
+Received: from [192.168.0.102] ([96.43.243.2])
+        by smtp.gmail.com with ESMTPSA id 586e51a60fabf-50caec809cfsm4572035fac.2.2026.12.18.07.42.43
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Fri, 18 Dec 2026 07:42:44 -0800 (PST)
+From: Jens Axboe <axboe@kernel.dk>
+To: =?utf-8?q?Fr=C3=A9d=C3=A9ric_Nass?= <frederic.nass@clyso.com>
+Cc: linux-block@vger.kernel.org, Ming Lei <tom.leiming@gmail.com>, 
+ "Darrick J. Wong" <djwong@kernel.org>, Christoph Hellwig <hch@lst.de>, 
+ Luis Chamberlain <mcgrof@kernel.org>, Tal Zussman <tz2294@columbia.edu>, 
+ Ng Tian Xun <luckilystar08@gmail.com>, 
+ =?utf-8?q?Th=C3=A9ophile_Bastian?= <contact@tobast.fr>, 
+ Ilya Dryomov <idryomov@gmail.com>, ceph-devel@vger.kernel.org, 
+ regressions@lists.linux.dev, stable@vger.kernel.org
+In-Reply-To: <20261218150519.74965-1-frederic.nass@clyso.com>
+References: <20261218150519.74965-1-frederic.nass@clyso.com>
+Subject: Re: [PATCH v2] block: don't take i_rwsem in blkdev_llseek()
+Message-Id: <179760856315.23777.7479217075289481430.b4-ty@b4>
+Date: Fri, 18 Dec 2026 08:42:43 -0700
 X-Mailing-List: regressions@lists.linux.dev
 List-Id: <regressions.lists.linux.dev>
 List-Post: <mailto:regressions@lists.linux.dev>
@@ -105,33 +104,31 @@ List-Unsubscribe: <mailto:regressions+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:regressions+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-References: <20261218150519.74965-1-frederic.nass@clyso.com> <964d3499-8657-4a7c-a7f5-f6e7abab8ae3@acm.org>
-In-Reply-To: <964d3499-8657-4a7c-a7f5-f6e7abab8ae3@acm.org>
-From: =?UTF-8?B?RnLDqWTDqXJpYyBOYXNz?= <frederic.nass@clyso.com>
-Date: Fri, 18 Dec 2026 16:35:25 +0100
-X-Gm-Features: Aa3M54oTIBOTyuHvKGWZYXA1RpfhapmFatpBLDr9rBbUeBxP5TwoWIkg0m-vRtQ
-Message-ID: <CAFgQXt-ANmQ+1iToE_xsmVGx_mTHqX+c8-hSFfFUA2VX5M+NBQ@mail.gmail.com>
-Subject: Re: [PATCH v2] block: don't take i_rwsem in blkdev_llseek()
-To: Bart Van Assche <bvanassche@acm.org>
-Cc: Jens Axboe <axboe@kernel.dk>, linux-block@vger.kernel.org, 
-	Ming Lei <tom.leiming@gmail.com>, "Darrick J. Wong" <djwong@kernel.org>, 
-	Christoph Hellwig <hch@lst.de>, Luis Chamberlain <mcgrof@kernel.org>, Tal Zussman <tz2294@columbia.edu>, 
-	Ng Tian Xun <luckilystar08@gmail.com>, =?UTF-8?Q?Th=C3=A9ophile_Bastian?= <contact@tobast.fr>, 
-	Ilya Dryomov <idryomov@gmail.com>, ceph-devel@vger.kernel.org, 
-	regressions@lists.linux.dev, stable@vger.kernel.org
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 8bit
+X-Mailer: b4 0.15.2
 
-On Fri, Dec 18, 2026 at 07:20:58AM -0800, Bart Van Assche wrote:
-> According to Documentation/process/handling-regressions.rst, Closes:
-> is preferred over Link: for a regression report that the patch resolves
-> completely (though regzbot currently treats both equivalently).
 
-You are right, that one should have been a second Closes:. Thanks for
-the review.
+On Fri, 18 Dec 2026 16:05:19 +0100, Frédéric Nass wrote:
+> Since commit c0e473a0d226 ("block: fix race between set_blocksize and
+> read paths"), buffered reads and writes on a block device hold the bdev
+> inode's i_rwsem in shared mode across the whole I/O, while
+> blkdev_llseek() takes it in exclusive mode.  lseek() on a block device
+> therefore has to wait for the buffered reads in flight on that device
+> to complete, and readers arriving behind a waiting lseek() have to wait
+> in turn.  Processes doing lseek() + read() on the same block device end
+> up running one at a time.
+> 
+> [...]
 
-Jens, if you take this version, could you change that Link: to Closes:
-when applying? Otherwise I will fix it in a v3, with Bart's tag added.
+Applied, thanks!
 
-Thanks,
-Fr=C3=A9d=C3=A9ric
+[1/1] block: don't take i_rwsem in blkdev_llseek()
+      commit: 755f95521055dd79e3092b5c72ca5729d99ea791
+
+Best regards,
+-- 
+Jens Axboe
+
+
+
