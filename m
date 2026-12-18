@@ -1,54 +1,97 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=212.3.242.97
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.208.44
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797594963;
-	b=0ReBC6MSkFyZlLZ3OPa0gTSNyWTlJEMq2HRT9CrvQs2kwmvt5IWcz0yQeWnR9OZHluFD
-	 lVpKkdy6Xd/JR6UwX3lQ8RLn0FudKDMDAQ6XWQvhqlJ96oLLWwMXyz1Gs/jOmOPwNX+bQ
-	 a1E0g9oJib+5raliddQT8znVSz4aZjm709pi6g/xYXYUnqXVlyS6wbdnk1NTl0wyPyNS1
-	 RMnSt7w4443ggB98ALKB/3XuMShU/Oh6BjT6frp820RHD1eVFlNOvbGvH6A2fBGP8mcW9
-	 u/jGze6Rzw6lUcb5a2aLmlrxHiiD77r7o/FWEdEq+fX+IP/uXaQkhDGAdUzJpNpp2qw==
+	t=1797596652;
+	b=JHKAIffdLt/FHa9qiNjmGSZgFTS9FAFURo1O/OLAA8AFi9MQ/U9bUsNmVt+XEzUo5byV
+	 LF2SLu+lT9XTibjxz5vbF9xXNoErKm59pQUEL6JH0YL6B0kbNjoCNemW+nLxd8KVJzhwN
+	 4ojUTEtbKGeAtS4aefneKBrJyF66HDiaBQRLzCqfAc4rCKRN471bc7qLaJbMDPfguD6vN
+	 KH+N5J53bvkELBOCoZN/e9yQUG+1/+OeDh5WtzXQXFQXzG1n7/35vKjSx4KFeRgh51fYi
+	 GIC6MeMkSbH8dra/XJUKZppjuydhv/eMk+QQKUy2CqfHFOvN//VGC39xolAFjbs4JXA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797594963;
-	h=DMARC-Filter:Received:DKIM-Signature:Received:Message-ID:Date:
-	 MIME-Version:User-Agent:Content-Language:To:Cc:From:Subject:
-	 Content-Type:Content-Transfer-Encoding:X-CO-INDEX;
-	bh=qMoAxiy7EEyUOXnT3Dl/gzJMJhWFjhpjOwNDPZ2AlfI=;
-	b=san55rhco2XWcOLJmNAxTFdPQkrLYHZFxJCfPYq4XhE5/yzZiv5yMw5+B6y8fV/JyA7q
-	 +rtzIk1qTsMopiyc4iHBrW1OqpFN6v/vrwTEpdNGKXO1HjFXAM7+qDbbOzYpc5ixOdGTr
-	 gqFxTvuKj6bNCHUasoPRmU2hCjlsYMMHWNcg6rgah84qjAGaFqkx30/E4QBQUjYHrXK5n
-	 2vo5ojbviUeKqt8+GNz1T/wc2eI7OZ16Y5188sMrjdWblpZxyFedEvE0SOaisfLJlHYIv
-	 ol4QbKeL5bfaDcxCNyMFDFs020g/Xvop2VcQx7ksaqXru+N8FA2oPpDWe1fKJvmcDvg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797596652;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 Date:From:To:Cc:Subject:Message-ID:In-Reply-To:References:
+	 MIME-Version:Content-Type:Content-Transfer-Encoding;
+	bh=NxCo/1+VyYe56TlBqLbj3Fc9OKui3UgIxWrSyryq4bM=;
+	b=Jj+ItaA7vIjlUjnVwDjxODNpV/XD6586MjGhpgyHO7p0Jba5drPnk70vOs3gp2Df+Bwg
+	 u+PrP4yNg3DenNQiyWLjQEYMyfMPeLwlyf1CSqmTiQOnS8dH7LRpYEcVp8ZlqYoIOkq4z
+	 O1AWq6/HVQg9wg7OD6jOsYPhNnWFC8PIDJj1zpOxA0pYWdwqiNqI0PMSMgBFkM1f3gSl1
+	 +N+tRwB2EdcSJB+2UHo92mHFuy/t/JpaFpBmPUtWBjX8qMOsXO5Zids5TbWIMi7BSoOuv
+	 zzluif/pWvpFmR5Ou3WInKZ7qsNXoeqafgILOLslvM1HQUHJZkqGJ4mfFiZ2c5Kc0dg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=krc.cc;
-	spf=pass smtp.mailfrom=krc.cc;
-	dkim=pass header.d=krc.cc header.i=christoph@krc.cc header.a=rsa-sha256 header.s=20250425-j9c1 header.b=LC2QiR2P;
-	arc=none smtp.remote-ip=212.3.242.97
-Received: from mailout-l3b-97.contactoffice.com (mailout-l3b-97.contactoffice.com [212.3.242.97])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=BkwjQEHb;
+	arc=none smtp.remote-ip=209.85.208.44
+Received: from mail-ed1-f44.google.com (mail-ed1-f44.google.com [209.85.208.44])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6FEBE606A6BB
-	for <regressions@lists.linux.dev>; Fri, 18 Dec 2026 11:56:02 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 6FEBE606A6BB
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=krc.cc
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=krc.cc
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id ACF3E606A32E
+	for <regressions@lists.linux.dev>; Fri, 18 Dec 2026 12:24:11 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org ACF3E606A32E
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=krc.cc header.i=christoph@krc.cc header.a=rsa-sha256 header.s=20250425-j9c1 header.b=LC2QiR2P
-Received: from smtpauth1.co-bxl (smtpauth1.co-bxl [10.2.0.15])
-	by mailout-l3b-97.contactoffice.com (Postfix) with ESMTP id DC87DD75;
-	Fri, 18 Dec 2026 12:55:53 +0100 (CET)
-DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed; t=1797594950;
-	s=20250425-j9c1; d=krc.cc; i=christoph@krc.cc;
-	h=Content-Transfer-Encoding:Content-Type:Subject:From:Cc:To:MIME-Version:Date:Message-ID;
-	bh=qMoAxiy7EEyUOXnT3Dl/gzJMJhWFjhpjOwNDPZ2AlfI=;
-	b=LC2QiR2P/MX/9tuMpnYmeP0qiOcnPsgNXAx4kRBYpXi8hU5KxIZcj8PbSY745lD0
-	jnNUXwaGt5QL0imuLIrZOZ20rLYF1Y/gOHlz6a9veFD1+bjM+rjHfonLVpNo29rHFOR
-	sDmiTuk4jOg6KJB/U5Gvxn+fWOQwXkN5SDzhh5Za8yS185BQKLUA6WDp0kPJoxdxudL
-	SEQm3O52sh6F1yC5FaeFX1ecpNek6z4w0UeoYjeDuLoRbwoy/wUHbWG3l5oGu9g5vfJ
-	rdC8Pw4JJD7rWtX5PrgmlMbtVyEoCbOI4CLfhuu5ZOVanQVeR0gzBiMsolI9hGL8BPo
-	M6hj60AsCQ==
-Received: by smtp.mailfence.com with ESMTPSA ; Fri, 18 Dec 2026 12:55:49 +0100 (CET)
-Message-ID: <caba4f94-7995-4e11-898a-f282c76cda21@krc.cc>
-Date: Fri, 18 Dec 2026 12:55:50 +0100 (CET)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=BkwjQEHb
+Received: by mail-ed1-f44.google.com with SMTP id 4fb4d7f45d1cf-6b894a5ce3dso2412173a12.2
+        for <regressions@lists.linux.dev>; Fri, 18 Dec 2026 04:24:11 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1797596650; x=1798201450; darn=lists.linux.dev;
+        h=content-transfer-encoding:content-type:mime-version:references
+         :in-reply-to:message-id:subject:cc:to:from:date:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=NxCo/1+VyYe56TlBqLbj3Fc9OKui3UgIxWrSyryq4bM=;
+        b=BkwjQEHbNXTWQV+9/JUbFQp25ddZR1XRbBedqogZQRpqjz14RDlKTmV9dWpFeoi97Q
+         bQqk/Ux3qECM1Bo/sA+ilatmJFgAaq1K5gslA0cTyd4Xd9IYtaJOsfEb3IWgiXRIng1+
+         kNAM4ZM8WRkD53f3Lu0PVBcS5kc2bgE9AmUp3QDJdLjTyXiLs94B0KVPQQtv6Sb7yXh8
+         86PO5TECLzkk0eEmaJpWtoIKVpEHoYJBHqZXJ1hB7AYXm/lmz/8MjC6UR0a/NFObRI9D
+         auSPknd42MwGmueD2pmCfnjegFJdXBX0cjHVbkq9QdMNs2t+rbUj6kpa2H73puoE8mdP
+         6ROg==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797596650; x=1798201450;
+        h=content-transfer-encoding:content-type:mime-version:references
+         :in-reply-to:message-id:subject:cc:to:from:date:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=NxCo/1+VyYe56TlBqLbj3Fc9OKui3UgIxWrSyryq4bM=;
+        b=wHic1FmWU178l9XcmC5bPKd9LpybEp6h7/uq4pbhC3Q3kxe0j9dfL/nrs29E2SBOqk
+         G8+qJCU37EbGfo9/Xz8ZpO0iBjESHVGHwJbatmhS3UEpr81vNgomwzsmfA7W9GLumhF0
+         WUmxMVkDQ9wTpyGbqg+uFec86V32J/eNOhuwr/Yo07dl3rdEE5YZguY6YiZ4LuUhJpQw
+         YePY+EWd1G6TJqduNkvxH7LBYe9xCB5ESN2cU1GR76zX4A4ZBWzi+YiwqggjcmBpShCc
+         MCGTaaXU4qdw0w+dqjozJA04YvbeLErbIAU2gVaS905+rl8UzK0vumnrZQNiErpTAZS2
+         vjHA==
+X-Forwarded-Encrypted: i=1; AL+hErHEMKHucTvEZsNtG64UjMEgMwZV395uio7THGdhJCDgd1Mk4Chk2QSGUqB3u8oqQR5jrrKNXTEUN1P73Q==@lists.linux.dev
+X-Gm-Message-State: AB4q+uHTkFEFOplAzX6yaNJfOG2zDD3i5vZoOVs+UntNkqARlDZfJOK2
+	14T3S7+ufnaQm9+DEXV7DtkIMpPImWZLzGyauYsOP+1txpjruAxxqb/n
+X-Gm-Gg: AZFdTZeyJdkAKnNsPszJ/mGYDAbgP+2GWwpvXInYHcuMfmGOAJGqLY404LLxjWUySUb
+	j4A4Tqi++BdxwDYwtYkOL7Zf8BkDd2FN6xvaH2i1E04WnhsEiBM62QM9btxqJhN40UTkbMKzD4a
+	cIfPUhAadlZQ4Rnt3tbw2PN1B2RkGt0WHHlGDpAMzK0s3ghGixMswNif3OXh3BrKeBJooNVJoiv
+	+SsxXGzDSzxcECs7xmZa+6nSfl4yAL4AVTbHYvVoHtxBxemT53X9kGIEsusunBCGRuHKE2AP3KX
+	EnCzj5glJkv22b0xtqfCh47i6g2VWQ3NfnPTKHlSZJ6KEh44DXCBNA1cwwiFFCGv1nWQ3S72eHH
+	Rx4x9hsqr9aWUeRVwNodsmbbLKl62LckOnlRKxV/nSYYR/Q29623FrfXzWLROnDc1V6z7R1J0gY
+	GSqsMSP6v5U62BZqZAuCb281vaklMM3o8U2RzR1FRGkzR9zvctvVYZQjP1gYP8yLOMKlxuyTyVp
+	JFTYIBxn8C0g7bjtZBrRVggeN+K/u94xjcTE9Foqd0xKmGuW+IIQrlLW7mvw9gi4Dz2b9Xpi5cs
+	4eHukzKFyQQuaW3FXmDgO2cSozt+dinHwXkskmBn8OcuywUgMgq6OoElmn1dD6Ml
+X-Received: by 2002:a05:6402:13d0:b0:6c5:93f7:418 with SMTP id 4fb4d7f45d1cf-6cb344db77amr3316330a12.12.1797596649894;
+        Fri, 18 Dec 2026 04:24:09 -0800 (PST)
+Received: from foxbook (bfe188.neoplus.adsl.tpnet.pl. [83.28.42.188])
+        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4eb639015a1sm14404886f8f.25.2026.12.18.04.24.09
+        (version=TLS1_2 cipher=AES128-SHA bits=128/128);
+        Fri, 18 Dec 2026 04:24:09 -0800 (PST)
+Date: Fri, 18 Dec 2026 13:24:16 +0100
+From: Michal Pecio <michal.pecio@gmail.com>
+To: Mathias Nyman <mathias.nyman@linux.intel.com>, stable@vger.kernel.org
+Cc: Andriy Nesterenko <nesterenko.andre@gmail.com>,
+ linux-usb@vger.kernel.org, regressions@lists.linux.dev, superm1@kernel.org,
+ leungantoine@gmail.com
+Subject: Re: [REGRESSION] Sony VAIO SVP13215PXB hangs at xHCI handoff on
+ 6.18.67
+Message-ID: <20261218132416.45c72c1c.michal.pecio@gmail.com>
+In-Reply-To: <c073fdd2-478a-4a2d-8186-586d9f05d7df@linux.intel.com>
+References: <CAKt-kUCh+y9BeCnUE0S7j8kk9BFifVHUd-7kBRrbyGvhhxu57Q@mail.gmail.com>
+	<20261217164910.7e56bb68.michal.pecio@gmail.com>
+	<c073fdd2-478a-4a2d-8186-586d9f05d7df@linux.intel.com>
 X-Mailing-List: regressions@lists.linux.dev
 List-Id: <regressions.lists.linux.dev>
 List-Post: <mailto:regressions@lists.linux.dev>
@@ -58,30 +101,23 @@ List-Unsubscribe: <mailto:regressions+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:regressions+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Content-Language: en-US
-To: linux-usb@vger.kernel.org, regressions@lists.linux.dev
-Cc: Rishabh Jain <rishabh.jain1198@gmail.com>,
- Mathias Nyman <mathias.nyman@linux.intel.com>,
- Greg Kroah-Hartman <gregkh@linuxfoundation.org>
-From: Christoph Krc <christoph@krc.cc>
-Subject: [REGRESSION] xhci: UVC webcam broken on AMD 800-series chipset since
- "usb: pci-quirks: always assert xHCI OS ownership"
-Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Type: text/plain; charset=US-ASCII
 Content-Transfer-Encoding: 7bit
-X-CO-INDEX: ovEb4rsAiQEUdpCQcx8SwnAvPKIaSuiGnsVHvAu9sN8=
 
-Hi,
+On Fri, 18 Dec 2026 00:46:19 +0200, Mathias Nyman wrote:
+> 555040535119 "usb: pci-quirks: always assert xHCI OS ownership" is
+> the likely cause
+> 
+> After that change we write the xHC OS owned bit, and poll for BIOS
+> owned bit to clear on many systems that didn't do it previously.
+> 
+> It may skip the usb_enable_intel_xhci_ports() call if polling
+> for the xHCI BIOS owned bit to clear fails with -ENODEV.
 
-commit 5550405351199fe78f4a3cd606c07f5ad7220e1b ("usb: pci-quirks: always
-assert xHCI OS ownership") breaks USB 3 UVC webcam streaming on AMD
-800-series chipset xHCI [1022:43fd] (ASUS X870E-E, Logitech BRIO).
-Fedora 7.3.6 works, 7.3.7+ fails with "ep 2 status 13 not part of TD".
-USBLEGSUP goes from 0x00000801 (7.3.6) to 0x01000801 (7.3.9).
-Same report from other users: 
-https://github.com/CachyOS/linux-cachyos/issues/1159
+ENODEV bailout is a very recent addition, not present in 6.12.121.
 
-#regzbot introduced: 5550405351199fe78f4a3cd606c07f5ad7220e1b
+This has to be something else - a BIOS or HW bug, or other patch.
+The revert is in usb-next now so we will know in a few weeks.
 
-BR
-Christoph Krc
+Regards,
+Michal
