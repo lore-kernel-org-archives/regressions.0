@@ -1,83 +1,56 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=211.75.126.72
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=192.99.251.43
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797554756;
-	b=diTMXsnGzQZEd4qvssJbLcfU51812H/FvTmd/XxOnZxKuS/66MP1+9LRMrp+C+K6m4eI
-	 ldC9JZov/B03qhBdIJqIlEnRg7wZkV/FAuEGfkhi0tvsv/NPJgbnFkO6SlZtL87crZloH
-	 LmbYMu6Wbtd4L7ZLytdvyRsAIMAyVP1qxR8jAKEkT6LuIGJXUKAcb3paTM1cIaSmrtnNK
-	 /IxrSVwyUjcRCYeyzYcj9JOQVfP/KtsDWIAGVwYjk39k9tH4v8YUhZCEfw29P4nrEojhY
-	 nfS/BepIvuan2u+Czc4FDTWCNWuwZo7Y0pXYBhvRhdLM1yr0S+jzRZZ812Q6yYi74Iw==
+	t=1797556015;
+	b=tHH+jF6hZMjmRsg3E2WBC5v2EYVGEAKkvegdpLwc/HqvI01Fx2phDqF+1ru98bq0Uykc
+	 7eEONZUhlfC0/GR4bZgYXXIQBk5fQ9US3GP0PJ+KKbGx7f+idHOBavIDSUY0ioqpXy/1S
+	 9FRzOTcIh7vRbMsIkRPBkOZuOwunBOU3bLnw2x01ZMJ19XEn6XLyHgp0iCTY5/IjyuFkj
+	 qj5coJxaRJJvuvVnVKHKo1aL2fwOHq6iKLv/aLsIh2NyqoQftrsYEoZRDWSiPsHw2LPKa
+	 CDQUmYdLPEzpGK0IZc47Kexf5vvrOKAhHdgjG3hxDyTCH8EzrJsoxmJ5iwSG49hE+/A==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797554756;
-	h=DMARC-Filter:X-SpamFilter-By:DKIM-Signature:Received:Received:
-	 Received:From:To:CC:Subject:Thread-Topic:Thread-Index:Date:Message-ID:
-	 References:In-Reply-To:Accept-Language:Content-Language:
-	 x-originating-ip:Content-Type:Content-Transfer-Encoding:MIME-Version;
-	bh=/uJIKJMD8Fs07tKr3dYbtHPPZiiL2v6krEzQyft2Wsk=;
-	b=X7cCKyHcIMXxxJI9Xso37J2fnl0vj3ut78mlGNHbhGF6NwQ4QVy5pnTKNrgMa7rnXhgw
-	 c9dAUTAd/NO0Cfc9os+f8PO89jVqeJ72+Y/QquvA5hKnV0Ll84+IbhScDogeU5DSUejCT
-	 pv24xH/zBOz1SwZCX21YFRxAi0lWpDjz0UjdwP3k/azHS+yokKlsXsQWU9CB+yYNJDLU4
-	 4k6HqQGZw8ULeXARB7G5n9ixCg6knIwnNIfNa/Ao81s2DuBgZxIFibmqfv1SqCnewgL6q
-	 73d2GfzLFSDiP8qQrSEMa+5SMAT76FMQnj04JYuqACa9AH5UnXr2tz2AIqA9CKouwhg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797556015;
+	h=DMARC-Filter:Received:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
+	 MIME-Version:Content-Transfer-Encoding:DKIM-Signature;
+	bh=DJuNcD/nkWlOrA0Ms9g8BYaVXPqt5CKrfjTfpepL0Zk=;
+	b=gCAG6umeRHgzcoh20WaG50z2GrN26FXTULgOscc/7jwBYhOoVynlz1anzg2shAkVLuZQ
+	 qWT8COpqVwmqdnXvXLguFsWjJleqDWmxxTAdXuHNTQHcfwbIedS/cJMnJsg/6K+KppkP0
+	 vEQBun/w6UMNgJDbgsl6mBfTkHi1rdwVHcuEt6IfhQEDhfX2ftLNIOYzKvti9rGo6P1a8
+	 PVhYKxwv0J5tTZ7lSwKQEF6uxZIYrM18Wwzd+x2DAjtRgEt0VsW7teGFAMBz7UyWGGGCj
+	 wjbB1gI54FwK2f6o7EMjItZS6QE265Yauuv/Kb1kDogywRxLg0XPdf2kh5tF8wjSm0w==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=realtek.com;
-	spf=pass smtp.mailfrom=realtek.com;
-	dkim=pass header.d=realtek.com header.i=@realtek.com header.a=rsa-sha256 header.s=dkim header.b="SIus/Ie6";
-	arc=none smtp.remote-ip=211.75.126.72
-Received: from rtits2.realtek.com.tw (rtits2.realtek.com [211.75.126.72])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
-	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 87FFA606A31D;
-	Fri, 18 Dec 2026 00:45:55 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 87FFA606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=realtek.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=realtek.com
+	dmarc=pass header.from=fyffe.ca;
+	spf=pass smtp.mailfrom=fyffe.ca;
+	dkim=pass header.d=fyffe.ca header.i=@fyffe.ca header.a=rsa-sha256 header.s=20180930 header.b="QlkItBL/";
+	arc=none smtp.remote-ip=192.99.251.43
+Received: from mail.itperspective.ca (mail.itperspective.ca [192.99.251.43])
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id 73847606A32C
+	for <regressions@lists.linux.dev>; Fri, 18 Dec 2026 01:06:54 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 73847606A32C
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=fyffe.ca
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=fyffe.ca
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=realtek.com header.i=@realtek.com header.a=rsa-sha256 header.s=dkim header.b=SIus/Ie6
-X-SpamFilter-By: ArmorX SpamTrap 5.80 with qID 6BI0jQlxD2069330, This message is accepted by code: ctloc85258
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=realtek.com; s=dkim;
-	t=1797554726; bh=/uJIKJMD8Fs07tKr3dYbtHPPZiiL2v6krEzQyft2Wsk=;
-	h=From:To:CC:Subject:Date:Message-ID:References:In-Reply-To:
-	 Content-Type:Content-Transfer-Encoding:MIME-Version;
-	b=SIus/Ie60Esgi8y400xMNFAFU77s7IS67pF5vkce0W1wTowuVpBP8mrpZpZndy30T
-	 CrgYLiTsd8lTOHPf2ZSuc/Kf9pk6m2sS0OMTr/gLM9tUl96tWCa4CZaUJ6AHDiItmi
-	 RxNa5F5Vj1Sqg2uMokHSq1ijZapBcjIJvXzLYsJQXIkGDWjgzsznyUKKhunAYNwvsH
-	 N/Lu7SYzqiluXFVwnap2U3MBN5k2rTfjaUCku04l0XzGR6heU/TxHAYu1YDFPsBZRK
-	 3f2UFhCR5P3rv0ZliETeF4ylBybevY1XsUTSI01/d3erGwRNYZpNQK4laAVqG6ekBr
-	 4EA0y0pBlTmfw==
-Received: from mail.realtek.com (rtkexhmbs03.realtek.com.tw[10.21.1.53])
-	by rtits2.realtek.com.tw (8.15.2/3.29/5.94) with ESMTPS id 6BI0jQlxD2069330
-	(version=TLSv1.2 cipher=ECDHE-RSA-AES256-GCM-SHA384 bits=256 verify=FAIL);
-	Fri, 18 Dec 2026 08:45:26 +0800
-Received: from RTKEXHMBS06.realtek.com.tw (10.21.1.56) by
- RTKEXHMBS03.realtek.com.tw (10.21.1.53) with Microsoft SMTP Server
- (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
- 15.2.2562.58; Fri, 18 Dec 2026 08:45:26 +0800
-Received: from RTKEXHMBS06.realtek.com.tw ([fe80::e1b8:2185:22f1:b5e3]) by
- RTKEXHMBS06.realtek.com.tw ([fe80::e1b8:2185:22f1:b5e3%10]) with mapi id
- 15.02.2562.058; Fri, 18 Dec 2026 08:45:26 +0800
-From: Ping-Ke Shih <pkshih@realtek.com>
-To: =?utf-8?B?RnJlZHJpayBTw7ZkZXJzdHLDtm0=?= <tirithen@gmail.com>, "Thorsten
- Leemhuis" <regressions@leemhuis.info>
-CC: Benjamin Berg <benjamin.berg@intel.com>, Johannes Berg
-	<johannes@sipsolutions.net>, "linux-wireless@vger.kernel.org"
-	<linux-wireless@vger.kernel.org>, "regressions@lists.linux.dev"
-	<regressions@lists.linux.dev>
-Subject: RE: [PATCH wireless] wifi: rtw89: 8852a: correct reported RX freq to
- prevent mac80211 drops
-Thread-Topic: [PATCH wireless] wifi: rtw89: 8852a: correct reported RX freq to
- prevent mac80211 drops
-Thread-Index: AQHdja8aNV7DU+zNcUKEWBxG0BauEbdgRXaAgABpeYCAAUXOsA==
-Date: Fri, 18 Dec 2026 00:45:26 +0000
-Message-ID: <93d611aa170a47039f873152b5833f42@realtek.com>
-References: <ffebe6f4-e8a2-4e5d-918a-d7e27ccddb68@gmail.com>
- <5e72f496-1dbe-42af-b9d7-b8b47f52fc58@leemhuis.info>
- <06dc9634-b170-4355-a1ac-dd1ddf711fec@gmail.com>
-In-Reply-To: <06dc9634-b170-4355-a1ac-dd1ddf711fec@gmail.com>
-Accept-Language: en-US, zh-TW
-Content-Language: zh-TW
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: base64
+	dkim=pass (1024-bit key) header.d=fyffe.ca header.i=@fyffe.ca header.a=rsa-sha256 header.s=20180930 header.b=QlkItBL/
+Received: from gentoosaurus.woody.pithed.org (bras-base-toroon0569w-grc-50-184-147-187-18.dsl.bell.ca [184.147.187.18])
+	by mail.itperspective.ca (Postfix) with ESMTPSA id 13E708000C;
+	Thu, 17 Dec 2026 20:06:43 -0500 (EST)
+From: Ian Fyffe <kernel@fyffe.ca>
+To: netdev@vger.kernel.org,
+	regressions@lists.linux.dev
+Cc: Heiner Kallweit <hkallweit1@gmail.com>,
+	nic_swsd@realtek.com,
+	Andrew Lunn <andrew+netdev@lunn.ch>,
+	"David S. Miller" <davem@davemloft.net>,
+	Eric Dumazet <edumazet@kernel.org>,
+	Jakub Kicinski <kuba@kernel.org>,
+	Paolo Abeni <pabeni@redhat.com>,
+	Russell King <linux@armlinux.org.uk>,
+	Javen Xu <javen_xu@realsil.com.cn>,
+	Brian Norris <briannorris@chromium.org>,
+	Thorsten Leemhuis <linux@leemhuis.info>,
+	Ian Fyffe <kernel@fyffe.ca>
+Subject: [PATCH net] r8169: suspend and resume phylink during system sleep
+Date: Thu, 17 Dec 2026 20:06:36 -0500
+Message-ID: <20261218010636.260827-1-kernel@fyffe.ca>
+X-Mailer: git-send-email 2.56.1
 X-Mailing-List: regressions@lists.linux.dev
 List-Id: <regressions.lists.linux.dev>
 List-Post: <mailto:regressions@lists.linux.dev>
@@ -87,54 +60,124 @@ List-Unsubscribe: <mailto:regressions+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:regressions+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
+Content-Transfer-Encoding: 8bit
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=fyffe.ca; s=20180930; t=1797556006; bh=DJuNcD/nkWlOrA0Ms9g8BYaVXPqt5CKrfjTfpepL0Zk=; h=From:To:Cc:Subject:Date:Message-ID:MIME-Version:Content-Transfer-Encoding; b=QlkItBL/eR13U/HhCwZ/gEc7vFwUvoYmjQJ7EUyAE12I3Fax4d1mzkdXzjW69JlnFu6ahLxAXsvCoHdOHCgXy0wBKRv7CLFIZC4uLQaFwspq7eEZaStXV8kusse6sXgtJ73t3tu9XKB/L2NzpDouOshb1yoNrsEqpYZoI26cKaM=
 
-RnJlZHJpayBTw7ZkZXJzdHLDtm0gPHRpcml0aGVuQGdtYWlsLmNvbT4gd3JvdGU6DQo+IFRoZSBt
-YWluIGRpZmZlcmVuY2UgZnJvbSBDYXRhbGluJ3MgcmVwb3J0IGlzIHRoZSBoYXJkd2FyZSBhbmQg
-dHJpZ2dlcjoNCj4gaGlzIHdhcyBvbiBXaS1GaSA3IChSVEw4OTIyQUUpIGFmdGVyIHBvd2VyLXNh
-dmUsIHdoaWxlIG1pbmUgaXMgb24NCj4gV2ktRmkgNiAoUlRMODg1MkFFKSBkdXJpbmcgc2NhbnMu
-IFNpbmNlIDJlNTdhNTNjMDBkOCBjb3ZlcnMgcnR3ODkyMmENCj4gYW5kIHJ0dzg5MjJkIChhbmQg
-aXMgbm90IGluIHY3LjQtcmM3KSwgUlRMODg1MkFFIHN0aWxsIG5lZWRzIGVpdGhlcg0KPiB0aGUg
-bWFjODAyMTEgY2hhbmdlIG9yIHRoZSBydHc4ODUyYSB1cGRhdGUgdG8gd29yayBjbGVhbmx5IG9u
-IDcuNC4NCj4gDQo+IEVpdGhlciBhcHByb2FjaCBjb3VsZCB3b3JrIHdlbGwgZm9yIG1lLCBhbmQg
-SSBhbSBoYXBweSB0byB0ZXN0IGFueQ0KPiBwYXRjaCBvbiB0aGlzIGxhcHRvcC4NCj4gDQoNCklu
-IDJlNTdhNTNjMDBkOCwgSSBvbmx5IHRob3VnaHQgcG93ZXItc2F2ZSBjYXNlIChhbmQgYSBsaXR0
-bGUgTUNDIGNhc2UpIGFzDQphIHF1aWNrIHdvcmthcm91bmQsIGJ1dCBJIG1pc3NlZCB0aGUgY2Fz
-ZSBvZiBzY2FubmluZyB3aGlsZSBjb25uZWN0ZWQuDQpJIHRoaW5rIHRoaXMgY2FzZSBjYW4gYWZm
-ZWN0IGFsbCBXaUZpIDYgY2hpcHMsIHNvIHdlIHByb3Bvc2UgYSB3YXkgYXMNCmJlbG93IHRvIGJl
-IGEgd29ya2Fyb3VuZC4gUGxlYXNlIHRlc3QgaWYgdGhpcyBjYW4gaGVscC4NCg0KVGhlIGJldHRl
-ciBzb2x1dGlvbiBpcyB0byBhZGp1c3QgZmlybXdhcmUgdG8gcmVwb3J0IGZyZXF1ZW5jeSBvZiBw
-cmltYXJ5DQpjaGFubmVsLiBXZSBhcmUgd29ya2luZyBvbiB0aGlzLg0KDQpQaW5nLUtlDQoNCi0t
-LQ0KDQpkaWZmIC0tZ2l0IGEvZHJpdmVycy9uZXQvd2lyZWxlc3MvcmVhbHRlay9ydHc4OS9jb3Jl
-LmggYi9kcml2ZXJzL25ldC93aXJlbGVzcy9yZWFsdGVrL3J0dzg5L2NvcmUuaA0KaW5kZXggMzQz
-YzA5MmM3MDJjLi42MzcxYThjNzQ4ZGIgMTAwNjQ0DQotLS0gYS9kcml2ZXJzL25ldC93aXJlbGVz
-cy9yZWFsdGVrL3J0dzg5L2NvcmUuaA0KKysrIGIvZHJpdmVycy9uZXQvd2lyZWxlc3MvcmVhbHRl
-ay9ydHc4OS9jb3JlLmgNCkBAIC05MDg4LDYgKzkwODgsMzMgQEAgc3RhdGljIGlubGluZSB1MzIg
-cnR3ODlfY2hpcF9jaGFuX3RvX3JmMThfdmFsKHN0cnVjdCBydHc4OV9kZXYgKnJ0d2RldiwNCiAg
-ICAgICAgcmV0dXJuIGNoaXAtPm9wcy0+Y2hhbl90b19yZjE4X3ZhbChydHdkZXYsIGNoYW4pOw0K
-IH0NCg0KK3N0YXRpYyBpbmxpbmUNCit2b2lkIHJ0dzg5X2ZpbGxfcnhfc3RhdHVzX2J5X2xpbmso
-c3RydWN0IHJ0dzg5X2RldiAqcnR3ZGV2LA0KKyAgICAgICAgICAgICAgICAgICAgICAgICAgICAg
-ICAgIHN0cnVjdCBpZWVlODAyMTFfcnhfc3RhdHVzICpyeF9zdGF0dXMsDQorICAgICAgICAgICAg
-ICAgICAgICAgICAgICAgICAgICAgdTggbWFjaWQpDQorew0KKyAgICAgICBzdHJ1Y3QgcnR3ODlf
-dmlmX2xpbmsgKnJ0d3ZpZl9saW5rOw0KKyAgICAgICBzdHJ1Y3QgcnR3ODlfc3RhX2xpbmsgKnJ0
-d3N0YV9saW5rOw0KKyAgICAgICBjb25zdCBzdHJ1Y3QgcnR3ODlfY2hhbiAqY2hhbjsNCisgICAg
-ICAgZW51bSBubDgwMjExX2JhbmQgbmxfYmFuZDsNCisgICAgICAgdTMyIGZyZXE7DQorDQorICAg
-ICAgIGd1YXJkKHJjdSkoKTsNCisNCisgICAgICAgcnR3c3RhX2xpbmsgPSBydHc4OV9hc3NvY19s
-aW5rX3JjdV9kZXJlZmVyZW5jZShydHdkZXYsIG1hY2lkKTsNCisgICAgICAgaWYgKCFydHdzdGFf
-bGluaykNCisgICAgICAgICAgICAgICByZXR1cm47DQorDQorICAgICAgIHJ0d3ZpZl9saW5rID0g
-cnR3c3RhX2xpbmstPnJ0d3ZpZl9saW5rOw0KKyAgICAgICBjaGFuID0gcnR3ODlfY2hhbl9nZXQo
-cnR3ZGV2LCBydHd2aWZfbGluay0+Y2hhbmN0eF9pZHgpOw0KKw0KKyAgICAgICBubF9iYW5kID0g
-cnR3ODlfaHdfdG9fbmw4MDIxMV9iYW5kKGNoYW4tPmJhbmRfdHlwZSk7DQorICAgICAgIGZyZXEg
-PSBpZWVlODAyMTFfY2hhbm5lbF90b19mcmVxdWVuY3koY2hhbi0+cHJpbWFyeV9jaGFubmVsLCBu
-bF9iYW5kKTsNCisNCisgICAgICAgcnhfc3RhdHVzLT5mcmVxID0gZnJlcTsNCisgICAgICAgcnhf
-c3RhdHVzLT5iYW5kID0gbmxfYmFuZDsNCit9DQorDQogc3RhdGljIGlubGluZSB2b2lkIHJ0dzg5
-X2NoaXBfcXVlcnlfcHBkdShzdHJ1Y3QgcnR3ODlfZGV2ICpydHdkZXYsDQogICAgICAgICAgICAg
-ICAgICAgICAgICAgICAgICAgICAgICAgICAgIHN0cnVjdCBydHc4OV9yeF9waHlfcHBkdSAqcGh5
-X3BwZHUsDQogICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgIHN0cnVjdCBp
-ZWVlODAyMTFfcnhfc3RhdHVzICpzdGF0dXMpDQpAQCAtOTA5Niw2ICs5MTIzLDExIEBAIHN0YXRp
-YyBpbmxpbmUgdm9pZCBydHc4OV9jaGlwX3F1ZXJ5X3BwZHUoc3RydWN0IHJ0dzg5X2RldiAqcnR3
-ZGV2LA0KDQogICAgICAgIGlmIChjaGlwLT5vcHMtPnF1ZXJ5X3BwZHUpDQogICAgICAgICAgICAg
-ICAgY2hpcC0+b3BzLT5xdWVyeV9wcGR1KHJ0d2RldiwgcGh5X3BwZHUsIHN0YXR1cyk7DQorDQor
-ICAgICAgIGlmICghcGh5X3BwZHUtPnRvX3NlbGYpDQorICAgICAgICAgICAgICAgcmV0dXJuOw0K
-Kw0KKyAgICAgICBydHc4OV9maWxsX3J4X3N0YXR1c19ieV9saW5rKHJ0d2Rldiwgc3RhdHVzLCBw
-aHlfcHBkdS0+bWFjX2lkKTsNCiB9DQoNCiBzdGF0aWMgaW5saW5lIHZvaWQgcnR3ODlfY2hpcF9j
-b252ZXJ0X3JwbF90b19yc3NpKHN0cnVjdCBydHc4OV9kZXYgKnJ0d2RldiwNCg0KDQoNCg0K
+I noticed SMB transfers topping out at about 12 MB/s after resume on
+an RTL8125B. With Wake-on-LAN disabled, a link that was up at 2.5Gbps
+before suspend to RAM comes back at 100Mbps, even though both ends
+still advertise 2.5Gbps. No link change is logged across the resume.
+Bringing the interface down and up restores the original speed. I
+reproduced this on v7.4-rc7 and net, and on net also with a 1Gbps
+link, which drops to 100Mbps the same way.
+
+Before commit 8a3c76523e44 ("r8169: add support for phylink"),
+rtl8169_down() stopped the PHY and rtl8169_up() started it again.
+These functions also run during system suspend and resume. The
+conversion moved link management to the close and open paths, leaving
+phylink running across system sleep.
+
+Since r8169 sets mac_managed_pm, phylib does not stop the PHY on its
+own. On resume rtl8169_init_phy() resets the PHY while phylink still
+has its pre-suspend link state. Why the link ends up at 100Mbps in
+particular is unclear.
+
+Suspend phylink before shutting down the device and resume it after
+bringing the device back up, provided the interface is running. Pass
+false for mac_wol since r8169 handles WoL in rtl_prepare_power_down()
+and stopping link management did not prevent WoL before the
+conversion. Runtime PM is not changed.
+
+With the fix, the RTL8125B came back at its original link speed after
+suspend to RAM at both 2.5Gbps and 1Gbps with WoL disabled, and each
+resume logged the link going down and coming back up. I also verified
+wakeup by magic packet and bringing the interface up after suspending
+with it down. I did not run kernel selftests.
+
+Claude Code analyzed the source, wrote the patch and ran
+the build checks. Codex reviewed the patch, and both tools
+drafted versions of this description. I reproduced the bug, ran the
+hardware tests, reviewed the change and edited the description.
+
+Fixes: 8a3c76523e44 ("r8169: add support for phylink")
+Signed-off-by: Ian Fyffe <kernel@fyffe.ca>
+---
+The offending commit was identified by comparing the v7.3 and v7.4
+sources, not by bisecting. The kernel logs on my machine agree:
+about 20 resumes on v7.3 logged "Link is Up - 2.5Gbps/Full",
+while 13 resumes on v7.4-rc5 logged no link change at all.
+
+On the unpatched kernel the interface stays operationally up across
+suspend, only the speed is affected. Restarting autonegotiation with
+"ethtool -r" does not restore the speed, and phylib then reports a
+downshift from 2.5Gbps to 100Mbps. If WoL is enabled, the link comes
+back at 2.5Gbps without the patch, but without any link change being
+logged.
+
+All tests used the same RTL8125B (XID 641) and suspend to RAM (deep).
+The kernels were built from net at v7.4-rc6-298-gc4d02c5edb, and the
+patch also applies cleanly to current net.
+
+                              Unpatched net       Patched net
+  WoL off, 2.5Gbps            100Mbps (2/2)       2.5Gbps (3/3)
+  WoL off, 1Gbps              100Mbps (1/1)       1Gbps (1/1)
+  WoL on, 2.5Gbps             2.5Gbps (2/2)       2.5Gbps (2/2)
+
+Unpatched v7.4-rc7 also came back at 100Mbps (2/2).
+
+With the patch, every resume with the interface up logged link down
+on suspend and link up at the original speed after resume. A magic
+packet woke the machine with WoL enabled and did not wake it with WoL
+disabled. dmesg showed no warnings, though the kernel was built
+without lockdep.
+
+W=1 builds of r8169_main.o with allmodconfig and allyesconfig and
+checkpatch --strict were clean. I did not run sparse or test s2idle,
+hibernation, other chips or unplugging the cable during suspend.
+
+ drivers/net/ethernet/realtek/r8169_main.c | 13 ++++++++++++-
+ 1 file changed, 12 insertions(+), 1 deletion(-)
+
+diff --git a/drivers/net/ethernet/realtek/r8169_main.c b/drivers/net/ethernet/realtek/r8169_main.c
+index 1da64c6e39..2fddd0ffd0 100644
+--- a/drivers/net/ethernet/realtek/r8169_main.c
++++ b/drivers/net/ethernet/realtek/r8169_main.c
+@@ -5951,6 +5951,9 @@ static int rtl8169_suspend(struct device *device)
+ 	struct rtl8169_private *tp = dev_get_drvdata(device);
+ 
+ 	rtnl_lock();
++	/* mac_managed_pm is set, so phylib won't stop the PHY for us */
++	if (netif_running(tp->dev))
++		phylink_suspend(tp->phylink, false);
+ 	rtl8169_net_suspend(tp);
+ 	if (!device_may_wakeup(tp_to_dev(tp)))
+ 		clk_disable_unprepare(tp->clk);
+@@ -5962,6 +5965,7 @@ static int rtl8169_suspend(struct device *device)
+ static int rtl8169_resume(struct device *device)
+ {
+ 	struct rtl8169_private *tp = dev_get_drvdata(device);
++	int ret;
+ 
+ 	if (!device_may_wakeup(tp_to_dev(tp)))
+ 		clk_prepare_enable(tp->clk);
+@@ -5972,7 +5976,14 @@ static int rtl8169_resume(struct device *device)
+ 	if (rtl_is_8116af(tp))
+ 		rtl_lowpower_hidden_functions(tp->pci_dev);
+ 
+-	return rtl8169_runtime_resume(device);
++	ret = rtl8169_runtime_resume(device);
++
++	rtnl_lock();
++	if (netif_running(tp->dev))
++		phylink_resume(tp->phylink);
++	rtnl_unlock();
++
++	return ret;
+ }
+ 
+ static int rtl8169_runtime_suspend(struct device *device)
+
+base-commit: c4d02c5edb1218ccb97c886b0ba2034689c677dc
+-- 
+2.56.1
+
