@@ -1,114 +1,104 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.44
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.175
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797623780;
-	b=vyn/QdVGEMkFPqi9wKe4509k809fL0KvRP3XCEuLTAaS/fpVZl9EuxkFv9+pXuRV/9B7
-	 G1eshxGwEx/2E2TURJ1R20kwr98mzqOmC+ZuQUNJ6N6EhZnYtigVvR+UMx8CwISrynkJi
-	 7WNe3INlyDCD9qM6YvgCw4AOULXAeh/nosMz0YKDul/avjIVED/Rbb/bqHrMUFEfE2Ugv
-	 s/8l3WjLVBDEU6p8ugo7P5nfB/InMpQ5FjrqZ/lvOCXZI1/W7aeB4/7KVRfp/u5ZPx8QR
-	 jpyEqyYH2DDBFP5XecD2PS9UsIu/Ry7/b2Bi9b5s0RSJlOt+efmX/W+W4KJzUtE78fA==
+	t=1797623795;
+	b=vqXWtEusWe4ydtNtDUdiADYzJp1gY9mouHV3/AV79ZYKy58AZcreHddl+Hr0L9qkgu5t
+	 m2ZOuNneVZkXOP2hLNTmLfNNBU8KfMI9OYIus7/LSwEcoZnKiKkhY53qbnPjwxPJ2FOj5
+	 Qi0KJKI08E0mUQvvu9z9Y5lpVbXjNHn4rpTKgRMLqXSEJ75Yq0TEjAbSKvYyKy8V+HpQk
+	 /p8Ut7nD3g7tt1LhFdWFieR0Qcp7ColdmmdwlpRna2tZ+jjGRmqrJtj2sHw+em+noKqEu
+	 Pxjc5bqVM8lFjnjSOwgOaAvYSiSNlIGsZ0hSTHvwAyS4LJ9Hh0JW5qTVWc43HGAgHxA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797623780;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797623795;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
-	 Content-Transfer-Encoding;
-	bh=VDu7+oFfhJl68e0B+YWf4G+jS+83aE3Bs4uPJJvwKR4=;
-	b=Kv00GmzSUISIg5amOOBopUrCIXemoLaaJYufi7fy0fV6xqvZY4HQ92mWgWUH3DJlUECU
-	 paY8warLPzeQ0KhfSVsXc4I2OAIIovV9uzBiuPj2Nxdd0of4HBBys1PmIW5Udwnx62OjL
-	 x/cfnkmxFlkNzoEo2k0qDMp2ueoACVK5g1qOB+IfEtRmIraHZv6iYmaH4b1WLF9LmSWy2
-	 TedUwemXE7ly4W47bCV3/gt+TTXoNbnDWyPs/mSTHx3pN1tlNnNSveSK4FeKiTCJfzWo4
-	 y+4NOVnHDVEWK5YiqH3axK8+kR7UdfuRjB5AdzGjom1VmnJcbL5kTWv8ZMM3/5SaQ7g==
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
+	 MIME-Version:Content-Transfer-Encoding;
+	bh=+qkMgGWdqyH8btZ1+aMp4kObpE/U/GGnvWGV3yzeZXg=;
+	b=rTkGQ40ppWY5Lgifp1ziMn/EoW/iPjG1NpAgj0GLABU2byTUeUt43HcfrROD70gUNFYi
+	 916jxd89YHE1itJwLZkoV6859mjldoh/QjrC58rvly+GulVxEFVCatGuChTRz2TT0/TTl
+	 0tKX6CHPF1RXd+WoPQ6sjZh0SXltAXq/dalDFYwihZgiqEsPAKytU6lDwRsTPFPDMl0Zx
+	 ptNM+VFFuSABErQMBc2/ejDgHn3AksHSm6AGir0KhPqkupmB6RGS5FDOFCtE6Sq3B7sdd
+	 B99sn4HTLKSc7oM07RIAW5MwTt3+YiB3OUyIOusOfvarBjZmEKO38TP+PDc2fHZhTDw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=amarulasolutions.com;
-	spf=pass smtp.mailfrom=amarulasolutions.com;
-	dkim=pass header.d=amarulasolutions.com header.i=@amarulasolutions.com header.a=rsa-sha256 header.s=google header.b=fZsaRUx9;
-	arc=none smtp.remote-ip=209.85.221.44
-Received: from mail-wr1-f44.google.com (mail-wr1-f44.google.com [209.85.221.44])
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=F7iMMrW3;
+	arc=none smtp.remote-ip=74.125.82.175
+Received: from mail-dy1-f175.google.com (mail-dy1-f175.google.com [74.125.82.175])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3E4A6606A33C
-	for <regressions@lists.linux.dev>; Fri, 18 Dec 2026 19:56:19 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 3E4A6606A33C
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=amarulasolutions.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=amarulasolutions.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 50B65606A32F
+	for <regressions@lists.linux.dev>; Fri, 18 Dec 2026 19:56:35 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 50B65606A32F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=amarulasolutions.com header.i=@amarulasolutions.com header.a=rsa-sha256 header.s=google header.b=fZsaRUx9
-Received: by mail-wr1-f44.google.com with SMTP id ffacd0b85a97d-4c4b8e58c9aso1652159f8f.0
-        for <regressions@lists.linux.dev>; Fri, 18 Dec 2026 11:56:18 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=F7iMMrW3
+Received: by mail-dy1-f175.google.com with SMTP id 5a478bee46e88-38a2a394335so2985442eec.1
+        for <regressions@lists.linux.dev>; Fri, 18 Dec 2026 11:56:35 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=amarulasolutions.com; s=google; t=1797623777; x=1798228577; darn=lists.linux.dev;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=VDu7+oFfhJl68e0B+YWf4G+jS+83aE3Bs4uPJJvwKR4=;
-        b=fZsaRUx9ZqdUkF/aObo+LtPSDz6ATzE4u+0fzE4DqV6rxLygP+BuGhivgwSw6rc+ID
-         KrtXVeLO+KIBIwYhHpkPVM8RAH+H8gxUx9yV9/pOmXLm+E+6m+x3Z1OFezlyZdwwgR02
-         yzL5GvD7pOCtSToxPDJR5qvoe7S3luE4ykG2M=
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797623777; x=1798228577;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+        d=gmail.com; s=20260707; t=1797623794; x=1798228594; darn=lists.linux.dev;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=VDu7+oFfhJl68e0B+YWf4G+jS+83aE3Bs4uPJJvwKR4=;
-        b=PqElbD/vu0zgVoZF6gcun/UhA5Zd7MNeJeIO7Wck6itYbue6n1HjywexqZjdz6qy8q
-         PNwljRN2nvwY7iIjCTL3EF6rUhDVFvSKsb/TBfnwZT6dQieeZbTvs2r+lFBgVPDDRo7z
-         IFf9FjYdORir/TJ1REk1ZukYIDt2tBUJmNJt0ISQe9pNJnhrJRuLuRmEJYetDlV4w9OU
-         nqLwZgdzdBACBFtMCLBQazgI29T0MPkCUurKhYPc8zXhVKh8Osh1gmLlfVCYAQ4gAolk
-         9Ac0HWhV3oHvyP/F7VWM5yh277PUUtOgjzTVuy9YLhHvrPdcBzOUb6iB8zp54szt62FL
-         Oe0g==
-X-Forwarded-Encrypted: i=1; AL+hErGlIYjnchnCDwRi16mslYxfumoasy7GF1GxbDKRXu77fprx0BoKI14S2b7Mc6sUvddxkslmLhphMT6WLg==@lists.linux.dev
-X-Gm-Message-State: AB4q+uEpYfwwOBZi6/qGx8kOQ+d+C/nOYF24FZktOInQU+Q6fT4ZtpD+
-	ioHCZynEYJY8cUMtwjKylr6slmZjxfxUniH2shWmc5o3ZhoRqgMjUSG+6DLIHIEzmx0=
-X-Gm-Gg: AZFdTZfe+JyPPHdkDY/OWPiuZU8Z2iNBbYviV3z+4Lyi90pw2qLuGdRhs9rRwSeuSP7
-	6hCOlZ+y/AIJQNeNdiljc4Sc9s8neqDDmGMm/YaogRufvc82zPZr5R6Ynwa9qnF/NmfgEyFUdxg
-	cv75orz/Tsi7cM6KvYTmMgNBUIInRXwpQZs/26fSZV11qHmEqqRnH2IWKTN6Ri3qVbb7u/8z37W
-	iwGtyUmh9tQXzvba0Tgp7C2YEArMeJUd1K3E26q/K/t8VWMs5QyPdkOMKK0lRIpwWVX3j1bLbC7
-	xtmQafGtGepv3SapzEmIV7SrQ1B80eOacVC/y3DKS1+5Sl2/UqzAnXz9Mz/pVWsBuZinKae6jU0
-	62jraw60gmVDla/qIaj4WE04ret8DDnXLUGMpFVlGQe3FMwneGN5ft2OdsL15tiqdxYM2OUw2Kl
-	8G0Vahq8Qj3iKj0tQ+47wBrzolLqrd3lvKoMqQmo/Fv2zOLYmQhk5iMhEtIjLTnTjcUz9bWe2h3
-	4Kw2QO66+69KJ6Uu+q43eLV925w7/IQhVZUo5Z4ss2cOs8SOfPxWI379mdtlIm7hQeE1gPZ3NRI
-	Yv00knmmMLn23cWJ+peyPqnAiAHqaXVf7BhR71Cs722WTDwkMYf36mI8+Vr7m4aJEyjNn3IqQ63
-	mi76jrRskBXpszm1mpRsxHmTq4Fq4BlrNURYeXakqQGotTlQNoLbPYr/sAO773gn52CQMOZE1S2
-	kB9itCXKVK+RdOdKDj6kRPgINcgV8Ifwfscxhz1wS38SfCuUZNRD4IK6S49GO3og25Dg==
-X-Received: by 2002:a5d:5f46:0:b0:4dd:1803:25e7 with SMTP id ffacd0b85a97d-4ec1c92bb09mr12901141f8f.19.1797623777413;
-        Fri, 18 Dec 2026 11:56:17 -0800 (PST)
-Received: from dario-ThinkPad-P14s-Gen-5.homenet.telecomitalia.it (host-79-30-28-88.retail.telecomitalia.it. [79.30.28.88])
-        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4ea554761dbsm20552433f8f.0.2026.12.18.11.56.14
+        bh=+qkMgGWdqyH8btZ1+aMp4kObpE/U/GGnvWGV3yzeZXg=;
+        b=F7iMMrW3slPSbdRavV79Xj3gDt+jVfHO76fkS48eOSE0vaHQRSXoASv0AxZy0erW27
+         a2Clt1p2I5cxXM0X/Wz5vyo3/LFceMY6vebpKX8/zCgr3uc/pEDdFsFAwer3w6E9q3zz
+         18VjG32Q/crS078/RgD9hWu/c0rCTY7LRbVDBFm3aspcPT61IX3LlSCp637xJ4MdLUZj
+         LlggJmaEZnWLiOTl3b5NVZIONAv4SuTkdJefZLTP9L1LqSL1baGriMNun8gWlV5iQnyp
+         ZMp3IOmFNBEpeXkFRuFn51De6CWkQUKBLWBTnWMvphi1k6e4jKrCzsQZNLb4Ij65bh7g
+         4NPg==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797623794; x=1798228594;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
+         :to:cc:subject:date:message-id:reply-to:content-type;
+        bh=+qkMgGWdqyH8btZ1+aMp4kObpE/U/GGnvWGV3yzeZXg=;
+        b=al5aHoHMVAd8YQspOC5MddeFucWfCw9GawOpThKNd7XcEFQJezQg2yijmLAF4yJRzh
+         FEqJ/a6p203ziffXoGoWgjDzegOrg6KD/cElgZ1hoYk6QDrxJoZzO1NBMBTHJcJ0k7hs
+         gnTxEMZSbim+eAr/TvHA7S3SdfO80pJBPJc1DVOjF8VZLNM44qnHl3lN8u7jasIHvVul
+         Ztgiyf0eBZGElCSQyPApflmP9a1sMWAH/fYng3HgcKNck6XtMLK6ACwlc90KmqPDt9Xn
+         gAokYDghfmal/rJocZbfXb4vLu0TDstC4HQw/9Mx5YlmwF5i1Ej33z3X7yZEhNfAOhYD
+         Wvcg==
+X-Forwarded-Encrypted: i=1; AL+hErGymMjleE3POMn0v8aHxCabp9rtKI6LxgIyRVtM/KSXfjimaa6PKrD5/gCvwtQAVyslEe1a9iIbDcOi1Q==@lists.linux.dev
+X-Gm-Message-State: AB4q+uGmXveAQOodZsFvd07mZajcdAHOTBqjH6frR9edArhcs7uwKbCP
+	5ps8SHxjlmJbwqpCeqDoNoU57roUebCWw1vJ6oKE9OBpubyLgKWi8lCE
+X-Gm-Gg: AZFdTZcAqNkZsYHJbMhnKfUx/4uv+vYrYzWXQncziva+6bw8lfD5SNp0iyNj59wQIVT
+	en21/+SPfAozHbhaLnChHDpQJXtzpLfvJ+sCdNQiHJJfcAkNzmh2rYkNw1A8S8NxFraCyMy8tZJ
+	ybLzaq0Ei6mW+q+2aQVx8hjdHCu1WF4TX7w3by8jEdMrV18RLIqxL04Zjmx3TTSi8M5qf3JO0t0
+	ymYJQd8djWEEnchZ/KyDvon1Ag/bW59NqQSYQZkXlRsAsmXlY8ljABvDR5r7/wvLNihRhoDeFzJ
+	VUT3PuO89RMTfI46DdM6ifgLs+D59xd3xKU/vELt9YlacbQGqxtBwudNvZZX55xBwP7SfWIURMs
+	XD1tshdqtQ+oR18Tlc+/AkHogYWB/0G1fzO2JscQ/TVd4/leisR68edUXRosJclC0Q95wTLRrp5
+	WzsSdu2wsSl9nTVZqpKKGr7N/v0fFn4ESteIU6+E0b0mmmqVS5wjE6Lv4C73CD8SWMCr1wozSKM
+	yT74Ht9JirP7GPsZo+4xK3gVARZKUF7i3hlucZ81w1o2ZFEAY+erojYiUHLqrRnNHgytxsW8TdF
+	sutCnzf5qPW5lIIQfZlzQQ2Lr1f3vewm2XVVmdxsmVg1Uz3kt3IgYKXx7VzO8IR/+oGNbxD9otM
+	iM/8Rh3kQSo24afxd3wkypA==
+X-Received: by 2002:a05:7301:4181:b0:386:c6e4:5732 with SMTP id 5a478bee46e88-38a7222313amr9489118eec.3.1797623794017;
+        Fri, 18 Dec 2026 11:56:34 -0800 (PST)
+Received: from glass.grouse-hue.ts.net (c-24-6-210-195.hsd1.ca.comcast.net. [24.6.210.195])
+        by smtp.gmail.com with ESMTPSA id a92af1059eb24-1b7841c23f6sm29655788c88.11.2026.12.18.11.56.33
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Fri, 18 Dec 2026 11:56:16 -0800 (PST)
-From: Dario Binacchi <dario.binacchi@amarulasolutions.com>
-To: Frank Li <Frank.Li@nxp.com>
-Cc: Ulf Hansson <ulfh@kernel.org>,
-	James Clark <james.clark@linaro.org>,
-	michael@amarulasolutions.com,
-	linux-amarula@amarulasolutions.com,
-	Thorsten Leemhuis <regressions@leemhuis.info>,
-	coresight@lists.linaro.org,
-	Christian Loehle <christian.loehle@arm.com>,
-	"Rafael J . Wysocki" <rafael@kernel.org>,
-	Suzuki K Poulose <suzuki.poulose@arm.com>,
-	linux-pm@vger.kernel.org,
-	Leo Yan <leo.yan@arm.com>,
-	Mike Leach <mike.leach@arm.com>,
-	Peng Fan <peng.fan@nxp.com>,
-	Sudeep Holla <sudeep.holla@kernel.org>,
-	Lorenzo Pieralisi <lpieralisi@kernel.org>,
-	Daniel Lezcano <daniel.lezcano@kernel.org>,
+        Fri, 18 Dec 2026 11:56:33 -0800 (PST)
+From: Colin Miller <jearil@gmail.com>
+To: michal.pecio@gmail.com
+Cc: superm1@kernel.org,
+	philipp.plocke@delta4.net,
+	acaringi@redhat.com,
+	bhelgaas@google.com,
+	gregkh@linuxfoundation.org,
+	linux-pci@vger.kernel.org,
+	linux-usb@vger.kernel.org,
+	mathias.nyman@linux.intel.com,
+	niklas.neronin@linux.intel.com,
+	rishabh.jain1198@gmail.com,
 	regressions@lists.linux.dev,
-	Dario Binacchi <dario.binacchi@amarulasolutions.com>,
-	Conor Dooley <conor+dt@kernel.org>,
-	Fabio Estevam <festevam@gmail.com>,
-	Krzysztof Kozlowski <krzk+dt@kernel.org>,
-	Pengutronix Kernel Team <kernel@pengutronix.de>,
-	Rob Herring <robh@kernel.org>,
-	Sascha Hauer <s.hauer@pengutronix.de>,
-	devicetree@vger.kernel.org,
-	imx@lists.linux.dev,
-	linux-arm-kernel@lists.infradead.org
-Subject: [PATCH] arm64: dts: imx8mp: Set arm,primecell-periphid in the ETM nodes
-Date: Fri, 18 Dec 2026 20:56:08 +0100
-Message-ID: <20261218195611.3026387-1-dario.binacchi@amarulasolutions.com>
-X-Mailer: git-send-email 2.43.0
+	stable@vger.kernel.org
+Subject: Re: [REGRESSION] xhci: poweroff warm-reboots on AMD B550/Cezanne since "usb: pci-quirks: always assert xHCI OS ownership"
+Date: Fri, 18 Dec 2026 11:56:29 -0800
+Message-ID: <20261218195629.18104-1-jearil@gmail.com>
+X-Mailer: git-send-email 2.56.1
+In-Reply-To: <20261218193937.0d289b7b.michal.pecio@gmail.com>
+References: <6162c0ea-22c8-423b-821a-ece4e3a1d809@kernel.org> <20261218014519.33726-1-jearil@gmail.com> <20261218153922.7c9ce73c.michal.pecio@gmail.com> <20261218193937.0d289b7b.michal.pecio@gmail.com>
 X-Mailing-List: regressions@lists.linux.dev
 List-Id: <regressions.lists.linux.dev>
 List-Post: <mailto:regressions@lists.linux.dev>
@@ -120,78 +110,131 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-With CPU0 powered down, a read of the peripheral ID registers of the
-ETMs blocks until CPU0 is powered up again.
+On Fri, 18 Dec 2026 19:39:37 +0100, Michal Pecio wrote:
+> [    1.323657] pci 0000:02:00.0: USBLEGSUP 00000801
+> [    1.323659] pci 0000:02:00.0: USBLEGCTLSTS c0000000
+[...]
+> I have utterly no idea why 800 chipsets don't display this symptom,
+> until OS-owned is set and then they do.
 
-Since commit 65705b18162b ("cpuidle: psci: Move initialization a bit
-earlier in the boot sequence") CPU0 may already be in cpu-pd-wait when
-the AMBA bus reads them. The boot then stalls or hangs until the
-watchdog resets the board.
+My 800 chipset controllers read exactly the same values as your
+ASMedia chips. I tested your set-on-suspend/clear-on-resume patch,
+and it looks like the bit does not have to stay set. Having it set
+across one S3 cycle is enough, and clearing it on resume does not
+undo the damage. Details below.
 
-Provide the peripheral ID in the device tree, as it was before commit
-ba345b77fae7 ("arm64: dts: imx8mp: remove arm,primecell-periphid at etm
-nodes"), so that the registers are no longer read at boot.
+Setup: 7.3.9 (Fedora config) + revert of 2d181665cb + your patch from
+<20261217181101.62faeb4e.michal.pecio@gmail.com>, which applied with
+small offsets. I also added two dev_info() lines in
+quirk_usb_handoff_xhci(): one right after the first USBLEGSUP read,
+and one after the SMI-disable write.
 
-With this change the ETM driver, when enabled, still binds to the
-nodes and its probe does not stall.
+Handoff at boot, same on every boot:
 
-Closes: https://lore.kernel.org/all/20261030171910.2822677-1-dario.binacchi@amarulasolutions.com/
-Signed-off-by: Dario Binacchi <dario.binacchi@amarulasolutions.com>
----
-The boot stalls since v7.4-rc1, so this is meant for v7.4.
+  pci 0000:0e:00.0: dbg handoff start: USBLEGSUP 00000801 USBLEGCTLSTS c0000000
+  pci 0000:0e:00.0: dbg handoff done: USBLEGSUP 00000801 USBLEGCTLSTS 00000000
+  pci 0000:10:00.0: dbg handoff start: USBLEGSUP 00000801 USBLEGCTLSTS c0000000
+  pci 0000:10:00.0: dbg handoff done: USBLEGSUP 00000801 USBLEGCTLSTS 00000000
+  pci 0000:78:00.0: dbg handoff start: USBLEGSUP 00000801 USBLEGCTLSTS c0000000
+  pci 0000:78:00.0: dbg handoff done: USBLEGSUP 00000801 USBLEGCTLSTS 00000000
+  pci 0000:7a:00.3: dbg handoff start: USBLEGSUP 00000401 USBLEGCTLSTS c0000000
+  pci 0000:7a:00.3: dbg handoff done: USBLEGSUP 00000401 USBLEGCTLSTS 00000000
+  pci 0000:7a:00.4: dbg handoff start: USBLEGSUP 00000401 USBLEGCTLSTS c0000000
+  pci 0000:7a:00.4: dbg handoff done: USBLEGSUP 00000401 USBLEGCTLSTS 00000000
+  pci 0000:7b:00.0: dbg handoff start: USBLEGSUP 00000401 USBLEGCTLSTS c0000000
+  pci 0000:7b:00.0: dbg handoff done: USBLEGSUP 00000401 USBLEGCTLSTS 00000000
 
-Tested on an i.MX8MP Dual (Engicam i.Core MX8M Plus) with v7.4-rc7.
-11 stalls in 20 boots without the patch, 0 in 20 with it.
+0e/10 are the 800 chipset [1022:43fd], 78 is an ASM4242, and
+7a.3/7a.4/7b are the CPU's xHCIs. HC BIOS Owned and HC OS Owned are
+both clear, and none of the SMI enable bits are set, so the BIOS has
+not enabled any SMIs here either.
 
-This patch covers the boot only. A read of any other debug register
-of the Cortex-A53 cores with CPU0 in cpu-pd-wait still blocks.
+With your patch, both cameras stream normally after a fresh boot,
+with no "not part of TD" errors.
 
-Frank, Peng, is this dependence on the power of CPU0 expected? I found
-nothing in the errata (IMX8MP_1P33A rev. 2.1).
+S3 cycles, each from a cold power-off, with the same ffmpeg command
+as before (5 s of 1080p30 MJPEG, two captures per camera after
+resume). "OK" means both captures delivered frames for the full 5 s
+with no xHCI errors.
 
- arch/arm64/boot/dts/freescale/imx8mp.dtsi | 4 ++++
- 1 file changed, 4 insertions(+)
+                              Kiyo Pro (0e)       BRIO (10)
+  your patch, run 1           OK                  0 frames, flood
+  your patch, run 2           0 frames, flood     0 frames, flood
+  revert only, no bit writes  OK                  OK
 
-diff --git a/arch/arm64/boot/dts/freescale/imx8mp.dtsi b/arch/arm64/boot/dts/freescale/imx8mp.dtsi
-index bec64cbb3634..96d49defdd9b 100644
---- a/arch/arm64/boot/dts/freescale/imx8mp.dtsi
-+++ b/arch/arm64/boot/dts/freescale/imx8mp.dtsi
-@@ -415,6 +415,7 @@ soc: soc@0 {
- 		etm0: etm@28440000 {
- 			compatible = "arm,coresight-etm4x", "arm,primecell";
- 			reg = <0x28440000 0x1000>;
-+			arm,primecell-periphid = <0xbb95d>;
- 			cpu = <&A53_0>;
- 			clocks = <&clk IMX8MP_CLK_MAIN_AXI>;
- 			clock-names = "apb_pclk";
-@@ -431,6 +432,7 @@ etm0_out_port: endpoint {
- 		etm1: etm@28540000 {
- 			compatible = "arm,coresight-etm4x", "arm,primecell";
- 			reg = <0x28540000 0x1000>;
-+			arm,primecell-periphid = <0xbb95d>;
- 			cpu = <&A53_1>;
- 			clocks = <&clk IMX8MP_CLK_MAIN_AXI>;
- 			clock-names = "apb_pclk";
-@@ -447,6 +449,7 @@ etm1_out_port: endpoint {
- 		etm2: etm@28640000 {
- 			compatible = "arm,coresight-etm4x", "arm,primecell";
- 			reg = <0x28640000 0x1000>;
-+			arm,primecell-periphid = <0xbb95d>;
- 			cpu = <&A53_2>;
- 			clocks = <&clk IMX8MP_CLK_MAIN_AXI>;
- 			clock-names = "apb_pclk";
-@@ -463,6 +466,7 @@ etm2_out_port: endpoint {
- 		etm3: etm@28740000 {
- 			compatible = "arm,coresight-etm4x", "arm,primecell";
- 			reg = <0x28740000 0x1000>;
-+			arm,primecell-periphid = <0xbb95d>;
- 			cpu = <&A53_3>;
- 			clocks = <&clk IMX8MP_CLK_MAIN_AXI>;
- 			clock-names = "apb_pclk";
----
-base-commit: 0c2bc7e77f8a46125d6da37a048612fe7dd4be24
-branch: imx8mp-etm-periphid
+Before run 2 and the revert-only run, both cameras streamed normally
+on the same boot. Before run 1 I didn't capture on that boot, only on
+the previous boot of the same kernel. In the revert-only run, 0e:00.0
+had died once (see below) and been PCI removed/rescanned, and the Kiyo
+Pro replugged, before the pre-suspend captures.
 
--- 
-2.43.0
+"Flood" means the original symptom: "Event dma ... for ep 2 status
+13 not part of TD" (299 lines on 10:00.0 in run 1; 434 on 0e:00.0 and
+306 on 10:00.0 in run 2), and ffmpeg blocked until it was killed.
 
+Your patch's prints show the bit set during suspend and clear again
+after resume, so the bit was clear while the cameras were failing
+(run 2):
+
+  xhci_hcd 0000:0e:00.0: suspend USBLEGSUP 00000801
+  xhci_hcd 0000:0e:00.0: suspend USBLEGSUP 01000801
+  xhci_hcd 0000:10:00.0: suspend USBLEGSUP 00000801
+  xhci_hcd 0000:10:00.0: suspend USBLEGSUP 01000801
+  ACPI: PM: Preparing to enter system sleep state S3
+  ACPI: PM: Waking up from system sleep state S3
+  xhci_hcd 0000:10:00.0: resume USBLEGSUP 01000801
+  xhci_hcd 0000:10:00.0: resume USBLEGSUP 00000801
+  xhci_hcd 0000:0e:00.0: resume USBLEGSUP 01000801
+  xhci_hcd 0000:0e:00.0: resume USBLEGSUP 00000801
+
+So on these controllers, setting OS Owned seems to latch something
+that clearing the bit does not undo. I haven't tested whether a PCI
+remove/rescan of the controller clears it again. I can try that if it
+would help.
+
+A side note on the patch: xhci_suspend() also runs for runtime
+suspend. The CPU xHCIs here have power/control=auto, so they set and
+clear the bit every time they idle, including during boot. The
+chipset controllers have power/control=on, so only system suspend
+reaches them.
+
+Your other questions:
+
+> Are these controllers functioning normally except for USB 3.0
+> cameras?
+
+Yes. Keyboards, hubs, USB audio, storage, Bluetooth and a printer on
+both controllers show no xHCI errors on the bad kernels. The flood is
+only ever on the cameras' isochronous endpoint (ep 2).
+
+> Did you see logs about quirk_usb_early_handoff taking long time?
+
+No, not on any boot.
+
+> ASMedia controllers are flakey like that, probably unrelated. But if
+> you still have a log of that glitch, please post it.
+
+It happened again today, on the revert-only kernel after a cold
+power-off. It was the first Kiyo Pro capture after boot again, and
+again about 55 s between the probe timeout and the controller dying:
+
+  [  155.254023] uvcvideo 2-5:1.1: Failed to set UVC probe control : -110 (exp. 26).
+  [  209.880709] xhci_hcd 0000:0e:00.0: Abort failed to stop command ring: -110
+  [  209.881277] xhci_hcd 0000:0e:00.0: xHCI host controller not responding, assume dead
+  [  209.881581] xhci_hcd 0000:0e:00.0: HC died; cleaning up
+  [  209.881745] xhci_hcd 0000:0e:00.0: Timeout while waiting for setup device command
+
+The first time (yesterday) it was 167.5 s -> 199.7 s, with the same
+messages. Both times the controller came back after a PCI
+remove/rescan, but the Kiyo Pro had to be replugged. It has happened
+twice in two cold boots on the revert-only kernel. It did not happen
+in two cold boots with your patch, where the first Kiyo capture was
+either slow (9 frames in 14 s) or fine. That may just be chance. I
+have full logs of both if you want them.
+
+I used an AI assistant (Claude) to help analyse the logs and draft
+this mail. I ran every test above on my own machine, and the numbers
+and log lines come from those runs.
+
+Thanks,
+~Colin
