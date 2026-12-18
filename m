@@ -1,55 +1,114 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.44
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797622792;
-	b=XRj9rwszVzymc3tJ4ZRkBmAEwLGBGdqVX+U6VYWhm8McYcT301TJfX1C/fuEWzPFcx9I
-	 2AdiSjypUbdEKPi7H9jJUoDOVtYLUkbJliOgZG6YY0Sto6R9VPwACDvyD/BL4+3fjV0Ni
-	 agRI88ZyOYXMhi60J97W5D6w4mqBwjalE2nYURc33MKlBAKXoxES8PF44PedJT+JacrjZ
-	 UQnEWQb3tPz8lZl6XdzrpRRdkEZrQaEGD6K5/W21NedIUZguHan65x2jQDh6AsKG3k1oY
-	 C33zJABxt4N2Em2yNpoKMajz66/rVpZqh2bLenZIz+veoxnbhiEYB6edAbxmnLKL3Xw==
+	t=1797623780;
+	b=vyn/QdVGEMkFPqi9wKe4509k809fL0KvRP3XCEuLTAaS/fpVZl9EuxkFv9+pXuRV/9B7
+	 G1eshxGwEx/2E2TURJ1R20kwr98mzqOmC+ZuQUNJ6N6EhZnYtigVvR+UMx8CwISrynkJi
+	 7WNe3INlyDCD9qM6YvgCw4AOULXAeh/nosMz0YKDul/avjIVED/Rbb/bqHrMUFEfE2Ugv
+	 s/8l3WjLVBDEU6p8ugo7P5nfB/InMpQ5FjrqZ/lvOCXZI1/W7aeB4/7KVRfp/u5ZPx8QR
+	 jpyEqyYH2DDBFP5XecD2PS9UsIu/Ry7/b2Bi9b5s0RSJlOt+efmX/W+W4KJzUtE78fA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797622792;
-	h=Received:DKIM-Signature:Received:X-Forwarded-Encrypted:
-	 X-Gm-Message-State:X-Received:MIME-Version:References:In-Reply-To:
-	 From:Date:X-Gmail-Original-Message-ID:X-Gm-Features:Message-ID:
-	 Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
-	bh=frZ/4QecIfp0KuqgzmOg7FdqT3LY7nhC3HDIyNS3EcA=;
-	b=pw94hQ60FqtUz1n2MA54DdIaG/VSnq0z09NeH5GLouTfrdXaN3bYY1AK5+LfYRLworww
-	 JU35JU7YQt4dqfMGAKs9rM6AW5+6F0c48ECZH0a60PkzapWAVTHugTnUHTGaC3IcA+Z5A
-	 iIZs6wF2vXxqFBzoVsHZmeZRu5KxsF5edIt9ql3YrZCCNf/6lHRm+zrPGFZD/njX/4ZNf
-	 hdpHAdqRY+NhlvKhKSHYqj0uq9lYF5ujGoBds/oPJI6EWzFbxMrDElTqPEFE/8GYCJvJr
-	 GN9smYz+jG1v5C80BHS6UlPXS8dRRQMFyAFep3z5YOi/qPuZs1GsD3LpOKWwerzmlZw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797623780;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=VDu7+oFfhJl68e0B+YWf4G+jS+83aE3Bs4uPJJvwKR4=;
+	b=Kv00GmzSUISIg5amOOBopUrCIXemoLaaJYufi7fy0fV6xqvZY4HQ92mWgWUH3DJlUECU
+	 paY8warLPzeQ0KhfSVsXc4I2OAIIovV9uzBiuPj2Nxdd0of4HBBys1PmIW5Udwnx62OjL
+	 x/cfnkmxFlkNzoEo2k0qDMp2ueoACVK5g1qOB+IfEtRmIraHZv6iYmaH4b1WLF9LmSWy2
+	 TedUwemXE7ly4W47bCV3/gt+TTXoNbnDWyPs/mSTHx3pN1tlNnNSveSK4FeKiTCJfzWo4
+	 y+4NOVnHDVEWK5YiqH3axK8+kR7UdfuRjB5AdzGjom1VmnJcbL5kTWv8ZMM3/5SaQ7g==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Su3z0m3Z;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=amarulasolutions.com;
+	spf=pass smtp.mailfrom=amarulasolutions.com;
+	dkim=pass header.d=amarulasolutions.com header.i=@amarulasolutions.com header.a=rsa-sha256 header.s=google header.b=fZsaRUx9;
+	arc=none smtp.remote-ip=209.85.221.44
+Received: from mail-wr1-f44.google.com (mail-wr1-f44.google.com [209.85.221.44])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E130E606A333
-	for <regressions@lists.linux.dev>; Fri, 18 Dec 2026 19:39:51 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3E4A6606A33C
+	for <regressions@lists.linux.dev>; Fri, 18 Dec 2026 19:56:19 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 3E4A6606A33C
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=amarulasolutions.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=amarulasolutions.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Su3z0m3Z
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id AAC991F008B5
-	for <regressions@lists.linux.dev>; Fri, 18 Dec 2026 19:39:51 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797622791;
-	bh=frZ/4QecIfp0KuqgzmOg7FdqT3LY7nhC3HDIyNS3EcA=;
-	h=References:In-Reply-To:From:Date:Subject:To:Cc;
-	b=Su3z0m3Z4QXU0Hmw9yntBROLKNdF6k4I9TXN48Eutvd62Rtu5o5BSAsWbC83+sWkT
-	 WEQ9SPy/sERz1bNdJMOc2LtvE1mEpkwIMShxPzsKNnccLO2lqvdUl7qZQZlZ1POhvB
-	 tN25CEJdnLA+QquHxy/yDSvAcYZ/4GQflKqFo4Ti6WNgz1zdUYPZn8w2iNhF39LqM5
-	 r73kUuBifVZ2hKO48kqkjA076pYXhFujssQQGD1WDYhoQaFh77B1TLb+XBFgvjcHBO
-	 3oghTdt4A7K1rHbkr4+XecoN0ATo1lphHWA3mGlzzjChmXlfkcYL+VOUGnxdSfYTK/
-	 50dn8lfxtjUDg==
-Received: by mail-lf1-f54.google.com with SMTP id 2adb3069b0e04-5c3a2476ee5so1673756e87.1
-        for <regressions@lists.linux.dev>; Fri, 18 Dec 2026 11:39:51 -0800 (PST)
-X-Forwarded-Encrypted: i=1; AL+hErGao5UkwdWsttGWsB6G0NEmSdGKPulVxglBDtWyi6fmGYfRqBG4vpDRsvkuh95C+orZIQHJGTPGx4VJew==@lists.linux.dev
-X-Gm-Message-State: AB4q+uE/T3iMlaR16kr/ACmkCHy0x2K/3wnhbM6q7N6sx+bvm2w5kPBm
-	B+APNUK7kPa9CO0KHUtKXegcB94YEPGcLR4Gv8hdjA7tNQcDE8iS02FZ+GTC79KzxMUUEysAARN
-	YYxzfNWfoBXeZxe3BueD/eKm181a8jA8=
-X-Received: by 2002:a05:6512:3f28:b0:5c0:165:16c3 with SMTP id
- 2adb3069b0e04-5c55af2c135mr1774645e87.64.1797622789961; Fri, 18 Dec 2026
- 11:39:49 -0800 (PST)
+	dkim=pass (1024-bit key) header.d=amarulasolutions.com header.i=@amarulasolutions.com header.a=rsa-sha256 header.s=google header.b=fZsaRUx9
+Received: by mail-wr1-f44.google.com with SMTP id ffacd0b85a97d-4c4b8e58c9aso1652159f8f.0
+        for <regressions@lists.linux.dev>; Fri, 18 Dec 2026 11:56:18 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=amarulasolutions.com; s=google; t=1797623777; x=1798228577; darn=lists.linux.dev;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=VDu7+oFfhJl68e0B+YWf4G+jS+83aE3Bs4uPJJvwKR4=;
+        b=fZsaRUx9ZqdUkF/aObo+LtPSDz6ATzE4u+0fzE4DqV6rxLygP+BuGhivgwSw6rc+ID
+         KrtXVeLO+KIBIwYhHpkPVM8RAH+H8gxUx9yV9/pOmXLm+E+6m+x3Z1OFezlyZdwwgR02
+         yzL5GvD7pOCtSToxPDJR5qvoe7S3luE4ykG2M=
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797623777; x=1798228577;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=VDu7+oFfhJl68e0B+YWf4G+jS+83aE3Bs4uPJJvwKR4=;
+        b=PqElbD/vu0zgVoZF6gcun/UhA5Zd7MNeJeIO7Wck6itYbue6n1HjywexqZjdz6qy8q
+         PNwljRN2nvwY7iIjCTL3EF6rUhDVFvSKsb/TBfnwZT6dQieeZbTvs2r+lFBgVPDDRo7z
+         IFf9FjYdORir/TJ1REk1ZukYIDt2tBUJmNJt0ISQe9pNJnhrJRuLuRmEJYetDlV4w9OU
+         nqLwZgdzdBACBFtMCLBQazgI29T0MPkCUurKhYPc8zXhVKh8Osh1gmLlfVCYAQ4gAolk
+         9Ac0HWhV3oHvyP/F7VWM5yh277PUUtOgjzTVuy9YLhHvrPdcBzOUb6iB8zp54szt62FL
+         Oe0g==
+X-Forwarded-Encrypted: i=1; AL+hErGlIYjnchnCDwRi16mslYxfumoasy7GF1GxbDKRXu77fprx0BoKI14S2b7Mc6sUvddxkslmLhphMT6WLg==@lists.linux.dev
+X-Gm-Message-State: AB4q+uEpYfwwOBZi6/qGx8kOQ+d+C/nOYF24FZktOInQU+Q6fT4ZtpD+
+	ioHCZynEYJY8cUMtwjKylr6slmZjxfxUniH2shWmc5o3ZhoRqgMjUSG+6DLIHIEzmx0=
+X-Gm-Gg: AZFdTZfe+JyPPHdkDY/OWPiuZU8Z2iNBbYviV3z+4Lyi90pw2qLuGdRhs9rRwSeuSP7
+	6hCOlZ+y/AIJQNeNdiljc4Sc9s8neqDDmGMm/YaogRufvc82zPZr5R6Ynwa9qnF/NmfgEyFUdxg
+	cv75orz/Tsi7cM6KvYTmMgNBUIInRXwpQZs/26fSZV11qHmEqqRnH2IWKTN6Ri3qVbb7u/8z37W
+	iwGtyUmh9tQXzvba0Tgp7C2YEArMeJUd1K3E26q/K/t8VWMs5QyPdkOMKK0lRIpwWVX3j1bLbC7
+	xtmQafGtGepv3SapzEmIV7SrQ1B80eOacVC/y3DKS1+5Sl2/UqzAnXz9Mz/pVWsBuZinKae6jU0
+	62jraw60gmVDla/qIaj4WE04ret8DDnXLUGMpFVlGQe3FMwneGN5ft2OdsL15tiqdxYM2OUw2Kl
+	8G0Vahq8Qj3iKj0tQ+47wBrzolLqrd3lvKoMqQmo/Fv2zOLYmQhk5iMhEtIjLTnTjcUz9bWe2h3
+	4Kw2QO66+69KJ6Uu+q43eLV925w7/IQhVZUo5Z4ss2cOs8SOfPxWI379mdtlIm7hQeE1gPZ3NRI
+	Yv00knmmMLn23cWJ+peyPqnAiAHqaXVf7BhR71Cs722WTDwkMYf36mI8+Vr7m4aJEyjNn3IqQ63
+	mi76jrRskBXpszm1mpRsxHmTq4Fq4BlrNURYeXakqQGotTlQNoLbPYr/sAO773gn52CQMOZE1S2
+	kB9itCXKVK+RdOdKDj6kRPgINcgV8Ifwfscxhz1wS38SfCuUZNRD4IK6S49GO3og25Dg==
+X-Received: by 2002:a5d:5f46:0:b0:4dd:1803:25e7 with SMTP id ffacd0b85a97d-4ec1c92bb09mr12901141f8f.19.1797623777413;
+        Fri, 18 Dec 2026 11:56:17 -0800 (PST)
+Received: from dario-ThinkPad-P14s-Gen-5.homenet.telecomitalia.it (host-79-30-28-88.retail.telecomitalia.it. [79.30.28.88])
+        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4ea554761dbsm20552433f8f.0.2026.12.18.11.56.14
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Fri, 18 Dec 2026 11:56:16 -0800 (PST)
+From: Dario Binacchi <dario.binacchi@amarulasolutions.com>
+To: Frank Li <Frank.Li@nxp.com>
+Cc: Ulf Hansson <ulfh@kernel.org>,
+	James Clark <james.clark@linaro.org>,
+	michael@amarulasolutions.com,
+	linux-amarula@amarulasolutions.com,
+	Thorsten Leemhuis <regressions@leemhuis.info>,
+	coresight@lists.linaro.org,
+	Christian Loehle <christian.loehle@arm.com>,
+	"Rafael J . Wysocki" <rafael@kernel.org>,
+	Suzuki K Poulose <suzuki.poulose@arm.com>,
+	linux-pm@vger.kernel.org,
+	Leo Yan <leo.yan@arm.com>,
+	Mike Leach <mike.leach@arm.com>,
+	Peng Fan <peng.fan@nxp.com>,
+	Sudeep Holla <sudeep.holla@kernel.org>,
+	Lorenzo Pieralisi <lpieralisi@kernel.org>,
+	Daniel Lezcano <daniel.lezcano@kernel.org>,
+	regressions@lists.linux.dev,
+	Dario Binacchi <dario.binacchi@amarulasolutions.com>,
+	Conor Dooley <conor+dt@kernel.org>,
+	Fabio Estevam <festevam@gmail.com>,
+	Krzysztof Kozlowski <krzk+dt@kernel.org>,
+	Pengutronix Kernel Team <kernel@pengutronix.de>,
+	Rob Herring <robh@kernel.org>,
+	Sascha Hauer <s.hauer@pengutronix.de>,
+	devicetree@vger.kernel.org,
+	imx@lists.linux.dev,
+	linux-arm-kernel@lists.infradead.org
+Subject: [PATCH] arm64: dts: imx8mp: Set arm,primecell-periphid in the ETM nodes
+Date: Fri, 18 Dec 2026 20:56:08 +0100
+Message-ID: <20261218195611.3026387-1-dario.binacchi@amarulasolutions.com>
+X-Mailer: git-send-email 2.43.0
 X-Mailing-List: regressions@lists.linux.dev
 List-Id: <regressions.lists.linux.dev>
 List-Post: <mailto:regressions@lists.linux.dev>
@@ -59,195 +118,80 @@ List-Unsubscribe: <mailto:regressions+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:regressions+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-References: <CAJZ5v0htQdbmWBXgVsNeH3urtDsirtYVXxcn8CWxysz_0B+96Q@mail.gmail.com>
- <20261214035628.2306816-1-acaringi@redhat.com> <CAJZ5v0g5sZ9kL=k-QU2rJw6o=QM_WXE82mkopN=A0dYmOc88Gg@mail.gmail.com>
- <CAJZ5v0iTve0_1H4geQ=OkYdqKrAHX2Z1pDmYq-Rk0e79B9mf7Q@mail.gmail.com>
- <CAJZ5v0iF6e+3--mLy7xhfYQW0280cr+G-1EVB3BHYBBdMQeUwg@mail.gmail.com>
- <CAJZ5v0iHf2dpEuqLMVehiXv2p6woZJ3bLsztX8RxpyZjZrL6Tg@mail.gmail.com>
- <ayQyh-CFDAVJEjTz@black.igk.intel.com> <CAJZ5v0hqW59GNk5Dk5OtJvoA_mFzm2m3rZx87akp6y-nDrgyUg@mail.gmail.com>
- <ayUqP3pmUdgm1eWk@black.igk.intel.com> <CAJZ5v0gXO3NEV7jKCDw7ztGrKMQnPhnMh0V=k8Q2Xi2Gz2JcaA@mail.gmail.com>
- <ayVYHNIcaa5gXYgH@black.igk.intel.com> <CAJZ5v0hfZ4w9mjSViHGLbWa4waBQ1jYBbXfDBVTAj1KcWpV5Vg@mail.gmail.com>
-In-Reply-To: <CAJZ5v0hfZ4w9mjSViHGLbWa4waBQ1jYBbXfDBVTAj1KcWpV5Vg@mail.gmail.com>
-From: "Rafael J. Wysocki (Intel)" <rafael@kernel.org>
-Date: Fri, 18 Dec 2026 20:39:36 +0100
-X-Gmail-Original-Message-ID: <CAJZ5v0ht-V132bM1kXhRd4WW40iAC_QTvkFks0Mr6u_a69z6+w@mail.gmail.com>
-X-Gm-Features: Aa3M54rq7lgLhlMXG29LRrXvOGkzKVW2hj13Ca6npdaDqQRp-uf7gsR_h8bypH0
-Message-ID: <CAJZ5v0ht-V132bM1kXhRd4WW40iAC_QTvkFks0Mr6u_a69z6+w@mail.gmail.com>
-Subject: Re: [REGRESSION] 6.12.119+: USB-A ports on ThinkPad T480 lose power,
- EC.PUBS power resource left off
-To: Heikki Krogerus <heikki.krogerus@linux.intel.com>
-Cc: Andy Shevchenko <andriy.shevchenko@linux.intel.com>, 
-	Augusto Caringi <acaringi@redhat.com>, linux-acpi@vger.kernel.org, 
-	christian.poetzsch@kernkonzept.com, mika.westerberg@linux.intel.com, 
-	sashal@kernel.org, linux-pm@vger.kernel.org, linux-i2c@vger.kernel.org, 
-	stable@vger.kernel.org, regressions@lists.linux.dev, 
-	Brian Norris <briannorris@chromium.org>, Andi Shyti <andi.shyti@kernel.org>
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
+Content-Transfer-Encoding: 8bit
 
-On Fri, Dec 18, 2026 at 7:24=E2=80=AFPM Rafael J. Wysocki (Intel)
-<rafael@kernel.org> wrote:
->
-> On Fri, Dec 18, 2026 at 4:58=E2=80=AFPM Heikki Krogerus
-> <heikki.krogerus@linux.intel.com> wrote:
-> >
-> > On Fri, Dec 18, 2026 at 02:22:39PM +0100, Rafael J. Wysocki (Intel) wro=
-te:
-> > > On Fri, Dec 18, 2026 at 1:42=E2=80=AFPM Heikki Krogerus
-> > > <heikki.krogerus@linux.intel.com> wrote:
-> > > >
-> > > > > > I only started looking at this issue, so no answers yet, but gi=
-t-blame
-> > > > > > gives me a problematic commit beec6b0a30da ("i2c: designware: U=
-se
-> > > > > > PM_RUNTIME_ACQUIRE()/PM_RUNTIME_ACQUIRE_ERR()").
-> > > > > >
-> > > > > > I don't yet know if it has any effect to this issue, maybe not,=
- but it
-> > > > > > changes the behaviour, and IMO should be just reverted.
-> > > > >
-> > > > > Indeed, reverting commit beec6b0a30da would address the observed
-> > > > > symptom if I'm not mistaken, although replacing it with
-> > > > >
-> > > > > guard(pm_runtime_noresume)(dev->dev);
-> > > > >
-> > > > > would be even better.
-> > > >
-> > > > I agree.
-> > >
-> > > OK, do you want me to send a patch doing that?
-> >
-> > Hold on. I'm still not sure I understand everything. :)
-> >
-> > That hack was originally introduced in commit cd998ded5c12 ("i2c:
-> > designware: Prevent runtime suspend during adapter registration"), and
-> > it appears to be just an optimisation. So do we need it at all,
-> > especially if it hides issues like this?
->
-> I'd say not necessarily if the suspend vs interrupts issue is addressed.
->
-> It is also a questionable optimization because it may cause a
-> controller that is never in use to never suspend.
->
-> I think that commit beec6b0a30da ("i2c: designware: Use
-> PM_RUNTIME_ACQUIRE()/PM_RUNTIME_ACQUIRE_ERR()") was an improvement in
-> that respect, but by allowing the controller to autosuspend after
-> probe it uncovered the suspend vs interrupts issue.
->
-> > > > > However, it would not address the general interrupt handler vs ru=
-ntime
-> > > > > suspend callback synchronization issue, which might still occur i=
-f
-> > > > > events did not line up properly.
-> > > >
-> > > > I'm not sure I understand? The interrupts are enabled only when the=
-re
-> > > > is a transfer after the PM counter has been incremented. When the
-> > > > transfer completes, the interrupts are disabled, and the PM counter
-> > > > should get decremented.
-> > >
-> > > OK, I missed that part.
-> > >
-> > > However, it looks like the probe leaves interrupts enabled.  Otherwis=
-e
-> > > the issue at hand (dropping an interrupt on the floor after probe)
-> > > would not have been observed.
-> >
-> > No, the driver is unconditionally masking all the interrupts in
-> > probe. If the interrupt is still firing, it's because a i2c child
-> > device driver has started a transfer, or it's a spurious interrupt.
->
-> I think it is because an i2c child device driver has started a
-> transfer, but I'm not sure what the exact sequence of events is.
->
-> Suspend disables the controller AFAICS, so what happens when a
-> transfer is started while it is suspended?
->
-> > > > i2c_dw_xfer()
-> > > >         # Increment the PM counter
-> > > >         PM_RUNTIME_ACQUIRE_AUTOSUSPEND()
-> > > >
-> > > >         # Enable interrupts
-> > > >         __i2c_dw_write_irq_mask(DW_IC_INTR_MASTER_MASK)
-> > > >
-> > > >                 # Process interrupts
-> > > >                 i2c_dw_isr_master()
-> > > >                 ...
-> > > >                 i2c_dw_isr_master
-> > > >                 ...
-> > > >
-> > > >         # Disable interrupts
-> > > >         __i2c_dw_write_irq_mask(0)
-> > > >
-> > > >         # Done, the PM counter is decremented
-> > > >
-> > > > The pm_runtime_suspended() call in i2c_dw_isr_master() seems to be
-> > > > there to cover shared interrupts, but I'm not sure it works like th=
-at,
-> > > > so that probable needs to be fixed. However, the normal flow looks
-> > > > correct to me. Maybe I'm missing something?
-> > >
-> > > The pm_runtime_suspended() call in i2c_dw_isr_master() most likely
-> > > causes an interrupt is dropped, for example in
-> > >
-> > > https://bugzilla-attachments.redhat.com/attachment.cgi?id=3D2165085
-> > >
-> > > Dec 08 16:35:38 kernel: irq 27: nobody cared (try booting with the
-> > > "irqpoll" option)
-> > >
-> > > as the following messages:
-> > >
-> > > Dec 08 16:35:38 kernel: ACPI: \_SB_.PC00.I2C0: Power state change: D3=
-hot -> D0
-> > > Dec 08 16:35:38 kernel: ACPI: \_SB_.PC00.I2C0: Power state changed to=
- D0
-> > >
-> > > indicate a transition of the controller to D0 and it previously went =
-to D3hot:
-> > >
-> > > Dec 08 16:35:37 kernel: ACPI: \_SB_.PC00.I2C0: Power state changed to=
- D3hot
-> > >
-> > > So it looks like an interrupt triggers more or less at resume time,
-> > > but before pm_runtime_suspended() in i2c_dw_isr_master() can see the
-> > > change of the runtime PM status, so IRQ_NONE is returned.
-> >
-> > I would like to get a confirmation that a transfer has really been
-> > started when this happens. Otherwise there should be no interrupts
-> > coming to the driver.
->
-> Let me paste the relevant log snippet without the call trace:
+With CPU0 powered down, a read of the peripheral ID registers of the
+ETMs blocks until CPU0 is powered up again.
 
-But the call trace really is interesting:
+Since commit 65705b18162b ("cpuidle: psci: Move initialization a bit
+earlier in the boot sequence") CPU0 may already be in cpu-pd-wait when
+the AMBA bus reads them. The boot then stalls or hangs until the
+watchdog resets the board.
 
-Dec 08 16:35:38 kernel:  ? arch_exit_to_user_mode_prepare.isra.0+0x84/0xa0
-Dec 08 16:35:38 kernel:  ? do_syscall_64+0xff/0x4a0
-Dec 08 16:35:38 kernel:  ? move_addr_to_user+0xd6/0x120
-Dec 08 16:35:38 kernel:  ? ____sys_recvmsg+0x10e/0x200
-Dec 08 16:35:38 kernel:  ? ___sys_recvmsg+0xd8/0x110
-Dec 08 16:35:38 kernel:  ? __sys_recvmsg+0xa1/0x100
+Provide the peripheral ID in the device tree, as it was before commit
+ba345b77fae7 ("arm64: dts: imx8mp: remove arm,primecell-periphid at etm
+nodes"), so that the registers are no longer read at boot.
 
-So it looks like i2c_dw_isr_master() didn't even reach the
-pm_runtime_suspended() check.  It returned IRQ_NONE after the
-regmap_read() calls which may very well be because the device was in a
-low-power state at that point.
+With this change the ETM driver, when enabled, still binds to the
+nodes and its probe does not stall.
 
-Dec 08 16:35:38 kernel:  ? _regmap_read+0x60/0x140
-Dec 08 16:35:38 kernel:  ? regmap_read+0x59/0x80
-Dec 08 16:35:38 kernel:  ? i2c_dw_isr_master+0x54/0x120
-Dec 08 16:35:38 kernel:  ? eoi_ioapic_pin+0x29/0x140
-Dec 08 16:35:38 kernel:  ? sched_clock+0x11/0x30
-Dec 08 16:35:38 kernel:  ? sched_clock_cpu+0xf/0x230
-Dec 08 16:35:38 kernel:  ? handle_fasteoi_irq+0xea/0x1f0
-Dec 08 16:35:38 kernel:  ? sched_clock_cpu+0xf/0x230
-Dec 08 16:35:38 kernel:  ? irqentry_exit+0x45/0x740
-Dec 08 16:35:38 kernel:  ? do_syscall_64+0x37/0x4a0
-Dec 08 16:35:38 kernel:  entry_SYSCALL_64_after_hwframe+0x76/0x7e
+Closes: https://lore.kernel.org/all/20261030171910.2822677-1-dario.binacchi@amarulasolutions.com/
+Signed-off-by: Dario Binacchi <dario.binacchi@amarulasolutions.com>
+---
+The boot stalls since v7.4-rc1, so this is meant for v7.4.
 
-So it looks like the interrupt occurred when the controller was really
-off with interrupts masked, so it really looks spurious to me.
+Tested on an i.MX8MP Dual (Engicam i.Core MX8M Plus) with v7.4-rc7.
+11 stalls in 20 boots without the patch, 0 in 20 with it.
 
-But this means that the controller generates those spurious interrupts
-when it is runtime-suspended after probe in 3 boots out of 4.
+This patch covers the boot only. A read of any other debug register
+of the Cortex-A53 cores with CPU0 in cpu-pd-wait still blocks.
 
-What can we do about that?
+Frank, Peng, is this dependence on the power of CPU0 expected? I found
+nothing in the errata (IMX8MP_1P33A rev. 2.1).
+
+ arch/arm64/boot/dts/freescale/imx8mp.dtsi | 4 ++++
+ 1 file changed, 4 insertions(+)
+
+diff --git a/arch/arm64/boot/dts/freescale/imx8mp.dtsi b/arch/arm64/boot/dts/freescale/imx8mp.dtsi
+index bec64cbb3634..96d49defdd9b 100644
+--- a/arch/arm64/boot/dts/freescale/imx8mp.dtsi
++++ b/arch/arm64/boot/dts/freescale/imx8mp.dtsi
+@@ -415,6 +415,7 @@ soc: soc@0 {
+ 		etm0: etm@28440000 {
+ 			compatible = "arm,coresight-etm4x", "arm,primecell";
+ 			reg = <0x28440000 0x1000>;
++			arm,primecell-periphid = <0xbb95d>;
+ 			cpu = <&A53_0>;
+ 			clocks = <&clk IMX8MP_CLK_MAIN_AXI>;
+ 			clock-names = "apb_pclk";
+@@ -431,6 +432,7 @@ etm0_out_port: endpoint {
+ 		etm1: etm@28540000 {
+ 			compatible = "arm,coresight-etm4x", "arm,primecell";
+ 			reg = <0x28540000 0x1000>;
++			arm,primecell-periphid = <0xbb95d>;
+ 			cpu = <&A53_1>;
+ 			clocks = <&clk IMX8MP_CLK_MAIN_AXI>;
+ 			clock-names = "apb_pclk";
+@@ -447,6 +449,7 @@ etm1_out_port: endpoint {
+ 		etm2: etm@28640000 {
+ 			compatible = "arm,coresight-etm4x", "arm,primecell";
+ 			reg = <0x28640000 0x1000>;
++			arm,primecell-periphid = <0xbb95d>;
+ 			cpu = <&A53_2>;
+ 			clocks = <&clk IMX8MP_CLK_MAIN_AXI>;
+ 			clock-names = "apb_pclk";
+@@ -463,6 +466,7 @@ etm2_out_port: endpoint {
+ 		etm3: etm@28740000 {
+ 			compatible = "arm,coresight-etm4x", "arm,primecell";
+ 			reg = <0x28740000 0x1000>;
++			arm,primecell-periphid = <0xbb95d>;
+ 			cpu = <&A53_3>;
+ 			clocks = <&clk IMX8MP_CLK_MAIN_AXI>;
+ 			clock-names = "apb_pclk";
+---
+base-commit: 0c2bc7e77f8a46125d6da37a048612fe7dd4be24
+branch: imx8mp-etm-periphid
+
+-- 
+2.43.0
+
