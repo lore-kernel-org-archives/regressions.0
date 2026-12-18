@@ -1,90 +1,91 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.218.45
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=192.198.163.14
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797610910;
-	b=fjBSfN8xOvZserpSeeum+EJZ1oAF8er1VxB+QeONW9Ss74wUoVz7Zi2BgDFrdYZG/wmc
-	 rj/zy2mtPBaHTjNmj+5sqMWtdI3pwgUZNwTJeFpP864JrHK63feBFJElbCzYzNVMVJEvQ
-	 ofqcMD3049xHPVt0TpAcDHEHS5UXd64rCmrBHa3D0zi61ojtPb4Hnl/+t7G1Q43j3titE
-	 b8m93LMJ5xX89wfKv4QONQ/l3mh5kfaA07sPpni0mfY+J3niaokZZ+rLjWmvukOCEzHf9
-	 E5fXiHQlIybqURfm/Q+NKYI1kvlNHYM8rMdJCx56PpKWDrAbsoxS0cDmAswwB1xNubQ==
+	t=1797612191;
+	b=u/beaDn/P63ntIjVRHi5QAMbtVCnMahJa9+W3wmzyds0v9XgQ4hiq/IpZHX+fJz+ury/
+	 hJ5O7lEwfoszyQ2bTlwQYUclJ8JMaJ7VCvKFCyonWpuNnLcZel/SW/xzovlzAJAxOXb3R
+	 OO95xc5WHtTh0vjZwLnYel5aXmw3tLNOmPqs6Z0RzOJjs5f33WnuZvtHwU8B7XKdYFa+D
+	 nUfd1zd6glal6wGeqjCaFmxXOh4SgG3YyVOz/EbUUlW1QpyBGXJgRoYFExQCVZsE6vRz9
+	 FNPXlyzgi5TM6Ttg3yUyu0xqJmGp0yTUU1cCMR21NiRd8iKaPb/K2gqahAOuDGqYuaA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797610910;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 Message-ID:Date:MIME-Version:User-Agent:Subject:To:Cc:References:
-	 Content-Language:From:In-Reply-To:Content-Type:
-	 Content-Transfer-Encoding;
-	bh=FSCGS+/jaXrySp+zgYzp3R/Hi4by7KmYa6eRW86A61w=;
-	b=h2A6BAgSO+za7WnzoLzsmaCGKtcS7EegX8sJLgqZeeutvywPKUzg4uJG+glQrN3ronl1
-	 66GBht7ZSdZqF+nf9q94osBVfriVWw/AQcEnLZbMw1xvDQcY6AtCjMVjlF25lyldcIIlp
-	 wxKmavFSpj0wUUnRYTxUbcUx88L+F0/mphR8kumjO4bBsUxitHRzL6GqKnWeszzOaDyl+
-	 hkHJNs1rxYtOIaqpnYFICpexM8VH8lEdajXbRpFLdMsp0QIbva5YqjRa6EFuHdDKZLhko
-	 XUXgy1Lz45IrxZheMEBGb0UNQ6vgtJvAs92LYY2qpQmopDlF8FcbOS6Sb3ff1tiB08w==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797612191;
+	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
+	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
+	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Date:From:To:Cc:
+	 Subject:Message-ID:References:MIME-Version:Content-Type:
+	 Content-Disposition:Content-Transfer-Encoding:In-Reply-To:
+	 Organization;
+	bh=ke5yKR5KSS3uVqxp+5ovIdRBX8PDp8puI/9ITOqPuJI=;
+	b=F10n9GV5fCgOaJGPdQYckZbw6/4RSxyjo6EjLJ3zcsoaM/kX9oLObkH1JooZwCbdc1on
+	 sDdXik6PqVq8xssUVRHTBNs3mcYkz/9IO46BSibj6jfDfiFKmUsreS8nQfRKxqtXz0MaN
+	 l2Tza5zEEqLBLitEoAC8/mObjxg2J2i7wX2aJ/0r1UyIOWgYRpAOH+3km9pp9qg+Az9xu
+	 MlrrLhtbNZgqjoy8l1znR2PbirRsU21kBa242ppRW0GeLhlGKKgLGqn7osZ6OUKb0a++H
+	 eBL9oue+jKArcEnJWqaBB2QeSVw6RmQ85VaL7U2ZEGS9TZY+ooSKI2Rs0BMPEj5MApg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=FmRlhqdw;
-	arc=none smtp.remote-ip=209.85.218.45
-Received: from mail-ej1-f45.google.com (mail-ej1-f45.google.com [209.85.218.45])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dmarc=pass header.from=linux.intel.com;
+	spf=pass smtp.mailfrom=linux.intel.com;
+	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=fJJj4DUC;
+	arc=none smtp.remote-ip=192.198.163.14
+Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.14])
+	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E4894606A68E
-	for <regressions@lists.linux.dev>; Fri, 18 Dec 2026 16:21:49 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E4894606A68E
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 821B6606A33B
+	for <regressions@lists.linux.dev>; Fri, 18 Dec 2026 16:43:10 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 821B6606A33B
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.intel.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.intel.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=FmRlhqdw
-Received: by mail-ej1-f45.google.com with SMTP id a640c23a62f3a-c55995a9ca3so295077366b.1
-        for <regressions@lists.linux.dev>; Fri, 18 Dec 2026 08:21:49 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=fJJj4DUC
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797610908; x=1798215708; darn=lists.linux.dev;
-        h=content-transfer-encoding:content-type:in-reply-to:from
-         :content-language:references:cc:to:subject:user-agent:mime-version
-         :date:message-id:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=FSCGS+/jaXrySp+zgYzp3R/Hi4by7KmYa6eRW86A61w=;
-        b=FmRlhqdwJuNzmhIclhOCewc8iY/RIfx4j2IM/bQcuGJZqGI8XcaiVdaa0Xgn816kmq
-         Shmzoeqtmn5BZnGOMlFIAuSlK7EoMChYWZVNrDX4aqXd7+S8CB9+LmQjpTUcrzqnKRI5
-         aRTGQHoC6WNjhptGsTQoIQ3xas8B7/ovjW4M1Pqpjvm62M2uBzC3LD4DpmfHvHE4FHIH
-         lwMwmutTfMFXqI/aeQ9Ra7HdIn+Rj8HROmxszSWuUKdWQ49VmWO4kT351Ml5DI9X0wsO
-         67T3tH+n9dbDuHHyH52FOx4L28cqImgYmH4rFsiXuLl9skatPj7hOEK08OEjfjIkxKg+
-         orYQ==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797610908; x=1798215708;
-        h=content-transfer-encoding:content-type:in-reply-to:from
-         :content-language:references:cc:to:subject:user-agent:mime-version
-         :date:message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=FSCGS+/jaXrySp+zgYzp3R/Hi4by7KmYa6eRW86A61w=;
-        b=aM+F49ZZs/LDMedX2I3elHa3FtcGew8+2ADqn3YVDmaeYVplDhpocZbwTixlPntOFP
-         +mD9YkJZOSi9gytLMmpj+5PKRjcuXAn4+fsPy1VDORi7seuhib49PlGVd0rJ9y3JHsBc
-         F1xFJ/bzqzx95RVjgrgiIx9Uiy01sbU+2zI+G0zeMM+k4VDzvZl1Eiw6vJqjwLkoLLRc
-         zV+U4U2u09RzoPv94p5DJZem2gNvUFmYuZC8Z657lUfeJqDnb4CNmjXBnJUUfrP0mKrG
-         beyDWQjHI+YHf0Vu7TLR9aq9Qqo+/39b0XDBG1/iMGfHMvvV+K7uGzrgOYapI9GyNTn0
-         Qidw==
-X-Forwarded-Encrypted: i=1; AL+hErGfBOYnQkLxveWVOl83SIivr5FMY6o/Cg7IFm0hXppjQNBlRTY/CaMZm51/oNA0AlpLeAECWAU2kXxq+w==@lists.linux.dev
-X-Gm-Message-State: AB4q+uE1j2Swd3g60cN60PU2NUFNW/NIzEp+Jcn6DKYviAYPGhzTXSzv
-	3IQb00ly5rVd+G1i/KDTZmsPc08DJXVQ2TJ5HaXSyp5jq7XkmX3v9t6irpbGHdZvVHM=
-X-Gm-Gg: AZFdTZdADPfPm01qenv3YwT0Kqp8ieqXIZkLca/Ue5WlAhbbYhKTMkMLQzpf8dr/QSn
-	Qo/aIJGCHIJehE8F6lkKnOuiUsnE6qR97EWJopNxEFF/gZH3Ec2I0PfZ6RuzXwPDNBsZaLanCd3
-	ZamSTxViup30mNGibwtJjVlb2Lmk1P/CAavVyQCG3JF/kRFh5cRaOqTMSLOfytJqVrFjpgJV0IY
-	YTCbLqMhUjDDdfH3bG8CHjr56ERwrAWpIIRWR7uX1YuDC1JIYmtF05P/RUIOuWYG7Y9CRwdiWWN
-	ivawesuQV/MZwjHrlsarbQmfQCBDkR//ZNDkGAR0/dXI/SYpNjd1K8ib9JC2LtZ2xuHlyqeCbCz
-	hQGUnAUeU9Ca8XDVfOEHl3FUANkkzsxCuNmAz+17ZH+CuZya2wj/2muxya6gkQHPM/rcSwHiG0m
-	MFjm5XxzOX8vUwzpra2bJnetggMTeJpzTUsHOzf/K09Hc03KUjxNK6iOwBRlKobjau4bRtqALqk
-	cUVucgSX56VVrr8lsL4q9x9nuW6djtTHghBcULbRUziQ+k2+TjLXly4aBtpyYks0k3ViqkiZf3T
-	AsiQrOTIqCSinShwcu8KeC4NuiuEsK50lJloNx+XxORwNbwnqfSRZecYJC/hnSo6ASuHCWjxqiI
-	KCR32NbmB2qDfwgcb0KBly9FAC6IiHCg5VVSHPniQ7IsbhEG8JKEfh6+8V0y6P5kv0crO7jE6vq
-	WLrStayAPANR8xLIF4ltmA+Ck=
-X-Received: by 2002:a17:907:940a:b0:c55:92bb:2368 with SMTP id a640c23a62f3a-c56a326feefmr466092266b.1.1797610908042;
-        Fri, 18 Dec 2026 08:21:48 -0800 (PST)
-Received: from ?IPV6:2001:9b1:4012:dd00:7078:c9a5:6da6:c135? ([2001:9b1:4012:dd00:7078:c9a5:6da6:c135])
-        by smtp.gmail.com with ESMTPSA id a640c23a62f3a-c5670ef3dbesm278362166b.70.2026.12.18.08.21.47
-        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
-        Fri, 18 Dec 2026 08:21:47 -0800 (PST)
-Message-ID: <927457f2-2f45-437f-8f1c-73c5436d1be2@gmail.com>
-Date: Fri, 18 Dec 2026 17:21:46 +0100
+  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
+  t=1797612191; x=1829148191;
+  h=date:from:to:cc:subject:message-id:references:
+   mime-version:content-transfer-encoding:in-reply-to;
+  bh=ke5yKR5KSS3uVqxp+5ovIdRBX8PDp8puI/9ITOqPuJI=;
+  b=fJJj4DUCahFGByMiLAEi19s82V0Jnuyvvcg62G6unpzH+72GNuw8BP55
+   HvCKvCkqQ5ajfA0pHso3uhcoHEcyt+7cv9jm7iS1PpoxGfgbtsf1tKR8i
+   53XBx1YZzpH34PmOJGIuFMypabGH8EUlc4cweGH8Stih8pKknZk02238f
+   lGOfXCCdKx/2MST2MWflvBb2CVBY4R3DrIsEoCBhIUILDspM/lmEajjJH
+   Ia+O6jTREgf2/e78AW+IL6j79eaVKf1vXRWR9MPWK2DeQSj5IdRDAXK4G
+   lgNMY40D7ZcacE0UYxrj1E2HPirbZrm+DNf+LiWLhs3cAgjFF3ZrRy/A8
+   A==;
+X-CSE-ConnectionGUID: pLz3MdjrS1W6NNaCwl2POw==
+X-CSE-MsgGUID: nHO5OayMSm2wPtMrgs+L8w==
+X-IronPort-AV: E=McAfee;i="6800,10657,12000"; a="6754658"
+X-IronPort-AV: E=Sophos;i="6.29,107,1794902400"; 
+   d="scan'208";a="6754658"
+Received: from fmviesa013.fm.intel.com ([10.60.135.153])
+  by fmvoesa108.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 18 Dec 2026 08:43:05 -0800
+X-CSE-ConnectionGUID: tRd6jLE5QeCLsdjqIGjqAg==
+X-CSE-MsgGUID: CiLtwOc+QV6zB08liFRdmA==
+X-ExtLoop1: 1
+X-IronPort-AV: E=Sophos;i="6.29,107,1794902400"; 
+   d="scan'208";a="20030829"
+Received: from amilburn-desk.amilburn-desk (HELO localhost) ([10.245.244.193])
+  by smtpauth.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 18 Dec 2026 08:43:02 -0800
+Date: Fri, 18 Dec 2026 18:42:59 +0200
+From: Andy Shevchenko <andriy.shevchenko@linux.intel.com>
+To: Heikki Krogerus <heikki.krogerus@linux.intel.com>
+Cc: "Rafael J. Wysocki (Intel)" <rafael@kernel.org>,
+	Augusto Caringi <acaringi@redhat.com>, linux-acpi@vger.kernel.org,
+	christian.poetzsch@kernkonzept.com, mika.westerberg@linux.intel.com,
+	sashal@kernel.org, linux-pm@vger.kernel.org,
+	linux-i2c@vger.kernel.org, stable@vger.kernel.org,
+	regressions@lists.linux.dev,
+	Brian Norris <briannorris@chromium.org>,
+	Andi Shyti <andi.shyti@kernel.org>
+Subject: Re: [REGRESSION] 6.12.119+: USB-A ports on ThinkPad T480 lose power,
+ EC.PUBS power resource left off
+Message-ID: <ayVikw0h460W2zfH@ashevche-desk.local>
+References: <20261214035628.2306816-1-acaringi@redhat.com>
+ <CAJZ5v0g5sZ9kL=k-QU2rJw6o=QM_WXE82mkopN=A0dYmOc88Gg@mail.gmail.com>
+ <CAJZ5v0iTve0_1H4geQ=OkYdqKrAHX2Z1pDmYq-Rk0e79B9mf7Q@mail.gmail.com>
+ <CAJZ5v0iF6e+3--mLy7xhfYQW0280cr+G-1EVB3BHYBBdMQeUwg@mail.gmail.com>
+ <CAJZ5v0iHf2dpEuqLMVehiXv2p6woZJ3bLsztX8RxpyZjZrL6Tg@mail.gmail.com>
+ <ayQyh-CFDAVJEjTz@black.igk.intel.com>
+ <CAJZ5v0hqW59GNk5Dk5OtJvoA_mFzm2m3rZx87akp6y-nDrgyUg@mail.gmail.com>
+ <ayUqP3pmUdgm1eWk@black.igk.intel.com>
+ <CAJZ5v0gXO3NEV7jKCDw7ztGrKMQnPhnMh0V=k8Q2Xi2Gz2JcaA@mail.gmail.com>
+ <ayVYHNIcaa5gXYgH@black.igk.intel.com>
 X-Mailing-List: regressions@lists.linux.dev
 List-Id: <regressions.lists.linux.dev>
 List-Post: <mailto:regressions@lists.linux.dev>
@@ -94,56 +95,139 @@ List-Unsubscribe: <mailto:regressions+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:regressions+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [REGRESSION] wifi: rtw89: P2P-device shadows STA in ADDR_CAM on
- RTL8852AE
-To: Ping-Ke Shih <pkshih@realtek.com>
-Cc: Bernie Huang <phhuang@realtek.com>, Zong-Zhe Yang
- <kevin_yang@realtek.com>,
- "linux-wireless@vger.kernel.org" <linux-wireless@vger.kernel.org>,
- "regressions@lists.linux.dev" <regressions@lists.linux.dev>
-References: <38ee62aa-a3d6-4fe2-9645-4ca904207b5f@gmail.com>
- <b259e31df5644450840b49be5ca03fbc@realtek.com>
-Content-Language: en-US
-From: =?UTF-8?Q?Fredrik_S=C3=B6derstr=C3=B6m?= <tirithen@gmail.com>
-In-Reply-To: <b259e31df5644450840b49be5ca03fbc@realtek.com>
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 7bit
+Content-Type: text/plain; charset=utf-8
+Content-Disposition: inline
+Content-Transfer-Encoding: 8bit
+In-Reply-To: <ayVYHNIcaa5gXYgH@black.igk.intel.com>
+Organization: Intel Finland Oy - BIC 0357606-4 - c/o Alberga Business Park, 6
+ krs, Bertel Jungin Aukio 5, 02600 Espoo
 
-On Fri, 18 Dec 2026 02:54:15 +0000, Ping-Ke Shih wrote:
-> Please help to test if the change below can help.
+On Fri, Dec 18, 2026 at 04:58:20PM +0100, Heikki Krogerus wrote:
+> On Fri, Dec 18, 2026 at 02:22:39PM +0100, Rafael J. Wysocki (Intel) wrote:
+> > On Fri, Dec 18, 2026 at 1:42 PM Heikki Krogerus
+> > <heikki.krogerus@linux.intel.com> wrote:
+> > >
+> > > > > I only started looking at this issue, so no answers yet, but git-blame
+> > > > > gives me a problematic commit beec6b0a30da ("i2c: designware: Use
+> > > > > PM_RUNTIME_ACQUIRE()/PM_RUNTIME_ACQUIRE_ERR()").
+> > > > >
+> > > > > I don't yet know if it has any effect to this issue, maybe not, but it
+> > > > > changes the behaviour, and IMO should be just reverted.
+> > > >
+> > > > Indeed, reverting commit beec6b0a30da would address the observed
+> > > > symptom if I'm not mistaken, although replacing it with
+> > > >
+> > > > guard(pm_runtime_noresume)(dev->dev);
+> > > >
+> > > > would be even better.
+> > >
+> > > I agree.
+> > 
+> > OK, do you want me to send a patch doing that?
+> 
+> Hold on. I'm still not sure I understand everything. :)
+> 
+> That hack was originally introduced in commit cd998ded5c12 ("i2c:
+> designware: Prevent runtime suspend during adapter registration"), and
+> it appears to be just an optimisation. So do we need it at all,
+> especially if it hides issues like this?
 
-Hi Ping-Ke,
+Not sure about this one, but in the past (a few years ago) I have a problem
+in that area when I tried to clean up the PM handling. AMD complained that
+my attempt broke the boot on their platforms.
 
-Thanks for the patch. I tested it on vanilla v7.4-rc7 (RTL8852AE, on
-battery with default Wi-Fi power-save enabled) and ran into two issues:
+https://lore.kernel.org/linux-i2c/20231229120820.GCZY62tM7z4v2XmOAZ@fat_crate.local/
 
-1. The posted patch fails to load the driver (no wlp2s0 interface):
+> > > > However, it would not address the general interrupt handler vs runtime
+> > > > suspend callback synchronization issue, which might still occur if
+> > > > events did not line up properly.
+> > >
+> > > I'm not sure I understand? The interrupts are enabled only when there
+> > > is a transfer after the PM counter has been incremented. When the
+> > > transfer completes, the interrupts are disabled, and the PM counter
+> > > should get decremented.
+> > 
+> > OK, I missed that part.
+> > 
+> > However, it looks like the probe leaves interrupts enabled.  Otherwise
+> > the issue at hand (dropping an interrupt on the floor after probe)
+> > would not have been observed.
+> 
+> No, the driver is unconditionally masking all the interrupts in
+> probe. If the interrupt is still firing, it's because a i2c child
+> device driver has started a transfer, or it's a spurious interrupt.
 
-  wiphy->addresses && !is_zero_ether_addr(wiphy->perm_addr) && memcmp(wiphy->perm_addr, wiphy->addresses[0].addr, ETH_ALEN)
-  WARNING: net/wireless/core.c:1012 at wiphy_register+0x219/0xb40 [cfg80211]
-  rtw89_8852ae 0000:02:00.0: probe with driver rtw89_8852ae failed with error -22
+In some other drivers we use pm_runtime_get_if_active() to check if the
+device was powered on or off and do nothing if not. It is suitable for
+interrupt handlers.
 
-2. After adjusting addresses[] locally so 3 addresses register (tested
-at taint=0), wlp2s0 and P2P-device still end up on the same MAC under
-NetworkManager:
+> > > i2c_dw_xfer()
+> > >         # Increment the PM counter
+> > >         PM_RUNTIME_ACQUIRE_AUTOSUSPEND()
+> > >
+> > >         # Enable interrupts
+> > >         __i2c_dw_write_irq_mask(DW_IC_INTR_MASTER_MASK)
+> > >
+> > >                 # Process interrupts
+> > >                 i2c_dw_isr_master()
+> > >                 ...
+> > >                 i2c_dw_isr_master
+> > >                 ...
+> > >
+> > >         # Disable interrupts
+> > >         __i2c_dw_write_irq_mask(0)
+> > >
+> > >         # Done, the PM counter is decremented
+> > >
+> > > The pm_runtime_suspended() call in i2c_dw_isr_master() seems to be
+> > > there to cover shared interrupts, but I'm not sure it works like that,
+> > > so that probable needs to be fixed. However, the normal flow looks
+> > > correct to me. Maybe I'm missing something?
+> > 
+> > The pm_runtime_suspended() call in i2c_dw_isr_master() most likely
+> > causes an interrupt is dropped, for example in
+> > 
+> > https://bugzilla-attachments.redhat.com/attachment.cgi?id=2165085
+> > 
+> > Dec 08 16:35:38 kernel: irq 27: nobody cared (try booting with the
+> > "irqpoll" option)
+> > 
+> > as the following messages:
+> > 
+> > Dec 08 16:35:38 kernel: ACPI: \_SB_.PC00.I2C0: Power state change: D3hot -> D0
+> > Dec 08 16:35:38 kernel: ACPI: \_SB_.PC00.I2C0: Power state changed to D0
+> > 
+> > indicate a transition of the controller to D0 and it previously went to D3hot:
+> > 
+> > Dec 08 16:35:37 kernel: ACPI: \_SB_.PC00.I2C0: Power state changed to D3hot
+> > 
+> > So it looks like an interrupt triggers more or less at resume time,
+> > but before pm_runtime_suspended() in i2c_dw_isr_master() can see the
+> > change of the runtime PM status, so IRQ_NONE is returned.
+> 
+> I would like to get a confirmation that a transfer has really been
+> started when this happens. Otherwise there should be no interrupts
+> coming to the driver.
+> 
+> If there is no transfer, then issue may not even be with the
+> pm_runtime_suspended(). The interrupt could then really be a spurious
+> interrupt.
+> 
+> I think Andy should also look at this. Is it possible that the
+> interrupt is actually from the idma64?
 
-- NetworkManager sets a random MAC on wlp2s0 while scanning.
-- P2P-device is created during that window and gets the permanent MAC.
-- On connect, NetworkManager resets wlp2s0 back to its permanent MAC,
-  so both interfaces share the same MAC again and the same symptoms
-  remain (ADDR_CAM slot 0 shadowing, hw_rate=0x0, SW decrypt fallback).
+idma64 is completely unused for i2c host controllers, so it may not be
+interrupt from there. We enumerate it for simplicity, in theory we can
+even not add DMA child device in MFD for i2c host controllers.
 
-As a local test on top of that, also checking dev->perm_addr in
-mac80211's ieee80211_assign_perm_addr() kept wlp2s0 and P2P-device on
-separate MACs and restored hardware decryption and RX rates (tested
-across reconnects and suspend). I do not know mac80211 well enough to
-recommend that as the right upstream fix, so I am only sharing it as a
-clue.
+> > Reverting commit beec6b0a30da will effectively case the controller to
+> > remain in D0 until i2c_dw_xfer() runs for the first time, which
+> > prevents the above from happening, but only so long as user space
+> > doesn't play with power/control in sysfs for the controller in the
+> > meantime.
 
-Happy to test a v2 patch on this laptop.
+-- 
+With Best Regards,
+Andy Shevchenko
 
-AI disclosure: An AI assistant (Antigravity/Gemini) helped analyze logs
-and draft this reply. I ran all builds and hardware tests myself.
 
-/ Fredrik
