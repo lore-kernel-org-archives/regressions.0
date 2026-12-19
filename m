@@ -1,75 +1,70 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=46.38.247.119
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=188.68.63.174
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797704800;
-	b=Ak4WoMI/3xU3ttUqTiD5561rguBlu3QgXPL/tWHqsU23ubCL6U7/lAhcghsI7X1LI6i2
-	 RQvFaYuNjQwSAVIe6Ebyly3aPF1O+69ab+oQcy0kgNWniX5nnXwGs6cj6H4DmtDpKmBPW
-	 0lMiy6uzo9KPRT/xDBGRmk+PjiVUzoAZeCxi43rOyeOXm0HB6ilZQ8gfjXBu7wXGzX+S8
-	 1ZMpa5ywHRkKzTTOhT+aYT22QxZtU4YKlyp9f6NGiZaEqIZV6Z0J+s+Fwqru+RLUCc3YX
-	 cpFhU5bVce9y2B+1lnwance6cUzgfqeCEBn3oCQFzPxPgXN3f4Si785CWNtzc/uTt8w==
+	t=1797705013;
+	b=1PL5oAwYNMUgpIoCZh3GOwUa9zq/9lQwdnqhYKOnCBK90rzFdUUfaDl+M5XLxTV7gVMn
+	 KJ0wlI9fOBYNrR6ffasG/fziSSIu5+BdKpmjw+2PG2Jfnh9QbcMWRFpVzw5trjVzV/zZM
+	 g2RLOWcX4oyz3W08CMzQycuULmyg8GvueEKtd8b5XlP8m7Q8f5v3FlfwqMdj3PFN2yeEC
+	 SLBd5BuF6yejuNlvQ1kslwg1E4hXwlETTXgh1nmPABVPSfkejOs772TpkkaCNhWR1/s0G
+	 o67Htrs/SfDl5uIT2YCrKFD5aciga6dZw9V2C7N6c7gaURwe9qpR2o+KfrCzE9SMJxg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797704800;
-	h=DMARC-Filter:Received:DKIM-Signature:Received:X-Virus-Scanned:
-	 X-Spam-Flag:X-Spam-Score:X-Spam-Level:X-Spam-Status:Received:Received:
-	 Received-SPF:Message-ID:Date:MIME-Version:User-Agent:Subject:To:Cc:
-	 References:From:Content-Language:In-Reply-To:Content-Type:
-	 Content-Transfer-Encoding:X-PPP-Message-ID:X-Rspamd-Server:
-	 X-Rspamd-Queue-Id:X-Rspamd-Action:X-NC-CID;
-	bh=ka4lUd/4lgNlpsCX4wPsdVgUh16/MTJ8M8dMGOy4OLQ=;
-	b=OoU86Y0FlZZDIBiu5D5ycA0z6o0bXwzBBHpqYKrU2B2+2EO20ltXfN1bcOAO5MbuSTu1
-	 YmBwDnLt5KCCHH2Sp9r25Efz0HYkfZLvtZ73Csw9mtjh1kVmWCbbLiVka1NwtGJh8pM5w
-	 FVO8qrtgCgYCGWU5mEjEdyLzh84NFGNl+VWwHpNTWqecYnINfUKIzGLxmVVq2yD05nTd6
-	 enpUsX6x4vSPeGbBrDInlcxVdA6Dm28LHPsfLaipAKzObCT+xJe+B+22gBL/2Zmu4L4wI
-	 ifwAGfvAIgNbOMNQhlDqY4yXn7ogBmPWl64f7IHA1PZZVm/iA+OxZpGdfEg76Oifc3Q==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797705013;
+	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:Received:
+	 Received-SPF:Message-ID:Date:MIME-Version:User-Agent:Subject:From:To:
+	 References:Content-Language:In-Reply-To:Content-Type:
+	 Content-Transfer-Encoding:X-PPP-Message-ID:X-Rspamd-Queue-Id:
+	 X-Rspamd-Action:X-Rspamd-Server:X-NC-CID;
+	bh=o5XUKe7i/xe353j9uPCL5vplr18Bgc2XVNqWoge7qdI=;
+	b=vB9KqJq8tDQ0BW0e9dAYPbKSBuiitkUP4wtTWUcbCWRvjvlrDYjObtjomC5CmPR1mnwM
+	 SSAy5U1vcB8DOzb5Q2ypS9ZOUlPaStx7SCdt3Cgpp6zdQoM2vvBshGDEnGhyurzmv/ZsV
+	 PhjesNxUy7sxyqyV/chzCMYle5EZDzGMr/ffb2ZMK9NmSJ3PnapD51rkGB6lB6IRbw8T6
+	 93e+32TwheSLCIgcnBEK6p8tNwG+dG+jCY6//UO8F0l+9Au31yOL4Me9Uot/wpGHU7WU1
+	 QyjknDrRXJvsBjJLfTvdrESRjncQBeMQrOaKXpuS3HZa2OMItn1sCPnFbuAR7N8Sb/A==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=leemhuis.info;
 	spf=pass smtp.mailfrom=leemhuis.info;
-	dkim=pass header.d=leemhuis.info header.i=@leemhuis.info header.a=rsa-sha256 header.s=key2 header.b=IB0XfsGG;
-	arc=none smtp.remote-ip=46.38.247.119
-Received: from relay.yourmailgateway.de (relay.yourmailgateway.de [46.38.247.119])
+	dkim=pass header.d=leemhuis.info header.i=@leemhuis.info header.a=rsa-sha256 header.s=key2 header.b=cUgJSF3t;
+	arc=none smtp.remote-ip=188.68.63.174
+Received: from relay.yourmailgateway.de (relay.yourmailgateway.de [188.68.63.174])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9C452606A332
-	for <regressions@lists.linux.dev>; Sat, 19 Dec 2026 18:26:38 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 9C452606A332
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 57AB1606A332
+	for <regressions@lists.linux.dev>; Sat, 19 Dec 2026 18:30:13 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 57AB1606A332
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=leemhuis.info
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=leemhuis.info
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=leemhuis.info header.i=@leemhuis.info header.a=rsa-sha256 header.s=key2 header.b=IB0XfsGG
-Received: from mors-relay-8404.netcup.net (localhost [127.0.0.1])
-	by mors-relay-8404.netcup.net (Postfix) with ESMTPS id 4jsCdy2tjrz8L62;
-	Sat, 19 Dec 2026 19:26:30 +0100 (CET)
+	dkim=pass (2048-bit key, unprotected) header.d=leemhuis.info header.i=@leemhuis.info header.a=rsa-sha256 header.s=key2 header.b=cUgJSF3t
+Received: from mors-relay8204.netcup.net (localhost [127.0.0.1])
+	by mors-relay8204.netcup.net (Postfix) with ESMTPS id 4jsCk44Wzqz8l7P
+	for <regressions@lists.linux.dev>; Sat, 19 Dec 2026 18:30:04 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=leemhuis.info;
-	s=key2; t=1797704790;
-	bh=wiJx8qPahGDaee7vk/WuiepMvRFlmiNTeKnDLtW5Z88=;
-	h=Date:Subject:To:Cc:References:From:In-Reply-To:From;
-	b=IB0XfsGGlqmrAejSAAgrQRN9cE8MU+XhKS/QjnfWIGh7o+HNGkTbkt6ZLEY3chY0C
-	 UX4J/19+SylrhT+Xw97hhNeleLj0grbQR+i2qpE6SwWUOLWGBZU+e/gk7BQ+r2rC72
-	 Ye3ZtAnxsolo4f/YAhhegM/zPlQbnskxVZ0KwXEv8qegalEtTvy4X/d/Kk8iQ20s6P
-	 aV8qtxJRDrlThdOVl5FpbrxEC5JaVey8lPRvWSvvgpOkXNSzcPpbDgPWNDSTl3YWUA
-	 +ivswKAEWsFb0z46s31bci6WvYFBLWASJu1hUfxbKcQQlt+F+MNwCAlmdYA0zXFhcZ
-	 V4ipenJS2lI3A==
-Received: from policy01-mors.netcup.net (unknown [46.38.225.35])
-	by mors-relay-8404.netcup.net (Postfix) with ESMTPS id 4jsCdy28NVz4xvk;
-	Sat, 19 Dec 2026 19:26:30 +0100 (CET)
-X-Virus-Scanned: Debian amavisd-new at policy01-mors.netcup.net
-X-Spam-Flag: NO
-X-Spam-Score: -2.898
-X-Spam-Level: 
+	s=key2; t=1797705004;
+	bh=o5XUKe7i/xe353j9uPCL5vplr18Bgc2XVNqWoge7qdI=;
+	h=Date:Subject:From:To:References:In-Reply-To:From;
+	b=cUgJSF3tBWoHeeJ6qis161Bsk0kCtnEX8ReYT/KQ9BXlYTgA/k6aWiv89PaVa9f2F
+	 TQT2Amgj4RxGOi37AOOrkcJXekq/MsiLsVW2xFfh1QuGg1nNk6h2dVttHw7kbHHm1c
+	 u9djiag4ZBdZoprN2sUXfJ5Mjsj3o6Hqp/PEIEGZibAieAN2UPTdWO4ezRsbDnfRc5
+	 fQ1f/t5vdYqj3jXuowyin/LJVYI64b/mYXO5sNaTeLIcR04yufl4QTbf4ohgWgW78o
+	 0B1DMz20KlngkwjSLpgdGXPhjcvi/j0on3CwisBz2843WnS4mj+PtRkn1/Fs93xzVL
+	 hK49qMcs7+jrg==
+Received: from policy02-mors.netcup.net (unknown [46.38.225.35])
+	by mors-relay8204.netcup.net (Postfix) with ESMTPS id 4jsCk43qYrz8l6q
+	for <regressions@lists.linux.dev>; Sat, 19 Dec 2026 18:30:04 +0000 (UTC)
 Received: from mxe9fb.netcup.net (unknown [10.243.12.53])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange ECDHE (P-256) server-signature RSA-PSS (2048 bits) server-digest SHA256)
 	(No client certificate requested)
-	by policy01-mors.netcup.net (Postfix) with ESMTPS id 4jsCdq02kvz8vK8;
-	Sat, 19 Dec 2026 19:26:22 +0100 (CET)
+	by policy02-mors.netcup.net (Postfix) with ESMTPS id 4jsCk421w4z8sgw
+	for <regressions@lists.linux.dev>; Sat, 19 Dec 2026 19:30:04 +0100 (CET)
 Received: from [IPV6:2a02:8108:8984:1d00:a0cf:1912:4be:477f] (unknown [IPv6:2a02:8108:8984:1d00:a0cf:1912:4be:477f])
-	by mxe9fb.netcup.net (Postfix) with ESMTPSA id 88CDE5F77A;
-	Sat, 19 Dec 2026 19:26:21 +0100 (CET)
+	by mxe9fb.netcup.net (Postfix) with ESMTPSA id 5F18B5F77A
+	for <regressions@lists.linux.dev>; Sat, 19 Dec 2026 19:30:03 +0100 (CET)
 Authentication-Results: mxe9fb;
         spf=pass (sender IP is 2a02:8108:8984:1d00:a0cf:1912:4be:477f) smtp.mailfrom=regressions@leemhuis.info smtp.helo=[IPV6:2a02:8108:8984:1d00:a0cf:1912:4be:477f]
 Received-SPF: pass (mxe9fb: connection is authenticated)
-Message-ID: <cdad483b-fbde-48ea-8550-bae5194543a1@leemhuis.info>
-Date: Sat, 19 Dec 2026 19:26:20 +0100
+Message-ID: <8fbef1df-e62a-424e-8386-d0f528f3ce4a@leemhuis.info>
+Date: Sat, 19 Dec 2026 19:30:03 +0100
 X-Mailing-List: regressions@lists.linux.dev
 List-Id: <regressions.lists.linux.dev>
 List-Post: <mailto:regressions@lists.linux.dev>
@@ -80,68 +75,41 @@ List-Owner: <mailto:regressions+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
 User-Agent: Mozilla Thunderbird
-Subject: Re: [REGRESSION, next] build failure in commit 664c6a508d93
-To: =?UTF-8?Q?Uwe_Kleine-K=C3=B6nig?= <u.kleine-koenig@baylibre.com>,
- Anup Patel <anup@brainfault.org>, Paul Walmsley <pjw@kernel.org>,
- Palmer Dabbelt <palmer@dabbelt.com>, Albert Ou <aou@eecs.berkeley.edu>
-Cc: Atish Patra <atish.patra@linux.dev>, Alexandre Ghiti <alex@ghiti.fr>,
- kvm@vger.kernel.org, kvm-riscv@lists.infradead.org,
- linux-riscv@lists.infradead.org, regressions@lists.linux.dev,
- linux-next@vger.kernel.org
-References: <ayaW_d8BYlI9X970@monoceros>
+Subject: Re: Thread for updating minor properties of tracked regressions
+ [consider ignoring it!]
 From: Thorsten Leemhuis <regressions@leemhuis.info>
+To: Linux kernel regressions list <regressions@lists.linux.dev>
+References: <fb0c84ab-5407-4a17-bbe7-832d8c4a51da@leemhuis.info>
 Content-Language: de-DE, en-US
-In-Reply-To: <ayaW_d8BYlI9X970@monoceros>
+In-Reply-To: <fb0c84ab-5407-4a17-bbe7-832d8c4a51da@leemhuis.info>
 Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 8bit
-X-PPP-Message-ID: 
- <179770478215.3689737.15139654071368902172@mxe9fb.netcup.net>
-X-Rspamd-Server: rspamd-worker-8401
-X-Rspamd-Queue-Id: 88CDE5F77A
+Content-Transfer-Encoding: 7bit
+X-PPP-Message-ID: <179770500370.3691374.947622673970822763@mxe9fb.netcup.net>
+X-Rspamd-Queue-Id: 5F18B5F77A
 X-Rspamd-Action: no action
-X-NC-CID: xRws7y5Qp2l7+2kObIph0kyn5DGHNuo1iuDNR0QFgk9qPZqY+sg=
+X-Rspamd-Server: rspamd-worker-8402
+X-NC-CID: 672UhcX/gUZwtNYguzArtmG9selvlNZHbHZsCNJ+Gw+fTGIKs0A=
 
-On 19.12.26 15:49, Uwe Kleine-König wrote:
-> starting with commit next-20261218~57^2~1 = 664c6a508d93 ("RISC-V: KVM:
-> Introduce gstage TLB flush and yield callbacks") (which is also in
-> next-20261217) a build failure is introduced for an ARCH=riscv allmodconfig build:
-> 
->   CC [M]  arch/riscv/kvm/mmu.o
-> arch/riscv/kvm/mmu.c: In function ‘kvm_arch_flush_shadow_memslot’:
-> arch/riscv/kvm/mmu.c:210:14: error: unused variable ‘flush’ [-Werror=unused-variable]
->   210 |         bool flush;
->       |              ^~~~~
-> 
-> #regzbot introduced: 664c6a508d930cafd9d3c7d7d63d693eed30a180
 
-FWIW, there was an earlier report:
-https://lore.kernel.org/all/20261217183907.GA599975@ax162/
 
-And Anup Patel afaics provided a rough patch for it here:
-https://lore.kernel.org/all/20261217183907.GA599975@ax162/
+On 09.03.24 11:18, Thorsten Leemhuis wrote:
+> Hi! This is the start of a thread I'll use for updating minor properties
+> of regressions tracked by regzbot. Consider telling your mailer to
+> ignore this thread, the replies are unlikely to be of relevance for you,
+> but done here to ensure a public paper trail.
 
-Ciao, Thorsten
 
-#regzbot dup: https://lore.kernel.org/all/20261217183907.GA599975@ax162/
-#regzbot monitor: https://lore.kernel.org/all/20261217183907.GA599975@ax162/
+#regzbot report:
+https://lore.kernel.org/all/20261218190426.4108813-1-snoksrud@gmail.com/
+#regzbot fix: gve: fix checksum state and gso_segs of HW-GRO packets
 
-> The commit originates from
-> 
-> 	https://github.com/kvm-riscv/linux.git riscv_kvm_next
-> 
-> and as of now is still in that branch.
-> 
-> The fix is to just remove that line.
-> 
-> I didn't find the mail thread where this commit originates, so this
-> report is sent in a new thread.
-> 
-> Best regards
-> Uwe
-> 
-> 
-> _______________________________________________
-> linux-riscv mailing list
-> linux-riscv@lists.infradead.org
-> http://lists.infradead.org/mailman/listinfo/linux-riscv
+#regzbot report:
+https://lore.kernel.org/regressions/179580954555.221446.8765451637967038515@kernelci.org/
+#regzbot dup:
+https://lore.kernel.org/all/179769954330.479296.1985115773266487084@kernelci.org/
 
+#regzbot report:
+https://lore.kernel.org/regressions/CABJonzZYerAPD02qvdDUh+RJBYeL7ps9M6p+cBRcC_F671auYw@mail.gmail.com/
+#regzbot introduced: c38f4e96e605
+#regzbot title: cifs: buffered write returns EFAULT under memcg pressure
+#regzbot fix: netfs: Retry atomic copy after source pages are reclaimed
