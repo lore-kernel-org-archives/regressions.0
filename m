@@ -1,91 +1,57 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=192.198.163.8
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=79.135.106.104
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797629942;
-	b=lluyE4juPnNO03EJde73pwW8GahbVhPJjRZPy86xtMFY5QHlS4lBDyXPJjIY5V5OQdZ7
-	 8toEOvq7qJYDZQkBiVpWzqW0Ss+VQCEIqVCrv89ZzCv0W+JvutNwwAvyERJ7AYERvoEmk
-	 aZFIFE4YvHkdm0+npsdI4P0Olnj93vAoelPBQLT6zd+M9/HTE4irN/wOgQMx2ckqPrhwe
-	 U7DmdTECT1Y4NL8iZLeRoxX5zZsn2puAcn5//XIoj+Dedcyttd8WGtypdgtj0TfOJKOcC
-	 Xl2z92fZoXunP5lQnIoaVsxAq6/7pndJhqSkcKrauAQFvEj29SThEivn+Y+Ua8gSxnw==
+	t=1797647199;
+	b=v+OmBiixCfyGbo23SgZrNXtKLa1PGfAuxtl1hZZ3KcBFA/4B2kFqJeKNUPXHrOeiRXDt
+	 Fq4vMngJSGiPZynIT5jldfi2UH0yI+2WB7yBz4mGSoImeJUNFh7z0WAwWY9CnVqwwW48w
+	 /UkuU59FY1FIfzNWieg2hsm6xpODwt1Ed6YOq083xfd2TjHPZVTs8+4b5ExcxjYiFd0nK
+	 jzHni0eayQS4oaTxxvURF2Yiv+6gmGkl8JY1uYkH1yY2M9HBuq8zErJpVvHXqCvUimMa9
+	 gsCzp7Tfd8ru/cvXJo/M0FNDh6gkZQ6HVxq0Owa+w3+aqS8cvgZAgSlcchFEY1dEItw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797629942;
-	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
-	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
-	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Date:From:To:Cc:
-	 Subject:Message-ID:References:MIME-Version:Content-Type:
-	 Content-Disposition:Content-Transfer-Encoding:In-Reply-To:
-	 Organization;
-	bh=g+5m79BmrVdLYtdaO4TA26fUupNl5RzpSV1HALTg958=;
-	b=YBjZDIxySUVEGBOWft33XxrRIOl9Xy/4G5rvwo7jZ1W0bWJGOwfan9QCGGXJ3+rcDAhi
-	 EAoaCcbWEU5p3V1ILZyHGOyISqMYli7UdtJzA3hYUzPDhEAx9fOx599/4NGsmlA8l3LNv
-	 G5VYx6Pa+nZ1+fprGRdHuIiJx1h+F4N/OnzjpStKtL4jXg+hc1i+hMYj0v9Trb75WX8HF
-	 NxyhPGxd4Oo9XNGFvJOto0Ix2US9bgoaHjT7P9ILk5myJMGtPIikFJTH7Jqr7RrshERr8
-	 1P2Nx7KmpWSt4pHIZRGG+32ZW1TvudPNPm8GuWLbdcCM7PkAa1jLJKuID1tQnKpHbHA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797647199;
+	h=DMARC-Filter:DKIM-Signature:Date:To:From:Cc:Subject:Message-ID:
+	 In-Reply-To:References:Feedback-ID:X-Pm-Message-ID:MIME-Version:
+	 Content-Type:Content-Transfer-Encoding;
+	bh=c1NVabS4wgTuhWiuKS2yJ2YHAY+b5ahNH8Kv35T03ow=;
+	b=c5tk5Zs30aABx9EcQoZ4s6pEYCuLTUbLjSjqet0TGleCzVCjkeU8pAiqR5jNM+RTrzA8
+	 kMeNSnGIqMsgohlJ1G8okniB2moYINsz7Xq6erET2rexHIO6fryn2wtE+oOr+04wHM4Ev
+	 YqgTJVYFFOA9UxDdEDmd+3SpDJcQbh9kkRagq86MiWtfPSOHSBq+NrSBLCYB1lQuOoWHv
+	 8Jax/z60HFqdDLtR4fyBZGeZmVBSif8+973zRZ5hTJ0ZyTyuP7L01vJwhAaOjseZqoC2o
+	 EEDveBOuCXnldmN1KDITGe7BTMh/v0T/a8d8Bq5ESa695Y/SPo/EWzgCYgiFnv4sJEw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linux.intel.com;
-	spf=pass smtp.mailfrom=linux.intel.com;
-	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=nzcX8OrQ;
-	arc=none smtp.remote-ip=192.198.163.8
-Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.8])
-	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
+	dmarc=pass header.from=proton.me;
+	spf=pass smtp.mailfrom=proton.me;
+	arc=none smtp.remote-ip=79.135.106.104
+Received: from mail-106104.protonmail.ch (mail-106104.protonmail.ch [79.135.106.104])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AC195606A688
-	for <regressions@lists.linux.dev>; Fri, 18 Dec 2026 21:39:01 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org AC195606A688
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.intel.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.intel.com
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=nzcX8OrQ
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
-  t=1797629942; x=1829165942;
-  h=date:from:to:cc:subject:message-id:references:
-   mime-version:content-transfer-encoding:in-reply-to;
-  bh=g+5m79BmrVdLYtdaO4TA26fUupNl5RzpSV1HALTg958=;
-  b=nzcX8OrQZ6H23rkn4rcRRD2uLAgR9GyKoAj2VA545GPchReO38xN4dC8
-   7jN06JtnmRDhun5kcI50CHX66wLnJ0HcwhXiyYmmym3v8Y2gwe/hTOnEM
-   OPAva1v5FVP/lybaNabZXgmPEBYKBYch6BBQdXCeP7mqHzFZ22w0cZxJi
-   +xwi7wRBXSjNmYpMi1vx1kAOYX/ryUoHaGtpb8SiFWiekJMgWHQkbku7L
-   G8gy2E4fEEQ7lyWB8uudjPSagQ0x/32YcOg1aXltQkhUVVrjTGA2Q43HZ
-   NQuKciGd60L7CisGd/ssfNzXhiFVg1B3B0jihrjGCuowy3sAzmrtRzCd9
-   w==;
-X-CSE-ConnectionGUID: YyYKXX6bSAyeAsb6iO3pNA==
-X-CSE-MsgGUID: KY9a1NIeSZu5FabsVgPZaA==
-X-IronPort-AV: E=McAfee;i="6800,10657,12000"; a="6684596"
-X-IronPort-AV: E=Sophos;i="6.29,114,1794902400"; 
-   d="scan'208";a="6684596"
-Received: from fmviesa010.fm.intel.com ([10.60.135.150])
-  by fmvoesa102.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 18 Dec 2026 13:39:01 -0800
-X-CSE-ConnectionGUID: 5sZ3/NmsQS+WoqIqISKBmg==
-X-CSE-MsgGUID: 1Bsl3HY4R6mcwXk7VxLg5w==
-X-ExtLoop1: 1
-X-IronPort-AV: E=Sophos;i="6.29,114,1794902400"; 
-   d="scan'208";a="18856224"
-Received: from amilburn-desk.amilburn-desk (HELO localhost) ([10.245.244.193])
-  by smtpauth.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 18 Dec 2026 13:38:58 -0800
-Date: Fri, 18 Dec 2026 23:38:55 +0200
-From: Andy Shevchenko <andriy.shevchenko@linux.intel.com>
-To: "Rafael J. Wysocki (Intel)" <rafael@kernel.org>
-Cc: Heikki Krogerus <heikki.krogerus@linux.intel.com>,
-	Augusto Caringi <acaringi@redhat.com>, linux-acpi@vger.kernel.org,
-	christian.poetzsch@kernkonzept.com, mika.westerberg@linux.intel.com,
-	sashal@kernel.org, linux-pm@vger.kernel.org,
-	linux-i2c@vger.kernel.org, stable@vger.kernel.org,
-	regressions@lists.linux.dev,
-	Brian Norris <briannorris@chromium.org>,
-	Andi Shyti <andi.shyti@kernel.org>
-Subject: Re: [REGRESSION] 6.12.119+: USB-A ports on ThinkPad T480 lose power,
- EC.PUBS power resource left off
-Message-ID: <ayWn7_bArOoex6ez@ashevche-desk.local>
-References: <CAJZ5v0iTve0_1H4geQ=OkYdqKrAHX2Z1pDmYq-Rk0e79B9mf7Q@mail.gmail.com>
- <CAJZ5v0iF6e+3--mLy7xhfYQW0280cr+G-1EVB3BHYBBdMQeUwg@mail.gmail.com>
- <CAJZ5v0iHf2dpEuqLMVehiXv2p6woZJ3bLsztX8RxpyZjZrL6Tg@mail.gmail.com>
- <ayQyh-CFDAVJEjTz@black.igk.intel.com>
- <CAJZ5v0hqW59GNk5Dk5OtJvoA_mFzm2m3rZx87akp6y-nDrgyUg@mail.gmail.com>
- <ayUqP3pmUdgm1eWk@black.igk.intel.com>
- <CAJZ5v0gXO3NEV7jKCDw7ztGrKMQnPhnMh0V=k8Q2Xi2Gz2JcaA@mail.gmail.com>
- <ayVYHNIcaa5gXYgH@black.igk.intel.com>
- <CAJZ5v0hfZ4w9mjSViHGLbWa4waBQ1jYBbXfDBVTAj1KcWpV5Vg@mail.gmail.com>
- <CAJZ5v0ht-V132bM1kXhRd4WW40iAC_QTvkFks0Mr6u_a69z6+w@mail.gmail.com>
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 500D4606A32E
+	for <regressions@lists.linux.dev>; Sat, 19 Dec 2026 02:26:38 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 500D4606A32E
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=proton.me
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=proton.me
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=proton.me;
+	s=2zkkzbxwjbfznmxybhwmpo7m4m.protonmail2; t=1797647196;
+	x=1797906396; bh=c1NVabS4wgTuhWiuKS2yJ2YHAY+b5ahNH8Kv35T03ow=;
+	h=Date:To:From:Cc:Subject:Message-ID:In-Reply-To:References:
+	 Feedback-ID:From:To:Cc:Date:Subject:Reply-To:Feedback-ID:
+	 Message-ID:BIMI-Selector;
+	b=SzrwntzHR/oVHsXwqjiXinwwe76UQ0YiimJTYeRt+Y1MALv0sBu9i6VFFEU+SLgtF
+	 JbRuNhzCg3EQVzYLsKTmUGwC5l9IkQ1iDwtjl80LUbN4YZWqSmTP3jZZTtre102KR8
+	 oZyxvHT4RCntHJwlLR8Rsj8gRo8Wxce2+IAUw+765tSOzt+QPCPQM/vMkaO+jIA5wE
+	 kBCIOLMdxtYP9kU1PoYVA5D3tUKWKyFj3xhG44X6CKw314xMWo8S/XIRmpY0py00cF
+	 r2gwTgG+FbDIzTnSkTqDE0bUs/usjEhJVy3Tr/QBaIIYJgeewFSu0zzuXpRTIKm6yW
+	 wbbsKDkxvLppQ==
+Date: Sat, 19 Dec 2026 02:26:31 +0000
+To: Sasha Levin <sashal@kernel.org>
+From: "matt.doerr" <matt.doerr@proton.me>
+Cc: "stable@vger.kernel.org" <stable@vger.kernel.org>, "regressions@lists.linux.dev" <regressions@lists.linux.dev>, "macro@orcam.me.uk" <macro@orcam.me.uk>, linux-pci@vger.kernel.org, Bjorn Helgaas <bhelgaas@google.com>
+Subject: Re: Regression due to e9e726107170
+Message-ID: <bafVqCK1ZPQe422W5dvLc12vPf6akL4PusHNGxSTkgDUxjCjStNhHgdASqMoVuwZir149ARFDVdltGozmaiykUt9ITRlLP1wenmwe7-6qyg=@proton.me>
+In-Reply-To: <6ho4QYQPlVCl8-Z4kmYbtExxRMiv-a7UeOQYEtrwc4eoVFlGqZONPsLHww9eJQ7U21O4x2hZ-BENmqNnZkFkSh-1t28YtIcEPDHFIjA6Ndc=@proton.me>
+References: <fspGJefcb1lIGeuOswT1bKIsloYOL0r-wtq3O1oIGggfjtvuhW1J-9EYjkxRWmU12W-BgDRKYNTyGoTZNHpPu0DFb0GaCLuYmaVMaUFey6o=@proton.me> <2026-12-14-1-daily-reply-0003@kernel.org> <6ho4QYQPlVCl8-Z4kmYbtExxRMiv-a7UeOQYEtrwc4eoVFlGqZONPsLHww9eJQ7U21O4x2hZ-BENmqNnZkFkSh-1t28YtIcEPDHFIjA6Ndc=@proton.me>
+Feedback-ID: 241567555:user:proton
+X-Pm-Message-ID: 19a1831664ff9658d11ac7029f9067327b96573a
 X-Mailing-List: regressions@lists.linux.dev
 List-Id: <regressions.lists.linux.dev>
 List-Post: <mailto:regressions@lists.linux.dev>
@@ -96,177 +62,88 @@ List-Owner: <mailto:regressions+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset=utf-8
-Content-Disposition: inline
-Content-Transfer-Encoding: 8bit
-In-Reply-To: <CAJZ5v0ht-V132bM1kXhRd4WW40iAC_QTvkFks0Mr6u_a69z6+w@mail.gmail.com>
-Organization: Intel Finland Oy - BIC 0357606-4 - c/o Alberga Business Park, 6
- krs, Bertel Jungin Aukio 5, 02600 Espoo
+Content-Transfer-Encoding: quoted-printable
 
-On Fri, Dec 18, 2026 at 08:39:36PM +0100, Rafael J. Wysocki (Intel) wrote:
-> On Fri, Dec 18, 2026 at 7:24 PM Rafael J. Wysocki (Intel)
-> <rafael@kernel.org> wrote:
-> > On Fri, Dec 18, 2026 at 4:58 PM Heikki Krogerus
-> > <heikki.krogerus@linux.intel.com> wrote:
-> > >
-> > > On Fri, Dec 18, 2026 at 02:22:39PM +0100, Rafael J. Wysocki (Intel) wrote:
-> > > > On Fri, Dec 18, 2026 at 1:42 PM Heikki Krogerus
-> > > > <heikki.krogerus@linux.intel.com> wrote:
-> > > > >
-> > > > > > > I only started looking at this issue, so no answers yet, but git-blame
-> > > > > > > gives me a problematic commit beec6b0a30da ("i2c: designware: Use
-> > > > > > > PM_RUNTIME_ACQUIRE()/PM_RUNTIME_ACQUIRE_ERR()").
-> > > > > > >
-> > > > > > > I don't yet know if it has any effect to this issue, maybe not, but it
-> > > > > > > changes the behaviour, and IMO should be just reverted.
-> > > > > >
-> > > > > > Indeed, reverting commit beec6b0a30da would address the observed
-> > > > > > symptom if I'm not mistaken, although replacing it with
-> > > > > >
-> > > > > > guard(pm_runtime_noresume)(dev->dev);
-> > > > > >
-> > > > > > would be even better.
-> > > > >
-> > > > > I agree.
-> > > >
-> > > > OK, do you want me to send a patch doing that?
-> > >
-> > > Hold on. I'm still not sure I understand everything. :)
-> > >
-> > > That hack was originally introduced in commit cd998ded5c12 ("i2c:
-> > > designware: Prevent runtime suspend during adapter registration"), and
-> > > it appears to be just an optimisation. So do we need it at all,
-> > > especially if it hides issues like this?
-> >
-> > I'd say not necessarily if the suspend vs interrupts issue is addressed.
-> >
-> > It is also a questionable optimization because it may cause a
-> > controller that is never in use to never suspend.
-> >
-> > I think that commit beec6b0a30da ("i2c: designware: Use
-> > PM_RUNTIME_ACQUIRE()/PM_RUNTIME_ACQUIRE_ERR()") was an improvement in
-> > that respect, but by allowing the controller to autosuspend after
-> > probe it uncovered the suspend vs interrupts issue.
-> >
-> > > > > > However, it would not address the general interrupt handler vs runtime
-> > > > > > suspend callback synchronization issue, which might still occur if
-> > > > > > events did not line up properly.
-> > > > >
-> > > > > I'm not sure I understand? The interrupts are enabled only when there
-> > > > > is a transfer after the PM counter has been incremented. When the
-> > > > > transfer completes, the interrupts are disabled, and the PM counter
-> > > > > should get decremented.
-> > > >
-> > > > OK, I missed that part.
-> > > >
-> > > > However, it looks like the probe leaves interrupts enabled.  Otherwise
-> > > > the issue at hand (dropping an interrupt on the floor after probe)
-> > > > would not have been observed.
-> > >
-> > > No, the driver is unconditionally masking all the interrupts in
-> > > probe. If the interrupt is still firing, it's because a i2c child
-> > > device driver has started a transfer, or it's a spurious interrupt.
-> >
-> > I think it is because an i2c child device driver has started a
-> > transfer, but I'm not sure what the exact sequence of events is.
-> >
-> > Suspend disables the controller AFAICS, so what happens when a
-> > transfer is started while it is suspended?
-> >
-> > > > > i2c_dw_xfer()
-> > > > >         # Increment the PM counter
-> > > > >         PM_RUNTIME_ACQUIRE_AUTOSUSPEND()
-> > > > >
-> > > > >         # Enable interrupts
-> > > > >         __i2c_dw_write_irq_mask(DW_IC_INTR_MASTER_MASK)
-> > > > >
-> > > > >                 # Process interrupts
-> > > > >                 i2c_dw_isr_master()
-> > > > >                 ...
-> > > > >                 i2c_dw_isr_master
-> > > > >                 ...
-> > > > >
-> > > > >         # Disable interrupts
-> > > > >         __i2c_dw_write_irq_mask(0)
-> > > > >
-> > > > >         # Done, the PM counter is decremented
-> > > > >
-> > > > > The pm_runtime_suspended() call in i2c_dw_isr_master() seems to be
-> > > > > there to cover shared interrupts, but I'm not sure it works like that,
-> > > > > so that probable needs to be fixed. However, the normal flow looks
-> > > > > correct to me. Maybe I'm missing something?
-> > > >
-> > > > The pm_runtime_suspended() call in i2c_dw_isr_master() most likely
-> > > > causes an interrupt is dropped, for example in
-> > > >
-> > > > https://bugzilla-attachments.redhat.com/attachment.cgi?id=2165085
-> > > >
-> > > > Dec 08 16:35:38 kernel: irq 27: nobody cared (try booting with the
-> > > > "irqpoll" option)
-> > > >
-> > > > as the following messages:
-> > > >
-> > > > Dec 08 16:35:38 kernel: ACPI: \_SB_.PC00.I2C0: Power state change: D3hot -> D0
-> > > > Dec 08 16:35:38 kernel: ACPI: \_SB_.PC00.I2C0: Power state changed to D0
-> > > >
-> > > > indicate a transition of the controller to D0 and it previously went to D3hot:
-> > > >
-> > > > Dec 08 16:35:37 kernel: ACPI: \_SB_.PC00.I2C0: Power state changed to D3hot
-> > > >
-> > > > So it looks like an interrupt triggers more or less at resume time,
-> > > > but before pm_runtime_suspended() in i2c_dw_isr_master() can see the
-> > > > change of the runtime PM status, so IRQ_NONE is returned.
-> > >
-> > > I would like to get a confirmation that a transfer has really been
-> > > started when this happens. Otherwise there should be no interrupts
-> > > coming to the driver.
-> >
-> > Let me paste the relevant log snippet without the call trace:
-> 
-> But the call trace really is interesting:
-> 
-> Dec 08 16:35:38 kernel:  ? arch_exit_to_user_mode_prepare.isra.0+0x84/0xa0
-> Dec 08 16:35:38 kernel:  ? do_syscall_64+0xff/0x4a0
-> Dec 08 16:35:38 kernel:  ? move_addr_to_user+0xd6/0x120
-> Dec 08 16:35:38 kernel:  ? ____sys_recvmsg+0x10e/0x200
-> Dec 08 16:35:38 kernel:  ? ___sys_recvmsg+0xd8/0x110
-> Dec 08 16:35:38 kernel:  ? __sys_recvmsg+0xa1/0x100
-> 
-> So it looks like i2c_dw_isr_master() didn't even reach the
-> pm_runtime_suspended() check.  It returned IRQ_NONE after the
-> regmap_read() calls which may very well be because the device was in a
-> low-power state at that point.
-> 
-> Dec 08 16:35:38 kernel:  ? _regmap_read+0x60/0x140
-> Dec 08 16:35:38 kernel:  ? regmap_read+0x59/0x80
-> Dec 08 16:35:38 kernel:  ? i2c_dw_isr_master+0x54/0x120
-> Dec 08 16:35:38 kernel:  ? eoi_ioapic_pin+0x29/0x140
-> Dec 08 16:35:38 kernel:  ? sched_clock+0x11/0x30
-> Dec 08 16:35:38 kernel:  ? sched_clock_cpu+0xf/0x230
-> Dec 08 16:35:38 kernel:  ? handle_fasteoi_irq+0xea/0x1f0
-> Dec 08 16:35:38 kernel:  ? sched_clock_cpu+0xf/0x230
-> Dec 08 16:35:38 kernel:  ? irqentry_exit+0x45/0x740
-> Dec 08 16:35:38 kernel:  ? do_syscall_64+0x37/0x4a0
-> Dec 08 16:35:38 kernel:  entry_SYSCALL_64_after_hwframe+0x76/0x7e
-> 
-> So it looks like the interrupt occurred when the controller was really
-> off with interrupts masked, so it really looks spurious to me.
-> 
-> But this means that the controller generates those spurious interrupts
-> when it is runtime-suspended after probe in 3 boots out of 4.
-> 
-> What can we do about that?
+I had some difficulties during my testing, partly because of the particular
+hardware/ bug, partly self-inflicted. I had thought that the one-line chang=
+e I
+wrote in my original report was sufficient to side-step the issue on my
+hardware, but it turns out that wasn't true. I am not sure which of my othe=
+r
+debugging related changes also contributed to "fixing" it, because I though=
+t I
+had properly cleaned up and narrowed down the diff to just that one-line
+change, but apparently not. In any case, insufficient patching on my part l=
+ooks
+to be why I continued to have problems on v6.12.121. If I use the patch you
+linked Sasha, and no other changes, I can boot (at least) v6.12.96, v6.12.1=
+21,
+v6.12.122, and v6.4.7-rc7 successfully.
 
-Many of the symptoms ring a bell of a misconfigured PAD (firmware bug),
-here is the thread about it (with the last few messages showing the root cause.
+https://lore.kernel.org/all/179543878283.1348.10115969159184460350@gmail.co=
+m/
 
-https://lore.kernel.org/r/51388859-bf5f-484c-9937-8f6883393b4d@app.fastmail.com
+-Matthew
 
-Can owner of the problematic HW try to revert
-9140ce47872b ("idma64: Don't try to serve interrupts when device is powered off")
-and see if it helps.
+On Monday, December 14th, 2026 at 6:01 PM, matt.doerr <matt.doerr@proton.me=
+> wrote:
 
--- 
-With Best Regards,
-Andy Shevchenko
-
-
+> > Could you check that v7.4-rc7 hangs the same way on these machines, and=
+ whether [2] fixes it?
+>=20
+> Yes I can confirm v7.4-rc7 hangs the same way. I applied the patch from [=
+2] and then v7.4-rc7 does boot correctly.
+>=20
+> > That points at a second change between 6.12.96 and 6.12.121. Could you =
+bisect that range with the write still commented out?
+>=20
+> Yes, I'll start bisecting that range
+>=20
+> [2] https://lore.kernel.org/all/179543878283.1348.10115969159184460350@gm=
+ail.com/
+>=20
+> Thanks, Matthew
+>=20
+> On Monday, December 14th, 2026 at 3:09 PM, Sasha Levin <sashal@kernel.org=
+> wrote:
+>=20
+> > > I can confirm that linux-image-6.12.95+deb13-amd64 works just fine,
+> > > while linux-image-6.12.96+deb13-amd64 through at least
+> > > linux-image-6.12.121+deb13-amd64 fail to boot.
+> > [...]
+> > > The issue starts with this patch: e9e726107170
+> >
+> > Thanks for bisecting this. The same change is in mainline as 72780f7964=
+68
+> > ("PCI: Always lift 2.5GT/s restriction in PCIe failed link retraining")=
+, and
+> > v7.4-rc7 still has it. It is already tracked upstream as a regression o=
+n a
+> > similar Intel PCH root port [1], and there is a proposed fix that resto=
+res the
+> > device allowlist [2], which has no maintainer reply yet. I'd rather tak=
+e the
+> > upstream fix on every stable tree than revert in 6.12 alone.
+> >
+> > Could you check that v7.4-rc7 hangs the same way on these machines, and=
+ whether
+> > [2] fixes it?
+> >
+> > > I tested v6.12.121 with the same `pcie_capability_write_word()` call
+> > > commented out, however it fails to boot.
+> >
+> > That points at a second change between 6.12.96 and 6.12.121. Could you =
+bisect
+> > that range with the write still commented out?
+> >
+> > Adding linux-pci and Bjorn.
+> >
+> > [1] https://lore.kernel.org/all/CALJR0nehJ5+d7MrPk8rxkNmee_1L5FFsvuF+-s=
+wK1nyJ7oJJ8A@mail.gmail.com/
+> > [2] https://lore.kernel.org/all/179543878283.1348.10115969159184460350@=
+gmail.com/
+> >
+> > --
+> > Thanks,
+> > Sasha
+> >
