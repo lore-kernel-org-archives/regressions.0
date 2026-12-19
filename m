@@ -1,99 +1,94 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.128.170
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1797719292;
-	b=AiogLqi0nG00OP4CgrI6rIwgyLiYDJRxZtzF1/CW9oVNFkC4wsHvw+IQqaSsAUpP6LW3
-	 ZhOPSJdr37rWJNcl0BLX+0c3unoK7qAJFt3LqxjdcHdS9ZPvxV/qVupPzHU3y7/IirlDB
-	 Am0no/RQ/bD6HLS7ARIU+DfIouw15dykoDGUWGvjocmPtoEd2iB4wNfcUPg2R8FvZPngi
-	 lHjvUiZGRhtPpzM+GzoWzN2Q3BV2VkkGRah1DHOEOHZONDkMZ5r7YzQi2O1S8cix01hkl
-	 IQG+IgtHjY9LZkgLabApm5snTQ6orVkAwoTbe4WmOGXlu17w8RKVwKd1br0u3Y0VbsQ==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797719292;
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.160.179
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1797722252;
+	b=I0BdofQwj88JnuW6ejx6eSOqYKbhpXDQY7LKNF4mEZI/BfMkHIgEhWMJ0pEndKSwh+z9
+	 OIxr4VMN2OP/U7oV3flizYPqLYF6lNaN9q79GvzwX5EOmGRuy0L/8PM9UmEyCQ97BGK7G
+	 hZbzuVdFdiVMFj1Cggl9Mfaheop+m4i7nE6473kG8hTMp/vSVw42qK0ll1lmUKPx8ZDQz
+	 hGKYjnJpP+BTi+RsIrM2uukZW8lEZFaiH4AxBUlHQg/SX6ZhCtXrWz/NGARxWcRL7q6p8
+	 gQSuFMPOEO04AP5AKtV3+G5O3opcleI+rQds0oHWWiQLkaOjy2VO/r4eOFzcuJRKo5g==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797722252;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
-	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
-	 Message-ID:Subject:To:Cc:Content-Type;
-	bh=Pr1Om7KuOWzn3Ob6fzZiz/orH1FMfVtxxpjs3y1Vi88=;
-	b=1lvWQdHd6nuPuo6Nn0/HkisnedBpjkPdCMIiFFlFuzwu/44HYjgNE9wnHxRYjzkxse0Z
-	 W9DVZhHSaantgiFRSxjTQklyRde9KSBShAmElhCtI4HiZCti8gycBeq/pKPljGRTD4wo5
-	 Ou8C3h8CGSb9zR/+ITF9uHDyAShbetXqGMIF/jRFOR9HylaJUPB5zR4bhPoNVswnnk3Ou
-	 qirGc5ezdyUq7WJXTYmSCIxIHzszKd1z5AtX/MkyrxjzTIc72Qh6gMN0mEt/XdSpEBIou
-	 m6lvXDp9yCf1b//djZozHF8G1xDpZJA9H6/XjJlSP+k6DuhERPD/uVlweDq1RaslV/g==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:Date:Message-ID:From:
+	 To:Cc:Subject:In-Reply-To:References:MIME-Version:Content-Type:
+	 Content-Transfer-Encoding;
+	bh=KdZ9W2/9NiL9nPDEiPtt6661bLWIUhrKn1oIqR5+dYQ=;
+	b=PgCFqKQ+AGsSaIz0qEOPfxDrNLYJUZXpVZfIGJbN2t1IbIQut28jehXp5JLK/xg9z10D
+	 BGkf4st9mBWzzwdyzd6ikFA5J2ogd3Zz5WDoIiDXrQrP5wJ1bKebTV8bsjF6aYLWv7D5R
+	 8ylldQNOqS2KpngZC0C8fG3Obx5HtnLCg9YAMxIM79bHOajVZNIV7lA3m4vaDVSROY0aS
+	 3RNj1ANCFc+BZ2U9cCTZRtx+EZFoPP/EmgCmbjkV262tUrdbGmnGuOIBotI0IzcxfgJ5s
+	 yRcZcdJwOjVRqbdiILPy+4BGe1nJSnyTsJOsul6VIkeEF2AYuXptcENdKl66DeOFxOw==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=ip5X6xSW;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.128.170
-Received: from mail-yw1-f170.google.com (mail-yw1-f170.google.com [209.85.128.170])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Bu5hxyiJ;
+	arc=none smtp.remote-ip=209.85.160.179
+Received: from mail-qt1-f179.google.com (mail-qt1-f179.google.com [209.85.160.179])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7B0B6606A332
-	for <regressions@lists.linux.dev>; Sat, 19 Dec 2026 22:28:11 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 7B0B6606A332
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B0F02606A6A7
+	for <regressions@lists.linux.dev>; Sat, 19 Dec 2026 23:17:31 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B0F02606A6A7
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=ip5X6xSW
-Received: by mail-yw1-f170.google.com with SMTP id 00721157ae682-8b8ef564b45so2778657b3.3
-        for <regressions@lists.linux.dev>; Sat, 19 Dec 2026 14:28:11 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1797719290; cv=none;
-        d=google.com; s=arc-20260327;
-        b=BtU/zvLdJJ0PXQ2HnZRMQlJixcYmweMmUQoJcW7/XLnHVv5bHgp1IH/zYgnPPFgCfJ
-         Olf2MV+mQLZzPIj++7/w8637V/xgDcI7m4zeVfW/3RR/9avTqh9R4X67m0jV0fU1JSQR
-         qGRhQH27KhFXP62IC2iRuWn9kRLW3JGJKOrOZU+bVpfW3WpXmXLY/7j/+ZsDXA9/LIQN
-         ymR4Z/ZsauS96sb1bKgFVBakV5rLR/bSqA7XGqJJywJ/uIQ1oa7JqMqYxXDDUwUbpjh1
-         nfsH3tLeMyJ1KLUSOTXFpIgUeAiSDWmSq1J9zWoXed5lZm7gDMSAHrXDvn2L6f7blb7W
-         eDPQ==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
-        h=cc:to:subject:message-id:date:from:in-reply-to:references
-         :mime-version:dkim-signature;
-        bh=Pr1Om7KuOWzn3Ob6fzZiz/orH1FMfVtxxpjs3y1Vi88=;
-        fh=QAvTJ1i8Z2djOyegDv9APlsMo1sP9ASDKZh/yZh4xfw=;
-        b=fPB1CaMue7vV7C7ke8lJkaK9rb8jTrfYuP5FcZxZLlkhc7VmVEfAIoXnSaK0qu24mu
-         U6KndnjDGtS6zkKNMd8q/2K2jopsYQCaYm+eddbVXt4xRL6MIcltigOZDDoAiFt8Fm4L
-         PsGLxK+Oj5m3CuAsoowI1vXpG8YyFkg0gfr0XqbRs5bui4kcUNVp/N0M0HgRQmsqgY7G
-         oCV9Ej3vIMSYRGwYgeculADWi645b8lRF+LDx3eOoJkD0qsknZ9ZvqBAdSaSfWX5uUTW
-         gmmWmEbhtJTKMSvtZwmINxpbEmjB2FaLHhOPwNW0Gpw6vS3JGLEL10qS8+tZunZLmRpQ
-         4NhQ==;
-        darn=lists.linux.dev
-ARC-Authentication-Results: i=1; mx.google.com; arc=none
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Bu5hxyiJ
+Received: by mail-qt1-f179.google.com with SMTP id d75a77b69052e-560479d5bbfso32311561cf.2
+        for <regressions@lists.linux.dev>; Sat, 19 Dec 2026 15:17:31 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797719290; x=1798324090; darn=lists.linux.dev;
-        h=content-type:cc:to:subject:message-id:date:from:in-reply-to
-         :references:mime-version:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=Pr1Om7KuOWzn3Ob6fzZiz/orH1FMfVtxxpjs3y1Vi88=;
-        b=ip5X6xSW1H2xxsdYQWxmRRa/403m39BXHe7greVfQz0XaVum6oi8Riube3xgDCcgE8
-         VgDOP4G+kxHgzTx6G+hEhmeysfyGk4zvu/wqR76DyhDqEITb4I37xxCsDUYf8j59E3sj
-         2CBRlOTd/zm/OvloEwkGmW01nGmql6Ep+wXKiwdQpcGCAg3kH4NE89+eyl3AVdSwgyuT
-         06uGLJwah9HE8xyVVO7lz+I9mMo+7APRSH4oglGCM/6oK3A0TiOWEHwm+0JlyTHG5jtN
-         rnr22AW/FEP+wbAaen/MCiV3NNkEeeRQM0eWKdr0Js+yQmEXWEBLmT0Vf67r49ap6MRQ
-         +iHw==
+        d=gmail.com; s=20260707; t=1797722251; x=1798327051; darn=lists.linux.dev;
+        h=content-transfer-encoding:content-type:mime-version:references
+         :in-reply-to:subject:cc:to:from:message-id:date:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=KdZ9W2/9NiL9nPDEiPtt6661bLWIUhrKn1oIqR5+dYQ=;
+        b=Bu5hxyiJi9+P2juErqa551I/WgNYZBXg+ieONnGAm7qVMqoCF2jckRw4QdH6xzTOts
+         rqo3h/GzzvrsZNQWLnlHSffENgA8XEVB4Kihf4GofXQlpCdnxkEFpF1c3PqCqFVyATqC
+         03xojfqRltKbut/3ZxwGZ993UYm1NlM4WYESosw4gNh/84BeYxCS9ivrw7kxAfUwKVTl
+         IveBYmZOgCzxH0ifsGbewa+HdploTG7p83q7u+b0HoiEAjOM8WFHX/kQO8ZQEjD8ejjQ
+         Og34Z1ROcJTfUbC6I78+ApbMq/XKmK1fN+e3NMTMLNduNM9eaVGy7khvqJiKSaou4vgH
+         Q+CA==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797719290; x=1798324090;
-        h=content-type:cc:to:subject:message-id:date:from:in-reply-to
-         :references:mime-version:x-gm-gg:x-gm-message-state:from:to:cc
-         :subject:date:message-id:reply-to:content-type;
-        bh=Pr1Om7KuOWzn3Ob6fzZiz/orH1FMfVtxxpjs3y1Vi88=;
-        b=kUm7Z7bWiCtbHS+urWaKYE8ZfHDAW0vfgTu7mOfnYDfl5hkKFodRq9JTnZPG0O3dwW
-         RBytrBpARDd9yPlOZFozrBWGvbanjcT3d6+vpw8anE0TAn7aISQPlMSnN9ILLdkSmG5P
-         fKi9otUkusuiURiAy/9vcSSVwomOjTxniFZvOqJJYSykGb7oWwD7MaVTQbsGNLsAREsV
-         63gfIZP5vqIeabtBGnSslQcpNRRVusQxMQi7wuMiuXIl/joyH1vuCkt248E0FPiVKeHg
-         pXg6B2VhcVXJJdSsb6utZ5viJ3Re0aP2QRafzpZdS/ShxURLEdeOUM5pV0a/xOjdYZsu
-         bHQw==
-X-Forwarded-Encrypted: i=1; AL+hErFFezl/nkS/3I8Ak4x13CCt/3jTW1Yp3jwRm4n1Ii9QKgPz+Y6iFTG+TskiettpZDo+voPrDrfY0uKfbQ==@lists.linux.dev
-X-Gm-Message-State: AB4q+uEtIY5SAxzjNomCjOvn0UhOQyJ/JK4LJB0SpgU6dpk0btQWsCmc
-	td5Wd2xhXPmvPAB+t6qwphoKdOmtMbg6Y/RuuzLSr+HlFLz2qNlQ/b/k3kgnIvXpxOErTodbE2Z
-	U+OuOnLeR9oxhL2ZSSOFPaJkA/j2HeZw=
-X-Gm-Gg: AZFdTZcxim07yP03eI6VLWQs9xNg5/0DXuAHqx7NLO891XfzV9NIjTwVA436VeQDS6C
-	Go1EshuLs+H1grPu1TbH+QcSY6BGbYibqyxDZW25IFTFy/RYgvtCjHwSDIJukixMJ3/mlsfw6Wj
-	g2bovNoYhme7aCULoRi4HBM+LW/71M1RVdwHeapkX6joFB5j0Uxe6JL/07Bmj9Em0GBWUnJVfJN
-	AVuAG62ztpLGWdgyAV9VBkcdxJV0XCpV023i8E15xZSJV3y5vft9osayUKGAObztwr1dT9E3ZqX
-	+VZMKLoHPig2YL+ba6J9CPXPMNbDHeDBAsrlbA5svT87DIsUbjcNs09rSjoYx0ZMlIjvFfZ6kpT
-	8QFkSdc1Z21FPfm4MdONNfi6R5Pf0vAj1r68/Doa95/0WPyFDbtxfN4dU
-X-Received: by 2002:a05:690e:1385:b0:67d:a511:5e71 with SMTP id
- 956f58d0204a3-681d9f7e39dmr701031d50.150.1797719290336; Sat, 19 Dec 2026
- 14:28:10 -0800 (PST)
+        d=1e100.net; s=20260707; t=1797722251; x=1798327051;
+        h=content-transfer-encoding:content-type:mime-version:references
+         :in-reply-to:subject:cc:to:from:message-id:date:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=KdZ9W2/9NiL9nPDEiPtt6661bLWIUhrKn1oIqR5+dYQ=;
+        b=kjryXvn0pr0C7vZC24j/ltDmLsxvwViiGLJ1/AhoXl7FEn+2FcEdiIMOs92LiJaQWi
+         pwC/W86tG+ibRnIHPEPjqnzkHBEjDoVWZaRnhHaewJOmz3zpr133Kd5I+VLb4g2QcPYs
+         RCB3NaXqELg4yqlisI7Z5HOB8hwF/No0mvq9p0ujan5Jbw7z0QJynG+7tzJy32CVkDHO
+         4lyNDhqTvlyfULEB4kC38id6oCJB7Tr4m1U6pKtzuFIKK88qCaY4ywkjPKXogjMmUqjH
+         bmpCsYkzvgK1rJII3dpX57cBhDQ9+7P2ndrDUh7dr7V9HlzXIOp7WHFsuwpFNIog1+hQ
+         v+7g==
+X-Gm-Message-State: AB4q+uGOgRAtHZLQ6aEOoPCSfLk99g8WMaAef9AvwSGMI09YF+3Adk4I
+	mVYUOvz5of+yISgHmEKKYbWaYyidwxGONNzSDPketqwj5fq1DkZnl0Xrztz9Vn/uiAI=
+X-Gm-Gg: AZFdTZe9UhHiRg0vCQxi+OObR+ihNzgbVzECSwloAWLB2rLqxxMTALGLPg8EbD0rOwB
+	9jxY1wN/m6FloD0Bc5stKZmN6rkz194/yG5loO28vWhA6ZNzTT970LkHWVjACJjVogAvyFE0c6D
+	d32BjnOc9Wb/18g2SM3H+Jm3hUE6zwzdXuEvcfr+Tszey3lm9n7Dw8nYM051I/KrC8Ed9NQPTFB
+	n6Oy/uNbr+bMNTY/zYPCr32owzg/TMAKVC1NRevV4/+KyNmGqRDJr8RN/SRnrQvl1jJgRqaLw6M
+	iHg9hjk3YNRtzVxCrtu9BBEOoQ1nTHve4uGOHRKeCB2EoB39BlLeuflwyOpcuejGe02p2nm7p+v
+	TeLJ5OrJcAs5MsuqlrSVeOM6fchWf9K24F6Vp9dbZqAbgkma17/kA6ph97hTI9iitCNF5DPX+kB
+	WFz9Vz9djgcWhU9UsClEXcftyCwe4l9Khkbc79xCaCsGO/CrcCSOKt8A25WeA+dJ7KRDdANCAp2
+	8Ggn9qHNC77CwzPltYG0o7dGySwpkP2/nC4n7FTXUKudiIATFdqxexpyUkZj85qEdorgtRwebVb
+	G38xNHkwWAij2L5zBEYgxEx5F0DQqwC+8SLc+HtIT5I//NHvvW/gzkzQsaXWK/by1nltR5AgYCn
+	dFKY+PXfJUDcreMhtj8Fni2GYyQ==
+X-Received: by 2002:a05:622a:1901:b0:560:2bdb:191 with SMTP id d75a77b69052e-5606a69476fmr47994261cf.67.1797722250425;
+        Sat, 19 Dec 2026 15:17:30 -0800 (PST)
+Received: from localhost ([138.197.109.108])
+        by smtp.gmail.com with ESMTPSA id 6a1803df08f44-92484c67a98sm1064666d6.43.2026.12.19.15.17.29
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Sat, 19 Dec 2026 15:17:30 -0800 (PST)
+Date: Sun, 20 Dec 2026 02:17:27 +0300
+Message-ID: <3ad24a08cc810be1326ad6ed198f9546.ndokutovich@gmail.com>
+From: Nikolai Dokutovich <ndokutovich@gmail.com>
+To: BC <bencouriel@mail.com>, linux-block@vger.kernel.org
+Cc: regressions@lists.linux.dev, Jens Axboe <axboe@kernel.dk>,
+	Keith Busch <kbusch@kernel.org>, Christoph Hellwig <hch@lst.de>
+Subject: Re: [BUG] 7.3-rc6: GPF in __blk_mq_do_dispatch_sched - kyber returns
+ entry from empty khd->rqs list
+In-Reply-To: <58cade69-419a-45bb-8a81-01c080dd25ab@mail.com>
+References: <58cade69-419a-45bb-8a81-01c080dd25ab@mail.com>
 X-Mailing-List: regressions@lists.linux.dev
 List-Id: <regressions.lists.linux.dev>
 List-Post: <mailto:regressions@lists.linux.dev>
@@ -103,162 +98,89 @@ List-Unsubscribe: <mailto:regressions+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:regressions+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-References: <20261219023133.45-1-ndokutovich@gmail.com> <CABJonzb9P2sQ9gOPLV-A=bonpd2D+d1kRqNyh_9uR1J647DH1Q@mail.gmail.com>
-In-Reply-To: <CABJonzb9P2sQ9gOPLV-A=bonpd2D+d1kRqNyh_9uR1J647DH1Q@mail.gmail.com>
-From: Roman Rus <rus.roman@gmail.com>
-Date: Sat, 19 Dec 2026 17:27:59 -0500
-X-Gm-Features: Aa3M54qhptAZ5WZlCgkLfcOPSfobMYso63eDaVSPfdtEcikc7BjHO7p0ad8Oa0M
-Message-ID: <CABJonzaHQSWPR1fs6Hqi=UgLunxuSds8iJ+LWsmUC3wxMDZTEw@mail.gmail.com>
-Subject: Re: [PATCH] netfs: Retry atomic copy after source pages are reclaimed
-To: Nikolai Dokutovich <ndokutovich@gmail.com>
-Cc: David Howells <dhowells@redhat.com>, Paulo Alcantara <pc@manguebit.org>, netfs@lists.linux.dev, 
-	linux-fsdevel@vger.kernel.org, linux-cifs@vger.kernel.org, 
-	regressions@lists.linux.dev, linux-kernel@vger.kernel.org, 
-	stable@vger.kernel.org
-Content-Type: text/plain; charset="UTF-8"
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: 8bit
 
-Hi Nikolai,
-
-I tested your patch against my isolated two-VM CIFS reproducer using
-identical v7.4-rc5 builds (kernel 7.4.0-rc5-cifslab, same .config,
-taint=0, separate fixed-kernel Samba 4.17.12 server VM on 6.1.0-54)
-swapping only the signed netfs.ko module (pre-patch blob 42ca521fcad3,
-patched blob cab03444b9d5).
-
-1. With controlled memcg reclaim pressure and default dirty ratios
-   (MemoryHigh=2500M, MemoryMax=4G, MemorySwapMax=4G,
-    vm.dirty_ratio=20, vm.dirty_background_ratio=10):
-   - Unpatched: FAIL, write() returned -EFAULT at 2,782,920,704 bytes
-     (netfs_perform_write returned -14; source buffer readable and
-     matched; ~4.6 MiB swap; high 166, max 0, oom 0).
-   - Patched: PASS, full 10 GiB (10,737,418,240 bytes) copied, fsync
-     and SHA-256 verified in 292.3s (~4.6 MiB swap; high 31009, max 0,
-     oom 0). A kprobe on the new copy_failed branch recorded 2,432
-     retries (2,445 in kprobe_profile) with zero negative returns from
-     netfs_perform_write across 24,883 calls.
-
-2. With my original lab settings (MemoryMax=4G, MemorySwapMax=4G,
-   vm.dirty_ratio=80, vm.dirty_background_ratio=10):
-   - Unpatched: FAIL with -EFAULT at 4,598,005,760 bytes (no OOM).
-   - Patched (2/2 runs): hit copy_failed 36 and 13 times with zero
-     negative returns from netfs_perform_write across 4,403 calls, but
-     then hit a memcg OOM kill at 4,616,880,128 bytes with
-     file_dirty=4,261,412,864 and file_writeback=12,582,912.
-   - Note: this same memcg OOM also occurred earlier on unpatched 6.10
-     when avoiding -EFAULT via mlock (file_dirty=4,276,813,824), so it
-     appears unrelated to your retry patch (just dirty cache exhausting
-     the 4 GiB cgroup once -EFAULT no longer aborts the write early).
-
-With the caveat about the separate dirty_ratio=80 + MemoryMax=4G OOM
-above, your patch fixes the CIFS -EFAULT regression in my tests.
-
-Tested-by: Roman Rus <rus.roman@gmail.com>
-
-On Sat, 19 Dec 2026 at 01:29, Roman Rus <rus.roman@gmail.com> wrote:
+On Sat, 10 Oct 2026 18:44:21 +1100, BC <bencouriel@mail.com> wrote:
+> I hit a general protection fault in the blk-mq dispatch path with the kyber
+> scheduler on 7.3-rc6 ...
 >
-> Hi Nikolai,
->
-> Sorry, not a kernel dev here :)
-> Tried to run some repeat tests on my proxmox using the same
-> `7.4.0-rc5-cifslab` kernel, with and without your patch:
->
-> | Result | Unpatched | Patched |
-> | --- | --- | --- |
-> | Data written | 4.28 GiB | 4.30 GiB |
-> | `EFAULT` | Yes | **No** |
-> | Retry branch triggered | N/A | **36 times** |
-> | OOM killed | No | Yes |
-> | Full 10 GiB copy | Failed | Incomplete |
->
-> Will try to get more details, but Codex is refusing to do anything,
-> considers it cyberthreat
->
-> On Fri, 18 Dec 2026 at 21:31, Nikolai Dokutovich <ndokutovich@gmail.com> wrote:
-> >
-> > netfs_perform_write() faults in the source iov before grabbing the
-> > destination folio, then copies with copy_folio_from_iter_atomic().  The
-> > faulted-in pages are not pinned and can be reclaimed again between the
-> > fault-in and the atomic copy, for example while waiting for the folio or
-> > under memory pressure.  If that happens, the atomic copy can return zero
-> > and netfs_perform_write() returns -EFAULT when no bytes were written in
-> > the syscall, even though the source buffer is valid; retrying the write
-> > with the same buffer succeeds.
-> >
-> > This was reported for CIFS buffered writes under memory-cgroup pressure,
-> > where the write fails with -EFAULT after several GiB while the mapped
-> > source buffer remains readable afterwards.  The bug was introduced when
-> > netfs_perform_write() was added in v6.8 (c38f4e96e605); 9p has used this
-> > path since then, while CIFS only began routing buffered writes through it
-> > in v6.10 (3ee1a1fc3981, "cifs: Cut over to using netfslib"), which is when
-> > the regression appeared.  On the unpatched kernel the same race can also
-> > end the syscall as a short write.  The failure is reproducible on 9p with
-> > concurrent reclaim of the source pages: write() returns -EFAULT and a
-> > retry of the same buffer succeeds, so the same mechanism can explain the
-> > reported CIFS regression.
-> >
-> > Mirror generic_perform_write(): on a zero-byte atomic copy, unlock and
-> > drop the folio, reduce the chunk size if allowed, fault the source pages
-> > back in on the next iteration and retry the loop.  Only return -EFAULT
-> > if the source pages cannot be faulted in.
-> >
-> > At the minimum chunk size, retries continue until the source pages stay
-> > resident or the task is interrupted.  Each retry passes through
-> > balance_dirty_pages_ratelimited_flags(); when that does not return an
-> > error, cond_resched() allows the task to reschedule.  Signals are checked
-> > after acquiring the folio.  A genuinely unreadable source still returns
-> > -EFAULT at the loop-top prefault when no bytes were written, and partial
-> > progress is returned as a short write.  On the same base kernel with this
-> > patch applied, the 9p reproducer completes 2048 MiB without -EFAULT, with
-> > the invalid-buffer, resident-buffer, fsync and readback controls passing.
-> >
-> > Reported-by: Roman Rus <rus.roman@gmail.com>
-> > Closes: https://lore.kernel.org/regressions/CABJonzZYerAPD02qvdDUh+RJBYeL7ps9M6p+cBRcC_F671auYw@mail.gmail.com/
-> > Fixes: c38f4e96e605 ("netfs: Provide func to copy data to pagecache for buffered write")
-> > Cc: stable@vger.kernel.org
-> > Signed-off-by: Nikolai Dokutovich <ndokutovich@gmail.com>
-> > ---
-> >
-> > Roman, could you please test this patch against your original CIFS
-> > reproducer? I reproduced the same failure mode on 9p, but have not yet
-> > confirmed the fix with your CIFS workload.
-> >
-> >  fs/netfs/buffered_write.c | 16 ++++++++++++++--
-> >  1 file changed, 14 insertions(+), 2 deletions(-)
-> >
-> > diff --git a/fs/netfs/buffered_write.c b/fs/netfs/buffered_write.c
-> > index 42ca521fcad3..cab03444b9d5 100644
-> > --- a/fs/netfs/buffered_write.c
-> > +++ b/fs/netfs/buffered_write.c
-> > @@ -368,6 +368,20 @@ ssize_t netfs_perform_write(struct kiocb *iocb, struct iov_iter *iter,
-> >                         break;
-> >
-> >                 cond_resched();
-> > +               continue;
-> > +
-> > +copy_failed:
-> > +               /*
-> > +                * The source pages can be reclaimed after the fault-in above,
-> > +                * e.g. under memory pressure, in which case the atomic copy
-> > +                * above can return zero.  Drop the folio, fault the source back
-> > +                * in on the next iteration and retry instead of returning
-> > +                * -EFAULT.
-> > +                */
-> > +               folio_unlock(folio);
-> > +               if (max_chunk > PAGE_SIZE)
-> > +                       max_chunk /= 2;
-> > +               goto retry;
-> >         } while (iov_iter_count(iter));
-> >
-> >  out:
-> > @@ -384,8 +398,6 @@ ssize_t netfs_perform_write(struct kiocb *iocb, struct iov_iter *iter,
-> >         _leave(" = %zd [%zd]", written, ret);
-> >         return written ? written : ret;
-> >
-> > -copy_failed:
-> > -       ret = -EFAULT;
-> >  error_folio_unlock:
-> >         folio_unlock(folio);
-> >         folio_put(folio);
-> > --
-> > 2.43.0
-> >
+> Decoding the registers:
+>   RDI = ffff8a2843ebe800     struct kyber_hctx_data *khd (khd->lock)
+>   RDX = ffff8a2843ebe818     &khd->rqs[KYBER_WRITE]
+>   R09 = ffff8a2843ebe7d0     rq = list_first_entry(&khd->rqs[1]) on an EMPTY list
+>                              (rqs - offsetof(struct request, queuelist))
+>   RAX = cccccccccccccccc     rq->q, read from the slub red zone before khd
+
+Hi BC,
+
+I have been investigating your Kyber crash report.  I reproduced the same
+fault signature on master at f9a8dc781b30 in QEMU with a local test hook
+that forces an out-of-depth bit in a depth-1 kcq_map; ordinary I/O
+stress did not reproduce it, and I have not established how that state is
+reached in normal operation.  I am looking at a possible defensive fix,
+but first I would like to confirm the state at the crash.
+
+Since you kept the vmcore and offered to run crash(8), could you look at
+the failing write queue?  The register decode and the attached dmesg agree
+with the crash site you identified: with 16 default hardware queues and 16
+CPUs the default map likely gives each hctx nr_ctx == 1 and each kcq_map
+sbitmap depth 1.  A kcq_map bit set for an index outside that depth (or a
+set bit whose kcq list is empty) would make sbitmap_any_bit_set() true
+while kyber_flush_busy_kcqs() moves nothing; list_first_entry(&khd->rqs[1])
+would then return a bogus request pointer, the empty list head minus
+offsetof(struct request, queuelist) -- an address in the SLUB red zone
+just before khd (0xffff8a2843ebe7d0 in your dump) -- and the next rq->q
+dereference reads the 0xcc poison.
+
+The key datum is the measured kcq_map depth and the raw write-domain
+word.  If the reported kcq_map[1].depth is 1, any surviving bit above
+bit 0 in word & ~cleared is out of range.  A zero word (or a cleared
+bit 0) is also compatible with an in-range bit 0 whose list was empty:
+kyber_flush_busy_kcqs() clears bit 0 even when it splices an empty list,
+and the snapshot can differ from what dispatch saw because khd->lock was
+released before the fault.
+
+At the crash, RDI was khd = 0xffff8a2843ebe800 and RDX was
+&khd->rqs[KYBER_WRITE] = 0xffff8a2843ebe818.  If the vmcore debuginfo has
+the kyber struct types, could you run:
+
+  crash> struct kyber_hctx_data 0xffff8a2843ebe800
+  crash> p -x ((struct kyber_hctx_data *)0xffff8a2843ebe800)->cur_domain
+  crash> p -x ((struct kyber_hctx_data *)0xffff8a2843ebe800)->batching
+  crash> p ((struct kyber_hctx_data *)0xffff8a2843ebe800)->kcq_map[1]
+  crash> p -x ((struct kyber_hctx_data *)0xffff8a2843ebe800)->kcq_map[1].map[0].word
+  crash> p -x ((struct kyber_hctx_data *)0xffff8a2843ebe800)->kcq_map[1].map[0].cleared
+  crash> p ((struct kyber_hctx_data *)0xffff8a2843ebe800)->rqs[1]
+  crash> p ((struct kyber_hctx_data *)0xffff8a2843ebe800)->kcqs[0].rq_list[1]
+  crash> p &((struct kyber_hctx_data *)0xffff8a2843ebe800)->kcqs[0].rq_list[1]
+  crash> p ((struct kyber_hctx_data *)0xffff8a2843ebe800)->domain_wait[1].wait.private
+  crash> struct blk_mq_hw_ctx.nr_ctx <domain_wait[1].wait.private value>
+
+The struct dump and the p commands above cover the other rqs[] heads and
+the write-domain kcqs[0].rq_list[1] head; for an empty list both links
+should equal the address of that head.  The domain_wait[1].wait.private
+pointer is the hctx; its nr_ctx confirms the depth (map metadata is also
+in kcq_map[1] above).
+
+If those types are not in the vmcore/debuginfo, a few raw reads are enough.
+If the build layout matches your register decode (rqs at khd+0x08, kcqs at
+khd+0x50), the write-domain sbitmap map pointer is at khd+0x88:
+
+  crash> rd -64 0xffff8a2843ebe888 1
+  crash> rd -64 0xffff8a2843ebe818 2
+  crash> rd -64 <map pointer from the first read> 1
+
+The first read gives the map pointer, the second shows the two rqs[1]
+links, and the last is the raw bitmap word.  Please also include the
+cleared word if you can verify its offset in struct sbitmap_word.  A
+partial answer is useful if some commands cannot be run.  Please redact
+any sensitive information before replying to the public list.
+
+One other question: that kernel had "a few local non-block patches"; did
+any of them touch the allocator, memory layout, or the kyber/blk-mq paths?
+Also, do you happen to know the last kernel version on which this workload
+ran without hitting the issue?
+
+Thanks,
+Nikolai
