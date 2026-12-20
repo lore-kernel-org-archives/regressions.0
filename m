@@ -1,84 +1,84 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.222.174
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.219.53
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797795653;
-	b=Ct8/u2qEzjF3R3N3lrxHaWVMEgeOjeTUbIHSF9RR0FZopxah90teuObDxhJaWHzIB4M5
-	 5Skaipx/uOvlxJkjZcdSi5pjpaVrN1Y5FDCrmYfL0yxWnoncwO74sUTQpQtllnRM8zrYz
-	 jOVgWJkxrXueKapUKcA/ykyPEJDzLAePh6ulxoJJhdEzIW56FHWXxrVLZ3w94vCgy3GZ4
-	 Dz0Mh4o4IJRQ2p4MWrwBIM6zfh0+bAcxX9mYeCOuTPckBI+jbpydLMP75nqpmNzyB16xw
-	 dtRyyus2P9ufCuTHWl5RSlJjVxtsYulZglJ2qjRrgPz7oXKRBR8cTqeH81lBrN/cMkQ==
+	t=1797795656;
+	b=fm2X13WGRtQGyI7tvcSEuoKt8qva1N12VVBaaHu42sePM432/+hcubdcQu4QvdTjIVIc
+	 uNilydGlhnLyIWoyycTYjeAAaQ+jeG4FvJrZBCKQ+WtsczYY8tNFCQBVWp1CN6b0Vn7M0
+	 qbZVqLQ0GeP07bivONwldOL0tBYOkAF/duqN1Td3VM/Ig9OmLO/eCOiJbYSfj1yGEThWS
+	 0cpDKMHe7femuKk39rasVzo4SO0JiBM2FbTrqyKOIKUNGL2beE9w+uDxTUiwQjHX0yleT
+	 XPjJ/MtY+CIImFlx5nOpM54Mpz75mlLb8OW9KNURuq/j8HI+rk4l17zxfh9suTsq25Q==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797795653;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797795656;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
 	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=jwY4upqZtJeExt8RkrAg+erSIin36vLTBcn6Nr5dI9M=;
-	b=vtys7SYH4jIqsGvCO+qWDCtuUKZgaxLbmZdS4uhMyMRiiw505Ir9MYWulxupEOyk2OwE
-	 Jc+dA/f0n3IyNwqt9VDF5M3F9YkOexA0OQ284W8gQV3D3mqYEhhCUiulPRWf8S+vKZtgX
-	 1StET/wK2GEEy4nHsuL8S95TZ16BdZJvZL7fO35EDver7axCB5ThpKAI1i5fIOJwoHjYG
-	 afEV0iM265UpSSJVObWuvNQpsQdrQT1xxdNkMweV7CiV1L3pW0L6YVKQ1Q6lcPfJDQKrP
-	 p5abeJvKgkZtdpPUL5nO2vMJePLNxWiLF3QV52B+8j3AQrGUNxyqxB2pRRqRdorPQgQ==
+	bh=tC0kU+dCght37i017t26gXvwySEIR7dsUhIT+S4xRHc=;
+	b=Oay2RjlobkvrRJZAkHrsKZ1ByNe+RMuNsfyfXTdLmNlkM6TkvoUi7FQuUZhcLa1Tln1U
+	 UQIp0PniWbtPzKz6f6aqt3nX+UflIK1130UaTtWM/iQG4F5jFK8Sb6FdIMH2IkzMxaZT+
+	 c1OEoD1xybeJ7+OI5HuecNPDCPY3p1iwwbvhaKuYhwsBGIxORFZmdumVzTun2ly9y5Cor
+	 x6/Y+Zkm9RyDiZIpvDvY23A4N1KR58RrOvBldxUoyJqW62kjP7VTxP4KCfGgzCg4ycvXS
+	 8cYKZHY4nNA/biTbPcEj1VjBsjU29iL6bUdCRJKg4K2+cdOl28lClOdwHV8Sad5SB+g==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=ueJAa6GD;
-	arc=none smtp.remote-ip=209.85.222.174
-Received: from mail-qk1-f174.google.com (mail-qk1-f174.google.com [209.85.222.174])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Hqr5Ujjz;
+	arc=none smtp.remote-ip=209.85.219.53
+Received: from mail-qv1-f53.google.com (mail-qv1-f53.google.com [209.85.219.53])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9F54C606A33D
-	for <regressions@lists.linux.dev>; Sun, 20 Dec 2026 19:40:52 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 9F54C606A33D
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9DA31606A332
+	for <regressions@lists.linux.dev>; Sun, 20 Dec 2026 19:40:55 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 9DA31606A332
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=ueJAa6GD
-Received: by mail-qk1-f174.google.com with SMTP id af79cd13be357-94c649bfeb0so351565885a.3
-        for <regressions@lists.linux.dev>; Sun, 20 Dec 2026 11:40:52 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Hqr5Ujjz
+Received: by mail-qv1-f53.google.com with SMTP id 6a1803df08f44-9248aec7696so2070166d6.0
+        for <regressions@lists.linux.dev>; Sun, 20 Dec 2026 11:40:55 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797795651; x=1798400451; darn=lists.linux.dev;
+        d=gmail.com; s=20260707; t=1797795655; x=1798400455; darn=lists.linux.dev;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=jwY4upqZtJeExt8RkrAg+erSIin36vLTBcn6Nr5dI9M=;
-        b=ueJAa6GDyfZQwNkwiWYPQoYYd76uW+HEgqsfc7ddSXhkSUHqVKbr6EzsE6MWU7YKUe
-         ffUgnyrWqVemOt2QAMtLEOhDELonHUd3TK6e3unKv4ReDXm6THSRu2aLSQLdKjjX2s0O
-         ptaDEr36cq0GZVfks+KOiZ+OAnUripgL0qmIZ5GnuerOlF5LF2vApx1xtS9etMbgMyxO
-         budLBLsI14iFu1Jv9Vk7YCDCGa9JjJMrdVvRtkpn7YFn+h6fzkSrDe3d5rk8ZtEGEYLv
-         m61HlrhLvLYv5oPY/MgCETUGmbltX0ypy1IPXG5iCrPR59pumuv4a/lMn/eUy3DVS6Cp
-         88pQ==
+        bh=tC0kU+dCght37i017t26gXvwySEIR7dsUhIT+S4xRHc=;
+        b=Hqr5UjjzV+k3WvFWuTjCmO960Lvo8UpTURHYVUw8oUdhopVmH7Xmhj/LeA6vY56kEH
+         4+kP3hu9p5WOf0qPu2wHQrYAO9rAVMgsn2EnlghRnRGrj+DQxbrTVIRqLa8GVqk+N1C1
+         WbV0dY7/qBtR+87/xslIRulrKzx3IXWmJt3WqAiylioyTyow1qNmbbKoQKOpEVXdKghj
+         Jqjx/eA6DTrNfkhzzAeEQq7Mxi6ZA5WerxIvEr6fe4biUL4S3i6Ip1TCRkuFyzAyfBCf
+         vk7ASf85RDyU2t57J44TkaeG2tPqTJVwygAnXr6iMEKY4wC1F3t4NqdXy0Hmevd5AaVC
+         1IMQ==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797795651; x=1798400451;
+        d=1e100.net; s=20260707; t=1797795655; x=1798400455;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
          :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=jwY4upqZtJeExt8RkrAg+erSIin36vLTBcn6Nr5dI9M=;
-        b=QdBdOi9Jwq7VKdY+jnInDlDXIF8cSiJ88bTYxgWmRTD2ZA+mcReSxVfGECn4W8tkr5
-         zLawSz7Er1UNq+696fN48ETl/hgd4MMR1Xg5ftVdEXh6vP+LNnC+VnMsfTavlK5xrR+w
-         Xl4SHRcn7D3FzdzOsx7BmZw+juQf+MCjAv1Gv40hk9IjvSIOhU2tJL6OOQDGh5XAOXra
-         PabNv7i+jAoj7C9ZKjZYK2ibLdbmcx2pByWUCZhSC0p/Iu+uZhKQnXTmNlpXTNgcnTC6
-         OSQ3mzEHvrRJAof/OhZb3BxRmi26rLZQASK0F+mWt10SbkoZomxPk6BmEGAF43wsw4Ja
-         jLQA==
-X-Forwarded-Encrypted: i=1; AL+hErEPANzQwWHqFhlQ7iiN8+jQLqb/OZTvVYm3+Zz9rWnKXouQUXRvOetq/C+Q+6eefspSW4mYeCl/XGF56A==@lists.linux.dev
-X-Gm-Message-State: AB4q+uEaBeVdg2Y6NWofA+uxZaaQ+0Gv6T8mGntTvwq2QJslsVUiME3a
-	Hcj74rkL+NPOCtnwOmu0465/+00kJZbbnZMTENVawwJTj8owA/Bk0EUK
-X-Gm-Gg: AZFdTZd/SiJeQ5tss5KSYA5e+NTalcPJNPBxOE3hLF0PZ2uevmQW1uMTzDsi6nTHsFL
-	xUbbUR+/ciZCHj1Rf/RUKoDq7/bFOBbZq0mn65nVRbyOuPTFhq1Nvb0TcbO5RaF0TlTodsLvUfO
-	ZXYYaIA5xhxe6ePW6GiW+o5fHY8d3OxUyV3d52wihz0i+lI7sq6BGKuHp3oOlGfDFygmskHdpD1
-	5H3fsOjsuMo+1+U417n8eGCRxirN0kfWWiit3CNWamCQqW5CWr7ifz3QiumNPaWlX9hXkLJOFxS
-	Fv4PSR8BqT8kBYYMoe+kwS4YTTjUxQVBW1zk3x8nSSgyUV6z9My0xumtB4hJV23Pza1vQcTDjYz
-	NEWYWXQXk7zxG3yYIBx7Xc58iBjh0V6t34UENX60ACHnRb+ey518uZyhyplmCfPxJnrSL0P1rJS
-	JmJtRilfOlrzcdQ5WfA2KDXR94yt9ImsTlIzf7sCmD7bwUk7PDh8pQiKHPyca/BCzns2CG5kO6X
-	GSUPz3P73aHJD3U1iZccXnMVaj6l7TrLzLcQj6sxjnL/rYMm7OsAVqvQjpc3yu7BLz5RulkVgTX
-	O8CdRYe6hcls2QkZeycDT0Vn2tC1wBDKCWVm1S8NyKU++UxExNrGGq1OUkoEpl+FjOmkInNDMvy
-	QvSNrtvPCC/5NzHf5UwbNydjvZQ==
-X-Received: by 2002:a05:620a:2309:20b0:949:ba11:9612 with SMTP id af79cd13be357-951ddf94b57mr665546485a.69.1797795651661;
-        Sun, 20 Dec 2026 11:40:51 -0800 (PST)
+        bh=tC0kU+dCght37i017t26gXvwySEIR7dsUhIT+S4xRHc=;
+        b=xGbf2FTJkORBX9WsvgjGwtl6EKoHxr5zhTTCLCdx9pYDkGbWoIYULddwg6JNNYwi4Z
+         D945Eeg3a8jcEXwGUKEmSVklkNp3MSnCttLVJTPQiKftOCyxcEquxnAsQZmrkWQlNDlL
+         tRYLHpL8DFlQeXbFXEro9WMvkdDwZGJMWwScOohHPvObUI7YfBUbnA+6IJ/JzMH7N+nW
+         iuJ6DesLuDwVxFVbAQC2kG+sl0or8YzZSeDjhSjHZ9h4ahYlpBXg6SffgWM6rvYisBND
+         QJcLy9gB3POrj7ZaUTBAXenSNc1VG5AucG5aBnMp0mjiLbfBYu30+220nFrt/Dc1P2Ge
+         h5hw==
+X-Forwarded-Encrypted: i=1; AL+hErGa32gaCwxk14apQ6w2fpQeE/etHnHIv/xYCKzAJdeZga3DrryNuz7an44vKgkEH2t/r6MjuiitXWoGfg==@lists.linux.dev
+X-Gm-Message-State: AB4q+uHl/50sIrhVlp1spmjeKa/ajvQbfZxV4eEBslnD4zLdkB1OJ/ot
+	GPEmG8RHCaftl6pzabttAXYVp9y+5cyuo9zN0oDLD+B8DmjCXBILpY7+
+X-Gm-Gg: AZFdTZe8wagnqQJTZt7x8PIKxG3TWduvEDuwgnTEY0tAUqXhf0WdYtHOxYiJeQf5CYJ
+	AqLyIjui5hHa+ceMc7vYDSY824hGiUe46uQwIDsuuhfPVlRrS2J2nCEJuEk5UoXb9zF/HcsRGiY
+	giXDirAninplBHC5ZFR03MaN2xOospTOwq4gYAsd7uqjLY0+bxPiqG5s5Q2ccemQg/5yPlxNgep
+	iStbwdicLqNhOvyV7F1NaY+KBCi8qhym2feB0iNaygAN60QH0fQwGJ5mkb8d4SoXxJ42tSVof2O
+	4dKIQSyeQptTMbCiHxGkDAhvcnNC2VomGkOT0OcfHr0bQeFud1F3+HPtGyrqb/dfcxbiOMPyjme
+	GrkS35WS8IKqYQjTILMPXAPfBJYOYV5F2If6jvBQDTB4y1sIyrv5qMyMBpsMOv1Od3rmDpe4Sjy
+	C5YS8NwvRatTwkmB/8E1cnsugUubW77/lu1TAHfa1y2GR7iKo+NM3q2QnLbt8TOBqWZcGW6L5e5
+	UxZ0wrFFkW7SXEXoQGCcwt5jz2VNfEUexOgvbuUTEQJvH0OWXpdocAFyvq+7+Uzzy6OZlVZQOCP
+	S0JJNVLi6Lq/HXHnW9gZqaO/BlaM4YF+Kme4J0Pki33+aTcW7WHF4tmzRZdDZWkl6XMi2SJ92Sk
+	LBi08FYDn65uyoGTosFRV9BPcZQ==
+X-Received: by 2002:ac8:5a05:0:b0:560:7938:dd6a with SMTP id d75a77b69052e-5607938de83mr39011811cf.11.1797795654591;
+        Sun, 20 Dec 2026 11:40:54 -0800 (PST)
 Received: from localhost ([138.197.109.108])
-        by smtp.gmail.com with ESMTPSA id af79cd13be357-952e6bdbbe0sm248735085a.7.2026.12.20.11.40.50
+        by smtp.gmail.com with ESMTPSA id d75a77b69052e-56073e16097sm31318881cf.22.2026.12.20.11.40.53
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Sun, 20 Dec 2026 11:40:51 -0800 (PST)
+        Sun, 20 Dec 2026 11:40:54 -0800 (PST)
 From: Nikolai Dokutovich <ndokutovich@gmail.com>
 To: Paolo Bonzini <pbonzini@redhat.com>,
 	Sean Christopherson <seanjc@google.com>,
@@ -86,11 +86,10 @@ To: Paolo Bonzini <pbonzini@redhat.com>,
 Cc: linux-kernel@vger.kernel.org,
 	linux-kselftest@vger.kernel.org,
 	weibeu <deepakrajko14@gmail.com>,
-	regressions@lists.linux.dev,
-	stable@vger.kernel.org
-Subject: [PATCH v3 3/4] KVM: SVM: Check EXITINT_INFO valid bit when deciding if vectoring
-Date: Sun, 20 Dec 2026 22:40:37 +0300
-Message-ID: <20261220194038.58967-4-ndokutovich@gmail.com>
+	regressions@lists.linux.dev
+Subject: [PATCH v3 4/4] KVM: selftests: Test EPT misconfig/NPF during event vectoring
+Date: Sun, 20 Dec 2026 22:40:38 +0300
+Message-ID: <20261220194038.58967-5-ndokutovich@gmail.com>
 X-Mailer: git-send-email 2.43.0
 In-Reply-To: <20261220194038.58967-1-ndokutovich@gmail.com>
 References: <20261220194038.58967-1-ndokutovich@gmail.com>
@@ -105,39 +104,216 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-svm_check_emulate_instruction() tests SVM_EXITINTINFO_TYPE_MASK to detect
-event vectoring, but an external interrupt has type 0, so a #NPF while
-delivering an external interrupt is misclassified as non-vectoring and
-emulation proceeds.  Test SVM_EXITINTINFO_VALID instead, matching VMX's
-use of VECTORING_INFO_VALID_MASK.
+Add a selftest that maps the guest IDT in an MMIO page, triggers a
+single one-byte MMIO exit to install an MMIO SPTE, then executes UD2 so
+the #UD delivery reads the IDT from MMIO and triggers EPT misconfig (VMX)
+or NPF (SVM) with valid IDT-vectoring information.  The existing
+test_mmio_during_vectoring() test covers an unprimed MMIO IDT access;
+this test primes the MMIO SPTE first.
 
-Note: on trees that contain
-commit 01cde4eaaeca ("KVM: SVM: Add support for expedited writes to the fast MMIO bus"),
-apply "KVM: SVM: Report event vectoring error on NPF" first.  Without that
-fix, the newly detected vectoring return would hit the old early return 1
-in npf_interception().  Trees without that commit (e.g. 6.18.y) can
-take this patch alone.
+Require TDP and MMIO caching, validate the hardware exit reason and, on
+VMX, the IDT-vectoring word, and assert that KVM exits with
+KVM_INTERNAL_ERROR_DELIVERY_EV and the IDT gate GPA in data[3] instead of
+looping in KVM_RUN.  On SVM, verify that EXITINFO1 has PFERR_RSVD_MASK
+set.  Reuse shared descriptor and exit helpers, check ndata >= 4, and
+report results through the kselftest TAP wrappers.  The timeout uses
+immediate_exit with SIGALRM blocked around userspace phases so no pending
+signal can time out the next run.
 
-Fixes: 7bd7ff99110a ("KVM: SVM: Handle event vectoring error in check_emulate_instruction()")
-Cc: stable@vger.kernel.org
 Signed-off-by: Nikolai Dokutovich <ndokutovich@gmail.com>
 ---
- arch/x86/kvm/svm/svm.c | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+ tools/testing/selftests/kvm/Makefile.kvm      |   1 +
+ .../kvm/x86/ept_misconfig_vectoring_test.c    | 169 ++++++++++++++++++
+ 2 files changed, 170 insertions(+)
+ create mode 100644 tools/testing/selftests/kvm/x86/ept_misconfig_vectoring_test.c
 
-diff --git a/arch/x86/kvm/svm/svm.c b/arch/x86/kvm/svm/svm.c
-index be43c6ece2c8..2f8eb10889a7 100644
---- a/arch/x86/kvm/svm/svm.c
-+++ b/arch/x86/kvm/svm/svm.c
-@@ -5296,7 +5296,7 @@ static int svm_check_emulate_instruction(struct kvm_vcpu *vcpu, int emul_type,
- 	u64 error_code;
- 
- 	/* Check that emulation is possible during event vectoring */
--	if ((svm->vmcb->control.exit_int_info & SVM_EXITINTINFO_TYPE_MASK) &&
-+	if ((svm->vmcb->control.exit_int_info & SVM_EXITINTINFO_VALID) &&
- 	    !kvm_can_emulate_event_vectoring(emul_type))
- 		return X86EMUL_UNHANDLEABLE_VECTORING;
- 
+diff --git a/tools/testing/selftests/kvm/Makefile.kvm b/tools/testing/selftests/kvm/Makefile.kvm
+index 283c59d7649c..59f8c571fd22 100644
+--- a/tools/testing/selftests/kvm/Makefile.kvm
++++ b/tools/testing/selftests/kvm/Makefile.kvm
+@@ -81,6 +81,7 @@ TEST_GEN_PROGS_x86 += x86/dirty_log_page_splitting_test
+ TEST_GEN_PROGS_x86 += x86/feature_msrs_test
+ TEST_GEN_PROGS_x86 += x86/evmcs_smm_controls_test
+ TEST_GEN_PROGS_x86 += x86/exit_on_emulation_failure_test
++TEST_GEN_PROGS_x86 += x86/ept_misconfig_vectoring_test
+ TEST_GEN_PROGS_x86 += x86/fastops_test
+ TEST_GEN_PROGS_x86 += x86/fix_hypercall_test
+ TEST_GEN_PROGS_x86 += x86/hwcr_msr_test
+diff --git a/tools/testing/selftests/kvm/x86/ept_misconfig_vectoring_test.c b/tools/testing/selftests/kvm/x86/ept_misconfig_vectoring_test.c
+new file mode 100644
+index 000000000000..9c20b84791e6
+--- /dev/null
++++ b/tools/testing/selftests/kvm/x86/ept_misconfig_vectoring_test.c
+@@ -0,0 +1,169 @@
++// SPDX-License-Identifier: GPL-2.0
++/*
++ * Test that an EPT misconfig/NPF raised while the guest is delivering an
++ * event (here, #UD from UD2 with the IDT in an MMIO page) exits to userspace
++ * with KVM_INTERNAL_ERROR_DELIVERY_EV instead of looping in KVM_RUN.
++ */
++#include <errno.h>
++#include <signal.h>
++#include <string.h>
++#include <unistd.h>
++
++#include "kvm_util.h"
++#include "processor.h"
++#include "svm_util.h"
++#include "test_util.h"
++#include "vmx.h"
++#include "kselftest.h"
++
++#define MMIO_GPA	0x700000000ULL
++#define MMIO_GVA	MMIO_GPA
++#define IDT_LIMIT	(256 * sizeof(struct idt_entry) - 1)
++#define TIMEOUT_SECS	5
++#define TIMEOUT_MSG	"KVM_RUN timed out during %s (EPT misconfig/NPF vectoring loop)\n"
++
++/* VMX VM-EXIT INTR INFO / IDT-vectoring info fields (private asm/vmx.h). */
++#define VMX_VECTORING_VALID		(1ULL << 31)
++#define VMX_VECTORING_VECTOR_MASK	0xff
++#define VMX_VECTORING_TYPE_MASK		0x700
++#define VMX_INTR_TYPE_HARD_EXCEPTION	(3ULL << 8)
++
++static volatile sig_atomic_t timed_out;
++static struct kvm_run *run;
++static bool is_vmx;
++
++static void alarm_handler(int sig)
++{
++	timed_out = 1;
++	run->immediate_exit = 1;
++}
++
++static void guest_code(void)
++{
++	const struct desc_ptr idt_desc = {
++		.address = MMIO_GVA,
++		.size = IDT_LIMIT,
++	};
++	u8 dummy;
++
++	/* Trigger a single one-byte MMIO exit so KVM installs an MMIO SPTE. */
++	asm volatile("movb (%1), %0" : "=q"(dummy) : "r"((u64)MMIO_GVA)
++		     : "memory");
++	(void)dummy;
++
++	set_idt(&idt_desc);
++	asm volatile("ud2");
++}
++
++static int vcpu_run_with_timeout(struct kvm_vcpu *vcpu, sigset_t *alarm_set)
++{
++	int rc, saved_errno;
++
++	timed_out = 0;
++	vcpu->run->immediate_exit = 0;
++	alarm(TIMEOUT_SECS);
++	sigprocmask(SIG_UNBLOCK, alarm_set, NULL);
++	rc = __vcpu_run(vcpu);
++	saved_errno = errno;
++	alarm(0);
++	sigprocmask(SIG_BLOCK, alarm_set, NULL);
++	errno = saved_errno;
++
++	if (rc == -1 && errno == EINTR && timed_out)
++		return -ETIMEDOUT;
++	return rc;
++}
++
++static void check_delivery_ev(struct kvm_vcpu *vcpu, gpa_t expected_gpa)
++{
++	struct kvm_run *run = vcpu->run;
++	u32 ndata;
++
++	TEST_ASSERT_KVM_EXIT_REASON(vcpu, KVM_EXIT_INTERNAL_ERROR);
++	ndata = run->internal.ndata;
++	TEST_ASSERT(ndata >= 4, "unexpected ndata %u", ndata);
++	TEST_ASSERT_EQ(run->internal.suberror, KVM_INTERNAL_ERROR_DELIVERY_EV);
++	TEST_ASSERT_EQ(run->internal.data[3], expected_gpa);
++	if (is_vmx) {
++		TEST_ASSERT_EQ(run->internal.data[1] & 0xffff,
++			       EXIT_REASON_EPT_MISCONFIG);
++		TEST_ASSERT(run->internal.data[0] & VMX_VECTORING_VALID,
++			    "missing VMX vectoring info: 0x%llx",
++			    run->internal.data[0]);
++		TEST_ASSERT_EQ(run->internal.data[0] & VMX_VECTORING_VECTOR_MASK,
++			       UD_VECTOR);
++		TEST_ASSERT_EQ(run->internal.data[0] & VMX_VECTORING_TYPE_MASK,
++			       VMX_INTR_TYPE_HARD_EXCEPTION);
++	} else {
++		TEST_ASSERT_EQ(run->internal.data[1], SVM_EXIT_NPF);
++		TEST_ASSERT(run->internal.data[2] & PFERR_RSVD_MASK,
++			    "NPF error code 0x%llx lacks RSVD",
++			    (unsigned long long)run->internal.data[2]);
++		TEST_ASSERT_EQ(run->internal.data[0], expected_gpa);
++	}
++	ksft_print_msg("KVM_EXIT_INTERNAL_ERROR suberror=%u ndata=%u data[1]=0x%llx data[3]=0x%llx\n",
++		       run->internal.suberror, ndata,
++		       (unsigned long long)run->internal.data[1],
++		       (unsigned long long)run->internal.data[3]);
++}
++
++int main(void)
++{
++	struct kvm_vcpu *vcpu;
++	struct kvm_vm *vm;
++	struct sigaction sa = {};
++	sigset_t alarm_set;
++	gpa_t expected_gpa = MMIO_GPA + UD_VECTOR * sizeof(struct idt_entry);
++	unsigned int nr_mmio = 0;
++	const char *phase;
++	int rc;
++
++	TEST_REQUIRE(host_cpu_is_intel_compatible || host_cpu_is_amd_compatible);
++	TEST_REQUIRE(kvm_is_tdp_enabled());
++	TEST_REQUIRE(get_kvm_param_bool("mmio_caching"));
++	is_vmx = host_cpu_is_intel_compatible;
++
++	sigemptyset(&alarm_set);
++	sigaddset(&alarm_set, SIGALRM);
++	sigprocmask(SIG_BLOCK, &alarm_set, NULL);
++	sa.sa_handler = alarm_handler;
++	sigemptyset(&sa.sa_mask);
++	TEST_ASSERT(!sigaction(SIGALRM, &sa, NULL), "sigaction failed");
++
++	ksft_print_header();
++	ksft_set_plan(1);
++
++	vm = vm_create_with_one_vcpu(&vcpu, guest_code);
++	virt_map(vm, MMIO_GVA, MMIO_GPA, 1);
++	run = vcpu->run;
++
++	phase = "MMIO priming run";
++	for (;;) {
++		rc = vcpu_run_with_timeout(vcpu, &alarm_set);
++		if (rc == -ETIMEDOUT) {
++			ksft_test_result_fail(TIMEOUT_MSG, phase);
++			kvm_vm_free(vm);
++			ksft_finished();
++		}
++		if (rc == -1 && errno == EINTR)
++			continue;
++		TEST_ASSERT(!rc, "KVM_RUN failed rc=%d errno=%d", rc, errno);
++
++		if (run->exit_reason == KVM_EXIT_MMIO) {
++			TEST_ASSERT_EQ(nr_mmio, 0);
++			TEST_ASSERT(!run->mmio.is_write, "expected MMIO read");
++			TEST_ASSERT_EQ(run->mmio.len, 1);
++			TEST_ASSERT_EQ(run->mmio.phys_addr, MMIO_GPA);
++			run->mmio.data[0] = 0;
++			nr_mmio++;
++			phase = "EPT misconfig/NPF run";
++			continue;
++		}
++
++		TEST_ASSERT_EQ(nr_mmio, 1);
++		check_delivery_ev(vcpu, expected_gpa);
++		ksft_test_result_pass("EPT_MISCONFIG_VECTORING_RESULT=PASS\n");
++		kvm_vm_free(vm);
++		ksft_finished();
++	}
++}
 -- 
 2.43.0
 
