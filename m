@@ -1,94 +1,66 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.160.179
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=199.89.1.14
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797722252;
-	b=I0BdofQwj88JnuW6ejx6eSOqYKbhpXDQY7LKNF4mEZI/BfMkHIgEhWMJ0pEndKSwh+z9
-	 OIxr4VMN2OP/U7oV3flizYPqLYF6lNaN9q79GvzwX5EOmGRuy0L/8PM9UmEyCQ97BGK7G
-	 hZbzuVdFdiVMFj1Cggl9Mfaheop+m4i7nE6473kG8hTMp/vSVw42qK0ll1lmUKPx8ZDQz
-	 hGKYjnJpP+BTi+RsIrM2uukZW8lEZFaiH4AxBUlHQg/SX6ZhCtXrWz/NGARxWcRL7q6p8
-	 gQSuFMPOEO04AP5AKtV3+G5O3opcleI+rQds0oHWWiQLkaOjy2VO/r4eOFzcuJRKo5g==
+	t=1797726846;
+	b=dLwDTQEocXAtQYmQ4XD9QbxYONLEty4fLjQDjCyPkriHKchj5aBVp8+af2Ej8WW7nJyG
+	 GygCzehzLVBHxEbHccGVEf7vfVtbZqGrNmZhO9ZKPvGhAe/KUqJOwajot4fB+zhIZl/2O
+	 +Qohki6UALo92BbMEAL2B8zE/M6ugn/EbIHGrqBQHpfPHwNK0k0My5TniFxFLFB8xiPIg
+	 m61CS72vp2VjMybpsXgmEp5JGlQ0cCWr4z75J9UwiKZ/Cg+EYEvlB1gx1RLcHKp6nwCzp
+	 IKxc1gexzX4mZ/b4oxLIB0mas23/UT3UvIvrxHlpq7yvwsJHOWG8nHndXBv0RyMwj1w==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797722252;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:Date:Message-ID:From:
-	 To:Cc:Subject:In-Reply-To:References:MIME-Version:Content-Type:
-	 Content-Transfer-Encoding;
-	bh=KdZ9W2/9NiL9nPDEiPtt6661bLWIUhrKn1oIqR5+dYQ=;
-	b=PgCFqKQ+AGsSaIz0qEOPfxDrNLYJUZXpVZfIGJbN2t1IbIQut28jehXp5JLK/xg9z10D
-	 BGkf4st9mBWzzwdyzd6ikFA5J2ogd3Zz5WDoIiDXrQrP5wJ1bKebTV8bsjF6aYLWv7D5R
-	 8ylldQNOqS2KpngZC0C8fG3Obx5HtnLCg9YAMxIM79bHOajVZNIV7lA3m4vaDVSROY0aS
-	 3RNj1ANCFc+BZ2U9cCTZRtx+EZFoPP/EmgCmbjkV262tUrdbGmnGuOIBotI0IzcxfgJ5s
-	 yRcZcdJwOjVRqbdiILPy+4BGe1nJSnyTsJOsul6VIkeEF2AYuXptcENdKl66DeOFxOw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797726846;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Virus-Scanned:Received:
+	 Received:Content-Type:Message-ID:Date:MIME-Version:User-Agent:Subject:
+	 To:Cc:References:Content-Language:From:In-Reply-To;
+	bh=32DNjZobZ/kFEX1ZTd/kWR6tozFQW8G4aqQKM+NLp2s=;
+	b=2kzMxzF2imXFWhR1idVmJ0BPLFVBB1wocKPPz8gZZwPhNOC5bdVFqhbCJzZ7z7nibU9V
+	 N6toJTB+j0MTD2rbCtkaVuSPxZv1ghdu0LojYusplH3F9NvzFdwCRRT5Cmx57R9uvmfuU
+	 RwMj9HuaaMP+dq6L7SwKq5GP6YOvfsUk25VIFHKDEUr6eQOO5Piat4UPcbmi3ueOx+/Vd
+	 d3VlkFB5mJfy5GnyrJL//Ia/rSBI7aWHg+632Zwat5giO/nPa4dpwo5bWg/l8mry7DJCL
+	 SfbCfSXve+nipQdPd/gPzoki5TCUfbqc1zwQNmOoezYRr0Q4M50KOg2X42kTR1E7IFA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Bu5hxyiJ;
-	arc=none smtp.remote-ip=209.85.160.179
-Received: from mail-qt1-f179.google.com (mail-qt1-f179.google.com [209.85.160.179])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	dmarc=pass header.from=acm.org;
+	spf=pass smtp.mailfrom=acm.org;
+	dkim=pass header.d=acm.org header.i=@acm.org header.a=rsa-sha256 header.s=mr01 header.b="SYkYz/HU";
+	arc=none smtp.remote-ip=199.89.1.14
+Received: from 011.lax.mailroute.net (011.lax.mailroute.net [199.89.1.14])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B0F02606A6A7
-	for <regressions@lists.linux.dev>; Sat, 19 Dec 2026 23:17:31 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B0F02606A6A7
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E2943606A332
+	for <regressions@lists.linux.dev>; Sun, 20 Dec 2026 00:34:05 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E2943606A332
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=acm.org
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=acm.org
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Bu5hxyiJ
-Received: by mail-qt1-f179.google.com with SMTP id d75a77b69052e-560479d5bbfso32311561cf.2
-        for <regressions@lists.linux.dev>; Sat, 19 Dec 2026 15:17:31 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797722251; x=1798327051; darn=lists.linux.dev;
-        h=content-transfer-encoding:content-type:mime-version:references
-         :in-reply-to:subject:cc:to:from:message-id:date:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=KdZ9W2/9NiL9nPDEiPtt6661bLWIUhrKn1oIqR5+dYQ=;
-        b=Bu5hxyiJi9+P2juErqa551I/WgNYZBXg+ieONnGAm7qVMqoCF2jckRw4QdH6xzTOts
-         rqo3h/GzzvrsZNQWLnlHSffENgA8XEVB4Kihf4GofXQlpCdnxkEFpF1c3PqCqFVyATqC
-         03xojfqRltKbut/3ZxwGZ993UYm1NlM4WYESosw4gNh/84BeYxCS9ivrw7kxAfUwKVTl
-         IveBYmZOgCzxH0ifsGbewa+HdploTG7p83q7u+b0HoiEAjOM8WFHX/kQO8ZQEjD8ejjQ
-         Og34Z1ROcJTfUbC6I78+ApbMq/XKmK1fN+e3NMTMLNduNM9eaVGy7khvqJiKSaou4vgH
-         Q+CA==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797722251; x=1798327051;
-        h=content-transfer-encoding:content-type:mime-version:references
-         :in-reply-to:subject:cc:to:from:message-id:date:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=KdZ9W2/9NiL9nPDEiPtt6661bLWIUhrKn1oIqR5+dYQ=;
-        b=kjryXvn0pr0C7vZC24j/ltDmLsxvwViiGLJ1/AhoXl7FEn+2FcEdiIMOs92LiJaQWi
-         pwC/W86tG+ibRnIHPEPjqnzkHBEjDoVWZaRnhHaewJOmz3zpr133Kd5I+VLb4g2QcPYs
-         RCB3NaXqELg4yqlisI7Z5HOB8hwF/No0mvq9p0ujan5Jbw7z0QJynG+7tzJy32CVkDHO
-         4lyNDhqTvlyfULEB4kC38id6oCJB7Tr4m1U6pKtzuFIKK88qCaY4ywkjPKXogjMmUqjH
-         bmpCsYkzvgK1rJII3dpX57cBhDQ9+7P2ndrDUh7dr7V9HlzXIOp7WHFsuwpFNIog1+hQ
-         v+7g==
-X-Gm-Message-State: AB4q+uGOgRAtHZLQ6aEOoPCSfLk99g8WMaAef9AvwSGMI09YF+3Adk4I
-	mVYUOvz5of+yISgHmEKKYbWaYyidwxGONNzSDPketqwj5fq1DkZnl0Xrztz9Vn/uiAI=
-X-Gm-Gg: AZFdTZe9UhHiRg0vCQxi+OObR+ihNzgbVzECSwloAWLB2rLqxxMTALGLPg8EbD0rOwB
-	9jxY1wN/m6FloD0Bc5stKZmN6rkz194/yG5loO28vWhA6ZNzTT970LkHWVjACJjVogAvyFE0c6D
-	d32BjnOc9Wb/18g2SM3H+Jm3hUE6zwzdXuEvcfr+Tszey3lm9n7Dw8nYM051I/KrC8Ed9NQPTFB
-	n6Oy/uNbr+bMNTY/zYPCr32owzg/TMAKVC1NRevV4/+KyNmGqRDJr8RN/SRnrQvl1jJgRqaLw6M
-	iHg9hjk3YNRtzVxCrtu9BBEOoQ1nTHve4uGOHRKeCB2EoB39BlLeuflwyOpcuejGe02p2nm7p+v
-	TeLJ5OrJcAs5MsuqlrSVeOM6fchWf9K24F6Vp9dbZqAbgkma17/kA6ph97hTI9iitCNF5DPX+kB
-	WFz9Vz9djgcWhU9UsClEXcftyCwe4l9Khkbc79xCaCsGO/CrcCSOKt8A25WeA+dJ7KRDdANCAp2
-	8Ggn9qHNC77CwzPltYG0o7dGySwpkP2/nC4n7FTXUKudiIATFdqxexpyUkZj85qEdorgtRwebVb
-	G38xNHkwWAij2L5zBEYgxEx5F0DQqwC+8SLc+HtIT5I//NHvvW/gzkzQsaXWK/by1nltR5AgYCn
-	dFKY+PXfJUDcreMhtj8Fni2GYyQ==
-X-Received: by 2002:a05:622a:1901:b0:560:2bdb:191 with SMTP id d75a77b69052e-5606a69476fmr47994261cf.67.1797722250425;
-        Sat, 19 Dec 2026 15:17:30 -0800 (PST)
-Received: from localhost ([138.197.109.108])
-        by smtp.gmail.com with ESMTPSA id 6a1803df08f44-92484c67a98sm1064666d6.43.2026.12.19.15.17.29
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Sat, 19 Dec 2026 15:17:30 -0800 (PST)
-Date: Sun, 20 Dec 2026 02:17:27 +0300
-Message-ID: <3ad24a08cc810be1326ad6ed198f9546.ndokutovich@gmail.com>
-From: Nikolai Dokutovich <ndokutovich@gmail.com>
-To: BC <bencouriel@mail.com>, linux-block@vger.kernel.org
-Cc: regressions@lists.linux.dev, Jens Axboe <axboe@kernel.dk>,
-	Keith Busch <kbusch@kernel.org>, Christoph Hellwig <hch@lst.de>
-Subject: Re: [BUG] 7.3-rc6: GPF in __blk_mq_do_dispatch_sched - kyber returns
- entry from empty khd->rqs list
-In-Reply-To: <58cade69-419a-45bb-8a81-01c080dd25ab@mail.com>
-References: <58cade69-419a-45bb-8a81-01c080dd25ab@mail.com>
+	dkim=pass (2048-bit key, unprotected) header.d=acm.org header.i=@acm.org header.a=rsa-sha256 header.s=mr01 header.b=SYkYz/HU
+Received: from localhost (localhost [127.0.0.1])
+	by 011.lax.mailroute.net (Postfix) with ESMTP id 4jsMnz59kSz1XM30r;
+	Sun, 20 Dec 2026 00:33:59 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=acm.org; h=
+	in-reply-to:from:from:content-language:references:subject
+	:subject:user-agent:mime-version:date:date:message-id
+	:content-type:content-type:received:received; s=mr01; t=
+	1797726830; x=1800318831; bh=32DNjZobZ/kFEX1ZTd/kWR6tozFQW8G4aqQ
+	KM+NLp2s=; b=SYkYz/HUFnjpCA2xzbOz/ueqpmcpwzAoZtr5sXiKhUAwDhNaxaP
+	ZD31Jvx1eSjOeWOUEwuZGyerkm78q5NwS4IMLrLHa8lUe2XDt81ZmGTo/JaJ4uL2
+	gZGZOObdAP0CiAIm1RgjgVFYyB/lr2eJvMpSRsJN/hWzTMovhQm5bzn4q7Aaru0X
+	tgbspXt+s8/YeadNR1kMAT4VN14NEf18bMZVfruoygOL4LqAGyRyxzOtVXJgpoCf
+	/QidyHhNpaWsqpi8WLwUVTUXflmCMlbib7hYDbhnkr5FnvFI/Thvg1JjadmQVuNC
+	9kScNmBWs7ZJxkI/Zk5rSMp7EqiqCabNYnA==
+X-Virus-Scanned: by MailRoute
+Received: from 011.lax.mailroute.net ([127.0.0.1])
+ by localhost (011.lax [127.0.0.1]) (mroute_mailscanner, port 10029) with LMTP
+ id wj-zlX6-q3kF; Sun, 20 Dec 2026 00:33:50 +0000 (UTC)
+Received: from [192.168.51.14] (c-24-6-239-25.hsd1.ca.comcast.net [24.6.239.25])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature RSA-PSS (2048 bits) server-digest SHA256)
+	(No client certificate requested)
+	(Authenticated sender: bvanassche@acm.org)
+	by 011.lax.mailroute.net (Postfix) with ESMTPSA id 4jsMnn4fbBz1XM30h;
+	Sun, 20 Dec 2026 00:33:49 +0000 (UTC)
+Content-Type: multipart/mixed; boundary="------------3GV3oPWAnR5PTdY2E0xPUXzI"
+Message-ID: <9a69efea-40a8-4ee8-be6b-5359ea9c0785@acm.org>
+Date: Sat, 19 Dec 2026 16:33:48 -0800
 X-Mailing-List: regressions@lists.linux.dev
 List-Id: <regressions.lists.linux.dev>
 List-Post: <mailto:regressions@lists.linux.dev>
@@ -98,89 +70,229 @@ List-Unsubscribe: <mailto:regressions+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:regressions+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: 8bit
+User-Agent: Mozilla Thunderbird
+Subject: Re: [BUG] 7.3-rc6: GPF in __blk_mq_do_dispatch_sched - kyber returns
+ entry from empty khd->rqs list
+To: Nikolai Dokutovich <ndokutovich@gmail.com>, BC <bencouriel@mail.com>,
+ linux-block@vger.kernel.org
+Cc: regressions@lists.linux.dev, Jens Axboe <axboe@kernel.dk>,
+ Keith Busch <kbusch@kernel.org>, Christoph Hellwig <hch@lst.de>
+References: <58cade69-419a-45bb-8a81-01c080dd25ab@mail.com>
+ <3ad24a08cc810be1326ad6ed198f9546.ndokutovich@gmail.com>
+Content-Language: en-US
+From: Bart Van Assche <bvanassche@acm.org>
+In-Reply-To: <3ad24a08cc810be1326ad6ed198f9546.ndokutovich@gmail.com>
 
-On Sat, 10 Oct 2026 18:44:21 +1100, BC <bencouriel@mail.com> wrote:
-> I hit a general protection fault in the blk-mq dispatch path with the kyber
-> scheduler on 7.3-rc6 ...
->
-> Decoding the registers:
->   RDI = ffff8a2843ebe800     struct kyber_hctx_data *khd (khd->lock)
->   RDX = ffff8a2843ebe818     &khd->rqs[KYBER_WRITE]
->   R09 = ffff8a2843ebe7d0     rq = list_first_entry(&khd->rqs[1]) on an EMPTY list
->                              (rqs - offsetof(struct request, queuelist))
->   RAX = cccccccccccccccc     rq->q, read from the slub red zone before khd
+This is a multi-part message in MIME format.
+--------------3GV3oPWAnR5PTdY2E0xPUXzI
+Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Transfer-Encoding: 7bit
 
-Hi BC,
-
-I have been investigating your Kyber crash report.  I reproduced the same
-fault signature on master at f9a8dc781b30 in QEMU with a local test hook
-that forces an out-of-depth bit in a depth-1 kcq_map; ordinary I/O
-stress did not reproduce it, and I have not established how that state is
-reached in normal operation.  I am looking at a possible defensive fix,
-but first I would like to confirm the state at the crash.
-
-Since you kept the vmcore and offered to run crash(8), could you look at
-the failing write queue?  The register decode and the attached dmesg agree
-with the crash site you identified: with 16 default hardware queues and 16
-CPUs the default map likely gives each hctx nr_ctx == 1 and each kcq_map
-sbitmap depth 1.  A kcq_map bit set for an index outside that depth (or a
-set bit whose kcq list is empty) would make sbitmap_any_bit_set() true
-while kyber_flush_busy_kcqs() moves nothing; list_first_entry(&khd->rqs[1])
-would then return a bogus request pointer, the empty list head minus
-offsetof(struct request, queuelist) -- an address in the SLUB red zone
-just before khd (0xffff8a2843ebe7d0 in your dump) -- and the next rq->q
-dereference reads the 0xcc poison.
-
-The key datum is the measured kcq_map depth and the raw write-domain
-word.  If the reported kcq_map[1].depth is 1, any surviving bit above
-bit 0 in word & ~cleared is out of range.  A zero word (or a cleared
-bit 0) is also compatible with an in-range bit 0 whose list was empty:
-kyber_flush_busy_kcqs() clears bit 0 even when it splices an empty list,
-and the snapshot can differ from what dispatch saw because khd->lock was
-released before the fault.
-
-At the crash, RDI was khd = 0xffff8a2843ebe800 and RDX was
-&khd->rqs[KYBER_WRITE] = 0xffff8a2843ebe818.  If the vmcore debuginfo has
-the kyber struct types, could you run:
-
-  crash> struct kyber_hctx_data 0xffff8a2843ebe800
-  crash> p -x ((struct kyber_hctx_data *)0xffff8a2843ebe800)->cur_domain
-  crash> p -x ((struct kyber_hctx_data *)0xffff8a2843ebe800)->batching
-  crash> p ((struct kyber_hctx_data *)0xffff8a2843ebe800)->kcq_map[1]
-  crash> p -x ((struct kyber_hctx_data *)0xffff8a2843ebe800)->kcq_map[1].map[0].word
-  crash> p -x ((struct kyber_hctx_data *)0xffff8a2843ebe800)->kcq_map[1].map[0].cleared
-  crash> p ((struct kyber_hctx_data *)0xffff8a2843ebe800)->rqs[1]
-  crash> p ((struct kyber_hctx_data *)0xffff8a2843ebe800)->kcqs[0].rq_list[1]
-  crash> p &((struct kyber_hctx_data *)0xffff8a2843ebe800)->kcqs[0].rq_list[1]
-  crash> p ((struct kyber_hctx_data *)0xffff8a2843ebe800)->domain_wait[1].wait.private
-  crash> struct blk_mq_hw_ctx.nr_ctx <domain_wait[1].wait.private value>
-
-The struct dump and the p commands above cover the other rqs[] heads and
-the write-domain kcqs[0].rq_list[1] head; for an empty list both links
-should equal the address of that head.  The domain_wait[1].wait.private
-pointer is the hctx; its nr_ctx confirms the depth (map metadata is also
-in kcq_map[1] above).
-
-If those types are not in the vmcore/debuginfo, a few raw reads are enough.
-If the build layout matches your register decode (rqs at khd+0x08, kcqs at
-khd+0x50), the write-domain sbitmap map pointer is at khd+0x88:
-
-  crash> rd -64 0xffff8a2843ebe888 1
-  crash> rd -64 0xffff8a2843ebe818 2
-  crash> rd -64 <map pointer from the first read> 1
-
-The first read gives the map pointer, the second shows the two rqs[1]
-links, and the last is the raw bitmap word.  Please also include the
-cleared word if you can verify its offset in struct sbitmap_word.  A
-partial answer is useful if some commands cannot be run.  Please redact
-any sensitive information before replying to the public list.
-
-One other question: that kernel had "a few local non-block patches"; did
-any of them touch the allocator, memory layout, or the kyber/blk-mq paths?
-Also, do you happen to know the last kernel version on which this workload
-ran without hitting the issue?
+On 12/19/26 3:17 PM, Nikolai Dokutovich wrote:
+> I have been investigating your Kyber crash report.  I reproduced the same
+> fault signature on master at f9a8dc781b30 in QEMU with a local test hook
+> that forces an out-of-depth bit in a depth-1 kcq_map; ordinary I/O
+> stress did not reproduce it, and I have not established how that state is
+> reached in normal operation.  I am looking at a possible defensive fix,
+> but first I would like to confirm the state at the crash.
+Do the attached patches help?
 
 Thanks,
-Nikolai
+
+Bart.
+--------------3GV3oPWAnR5PTdY2E0xPUXzI
+Content-Type: text/x-patch; charset=UTF-8;
+ name="0001-lib-sbitmap-Ignore-bits-beyond-depth-in-sbitmap_any_.patch"
+Content-Disposition: attachment;
+ filename*0="0001-lib-sbitmap-Ignore-bits-beyond-depth-in-sbitmap_any_.pa";
+ filename*1="tch"
+Content-Transfer-Encoding: base64
+
+RnJvbSAxMDIxY2MzMDg3ZDZlOWY2MmFiYjZhNTJiNzg4MmE4Yzk2NmQ0Y2U2IE1vbiBTZXAg
+MTcgMDA6MDA6MDAgMjAwMQpGcm9tOiBCYXJ0IFZhbiBBc3NjaGUgPGJ2YW5hc3NjaGVAYWNt
+Lm9yZz4KRGF0ZTogU2F0LCAxOSBEZWMgMjAyNiAxNjowNDo1MyAtMDgwMApTdWJqZWN0OiBb
+UEFUQ0ggMS8zXSBsaWIvc2JpdG1hcDogSWdub3JlIGJpdHMgYmV5b25kIGRlcHRoIGluCiBz
+Yml0bWFwX2FueV9iaXRfc2V0KCkKCnNiaXRtYXBfYW55X2JpdF9zZXQoKSBjdXJyZW50bHkg
+c2NhbnMgc2ItPm1hcFtpXS53b3JkICYgfnNiLT5tYXBbaV0uY2xlYXJlZAphY3Jvc3MgZnVs
+bCBtYWNoaW5lIHdvcmRzIHdpdGhvdXQgbWFza2luZyBvdXQgYml0cyBhdCBvciBiZXlvbmQg
+c2ItPmRlcHRoLgpCeSBjb250cmFzdCwgX19zYml0bWFwX2Zvcl9lYWNoX3NldCgpLCBfX3Ni
+aXRtYXBfd2VpZ2h0KCksIGFuZApzYml0bWFwX2JpdG1hcF9zaG93KCkgYWxsIGJvdW5kIHRo
+ZWlyIHNjYW5zIHRvIF9fbWFwX2RlcHRoKHNiLCBpKS4KCkFzIGEgcmVzdWx0LCBzaHJpbmtp
+bmcgYSBiaXRtYXAgd2l0aCBzYml0bWFwX3Jlc2l6ZSgpICh3aGljaCBsZWF2ZXMgYml0cwpw
+YXN0IHRoZSBuZXcgZGVwdGggaW50YWN0IGluIHRoZSB0YWlsIHdvcmQpIG9yIHNldHRpbmcg
+YW55IG91dC1vZi1kZXB0aApiaXQgY2F1c2VzIHNiaXRtYXBfYW55X2JpdF9zZXQoKSB0byBy
+ZXR1cm4gdHJ1ZSBldmVuIHRob3VnaApzYml0bWFwX2Zvcl9lYWNoX3NldCgpIHZpc2l0cyB6
+ZXJvIGJpdHMgYW5kIHNiaXRtYXBfd2VpZ2h0KCkgaXMgemVyby4gSW4Ka3liZXIsIHRoaXMg
+ZGlzY3JlcGFuY3kgY2FuIGFsc28ga2VlcCBreWJlcl9oYXNfd29yaygpIHJldHVybmluZyB0
+cnVlIGFmdGVyCmt5YmVyX2ZsdXNoX2J1c3lfa2NxcygpIGxlYXZlcyB0aGUgZGlzcGF0Y2gg
+bGlzdCBlbXB0eS4KCk1hc2sgZWFjaCB3b3JkIHdpdGggQklUTUFQX0xBU1RfV09SRF9NQVNL
+KF9fbWFwX2RlcHRoKHNiLCBpKSkgYW5kIHJlYWQKLT53b3JkIGFuZCAtPmNsZWFyZWQgd2l0
+aCBSRUFEX09OQ0UoKSBzbyBzYml0bWFwX2FueV9iaXRfc2V0KCkgbWF0Y2hlcwp0aGUgdmlz
+aWJsZSBkZXB0aCBzZW1hbnRpY3Mgb2YgdGhlIHJlc3Qgb2YgdGhlIHNiaXRtYXAgQVBJLgoK
+Rml4ZXM6IDg4NDU5NjQyY2JhNCAoImJsay1tcTogYWJzdHJhY3QgdGFnIGFsbG9jYXRpb24g
+b3V0IGludG8gc2JpdG1hcCBsaWJyYXJ5IikKLS0tCiBsaWIvc2JpdG1hcC5jIHwgNyArKysr
+KystCiAxIGZpbGUgY2hhbmdlZCwgNiBpbnNlcnRpb25zKCspLCAxIGRlbGV0aW9uKC0pCgpk
+aWZmIC0tZ2l0IGEvbGliL3NiaXRtYXAuYyBiL2xpYi9zYml0bWFwLmMKaW5kZXggM2VjOTVj
+OTVhZTg0Li41OGQwNzgzNzIzNjAgMTAwNjQ0Ci0tLSBhL2xpYi9zYml0bWFwLmMKKysrIGIv
+bGliL3NiaXRtYXAuYwpAQCAtNCw2ICs0LDcgQEAKICAqIENvcHlyaWdodCAoQykgMjAxMy0y
+MDE0IEplbnMgQXhib2UKICAqLwogCisjaW5jbHVkZSA8bGludXgvYml0bWFwLmg+CiAjaW5j
+bHVkZSA8bGludXgvc2NoZWQuaD4KICNpbmNsdWRlIDxsaW51eC9yYW5kb20uaD4KICNpbmNs
+dWRlIDxsaW51eC9zYml0bWFwLmg+CkBAIC0zNDAsNyArMzQxLDExIEBAIGJvb2wgc2JpdG1h
+cF9hbnlfYml0X3NldChjb25zdCBzdHJ1Y3Qgc2JpdG1hcCAqc2IpCiAJdW5zaWduZWQgaW50
+IGk7CiAKIAlmb3IgKGkgPSAwOyBpIDwgc2ItPm1hcF9ucjsgaSsrKSB7Ci0JCWlmIChzYi0+
+bWFwW2ldLndvcmQgJiB+c2ItPm1hcFtpXS5jbGVhcmVkKQorCQl1bnNpZ25lZCBsb25nIHdv
+cmQgPSBSRUFEX09OQ0Uoc2ItPm1hcFtpXS53b3JkKTsKKwkJdW5zaWduZWQgbG9uZyBjbGVh
+cmVkID0gUkVBRF9PTkNFKHNiLT5tYXBbaV0uY2xlYXJlZCk7CisJCXVuc2lnbmVkIGxvbmcg
+bWFzayA9IEJJVE1BUF9MQVNUX1dPUkRfTUFTSyhfX21hcF9kZXB0aChzYiwgaSkpOworCisJ
+CWlmICh3b3JkICYgfmNsZWFyZWQgJiBtYXNrKQogCQkJcmV0dXJuIHRydWU7CiAJfQogCXJl
+dHVybiBmYWxzZTsK
+--------------3GV3oPWAnR5PTdY2E0xPUXzI
+Content-Type: text/x-patch; charset=UTF-8;
+ name="0002-kyber-Guard-against-empty-request-list-after-kcq-flu.patch"
+Content-Disposition: attachment;
+ filename*0="0002-kyber-Guard-against-empty-request-list-after-kcq-flu.pa";
+ filename*1="tch"
+Content-Transfer-Encoding: base64
+
+RnJvbSAzMTBiOGQyZjhkN2NiNDFjOWNjYmNkNTY4M2NmNGVkNzFmYmQ4NTIxIE1vbiBTZXAg
+MTcgMDA6MDA6MDAgMjAwMQpGcm9tOiBCYXJ0IFZhbiBBc3NjaGUgPGJ2YW5hc3NjaGVAYWNt
+Lm9yZz4KRGF0ZTogU2F0LCAxOSBEZWMgMjAyNiAxNjowNTo0MCAtMDgwMApTdWJqZWN0OiBb
+UEFUQ0ggMi8zXSBreWJlcjogR3VhcmQgYWdhaW5zdCBlbXB0eSByZXF1ZXN0IGxpc3QgYWZ0
+ZXIga2NxIGZsdXNoCgpJbiBreWJlcl9kaXNwYXRjaF9jdXJfZG9tYWluKCksIHdoZW4ga2hk
+LT5ycXNbY3VyX2RvbWFpbl0gaXMgZW1wdHkKYW5kIHNiaXRtYXBfYW55X2JpdF9zZXQoJmto
+ZC0+a2NxX21hcFtjdXJfZG9tYWluXSkgcmV0dXJucyB0cnVlLApreWJlciBhY3F1aXJlcyBh
+IGRvbWFpbiB0b2tlbiwgZmx1c2hlcyB0aGUgYnVzeSBrY3FzIGludG8gcnFzLCBhbmQKdGhl
+biB1bmNvbmRpdGlvbmFsbHkgY2FsbHMgbGlzdF9maXJzdF9lbnRyeShycXMsIC4uLikuCgpJ
+ZiBreWJlcl9mbHVzaF9idXN5X2tjcXMoKSBsZWF2ZXMgcnFzIGVtcHR5IChmb3IgZXhhbXBs
+ZSwgaWYgYSBiaXQKaW4ga2NxX21hcCBpcyBvdXQtb2YtZGVwdGggb3IgaXRzIGNvcnJlc3Bv
+bmRpbmcga2NxIGxpc3QgaXMgZW1wdHkpLApsaXN0X2ZpcnN0X2VudHJ5KCkgZmFicmljYXRl
+cyBhIGJvZ3VzIHJlcXVlc3QgcG9pbnRlciBhdApycXMgLSBvZmZzZXRvZihzdHJ1Y3QgcmVx
+dWVzdCwgcXVldWVsaXN0KS4gS3liZXIgdGhlbiB3cml0ZXMgdGhlCmRvbWFpbiB0b2tlbiB2
+aWEgcnFfc2V0X2RvbWFpbl90b2tlbigpLCBjb3JydXB0aW5nIGtoZCwgYW5kIHJldHVybnMK
+dGhhdCBwb2ludGVyIHRvIF9fYmxrX21xX2RvX2Rpc3BhdGNoX3NjaGVkKCksIHdoaWNoIHRy
+aWdnZXJzIGEgR1BGCndoZW4gZGVyZWZlcmVuY2luZyBycS0+cS0+bXFfb3BzLgoKU3dpdGNo
+IHRvIGxpc3RfZmlyc3RfZW50cnlfb3JfbnVsbCgpIGFmdGVyIGt5YmVyX2ZsdXNoX2J1c3lf
+a2NxcygpLAp3YXJuIG9uY2Ugd2l0aCBXQVJOX09OX09OQ0UoIXJxKSwgcmVsZWFzZSB0aGUg
+YWxyZWFkeS1hY3F1aXJlZApkb21haW4gdG9rZW4gdmlhIHNiaXRtYXBfcXVldWVfY2xlYXIo
+KSBzbyB0b2tlbnMgYXJlIG5vdCBsZWFrZWQsCmFuZCByZXR1cm4gTlVMTCBpbnN0ZWFkLiBS
+ZW1vdmUgdGhlIHN0YWxlIGNvbW1lbnQgY2xhaW1pbmcgYSBzZXQKa2NxX21hcCBiaXQgYWx3
+YXlzIHlpZWxkcyBhIHJlcXVlc3QuCgpSZXBvcnRlZC1ieTogQkMgPGJlbmNvdXJpZWxAbWFp
+bC5jb20+CkNsb3NlczogaHR0cHM6Ly9sb3JlLmtlcm5lbC5vcmcvbGludXgtYmxvY2svNThj
+YWRlNjktNDE5YS00NWJiLThhODEtMDFjMDgwZGQyNWFiQG1haWwuY29tLwpGaXhlczogYTYw
+ODg4NDVjMmJmICgiYmxvY2s6IGt5YmVyOiBtYWtlIGt5YmVyIG1vcmUgZnJpZW5kbHkgd2l0
+aCBtZXJnaW5nIikKLS0tCiBibG9jay9reWJlci1pb3NjaGVkLmMgfCA1NiArKysrKysrKysr
+KysrKysrKysrLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tCiAxIGZpbGUgY2hhbmdlZCwgMjUg
+aW5zZXJ0aW9ucygrKSwgMzEgZGVsZXRpb25zKC0pCgpkaWZmIC0tZ2l0IGEvYmxvY2sva3li
+ZXItaW9zY2hlZC5jIGIvYmxvY2sva3liZXItaW9zY2hlZC5jCmluZGV4IDJlZTU1MmFiODEz
+NS4uNWJkNzQ1MTkyOWNhIDEwMDY0NAotLS0gYS9ibG9jay9reWJlci1pb3NjaGVkLmMKKysr
+IGIvYmxvY2sva3liZXItaW9zY2hlZC5jCkBAIC0xMCw2ICsxMCw3IEBACiAjaW5jbHVkZSA8
+bGludXgvYmxrZGV2Lmg+CiAjaW5jbHVkZSA8bGludXgvbW9kdWxlLmg+CiAjaW5jbHVkZSA8
+bGludXgvc2JpdG1hcC5oPgorI2luY2x1ZGUgPGxpbnV4L3NtcC5oPgogCiAjaW5jbHVkZSA8
+dHJhY2UvZXZlbnRzL2Jsb2NrLmg+CiAKQEAgLTc0MSw0OSArNzQyLDQyIEBAIGt5YmVyX2Rp
+c3BhdGNoX2N1cl9kb21haW4oc3RydWN0IGt5YmVyX3F1ZXVlX2RhdGEgKmtxZCwKIAkJCSAg
+c3RydWN0IGt5YmVyX2hjdHhfZGF0YSAqa2hkLAogCQkJICBzdHJ1Y3QgYmxrX21xX2h3X2N0
+eCAqaGN0eCkKIHsKLQlzdHJ1Y3QgbGlzdF9oZWFkICpycXM7CisJdW5zaWduZWQgaW50IHNj
+aGVkX2RvbWFpbiA9IGtoZC0+Y3VyX2RvbWFpbjsKKwlzdHJ1Y3QgbGlzdF9oZWFkICpycXMg
+PSAma2hkLT5ycXNbc2NoZWRfZG9tYWluXTsKIAlzdHJ1Y3QgcmVxdWVzdCAqcnE7CiAJaW50
+IG5yOwogCi0JcnFzID0gJmtoZC0+cnFzW2toZC0+Y3VyX2RvbWFpbl07Ci0KIAkvKgogCSAq
+IElmIHdlIGFscmVhZHkgaGF2ZSBhIGZsdXNoZWQgcmVxdWVzdCwgdGhlbiB3ZSBqdXN0IG5l
+ZWQgdG8gZ2V0IGEKIAkgKiB0b2tlbiBmb3IgaXQuIE90aGVyd2lzZSwgaWYgdGhlcmUgYXJl
+IHBlbmRpbmcgcmVxdWVzdHMgaW4gdGhlIGtjcXMsCiAJICogZmx1c2ggdGhlIGtjcXMsIGJ1
+dCBvbmx5IGlmIHdlIGNhbiBnZXQgYSB0b2tlbi4gSWYgbm90LCB3ZSBzaG91bGQKLQkgKiBs
+ZWF2ZSB0aGUgcmVxdWVzdHMgaW4gdGhlIGtjcXMgc28gdGhhdCB0aGV5IGNhbiBiZSBtZXJn
+ZWQuIE5vdGUgdGhhdAotCSAqIGtoZC0+bG9jayBzZXJpYWxpemVzIHRoZSBmbHVzaGVzLCBz
+byBpZiB3ZSBvYnNlcnZlZCBhbnkgYml0IHNldCBpbgotCSAqIHRoZSBrY3FfbWFwLCB3ZSB3
+aWxsIGFsd2F5cyBnZXQgYSByZXF1ZXN0LgorCSAqIGxlYXZlIHRoZSByZXF1ZXN0cyBpbiB0
+aGUga2NxcyBzbyB0aGF0IHRoZXkgY2FuIGJlIG1lcmdlZC4KIAkgKi8KIAlycSA9IGxpc3Rf
+Zmlyc3RfZW50cnlfb3JfbnVsbChycXMsIHN0cnVjdCByZXF1ZXN0LCBxdWV1ZWxpc3QpOwot
+CWlmIChycSkgewotCQluciA9IGt5YmVyX2dldF9kb21haW5fdG9rZW4oa3FkLCBraGQsIGhj
+dHgpOwotCQlpZiAobnIgPj0gMCkgewotCQkJa2hkLT5iYXRjaGluZysrOwotCQkJcnFfc2V0
+X2RvbWFpbl90b2tlbihycSwgbnIpOwotCQkJbGlzdF9kZWxfaW5pdCgmcnEtPnF1ZXVlbGlz
+dCk7Ci0JCQlyZXR1cm4gcnE7Ci0JCX0gZWxzZSB7Ci0JCQl0cmFjZV9reWJlcl90aHJvdHRs
+ZWQoa3FkLT5kZXYsCi0JCQkJCSAgICAgIGt5YmVyX2RvbWFpbl9uYW1lc1traGQtPmN1cl9k
+b21haW5dKTsKLQkJfQotCX0gZWxzZSBpZiAoc2JpdG1hcF9hbnlfYml0X3NldCgma2hkLT5r
+Y3FfbWFwW2toZC0+Y3VyX2RvbWFpbl0pKSB7Ci0JCW5yID0ga3liZXJfZ2V0X2RvbWFpbl90
+b2tlbihrcWQsIGtoZCwgaGN0eCk7Ci0JCWlmIChuciA+PSAwKSB7Ci0JCQlreWJlcl9mbHVz
+aF9idXN5X2tjcXMoa2hkLCBraGQtPmN1cl9kb21haW4sIHJxcyk7Ci0JCQlycSA9IGxpc3Rf
+Zmlyc3RfZW50cnkocnFzLCBzdHJ1Y3QgcmVxdWVzdCwgcXVldWVsaXN0KTsKLQkJCWtoZC0+
+YmF0Y2hpbmcrKzsKLQkJCXJxX3NldF9kb21haW5fdG9rZW4ocnEsIG5yKTsKLQkJCWxpc3Rf
+ZGVsX2luaXQoJnJxLT5xdWV1ZWxpc3QpOwotCQkJcmV0dXJuIHJxOwotCQl9IGVsc2Ugewot
+CQkJdHJhY2Vfa3liZXJfdGhyb3R0bGVkKGtxZC0+ZGV2LAotCQkJCQkgICAgICBreWJlcl9k
+b21haW5fbmFtZXNba2hkLT5jdXJfZG9tYWluXSk7CisJaWYgKCFycSAmJiAhc2JpdG1hcF9h
+bnlfYml0X3NldCgma2hkLT5rY3FfbWFwW3NjaGVkX2RvbWFpbl0pKQorCQlyZXR1cm4gTlVM
+TDsKKworCW5yID0ga3liZXJfZ2V0X2RvbWFpbl90b2tlbihrcWQsIGtoZCwgaGN0eCk7CisJ
+aWYgKG5yIDwgMCkgeworCQl0cmFjZV9reWJlcl90aHJvdHRsZWQoa3FkLT5kZXYsCisJCQkJ
+ICAgICAga3liZXJfZG9tYWluX25hbWVzW3NjaGVkX2RvbWFpbl0pOworCQlyZXR1cm4gTlVM
+TDsKKwl9CisKKwlpZiAoIXJxKSB7CisJCWt5YmVyX2ZsdXNoX2J1c3lfa2NxcyhraGQsIHNj
+aGVkX2RvbWFpbiwgcnFzKTsKKwkJcnEgPSBsaXN0X2ZpcnN0X2VudHJ5X29yX251bGwocnFz
+LCBzdHJ1Y3QgcmVxdWVzdCwgcXVldWVsaXN0KTsKKwkJaWYgKFdBUk5fT05fT05DRSghcnEp
+KSB7CisJCQlzYml0bWFwX3F1ZXVlX2NsZWFyKCZrcWQtPmRvbWFpbl90b2tlbnNbc2NoZWRf
+ZG9tYWluXSwKKwkJCQkJICAgIG5yLCByYXdfc21wX3Byb2Nlc3Nvcl9pZCgpKTsKKwkJCXJl
+dHVybiBOVUxMOwogCQl9CiAJfQogCi0JLyogVGhlcmUgd2VyZSBlaXRoZXIgbm8gcGVuZGlu
+ZyByZXF1ZXN0cyBvciBubyB0b2tlbnMuICovCi0JcmV0dXJuIE5VTEw7CisJa2hkLT5iYXRj
+aGluZysrOworCXJxX3NldF9kb21haW5fdG9rZW4ocnEsIG5yKTsKKwlsaXN0X2RlbF9pbml0
+KCZycS0+cXVldWVsaXN0KTsKKwlyZXR1cm4gcnE7CiB9CiAKIHN0YXRpYyBzdHJ1Y3QgcmVx
+dWVzdCAqa3liZXJfZGlzcGF0Y2hfcmVxdWVzdChzdHJ1Y3QgYmxrX21xX2h3X2N0eCAqaGN0
+eCkK
+--------------3GV3oPWAnR5PTdY2E0xPUXzI
+Content-Type: text/x-patch; charset=UTF-8;
+ name="0003-lib-sbitmap-Add-KUnit-test-for-sbitmap_any_bit_set-b.patch"
+Content-Disposition: attachment;
+ filename*0="0003-lib-sbitmap-Add-KUnit-test-for-sbitmap_any_bit_set-b.pa";
+ filename*1="tch"
+Content-Transfer-Encoding: base64
+
+RnJvbSA1M2NhOWEzNGIxN2I0ZDY5NDgzNTYxNWFjMGVjNmNlYmMxMzk4NDU3IE1vbiBTZXAg
+MTcgMDA6MDA6MDAgMjAwMQpGcm9tOiBCYXJ0IFZhbiBBc3NjaGUgPGJ2YW5hc3NjaGVAYWNt
+Lm9yZz4KRGF0ZTogU2F0LCAxOSBEZWMgMjAyNiAxNjoxMDoyOSAtMDgwMApTdWJqZWN0OiBb
+UEFUQ0ggMy8zXSBsaWIvc2JpdG1hcDogQWRkIEtVbml0IHRlc3QgZm9yIHNiaXRtYXBfYW55
+X2JpdF9zZXQoKQogYmV5b25kIGRlcHRoCgpWZXJpZnkgdGhhdCBzYml0bWFwX2FueV9iaXRf
+c2V0KCkgaWdub3JlcyBiaXRzIGF0IG9yIGJleW9uZCBzYi0+ZGVwdGgKbGVmdCBzZXQgYWZ0
+ZXIgc2hyaW5raW5nIHdpdGggc2JpdG1hcF9yZXNpemUoKSwgYW5kIGFncmVlcyB3aXRoCnNi
+aXRtYXBfZm9yX2VhY2hfc2V0KCkgd2hlbiAtPmNsZWFyZWQgbWFza3MgdGhlIG9ubHkgaW4t
+cmFuZ2Ugc2V0IGJpdAp3aGlsZSBhbiBvdXQtb2YtZGVwdGggYml0IHJlbWFpbnMgc2V0Lgot
+LS0KIGxpYi90ZXN0cy9zYml0bWFwX2t1bml0LmMgfCA0MSArKysrKysrKysrKysrKysrKysr
+KysrKysrKysrKysrKysrKysrKysKIDEgZmlsZSBjaGFuZ2VkLCA0MSBpbnNlcnRpb25zKCsp
+CgpkaWZmIC0tZ2l0IGEvbGliL3Rlc3RzL3NiaXRtYXBfa3VuaXQuYyBiL2xpYi90ZXN0cy9z
+Yml0bWFwX2t1bml0LmMKaW5kZXggZTEyY2YwMDM2ODUzLi45YmJlY2U2Mjg0ZmQgMTAwNjQ0
+Ci0tLSBhL2xpYi90ZXN0cy9zYml0bWFwX2t1bml0LmMKKysrIGIvbGliL3Rlc3RzL3NiaXRt
+YXBfa3VuaXQuYwpAQCAtMzA1LDYgKzMwNSw0NiBAQCBzdGF0aWMgdm9pZCBzYml0bWFwX3Rl
+c3RfaXRlcmF0ZV9zZXQoc3RydWN0IGt1bml0ICp0ZXN0KQogCXNiaXRtYXBfZnJlZSgmc2Ip
+OwogfQogCitzdGF0aWMgdm9pZCBzYml0bWFwX3Rlc3RfYW55X2JpdF9zZXRfYmV5b25kX2Rl
+cHRoKHN0cnVjdCBrdW5pdCAqdGVzdCkKK3sKKwlzdHJ1Y3Qgc2JpdG1hcF9pdGVyX2N0eCBj
+dHggPSB7IC50ZXN0ID0gdGVzdCB9OworCXN0cnVjdCBzYml0bWFwIHNiOworCisJLyoKKwkg
+KiBNaW1pYyBLeWJlcidzIGtjcV9tYXAgc2hhcGUgd2hlbiBoY3R4LT5ucl9jdHggPT0gMSAo
+c2hpZnQgPT0gaWxvZzIoOCkpOgorCSAqIGFmdGVyIHNldHRpbmcgYml0IDcgYW5kIHNocmlu
+a2luZyB0byBkZXB0aCAxLCBiaXQgNyBzdGF5cyBzZXQgYmV5b25kCisJICogc2IuZGVwdGgg
+aW4gbWFwWzBdLndvcmQuICBzYml0bWFwX2FueV9iaXRfc2V0KCkgbXVzdCBzdGlsbCByZXR1
+cm4KKwkgKiBmYWxzZSBzbyBpdCBhZ3JlZXMgd2l0aCBzYml0bWFwX2Zvcl9lYWNoX3NldCgp
+LgorCSAqLworCUtVTklUX0FTU0VSVF9FUSh0ZXN0LCBzYml0bWFwX2luaXRfbm9kZSgmc2Is
+IDgsIGlsb2cyKDgpLCBHRlBfS0VSTkVMLAorCQkJCQkJTlVNQV9OT19OT0RFLCBmYWxzZSwg
+ZmFsc2UpLCAwKTsKKwlzYml0bWFwX3NldF9iaXQoJnNiLCA3KTsKKwlLVU5JVF9FWFBFQ1Rf
+VFJVRSh0ZXN0LCBzYml0bWFwX2FueV9iaXRfc2V0KCZzYikpOworCisJc2JpdG1hcF9yZXNp
+emUoJnNiLCAxKTsKKwlLVU5JVF9FWFBFQ1RfRkFMU0UodGVzdCwgc2JpdG1hcF9hbnlfYml0
+X3NldCgmc2IpKTsKKwlzYml0bWFwX2Zvcl9lYWNoX3NldCgmc2IsIHNiaXRtYXBfaXRlcl9j
+b2xsZWN0LCAmY3R4KTsKKwlLVU5JVF9FWFBFQ1RfRVEodGVzdCwgY3R4Lm5yX3Zpc2l0ZWQs
+IDBVKTsKKworCS8qCisJICogVmVyaWZ5IHdvcmQgJiB+Y2xlYXJlZCAmIG1hc2s6IHNldCBh
+biBpbi1yYW5nZSBiaXQgMCwgdGhlbiBtYXNrIGl0CisJICogdmlhIHNiLm1hcFswXS5jbGVh
+cmVkIHdoaWxlIG91dC1vZi1kZXB0aCBiaXQgNyByZW1haW5zIHNldC4KKwkgKi8KKwlzYml0
+bWFwX3NldF9iaXQoJnNiLCAwKTsKKwlLVU5JVF9FWFBFQ1RfVFJVRSh0ZXN0LCBzYml0bWFw
+X2FueV9iaXRfc2V0KCZzYikpOworCXNiaXRtYXBfZGVmZXJyZWRfY2xlYXJfYml0KCZzYiwg
+MCk7CisJS1VOSVRfRVhQRUNUX0ZBTFNFKHRlc3QsIHNiaXRtYXBfYW55X2JpdF9zZXQoJnNi
+KSk7CisKKwkvKiBHcm93aW5nIGJhY2sgZXhwb3NlcyBiaXQgNyBhZ2FpbjsgYml0IDAgcmVt
+YWlucyBjbGVhcmVkLiAqLworCXNiaXRtYXBfcmVzaXplKCZzYiwgOCk7CisJS1VOSVRfRVhQ
+RUNUX1RSVUUodGVzdCwgc2JpdG1hcF9hbnlfYml0X3NldCgmc2IpKTsKKwlLVU5JVF9FWFBF
+Q1RfRVEodGVzdCwgc2JpdG1hcF93ZWlnaHQoJnNiKSwgMVUpOworCUtVTklUX0VYUEVDVF9G
+QUxTRSh0ZXN0LCBzYml0bWFwX3Rlc3RfYml0KCZzYiwgMCkpOworCUtVTklUX0VYUEVDVF9U
+UlVFKHRlc3QsIHNiaXRtYXBfdGVzdF9iaXQoJnNiLCA3KSk7CisKKwlzYml0bWFwX2ZyZWUo
+JnNiKTsKK30KKwogc3RhdGljIHZvaWQgc2JpdG1hcF90ZXN0X2ZyZWVfY2xlYXJzX2FsbG9j
+X2hpbnQoc3RydWN0IGt1bml0ICp0ZXN0KQogewogCXN0cnVjdCBzYml0bWFwIHNiOwpAQCAt
+MzY3LDYgKzQwNyw3IEBAIHN0YXRpYyBzdHJ1Y3Qga3VuaXRfY2FzZSBzYml0bWFwX3Rlc3Rf
+Y2FzZXNbXSA9IHsKIAlLVU5JVF9DQVNFKHNiaXRtYXBfdGVzdF9yZXNpemUpLAogCUtVTklU
+X0NBU0Uoc2JpdG1hcF90ZXN0X3NldF9jbGVhcl9iaXQpLAogCUtVTklUX0NBU0Uoc2JpdG1h
+cF90ZXN0X2l0ZXJhdGVfc2V0KSwKKwlLVU5JVF9DQVNFKHNiaXRtYXBfdGVzdF9hbnlfYml0
+X3NldF9iZXlvbmRfZGVwdGgpLAogCUtVTklUX0NBU0Uoc2JpdG1hcF90ZXN0X2ZyZWVfY2xl
+YXJzX2FsbG9jX2hpbnQpLAogCUtVTklUX0NBU0Uoc2JpdG1hcF90ZXN0X3F1ZXVlX2ZyZWVf
+Y2xlYXJzX3dzKSwKIAl7fQo=
+
+--------------3GV3oPWAnR5PTdY2E0xPUXzI--
