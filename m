@@ -1,98 +1,104 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.128.169
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=74.125.224.51
 ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1797793027;
-	b=pQjq3712ME8vVOKoDvRDtqFG+DGGKZTSOa1qN5Xjd9oZjPtWK6+RXJY9/aJGVRI7RNNK
-	 B3LRK44CEJawBo22+TP2Iq8gkuiVuj0UYO2IZ3pBFxxjFyty6UQ8JfHwfjrGw0obkbdFv
-	 Nx2E1eDU5KlbHdZMm2q/0Gh3kY0AJ+obZ0T7bRu5WUmIIJKxUYm+Sz/o6aC+JTUX/SSFw
-	 z92ESdKcH6FcIcVKAwk2/s+DtQq1zFndfZnpauXqh4C1dOKkuoTYWAZetvNvFW54quC/x
-	 qPnR/Jeu6k+MBvpY1p7CsC4PAblYMj7m+MOoUiKAnDLjpKaKx9thDJZaCZIkkkEZQJA==
+	t=1797793899;
+	b=Bqs2RwXQmYRs6h1nC3SsbJmhnTVbdJ2OBl/3HF2WxvmlmSwxg4Dt3XodITDKuIApYffY
+	 cuxH+sCLZX7McFwiHZVAo2S2Zu0d9OMBLS7bDgxT6yr0Z+mMNYw+/DFxJIVMFWnYrtZ2L
+	 cTsZY176mPgb6CqQGtKeK3DKTg93CQwwTaWOcMGVXvxZnVlt3aPRd3R2qryAl7ZCFfdcn
+	 hbTGkIjbd/YA94t6zieM1NLTLFNHUb682uzPWgEqPpWN9hKzDhUoOEtRE64po8Xgd3CP3
+	 vuOA2wfn88jLA8IsW8aqFBkJ3POmW+U8h3dJbbnMsmw5aPs3kz/pLkkAKKjPoyzREWw==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797793027;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797793899;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
-	 MIME-Version:From:Date:X-Gm-Features:Message-ID:Subject:To:Cc:
-	 Content-Type;
-	bh=z98IBG5V6ibPFUjuVwdQQGiM8C71rMo3j31tX2eWYNs=;
-	b=WWCK40nziM7fILKAWinXS5ZQw0Qh2UmZeLJLZxImZmWLbvkBUGqYSH1u/LW2hpKlLEA5
-	 pD0fDiV4Ng/CzGbNCo0D8SXuHWqXftWER1VCh0yEocWdZ0O1PwyX0c/yvtC1sh8OY5bee
-	 Pbl6v534u1L6o70vRO9MG1gx2F/hbxnjHZ8kt+EctcsL9cflHnzM6NVay83NqWlLJDDYm
-	 OiGEbPlnJgkeUhzCfYtyTctaU2lcAM9ZgLHOmFH+DS+SW2AMVfvmatjdYH/OULzTlcXkP
-	 i8CHo4pSCSJP5Dvlxx9G5WkVE+qQg+LjGkNDvyv7JYO0P57h5L1XcLFLV1Ub5o4v2eg==
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 In-Reply-To:References:MIME-Version:From:Date:X-Gm-Features:
+	 Message-ID:Subject:To:Cc:Content-Type;
+	bh=Iy5otiWtcyVK2HXqoBmZnFQFu6zBEYBvJ4/MGMLECJU=;
+	b=ennS1yBLoIFM6XJ2IbVloIG7A4HPNJHZ7+O/FTgTKQHZoXfgGcDSPMH0u8/h7B9VnJBa
+	 i7vkKKNQS2t30jMJ1AUdhOeZYXp3BJ4HzlkpSOhCUhA2r1+f6jlNYNcwRrv/Bf6lnWt1m
+	 gu0cFjT9nq0ywN7QuGffZQZ6NnJfMZnYvdFl0PM56+Q89FSXzOYuJ8O4PG+72yH3TON+j
+	 220FQddCC5mVOex1k8fEYBub7FYMuN/aXoxKuRbIOJNxwy348/haPsTQ3EZ/xZEaIjUDB
+	 LHiXEQa+ybZ/VqgOrtSxV8dU5Igu0WgwccrIkVsvvFme4kaHd14oAEmX/TCN725Y5NA==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Y+hcgFLi;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.128.169
-Received: from mail-yw1-f169.google.com (mail-yw1-f169.google.com [209.85.128.169])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=lz8IVxfG;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=74.125.224.51
+Received: from mail-yx1-f51.google.com (mail-yx1-f51.google.com [74.125.224.51])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 81796606A32F
-	for <regressions@lists.linux.dev>; Sun, 20 Dec 2026 18:57:06 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 81796606A32F
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 60B8C606A31A
+	for <regressions@lists.linux.dev>; Sun, 20 Dec 2026 19:11:39 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 60B8C606A31A
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Y+hcgFLi
-Received: by mail-yw1-f169.google.com with SMTP id 00721157ae682-8b4f4095a7aso33447697b3.0
-        for <regressions@lists.linux.dev>; Sun, 20 Dec 2026 10:57:06 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1797793025; cv=none;
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=lz8IVxfG
+Received: by mail-yx1-f51.google.com with SMTP id 956f58d0204a3-681e5bf3614so608717d50.2
+        for <regressions@lists.linux.dev>; Sun, 20 Dec 2026 11:11:39 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1797793897; cv=none;
         d=google.com; s=arc-20260327;
-        b=eS41lGeT7n5cKOY2Xo1BFgvsv9j6iv4YvHQID0JbACo8VHi5SFltNkGjo7fbLBUWhM
-         XPtmbymFOFdui9UkbF/cPWUL3mvG8aYEJMrs/I7u79KaLZZWiQ8qC8jwAiiuWXTpebf6
-         nL3CMiZ5kkV+BSr5Gg6+OJaQmlJ2PCJpmx36o+iEF/Fj5bFiUqKvoYIeHW57XoONrdPC
-         qNDpdt57ABFRyuwdJwDOqtMS4CxPDhR7DWc4pTD3L40VOpJktSXy+38q0LlwEGnpDleD
-         vMnrmANiGTkXptZPNmGjnyU9r8M//mQzKJ4xg92fIPFQHlfI0rM2vVf5WdZV761dAF39
-         3hhw==
+        b=Cp+kmsqHBeEq5vmNjVOFfGlAcLSuKjD0VOW/mMN4DYkIoI9zxtTlAQbGb6wJqYZQFR
+         2n1RZbOSdQtESpXEiVIcn51aKtvUii0Irxz4WEfocZgzULa/OPPWBk7nkcE/eKNv/9g+
+         7UFWzkrRqg2p6TqgtVabEzvweR1CZsycYIHXCd3mizB3Jkx7NT+Kkbl7rdKh/CyAAhgp
+         /dtUy24QfSe/QQ+nzPLZF7KboWnueW7E9/5Z/PtHomUdWrPleEfU+ZVtR5Qw2BUPgTmF
+         oycaYmzf9hsH++kG2GlKmFU20gVrZo1lz8UnMfavz26irWIKmwMykZO+Jt/OpDEeQF0T
+         vspA==
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
-        h=cc:to:subject:message-id:date:from:mime-version:dkim-signature;
-        bh=z98IBG5V6ibPFUjuVwdQQGiM8C71rMo3j31tX2eWYNs=;
-        fh=kiHUro88YtAOob67YUjcWzFijI/HNAPmDM1MYQGC83Y=;
-        b=cG4vsIWThkxX4emr2V+tPbLnD5Sw1oBu8ZfAdXiAlkUYjNxHT9W5dCxYvKLduhJwWh
-         wSQX09UCCbe69qLKHWuaAQlNWyr5j6YjuIrvTaL1HfXpHGTFRCyBFcs4O61mLuMT+357
-         VJC7E4ZC9k5Hc6hlaUoTBhJouYye3ZoQ2VQupbif4gl5OeVfatuEhzIJSUrtTOy1KkHV
-         pmvqs74k9LKwsSZXgPlV6oPaD4FBCm6zoW6kEZWwkSKq44qCCrrwE787yf3XIVbD2uDT
-         MlBx8l6KGRgGSKlrrU+9A1pW5BiSrF4BfFfLSKHq4xRrXAX5XiDWHxNlbxLU3FTb+Nri
-         cf3g==;
+        h=cc:to:subject:message-id:date:from:mime-version:references
+         :in-reply-to:dkim-signature;
+        bh=Iy5otiWtcyVK2HXqoBmZnFQFu6zBEYBvJ4/MGMLECJU=;
+        fh=YKBUE+rKkGIg2VkCmIAqKARNLK+7nEFIq3U/NefnlqE=;
+        b=ee8A8vTu0vwd4fRZtoU7rCejrF3n/3GMRzXFM1PRoP+hdD+YzOpHUiUYxt9nM5sKw2
+         5k4Xo88H9Fpv7iDro4zX19+gJdH77UytHLcx6oF3zlsiZj7ESxPCm5kQOIcm/Iq3PwV1
+         9Av44QYMP2NaNHaL5hG9LtF7XVcxNicdqQDvzWxyjSNSH7EJrIVOuXVatL/3lMUpXudL
+         SbAFTtZ0o+JBvwNf4jtXGhnrVOK2Cpv5QPIhZ5cuuzYgO2KnokVdMGY+02kW71imJqg8
+         1eRnXLY9HeRM9zgcli0Qyo0fkla9kwYTGVjNtnjEBw19ZHIx9VcFr6IkujfUVDw2anQP
+         LM8g==;
         darn=lists.linux.dev
 ARC-Authentication-Results: i=1; mx.google.com; arc=none
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797793025; x=1798397825; darn=lists.linux.dev;
-        h=content-type:cc:to:subject:message-id:date:from:mime-version:from
-         :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=z98IBG5V6ibPFUjuVwdQQGiM8C71rMo3j31tX2eWYNs=;
-        b=Y+hcgFLibg2HfBRl+LuPOEftdmOxG6xQR1iFMRRcnEhdNSZB2wjDrc30scWaDMrLy2
-         Cyjxz5F2aQmrTv5xSX7cHiw9+ZPYeqxBpfRKP89fKYf6NGSUQvuCFrW5mAU+XihiMEGG
-         ZDdhfVov6Xd0f6TIWOFtc2ixGOBJW17sDF7nVBKer29WjMAcL1Sw0c7ET22FR3nmsSzl
-         bQmm28AZT8quO0J0GsudFvYwiLmenQgpz+fF4RBrmmpgQM4s8auRCG1sNgZ7a0amf1FF
-         xJO+AC9jtTcC/BRGrFPGoZMFt8KRQNuvJPzrhhrkB1ATXCXKvXnbp/Hu3x4lfKy2hxrB
-         XXeg==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797793025; x=1798397825;
+        d=gmail.com; s=20260707; t=1797793897; x=1798398697; darn=lists.linux.dev;
         h=content-type:cc:to:subject:message-id:date:from:mime-version
-         :x-gm-gg:x-gm-message-state:from:to:cc:subject:date:message-id
-         :reply-to:content-type;
-        bh=z98IBG5V6ibPFUjuVwdQQGiM8C71rMo3j31tX2eWYNs=;
-        b=kFIVXQeP9EP/cltX84JLb+OIFoBLQTve3BX3CT/fjj5g2nNmavf30bfbVzwfo3ILv2
-         K5V7bKa+WjPLtmKWPGNii+BZAZ3t8eIklYFeNPobFJTQmv79VpvXbEY5fbeJIatF7CGe
-         7Fny42QM3wlAwrU9m4UmLwuk07bJ+bLqyp9QtYjAG9t3oW0qu8jlf93q5Cwt1IWSqga6
-         NPQIq/li3gdEyTIVkMnChETTPAESPw734ErBmpEQ7ey75SXF2o9iaiHdrQs02sIte/ZZ
-         cdqwHjWMfZtNwZS6h0ZworpcuidThSOQBbhjo2lN/CV0CahCOQ+sdAExgXwIOP//ObtU
-         GvAQ==
-X-Forwarded-Encrypted: i=1; AL+hErHVxkRohuDl3gg0MvZcd3dIgShQTN7ug15vFrSQ1klm7fhs6XxMJNVXunqQIFuIOIrEYqd7vLgROBGt1g==@lists.linux.dev
-X-Gm-Message-State: AB4q+uHGdRgDETqWw/IRmR8yiOl9aamXtuZRkjQY0/xBzD6dUnN1B8DC
-	SVj6d8QnMfWLHJ3dwHaCzH/gnHIhq5/pw39bDUUs9x9XWWFqXAdFGtyxwlCT4k/wg50Gs1r/x6k
-	etRMML9HWXxCwtbCPNBco/Uo7f+bxpak=
-X-Gm-Gg: AZFdTZfhnRsBBfMvbOvqAIGXaZeA/JrX1930RxIxQyr8N89ROa7ElY7+CXkMbVo0eDl
-	AkNywUGe1ZvYN6HhShsa4SEQOGPVo0xpU5DXQzfFhg99IUi6owdZIqthGNcAhanIRWVDZC1uIt7
-	1zeVCp5dvun2AWWjQWxjfC2eZX7Ok3WjdiXPKPKmclcwhNpfDmChgLx9eu6YubAZ8qwyoszXZk3
-	ZiB1BBeisOlX3nh2325q/cr/Pc2BnVEovo2pvBeYag7RMj3rvYNzWh7CW6WQjLv1YC0UE7wcJab
-	lZJ7AMeRji7RHwx99gfz79m65TBeYn3n31uABYFChew8P88zzC5cdmD4gBkuNolFOqj3g3iwVFw
-	21BRWnmtv/cf/rDC+bKInITL95MDsddxrpv3sJpc2xkJ0LnKjFBdLnjR1U7cIfk9e6m6UR6/gOk
-	mAziKKMO18nq8g5Zc/EJc/QMbNoHHRfrFejhCIj8EHtxk7mvyy
-X-Received: by 2002:a05:690c:7107:b0:8b5:635b:4ec7 with SMTP id
- 00721157ae682-8b8e33ed5abmr17999177b3.44.1797793025479; Sun, 20 Dec 2026
- 10:57:05 -0800 (PST)
+         :references:in-reply-to:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=Iy5otiWtcyVK2HXqoBmZnFQFu6zBEYBvJ4/MGMLECJU=;
+        b=lz8IVxfGzhGAbu5Sm5oi8Zu48E4qwpjfPD+Mg730chSx6CH6pkTNKlTTBQlNwYnQhP
+         KK9KhrV/6H51raqOXTAWOUsWkcp+coqe16x9TUcb+ENMyWrD2hB0Epvr6UAdG7NL77OH
+         b+FHfSMN8OmjomBwgVJx5Rl9OBm4Y2auWpuseUmlpYRHFs/jWd75cXg/ABxvnVkbomOW
+         uOTSB0NRN/IagTVpnQgK8ooGPcCJyXTxqddeTr9rtlzgtMtjGC62bYg3q8QNjMT3bUtm
+         K+ZwwGUYbRO/RPzo+HGDmP22bg3aSpQyBmhkaGGN6WgtORfB73yyhiPNrLey/8ImmcCc
+         KBkA==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797793897; x=1798398697;
+        h=content-type:cc:to:subject:message-id:date:from:mime-version
+         :references:in-reply-to:x-gm-gg:x-gm-message-state:from:to:cc
+         :subject:date:message-id:reply-to:content-type;
+        bh=Iy5otiWtcyVK2HXqoBmZnFQFu6zBEYBvJ4/MGMLECJU=;
+        b=i5apsDQn+pLojbvkUT7Y6pa3/GJJR8e/F6dUYLzMhRIOiwbilGbzmwVsZwoYEUxqDO
+         do8ceLBtLUzHzKlCUZ5kWPBTa9V3H2RIS3knWgwbj5r9JeNxhF/7s1p4eVGAZ/sTS3mC
+         KjjZLJZuF3gkzyo3k0OJdwyIQFq5Y4ZfHbEwbqyf2mogj5ySfkwXv/eLy2JmngXl2qHZ
+         nfQJB3+t77wfUPMN8YNsPpiQy+luNbvZ3kjOKzjruqxLJ9ibOz2g4gN9r66FC0mLYC5o
+         IEbQkoTdB+So1rJ3vRu0iCigle6tnvetIReoo66U7ogDixCQ1TMPgjRW3Dx0WEMfbYTP
+         4Obg==
+X-Forwarded-Encrypted: i=1; AL+hErGyL/RcsO5/hIc+AZ/B0nXcUa7A5+QUBPnHyaK44iBNnSMreRGx8pi7jW8MQoESoDUw8nxsPaL4xD1mKg==@lists.linux.dev
+X-Gm-Message-State: AB4q+uGeeLjr0RJ6y9H56k+jRhaOvr0+VODdjrNkSHtU5Q9iI0ckL8o4
+	gLG2TOgbgUB5h1gQ1uoDGRiR8AzSQoFj7H0SzaVvHhJyLUCo5+quiY53WiLY7OHfa/9lNwmy98F
+	ESC2f0txN88xKBUww1AG5kMr8ZBO89s0=
+X-Gm-Gg: AZFdTZcbQEIkzON/gkuS+uK/tWlhDxb1ZikF7cjvdV+40hcdUstrIAq7/eUmA5/5kqO
+	npqb6Sid8CiqfY9rubn3NRYmlAaWUs1T0u6sk1IWN6/DCx4e3yKLpPAodHOiQpDVoPlBjiCyXez
+	mZh7WQkuyjBJMp9mwAd60TKGzlfXRcjdZXMzVi3KHqze2yPalGvFWCHOuSus9jeKh1z0/mzCYvr
+	t6iLydVAp93d+4q73kkgrspMw+EEMnMplbSSSqdY0zS0dvqrmDAyjX1lAQIdS3Cs4zXIv792izf
+	MXyTrfD4xTx/UgHQJX7tvOvU/S9YyOsSE2srO/nEqM3zSzWxh45wMk9nr6769uJlTP4mPGO/ils
+	4Mpy3EdZbw2E7f50nd4eFKk0STDVixpzlJ7lCltMktafAMG//iaMFl6Wbq/KC/T63SuYGiEWZxe
+	pdcPkJLejQhXpB3l8n8NGU0DtNP9yq4mzPdrnMqA==
+X-Received: by 2002:a05:690e:441c:b0:67d:ab75:a921 with SMTP id
+ 956f58d0204a3-681d9eaa63amr682649d50.34.1797793897522; Sun, 20 Dec 2026
+ 11:11:37 -0800 (PST)
+Received: from 138594053405 named unknown by gmailapi.google.com with
+ HTTPREST; Sun, 20 Dec 2026 20:11:36 +0100
+In-Reply-To: <awqdYlGwS7SHDiII@li-dc0c254c-257c-11b2-a85c-98b6c1322444.ibm.com>
+References: <awqdYlGwS7SHDiII@li-dc0c254c-257c-11b2-a85c-98b6c1322444.ibm.com>
 X-Mailing-List: regressions@lists.linux.dev
 List-Id: <regressions.lists.linux.dev>
 List-Post: <mailto:regressions@lists.linux.dev>
@@ -102,125 +108,141 @@ List-Unsubscribe: <mailto:regressions+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:regressions+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-From: naor livne <naorlivne@gmail.com>
-Date: Sun, 20 Dec 2026 20:56:54 +0200
-X-Gm-Features: Aa3M54pscor3r3c_w6MHgsY1kJrf0GPeRJA48DQeHvHGnntoS9cU0YJBp8I7W18
-Message-ID: <CA+zHp_bnBpWbnU3nhFQYvubbAG58XDy+sfUP3DLJpJEYGcjxwQ@mail.gmail.com>
-Subject: 
-To: dmitry.torokhov@gmail.com, lovekeshsolanki00@gmail.com
-Cc: linux-input@vger.kernel.org, regressions@lists.linux.dev
+From: No Thanks <lord.xidious@gmail.com>
+Date: Sun, 20 Dec 2026 20:11:36 +0100
+X-Gm-Features: Aa3M54rjOWSSPX_WSIp9pHI--ZjzLtc1Uo19oj6Px32GtH9DwbxXGI-B7EniYNU
+Message-ID: <CAJiLh+0+J3YYhcTdDY7-2-BfJgXc+EY2vWz8aLDfKX4NzWbVGQ@mail.gmail.com>
+Subject: Re: [REGRESSION] ext4: silent data loss when a split at I/O
+ completion gets ENOSPC
+To: Zhang Yi <yi.zhang@huaweicloud.com>, Ojaswin Mujoo <ojaswin@linux.ibm.com>
+Cc: "Theodore Ts'o" <tytso@mit.edu>, Jan Kara <jack@suse.cz>, Baokun Li <libaokun@linux.alibaba.com>, 
+	Andreas Dilger <adilger.kernel@dilger.ca>, Ritesh Harjani <ritesh.list@gmail.com>, 
+	Jose Fernandez <jose.fernandez@linux.dev>, guolingxing <guolingxing@tju.edu.cn>, 
+	Josef Bacik <josef@toxicpanda.com>, Chris Mason <mason@kernel.org>, linux-ext4@vger.kernel.org, 
+	linux-kernel@vger.kernel.org, regressions@lists.linux.dev
+Content-Type: multipart/mixed; boundary="000000000000a47b580663158246"
+
+--000000000000a47b580663158246
 Content-Type: text/plain; charset="UTF-8"
 
-Hi,
+Hi Yi, Ojaswin,
 
-[Resending as plain text; the first copy was rejected by the list.]
+Since nobody had built or run the combined POC yet (the free-cluster
+accounting fix plus the fsync_tid fix from Yi's November 24 message),
+I built and boot-tested it, to at least close that part of the gap.
 
-Since v7.3 the touchpad on my ThinkPad T490 runs over RMI4/SMBus, and in
-that mode tap-to-click misses many short taps. The T490 was switched
-from PS/2 to RMI4/SMBus by:
+I rebased it onto current torvalds/linux (v7.4-rc7, tip
+96cd683746dc). Three of the seven hunks needed adjusting by hand
+because the surrounding code had moved since the POC was written:
 
-  a961417c5ae7 ("Input: synaptics - add LEN205b entry to
-  smbus_pnp_ids for ThinkPad T490")
+- fs/ext4/extents.c: ext4_split_extent_zeroout() in this tree returns
+  errors directly instead of through a goto out_unlock label, so the
+  new SPLIT_NOMERGE branch was adapted to match that style.
+- fs/ext4/file.c: ext4_convert_unwritten_extents() in this tree takes
+  4 arguments (handle, inode, offset, len), not 5; the retry loop was
+  adjusted accordingly.
+- fs/ext4/ext4.h: EXT4_GET_BLOCKS_NO_CONV_ACC was not yet defined
+  anywhere in this tree, so I added it at 0x2000, the next free bit
+  after EXT4_GET_BLOCKS_QUERY_LAST_IN_LEAF. I did not find anywhere
+  in the POC's own diff that reads this flag back, so as far as I can
+  tell it is currently set but unconsumed; flagging that in case it
+  is supposed to gate something in a part of the series I do not have.
 
-Loading psmouse with synaptics_intertouch=0 fixes it. I have not
-bisected or reverted the commit; I compared the two modes on the same
-kernel (7.3.9) by reloading psmouse with that parameter.
+The other four files (balloc.c, inode.c, page-io.c, super.c) applied
+with only line-number offsets, no logic changes needed.
 
-Hardware
---------
-Laptop:    ThinkPad T490, 20N20009IV (Intel), BIOS N2IET73W (1.51)
-Touchpad:  Synaptics TM3471-010, PNP ID LEN205b, board id 3471,
-           fw 10.32, fw id 2867793
-Kernel:    7.3.9-1-MANJARO (distribution kernel)
-Userspace: libinput 1.33.1, KDE Plasma 6.8.4 on Wayland
+It builds cleanly against v7.4-rc7 with no new warnings in any of the
+seven files.
 
-Measurements
-------------
-I recorded one run in each mode with "libinput record --with-libinput",
-aiming for 20 light, evenly spaced taps per run:
+I ran a concurrent-DIO-writer stress test against it: 140 threads
+each writing a 2 MiB file via O_DIRECT plus fsync, racing 12
+background threads continuously fallocating and truncating 3 MiB
+files, against a 340 MiB ext4 image with ~317 MiB usable (about a
+29 MiB margin against the full 280 MiB of writer data), in a 4-vCPU
+QEMU/TCG guest with no KVM. I ran this both with and without the
+patch.
 
-                             RMI4/SMBus      PS/2
-  short taps recorded        11              20
-  contact time per tap       11-32 ms        56-103 ms
-  taps seen as one frame     10 of 11        0 of 20
-  libinput clicks            11              20
+I have to report this plainly: I got zero corrupted files and zero
+write/fsync errors in both runs, patched and unpatched. I was not
+able to reproduce the original race in my setup, even after tuning
+file count, concurrency and the free-space margin twice. So this is
+not independent confirmation that the fix resolves the data loss,
+only confirmation that the patch builds clean and introduces no
+regression under the load I could generate. My synthetic churn
+clearly is not landing in the same timing window your private
+reproducer hits.
 
-The table leaves out longer touches (pointer movement and one rest) and,
-in the PS/2 run, one extra tap at the end, which also clicked.
-
-In the RMI4 run the taps that did arrive were about 0.8 s apart, with
-several gaps of 1.5-2.5 s where evdev reported nothing. I did not count
-the taps independently, so "9 missed" is an estimate from the intended
-20 and those gaps.
-
-Every short tap that reached evdev became a click, so the loss happens
-below libinput. The shorter contact times suggest the pad reports only
-the end of a tap, or nothing at all.
-
-Possible cause: doze interval
------------------------------
-Andrew Clunis describes the same symptom on a TM3471-030 (LEN2073,
-ThinkPad T14 Gen 2a AMD) over RMI4/SMBus: 6 of 20 quick taps reached
-the kernel, each as a single ~15 ms frame. They attribute it to the
-firmware's default F01 doze settings, and report 20 of 20 taps after
-setting the doze interval to 6, the value they found in Lenovo's Windows
-driver for a list of pads:
-
-  https://github.com/orospakr/thinkpad-t14-amd-touchpad
-  (patches/0003-Input-synaptics-set-the-RMI4-doze-interval-...)
-
-LEN205b is not in the list in that patch. synaptics_create_intertouch()
-does not currently set power_management.doze_interval, so rmi_f01 keeps
-the firmware default.
-
-I have not tested that change on the T490, and I have not read the F01
-doze registers on this pad, so this is a lead and not a confirmed cause.
-Some TM3471-020 pads are reported there to work at the default settings,
-so T490s with a different pad may not be affected.
-
-Would setting doze_interval for LEN205b be acceptable? If not, could
-LEN205b be dropped from smbus_pnp_ids until this is resolved?
-
-Workaround
-----------
-Until this is fixed, affected T490 users can go back to the old PS/2
-mode, as I have done, by creating /etc/modprobe.d/psmouse.conf with:
-
-  options psmouse synaptics_intertouch=0
-
-and rebooting. This works where psmouse is built as a module; if it is
-built in, use psmouse.synaptics_intertouch=0 on the kernel command line.
-
-Kernel log, RMI4/SMBus (default)
---------------------------------
-psmouse serio1: synaptics: queried max coordinates: x [..5678], y [..4694]
-psmouse serio1: synaptics: queried min coordinates: x [1266..], y [1162..]
-psmouse serio1: synaptics: Trying to set up SMBus access
-rmi4_smbus 8-002c: registering SMbus-connected sensor
-rmi4_f01 rmi4-00.fn01: found RMI device, manufacturer: Synaptics,
-product: TM3471-010, fw id: 2867793
-rmi4_physical rmi4-00: rmi_read_register_desc: Register 10 has 0 size,
-ignoring it
-rmi4_physical rmi4-00: rmi_read_register_desc: Failed to parse
-register 13 descriptor, ignoring it
-input: Synaptics TM3471-010 as
-/devices/pci0000:00/0000:00:1f.4/i2c-8/8-002c/rmi4-00/input/input15
-serio: RMI4 PS/2 pass-through port at rmi4-00.fn03
-
-Kernel log, PS/2 (psmouse.synaptics_intertouch=0)
--------------------------------------------------
-psmouse serio1: synaptics: Touchpad model: 1, fw: 10.32, id: 0x1e2a1,
-caps: 0xf00aa3/0x940300/0x12e800/0x500000, board id: 3471, fw id:
-2867793
-psmouse serio1: synaptics: serio: Synaptics pass-through port at
-isa0060/serio1/input0
-input: SynPS/2 Synaptics TouchPad as /devices/platform/i8042/serio1/input/input9
-
-The measurements were analysed and this report was drafted with the
-help of an AI assistant (Claude). I have manually reviewed all of the
-AI's work.
-
-#regzbot introduced: a961417c5ae7
+If either of you can share the reproducer script off-list the way
+Jose did, I am glad to run it against this build and report back with
+something more useful than a clean negative.
 
 Thanks,
-Naor Livne
+David
+
+--000000000000a47b580663158246
+Content-Type: text/plain; charset="US-ASCII"; 
+	name="0008-reply-ext4-enospc-poc-build-test.txt"
+Content-Disposition: attachment; 
+	filename="0008-reply-ext4-enospc-poc-build-test.txt"
+Content-Transfer-Encoding: base64
+X-Attachment-Id: 247e3e62fe8321b8_0.1
+
+U0VORCBUTzogWmhhbmcgWWkgPHlpLnpoYW5nQGh1YXdlaWNsb3VkLmNvbT4sIE9qYXN3aW4gTXVq
+b28gPG9qYXN3aW5AbGludXguaWJtLmNvbT4KQ0M6IFRoZW9kb3JlIFRzJ28gPHR5dHNvQG1pdC5l
+ZHU+LCBKYW4gS2FyYSA8amFja0BzdXNlLmN6PiwgQmFva3VuIExpIDxsaWJhb2t1bkBsaW51eC5h
+bGliYWJhLmNvbT4sIEFuZHJlYXMgRGlsZ2VyIDxhZGlsZ2VyLmtlcm5lbEBkaWxnZXIuY2E+LCBS
+aXRlc2ggSGFyamFuaSAoSUJNKSA8cml0ZXNoLmxpc3RAZ21haWwuY29tPiwgSm9zZSBGZXJuYW5k
+ZXogKEFudGhyb3BpYykgPGpvc2UuZmVybmFuZGV6QGxpbnV4LmRldj4sIGd1b2xpbmd4aW5nIDxn
+dW9saW5neGluZ0B0anUuZWR1LmNuPiwgSm9zZWYgQmFjaWsgPGpvc2VmQHRveGljcGFuZGEuY29t
+PiwgQ2hyaXMgTWFzb24gPG1hc29uQGtlcm5lbC5vcmc+LCBsaW51eC1leHQ0QHZnZXIua2VybmVs
+Lm9yZywgbGludXgta2VybmVsQHZnZXIua2VybmVsLm9yZywgcmVncmVzc2lvbnNAbGlzdHMubGlu
+dXguZGV2CklOLVJFUExZLVRPOiA8YXdxZFlsR3dTN1NIRGlJSUBsaS1kYzBjMjU0Yy0yNTdjLTEx
+YjItYTg1Yy05OGI2YzEzMjI0NDQuaWJtLmNvbT4KU1VCSkVDVCBMSU5FOiBSZTogW1JFR1JFU1NJ
+T05dIGV4dDQ6IHNpbGVudCBkYXRhIGxvc3Mgd2hlbiBhIHNwbGl0IGF0IEkvTyBjb21wbGV0aW9u
+IGdldHMgRU5PU1BDCgpCT0RZIFNUQVJUCkhpIFlpLCBPamFzd2luLAoKU2luY2Ugbm9ib2R5IGhh
+ZCBidWlsdCBvciBydW4gdGhlIGNvbWJpbmVkIFBPQyB5ZXQgKHRoZSBmcmVlLWNsdXN0ZXIKYWNj
+b3VudGluZyBmaXggcGx1cyB0aGUgZnN5bmNfdGlkIGZpeCBmcm9tIFlpJ3MgTm92ZW1iZXIgMjQg
+bWVzc2FnZSksCkkgYnVpbHQgYW5kIGJvb3QtdGVzdGVkIGl0LCB0byBhdCBsZWFzdCBjbG9zZSB0
+aGF0IHBhcnQgb2YgdGhlIGdhcC4KCkkgcmViYXNlZCBpdCBvbnRvIGN1cnJlbnQgdG9ydmFsZHMv
+bGludXggKHY3LjQtcmM3LCB0aXAKOTZjZDY4Mzc0NmRjKS4gVGhyZWUgb2YgdGhlIHNldmVuIGh1
+bmtzIG5lZWRlZCBhZGp1c3RpbmcgYnkgaGFuZApiZWNhdXNlIHRoZSBzdXJyb3VuZGluZyBjb2Rl
+IGhhZCBtb3ZlZCBzaW5jZSB0aGUgUE9DIHdhcyB3cml0dGVuOgoKLSBmcy9leHQ0L2V4dGVudHMu
+YzogZXh0NF9zcGxpdF9leHRlbnRfemVyb291dCgpIGluIHRoaXMgdHJlZSByZXR1cm5zCiAgZXJy
+b3JzIGRpcmVjdGx5IGluc3RlYWQgb2YgdGhyb3VnaCBhIGdvdG8gb3V0X3VubG9jayBsYWJlbCwg
+c28gdGhlCiAgbmV3IFNQTElUX05PTUVSR0UgYnJhbmNoIHdhcyBhZGFwdGVkIHRvIG1hdGNoIHRo
+YXQgc3R5bGUuCi0gZnMvZXh0NC9maWxlLmM6IGV4dDRfY29udmVydF91bndyaXR0ZW5fZXh0ZW50
+cygpIGluIHRoaXMgdHJlZSB0YWtlcwogIDQgYXJndW1lbnRzIChoYW5kbGUsIGlub2RlLCBvZmZz
+ZXQsIGxlbiksIG5vdCA1OyB0aGUgcmV0cnkgbG9vcCB3YXMKICBhZGp1c3RlZCBhY2NvcmRpbmds
+eS4KLSBmcy9leHQ0L2V4dDQuaDogRVhUNF9HRVRfQkxPQ0tTX05PX0NPTlZfQUNDIHdhcyBub3Qg
+eWV0IGRlZmluZWQKICBhbnl3aGVyZSBpbiB0aGlzIHRyZWUsIHNvIEkgYWRkZWQgaXQgYXQgMHgy
+MDAwLCB0aGUgbmV4dCBmcmVlIGJpdAogIGFmdGVyIEVYVDRfR0VUX0JMT0NLU19RVUVSWV9MQVNU
+X0lOX0xFQUYuIEkgZGlkIG5vdCBmaW5kIGFueXdoZXJlCiAgaW4gdGhlIFBPQydzIG93biBkaWZm
+IHRoYXQgcmVhZHMgdGhpcyBmbGFnIGJhY2ssIHNvIGFzIGZhciBhcyBJIGNhbgogIHRlbGwgaXQg
+aXMgY3VycmVudGx5IHNldCBidXQgdW5jb25zdW1lZDsgZmxhZ2dpbmcgdGhhdCBpbiBjYXNlIGl0
+CiAgaXMgc3VwcG9zZWQgdG8gZ2F0ZSBzb21ldGhpbmcgaW4gYSBwYXJ0IG9mIHRoZSBzZXJpZXMg
+SSBkbyBub3QgaGF2ZS4KClRoZSBvdGhlciBmb3VyIGZpbGVzIChiYWxsb2MuYywgaW5vZGUuYywg
+cGFnZS1pby5jLCBzdXBlci5jKSBhcHBsaWVkCndpdGggb25seSBsaW5lLW51bWJlciBvZmZzZXRz
+LCBubyBsb2dpYyBjaGFuZ2VzIG5lZWRlZC4KCkl0IGJ1aWxkcyBjbGVhbmx5IGFnYWluc3Qgdjcu
+NC1yYzcgd2l0aCBubyBuZXcgd2FybmluZ3MgaW4gYW55IG9mIHRoZQpzZXZlbiBmaWxlcy4KCkkg
+cmFuIGEgY29uY3VycmVudC1ESU8td3JpdGVyIHN0cmVzcyB0ZXN0IGFnYWluc3QgaXQ6IDE0MCB0
+aHJlYWRzCmVhY2ggd3JpdGluZyBhIDIgTWlCIGZpbGUgdmlhIE9fRElSRUNUIHBsdXMgZnN5bmMs
+IHJhY2luZyAxMgpiYWNrZ3JvdW5kIHRocmVhZHMgY29udGludW91c2x5IGZhbGxvY2F0aW5nIGFu
+ZCB0cnVuY2F0aW5nIDMgTWlCCmZpbGVzLCBhZ2FpbnN0IGEgMzQwIE1pQiBleHQ0IGltYWdlIHdp
+dGggfjMxNyBNaUIgdXNhYmxlIChhYm91dCBhCjI5IE1pQiBtYXJnaW4gYWdhaW5zdCB0aGUgZnVs
+bCAyODAgTWlCIG9mIHdyaXRlciBkYXRhKSwgaW4gYSA0LXZDUFUKUUVNVS9UQ0cgZ3Vlc3Qgd2l0
+aCBubyBLVk0uIEkgcmFuIHRoaXMgYm90aCB3aXRoIGFuZCB3aXRob3V0IHRoZQpwYXRjaC4KCkkg
+aGF2ZSB0byByZXBvcnQgdGhpcyBwbGFpbmx5OiBJIGdvdCB6ZXJvIGNvcnJ1cHRlZCBmaWxlcyBh
+bmQgemVybwp3cml0ZS9mc3luYyBlcnJvcnMgaW4gYm90aCBydW5zLCBwYXRjaGVkIGFuZCB1bnBh
+dGNoZWQuIEkgd2FzIG5vdAphYmxlIHRvIHJlcHJvZHVjZSB0aGUgb3JpZ2luYWwgcmFjZSBpbiBt
+eSBzZXR1cCwgZXZlbiBhZnRlciB0dW5pbmcKZmlsZSBjb3VudCwgY29uY3VycmVuY3kgYW5kIHRo
+ZSBmcmVlLXNwYWNlIG1hcmdpbiB0d2ljZS4gU28gdGhpcyBpcwpub3QgaW5kZXBlbmRlbnQgY29u
+ZmlybWF0aW9uIHRoYXQgdGhlIGZpeCByZXNvbHZlcyB0aGUgZGF0YSBsb3NzLApvbmx5IGNvbmZp
+cm1hdGlvbiB0aGF0IHRoZSBwYXRjaCBidWlsZHMgY2xlYW4gYW5kIGludHJvZHVjZXMgbm8KcmVn
+cmVzc2lvbiB1bmRlciB0aGUgbG9hZCBJIGNvdWxkIGdlbmVyYXRlLiBNeSBzeW50aGV0aWMgY2h1
+cm4KY2xlYXJseSBpcyBub3QgbGFuZGluZyBpbiB0aGUgc2FtZSB0aW1pbmcgd2luZG93IHlvdXIg
+cHJpdmF0ZQpyZXByb2R1Y2VyIGhpdHMuCgpJZiBlaXRoZXIgb2YgeW91IGNhbiBzaGFyZSB0aGUg
+cmVwcm9kdWNlciBzY3JpcHQgb2ZmLWxpc3QgdGhlIHdheQpKb3NlIGRpZCwgSSBhbSBnbGFkIHRv
+IHJ1biBpdCBhZ2FpbnN0IHRoaXMgYnVpbGQgYW5kIHJlcG9ydCBiYWNrIHdpdGgKc29tZXRoaW5n
+IG1vcmUgdXNlZnVsIHRoYW4gYSBjbGVhbiBuZWdhdGl2ZS4KClRoYW5rcywKRGF2aWQKQk9EWSBF
+TkQK
+--000000000000a47b580663158246--
