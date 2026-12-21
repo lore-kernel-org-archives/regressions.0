@@ -1,52 +1,81 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=80.241.56.161
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=217.140.110.172
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797871347;
-	b=sODP60qjxCwC92e5jmQVVnnU7GhF3qBYecdVPIzZJRzK0FfNH2SmCAkfBTCmx1n3siHv
-	 fINZI2DjIQyIzGo0kOekT1PRArCeuMQQmhIjX6wjePIkG82xG0YxNXZlKonIGIuHURgOW
-	 NLcPO8z7jmmky8C68FGsEiXzvEacMHHT9TY71ncamiizHMQMPkofutqOWrXhAeml3U/wn
-	 kHic6fwZ2z6+1gpiopA0n4cLJZRsoBYnuqXpu0ZsW20mZBS/3CmzOvAg+b2kOPe99hnuq
-	 90gvl5ujvaUD6NStGJFDqBknQC5fDFvPPEn3b1dFs48T84UfTY1jfddYxH1FOfv6cYw==
+	t=1797875216;
+	b=wS3MdS3tDVPj2X3S6rpf/aomsjePTjP4rjRewKQyMCpl8AKE84MmKnLb42j6LtrnIEuv
+	 se124gzMnyJGew8PyEek1NPONgSzQlBmBaeiAwqko7fScnmvb6D062X8EVASOKCqjNYtj
+	 RgxNzX2xenGn5jDAzWYFgYqh57FI9cjJ97gJ0LhZ2m/UgsNuu/m5sbkBeBrKiDly8ubo5
+	 XTXH7VwCmtfJf2w//EWAigH4HNqCVVbAgzIW4bl0Lr2bGuK3q+IHNf0v/UcubWDKoiRLv
+	 Jbfbm9xEjB+Jc3yzqCt/1YdYfsQ7g6Y/LCeOF9dAo4GOnWai+KTgVdAeziDsqRPd2fQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797871347;
-	h=DMARC-Filter:Received:Date:From:To:Cc:Subject:Message-ID:
-	 MIME-Version:Content-Type:Content-Disposition:X-Rspamd-Queue-Id;
-	bh=L/yaAF2ePjGo94d7oSveKIXlbourmxK/XRkUrNuIDqM=;
-	b=V/Iejz2EzxnF6Rt3rjL84pZV5+iNng50h7tVKnEo8sjRFl1XxiEM0T7wUxBqGHBONela
-	 ZErPac8Ks1h3xBM7LMsP/GNAjx2pVbRBqxVh+6zmpNZQFjOCYp3/hgdbhdJ2sMSblAKq/
-	 3OvZ6hsIPopG8cIdACcl7Jd6g8bRevp2HzJ2bg/5yjzS9Zj5c3pZKKPtfQ5M+PqHJHQiR
-	 egLKtFW8HtayTsvq0xivbds3rAHKNaAzyKbkNzOK4WrbBkjqxFnh7GyGlXJ2MBOQ6PIGl
-	 iyGCf6XW/D5SbE5iIvK0ZivsJVxllsVcbidUX3sMOx8vzWKA/kpVKeus/orRMYVxAeQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797875216;
+	h=DMARC-Filter:Received:Received:DKIM-Signature:Date:From:To:Cc:
+	 Subject:Message-ID:References:MIME-Version:Content-Type:
+	 Content-Disposition:Content-Transfer-Encoding:In-Reply-To;
+	bh=8f6HST8S34tjhOELRQU+t+zCLY7ni8wC0jC9kl8l4sQ=;
+	b=EpQJY3EcNjoioVc4QHeZtnLZVGZnPhYIj2+QEoYc5KrNsZycabqOjEzWKnojV0FMgHS1
+	 /4ad0aFZ2CSN8sEl0P+CWxgJXUyjt786EzmK9lNRmKLuCOjMdQgbV2/T+d7mYLWcz8wjY
+	 PgkQjHssdqKz3BtO6QHuLfOv4tQF3B4ekqvGe3eRnSO0RqzmVQ8eDppnEcY++VFPI4oMI
+	 faQsHRRrqRT3nUm7H8KeQ97mQoc1WnBnw14P58d9/J++DAihF2Cq7T9g/lgmkb4X/bg2C
+	 pMonkNYkau7EjE/fc2sufvwzKH+os0gcQP7Ej3UobW9eJ4LLC3nlHFAnhTl20dQEpIQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=none header.from=listout.xyz;
-	spf=pass smtp.mailfrom=listout.xyz;
-	arc=none smtp.remote-ip=80.241.56.161
-Received: from mout-p-103.mailbox.org (mout-p-103.mailbox.org [80.241.56.161])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
-	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C9D7B606A31A
-	for <regressions@lists.linux.dev>; Mon, 21 Dec 2026 16:42:26 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C9D7B606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=listout.xyz
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=listout.xyz
-Received: from smtp202.mailbox.org (smtp202.mailbox.org [IPv6:2001:67c:2050:b231:465::202])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519MLKEM768 server-signature RSA-PSS (4096 bits) server-digest SHA256)
-	(No client certificate requested)
-	by mout-p-103.mailbox.org (Postfix) with ESMTPS id 4jtPDn3ghRzKmcF;
-	Mon, 21 Dec 2026 17:42:17 +0100 (CET)
-Authentication-Results: outgoing_mbo_mout;
-	dkim=none;
-	spf=pass (outgoing_mbo_mout: domain of listout@listout.xyz designates 2001:67c:2050:b231:465::202 as permitted sender) smtp.mailfrom=listout@listout.xyz
-Date: Mon, 21 Dec 2026 22:11:53 +0530
-From: Brahmajit Das <listout@listout.xyz>
-To: Ping-Ke Shih <pkshih@realtek.com>
-Cc: linux-wireless@vger.kernel.org, 
-	Johannes Berg <johannes@sipsolutions.net>, Benjamin Berg <benjamin.berg@intel.com>, 
-	regressions@lists.linux.dev
-Subject: [REGRESSION] rtw89: 8922ae: no RX data on 80 MHz channel since v7.4
- (rx_status->freq is center freq)
-Message-ID: <aylWeshoVHjM_LYY@listout.xyz>
+	dmarc=pass header.from=arm.com;
+	spf=pass smtp.mailfrom=arm.com;
+	dkim=pass header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b=PZFbnRFL;
+	arc=none smtp.remote-ip=217.140.110.172
+Received: from foss.arm.com (foss.arm.com [217.140.110.172])
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id C6B5F6074BD2;
+	Mon, 21 Dec 2026 17:46:55 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C6B5F6074BD2
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=arm.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=arm.com
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (1024-bit key) header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b=PZFbnRFL
+Received: from usa-sjc-imap-foss1.foss.arm.com (unknown [10.121.207.14])
+	by usa-sjc-mx-foss1.foss.arm.com (Postfix) with ESMTP id 4E712150C;
+	Mon, 21 Dec 2026 09:46:52 -0800 (PST)
+Received: from localhost (unknown [10.2.196.114])
+	by usa-sjc-imap-foss1.foss.arm.com (Postfix) with ESMTPSA id 9F9EB3F86F;
+	Mon, 21 Dec 2026 09:46:54 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=simple/simple; d=arm.com; s=foss;
+	t=1797875215; bh=8f6HST8S34tjhOELRQU+t+zCLY7ni8wC0jC9kl8l4sQ=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To:From;
+	b=PZFbnRFLEqjfZpYwDsqZnhfnliIRLL6rsaNufbcflTka/d9yFK7SH0pBpMdQTXP/p
+	 pQVzmlhLH36ERDNn2G+MZSFEWI/J5l4fWAB98e3DIHOJWiAdBUV2GzzBMdLkC4JrvC
+	 Mym3TEqnhOAmwSqtVEqUGRwswlcFn+Z9xSr70V+w=
+Date: Mon, 21 Dec 2026 17:46:52 +0000
+From: Leo Yan <leo.yan@arm.com>
+To: Sudeep Holla <sudeep.holla@kernel.org>
+Cc: Dario Binacchi <dario.binacchi@amarulasolutions.com>,
+	Frank Li <Frank.Li@nxp.com>, coresight@lists.linaro.org,
+	regressions@lists.linux.dev,
+	Suzuki K Poulose <suzuki.poulose@arm.com>,
+	Lorenzo Pieralisi <lpieralisi@kernel.org>,
+	Daniel Lezcano <daniel.lezcano@kernel.org>,
+	Thorsten Leemhuis <regressions@leemhuis.info>,
+	"Rafael J . Wysocki" <rafael@kernel.org>,
+	Ulf Hansson <ulfh@kernel.org>, James Clark <james.clark@linaro.org>,
+	linux-pm@vger.kernel.org, Mike Leach <mike.leach@arm.com>,
+	Christian Loehle <christian.loehle@arm.com>,
+	linux-amarula@amarulasolutions.com, Peng Fan <peng.fan@nxp.com>,
+	michael@amarulasolutions.com, Conor Dooley <conor+dt@kernel.org>,
+	Fabio Estevam <festevam@gmail.com>,
+	Krzysztof Kozlowski <krzk+dt@kernel.org>,
+	Pengutronix Kernel Team <kernel@pengutronix.de>,
+	Rob Herring <robh@kernel.org>,
+	Sascha Hauer <s.hauer@pengutronix.de>,
+	Shawn Guo <shawnguo@kernel.org>, devicetree@vger.kernel.org,
+	imx@lists.linux.dev, linux-arm-kernel@lists.infradead.org
+Subject: Re: [PATCH v2] arm64: dts: imx8mp: Set arm,primecell-periphid in the
+ ETM nodes
+Message-ID: <20261221174652.GT7232@e132581.arm.com>
+References: <20261219075052.3490810-1-dario.binacchi@amarulasolutions.com>
+ <20261221101846.GO7232@e132581.arm.com>
+ <20261221-new-sage-elephant-bdcd20@sudeepholla>
+ <20261221115957.GQ7232@e132581.arm.com>
+ <20261221-comical-righteous-anaconda-f6c911@sudeepholla>
+ <CABGWkvoGch4tV5toNXPzu+L+J56YTzkHnPxV+RGaXWUONDYG7w@mail.gmail.com>
+ <20261221161135.GS7232@e132581.arm.com>
+ <20261221-agama-of-sufficient-wind-a4c69e@sudeepholla>
 X-Mailing-List: regressions@lists.linux.dev
 List-Id: <regressions.lists.linux.dev>
 List-Post: <mailto:regressions@lists.linux.dev>
@@ -56,41 +85,42 @@ List-Unsubscribe: <mailto:regressions+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:regressions+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
+Content-Type: text/plain; charset=utf-8
 Content-Disposition: inline
-X-Rspamd-Queue-Id: 4jtPDn3ghRzKmcF
+Content-Transfer-Encoding: 8bit
+In-Reply-To: <20261221-agama-of-sufficient-wind-a4c69e@sudeepholla>
 
-Hi,
+On Mon, Dec 21, 2026 at 04:24:57PM +0000, Sudeep Holla wrote:
 
-Since v7.4, my RTL8922AE [10ec:8922] associates fine but receives no data
-frames: ping to the gateway shows 100% loss. v7.3.10 works fine on the same
-setup.
+[...]
 
-AP: 5 GHz, channel 161, 80 MHz VHT (center1 5775 MHz).
+> Even on OSI mode, I do remember some SoC was trying to handle this
+> in coresight even though the platform uses OSI. So I am not 100% sure
+> of the above is something well tested and known to work. Happy to hear
+> otherwise.
 
-All data frames from the AP are dropped in mac80211 with
-RX_DROP_U_SPURIOUS (0x10005). A kprobe on sk_skb_reason_drop shows
-rx_status->freq = 5775 for these frames, but the primary channel is 5805:
+I think you may be referring to Yuanfang's CoreSight series [1].
+https://lore.kernel.org/linux-arm-kernel/20251218-cpu_cluster_component_pm-v2-0-2335a6ae62a0@oss.qualcomm.com/
 
-  spur: reason=65541 len=134 freq=5775 fc=0x4288 ...
-  kfree_skb: ... location=ieee80211_invoke_rx_handlers+0x2df/0x7b0 [mac80211] reason: 0x10005
+It's a bit ironic that my AMBA patch took an approach similar to
+the one we rejected in that thread :)
 
-rtw8922a_fill_freq_with_ppdu() sets status->freq from the PPDU chan_idx.
-On an 80 MHz channel this decodes to the center channel (155) instead of
-the primary (161). The driver has always done this, but commit
-6d531b9af16e ("wifi: mac80211: rework RX packet handling") added
-ieee80211_rx_valid_freq(), which requires
-freq == chanctx def.chan->center_freq. The station lookup fails, so the
-frames are dropped.
+> Indeed. I am bit confused if the problem is just that the CPUs are in
+> deeper idle state here or is it that CPUs are not yet powered up. I assume
+> former as the commit mentioned above just allows CPUs to enter idle
+> much early now. So, I am confused as why the issue wasn't present before ?
 
-Reverting 6d531b9af16e (and its follow-up d765df59033f) on v7.4 makes RX
-work again.
+Dario's explanation in another reply makes sense to me.
 
-Other rtw89 chips (8852a/b/c, 8851b) have the same fill_freq_with_ppdu
-logic and may be affected too on 40/80/160 MHz channels, but I have only
-tested 8922ae.
+Just a _hypothesis_ why CPU0 matters in the reported case. If the
+hardware requires CPU0 to be the last core to enter idle before the
+cluster can be off or clock-gated, and if ETMs locate in the cluster,
+this could explain why access the ETM registers is stuck when CPU0
+enters deep idle.
 
-I'm happy to test patches.
--- 
-Regards,
-listout
+> initcall re-ordering will always comeback and bite us 🙁.
+
+Agreed. This is a trade-off at current stage.
+
+Thanks,
+Leo
