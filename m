@@ -1,85 +1,92 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.46
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.208.177
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797883146;
-	b=ylumqf9p4F+/w8/gpkZBeZgTGlTDftKQmvvHVQSR3NPF0vtqJYuMDbEUtds0i2eGM18t
-	 8e+ZhicNnxTSbW9Z6doJFCZWFm9IkrcHDe76KBeDnljWOaExOV6HJn3WvfEnhnUYqAawb
-	 82S1yF7GZ8wXg0bnZXObOsF9+1IiH14157UVwGw9JtW6h579vsKTJ1db9BsgI5ce8xLJQ
-	 AD2iMQmxw5/VRhHXjKnweWErwgJNV52Q21Ba7B5p+ZmE9iSDkvKUtCasTOOad3Rs6yrNt
-	 vb5z79pS3RUTnOSddgteqLYNqj2b5mK06Y8TjpI6wt/tJJi1UsUODKmUfyJgmccGZVg==
+	t=1797894653;
+	b=KrNvgNOB1g51Nw8V+TtZOQ4Y7vXb0rcyKUL4PjpVpTiDx2wE+TDkgbDFeKdZES2CYRye
+	 p92rvRwSZ4YOSjVCbTBMT44T71lvT5/30C8SDWrKSnAoMjTaQOUX9HBgW5IpqcSYiFIVu
+	 CsiAIGOVo683S7rdaQoV2OZgML7DabmukilFI+zzr9I1Ak7yahYOd0TED21oVgpArOMon
+	 C9FfDWlkLkoT+Xr3VgjwaIkb00KvXB/+gOLYqCt49KwTdamo8GFo8x1gcBm2Oc+ZkjkQZ
+	 QmOs/AZkEtSPLI/bZZphoCj0GwSlj2jGDHE65Zi+EZaUnfywSHER7JIvb2mzwP+Vwrw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797883146;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797894653;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:Content-Type:
-	 MIME-Version:Content-Transfer-Encoding:Subject:From:To:Cc:Reply-To:
-	 Date:Message-ID;
-	bh=EPhMF78tubUbq0m8UfZsGORVW4+m+YGnRC1AGe5rK0Y=;
-	b=EUyKUAQBvIwHs0rfJCDKepJ71SMbzae0kQnB+E/fg/N+HFdO39ajdWnnW8Q0ZbWGSx1z
-	 W5NvwwDq77f8GI1m3ftnN0qr3QXx1VIiwsrBKEt3nB09O06/ST4q2xnNwkf+6uIXEDHxG
-	 zbkvhzVTqqFxpiTQkS7Zwi6j364C5s8NOctt52CDL0IYuPV2YJSw4Wcq2VN7K3kw2WkEs
-	 /9GOFIUsmiDFzbZc0bPmbXdQjiHZt6GXAGEDoRNpSzf0vEoBrL2OfnrJMtw4Qz83OW1Uo
-	 yC8nkC2ccQRTgQpzwA3tlK1PLQg5OWFzv0zmHd5OsD9m2wx+Yzk7uxN8qBgN0fdAceg==
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Subject:Cc:Date:Message-ID:Content-Type:
+	 Content-Transfer-Encoding:MIME-Version;
+	bh=Q6x8Gm1x8HEzYHPUyPAmhzN8hA8xMiywK6ZimX4paP4=;
+	b=n/PYQNvh/btEsWhxXRtYpDiA6rVVFx281TVPlDUEXu3kbzXtGd/ibpZJf7R8MBgKAwID
+	 W7NHtoRUorc5SJKo2iW4GhN/KVmsIGW3Kw4f08RZbu2TpRsIaDg9CNnCqs/Qp2a02cwV5
+	 REcVhJTtOatCklo0QNIYCUeAEL9WLoL4TMSgJ91lUNsHOM9+GuZsE99xagZJRwTTgQEhC
+	 daRBlZJBHQN0HYtuqLQPI+1doUCPIqm/SRAEaz/hubI1ama2lH8/Pxcg4Za4jAQVQ4N/r
+	 rqquq3+FFqY35Byahbp2qp7AOIGOPWuRYfGvGVY9U6MrlCfYWjR2dPycxfOLiJk9aug==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=kernelci.org;
-	spf=pass smtp.mailfrom=kernelci.org;
-	dkim=pass header.d=kernelci.org header.i=@kernelci.org header.a=rsa-sha256 header.s=google header.b=DMxXluXE;
-	arc=none smtp.remote-ip=74.125.82.46
-Received: from mail-dl1-f46.google.com (mail-dl1-f46.google.com [74.125.82.46])
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=T7waRo3E;
+	arc=none smtp.remote-ip=209.85.208.177
+Received: from mail-lj1-f177.google.com (mail-lj1-f177.google.com [209.85.208.177])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DB72B606A337
-	for <regressions@lists.linux.dev>; Mon, 21 Dec 2026 19:59:05 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org DB72B606A337
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=kernelci.org
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=kernelci.org
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2E42A606A336
+	for <regressions@lists.linux.dev>; Mon, 21 Dec 2026 23:10:52 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 2E42A606A336
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernelci.org header.i=@kernelci.org header.a=rsa-sha256 header.s=google header.b=DMxXluXE
-Received: by mail-dl1-f46.google.com with SMTP id a92af1059eb24-1a2761c69fbso102899c88.0
-        for <regressions@lists.linux.dev>; Mon, 21 Dec 2026 11:59:05 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=T7waRo3E
+Received: by mail-lj1-f177.google.com with SMTP id 38308e7fff4ca-3bec6810a57so2634161fa.0
+        for <regressions@lists.linux.dev>; Mon, 21 Dec 2026 15:10:52 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=kernelci.org; s=google; t=1797883145; x=1798487945; darn=lists.linux.dev;
-        h=message-id:date:reply-to:cc:to:from:subject
-         :content-transfer-encoding:mime-version:content-type:from:to:cc
-         :subject:date:message-id:reply-to:content-type;
-        bh=EPhMF78tubUbq0m8UfZsGORVW4+m+YGnRC1AGe5rK0Y=;
-        b=DMxXluXE+90XawMqlyrYmlVieICaleSYPh5BM7/9AaPA5kUoK/n4qGtnVjWUvDvcuc
-         kbNDJEGgVJfPFzv9xAZoPBabz5lpiSbJRX3GYsdDjrlac7mvSMgAC4RZm+8Mb8fZ/EWs
-         G0WEBwD71GO5B2ohHOeo1veji9dlb1e9Dsmf9CtjIFfbaxUQ/dbq1F5qI07gqwEj9jBU
-         iA9tUosUwKsEKjasTjT/BiCTmYIVmHzvYx/ygzw5luEIuMuUzdsuO3otqArsOTpZ8e8V
-         RLjBDYfucmbatUQhthp+V40+Zebd+GrDe/yKIJqH/AmfTvMoAy2AzrlZXy9IFo2hJ+tl
-         cgbw==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797883145; x=1798487945;
-        h=message-id:date:reply-to:cc:to:from:subject
-         :content-transfer-encoding:mime-version:content-type:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+        d=gmail.com; s=20260707; t=1797894651; x=1798499451; darn=lists.linux.dev;
+        h=mime-version:content-transfer-encoding:content-type:message-id:date
+         :cc:subject:to:from:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=EPhMF78tubUbq0m8UfZsGORVW4+m+YGnRC1AGe5rK0Y=;
-        b=JIwFr5l4acpu7zsvwDGvTdbKgqTfl/Xb8vKKAvqMHHEBWxlecBFyrDCXRDwi5lDorj
-         1tZyVh83Y4rIQM9umBMY6E2FxI+Z9/NXhddQuKN/MQ7cro1CTL7K32lKlf0ofTIcu6zd
-         tAMqLP02UMAHiBqTpd6aXnF3J0qng3K2vI/GoKi+7ilRsd6UG+lVx9BvJoVgefnnqRdR
-         OgvHavoKYvlsAjXR2a2AgnY4CP2rdPAZB0ir3OlBDw7TdI7tPxO9qXB5utpayncAMONA
-         ukUVxN6DASmA/JmSAQbPorHzqBc+fpEcoN0aOejnvpEBjaeDklQTOR5FEBeP4Tn3/DBc
-         0x4Q==
-X-Gm-Message-State: AB4q+uHurggLM8KCyE8AqBPE/zAhu+T6Ry2v/cubGidqaXiPkesv2zO0
-	lgdv1vwugLtQGIJ+SkFOaIHorJxyjGzBFPNTI/mXRx3ghVRmJjiJQ+6QNQ+mepZ4Nr/0PFwDyCi
-	1Nxgp
-X-Gm-Gg: AZFdTZfzX9NmVI6UYOAK8MEisH/iyWxlnmYrbnXz0jp8sLTH1PKrTubYKKsac+/X6wm
-	m+ccU+N+byoHL+ImK87pxVTFwWOvmXlCQcAy3P6i6N7jMjcZqY2aJMFZ749u3vz7d1Iit8Q4S1g
-	hzX19JONVXd6XTgBIIUobroVDis6Rkb23VhSHSjcdoqKkxBH2g9QQGbDpjil/IJX2tnDM1MEoU/
-	kUpWiO18DFA/l/jDEHT8DXJX0OyH30CQ/89hzegeGY70K+iMyIdfyDPwNCkXFgOGv162OeGdo0q
-	hKuRxnz48GLkQUTxtGqMCA2rO6MqYJ1xTuigp87fkovKLyEdob9uPEtBbf0qGJ8zhihHeKhzhug
-	7jMioWkykcEnelT2y4yZrRZPW35SX5wJahCk7KAYeHari6YBHOIpf8RNr1A/C82vA8ElT9jaFc9
-	WQiveWB3w3mjg01BZev2ZiCJcqEmNllqEF6J8wWQg1jBW3BXTxPggxEu4eRVPww2RhXEn8FlRaX
-	yxCA3aUJv7hRixkIwBIQC66jI5Erh4+XuLStkZEp0ODI7TrPt9tHM20f+l589aKtSa82s33aNBS
-	S86RDEUA4O+aLSfOEsyT1VzHyej2b7JwxqpgVn9Jy30=
-X-Received: by 2002:a05:7301:2f8a:b0:38a:91d3:1ccd with SMTP id 5a478bee46e88-38a9a019824mr12775509eec.5.1797883144811;
-        Mon, 21 Dec 2026 11:59:04 -0800 (PST)
-Received: from d6824bba8b18 ([20.38.40.137])
-        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-38a9a3c46ccsm26478042eec.28.2026.12.21.11.59.04
+        bh=Q6x8Gm1x8HEzYHPUyPAmhzN8hA8xMiywK6ZimX4paP4=;
+        b=T7waRo3EYudM24NsbEh1EPsp0Y9om3/jxP8sPM0LHgOd2XddSHP8/Esf52VHJO61eY
+         okSSrra7WIcMy18SqphjSGkoalHpf8pab7MYpLxuh/9F2I43I2uI1dkdhQSE1BL8DDCn
+         8E8BueBFc8Uu1Xzq7PD7+cKSrWdCM2asJ/J4h3S0ukTYnFMPw9EdO8QFuAcIFHPTVHaS
+         bPEulsA3ZQKG50HlXkneCbApdLkzH7DkYIZvbYq0ysk4Kt2GpF2ghplU0OaMD3GPdR0J
+         cT+vSz4ZjgDZfAIDh/3U3yUU/24qX+Yyf2OO3yJ3N2mT+hOSoX9FSV7krmaHqSOTA1Nb
+         Q8Wg==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797894651; x=1798499451;
+        h=mime-version:content-transfer-encoding:content-type:message-id:date
+         :cc:subject:to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=Q6x8Gm1x8HEzYHPUyPAmhzN8hA8xMiywK6ZimX4paP4=;
+        b=ocL0KWUhiUM2otP4wkCKLY96ocBlI0lgMY6lFFR20QoG8RP8RQfohGp3PFsEVs551Z
+         kJaMmGzE/m3LmPlzbAvBYVcRbzpfVIuma1T5O5d4UxCpvjcP1F8aDHWqstjSfqG3Xbgn
+         mcIqgTdPC/VyWxvDir4+KUfHzVTRo+X2G7QRgCu4JSkcfe/oRx432YD26BmkSMK/hiwG
+         g2t5aZqLDrOq/jKLOuOi70WWFhvSgPfEr+kavuytvlvByBRoCs0H1oH6W0+7aJXFwHnf
+         RZm6xefLOnMVSb6myeYIfyB466vduAR6q6Pd+DpFcebp19RrIzTI7Mi7ztpTJ2cJHkaA
+         ukSA==
+X-Forwarded-Encrypted: i=1; AL+hErFa+kX4htL9x++DIJak7BQ5GAtBHGIalLwF3fvlzc3q+diziuALEDG4o1zPKysfYIbCw6hDLXstH3zHKg==@lists.linux.dev
+X-Gm-Message-State: AB4q+uFIqzWCDKpR7or6D1NorQL9whCYcJAfPVlJkETQSmHtSR065JIU
+	gOQZWhEsXGU8sm81FMm8UwlH92hPPiHycgOYIkkeOBSs26qHiZr5JQli
+X-Gm-Gg: AZFdTZcsQpvlyM19NcfTnPQXiba3ikgQkWMMEXdZdcJKA/5xZTZ/xwfBTdf8uw2JDIz
+	kJ4ynKwjnGXrtxoq0tPAc5TXuENZ6vWFIeyLuo0q6hWZ/Mf6IHMLff5BxwJuyi7nZ1oTXBGuAbW
+	sJ1HTLp/2RBjpvw1FsnnmrrQ2HNGXu+5QohotgZLjng6F5gaC2ZH17gFZpSo9CMhRxxz+j8tYuy
+	fmX1uDH6LUPHxbqV75A/KjAmuB39lt/fHt+HO/uhxiELkudqTZjSQi+m9LjBAY6CNqGqYTVBgyw
+	N29XJSF7HJ+YL+VWyahl0CxtSmo4KBZNsEzm3ifMYF5fF8Y5hHdPm7eeo7rBXam8KaG2YIc6Xot
+	VxdJ63dEMLv4trBEnyolSfdrgzQJz/cG/mb5J+gX4LuUTM42P6cKy/D2oEuiOEgJJeYJZVaIS8/
+	cXw8Yn+pREufI4T99C4gYxBsZ2wzvSfEOm2uE7bQttfEK/LTTodR5dQFq4JomwWDErCHEOxE2db
+	v09/qKrslE7gqPcAqauoYzB1HejhwiSm9dALcbIhCLaVxD3/vMUsvdLJlOLOdrkLq3+M4okXaaL
+	l/HqmaNwYa0DPQf2//HmBYDsl8nckSj6Yb2O3dbdlVB4jQLuMK6zqn2pZsngl4JfUTZeaOddanF
+	ogR5dkQ==
+X-Received: by 2002:a05:651c:a110:20b0:3a9:db75:823b with SMTP id 38308e7fff4ca-3c253f37c68mr348901fa.17.1797894650935;
+        Mon, 21 Dec 2026 15:10:50 -0800 (PST)
+Received: from [127.0.1.1] (177-35-53-37.pool.ukrtel.net. [37.53.35.177])
+        by smtp.gmail.com with ESMTPSA id 38308e7fff4ca-3be48b258bcsm20547371fa.2.2026.12.21.15.10.49
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Mon, 21 Dec 2026 11:59:04 -0800 (PST)
-Content-Type: text/plain; charset="utf-8"
+        Mon, 21 Dec 2026 15:10:50 -0800 (PST)
+From: Oleksii Voronov <alex0plays007@gmail.com>
+To: rafael@kernel.org
+Subject: [PATCH] PM: sleep: Fix deadlock on devices added after dpm_prepare()
+Cc: lenb@kernel.org, pavel@kernel.org, gregkh@linuxfoundation.org, dakr@kernel.org, johan@kernel.org, xujiakai24@mails.ucas.ac.cn, sashal@kernel.org, mdawid@gmail.com, flo@geekplace.eu, matthew.leach@collabora.com, linux-pm@vger.kernel.org, driver-core@lists.linux.dev, regressions@lists.linux.dev, linux-kernel@vger.kernel.org, stable@vger.kernel.org
+Date: Tue, 22 Dec 2026 01:10:22 +0200
+Message-ID: <179789462207.15228.13611865095687990943@gmail.com>
+Content-Type: text/plain; charset="us-ascii"
+Content-Transfer-Encoding: 7bit
 X-Mailing-List: regressions@lists.linux.dev
 List-Id: <regressions.lists.linux.dev>
 List-Post: <mailto:regressions@lists.linux.dev>
@@ -89,73 +96,95 @@ List-Unsubscribe: <mailto:regressions+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:regressions+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 7bit
-Subject: [REGRESSION] next/master: (build)mutex 'data->mac_access_lock' is not
- held on
- every path through her...
-From: KernelCI bot <bot@kernelci.org>
-To: kernelci-results@groups.io
-Cc: regressions@lists.linux.dev, linux-next@vger.kernel.org
-Reply-To: kernelci@lists.linux.dev
-Date: Mon, 21 Dec 2026 19:59:04 -0000
-Message-ID: <179788314369.2005.2010655934655676738@kernelci.org>
 
-Cc from: regression/next.yaml
+Hibernation hangs hard if a USB device is connected while the image
+memory is being preallocated. The last messages on the console are:
 
-New build issue found on next/master:
+  PM: hibernation: Preallocating image memory
+  usb 1-2: new full-speed USB device number 5 using xhci_hcd
+  usb 1-2: PM: parent usb1 should not be sleeping
+  PM: hibernation: Allocated 4799091 pages for snapshot
+  Freezing remaining freezable tasks completed (elapsed 0.001 seconds)
+  printk: Suspending console(s) (use no_console_suspend to debug)
 
+Nothing is reported afterwards, because the hung task detector is
+disabled during hibernation.
+
+Commit 3855941f1e40 ("PM: sleep: Use complete() in
+device_pm_sleep_init()") made the initial state of power.completion
+satisfy only one waiter, on the grounds that dpm_clear_async_state()
+reinitializes it before every transition. This is not the case for
+devices added after dpm_prepare(). They are put on dpm_list, while the
+suspend phases only walk the lists of devices that have been prepared, so
+their completion is neither reinitialized nor completed. The parent waits
+for all of its children in each phase: it consumes the only token in
+dpm_suspend() and then blocks forever in dpm_suspend_late().
+
+This used to be hard to hit, but since commit 783c81098445 ("PM:
+hibernate: call preallocate_image() after freeze prepare") and commit
+41112a787f91 ("PM: hibernate: Freeze kernel threads after image
+preallocation") the image memory is preallocated after dpm_prepare() and
+with kernel threads still running. That takes about 3 seconds on the
+affected machine, during which the USB hub workqueue can add devices.
+
+Call complete_all() from device_pm_add(), so that nobody blocks on a
+device which is not handled by the transition in progress. The next
+transition reinitializes the completion as usual. Unlike
+device_pm_sleep_init(), device_pm_add() acquires a mutex, so it is never
+called from atomic context, and the issue addressed by commit
+3855941f1e40 does not come back.
+
+The root cause analysis, the fix and this changelog were produced with
+the help of an AI assistant (Claude Code). The reproduction and the
+testing were done by hand on real hardware.
+
+Fixes: 3855941f1e40 ("PM: sleep: Use complete() in device_pm_sleep_init()")
+Link: https://lore.kernel.org/all/20260829094750.574649-1-mdawid@gmail.com/
+Cc: stable@vger.kernel.org # 6.18+
+Signed-off-by: Oleksii Voronov <alex0plays007@gmail.com>
 ---
-mutex 'data->mac_access_lock' is not held on every path through here [-Werror,-Wthread-safety-analysis] in drivers/bluetooth/btintel_pcie.o (drivers/bluetooth/btintel_pcie.c) [logspec:kbuild,kbuild.compiler.error]
----
+How to reproduce: write "test_resume" to /sys/power/disk, start hibernation
+and replug any USB device while "Preallocating image memory" is the last
+message (visible with netconsole). Test results, counting only the attempts
+in which the device was disconnected and connected again in that window:
 
-Log excerpt:
-=====================================================
-/tmp/kci/linux/drivers/bluetooth/btintel_pcie.c:1202:12: error: mutex 'data->mac_access_lock' is not held on every path through here [-Werror,-Wthread-safety-analysis]
- 1202 |                 for (i = 0; i < config_set->num_pairs; i++) {
-      |                          ^
-/tmp/kci/linux/drivers/bluetooth/btintel_pcie.c:1187:4: note: mutex acquired here
- 1187 |                         mutex_lock(&data->mac_access_lock);
-      |                         ^
-/tmp/kci/linux/include/linux/mutex.h:193:26: note: expanded from macro 'mutex_lock'
-  193 | #define mutex_lock(lock) mutex_lock_nested(lock, 0)
-      |                          ^
-/tmp/kci/linux/drivers/bluetooth/btintel_pcie.c:1260:4: error: releasing mutex 'data->mac_access_lock' that was not held [-Werror,-Wthread-safety-analysis]
- 1260 |                         mutex_unlock(&data->mac_access_lock);
-      |                         ^
-2 errors generated.
+  v7.4                                                  1 of 1 hung
+  v7.3.9 (1 vanilla, 4 with the CachyOS patches)        5 of 5 hung
+  v7.4 + this patch                                     0 of 6 hung
+  v7.3.9 (distribution build), /sys/power/pm_async = 0  0 of 3 hung
+  v7.3.9, 41112a787f91 and 783c81098445 reverted        0 of 9 hung
+  v6.18.68 (distribution build)                         0 of 6 hung
 
-=====================================================
+Two of the v7.3.9 hangs were not provoked: a USB UPS (0665:5161) dropped off
+the bus and came back by itself while the machine was hibernating.
 
-When fixing this issue, please attribute this report according to the
-patch submission rules:
+I could not get a stack trace of the blocked task, so the place where it
+blocks is derived from the code and from the effect of the patch.
 
-Reported-by: kernelci.org bot <bot@kernelci.org>
-Link: https://lore.kernel.org/all/179788314369.2005.2010655934655676738@kernelci.org/
+The link above is a report of the same commit breaking s2idle on 6.12.y. It
+was reverted from 6.12.y and older, but 6.18 and newer still have it.
 
-For complete logs and details about the environment used, see the issue
-on the KernelCI dashboard:
+ drivers/base/power/main.c | 5 +++++
+ 1 file changed, 5 insertions(+)
 
-- dashboard: https://d.kernelci.org/i/maestro:81b1c37a210f0eec7aa34c3dce32b74bbb913e6f
-- giturl: https://git.kernel.org/pub/scm/linux/kernel/git/next/linux-next.git
-- commit HEAD:  742bc5bf1c12d4ca86de3d45fc3347781332dd54
-- tags: next-20261221
+diff --git a/drivers/base/power/main.c b/drivers/base/power/main.c
+index 88a31e09e..5d6ce0d0f 100644
+--- a/drivers/base/power/main.c
++++ b/drivers/base/power/main.c
+@@ -153,6 +153,11 @@ void device_pm_add(struct device *dev)
+ 	pr_debug("Adding info for %s:%s\n",
+ 		 dev->bus ? dev->bus->name : "No Bus", dev_name(dev));
+ 	device_pm_check_callbacks(dev);
++	/*
++	 * A device added after dpm_prepare() is not handled by the transition
++	 * in progress, but its parent may still wait for it in every phase.
++	 */
++	complete_all(&dev->power.completion);
+ 	mutex_lock(&dpm_list_mtx);
+ 	if (dev->parent && dev->parent->power.is_prepared)
+ 		dev_warn(dev, "parent %s should not be sleeping\n",
 
-# Builds where the incident occurred:
+base-commit: 87b69755cfd30f028f8f8822a7f1ea88036f7d88
+-- 
+2.56.1
 
-## defconfig+allmodconfig on (arm64):
-- compiler: clang-23
-- config: None
-- dashboard: https://d.kernelci.org/build/maestro:6b295fe5c296ef0aaa8b4e56
-
-## defconfig+allmodconfig+CONFIG_FRAME_WARN=2048 on (arm):
-- compiler: clang-23
-- config: None
-- dashboard: https://d.kernelci.org/build/maestro:6b295fe1c296ef0aaa8b4e40
-
-#kernelci issue maestro:81b1c37a210f0eec7aa34c3dce32b74bbb913e6f
-
---
-This is an experimental report format. Please send feedback in!
-Talk to us at kernelci@lists.linux.dev
-
-Made with love by the KernelCI team - https://kernelci.org
