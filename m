@@ -1,74 +1,77 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=193.238.174.39
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797861616;
-	b=FPM9hMcEOE++NpVH6d2/cmpPEFJtNLKPRYTZgSN8gOFrOwUEvH++wUtW3ycbfYbdg/3q
-	 wdNEhIwukcwodDLmclPkaguOuQcDeQPJbjQOdlkSeWHM+F/gx5mrSXydUYgO1YsDkiIEE
-	 PZ0Zvm1RXoV/4g/YGdfBUrrpqzUEDcmxQ1vZ5rWDqf0ewYUL+vl9fjpRkok93vG3tPu/2
-	 68RcR1d72p5oHKGB8U1/YxjRE/rWvySEFGqGvXyj0QddiYTU7ZYE2qyDuMRiHJ2W7RCY/
-	 8YqZwSLfzeZU8Ea+newfc4WEYlwndBU5iDUgStmtVewjtF2j7+E8FhZ0OVzLW8UpU+Q==
+	t=1797861806;
+	b=b7zwrQydMJ0Bjf+QIAaR+iQJuFDEdvT264NhKrzHw+gXGGD53YvvJjd330hp6I4Id4+m
+	 p1f0JQcdYOBEZ0yg1C9lRxbzFQ1klXYg7AGu07LPiJpayuhsk13+eKkz1CeJ88YMk/zJd
+	 OGi3h1Y/BiIZJuh4vbWelSfEHQQlDjWlu1vZrJ+sGrJAOl3K4ZrBQwY8FrWpi8ANTVHOV
+	 /jP6s9Tj0c+kSFaP4E/NA3ESE1M6N9Bu2bjCZBNNcqHGIQeJCc+DmFWZwiP2Ay+wb9xVL
+	 0EOE4c2GGUM86z6ceqsarNlLqwvq5V/MQ7s0cLdqHbbuGtacbWv/fneEYcBkKyW9j0Q==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797861616;
-	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=EZH5BScfdDfbh6yx4RatWu8TLwsl8vNQm2zjuXpxk4o=;
-	b=pY3WDE4Qfuay8ysL3JHF06T4pCibBYEvdN3+46/5/kprkAv+0U/fbhnUdg+gOLnJ65HB
-	 OgjMsQ0ji1asxdjaFyxViXsjeVQVkq3h88FyLBtZJgSwGEoJhmd4BvO/GMChwSdRPuvIx
-	 aryjEzTuykbajWhu4gwHeXdNsnSQ/F613ytagFC54vOpaKlX2mWm+N2L4eaQHhnS0Cedr
-	 0vU+tmoW5wOFv9p7rUwAMOBp/lsGsKJbcd567usoKpYMX6NFQ6+avbof6vXY1W9uYegBl
-	 T3uLTVzUE3HTGIYNJnn0s7I2+rN7ygCj6Gq2S8CfypRaxniwGiF0e88R7E/asiK8r3Q==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797861806;
+	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:Received:Date:
+	 From:To:cc:Subject:In-Reply-To:Message-ID:References:MIME-Version:
+	 Content-Type;
+	bh=/n0FFxVIJ958RHDQcQY0p1G+pxdO/Lzfdxn85bjFLSQ=;
+	b=3BO3ZKXLmG+PMx4SpHjrqD1HnpickdWdNmw776dpWq6/3gOVDxnSbJoBsYS1XXTGFAUH
+	 E9SaDhf6FAcCE9uVwCyfF2TVfi85SIAOE3STslE2Vl1iMt9lTzqpnnrJAnpbUSUp+Zg9a
+	 sCtMfrFOlOGtgtPdEgoNsYL0fAW1NfFD8TECmaA6g9doElQ3QhEkJW+L9Ssrylmhb5aS4
+	 6YoAFmxGcuOt5BnAv+ipqUmVy6sP6V17NG55ympa681P4a2jCVsE36uPZhM57XmcnfQbi
+	 5bnVElHd8KxpMJ2xH9kB6cBoO91FQVZJExt5nrDvFkF2ulb6E33AUyksht0rakfQ4Tw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=CkwqjZrG;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=pass header.from=ssi.bg;
+	spf=pass smtp.mailfrom=ssi.bg;
+	dkim=pass header.d=ssi.bg header.i=@ssi.bg header.a=rsa-sha256 header.s=ssi header.b=nuY09Yq4;
+	arc=none smtp.remote-ip=193.238.174.39
+Received: from mx.ssi.bg (mx.ssi.bg [193.238.174.39])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 97BC3606A31A;
-	Mon, 21 Dec 2026 14:00:16 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0FCAC606A337
+	for <regressions@lists.linux.dev>; Mon, 21 Dec 2026 14:03:24 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 0FCAC606A337
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=ssi.bg
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=ssi.bg
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=CkwqjZrG
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 0490E1F000D9;
-	Mon, 21 Dec 2026 14:00:11 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797861616;
-	bh=EZH5BScfdDfbh6yx4RatWu8TLwsl8vNQm2zjuXpxk4o=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=CkwqjZrGH1UJEo56fP8rq8zjgN7ylhMYxwQQG+0aiZ0DhFTMixYb4USgrxP2PWKfP
-	 Mvd7TmyGx5L/4E1lHyYr6UbCdFRylMxcLNl7Li3GW8RY6+ea6QwSySTHV0xdXjPu8W
-	 qS/yDEOM+O+3HQSqZnzs4sOLMnB2oMnLtHtwOCDBoPSCNYBmluPnJu2bXlJ9fFNzy9
-	 RAKVKtg+pjM/08riZrLYuZEmdzQdNfS1db7ivHyIHkuwJ9UBwKtxOGVxbYDcfwSBvG
-	 h16ew9ERGGm6uaotkMV1D5yg1pXBgmfBuqQ8hNWokS6X9KZJg0qXAqEVjRy2Ib2vFp
-	 xpN78P/WIYdiA==
-Date: Mon, 21 Dec 2026 14:00:09 +0000
-From: Sudeep Holla <sudeep.holla@kernel.org>
-To: Leo Yan <leo.yan@arm.com>
-Cc: Dario Binacchi <dario.binacchi@amarulasolutions.com>,
-	Frank Li <Frank.Li@nxp.com>, coresight@lists.linaro.org,
-	Sudeep Holla <sudeep.holla@kernel.org>, regressions@lists.linux.dev,
-	Suzuki K Poulose <suzuki.poulose@arm.com>,
-	Lorenzo Pieralisi <lpieralisi@kernel.org>,
-	Daniel Lezcano <daniel.lezcano@kernel.org>,
-	Thorsten Leemhuis <regressions@leemhuis.info>,
-	"Rafael J . Wysocki" <rafael@kernel.org>,
-	Ulf Hansson <ulfh@kernel.org>, James Clark <james.clark@linaro.org>,
-	linux-pm@vger.kernel.org, Mike Leach <mike.leach@arm.com>,
-	Christian Loehle <christian.loehle@arm.com>,
-	linux-amarula@amarulasolutions.com, Peng Fan <peng.fan@nxp.com>,
-	michael@amarulasolutions.com, Conor Dooley <conor+dt@kernel.org>,
-	Fabio Estevam <festevam@gmail.com>,
-	Krzysztof Kozlowski <krzk+dt@kernel.org>,
-	Pengutronix Kernel Team <kernel@pengutronix.de>,
-	Rob Herring <robh@kernel.org>,
-	Sascha Hauer <s.hauer@pengutronix.de>,
-	Shawn Guo <shawnguo@kernel.org>, devicetree@vger.kernel.org,
-	imx@lists.linux.dev, linux-arm-kernel@lists.infradead.org
-Subject: Re: [PATCH v2] arm64: dts: imx8mp: Set arm,primecell-periphid in the
- ETM nodes
-Message-ID: <20261221-comical-righteous-anaconda-f6c911@sudeepholla>
-References: <20261219075052.3490810-1-dario.binacchi@amarulasolutions.com>
- <20261221101846.GO7232@e132581.arm.com>
- <20261221-new-sage-elephant-bdcd20@sudeepholla>
- <20261221115957.GQ7232@e132581.arm.com>
+	dkim=pass (4096-bit key, unprotected) header.d=ssi.bg header.i=@ssi.bg header.a=rsa-sha256 header.s=ssi header.b=nuY09Yq4
+Received: from mx.ssi.bg (localhost [127.0.0.1])
+	by mx.ssi.bg (Potsfix) with ESMTP id 43C6720639;
+	Mon, 21 Dec 2026 16:03:17 +0200 (EET)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=ssi.bg; h=cc:cc
+	:content-type:content-type:date:from:from:in-reply-to:message-id
+	:mime-version:references:reply-to:subject:subject:to:to; s=ssi;
+	 bh=/n0FFxVIJ958RHDQcQY0p1G+pxdO/Lzfdxn85bjFLSQ=; b=nuY09Yq4zqeF
+	VGNWUYPrrlDdaJo5JZqXdnLBAfUW46CTTuPLtxmfhFRvbj7CA/M7qVxySD7c+v8l
+	E+k+mBj4BeceI9zgAzYpQExLdZEX4Ka6E6kKCNGT9oCizzg8acrv+Sb/QWXmo5DU
+	Q+8C8CwaxGyhDunID2hCqQFLsHjf4X7l1S5xKwcBV5b2/3YVTuCxxdDqyio03WmK
+	BO42dHdQvOBLtocbJIvEiOyq7tYNvdSW8XrBYYlztxJWKSTZFg3l+TVyKmq2jYQ5
+	yM1EmcTOej6m/94DbJDo7smvSYwxIZjKqCK27OPUsdUhnSIiyD70zMGdc9uake/r
+	pOPDEOpMq5TtMbK8idknR6QwHATSji27+L/DMKSMHSPMAjnMehgqid2CMvIRfc2F
+	60C629c3sr+HPqEk16ftuwG3cESPyALXIB6sYR1g7fA7turAvLK/KKfw9uzNNQiH
+	28cZVD5S/290KHlCgLi5FriX8/XUh7XSng+XlzitWQnuvlVRe6JBt1zBjaeiuKU3
+	ppWzeYiTudD0naRQIqPjJ5JZsJKlQWhzqnJjxfU/MkWphuuv8FR9cIsiiL/fqGwj
+	gx0z8McqqJq+K2aoRG12y9IxESAPSo7JaN/uDtDWm9O7XN2hhAp7rQIIqGM1hliq
+	Lrjz0gzENfOs3yZobGYiubR3Hwa0gfk=
+Received: from box.ssi.bg (box.ssi.bg [193.238.174.46])
+	by mx.ssi.bg (Potsfix) with ESMTPS;
+	Mon, 21 Dec 2026 16:03:17 +0200 (EET)
+Received: from ja.ssi.bg (unknown [213.16.62.126])
+	by box.ssi.bg (Potsfix) with ESMTPSA id C76C7601D8;
+	Mon, 21 Dec 2026 16:03:16 +0200 (EET)
+Received: from localhost.localdomain (localhost.localdomain [127.0.0.1])
+	by ja.ssi.bg (8.18.2/8.18.2) with ESMTP id 6BLE34Cv013134;
+	Mon, 21 Dec 2026 16:03:05 +0200
+Date: Mon, 21 Dec 2026 16:03:04 +0200 (EET)
+From: Julian Anastasov <ja@ssi.bg>
+To: No Thanks <lord.xidious@gmail.com>
+cc: zrgu@stu.xjtu.edu.cn, horms@kernel.org, pablo@netfilter.org, fw@strlen.de,
+        lvs-devel@vger.kernel.org, netfilter-devel@vger.kernel.org,
+        netdev@vger.kernel.org, regressions@lists.linux.dev,
+        xingfeng@stu.xjtu.edu.cn, p-zhang@xjtu.edu.cn
+Subject: Re: [BUG] ipvs: replies of a connection leave with the address of
+ another virtual service after a conn_tab resize
+In-Reply-To: <CAJiLh+1RkVZA+AH_eEDYvW76Jpa4vMgr7wayFxQVg4XZttuOsg@mail.gmail.com>
+Message-ID: <75188c7c-2073-52e2-2a2e-047a76270bd9@ssi.bg>
+References: <CAJiLh+1RkVZA+AH_eEDYvW76Jpa4vMgr7wayFxQVg4XZttuOsg@mail.gmail.com>
 X-Mailing-List: regressions@lists.linux.dev
 List-Id: <regressions.lists.linux.dev>
 List-Post: <mailto:regressions@lists.linux.dev>
@@ -78,59 +81,63 @@ List-Unsubscribe: <mailto:regressions+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:regressions+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <20261221115957.GQ7232@e132581.arm.com>
+Content-Type: text/plain; charset=US-ASCII
 
-On Mon, Dec 21, 2026 at 11:59:57AM +0000, Leo Yan wrote:
-> On Mon, Dec 21, 2026 at 11:33:54AM +0000, Sudeep Holla wrote:
+
+	Hi David,
+
+On Sun, 20 Dec 2026, No Thanks wrote:
+
+> Hi Julian,
 > 
-> [...]
+> You said the NAT-collision patch in your reply was not tested yet, so
+> I tested it.
 > 
-> > > The change below uses a CPU hotplug callback to read the ID on that
-> > > CPU, either at device registration or when the CPU comes online.
-> > > Could you confirm if it can fix the issue?
-> > > 
-> > 
-> > Well that is still not complete solution as we may need to take care of
-> > the same in CPU suspend/resume path ?
+> Setup: v7.4-rc7 with your "[PATCH RFC nf v2] ipvs: fix connection
+> reuse with the resizable hash tables" applied first, then this patch
+> on top. Two network namespaces for client and real server, two NAT
+> virtual services (VIP1, VIP2) sharing one real server, rr scheduler,
+> ipvsadm/iptables NAT as in the bug report. I wrote a reproducer
+> following the scenario in your and Daniel's messages: a client opens
+> a connection to VIP1 from a given source port, the real server
+> closes, the client reconnects from the same source port to VIP2,
+> repeated continuously under load for 30 seconds, while watching with
+> tcpdump for a SYN-ACK whose source address does not match the VIP the
+> client actually connected to. I ran three variants of this: one that
+> forces conn_tab to resize on every check (conn_lfactor=0), one that
+> only lets it grow, and one that holds the table at a fixed size, to
+> see whether the bug needs a resize in either direction or happens
+> regardless.
 > 
-> If the CPU is already online, cpuhp_state_add_instance() runs the
-> callback on that CPU. If the CPU is idle, it has to wake up to read
-> the ID. So I don't see how the local read could race with CPU
-> suspend or resume. Am I missing anything?
+> Unpatched (v7.4-rc7, no ipvs fix): misrouted SYN-ACKs in all three
+> variants, 771 to 1223 wrong out of roughly 6000 to 7000 pairs per
+> 30-second run, resize counts (checked independently with a kprobe on
+> conn_resize_work_handler) ranging from 21 to 169 depending on the
+> variant.
 > 
-
-OK, if it is always local read, then it should be fine. I was thinking if
-there is any sysfs entry that can be force read on any CPUs.
-
-> > Just disable coresight on this
-> > platform or don't do power management. Looks like both are mutually
-> > exclusive features on this platform(either because of h/w or f/w limitations)
+> With v2 and this patch applied: zero misrouted SYN-ACKs in all three
+> variants, with resize counts in the same range as the unpatched runs
+> (21 to 169), so the fix is not just happening to avoid resizes.
 > 
-> It's common to enable both CoreSight and CPU PM.
+> To make sure the NAT-collision patch itself was doing the work, and
+> not just its v2 prerequisite, I reverted this patch alone, rebuilt
+> with v2 still applied, and reran the same three variants: the
+> misrouting came back in all three (923, 359 and 1016 wrong
+> respectively), confirming this patch is what is needed, not only v2.
 > 
-
-Understood, I was referring only this platform.
-
-> The ETMv4 driver already reads the ETM registers on the local CPUs.
-> CoreSight also has callbacks to save and restore context across CPU
-> suspend and resume.
+> It builds with W=1 and no warnings, and checkpatch.pl --strict reports
+> no errors or warnings.
 > 
-
-Agreed.
-
-> I think we can keep both features enabled if the AMBA bus driver
-> also reads the ID on the associated CPU.
+> The test setup and analysis were prepared with the help of Claude, an
+> AI coding assistant. I read the patch, built it, and ran every test
+> myself.
 > 
+> Tested-by: David Fisk <lord.xidious@gmail.com>
 
-Ideally, it should be just power domain needs to be turned on to read
-those registers. We can't may AMBA peripheral ID register reads CPU
-specific, that may need some new binding. As Suzuki points out, the cpu
-property doesn't explicitly call this out today and (re)using that may
-cause issues as it was never intended for that and we may break
-compatibility if we try to use it now.
+	Thank you for the testing! I'll push it forward soon...
 
--- 
-Regards,
-Sudeep
+Regards
+
+--
+Julian Anastasov <ja@ssi.bg>
+
