@@ -1,57 +1,54 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=217.140.110.172
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797851914;
-	b=mEsUShCRg4i7VvKnkOzqrSgg0hRIek/QVR4RxF784oDE3yCQrd1PB/C7YJ3r2rg75JKG
-	 sIrD6xq7ZpUVYojfCLhBETrJLtS6dyLvVzRhm+0YuD+Q9nC6y115RqwtLNGRXccIvwlWW
-	 L+7HU1lGPLydGubKXBgmrQQXMFoC8DC21Bzn03LYCEnqT/v8zVgQrwvuB8FnzqRsKfZMn
-	 hXzCLuzurXh2IaS1VO4r1185s5EfCnneHMfouCTDTB0yUgAT0LXBj9ccd7rNKLDryTFdZ
-	 yFkCszfUSAs2PknWeLeoPFqJhu+arfSDJ9NQ6M+DsiCXdUfP8ALC+NXL9J3SjnYmMAA==
+	t=1797852841;
+	b=Q7bUP/uc9eTOFRxWbOTVmu8q6Ix6WuOJSRBO8T7wZI7cdEGWFjeuin3zxluEfg4Fhqw+
+	 pO2GiM1zA5/QkQtdStCqDS5vQJyyEPhgPvMFVcZ/GwlkduAvuIPZSQmT2McDodRtrHRAl
+	 mrVNC54hlRLrq1gLXaC32/ygc+Xn1+7LeGm8WvNarfVH52cxREjElvytzz+6jpJdlrIN3
+	 XO5caJQliEkYpajfOsrl3quLC2pN0R6O77lKfo6PtHJ1R6C20Y2oEyOAsgnlbEX63aQLS
+	 cX1GGY7O7SIbMYTJ4tZ2vTguXjqNSXjYtuzPhBsuA7Vq5xQx+xUABE4CzIiJMab3hxA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797851914;
-	h=DMARC-Filter:Received:Received:DKIM-Signature:Date:From:To:Cc:
-	 Subject:Message-ID:References:MIME-Version:Content-Type:
-	 Content-Disposition:In-Reply-To;
-	bh=p37yyntj87HKsJxN7ryggEQAswPWEZbNRMKkBRJ6JpU=;
-	b=ilIUiNknlNA0IQmdwKIkFTuMd1dJUVFPu+SyufcmHmXexmp3f+NAlR/JYOqExYPsKnFA
-	 b4URk6eSoPzirET0OnKrcAbK//55sPHaY3DmuwtL6fKCOkSnRAEIjPcGKtmJubGc5cJZX
-	 XMX8cUXjD7m2voJKdJMjOcrhLUZZcRE1h5sVyy3Pvb9AIxdmuwzXiJ8qp57KPCPFXicLN
-	 e0fGfmIdK2job8eWEC1G0kYRlR4cAJO+OLOR8sRUBwko+TdGaMKUDS/A6TnfagDe+gzo+
-	 rB2JIlrWguLbW/xoql1iFaWuClKMP738rSz8127L/FY4lbo3QsSQS+RXvk29xV60QLg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797852841;
+	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
+	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
+	bh=AOvEKSb025A3xJPrygPZyDY98x1MewyaLym6B1oqwlU=;
+	b=bV3oKp9cqdbwmLaIAwiZhwl/8GFoA4aaDjOvWc4CrAvHwFpXxbNaRylqocAZVQnpHFVN
+	 gYD2wJZcBilwVix+GZm4BARqoPKDypIUJtOPbpLgs8mEyHaQJwvhgNEY2kJAcHs5t0WsK
+	 O+CYtxUoBxliIAtA9D8KkQoQ5Ve5vSoxZ4HPpX13owwoEq3xC7sesoOtJUl6e8b4/63aU
+	 aEPNJeGl5vaku62l01wjzkGCIjnA3emQs8BJ6GRk/B67rClY/9VUlfHxsGi7xKuIqq/Sx
+	 aLvw90hqBC4HCzHi61BHITZ4ZxK2jC0+6D/r1FRCcGqzTDjP1N9Ugw5KC/0Pf41JETw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=arm.com;
-	spf=pass smtp.mailfrom=arm.com;
-	dkim=pass header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b=dhI+LkgC;
-	arc=none smtp.remote-ip=217.140.110.172
-Received: from foss.arm.com (foss.arm.com [217.140.110.172])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id 00E94606A31A;
-	Mon, 21 Dec 2026 11:18:32 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 00E94606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=arm.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=arm.com
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=dFTUQQrY;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	(No client certificate requested)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B0B21606A684;
+	Mon, 21 Dec 2026 11:34:01 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b=dhI+LkgC
-Received: from usa-sjc-imap-foss1.foss.arm.com (unknown [10.121.207.14])
-	by usa-sjc-mx-foss1.foss.arm.com (Postfix) with ESMTP id 801CB150C;
-	Mon, 21 Dec 2026 03:18:29 -0800 (PST)
-Received: from localhost (unknown [10.2.196.114])
-	by usa-sjc-imap-foss1.foss.arm.com (Postfix) with ESMTPSA id C3A1F3F85F;
-	Mon, 21 Dec 2026 03:18:31 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=simple/simple; d=arm.com; s=foss;
-	t=1797851912; bh=2VKcTlflZF+6FFZnTqgaAvYa9QLtuufShovqNxsLJ/g=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To:From;
-	b=dhI+LkgCklMq76BMvFFB9mVTTc1rvJ8xfA8rhWtfLxD0NcGbUu3bm5sSOUHPHCVH0
-	 MwaZlZUI2BV7jfcGN3RDLkyse5sEchN4btcZ90pK1dScFOE1XtRh8LDUDkFUsPFmHL
-	 mTU36fzkCRZu8JCwzNYzdovzVV2T52FUbaZj0vY4=
-Date: Mon, 21 Dec 2026 11:18:29 +0000
-From: Leo Yan <leo.yan@arm.com>
-To: Suzuki K Poulose <suzuki.poulose@arm.com>
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=dFTUQQrY
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id E5F4F1F008B3;
+	Mon, 21 Dec 2026 11:33:56 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797852841;
+	bh=AOvEKSb025A3xJPrygPZyDY98x1MewyaLym6B1oqwlU=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To;
+	b=dFTUQQrYtOXwheP+FORqaX1bYPZ0FF/ZPfHQFW0XHxefbNZDTtpH4SojdfAa6p2bF
+	 QTWfFU7MlDgJ4/czPc8ALMbBZUJJ+ATpvvkGt8JuY5yQUhIzeJrS3jUsgmXgnAlon+
+	 120BJedUxXIzxYkyC1e3VRaSIXs9ZIyrJYJS/0cpR4s78fB5vi9ga2M4RIjtL0x98e
+	 4gYWyI5wwnJu8W2iWDNBBbDyf1BgzuBMu2I7m+fB7d0WnbQQibT1+0vqwaBe88wKld
+	 QPTgFEBY1E0q4+M+xP8kjA6JjSrpf3jYi67q0JAihglbhW8DQaGvg3LjMBl2eMvCyU
+	 nnAPnLnG0L9pg==
+Date: Mon, 21 Dec 2026 11:33:54 +0000
+From: Sudeep Holla <sudeep.holla@kernel.org>
+To: Leo Yan <leo.yan@arm.com>
 Cc: Dario Binacchi <dario.binacchi@amarulasolutions.com>,
 	Frank Li <Frank.Li@nxp.com>, coresight@lists.linaro.org,
-	regressions@lists.linux.dev,
+	regressions@lists.linux.dev, Sudeep Holla <sudeep.holla@kernel.org>,
+	Suzuki K Poulose <suzuki.poulose@arm.com>,
 	Lorenzo Pieralisi <lpieralisi@kernel.org>,
 	Daniel Lezcano <daniel.lezcano@kernel.org>,
 	Thorsten Leemhuis <regressions@leemhuis.info>,
-	Sudeep Holla <sudeep.holla@kernel.org>,
 	"Rafael J . Wysocki" <rafael@kernel.org>,
 	Ulf Hansson <ulfh@kernel.org>, James Clark <james.clark@linaro.org>,
 	linux-pm@vger.kernel.org, Mike Leach <mike.leach@arm.com>,
@@ -67,10 +64,9 @@ Cc: Dario Binacchi <dario.binacchi@amarulasolutions.com>,
 	imx@lists.linux.dev, linux-arm-kernel@lists.infradead.org
 Subject: Re: [PATCH v2] arm64: dts: imx8mp: Set arm,primecell-periphid in the
  ETM nodes
-Message-ID: <20261221111829.GP7232@e132581.arm.com>
+Message-ID: <20261221-new-sage-elephant-bdcd20@sudeepholla>
 References: <20261219075052.3490810-1-dario.binacchi@amarulasolutions.com>
  <20261221101846.GO7232@e132581.arm.com>
- <058746b6-6b46-49b5-95d5-173fb9fb24be@arm.com>
 X-Mailing-List: regressions@lists.linux.dev
 List-Id: <regressions.lists.linux.dev>
 List-Post: <mailto:regressions@lists.linux.dev>
@@ -82,44 +78,43 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset=us-ascii
 Content-Disposition: inline
-In-Reply-To: <058746b6-6b46-49b5-95d5-173fb9fb24be@arm.com>
+In-Reply-To: <20261221101846.GO7232@e132581.arm.com>
 
-On Mon, Dec 21, 2026 at 10:41:16AM +0000, Suzuki K Poulose wrote:
-
-> > > Provide the peripheral ID in the device tree, as it was before commit
-> > > ba345b77fae7 ("arm64: dts: imx8mp: remove arm,primecell-periphid at etm
-> > > nodes"), so that the registers are no longer read at boot.
+On Mon, Dec 21, 2026 at 10:18:46AM +0000, Leo Yan wrote:
+> Hi Dario,
+> 
+> On Sat, Dec 19, 2026 at 08:50:48AM +0100, Dario Binacchi wrote:
+> > With CPU0 powered down, a read of the peripheral ID registers of the
+> > ETMs blocks until CPU0 is powered up again.
 > > 
-> > On i.MX8MP, the ETM nodes have a "cpu" phandle but no "power-domains"
-> > property. AMBA enables apb_pclk, but that alone doesn't keep the
-> > associated CPU awake.
+> > Since commit 65705b18162b ("cpuidle: psci: Move initialization a bit
+> > earlier in the boot sequence") CPU0 may already be in cpu-pd-wait when
+> > the AMBA bus reads them. The boot then stalls or hangs until the
+> > watchdog resets the board.
 > 
-> While this is true, there are a wide variety of AMBA devices and they
-> each have their own bindings. "cpu" is what the ETM uses to bind it
-> to the CPU where it belongs, but another device could have :
+> Thanks for tracking this down.
 > 
-> a) A different "property" to the CPU
+> > Provide the peripheral ID in the device tree, as it was before commit
+> > ba345b77fae7 ("arm64: dts: imx8mp: remove arm,primecell-periphid at etm
+> > nodes"), so that the registers are no longer read at boot.
+> 
+> Restoring arm,primecell-periphid would avoid the read. Could we handle
+> this in the AMBA bus driver so the fix also works with existing DTBs?
+> 
+> On i.MX8MP, the ETM nodes have a "cpu" phandle but no "power-domains"
+> property. AMBA enables apb_pclk, but that alone doesn't keep the
+> associated CPU awake.
+> 
+> The change below uses a CPU hotplug callback to read the ID on that
+> CPU, either at device registration or when the CPU comes online.
+> Could you confirm if it can fix the issue?
+> 
 
-For (a), the patch leaves ID reads unchanged for devices without a
-"cpu" property.
+Well that is still not complete solution as we may need to take care of
+the same in CPU suspend/resume path ? Just disable coresight on this
+platform or don't do power management. Looks like both are mutually
+exclusive features on this platform(either because of h/w or f/w limitations)
 
-> b) A different meaning for "cpu" property.
-
-For (b), the common Devicetree schema (dt-core.yaml) defines "cpu"
-as a phandle to the associated CPU [1]. I asked AI to check the in-tree
-DTS files and couldn't find any AMBA device that uses it differently.
-
-> So, generalizing this to the AMBA driver doesn't sound like a good idea
-> to me
-
-We'd need to add arm,primecell-periphid to each affected platform's
-DT, potentially for CPU Debug and CTI devices as well as ETMs.
-
-My main concern is backward compatibility. With a DT-only fix, newer
-kernels could still hang when booting with existing DTBs. That's why
-I suggested handling this in the AMBA driver.
-
-Thanks,
-Leo
-
-[1] https://github.com/devicetree-org/dt-schema/blob/main/dtschema/schemas/dt-core.yaml#L26-L31
+-- 
+Regards,
+Sudeep
