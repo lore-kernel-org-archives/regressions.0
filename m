@@ -1,92 +1,101 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.208.177
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797894653;
-	b=KrNvgNOB1g51Nw8V+TtZOQ4Y7vXb0rcyKUL4PjpVpTiDx2wE+TDkgbDFeKdZES2CYRye
-	 p92rvRwSZ4YOSjVCbTBMT44T71lvT5/30C8SDWrKSnAoMjTaQOUX9HBgW5IpqcSYiFIVu
-	 CsiAIGOVo683S7rdaQoV2OZgML7DabmukilFI+zzr9I1Ak7yahYOd0TED21oVgpArOMon
-	 C9FfDWlkLkoT+Xr3VgjwaIkb00KvXB/+gOLYqCt49KwTdamo8GFo8x1gcBm2Oc+ZkjkQZ
-	 QmOs/AZkEtSPLI/bZZphoCj0GwSlj2jGDHE65Zi+EZaUnfywSHER7JIvb2mzwP+Vwrw==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797894653;
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.128.171
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1797899860;
+	b=43Sk9xn1SRKaPVmSM6Wz1u/v2tabIHjlhE4zAI5kOQ1VLAOi6sS4YzHX47qardcHJ4x/
+	 trCAtNnyhm6XWJP0udVfIq5ntb5oYTLrTdKEijMlDUnF+UIT9oQZJXpSC5Z33k9ZbxSP2
+	 dvTXB69DFgwT3FCPV0D8j2vwKgGfyCnXq6W4DDhVzRFeXaBPZX5hgrTpsNF3APoRAMGJ2
+	 qZyTdLGDIQT6mxv+Vu+ZuyzrixVuEf5rywvR7pW2txCMFRKxEtsCn7QG+XdY6E7SWhPe0
+	 SK6JMNG6fArJOV3jL9KQ3kfuKpfngxjOSqxKJsBAmLN+Q9fWvBhxHnYUTwZUvBDdJ9Q==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797899860;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Subject:Cc:Date:Message-ID:Content-Type:
-	 Content-Transfer-Encoding:MIME-Version;
-	bh=Q6x8Gm1x8HEzYHPUyPAmhzN8hA8xMiywK6ZimX4paP4=;
-	b=n/PYQNvh/btEsWhxXRtYpDiA6rVVFx281TVPlDUEXu3kbzXtGd/ibpZJf7R8MBgKAwID
-	 W7NHtoRUorc5SJKo2iW4GhN/KVmsIGW3Kw4f08RZbu2TpRsIaDg9CNnCqs/Qp2a02cwV5
-	 REcVhJTtOatCklo0QNIYCUeAEL9WLoL4TMSgJ91lUNsHOM9+GuZsE99xagZJRwTTgQEhC
-	 daRBlZJBHQN0HYtuqLQPI+1doUCPIqm/SRAEaz/hubI1ama2lH8/Pxcg4Za4jAQVQ4N/r
-	 rqquq3+FFqY35Byahbp2qp7AOIGOPWuRYfGvGVY9U6MrlCfYWjR2dPycxfOLiJk9aug==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
+	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
+	 Message-ID:Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
+	bh=dNF/bhlGyF28Bm7xT38J81YQ7CZUm158rgRnt0FnZqY=;
+	b=ZJ+GhqsITy+WjFPdoQcyTVPyx60FzRAg8qxWmQXh5o3doDOSITBec4OK6wEjz8O6GX8e
+	 8FhricL3WJmx4gI0wQkVUmyA/bb8A9AjMATPZzzr8J5q3bNRkdpo2ZAT6MPttHr3qsZ95
+	 lo8alPTG9LkJbkjxSIAIRAlU+wN7r1ZwHCFOkWUhoZsnlvB13yHqbGOh+ieI/xb/xHxDh
+	 2b4Kum8tzuMzwv3SNOt9v4zAkw/yScdzxTmKcudfmOvYFxukDwZLFkdblQKtiO44NgdiG
+	 XS6EJat5zzuetJsfG2xAGSgkRM2Tpt1+FZJOfH3tNUdKt28XCpa0tdCHRWDyx2lr5qQ==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=T7waRo3E;
-	arc=none smtp.remote-ip=209.85.208.177
-Received: from mail-lj1-f177.google.com (mail-lj1-f177.google.com [209.85.208.177])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=yQkkfrMD;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.128.171
+Received: from mail-yw1-f171.google.com (mail-yw1-f171.google.com [209.85.128.171])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2E42A606A336
-	for <regressions@lists.linux.dev>; Mon, 21 Dec 2026 23:10:52 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 2E42A606A336
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6585B606A333
+	for <regressions@lists.linux.dev>; Tue, 22 Dec 2026 00:37:40 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 6585B606A333
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=T7waRo3E
-Received: by mail-lj1-f177.google.com with SMTP id 38308e7fff4ca-3bec6810a57so2634161fa.0
-        for <regressions@lists.linux.dev>; Mon, 21 Dec 2026 15:10:52 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=yQkkfrMD
+Received: by mail-yw1-f171.google.com with SMTP id 00721157ae682-8b8dd58ed59so2653827b3.2
+        for <regressions@lists.linux.dev>; Mon, 21 Dec 2026 16:37:40 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1797899859; cv=none;
+        d=google.com; s=arc-20260327;
+        b=j3JCM0yDlk2hiuiJkB5OkFQw0q6y5hv/tpXXwfgStMTWm51tfzcwoBs4H5Nfzw05QI
+         BU/UXl8rSeEFI75oEJP6peCilpUEmUZENejwDhxLFJpraFbBJgZQtgsRCfEaEjpy7ah7
+         hiM0Tt9Dln+xogVvSg8cvjwykIwjmmtL0kdQrm6Q/kT/im1QwWMMmGG3YJLsnk3PyHi0
+         xPLQ/uwXO7trLDqqVBqM9FqvmobvDLlwmHomTiyQedfLJvO5DAvBiyLrh6kprd274WzY
+         y1zxaZFMKpuppCzWCNtiZq22tEkPPIsuGpx5sf2YszfNiYanfKYCpjxklswRVcghqfMf
+         64tg==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
+        h=content-transfer-encoding:cc:to:subject:message-id:date:from
+         :in-reply-to:references:mime-version:dkim-signature;
+        bh=dNF/bhlGyF28Bm7xT38J81YQ7CZUm158rgRnt0FnZqY=;
+        fh=NwwWo+G8bGMKMx76KvCoGMp2VE6e9L9bJinR8OOJdWM=;
+        b=RH27gQ6YuWyzmnM3eRqZjpXnKoI003s65ZiPaczIbougMC2dNVEGXe/vGnTu5gX2Y/
+         DShNyhMofABRN+hG2j+xauzi6eMGYSLfNL09MNvIlX4aWDERo6VjA2lTmOs5CyQeSAft
+         VjAY9Wxa9V9F9jfAB/ef22gQaVSzRqR3pES3mrnJT7GlL5bn6/he7WUKumKNw9MEIi67
+         BvqV9YOUQdHVUfISeIWqbNNC9gEPZ7dfpN3+1yzKBikSOsCJBcNOeb/u/8zr3wZJNZvH
+         UNL/KsLvHaYcNsLa0W+6An6slOMbKkqNn8GEBiQWeUFDBD83sKnbFnn6tNd4BU//+jlf
+         mezw==;
+        darn=lists.linux.dev
+ARC-Authentication-Results: i=1; mx.google.com; arc=none
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797894651; x=1798499451; darn=lists.linux.dev;
-        h=mime-version:content-transfer-encoding:content-type:message-id:date
-         :cc:subject:to:from:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=Q6x8Gm1x8HEzYHPUyPAmhzN8hA8xMiywK6ZimX4paP4=;
-        b=T7waRo3EYudM24NsbEh1EPsp0Y9om3/jxP8sPM0LHgOd2XddSHP8/Esf52VHJO61eY
-         okSSrra7WIcMy18SqphjSGkoalHpf8pab7MYpLxuh/9F2I43I2uI1dkdhQSE1BL8DDCn
-         8E8BueBFc8Uu1Xzq7PD7+cKSrWdCM2asJ/J4h3S0ukTYnFMPw9EdO8QFuAcIFHPTVHaS
-         bPEulsA3ZQKG50HlXkneCbApdLkzH7DkYIZvbYq0ysk4Kt2GpF2ghplU0OaMD3GPdR0J
-         cT+vSz4ZjgDZfAIDh/3U3yUU/24qX+Yyf2OO3yJ3N2mT+hOSoX9FSV7krmaHqSOTA1Nb
-         Q8Wg==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797894651; x=1798499451;
-        h=mime-version:content-transfer-encoding:content-type:message-id:date
-         :cc:subject:to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject
+        d=gmail.com; s=20260707; t=1797899859; x=1798504659; darn=lists.linux.dev;
+        h=content-transfer-encoding:content-type:cc:to:subject:message-id
+         :date:from:in-reply-to:references:mime-version:from:to:cc:subject
          :date:message-id:reply-to:content-type;
-        bh=Q6x8Gm1x8HEzYHPUyPAmhzN8hA8xMiywK6ZimX4paP4=;
-        b=ocL0KWUhiUM2otP4wkCKLY96ocBlI0lgMY6lFFR20QoG8RP8RQfohGp3PFsEVs551Z
-         kJaMmGzE/m3LmPlzbAvBYVcRbzpfVIuma1T5O5d4UxCpvjcP1F8aDHWqstjSfqG3Xbgn
-         mcIqgTdPC/VyWxvDir4+KUfHzVTRo+X2G7QRgCu4JSkcfe/oRx432YD26BmkSMK/hiwG
-         g2t5aZqLDrOq/jKLOuOi70WWFhvSgPfEr+kavuytvlvByBRoCs0H1oH6W0+7aJXFwHnf
-         RZm6xefLOnMVSb6myeYIfyB466vduAR6q6Pd+DpFcebp19RrIzTI7Mi7ztpTJ2cJHkaA
-         ukSA==
-X-Forwarded-Encrypted: i=1; AL+hErFa+kX4htL9x++DIJak7BQ5GAtBHGIalLwF3fvlzc3q+diziuALEDG4o1zPKysfYIbCw6hDLXstH3zHKg==@lists.linux.dev
-X-Gm-Message-State: AB4q+uFIqzWCDKpR7or6D1NorQL9whCYcJAfPVlJkETQSmHtSR065JIU
-	gOQZWhEsXGU8sm81FMm8UwlH92hPPiHycgOYIkkeOBSs26qHiZr5JQli
-X-Gm-Gg: AZFdTZcsQpvlyM19NcfTnPQXiba3ikgQkWMMEXdZdcJKA/5xZTZ/xwfBTdf8uw2JDIz
-	kJ4ynKwjnGXrtxoq0tPAc5TXuENZ6vWFIeyLuo0q6hWZ/Mf6IHMLff5BxwJuyi7nZ1oTXBGuAbW
-	sJ1HTLp/2RBjpvw1FsnnmrrQ2HNGXu+5QohotgZLjng6F5gaC2ZH17gFZpSo9CMhRxxz+j8tYuy
-	fmX1uDH6LUPHxbqV75A/KjAmuB39lt/fHt+HO/uhxiELkudqTZjSQi+m9LjBAY6CNqGqYTVBgyw
-	N29XJSF7HJ+YL+VWyahl0CxtSmo4KBZNsEzm3ifMYF5fF8Y5hHdPm7eeo7rBXam8KaG2YIc6Xot
-	VxdJ63dEMLv4trBEnyolSfdrgzQJz/cG/mb5J+gX4LuUTM42P6cKy/D2oEuiOEgJJeYJZVaIS8/
-	cXw8Yn+pREufI4T99C4gYxBsZ2wzvSfEOm2uE7bQttfEK/LTTodR5dQFq4JomwWDErCHEOxE2db
-	v09/qKrslE7gqPcAqauoYzB1HejhwiSm9dALcbIhCLaVxD3/vMUsvdLJlOLOdrkLq3+M4okXaaL
-	l/HqmaNwYa0DPQf2//HmBYDsl8nckSj6Yb2O3dbdlVB4jQLuMK6zqn2pZsngl4JfUTZeaOddanF
-	ogR5dkQ==
-X-Received: by 2002:a05:651c:a110:20b0:3a9:db75:823b with SMTP id 38308e7fff4ca-3c253f37c68mr348901fa.17.1797894650935;
-        Mon, 21 Dec 2026 15:10:50 -0800 (PST)
-Received: from [127.0.1.1] (177-35-53-37.pool.ukrtel.net. [37.53.35.177])
-        by smtp.gmail.com with ESMTPSA id 38308e7fff4ca-3be48b258bcsm20547371fa.2.2026.12.21.15.10.49
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Mon, 21 Dec 2026 15:10:50 -0800 (PST)
-From: Oleksii Voronov <alex0plays007@gmail.com>
-To: rafael@kernel.org
-Subject: [PATCH] PM: sleep: Fix deadlock on devices added after dpm_prepare()
-Cc: lenb@kernel.org, pavel@kernel.org, gregkh@linuxfoundation.org, dakr@kernel.org, johan@kernel.org, xujiakai24@mails.ucas.ac.cn, sashal@kernel.org, mdawid@gmail.com, flo@geekplace.eu, matthew.leach@collabora.com, linux-pm@vger.kernel.org, driver-core@lists.linux.dev, regressions@lists.linux.dev, linux-kernel@vger.kernel.org, stable@vger.kernel.org
-Date: Tue, 22 Dec 2026 01:10:22 +0200
-Message-ID: <179789462207.15228.13611865095687990943@gmail.com>
-Content-Type: text/plain; charset="us-ascii"
-Content-Transfer-Encoding: 7bit
+        bh=dNF/bhlGyF28Bm7xT38J81YQ7CZUm158rgRnt0FnZqY=;
+        b=yQkkfrMDDrHNOUzeORO+7zc7asrvcVcr1BfZGywQ41FkhBQQ2yoL1IvmCNgJ94eIWw
+         z5OFWWiptkH5XRP5d8AqREmN/pwf2YR0GmY2mIiXakLodHHiRo7DUSnj/uuPPcJ392AG
+         Al53s351Vd6TKs8kxwx62gzC63Pczdzh+fQrp+cemb3uO9jkMW1nu44ExA2X6FCcmpT4
+         DCDoVPcfDQul7PoGL12aYcVfA2MzP9tXSO7Ypv9UxxUQRyPpsXnABLSuN4Ufls27Ra0p
+         9b39PkFshg4dTiHfpiWPjsDfS4zTPzxC8oombilYd0hVkIpbXWW0XZufSyTi9XRyYor+
+         LJgw==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797899859; x=1798504659;
+        h=content-transfer-encoding:content-type:cc:to:subject:message-id
+         :date:from:in-reply-to:references:mime-version:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=dNF/bhlGyF28Bm7xT38J81YQ7CZUm158rgRnt0FnZqY=;
+        b=12vi/kyJ2NEECV3kYQZxf3ISltBI4s0zsMcy7B53nddyYFtPpN0AEIbCPJw5eWJltQ
+         1iAZbiUspvx8iZvMBW8wFxz4wq1YRphdm4/AadJkyqSLdeyFgdwhEbmdcuO2UOXNSp2E
+         sEAh5YiK3K7Tx49tw3OLOmSmNn02VGjNRMIFe6yP9F9gFWDP9u6GeSDKnDVsCv7q4ymM
+         jOusDeqZNyhTBOJ/tm4zbhqM2zu4JsRiMPkH0G19OUHdj+dXdGvxuvKib8LWYpO7iXgg
+         1acubpzvuF1XIW8C5uBNNgESCvDH7zF82KkRQDG0XN5SjtDKx4wSqp0eFWJwCqFdQujP
+         S7tw==
+X-Forwarded-Encrypted: i=1; AL+hErGzTG29uNp9BLVVk3Fi8ccc0NSbV8G5JtdjD/w+GTaNhPkVFqfjCGuSoh8coFVmcoid51WiRazoYX/M5g==@lists.linux.dev
+X-Gm-Message-State: AB4q+uEQKsndVO8p7kqv3eToR2SbfRQrm47g9pFZlFoywEQ4sLa0Au8z
+	b26AefGCG+738IGi60zPoyIRCq5oPnPmjirtMHmQ++THjTf4BjL9PWbw0+UTCfPnYt8ktdYoE4t
+	JK55NjucC1jAYCrtojm99CuimvjCbuc/XXJy/
+X-Gm-Gg: AZFdTZcQlAGvI5RBSvyZkIYyRc1kY0VgDy4fOTsyRrkjNvccoBvA22hZeKU2eJivo/T
+	JoB+UQPHncIkPvhhIe66Hhm2kgkA27Gdi+K42s+cKPbgfYGolaWQbc1Xy++WGLjpVJD4yUbGItn
+	+LbGazTAMvEK6uZ0xJEbUnTV+QWR1sBbRaMPdXBog+0j3B4k/Ov9sH6FsyDW7/FXHDBh/sPoj8D
+	hi1SOLpIEHa21Z0FFFz1t/e7taCSemFnA35dFoqL9H3gG6NJr9SBjf1qhDiD0IXEgiKACjhWvef
+	VAyoOgA25Io4k8VhTWVGHIeHum1a9shWBQzi6y1Bl9VyGrUnf3kT/vc+0ATecEF/NYzHjn4P8tR
+	sp73bAQYYwL6lWi/EvZ8x6fjr6PBK4hVS7/yMzlKB0rlTdW38h/APwjwnGLv/aQcZlkJYY9f9Qg
+	gYDBqT+NMuzqO2TYqzxVDglsEuzWc61VireFwVgS4wu1vSq9td
+X-Received: by 2002:a05:690c:c142:b0:8b0:8e22:d937 with SMTP id
+ 00721157ae682-8b919322eacmr608267b3.33.1797899859267; Mon, 21 Dec 2026
+ 16:37:39 -0800 (PST)
 X-Mailing-List: regressions@lists.linux.dev
 List-Id: <regressions.lists.linux.dev>
 List-Post: <mailto:regressions@lists.linux.dev>
@@ -96,95 +105,179 @@ List-Unsubscribe: <mailto:regressions+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:regressions+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
+References: <CA+zHp_bnBpWbnU3nhFQYvubbAG58XDy+sfUP3DLJpJEYGcjxwQ@mail.gmail.com>
+ <728ed94266ddb69bcfaca30d9fe23678@gmail.com>
+In-Reply-To: <728ed94266ddb69bcfaca30d9fe23678@gmail.com>
+From: naor livne <naorlivne@gmail.com>
+Date: Tue, 22 Dec 2026 02:37:26 +0200
+X-Gm-Features: Aa3M54qrKEpAN4f7249hoUgJIVWC7F6NjXc1POXMQpciUrfviV1_gPtP7KVP-Gg
+Message-ID: <CA+zHp_YbGLDNzascC7mDwS5u_Bag=kiV4Q_KB+tRbF=RWNr-Lw@mail.gmail.com>
+Subject: Re: [REGRESSION] Input: synaptics - ThinkPad T490 (LEN205b,
+ TM3471-010) misses short taps over RMI4/SMBus
+To: Dmitry Torokhov <dmitry.torokhov@gmail.com>
+Cc: lovekeshsolanki00@gmail.com, =?UTF-8?Q?Istv=C3=A1n_Bosznai?= <istvan@bosznai.hu>, 
+	linux-input@vger.kernel.org, regressions@lists.linux.dev
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
 
-Hibernation hangs hard if a USB device is connected while the image
-memory is being preallocated. The last messages on the console are:
+Hi Dmitry,
 
-  PM: hibernation: Preallocating image memory
-  usb 1-2: new full-speed USB device number 5 using xhci_hcd
-  usb 1-2: PM: parent usb1 should not be sleeping
-  PM: hibernation: Allocated 4799091 pages for snapshot
-  Freezing remaining freezable tasks completed (elapsed 0.001 seconds)
-  printk: Suspending console(s) (use no_console_suspend to debug)
+Dmitry Torokhov wrote:
+> Could you and Istv=C3=A1n please give the patch below a spin, send the "F=
+01
+> defaults:" line from dmesg, and check whether rmi_core.doze_interval=3D6
+> fixes the missed taps?
 
-Nothing is reported afterwards, because the hung task detector is
-disabled during hibernation.
+Thanks for the patch. I built rmi_core from v7.3.9 with it applied, for
+my 7.3.9 distribution kernel (Manjaro), and loaded it in place of the
+stock module. Apart from your change, the code is identical to the
+stock module. I passed doze_interval=3D6 when loading the module, which
+should be equivalent to rmi_core.doze_interval=3D6 on the command line.
 
-Commit 3855941f1e40 ("PM: sleep: Use complete() in
-device_pm_sleep_init()") made the initial state of power.completion
-satisfy only one waiter, on the grounds that dpm_clear_async_state()
-reinitializes it before every transition. This is not the case for
-devices added after dpm_prepare(). They are put on dpm_list, while the
-suspend phases only walk the lists of devices that have been prepared, so
-their completion is neither reinitialized nor completed. The parent waits
-for all of its children in each phase: it consumes the only token in
-dpm_suspend() and then blocks forever in dpm_suspend_late().
+F01 defaults on the T490 (LEN205b, TM3471-010, fw id 2867793):
 
-This used to be hard to hit, but since commit 783c81098445 ("PM:
-hibernate: call preallocate_image() after freeze prepare") and commit
-41112a787f91 ("PM: hibernate: Freeze kernel threads after image
-preallocation") the image memory is preallocated after dpm_prepare() and
-with kernel threads still running. That takes about 3 seconds on the
-affected machine, during which the USB hub workqueue can add devices.
+  rmi4_f01 rmi4-00.fn01: F01 defaults: ctrl0=3D0x80 adj_doze=3D1
+adj_holdoff=3D1 doze_interval=3D3 wakeup_threshold=3D25 doze_holdoff=3D0
 
-Call complete_all() from device_pm_add(), so that nobody blocks on a
-device which is not handled by the transition in progress. The next
-transition reinitializes the completion as usual. Unlike
-device_pm_sleep_init(), device_pm_add() acquires a mutex, so it is never
-called from atomic context, and the issue addressed by commit
-3855941f1e40 does not come back.
+and with the override:
 
-The root cause analysis, the fix and this changelog were produced with
-the help of an AI assistant (Claude Code). The reproduction and the
-testing were done by hand on real hardware.
+  rmi4_f01 rmi4-00.fn01: Overrode F01 doze_interval=3D6
 
-Fixes: 3855941f1e40 ("PM: sleep: Use complete() in device_pm_sleep_init()")
-Link: https://lore.kernel.org/all/20260829094750.574649-1-mdawid@gmail.com/
-Cc: stable@vger.kernel.org # 6.18+
-Signed-off-by: Oleksii Voronov <alex0plays007@gmail.com>
----
-How to reproduce: write "test_resume" to /sys/power/disk, start hibernation
-and replug any USB device while "Preallocating image memory" is the last
-message (visible with netconsole). Test results, counting only the attempts
-in which the device was disconnected and connected again in that window:
+Short answer: doze_interval=3D6 looks like it fixes it, but only one run
+compares it directly with the default, so treat this as a strong
+indication, not proof.
 
-  v7.4                                                  1 of 1 hung
-  v7.3.9 (1 vanilla, 4 with the CachyOS patches)        5 of 5 hung
-  v7.4 + this patch                                     0 of 6 hung
-  v7.3.9 (distribution build), /sys/power/pm_async = 0  0 of 3 hung
-  v7.3.9, 41112a787f91 and 783c81098445 reverted        0 of 9 hung
-  v6.18.68 (distribution build)                         0 of 6 hung
+Results
+-------
+Each run was recorded with "libinput record --with-libinput", aiming
+for 20 taps at about one per second. Frames arrive about every 15 ms
+while a finger is down.
 
-Two of the v7.3.9 hangs were not provoked: a USB UPS (0665:5161) dropped off
-the bus and came back by itself while the machine was hibernating.
+The difference shows up with casual, quick taps, the way I'd normally
+click. Two back-to-back runs, same tapping, both on the patched module:
 
-I could not get a stack trace of the blocked task, so the place where it
-blocks is derived from the code and from the effect of the patch.
+                          doze_interval=3D3      doze_interval=3D6
+  short taps recorded     9 (in ~17 s)         15 (in ~12 s)
+  single-frame taps       7 of 9               0 of 15
+  typical tap             1 frame, 14-17 ms    2-5 frames, 57-91 ms
+  gaps with no events     several, 1.7-3 s     none, steady 0.8-1 s
 
-The link above is a report of the same commit breaking s2idle on 6.12.y. It
-was reverted from 6.12.y and older, but 6.18 and newer still have it.
+I tapped 20 times in both runs. At doze_interval=3D6 the missing taps
+must be at the very start or end of the recording, because the rhythm
+is unbroken. At 3 they are missing from the middle, which is the
+problem I reported.
 
- drivers/base/power/main.c | 5 +++++
- 1 file changed, 5 insertions(+)
+Earlier runs at doze_interval=3D3 with the same casual tapping (stock
+module on Dec 20, and my first try today) showed the same thing: 11
+and 15 short taps, mostly single 11-19 ms frames, with similar gaps.
 
-diff --git a/drivers/base/power/main.c b/drivers/base/power/main.c
-index 88a31e09e..5d6ce0d0f 100644
---- a/drivers/base/power/main.c
-+++ b/drivers/base/power/main.c
-@@ -153,6 +153,11 @@ void device_pm_add(struct device *dev)
- 	pr_debug("Adding info for %s:%s\n",
- 		 dev->bus ? dev->bus->name : "No Bus", dev_name(dev));
- 	device_pm_check_callbacks(dev);
-+	/*
-+	 * A device added after dpm_prepare() is not handled by the transition
-+	 * in progress, but its parent may still wait for it in every phase.
-+	 */
-+	complete_all(&dev->power.completion);
- 	mutex_lock(&dpm_list_mtx);
- 	if (dev->parent && dev->parent->power.is_prepared)
- 		dev_warn(dev, "parent %s should not be sleeping\n",
+When I tapped deliberately (firmer, about 100 ms), doze_interval=3D3
+registered every tap: 20 of 20 and 21 of 21 in two runs, with 3-7
+frames per tap. So only quick, light taps are lost.
 
-base-commit: 87b69755cfd30f028f8f8822a7f1ea88036f7d88
--- 
-2.56.1
+In the runs with missed taps, the single frame that did arrive had a
+pressure of 33-56, which looks like the lift-off end of a normal tap
+(peaks of 53-62 in the good runs). That fits the pad waking up late and
+reporting only the end of each tap. In every run, every short tap that
+reached evdev became a click.
 
+The direction of the fix surprised me. If doze_interval is in units of
+10 ms, as rmi_f01.c says, 6 means the pad checks for a finger every
+60 ms instead of every 30 ms while dozing. I'd have expected a longer
+interval to miss more short taps, not fewer. Maybe the firmware reads
+this register differently or I misunderstood something, but I can't
+tell from here.
+
+For now I'm back on PS/2 (psmouse.synaptics_intertouch=3D0).
+
+As before, the measurements were analysed with the help of an AI
+assistant (Claude). I have manually reviewed all of the AI's work.
+
+Thanks,
+Naor Livne
+
+
+=E2=80=AB=D7=91=D7=AA=D7=90=D7=A8=D7=99=D7=9A =D7=99=D7=95=D7=9D =D7=91=D7=
+=B3, 21 =D7=91=D7=93=D7=A6=D7=9E=D7=B3 2026 =D7=91-7:48 =D7=9E=D7=90=D7=AA =
+=E2=80=AADmitry Torokhov=E2=80=AC=E2=80=8F
+<=E2=80=AAdmitry.torokhov@gmail.com=E2=80=AC=E2=80=8F>:=E2=80=AC
+>
+> Hi Naor,
+>
+> On Sun, Dec 20, 2026 at 08:56:54PM +0200, naor livne wrote:
+> > I have not tested that change on the T490, and I have not read the F01
+> > doze registers on this pad, so this is a lead and not a confirmed cause=
+.
+> > Some TM3471-020 pads are reported there to work at the default settings=
+,
+> > so T490s with a different pad may not be affected.
+> >
+> > Would setting doze_interval for LEN205b be acceptable? If not, could
+> > LEN205b be dropped from smbus_pnp_ids until this is resolved?
+>
+> We have similar reports of dropped short taps on other TM3471 ThinkPads
+> such as LEN2068 (Istv=C3=A1n, CCed) and LEN2072, so if the F01 doze setti=
+ngs
+> are the culprit I'd rather understand what the firmware defaults are and
+> fix it properly instead of just dropping LEN205b.
+>
+> Could you and Istv=C3=A1n please give the patch below a spin, send the "F=
+01
+> defaults:" line from dmesg, and check whether rmi_core.doze_interval=3D6
+> fixes the missed taps?
+>
+> Thanks.
+>
+> diff --git a/drivers/input/rmi4/rmi_f01.c b/drivers/input/rmi4/rmi_f01.c
+> --- a/drivers/input/rmi4/rmi_f01.c
+> +++ b/drivers/input/rmi4/rmi_f01.c
+> @@ -7,9 +7,13 @@
+>  #include <linux/kernel.h>
+> +#include <linux/moduleparam.h>
+>  #include <linux/rmi.h>
+>  #include <linux/slab.h>
+>  #include <linux/uaccess.h>
+>  #include <linux/of.h>
+>  #include <linux/unaligned.h>
+>  #include "rmi_driver.h"
+>
+> +static u8 doze_interval;
+> +module_param(doze_interval, byte, 0644);
+> +
+>  #define RMI_PRODUCT_ID_LENGTH    10
+> @@ -552,6 +556,28 @@ static int rmi_f01_probe(struct rmi_function *fn)
+>                 }
+>         }
+>
+> +       dev_info(&fn->dev,
+> +                "F01 defaults: ctrl0=3D%#04x adj_doze=3D%d adj_holdoff=
+=3D%d doze_interval=3D%u wakeup_threshold=3D%u doze_holdoff=3D%u\n",
+> +                f01->device_control.ctrl0,
+> +                f01->properties.has_adjustable_doze,
+> +                f01->properties.has_adjustable_doze_holdoff,
+> +                f01->device_control.doze_interval,
+> +                f01->device_control.wakeup_threshold,
+> +                f01->device_control.doze_holdoff);
+> +
+> +       if (doze_interval && f01->properties.has_adjustable_doze) {
+> +               f01->device_control.doze_interval =3D doze_interval;
+> +               error =3D rmi_write(rmi_dev, f01->doze_interval_addr,
+> +                                 f01->device_control.doze_interval);
+> +               if (error)
+> +                       dev_err(&fn->dev,
+> +                               "Failed to override F01 doze interval: %d=
+\n",
+> +                               error);
+> +               else
+> +                       dev_info(&fn->dev, "Overrode F01 doze_interval=3D=
+%u\n",
+> +                                f01->device_control.doze_interval);
+> +       }
+> +
+>         error =3D rmi_read(rmi_dev, fn->fd.data_base_addr, &device_status=
+);
+>         if (error < 0) {
+>                 dev_err(&fn->dev,
+>
+> --
+> Dmitry
