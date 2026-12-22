@@ -1,60 +1,45 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=109.224.244.28
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797943040;
-	b=q6Nf0GyviDc6WcBHof6Q7CFZe/8RJ/h8khS1gm6ulCDx461qTDR2s1T/kplBWkNWCQV6
-	 6+lK21pIfpWocjIOeASldcHrKDkLrVG4hyQfF1gfUXWPpKDkoRTkBN48gtri8VQ3QHbH+
-	 dH0jGvMWTUTcI8rjepsyJ1Zc+s+FNjR/eIzkWP5IXohw/ogZglKDls4GLSts+hIK5AwSI
-	 1dQhpERAoHUXsraiv5NtyLE+elYsTgnwLFTrbmQlmW+058xh13sUqxQslKsJsqb1zoiuO
-	 wxSzx+mVblnuWEuNYHEEH97CVrAVu/MsI6BbX9D8AljOpobCHuXLtv9SD/N/aqx/aCQ==
+	t=1797945402;
+	b=nkgQFVjfNQ2wFDlW7ZXAZfW74PsAYXoQOkTnIMBiAJyZH/FmpxztBsKd+SV+TXxhhvi5
+	 BmmFNAwpqLfKPg/TDzzWBMEioGTlkDwis7U+MR0C5zEUAhIWfcvy1AJYS7e+6nII6ea8L
+	 xnyb3Z/JavE2kNK0PYsMvUcpeEMSU539ZYkEwkJOdpvhiMiDCFIIrPPalsuJhVeRDOvNt
+	 pbI3IibE+SYM+ndJrZ5Y+o154jEcyjFYV8hN7XOx66D5HHhWpHJHCYXLFIkPnz/SCRRC5
+	 +Z+IprrzDtl1CW0WuSl5/DxSXDAWdKDD+huyum20gljyQw8zzfwMDnNbboVY3PfnaQw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797943040;
-	h=DMARC-Filter:DKIM-Signature:Date:To:From:Cc:Subject:Message-ID:
-	 In-Reply-To:References:Feedback-ID:X-Pm-Message-ID:MIME-Version:
-	 Content-Type:Content-Transfer-Encoding;
-	bh=r7RFilHqBx2A2qwsWL0riAu/UF6ea2zstKkBdgCyIJw=;
-	b=exwTMJ2zx/ub3TMITVvQMnVS/PEhTVoExxVH2nHC1okawH9SKf3ZZmEtf1Q3+3fb3ICo
-	 t8TOynyFUbanoQLox+m5sVqwEPW/OVIctyYSWaWih4PME6eMbGwCUl95Ok5q6QOfWgp2F
-	 SdRJ3X0Xf91ZbhnGGWaJ/+XTi5R+eJhN962ZWsUhXZdrbn7mEAguSL1jLyh9nEqwADb1s
-	 rAy0bM4YJgfnuroqQjJhHQPPy1+vScgPNQkjbRa0VxL/TK0mx+gg6nvJLdqlkb/auTI+q
-	 FnWLdY3Mw07gD9SCX6SNNFCXzZdl9BYLWEvepsL8G2qsE7ySt1AWedMVQYszxSai/bw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797945402;
+	h=Received:DKIM-Signature:MIME-Version:Content-Type:
+	 Content-Transfer-Encoding:Subject:From:To:Cc:In-Reply-To:References:
+	 Date:Message-Id:X-Mailer:X-Developer-Signature:X-Developer-Key;
+	bh=nvmSBNDGOv6dzXaZX/SkqAnY9Ty+yzmc1MOmPB0iw7U=;
+	b=ujyOqPIlusf1lo1bsJgPmSf7OKr9aMrVFsq38vuSxr9Z698wm3EIQLT/adXusqMLD9sl
+	 uhW60xw93UCUMG6jYpDLWSPXfSwGO2R54EpzSVmMFHYiHR5z3X2EdBwtdPbkUom/cdPyq
+	 VA1MikCDoKFuiulm0Dx9KnvqrH8ZbkggxQXZil1OCbvXu1tHQPum7m1xD8Zao/BY8fnGI
+	 728ciM8Tygpn5bTQZkdZIt+XGyQ7J9PosxEulaVCtAtkalXPs/cZAb2sTzv05AhQiceHh
+	 nh1xjXAU1IT6tw2W8P7CTb+kM2NaNvpdiCXJ81QGb3OemusUGurRE4YquZqj7/uAxWg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=proton.me;
-	spf=pass smtp.mailfrom=proton.me;
-	dkim=pass header.d=proton.me header.i=@proton.me header.a=rsa-sha256 header.s=protonmail2 header.b=Q95D+a8W;
-	arc=none smtp.remote-ip=109.224.244.28
-Received: from mail-24428.protonmail.ch (mail-24428.protonmail.ch [109.224.244.28])
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=KoxLdd2n;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EB901606A31A
-	for <regressions@lists.linux.dev>; Tue, 22 Dec 2026 12:37:18 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org EB901606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=proton.me
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=proton.me
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id F34C6606A336;
+	Tue, 22 Dec 2026 13:16:41 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=proton.me header.i=@proton.me header.a=rsa-sha256 header.s=protonmail2 header.b=Q95D+a8W
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=proton.me;
-	s=protonmail2; t=1797943036; x=1798202236;
-	bh=r7RFilHqBx2A2qwsWL0riAu/UF6ea2zstKkBdgCyIJw=;
-	h=Date:To:From:Cc:Subject:Message-ID:In-Reply-To:References:
-	 Feedback-ID:From:To:Cc:Date:Subject:Reply-To:Feedback-ID:
-	 Message-ID:BIMI-Selector;
-	b=Q95D+a8W/97GdHF+GWX8dXVOG/D+sXe6Ez1cMidQN/ZJrXnM4GgK69xkAYHzqwKsi
-	 vFjDttRz1FxZYOytKJ2hDqD2B/sH68OYRdqcQXUI9SzrlftT6et3py2KJSQXYoL4Ig
-	 1oSlhT/k2HWd0Mxoe8k+gON3Vm+9UUp6f/lQarzLhMCetG/1Npc6rkfqLOKthACvM1
-	 qJpbtKqq9tJi6r5Hs+VnR9rEDo6mLWYlzvNW7r8va8qCIZU3AxrRQLO8xD/SDKSBow
-	 6jqWxhdV7xthaluOHfJLBM+RRLNaKEN1ajdw0KvhrO05Wie4F24m/VPuyl1TL+m6KB
-	 OEWqK0u9COZmg==
-Date: Tue, 22 Dec 2026 12:37:12 +0000
-To: Sourav Nayak <nonameblank007@gmail.com>
-From: Aadhavan Pazhani <advnpzn@proton.me>
-Cc: Chenyu Chen <chen-yu.chen@amd.com>, Harry Wentland <harry.wentland@amd.com>, Leo Li <sunpeng.li@amd.com>, Alex Deucher <alexander.deucher@amd.com>, amd-gfx@lists.freedesktop.org, regressions@lists.linux.dev, Thorsten Leemhuis <linux@leemhuis.info>, =?utf-8?Q?Christian_K=C3=B6nig?= <christian.koenig@amd.com>, Rodrigo Siqueira <siqueira@igalia.com>
-Subject: Re: [REGRESSION] drm/amd/display: brightness control broken on BOE 0x094D (HP Victus 15-fb0xxx (8A3D)), since 7.3-rc1 (CACP)
-Message-ID: <NVNgDjj-uKRaG7eqsbHGvHmkRFBBvsGRfd3JPmcf9peWtbptjfEjZYNwKnv5F4_Wl7Mhnj2RmkL9A8VUzGGqu7EdN5Ix36-LMS_DTruKpA0=@proton.me>
-In-Reply-To: <12d4f7f1-3954-4403-bba0-6bb45dbcf120@gmail.com>
-References: <12d4f7f1-3954-4403-bba0-6bb45dbcf120@gmail.com>
-Feedback-ID: 125605781:user:proton
-X-Pm-Message-ID: 4683bc6c284776cc216a1536f1e52e2672f5fdf9
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=KoxLdd2n
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id C15F71F000D9;
+	Tue, 22 Dec 2026 13:16:40 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797945401;
+	bh=nvmSBNDGOv6dzXaZX/SkqAnY9Ty+yzmc1MOmPB0iw7U=;
+	h=Subject:From:To:Cc:In-Reply-To:References:Date;
+	b=KoxLdd2nGVEZXln6XHm+O9ZOqtsukhM4YToUVkMa6dM5F9oD0mKdeIUsgmP5IBy96
+	 z3fhrFG42xWaI1i8Wxsh7ULliO5RWGqliFhGwimuzLEbdGYayfWOsHkDQ4M3wZItV9
+	 XKiRn1zbBsy6/Z8DfoWZtzKRRjR2tIUF1xYhr//Jb2VoKxc+B9TbkpIDmIijpDRnkq
+	 Ayw16Drse8nDB2rk7+pbmvKEBajHOVfCCX4KAwP9GllF9+a5e74JSPRt3YDj4oXf2q
+	 OAIb/mh4nuuJ+l3Jcrovnz7U0zhuZofdT+kDLry/O/dXRcac1/fbFFC6y1zeMaSl+e
+	 kxuPAG2vuIMPg==
 X-Mailing-List: regressions@lists.linux.dev
 List-Id: <regressions.lists.linux.dev>
 List-Post: <mailto:regressions@lists.linux.dev>
@@ -64,93 +49,74 @@ List-Unsubscribe: <mailto:regressions+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:regressions+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
+Subject: Re: [PATCH] kho: restore the linux,kho-scratch device tree
+ property name
+From: Pasha Tatashin <tatashin@kernel.org>
+To: Seke Kazuru <kazuruuni@gmail.com>
+Cc: Mike Rapoport <rppt@kernel.org>, Rob Herring <robh@kernel.org>, 
+ Pasha Tatashin <pasha.tatashin@soleen.com>, 
+ Pratyush Yadav <pratyush@kernel.org>, 
+ Saravana Kannan <saravanak@kernel.org>, Alexander Graf <graf@amazon.com>, 
+ Chen Pei <cp0613@linux.alibaba.com>, kexec@lists.infradead.org, 
+ linux-mm@kvack.org, devicetree@vger.kernel.org, 
+ linux-riscv@lists.infradead.org, regressions@lists.linux.dev, 
+ linux-kernel@vger.kernel.org, Pasha Tatashin <tatashin@kernel.org>
+In-Reply-To: <20261222071055.597-1-kazuruuni@gmail.com>
+References: <20261216102159.1434-1-kazuruuni@gmail.com>
+ <CAL_Jsq+3MBrU14r+Zr1XvvqHc_0nSR-+sAPWCQ0q-7xree9L2w@mail.gmail.com>
+ <CAJATrkyeXgE3Ghqv381xzv-Sj846pB9eet=b7YF_m0eyB0Pf9A@mail.gmail.com>
+ <ayesLWYsZz_OB3H1@kernel.org> <20261222071055.597-1-kazuruuni@gmail.com>
+Date: Tue, 22 Dec 2026 08:16:39 -0500
+Message-Id: <179794539956.2593083.11726110912018451516.b4-reply@b4>
+X-Mailer: b4 0.17-dev
+X-Developer-Signature: v=1; a=openpgp-sha256; l=1031; i=tatashin@kernel.org;
+ h=from:subject:message-id; bh=t2jqlMaw+YRWjFOJDjcrs37hZbcLTHeoMwSNnXOokb8=;
+ b=owEBbQKS/ZANAwAKAbt3KEzbc3reAcsmYgBrKng3WggxJrkXroIQZX1nf131QLFEeLudkbP9m
+ Qmr64Lk+reJAjMEAAEKAB0WIQRBMaqT7LRvGvB/NmK7dyhM23N63gUCayp4NwAKCRC7dyhM23N6
+ 3rKpD/wJare7Cru2jr0L5siJmvX6iZJPOpJjtLNPj/GyVRpgheYSDYpAqoLNfythjEVaaN58shQ
+ 6ycLO6nwKHnIgl0PIGvzgX1DCw/E78RYlJtN3Q2BT/wMvL4S9DtS2JSCS+j8KulGtPcMBq5P2DT
+ Fk8fD+2vXPjNXATPsnEEhQmq+6wvkH66BgdY7WhbRgYinP9YvXuuG7l8MmYQ4CKZ1JqvQ8+SKJt
+ qLAxgh32otygun87ZUYoRrbpOlnt7xouMIwljOPP6LcdOKNZXnVTMMFE7eFfd4oD+s6g1ohTq5G
+ 4IAXY0GBZABCXXOxZvZLujXVZ135XIQneUeoi6sC6rrMQC4rVSvnVMc0jIf+WEG9qY6suc0qtmb
+ Fe5lI66VkSq5S6zF1ivVF/hFiy2OvHnLA05Wq0uT4zubVbjcaxVXKmz0ShDCkAtSlXNztCzIVq9
+ 7ORX0vLzxvM+Z68jMw+ar4EFPFYjD/9pBNfrp8F5WF2y6szjEZ97qhdo6ALI+TGY+PzEloZYAkz
+ LL3gl4UTbE5IA53vjZi11XVMJSHkcuSt1su2rLxi4K7ksMw/P3Yf86xtyd3Bg3kRugLGQcFJ08V
+ JnxS3KtmHhs/nWS3y/YopLEyU0yZ7OGFDIk5gBysO1Hf4wadL6FbdnAsuDCKR5mVIUDJhslhsGE
+ c9pcDBIqrHg2Jug==
+X-Developer-Key: i=tatashin@kernel.org; a=openpgp;
+ fpr=CAAAB722DD22A081F0D49F35633A6A993D43B569
 
-Hi Sourav,
+On 2026-12-22 09:10:54+02:00, Seke Kazuru wrote:
+> Hi Mike,
+> 
+> On Sun, Dec 20, 2026 at 12:21:33PM +0200, Mike Rapoport wrote:
+> 
+> > Please don't top-post on the Linux kernel mailing lists.
+> 
+> Sorry about that.
+> 
+> > https://lore.kernel.org/kexec/20260811162642.3504565-1-pratyush@kernel.org/
+> 
+> Thanks.
+> 
+> > The renaming series should have bumped compatibility string, that's the
+> > only fix required.
+> 
+> Agreed that the string should change. One thing on arm64: the
+> compatible check is in kho_populate(), and early_init_dt_check_kho()
+> returns before calling it when linux,kho-bootmem is missing. So with
+> "kho-v5", an update from v7.3 on arm64 would still drop the handover
+> with no message. On x86 the receiver would print "incompatible with
+> 'kho-v5'".
+> 
+> Would a two-patch v2 be acceptable: bump KHO_FDT_COMPATIBLE to "kho-v5",
+> and add a pr_warn() in early_init_dt_check_kho() when linux,kho-fdt is
+> present without linux,kho-bootmem?
 
-> I also tested a fix posted recently and it seems to fix it completely.
+It sounds good, thanks!
 
-Thanks for testing my patch on 7.4.0 and for investigating the
-regression.
-
-On my HP Victus 15-fb0xxx (8A3D), repeated post-boot reads of
-DPCD 0x317 consistently returned 0xd7, which has both the OLED
-and MiniLED capability bits set according to dpcd_sink_ext_caps,
-despite the panel being an LCD.
-
-With the existing remove_sink_ext_caps quirk applied, the panel
-is correctly identified as LCD, max_brightness changes from
-512000 to 65535, and actual_brightness reads successfully.
-Both the brightness keys and desktop slider work with automatic
-backlight selection.
-
-> could adding a fallback to PWM be better than setting false for
-> brightness control support?.
-
-I had also tried forcing PWM using amdgpu.backlight=3D0 without
-success. Given that the panel reports incorrect capabilities,
-I think reusing the existing quirk, as done for BOE092A, is
-appropriate here since it also corrects the panel classification.
-
-I haven't independently verified whether '7b0cc3085216' introduced the regr=
-ession though.
-
-Could you also reply to the original patch thread with your
-Tested-by tag so that it can be picked up there?
-
-Thanks,
-Aadhavan Pazhani
-
--------- Original Message --------
-On Tuesday, 12/22/26 at 16:08 Sourav Nayak <nonameblank007@gmail.com> wrote=
-:
-Hi,
-
-backlight brightness control on my HP Victus 15-fb0xxx (AMD Cezanne,
-eDP=C2=A0panel=C2=A0BOE 0x094D) stopped working starting in Linux 7.3-rc1 a=
-nd
-remains broken in=C2=A0Linux 7.4.0. It was working fine on tested 7.2.13 ke=
-rnel.
-
-Current issues seem to be,
-
-=C2=A0- /sys/class/backlight/amdgpu_bl0/max_brightness is exposed as 512000
-(Aux mode) instead of PWM range, and actual_brightness reads a bogus
-value (860806595).
-
-- Also seems to be not responding to any curve writes, setting
-amdgpu.backlight=3D0 also not working that required on 7.0.x or below
-kernels (as i only used those before moving to 7.2.13 kernel that seems
-to mitigate all issues)
-
-this commit '7b0cc3085216' ("drm/amd/display: Enable CACP on Linux")
-seems to be the cause merged in 7.3-rc1
-
-- This makes any panel with dpcd_sink_ext_caps.bits.oled=3D1 set as panel
-type oled in the amdgpu_dm_set_set_panel_type() function, which enables
-the AMD_CACP_SUPPORT making it skip LCD type check and fail to CACP
-feature support check and returns false as panel is not type MINILED
-inside function another check causing this issue=C2=A0(correct me if i'm wr=
-ong).
-
-From initial investigation i think it also affects other boards like
-mine. I also tested a fix posted recently and it seems to fix it completely=
-.
-
-- Fix:
-https://lore.kernel.org/amd-gfx/20261222-boe094d-backlight-v1-1-df358bca067=
-7@proton.me/#r
-
-Tested-by: Sourav Nayak <nonameblank007@gmail.com>
-
-tested with 7.4.0 released kernel with HP Victus 15-fb0xxx (8A3D).
-
-If possible can this fix be merged for 7.5 as a regression fix? and from
-looking at code merged in 7.3-rc1 could adding a fallback to PWM be
-better than setting false for brightness control support?.
-
-Regards,
-Sourav
-
+-- 
+Pasha
 
