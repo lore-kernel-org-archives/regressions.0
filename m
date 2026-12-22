@@ -1,70 +1,87 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=188.68.63.166
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.215.173
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797934897;
-	b=jMvp8mRSrS0+JVF6sDGtRP1j5jXKr0/Gtpr7/RZlxRmrN/ODa2FoKM2UR0W0d78PGuk9
-	 /vzak9q4HD0fbWs1Cu871VnEBHe2hX3+eqxkmCikFkBKmpA0WPRj8izYwfE7cOrTfXcM1
-	 1MnG7kdTHH6pKdLZ72M83QJ891NsYkOAdhOh2xIUxx+VVl1bm5EmsK9UQ1GywWgmrQrEV
-	 +FZvWi/2zg/+WMWMCOqSVJrvqhqmm5YKI8kIvIgYtl+lbJfgDXdHu+Lo6QkpRqzYn9Zc9
-	 Dl9E/+7J67SeAnGigMEOR7geT6UCkhieWN/F9Y5Ndg9dn3j6/bwRfXjbq2/HiPD+hgQ==
+	t=1797935926;
+	b=AxfXpnJlG5DyyoGmBJjNBvUYJm/InqAERoMsOTLHeq2gg0gSzYGs2qfqnNArLmOd6btg
+	 un4YFj5u/fG8vVUrPLBFGwTfqypGYgByK+fnXSm0bMKkhSfmRsodLRlSu+wwSdIHoS9Sf
+	 QUCjlxuVilIhbPWFaFslrG+gwNFKE9VjXCSzJJ23/1anQOxHJkyB9hD9+KNnz8+3LfWMr
+	 SLBzHs3ugbew7AjAT72guZF/yUENlRUS5oCkaP1zoRE+4xjMvukax0uhV+sl+7kV8kXCo
+	 vKbLL4qJCVEDvH5TvG+Nca40qW3e7P0fVcMRMXQzhpXOIHQTcbLBpKeDN7CvQFPAyKA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797934897;
-	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:Received:
-	 Received-SPF:Message-ID:Date:MIME-Version:User-Agent:Subject:From:To:
-	 References:Content-Language:In-Reply-To:Content-Type:
-	 Content-Transfer-Encoding:X-PPP-Message-ID:X-Rspamd-Queue-Id:
-	 X-Rspamd-Action:X-Rspamd-Server:X-NC-CID;
-	bh=ETrYuWGPz+1lop9x704MezuuS7Qe4XRBmtF1cZDVqLA=;
-	b=4bHpXMdrP14uYXkOSzKqCuuiNr8Xnz0NPr3JGgI3vqXZegj/5nPRZ2gO6sEnrkDTRuGx
-	 Ani3oeUb6MVa3HECcZiVsGy5pBFW1UaQ4A5NhfEYpXZW4Nag988eiJLYJ2PuktKva3jPi
-	 TbDQBsT8R8QKshBEJMF5V1gJuLGt6NjJks3AQklleVc6IxjKdNPoEm/o50HlqHzGtOPae
-	 qFKLeXq/nV6Mbq47KX8uRMzvPRYsZEo+D1SM2MJ64n7L5N8HlL8YXY9Kp0BkBoX672XCe
-	 kanSo4QY99+8DDPc1pNeHClf9pLQ+mQQtKE8yzC3puBOGkftYry/nVm6A81ty/3oluQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797935926;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 Message-ID:Date:MIME-Version:User-Agent:Content-Language:From:Subject:
+	 To:Cc:Content-Type:Content-Transfer-Encoding;
+	bh=CWnJIUwOcqO46O9ND8eGfzdYB4B+VU/2H1WFO/bMfhw=;
+	b=0ZMYiLemf9i6Gym3bVGexUf61REgjqLpJ25hTbJsAqArM5nO3kOcwQUb/Cf/PJRwOPnL
+	 VkyR2OWsT0JZ8R8kjqhx/o3lpbFk4oO6vQHvZImQZTO1JdmNBOUXUo3hhg9NXt/lBjZg7
+	 hlD2QVFX5qFFmMub/yjisOmNOoO/SA8+hB7t7LXiB7fLSq3pNACzbLuIPUapxHGI7vpRy
+	 ILmiDUFdUKppCwTaOr3vV/avhHyZprnVQfZk/bi2/fPZSQ85u4YeiisOjjq5K7dPCl2t1
+	 C4va0vZPBVyUaOPkMVWRxC72+0dhpRkaUMtUb7bwsYzvW1XkD/iHg84oR5vGxaRXV2Q==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=leemhuis.info;
-	spf=pass smtp.mailfrom=leemhuis.info;
-	dkim=pass header.d=leemhuis.info header.i=@leemhuis.info header.a=rsa-sha256 header.s=key2 header.b="h/laVVfk";
-	arc=none smtp.remote-ip=188.68.63.166
-Received: from relay.yourmailgateway.de (relay.yourmailgateway.de [188.68.63.166])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Gdfc475n;
+	arc=none smtp.remote-ip=209.85.215.173
+Received: from mail-pg1-f173.google.com (mail-pg1-f173.google.com [209.85.215.173])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9DBAE606A338
-	for <regressions@lists.linux.dev>; Tue, 22 Dec 2026 10:21:36 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 9DBAE606A338
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=leemhuis.info
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=leemhuis.info
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5B72A606A336
+	for <regressions@lists.linux.dev>; Tue, 22 Dec 2026 10:38:46 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 5B72A606A336
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=leemhuis.info header.i=@leemhuis.info header.a=rsa-sha256 header.s=key2 header.b=h/laVVfk
-Received: from mors-relay-8202.netcup.net (localhost [127.0.0.1])
-	by mors-relay-8202.netcup.net (Postfix) with ESMTPS id 4jtrkz5dkQz4FRb
-	for <regressions@lists.linux.dev>; Tue, 22 Dec 2026 11:21:31 +0100 (CET)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=leemhuis.info;
-	s=key2; t=1797934891;
-	bh=ETrYuWGPz+1lop9x704MezuuS7Qe4XRBmtF1cZDVqLA=;
-	h=Date:Subject:From:To:References:In-Reply-To:From;
-	b=h/laVVfkpfHPfdb0u3r4HYPRjykRCNB1VMs76M1bVNv0xzVcrErw7dz2PETPfQIOh
-	 4KEtOvB+AtJ122axnx8nUobTiRI0LBKd2l4+FZmo3wkG3ZzUcObqRsG3uvbGa3KwEE
-	 fybJcG72YxJFGj1Ft9MtPIzqtSLBA+HQ+LptVkfJod5Wrk3KjAN+cs293cSRI5fq6P
-	 wUqJOB3HZcp/oa9/t0Hw14gpGIrcBZQ0j6h90jgIUd5Rb7BbuX4/evY6FFqb/1t4kR
-	 1ocRvVYxU6IWnKOrFcAfrHPP/QMmviSH5xvHWXMgtkTYOS2fmxm65hOR3E+qGrlRyK
-	 SEznbHeseTbQA==
-Received: from policy02-mors.netcup.net (unknown [46.38.225.35])
-	by mors-relay-8202.netcup.net (Postfix) with ESMTPS id 4jtrkz4wG5z4FDX
-	for <regressions@lists.linux.dev>; Tue, 22 Dec 2026 11:21:31 +0100 (CET)
-Received: from mxe9fb.netcup.net (unknown [10.243.12.53])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange ECDHE (P-256) server-signature RSA-PSS (2048 bits) server-digest SHA256)
-	(No client certificate requested)
-	by policy02-mors.netcup.net (Postfix) with ESMTPS id 4jtrl23bQkz8svX
-	for <regressions@lists.linux.dev>; Tue, 22 Dec 2026 11:21:34 +0100 (CET)
-Received: from [IPV6:2a02:8108:8984:1d00:a0cf:1912:4be:477f] (unknown [IPv6:2a02:8108:8984:1d00:a0cf:1912:4be:477f])
-	by mxe9fb.netcup.net (Postfix) with ESMTPSA id 7E2FA5F9E6
-	for <regressions@lists.linux.dev>; Tue, 22 Dec 2026 11:21:29 +0100 (CET)
-Authentication-Results: mxe9fb;
-        spf=pass (sender IP is 2a02:8108:8984:1d00:a0cf:1912:4be:477f) smtp.mailfrom=regressions@leemhuis.info smtp.helo=[IPV6:2a02:8108:8984:1d00:a0cf:1912:4be:477f]
-Received-SPF: pass (mxe9fb: connection is authenticated)
-Message-ID: <2fcb0d18-07f4-4b82-94c5-703729cd257e@leemhuis.info>
-Date: Tue, 22 Dec 2026 11:21:28 +0100
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Gdfc475n
+Received: by mail-pg1-f173.google.com with SMTP id 41be03b00d2f7-ce3ea79807fso457482a12.2
+        for <regressions@lists.linux.dev>; Tue, 22 Dec 2026 02:38:46 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1797935926; x=1798540726; darn=lists.linux.dev;
+        h=content-transfer-encoding:content-type:cc:to:subject:from
+         :content-language:user-agent:mime-version:date:message-id:from:to:cc
+         :subject:date:message-id:reply-to:content-type;
+        bh=CWnJIUwOcqO46O9ND8eGfzdYB4B+VU/2H1WFO/bMfhw=;
+        b=Gdfc475nrr3ny+4scfmlHPqwAV69B3qXKZPqZye01BOc1W2nR4b44bisRKhpOqDER+
+         3u3p4bfym1gMkee49ZlCmokBAPo6TrjVJWcGMFAMEQM8q+jhp3u4uN42O3GB4VNEQ90o
+         NlHUAPtNlazKjfkdXV91Ug39YJCvuoeSU1LuxGi521SsYMOtOqsWBujdAEecDEPhbW9U
+         IZ/QiCEmG1wKmr3jTpcM2VElt1U66YFFNxPupPHxj5jQrCVZATyTMn0SytzMao2VvAm/
+         IKVdvhLGZrZn1WAjlrYc6C9I7gLaXb4WMySye8MqO8fCwEv+qBxhwMPUHEC8K8W4ckzc
+         JR+A==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797935926; x=1798540726;
+        h=content-transfer-encoding:content-type:cc:to:subject:from
+         :content-language:user-agent:mime-version:date:message-id:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=CWnJIUwOcqO46O9ND8eGfzdYB4B+VU/2H1WFO/bMfhw=;
+        b=ItcoIr1bsQ/CW5TgAZHJ6WbHWLqdu9emt1YGM0hG69hbjbN3QPySH889BZ+NGWjVjT
+         gLi+sNBFsTidb3YLNILUDE6n/mrOBnxabsl6cZXniK8ySuU2S4G7QhMktJzya8JDWO0+
+         HgsFy9vSBr+LHK3i8XHjhS05PR417WqrDkVu78v4AyIAigqq1ZKjU59+V3Tg+75aaQvr
+         YW/dycswsTMXGnDtSIkw+r/iQ89wOBWz+bnRvRUFeL5YvEZ8IB3xABMmlHWUQ9VpsLBM
+         OQV/qHVb7OZ41HXvSmwf75+ivlby/yXeedQvT7Tb03bdzvck0dA11SWaCCYU6oG0917x
+         JahQ==
+X-Forwarded-Encrypted: i=1; AL+hErE3yjL3Fb3NPG7BCh9qlXHS7ExM5j9BxEXSNSz9yKRlZMBD4R+Q8qcZENrRa2155p9wR2tjICUY41G1qQ==@lists.linux.dev
+X-Gm-Message-State: AB4q+uHnXGR2O6MxMGWu1siQN8T7c3tSRQ9L9mT4IODuuTozd1p10kx5
+	b3IT4v0MgH0CXMfxgoQocfZU9kk0XxKQyMvUdQmsONOxw8WKQ63XyAwt
+X-Gm-Gg: AZFdTZeL8RHzmZNVjY/hpxH76mr8wFOosfOqhIv5Yq/eyvyDIQ3s/urjYCNpW0OlW+L
+	r4tLKumO9dlQZ2BJq4zw6GFC06wnMuM2dp/6HLcKOMfkmKo6ncZ/7Tm18t51japYRuOGMFiGLZu
+	XfY9OGYY8B6+ZVQ11FKsBu/g08Br3f0ZQxM1wRzEBaj++dajArj50n3yTr0Dwc632LPVsFzcSeN
+	Hkar8KlrFSZ7STBh49MnmAvj3NPM6HvcNONRvKlX5bI5HWidmWN8draDng0hCMr1l+53/6Woh1y
+	AfK7EGYGvN2J5dzS9F7o+Wnl4MMcxBbTVazDaWkMsAKBvpICwpqko4fzLxytki9UniMoJUXABUz
+	trDm37IFFKx+qdFQLtAH/3XC7Dg0+QvOJybli3O8KtZPGoFEiZ3wVhJwoAQkMbh2NMjhAbt+juG
+	GtfElymZV2xE9fpb846p2wXrCN/K3n/yoSwCBTFgVyTMCoDaD2t9xoKWYAALYjtY5S1NktKBL2s
+	xHofQyZAfH6Feo5yL2Hpcu0IwfV4YnO1UcNqXwG7rjRCWrCM1gBiTQaJu1MzucinaVthPC6Em9n
+	OAucw7QNbq90YzFRBhCaLSOjoszrY2rWO5rNIRLtLQ/Bsvadu1uOD5pQPL/bYmO8lnvOTfk23f1
+	a1i03+HyvhYwWpApBH/AyYChyqazfOQ==
+X-Received: by 2002:a05:6a21:8281:b0:3fa:6e4a:a31b with SMTP id adf61e73a8af0-430dffc7450mr1722371637.51.1797935925616;
+        Tue, 22 Dec 2026 02:38:45 -0800 (PST)
+Received: from ?IPV6:2409:40e2:100a:4791:d8cd:8142:feb:5e2f? ([2409:40e2:100a:4791:d8cd:8142:feb:5e2f])
+        by smtp.gmail.com with ESMTPSA id 41be03b00d2f7-ce41d34fc6csm8492748a12.23.2026.12.22.02.38.40
+        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
+        Tue, 22 Dec 2026 02:38:45 -0800 (PST)
+Message-ID: <12d4f7f1-3954-4403-bba0-6bb45dbcf120@gmail.com>
+Date: Tue, 22 Dec 2026 16:08:38 +0530
 X-Mailing-List: regressions@lists.linux.dev
 List-Id: <regressions.lists.linux.dev>
 List-Post: <mailto:regressions@lists.linux.dev>
@@ -75,52 +92,60 @@ List-Owner: <mailto:regressions+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
 User-Agent: Mozilla Thunderbird
-Subject: Re: Thread for updating minor properties of tracked regressions
- [consider ignoring it!]
-From: Thorsten Leemhuis <regressions@leemhuis.info>
-To: Linux kernel regressions list <regressions@lists.linux.dev>
-References: <fb0c84ab-5407-4a17-bbe7-832d8c4a51da@leemhuis.info>
-Content-Language: de-DE, en-US
-In-Reply-To: <fb0c84ab-5407-4a17-bbe7-832d8c4a51da@leemhuis.info>
+Content-Language: en-US
+From: Sourav Nayak <nonameblank007@gmail.com>
+Subject: [REGRESSION] drm/amd/display: brightness control broken on BOE 0x094D
+ (HP Victus 15-fb0xxx (8A3D)), since 7.3-rc1 (CACP)
+To: Chenyu Chen <chen-yu.chen@amd.com>,
+ Harry Wentland <harry.wentland@amd.com>, Leo Li <sunpeng.li@amd.com>,
+ Alex Deucher <alexander.deucher@amd.com>
+Cc: amd-gfx@lists.freedesktop.org, regressions@lists.linux.dev,
+ Thorsten Leemhuis <linux@leemhuis.info>,
+ =?UTF-8?Q?Christian_K=C3=B6nig?= <christian.koenig@amd.com>,
+ Rodrigo Siqueira <siqueira@igalia.com>, Aadhavan Pazhani <advnpzn@proton.me>
 Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 7bit
-X-PPP-Message-ID: <179793488973.2502690.6635067086335735730@mxe9fb.netcup.net>
-X-Rspamd-Queue-Id: 7E2FA5F9E6
-X-Rspamd-Action: no action
-X-Rspamd-Server: rspamd-worker-8402
-X-NC-CID: NUE3kIasKUesb6HDHJ6s6KVIk+4dRKwEMhZY+Kpe76Fb21FLfZo=
+Content-Transfer-Encoding: 8bit
 
+Hi,
 
+backlight brightness control on my HP Victus 15-fb0xxx (AMD Cezanne,
+eDP panel BOE 0x094D) stopped working starting in Linux 7.3-rc1 and
+remains broken in Linux 7.4.0. It was working fine on tested 7.2.13 kernel.
 
-On 09.03.24 11:18, Thorsten Leemhuis wrote:
-> Hi! This is the start of a thread I'll use for updating minor properties
-> of regressions tracked by regzbot. Consider telling your mailer to
-> ignore this thread, the replies are unlikely to be of relevance for you,
-> but done here to ensure a public paper trail.
+Current issues seem to be,
 
-#regzbot report:
-https://lore.kernel.org/regressions/CAMCw+dkFnoSautmGEux9rvUcR7MY+aDLCWN25FfHYBvVmVf6pw@mail.gmail.com/
-#regzbot introduced: 47ef3ef843c0
-#regzbot title: KVM: VMX: guest can make one vCPU's `KVM_RUN` spin
-without returning to userspace
+ - /sys/class/backlight/amdgpu_bl0/max_brightness is exposed as 512000
+(Aux mode) instead of PWM range, and actual_brightness reads a bogus
+value (860806595).
 
-#regzbot report:
-https://lore.kernel.org/linux-wireless/20261203-wifi-breakage-7-4-rc1-v1-1-c11ca35ceb89@gmail.com/
-#regzbot duo: https://lore.kernel.org/all/aylWeshoVHjM_LYY@listout.xyz/
+- Also seems to be not responding to any curve writes, setting
+amdgpu.backlight=0 also not working that required on 7.0.x or below
+kernels (as i only used those before moving to 7.2.13 kernel that seems
+to mitigate all issues)
 
-#regzbot report:
-https://lore.kernel.org/all/CA+zHp_bnBpWbnU3nhFQYvubbAG58XDy+sfUP3DLJpJEYGcjxwQ@mail.gmail.com/
-#regzbot title: Input: synaptics - ThinkPad T490 (LEN205b, TM3471-010)
-misses short taps over RMI4/SMBus
+this commit '7b0cc3085216' ("drm/amd/display: Enable CACP on Linux")
+seems to be the cause merged in 7.3-rc1
 
-#regzbot report:
-https://lore.kernel.org/all/20261219075052.3490810-1-dario.binacchi@amarulasolutions.com/
-#regzbot introduced: ba345b77fae7
-#regzbot title: cpuidle: psci: boot stall/hang on i.MX8MP
-#regzbot fix: arm64: dts: imx8mp: Set arm,primecell-periphid in the ETM
-nodes
+- This makes any panel with dpcd_sink_ext_caps.bits.oled=1 set as panel
+type oled in the amdgpu_dm_set_set_panel_type() function, which enables
+the AMD_CACP_SUPPORT making it skip LCD type check and fail to CACP
+feature support check and returns false as panel is not type MINILED
+inside function another check causing this issue (correct me if i'm wrong).
 
-#regzbot report:
-https://lore.kernel.org/lkml/20261216102159.1434-1-kazuruuni@gmail.com/
-#regzbot title: kho: mismatch between different kernel versions
+From initial investigation i think it also affects other boards like
+mine. I also tested a fix posted recently and it seems to fix it completely.
+
+- Fix:
+https://lore.kernel.org/amd-gfx/20261222-boe094d-backlight-v1-1-df358bca0677@proton.me/#r
+
+Tested-by: Sourav Nayak <nonameblank007@gmail.com>
+
+tested with 7.4.0 released kernel with HP Victus 15-fb0xxx (8A3D).
+
+If possible can this fix be merged for 7.5 as a regression fix? and from
+looking at code merged in 7.3-rc1 could adding a fallback to PWM be
+better than setting false for brightness control support?.
+
+Regards,
+Sourav
 
