@@ -1,80 +1,104 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=211.75.126.72
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.170
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797904219;
-	b=geaFr95yq8YpFA92rcevd2fyJ1m6yGm7YejRYX7vf5NgE5PLGfQAzBxB8rSR6U7PZHiv
-	 Vb1h6rqsFZbwcblY1yP5N71/tiA3+jwpD9f+/qhxzIkE7czULMr6MrW8VBVuOy84Kqb8q
-	 JZtUjH+AwnyDaDO7bZ9xqMnFA8Yn6+UhbQZ0OxEZl2qMtqVRvyy/E/QWDwyNqZ0FAP6t+
-	 W1YzQ6BabdET8KDrMN1Gq/ve/diA0fVPpByXVddaFNv/1duJwsxjuXVbpr08Tk79qLMRx
-	 1hNsnX0G07P6zmTqNM6q2HtF51/V7NSYmAxdVh/7x9kKc41Bua3OKRKZTLpa0alyfPw==
+	t=1797923474;
+	b=IT0GYq4ETlBJjwz6tnFcpipw4bkastYPoPb8JQUYjXR6nPDcpfANCiuh95LB1DNmr7Fq
+	 cWQqeJuMezDMILLbOBvUGX4LwFMA1Gm8spxBx5W0m1a3nq47rk3yeQaV4cSio3pjKPsg+
+	 LjVrVVSxdWF9MTNT6plJUP6Srg0FKPWZleN2c1QUCNf2HQCgf1WmhVKYY5HrkRo026QEu
+	 fIFCQN2xRgBLost3wBUHWmY3v5jVbg9geiUc8xaIY9PsquLUcPdGcGZBU74//Ey8eqJIF
+	 dvyCePnonjjzrPs7guZUmQRcqpnT5aLc+W8UuCJ4c2K9y4J8xIdT+UCV18oh5WJGMyA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797904219;
-	h=DMARC-Filter:X-SpamFilter-By:DKIM-Signature:Received:Received:
-	 Received:From:To:CC:Subject:Thread-Topic:Thread-Index:Date:Message-ID:
-	 References:In-Reply-To:Accept-Language:Content-Language:
-	 x-originating-ip:Content-Type:Content-Transfer-Encoding:MIME-Version;
-	bh=D15wObnbU1k7oyhg80SCz0L5/O2q4njYEX+r+B9fCm8=;
-	b=RsgqMyA+8aPhPyBHIE9esGhxktqxy5P1C7Z6O4aku3SqjciSTnkGbNVLW7A+0DpONtqC
-	 HIKa0B3cKKCQEGeUifPkQXyZOZ0p0B5yubDvx1j911y2lGnOv+7qiOoQgaV/5udg8r+WS
-	 dQNr1Z25CoBOKIyCQmwiqPhKA3yJ6H1vxBCjxEav71DA+MHl0MqnqWKC6cYftH39VPE/y
-	 N1AOEsG18L9e2uaQKkUUNNrVxRLaugtM/HSYaLLDEeqTMds3wbMKNFHc/wXX6HgzieQRl
-	 Yn07H6hiXhAAZHjRv+iSWYGfNIPXqMSxRVTGCPTl76Bh9x2g81JLZdhrFe/LbkBkXzg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797923474;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
+	 MIME-Version:Content-Transfer-Encoding;
+	bh=R/Qf6mL8vxZ9oN1hZtaJf28flPschXQxvK4pylfgVcw=;
+	b=QVm0BOfPwS/KnPuaGdAZL13MItpYU5lU3/EEn41BWwS58tNJe0mnRNztnsrsCAk2Tmzu
+	 MRmzuPrM8NfJLxYoGb5iHyl8bFVnOr5X2D6cCTSOBqd/dfwYOdejym2DGm4BuhtzyhphV
+	 LCmYa/mtkv6L9uR2Sj+lkschXbEuoZpGGrzLcppqEvWRaaeaDEGIxw17nEpEElyh0qxPB
+	 d4iX/E08KVuyhobSV3Fg0qHHZZ62WFqkRelUECj3OChuRsmsno4aEPyqpkCaXHlkw0n9W
+	 3fwqPLOIJthPTenQFNEDgDzUOP07zKF2uPxM0ukEWOQvOI4CqQjrobIQcxKj518399Q==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=realtek.com;
-	spf=pass smtp.mailfrom=realtek.com;
-	dkim=pass header.d=realtek.com header.i=@realtek.com header.a=rsa-sha256 header.s=dkim header.b=ua7eSWkk;
-	arc=none smtp.remote-ip=211.75.126.72
-Received: from rtits2.realtek.com.tw (rtits2.realtek.com [211.75.126.72])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=kFRyTi6K;
+	arc=none smtp.remote-ip=74.125.82.170
+Received: from mail-dy1-f170.google.com (mail-dy1-f170.google.com [74.125.82.170])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3F2CA606A337;
-	Tue, 22 Dec 2026 01:50:17 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 3F2CA606A337
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=realtek.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=realtek.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0BE2B606A682
+	for <regressions@lists.linux.dev>; Tue, 22 Dec 2026 07:11:13 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 0BE2B606A682
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=realtek.com header.i=@realtek.com header.a=rsa-sha256 header.s=dkim header.b=ua7eSWkk
-X-SpamFilter-By: ArmorX SpamTrap 5.80 with qID 6BM1npJpB1299997, This message is accepted by code: ctloc85258
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=realtek.com; s=dkim;
-	t=1797904192; bh=D15wObnbU1k7oyhg80SCz0L5/O2q4njYEX+r+B9fCm8=;
-	h=From:To:CC:Subject:Date:Message-ID:References:In-Reply-To:
-	 Content-Type:Content-Transfer-Encoding:MIME-Version;
-	b=ua7eSWkkui5C8MnbUbKCkT77DIMZQtylsAH5d0wk8/LPlc/tMcEfbihE5liiYSJbr
-	 AvEn1EnOF5p9CFrntAxG78G+v6QTeY05msVeU7AakYKgTf3DppZSObYehnrVWLvI1L
-	 oOKq9KY9UhtrTWotLLk1Bj6HtLpQ0AQ16mIJ52+JriYLBPeaLN2ADsD+8YE3bJWiDo
-	 Al3i1RiRq3o1fCnwqkPNCQQyes0k/gfT4JxH2PfXz0MMkhbKkTw4Q3kNJh75Zk1xaZ
-	 X6BDtRmAPgBUaqM82TTp9WmlHoB2rBQUmzKnGCE6B4a0zbQ+4rV5gLhTKVt5p+L0iQ
-	 lZ2rpwgC8P/sw==
-Received: from mail.realtek.com (rtkexhmbs04.realtek.com.tw[10.21.1.54])
-	by rtits2.realtek.com.tw (8.15.2/3.29/5.94) with ESMTPS id 6BM1npJpB1299997
-	(version=TLSv1.2 cipher=ECDHE-RSA-AES256-GCM-SHA384 bits=256 verify=FAIL);
-	Tue, 22 Dec 2026 09:49:51 +0800
-Received: from RTKEXHMBS06.realtek.com.tw (10.21.1.56) by
- RTKEXHMBS04.realtek.com.tw (10.21.1.54) with Microsoft SMTP Server
- (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
- 15.2.2562.58; Tue, 22 Dec 2026 09:49:51 +0800
-Received: from RTKEXHMBS06.realtek.com.tw ([fe80::e1b8:2185:22f1:b5e3]) by
- RTKEXHMBS06.realtek.com.tw ([fe80::e1b8:2185:22f1:b5e3%10]) with mapi id
- 15.02.2562.058; Tue, 22 Dec 2026 09:49:51 +0800
-From: Ping-Ke Shih <pkshih@realtek.com>
-To: Brahmajit Das <listout@listout.xyz>
-CC: "linux-wireless@vger.kernel.org" <linux-wireless@vger.kernel.org>,
-	Johannes Berg <johannes@sipsolutions.net>, Benjamin Berg
-	<benjamin.berg@intel.com>, "regressions@lists.linux.dev"
-	<regressions@lists.linux.dev>
-Subject: RE: [REGRESSION] rtw89: 8922ae: no RX data on 80 MHz channel since
- v7.4 (rx_status->freq is center freq)
-Thread-Topic: [REGRESSION] rtw89: 8922ae: no RX data on 80 MHz channel since
- v7.4 (rx_status->freq is center freq)
-Thread-Index: AQHdkWrQEa9tgAMrhkCu/Z4VMxFP1LdoSfzw
-Date: Tue, 22 Dec 2026 01:49:51 +0000
-Message-ID: <edc353c68b6b4ce78c81d7d3b76bea0b@realtek.com>
-References: <aylWeshoVHjM_LYY@listout.xyz>
-In-Reply-To: <aylWeshoVHjM_LYY@listout.xyz>
-Accept-Language: en-US, zh-TW
-Content-Language: zh-TW
-Content-Type: text/plain; charset="us-ascii"
-Content-Transfer-Encoding: quoted-printable
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=kFRyTi6K
+Received: by mail-dy1-f170.google.com with SMTP id 5a478bee46e88-38a2a394335so650592eec.1
+        for <regressions@lists.linux.dev>; Mon, 21 Dec 2026 23:11:13 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1797923473; x=1798528273; darn=lists.linux.dev;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=R/Qf6mL8vxZ9oN1hZtaJf28flPschXQxvK4pylfgVcw=;
+        b=kFRyTi6K9nNkuzwyb/6hgWYlf6VJUktf7+BsrIhKG7XGVBFNeTaxL2XovenQB2aq64
+         xx/2bxkAnulAoiWfqT/Ewvq61EKko7WtCsw7hnf9m+CqG1ZB2CVnVwx3vD0Zwb3wZ43q
+         /+kfvAZG9IKmkKW4Ymr+Ekso1BvRi1aH/tj+roGoPNC4hz8XeCmzbI20gogThTPbZEWx
+         4lkvDwCiH10uyN4fpy5KNShUQnyn5CBpZYOWrB7nyikCQRT/57+m0grB/OHiD22m/sVc
+         S9cGpRhtZxXflqoaJieaUZTd+KtU8jO/7vyGcMZwxg800RrQPC7ioHQcgpVbaGEDgxiD
+         LG5g==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797923473; x=1798528273;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
+         :to:cc:subject:date:message-id:reply-to:content-type;
+        bh=R/Qf6mL8vxZ9oN1hZtaJf28flPschXQxvK4pylfgVcw=;
+        b=AjbTIkiy2IooMQMi7AphpvQlu6CpA9lnoDb2GSOSmph6q3tZs+8bfWj/FDhXniizqL
+         iEMxyTg5M5tqX6MXrBEqUiTOZTImIk0GbLZYY3iTXxstN3s1RUoFHi2fFvRY0+O8eK6k
+         HUSEGIuPUfp+k3K9Ee2l/6EKNrqwFs2egMWiS8jew1nBexp23xFbd9GvWxCkBVJVpccN
+         TNOoUB23iqK5ZocJpJfuZmQY13YGGFwZgNlbIT6igrwj/iqGpWwLbe6b9esQ6eRrNiSD
+         VqR4d3pOR85RuaJg1eDvgKtE+35b+GPzmso1hfqOEfW79iWy31VXf8J/htUW0JCHrepV
+         7w6w==
+X-Forwarded-Encrypted: i=1; AL+hErEgWaKuj4PafkJ5CH9T6UYICr78pch9xp1JIbPnnQz/m4PbgY/fT9lWPa0xFc/AIk2n2dMmSfNVFDUKFQ==@lists.linux.dev
+X-Gm-Message-State: AB4q+uGjtW4EPg1gpVTPOZbZY6dON3mYiKAlZ57NiBppFjV6tPKFTsZY
+	n395RqJ1pvOkm2xuZUcqx7ZwPHjpPJMiJiraDsih3m0p1Kg/oa99+2F4
+X-Gm-Gg: AZFdTZfG6s5p3jbzv4TOoUnbPK0FG5RMgKDn35uajScQBYCv5dG0iRGjD33DUMzp0LT
+	VVL/MYQhRGi6qdhJjPZO94hHhROr7G7j8kQXHam5GcdoKZ99Kqnlms2DYGBO6qzlaaHJHo0q65C
+	j5JPXl/gW4MtRKl3C+O09OPL6wgEAQV54z26pDKQd85tD3iURKBMFyeijjwwh1NUWmLizWL/cZ6
+	zaKVUThNcspBt75hQYWScE5+yExaeUp5hyAiOuYScwP/1lVjnnwe8JS1wzVMX4EmnHuh7RQ3Gy5
+	8MPV1+8n8N1bgB3MSDQhByO2tuCFWaDLedZr29zZ5oXTfCbSwyppDq6Ky0XTjYyOUIKSRywdJgO
+	0Ng2ghxa5jyomGUkZnAJP6GMISNZlFAqSQOfNNOb/3KA+NOJHKQUCyx9DaSEkbsK5n5JtUUDXyx
+	R0LRrfrwaYRxD7yT+XVmIfGMyEmI4bnCLkE7AnsPZjt1iWWXtrBhQvZNMHcnx0MvpO4PzJ5Ii/6
+	0kIJZJA6gMl2hM8g4ELgBvEe1jP2mm1aeVyBmmVnXGucEltHFrBx/sNbQe5WkjKsaahMBa9QGPj
+	LCSfyEemHe2c0dLKpmkaUMvmXpPcj7nu9VHcgF54Tp9uXkKidpHOXGPux5S7MBV5OAG+VTcMEyY
+	83ZeYk26YP3zpmpoF6RQB2p53CqqV9dcHn9L/p36aFMHFJhaddbDaXo953+E7hMlrniD7uiXu
+X-Received: by 2002:a05:7300:504:b0:379:f7aa:1013 with SMTP id 5a478bee46e88-38b182a901cmr1628175eec.15.1797923472985;
+        Mon, 21 Dec 2026 23:11:12 -0800 (PST)
+Received: from Developer ([102.70.111.57])
+        by smtp.gmail.com with ESMTPSA id a92af1059eb24-1c15f8c8a84sm36000863c88.11.2026.12.21.23.11.04
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Mon, 21 Dec 2026 23:11:12 -0800 (PST)
+From: Seke Kazuru <kazuruuni@gmail.com>
+To: Mike Rapoport <rppt@kernel.org>
+Cc: Rob Herring <robh@kernel.org>,
+	Pasha Tatashin <pasha.tatashin@soleen.com>,
+	Pratyush Yadav <pratyush@kernel.org>,
+	Saravana Kannan <saravanak@kernel.org>,
+	Alexander Graf <graf@amazon.com>,
+	Chen Pei <cp0613@linux.alibaba.com>,
+	kexec@lists.infradead.org,
+	linux-mm@kvack.org,
+	devicetree@vger.kernel.org,
+	linux-riscv@lists.infradead.org,
+	regressions@lists.linux.dev,
+	linux-kernel@vger.kernel.org
+Subject: Re: [PATCH] kho: restore the linux,kho-scratch device tree property name
+Date: Tue, 22 Dec 2026 09:10:54 +0200
+Message-ID: <20261222071055.597-1-kazuruuni@gmail.com>
+X-Mailer: git-send-email 2.51.0.windows.1
+In-Reply-To: <ayesLWYsZz_OB3H1@kernel.org>
+References: <20261216102159.1434-1-kazuruuni@gmail.com> <CAL_Jsq+3MBrU14r+Zr1XvvqHc_0nSR-+sAPWCQ0q-7xree9L2w@mail.gmail.com> <CAJATrkyeXgE3Ghqv381xzv-Sj846pB9eet=b7YF_m0eyB0Pf9A@mail.gmail.com> <ayesLWYsZz_OB3H1@kernel.org>
 X-Mailing-List: regressions@lists.linux.dev
 List-Id: <regressions.lists.linux.dev>
 List-Post: <mailto:regressions@lists.linux.dev>
@@ -84,50 +108,32 @@ List-Unsubscribe: <mailto:regressions+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:regressions+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
+Content-Transfer-Encoding: 8bit
 
-Brahmajit Das <listout@listout.xyz> wrote:
-> Hi,
->=20
-> Since v7.4, my RTL8922AE [10ec:8922] associates fine but receives no data
-> frames: ping to the gateway shows 100% loss. v7.3.10 works fine on the sa=
-me
-> setup.
->=20
-> AP: 5 GHz, channel 161, 80 MHz VHT (center1 5775 MHz).
->=20
-> All data frames from the AP are dropped in mac80211 with
-> RX_DROP_U_SPURIOUS (0x10005). A kprobe on sk_skb_reason_drop shows
-> rx_status->freq =3D 5775 for these frames, but the primary channel is 580=
-5:
->=20
->   spur: reason=3D65541 len=3D134 freq=3D5775 fc=3D0x4288 ...
->   kfree_skb: ... location=3Dieee80211_invoke_rx_handlers+0x2df/0x7b0 [mac=
-80211] reason: 0x10005
->=20
-> rtw8922a_fill_freq_with_ppdu() sets status->freq from the PPDU chan_idx.
-> On an 80 MHz channel this decodes to the center channel (155) instead of
-> the primary (161). The driver has always done this, but commit
-> 6d531b9af16e ("wifi: mac80211: rework RX packet handling") added
-> ieee80211_rx_valid_freq(), which requires
-> freq =3D=3D chanctx def.chan->center_freq. The station lookup fails, so t=
-he
-> frames are dropped.
->=20
-> Reverting 6d531b9af16e (and its follow-up d765df59033f) on v7.4 makes RX
-> work again.
->=20
-> Other rtw89 chips (8852a/b/c, 8851b) have the same fill_freq_with_ppdu
-> logic and may be affected too on 40/80/160 MHz channels, but I have only
-> tested 8922ae.
->=20
-> I'm happy to test patches.
+Hi Mike,
 
-[1] [2] should resolve the issue.
+On Sun, Dec 20, 2026 at 12:21:33PM +0200, Mike Rapoport wrote:
+> Please don't top-post on the Linux kernel mailing lists.
 
+Sorry about that.
 
-[1] https://lore.kernel.org/linux-wireless/20261207071006.45778-1-pkshih@re=
-altek.com/
-[2] https://lore.kernel.org/linux-wireless/20261221070818.21824-1-pkshih@re=
-altek.com/T/#u
+> https://lore.kernel.org/kexec/20260811162642.3504565-1-pratyush@kernel.org/
 
+Thanks.
 
+> The renaming series should have bumped compatibility string, that's the
+> only fix required.
+
+Agreed that the string should change. One thing on arm64: the
+compatible check is in kho_populate(), and early_init_dt_check_kho()
+returns before calling it when linux,kho-bootmem is missing. So with
+"kho-v5", an update from v7.3 on arm64 would still drop the handover
+with no message. On x86 the receiver would print "incompatible with
+'kho-v5'".
+
+Would a two-patch v2 be acceptable: bump KHO_FDT_COMPATIBLE to "kho-v5",
+and add a pr_warn() in early_init_dt_check_kho() when linux,kho-fdt is
+present without linux,kho-bootmem?
+
+Thanks,
+Seke
