@@ -1,75 +1,70 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=188.68.63.170
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=188.68.63.162
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797930902;
-	b=uY/fVmyj4ZbixyW/z+bd7nArAUDrmufGVoDPi7p3Z/OProdarZ7Z5GxXxv0hirRxknmB
-	 ENt45gzchZFARTwvVxEw7QVniGGVjvs0LxKYzRdS4hZYJE6hBsry0hjr0B35aK/XFvcm0
-	 9trYIBA0dglhe1crhi25rDaqBaPY51Hj6/zufrXD+nCpdxIiPFmVO+XAtafH6RcDbica9
-	 nLbPou4SHDbXjPq/5VzVfIWrr/lLtQFRGgAaZ6A+RSrRHWCZUiKAGQMr4xVjDEPtfvVDk
-	 U43Qmr7uHOZ+2bi5PShl4pBLu/3OFvFeciHStQ/9LdsmiQGJ3phrcS2rkEKwkbwfsxg==
+	t=1797931376;
+	b=S2DoCvf9zfsOgYQrKjWuCVNi2Zva5b61dd4WJCDTFQ3kyGW4OHE424Z6BtIIcQmK177T
+	 SAYu6rN8M65PA2s7qMAg9He22+wh3sxF25B5Hajx8Itthb6ORovVCjQscZocVKGPwUF8G
+	 vq9clVmlgK9t4lrDe/hfgpwxJkIPO0hqjfDEdu9z3tB78xJRAeHxSyuZMtBlBF6dJBf7a
+	 Sj9hSVTmjiXAGTJHv13yfWZtvINvWoPtk8GnG7gyC2r2h6b5/upadsLr921IO916LTAk7
+	 swNIDgJaGuEgh92nZxWKn6aR8L6a4hQjdlWw3Ki1cLP1afIj2D3KdzeZ1bYqc8IYhHQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797930902;
-	h=DMARC-Filter:Received:DKIM-Signature:Received:X-Virus-Scanned:
-	 X-Spam-Flag:X-Spam-Score:X-Spam-Level:X-Spam-Status:Received:Received:
-	 Received-SPF:Message-ID:Date:MIME-Version:User-Agent:Subject:To:
-	 References:From:Content-Language:Cc:In-Reply-To:Content-Type:
+	a=rsa-sha256; c=relaxed/relaxed; t=1797931376;
+	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:Received:
+	 Received-SPF:Message-ID:Date:MIME-Version:User-Agent:Subject:To:Cc:
+	 References:From:Content-Language:In-Reply-To:Content-Type:
 	 Content-Transfer-Encoding:X-PPP-Message-ID:X-Rspamd-Server:
 	 X-Rspamd-Queue-Id:X-Rspamd-Action:X-NC-CID;
-	bh=qb2N3CMH12GdlQ5OuNdKITwx7NEY4o+WoKiymEaen90=;
-	b=3MWlghOEkk0OXhxBPD3lasAj0tmcZvLrSlz67ViiNxUa6i8t9PK9yL7K1xrbLX/2c2/U
-	 oA6ZjInhgnSZTeY0auChZoKK/9ZlGt2bXEbkRITpID7ITTs5VXxW7VXEz8OSTek8ExaMz
-	 EYG6tR2wzIgBSkhPkrBDi6YP3TkTJPqPLp230cnZj6JoPo7qikCTwZC1QF63qI4lkZXzC
-	 auyJsoUl84HfvB1fSEFdp0U7WCQShTBIMTuqghzDUwPyBf+e+v1b3kJD8mHAl9M82dtYp
-	 sGLmo+o3zy/x/871Wzlioue+VSlj4lZWhCkWPBOEGy6frUP0q2pM/ms+IfrJduhie5w==
+	bh=l/BgpefsO+TgvF0Ya9ve63KuSPiYOJRtjZF7uaSFpLE=;
+	b=CzAe7IwfA53vUAzwwvkhakblBi3HCTNkH9WmEVMUbTm9pF0bMiNKFvjQChWGxt581Qh9
+	 HeclMr5T1GKlWKVyRz4n8neuUMTiHO6E7Cr+GHyitOylWE/VJ7opnlMpbUQkXTJ05qdqC
+	 HYznG3EBluyB+D7OqX1AGarwDuF2UV/T/U9XTfJIopJ8Fl0ykRzooq+XLamVA6OFqT9du
+	 NKgB+ti1YCSM5AHKG7Rp/DNNlIOSkHIC8xIGerEc9+G3N80hi4MA47nIauTFPmgXAOb4w
+	 1V6ieUeuFLQozT/8wzhfKdp8/KE5fBnIPCYFhi3/JJRB9NzuGexc5iPBukJqTtCxUrQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=leemhuis.info;
 	spf=pass smtp.mailfrom=leemhuis.info;
-	dkim=pass header.d=leemhuis.info header.i=@leemhuis.info header.a=rsa-sha256 header.s=key2 header.b=lSDb2UR1;
-	arc=none smtp.remote-ip=188.68.63.170
-Received: from relay.yourmailgateway.de (relay.yourmailgateway.de [188.68.63.170])
+	dkim=pass header.d=leemhuis.info header.i=@leemhuis.info header.a=rsa-sha256 header.s=key2 header.b=ADr4PBTn;
+	arc=none smtp.remote-ip=188.68.63.162
+Received: from relay.yourmailgateway.de (relay.yourmailgateway.de [188.68.63.162])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 318A9606A31A
-	for <regressions@lists.linux.dev>; Tue, 22 Dec 2026 09:15:00 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 318A9606A31A
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5AEC5606A333
+	for <regressions@lists.linux.dev>; Tue, 22 Dec 2026 09:22:55 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 5AEC5606A333
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=leemhuis.info
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=leemhuis.info
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=leemhuis.info header.i=@leemhuis.info header.a=rsa-sha256 header.s=key2 header.b=lSDb2UR1
-Received: from mors-relay8203.netcup.net (localhost [127.0.0.1])
-	by mors-relay8203.netcup.net (Postfix) with ESMTPS id 4jtqG53X2Sz8nb5;
-	Tue, 22 Dec 2026 09:14:53 +0000 (UTC)
+	dkim=pass (2048-bit key, unprotected) header.d=leemhuis.info header.i=@leemhuis.info header.a=rsa-sha256 header.s=key2 header.b=ADr4PBTn
+Received: from mors-relay-8201.netcup.net (localhost [127.0.0.1])
+	by mors-relay-8201.netcup.net (Postfix) with ESMTPS id 4jtqRD31Dbz4Kj0;
+	Tue, 22 Dec 2026 10:22:48 +0100 (CET)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=leemhuis.info;
-	s=key2; t=1797930893;
-	bh=uOpKdqmhev6eNSBF5WljO33+lcdSN+AlnW3/2TwBNvI=;
-	h=Date:Subject:To:References:From:Cc:In-Reply-To:From;
-	b=lSDb2UR18EpfqtNHX4Vbc1ee3cO5SXUb912EeWOL7cRyObaAslBHwHIHX0bLm8/kt
-	 nBK53ujJEJdaGNnpz45iWvvLd+eixZZFQ2cJxy6IUTrDx0zICgrQDK4WtNYFPA6y1g
-	 XoiBSKkW/qEFvEnIOayV1wsaaBmfj8pGzkR5MQDPY+3r/3Yo8rNlZEiFWM1PT/6qZN
-	 ho09zdrY8bWxX12RIFh9jRCQuW2dpj0LTA6L8XkSM7W++v+B4NDP+xAwC23uy5jCyx
-	 2q5BuxwilmeTVmV30yA0gvtx3v/ild6453wM+Z4YfsqFMtdvGeT7GxX5IZRY+5Fqet
-	 8hIpvhpGAsE8w==
-Received: from policy01-mors.netcup.net (unknown [46.38.225.35])
-	by mors-relay8203.netcup.net (Postfix) with ESMTPS id 4jtqG52pyhz8nZx;
-	Tue, 22 Dec 2026 09:14:53 +0000 (UTC)
-X-Virus-Scanned: Debian amavisd-new at policy01-mors.netcup.net
-X-Spam-Flag: NO
-X-Spam-Score: -2.901
-X-Spam-Level: 
+	s=key2; t=1797931368;
+	bh=/nuNU21AhkvfQ+9/uR5JHHgILgqGYrJTkyl5TOPyy70=;
+	h=Date:Subject:To:Cc:References:From:In-Reply-To:From;
+	b=ADr4PBTnpozUw9UaoPM373qO5pespSiop71dtMmohPHZwWO7XEmLqmlezvvsHN7/x
+	 eyIqVWauJq/lMGGIyp78bE3iMAGyo6jfvHwEMyZZKGZtfZB37Y8FJLRUoWeTkZq4xc
+	 1n7s7WVHXfFyDpenKQlmX40qc21Y6F2T/8WErBvmyIqS3TxjskczJ70shEDI71b6wi
+	 i9eaxqoy2qffuDMLZB/ScT5cOW0hs5D/vFKPiWLrJgKVXQVvKYz3Okzjmdvzue5wqS
+	 y2QTbyq5lZ/KzrSjHRZO2FSWwYVbxoqeYge+LgJ59ajV2IVuLBDaYz8upWNFq+ynbo
+	 GcQINX9fvKgfQ==
+Received: from policy02-mors.netcup.net (unknown [46.38.225.35])
+	by mors-relay-8201.netcup.net (Postfix) with ESMTPS id 4jtqRD2J2Yz4Khl;
+	Tue, 22 Dec 2026 10:22:48 +0100 (CET)
 Received: from mxe9fb.netcup.net (unknown [10.243.12.53])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange ECDHE (P-256) server-signature RSA-PSS (2048 bits) server-digest SHA256)
 	(No client certificate requested)
-	by policy01-mors.netcup.net (Postfix) with ESMTPS id 4jtqG435T2z8vLH;
-	Tue, 22 Dec 2026 10:14:52 +0100 (CET)
+	by policy02-mors.netcup.net (Postfix) with ESMTPS id 4jtqRC6HLGz8sgW;
+	Tue, 22 Dec 2026 10:22:47 +0100 (CET)
 Received: from [IPV6:2a02:8108:8984:1d00:a0cf:1912:4be:477f] (unknown [IPv6:2a02:8108:8984:1d00:a0cf:1912:4be:477f])
-	by mxe9fb.netcup.net (Postfix) with ESMTPSA id 8B3FC5F783;
-	Tue, 22 Dec 2026 10:14:51 +0100 (CET)
+	by mxe9fb.netcup.net (Postfix) with ESMTPSA id 0DD0A5F783;
+	Tue, 22 Dec 2026 10:22:47 +0100 (CET)
 Authentication-Results: mxe9fb;
         spf=pass (sender IP is 2a02:8108:8984:1d00:a0cf:1912:4be:477f) smtp.mailfrom=regressions@leemhuis.info smtp.helo=[IPV6:2a02:8108:8984:1d00:a0cf:1912:4be:477f]
 Received-SPF: pass (mxe9fb: connection is authenticated)
-Message-ID: <b5513920-cda5-4b8b-998f-a35bbd750ec3@leemhuis.info>
-Date: Tue, 22 Dec 2026 10:14:50 +0100
+Message-ID: <4a1cfffe-5646-4abe-a685-f74582289fe8@leemhuis.info>
+Date: Tue, 22 Dec 2026 10:22:46 +0100
 X-Mailing-List: regressions@lists.linux.dev
 List-Id: <regressions.lists.linux.dev>
 List-Post: <mailto:regressions@lists.linux.dev>
@@ -83,84 +78,102 @@ User-Agent: Mozilla Thunderbird
 Subject: =?UTF-8?Q?Re=3A_Regression=3A_Bluetooth_Intel_=28btintel/btusb=29_b?=
  =?UTF-8?Q?roken_on_6=2E18=2E69_=E2=80=94_hci0_UP_but_no_MGMT=2C_bluetoothct?=
  =?UTF-8?Q?l_list_empty_=28multiple_machines=29?=
-To: Domenico Suppa <domenicosuppa@gmail.com>, regressions@lists.linux.dev
+To: Domenico Suppa <domenicosuppa@gmail.com>
+Cc: regressions@lists.linux.dev, stable@vger.kernel.org,
+ linux-bluetooth@vger.kernel.org
 References: 
  <CADP5X9+SK=hJjUiV3yyRqpHqRT1GKPpGC2BBRGO+Hs+rULD0eQ@mail.gmail.com>
+ <b5513920-cda5-4b8b-998f-a35bbd750ec3@leemhuis.info>
+ <CADP5X9JUzpAN3BCJ5z_EpCH6XBgmVoxv0M4VMxXOE1cNLZ+9jA@mail.gmail.com>
 From: Thorsten Leemhuis <regressions@leemhuis.info>
 Content-Language: de-DE, en-US
-Cc: "stable@vger.kernel.org" <stable@vger.kernel.org>,
- "linux-bluetooth@vger.kernel.org" <linux-bluetooth@vger.kernel.org>
 In-Reply-To: 
- <CADP5X9+SK=hJjUiV3yyRqpHqRT1GKPpGC2BBRGO+Hs+rULD0eQ@mail.gmail.com>
+ <CADP5X9JUzpAN3BCJ5z_EpCH6XBgmVoxv0M4VMxXOE1cNLZ+9jA@mail.gmail.com>
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-X-PPP-Message-ID: <179793089190.2310534.5487062606817253462@mxe9fb.netcup.net>
+X-PPP-Message-ID: 
+ <179793136734.2341275.16096745435341727849@mxe9fb.netcup.net>
 X-Rspamd-Server: rspamd-worker-8401
-X-Rspamd-Queue-Id: 8B3FC5F783
+X-Rspamd-Queue-Id: 0DD0A5F783
 X-Rspamd-Action: no action
-X-NC-CID: UjdAV08+ZF7xNb6a+QPsV2WYF2SATdj1A7o/jLa7/XTdM37ifao=
+X-NC-CID: KguS9Szmzt3QgmCI7Dv/JCJiaDLUHojfDJVqZ4gt4koRM39p0v8=
 
-Hi!
+On 22.12.26 10:17, Domenico Suppa wrote:
+> Thank you. It now (ver. 6.18.70) works fine.
 
-On 20.12.26 19:39, Domenico Suppa wrote:
-> 
-> I'm reporting a Bluetooth regression between 6.18.68 and 6.18.69 that
-> affects multiple machines, not just a single model.
-> 
-> On all affected systems, the Intel integrated Bluetooth adapter
-> (btintel/btusb path) stops working after upgrading from 6.18.68 to
-> 6.18.69. A USB Bluetooth dongle works fine on the same 6.18.69 kernel,
-> so the issue is specific to the Intel integrated path.
-> 
-> Affected systems (Intel Bluetooth, btintel/btusb): Lenovo ThinkPad 11e
-> Yoga Gen 6 (20SES06500), Intel Wireless-AC 9260 (USB ID 8087:0025),
-> Slackware64 15.0. Other Intel Bluetooth machines are affected as well.
-
-Thx for the report. I'm not aware of problems that were introduced in
-that range, but that doesn't have to mean anything, because it's hard to
-keep an overview of all the regressions.
-
-Anyway: nobody yet came around with an idea what's wrong, so unless that
-changes, please:
-
-- recheck the latest 6.18.y release
-- check if 7.4 is affected as well
-- bisect as described in
-https://docs.kernel.org/admin-guide/verify-bugs-and-bisect-regressions.html
+k, great; next time you report a bug please write a follow-up (e.g. a
+reply to self) right when things are starting to work again.
 
 Ciao, Thorsten
 
-> Symptoms on 6.18.69 (reproduced on all affected machines):
-> - hciconfig shows hci0 UP RUNNING, but "Can't read local name on hci0:
->   Connection timed out (110)"
-> - bluetoothctl list is empty
-> - bluetoothctl show: "No default controller available"
-> - dmesg shows firmware loaded successfully (e.g. intel/ibt-18-16-1.sfi,
->   "Firmware revision 0.1 build 201 week 12 2024") but the line
->   "Bluetooth: MGMT ver 1.23" that appears on 6.18.68 is MISSING
+> Il mar 22 dic 2026, 10:14 Thorsten Leemhuis <regressions@leemhuis.info
+> <mailto:regressions@leemhuis.info>> ha scritto:
 > 
-> On 6.18.68, the same hardware shows:
-> - hciconfig: UP RUNNING PSCAN
-> - bluetoothctl list: Controller <BD_ADDR> [default]
-> - dmesg: "Bluetooth: MGMT ver 1.23" present
-> - Bluetooth mouse/peripherals work
+>     Hi!
 > 
-> The rfkill state is identical on both kernels (tpacpi_bluetooth_sw
-> Hard blocked: yes, hci0 Hard blocked: no) — this is normal for the
-> ThinkPad model per ArchWiki and not the cause.
+>     On 20.12.26 19:39, Domenico Suppa wrote:
+>     >
+>     > I'm reporting a Bluetooth regression between 6.18.68 and 6.18.69 that
+>     > affects multiple machines, not just a single model.
+>     >
+>     > On all affected systems, the Intel integrated Bluetooth adapter
+>     > (btintel/btusb path) stops working after upgrading from 6.18.68 to
+>     > 6.18.69. A USB Bluetooth dongle works fine on the same 6.18.69 kernel,
+>     > so the issue is specific to the Intel integrated path.
+>     >
+>     > Affected systems (Intel Bluetooth, btintel/btusb): Lenovo ThinkPad 11e
+>     > Yoga Gen 6 (20SES06500), Intel Wireless-AC 9260 (USB ID 8087:0025),
+>     > Slackware64 15.0. Other Intel Bluetooth machines are affected as well.
 > 
-> Full diagnostic reports for both kernels are attached
-> (bt_diag_6.18.68.txt and bt_diag_6.18.69.txt), collected on the
-> ThinkPad 11e Yoga Gen 6.
+>     Thx for the report. I'm not aware of problems that were introduced in
+>     that range, but that doesn't have to mean anything, because it's hard to
+>     keep an overview of all the regressions.
 > 
-> The key difference appears to be the missing MGMT initialization on
-> 6.18.69, suggesting the controller is loaded but not registered with
-> the management interface. Since this affects multiple Intel Bluetooth
-> machines, it looks like a regression in the btintel/btusb path rather
-> than a platform-specific issue.
+>     Anyway: nobody yet came around with an idea what's wrong, so unless that
+>     changes, please:
 > 
-> Please let me know if you need additional information or tests.
+>     - recheck the latest 6.18.y release
+>     - check if 7.4 is affected as well
+>     - bisect as described in
+>     https://docs.kernel.org/admin-guide/verify-bugs-and-bisect-
+>     regressions.html <https://docs.kernel.org/admin-guide/verify-bugs-
+>     and-bisect-regressions.html>
 > 
-> Regards,
-> Domenico
+>     Ciao, Thorsten
+> 
+>     > Symptoms on 6.18.69 (reproduced on all affected machines):
+>     > - hciconfig shows hci0 UP RUNNING, but "Can't read local name on hci0:
+>     >   Connection timed out (110)"
+>     > - bluetoothctl list is empty
+>     > - bluetoothctl show: "No default controller available"
+>     > - dmesg shows firmware loaded successfully (e.g. intel/
+>     ibt-18-16-1.sfi,
+>     >   "Firmware revision 0.1 build 201 week 12 2024") but the line
+>     >   "Bluetooth: MGMT ver 1.23" that appears on 6.18.68 is MISSING
+>     >
+>     > On 6.18.68, the same hardware shows:
+>     > - hciconfig: UP RUNNING PSCAN
+>     > - bluetoothctl list: Controller <BD_ADDR> [default]
+>     > - dmesg: "Bluetooth: MGMT ver 1.23" present
+>     > - Bluetooth mouse/peripherals work
+>     >
+>     > The rfkill state is identical on both kernels (tpacpi_bluetooth_sw
+>     > Hard blocked: yes, hci0 Hard blocked: no) — this is normal for the
+>     > ThinkPad model per ArchWiki and not the cause.
+>     >
+>     > Full diagnostic reports for both kernels are attached
+>     > (bt_diag_6.18.68.txt and bt_diag_6.18.69.txt), collected on the
+>     > ThinkPad 11e Yoga Gen 6.
+>     >
+>     > The key difference appears to be the missing MGMT initialization on
+>     > 6.18.69, suggesting the controller is loaded but not registered with
+>     > the management interface. Since this affects multiple Intel Bluetooth
+>     > machines, it looks like a regression in the btintel/btusb path rather
+>     > than a platform-specific issue.
+>     >
+>     > Please let me know if you need additional information or tests.
+>     >
+>     > Regards,
+>     > Domenico
+> 
 
