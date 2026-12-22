@@ -1,59 +1,51 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=178.33.109.111
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797962395;
-	b=OqUtWMMCBHtK7a5VBRvbzxAcUWoVq6y1iYReVRHMCP5PJajVv71gUzjFH2uP1b8+OO4x
-	 KupWiIYZHb0m+SbSrVVYmoXQ+uP/PP5q4Wmpl17jfAhPeZp2FN6CBQpsT8Gbmdm8+dCuy
-	 QXPjnrKYvhMOMFoO1iAPYEXHeFU6TXX7d1Aa7OVAbgvII24y3CRcbYhwIrWOIJLhnkjLK
-	 4RyvEKPaYacLVSTGx+pwns3OqnSzH8+Kc9V03pajT/5CeZtnkzfBkR+FxPfyVIQgxb+xf
-	 RXbg3JP1sey4pRmcX7vKKzfncPlxxTV1aDUE4yrs/BPQe/BA2N704Drn3Elir8KKeTQ==
+	t=1797970941;
+	b=dq3RlokzQ5M3EJB+Ad9vrHEpy6FbJWP6kdQGX/Lq9bCigDzZrdyjjSdBwqpQrNhO+FSl
+	 G9S5jfAkKXx642mJ6RgJhmpVBjoVj+RS3N/4nfz4hfRh0Rp0dpJXP69Qmr3N6Zw1YPN33
+	 Jn1cym2o/mQlZj7ZNRAGQmpoj6Fm4Csz3m+lOZrpD06Hq2ZYS0CDYU3zPzht28EFsViAk
+	 YpTkQrC9oKidkO8SUkVw29AVs570GuTjKHmRdFnVnoo2ZicQV3yX24PwxU0qOKwBqk8wY
+	 rghs4HS4A5Vy23tU5vad8UzY1FHhbySQ8u3T4DPLd8XTkrcSIbP8wvQ6pLaBQjBKODA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797962395;
-	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
-	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding;
-	bh=v/5VkNox4rw7JbqyUbj4INi/RlKJpiIBHayLB6yot7o=;
-	b=j7fLhEt6kSjMugQxCWHvOy2NRBTNEY2JYGMJD3AZ1KhsYdSbj8rprc8gHYpw2ysPGZou
-	 kIUDcQMrN7dscB1tY9wcS9rQbsZROlFZmVJKhnaAU2uAbU4DrCGztNzNj7T1R5DhVg3Yz
-	 1HR/munRtmcipjsTuPS+QybH4ICZE4S8pB21HdK7SxQ89JB2I0z9crxN1YamsMHkmMZBY
-	 jMrV89wMdV4UXwAMIdkZ7ZnYS75XDTpGpJ1B2ci3QGPCbJNm44Jw9cePeI+vCJyRm5wdU
-	 TQgR6RX3UX3ufGf082B9169TZKysfwid3z5+GOIDBGSZJGEWZwchM0rRRLnz23kZzCg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797970941;
+	h=DMARC-Filter:Received:Received:Received:X-OVh-ClientIp:Message-ID:
+	 Date:MIME-Version:User-Agent:From:To:Cc:Subject:Content-Language:
+	 Content-Type:Content-Transfer-Encoding:x-ovh-tracer-id:X-VR-SPAMSTATE:
+	 X-VR-SPAMSCORE:X-VR-SPAMCAUSE;
+	bh=7XaLUDT6wJ+B/Pcf2+4rneQ2BXzMbYU4hprq30nULTc=;
+	b=2w3DOeYZxLV6/fOA91uZjwQHb286umM6ZWy0XmlyyWZ3+7YrptCdbVgMBm2stH9/nwoA
+	 W8klltZrwgFayXA5CNNRLqF/1lA14WnZhtVBLBUEQYVru2Sc+ccb9yHDn+qiYYTCbBUA8
+	 H3pDGP5lUTPkFDN8uCzzqwIzuEml73PNvnFVu3aXaYHuTrVi1+lzwYa1L0PVaFu4wJdJ5
+	 CmyJH70o9KJEk63yqmPNZluS7gNencq1SJDdGBhSRtCrOOoHqD4dJ8EtZvbfKRIL3O7xI
+	 I+txdGf0wtD+zgLCOIOBIO7Nt6O93tDT2OXawocO+IWCV+6DWzkoCVnFjPyk+H9XYNw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=JR8uY1hS;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=none header.from=daluzduque.be;
+	spf=pass smtp.mailfrom=daluzduque.be;
+	arc=none smtp.remote-ip=178.33.109.111
+Received: from 2.mo583.mail-out.ovh.net (2.mo583.mail-out.ovh.net [178.33.109.111])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 17368606A31A;
-	Tue, 22 Dec 2026 17:59:55 +0000 (UTC)
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=JR8uY1hS
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 0BECB1F000DB;
-	Tue, 22 Dec 2026 17:59:53 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797962394;
-	bh=v/5VkNox4rw7JbqyUbj4INi/RlKJpiIBHayLB6yot7o=;
-	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=JR8uY1hSqlg0c2yGT7A1pfD9VfsEBIEfyQarFQTIEwKLHLhFfMZRquLO6DpA/yPmI
-	 Fg+AKTaIj6iqjpyBK9IHeN2ReiztJ14Ad9+zVmPA6kzIHUpB5px5v6jwvgJp7u10fJ
-	 d1wNadDcf4eabbFnnXs/ujOPjfTGUjdrC5p8JqtwCZLSMYIuRBjBAmI+6YBDSo/6Cy
-	 w6SMUNHR0KeHHzP/gyDBE96cyIq7+cp/dzHu3RCdq9j1un7STPFNGWa1NNH738BWlh
-	 E3DG0YhIN2pfQRWSstl74MIog6rbLDJ3QGWXUzdGJ9O+OAkq6V8oMlyKK82tK4xF/M
-	 RLp2a/P7DcetA==
-From: Sasha Levin <sashal@kernel.org>
-To: Nikolai Dokutovich <ndokutovich@gmail.com>,
-	stable@vger.kernel.org
-Cc: Sasha Levin <sashal@kernel.org>,
-	netdev@vger.kernel.org,
-	regressions@lists.linux.dev,
-	Daniel Suchy <danny@danysek.cz>,
-	Eric Dumazet <edumazet@google.com>,
-	Jakub Kicinski <kuba@kernel.org>
-Subject: Re: [PATCH 6.18.y] net: always set reason in sk_filter_trim_cap()
-Date: Tue, 22 Dec 2026 12:59:38 -0500
-Message-ID: <2026-12-22-1-daily-reply-0001@kernel.org>
-X-Mailer: git-send-email 2.53.0
-In-Reply-To: <20261220144814.1154-1-ndokutovich@gmail.com>
-References: <20261220144814.1154-1-ndokutovich@gmail.com>
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 84D4A606A336
+	for <regressions@lists.linux.dev>; Tue, 22 Dec 2026 20:22:20 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 84D4A606A336
+Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=daluzduque.be
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=daluzduque.be
+Received: from director2.ghost.mail-out.ovh.net (unknown [10.110.0.219])
+	by mo583.mail-out.ovh.net (Postfix) with ESMTP id 4jv64454hfz5yMS
+	for <regressions@lists.linux.dev>; Tue, 22 Dec 2026 20:22:12 +0000 (UTC)
+Received: from ghost-submission-7d56dd4568-rbnwm (unknown [10.110.168.159])
+	by director2.ghost.mail-out.ovh.net (Postfix) with ESMTPS id 43466C057B;
+	Tue, 22 Dec 2026 20:22:12 +0000 (UTC)
+Received: from daluzduque.be ([37.59.142.105])
+	by ghost-submission-7d56dd4568-rbnwm with ESMTPSA
+	id uY2UBPTbKmsMZw4A9Mu7ow
+	(envelope-from <nicolas@daluzduque.be>); Tue, 22 Dec 2026 20:22:12 +0000
+Authentication-Results:garm.ovh; auth=pass (GARM-105G006c9d028a3-a9fc-40ac-8ef8-06050f65f933,
+                    1A3A18F57A07771D22A0D8E0B4BF3040D1D4438C) smtp.auth=postmaster@daluzduque.be
+X-OVh-ClientIp:78.129.105.111
+Message-ID: <abbb5d75-a29a-4357-879a-0125d6ede176@daluzduque.be>
+Date: Tue, 22 Dec 2026 21:22:11 +0100
 X-Mailing-List: regressions@lists.linux.dev
 List-Id: <regressions.lists.linux.dev>
 List-Post: <mailto:regressions@lists.linux.dev>
@@ -63,20 +55,61 @@ List-Unsubscribe: <mailto:regressions+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:regressions+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+User-Agent: Mozilla Thunderbird
+From: Nicolas da Luz Duque <nicolas@daluzduque.be>
+To: amd-gfx@lists.freedesktop.org
+Cc: regressions@lists.linux.dev, stable@vger.kernel.org
+Subject: [REGRESSION] drm/amd/display: DCN 4.0.1 panic in
+ dml21_program_dc_pipe on 7.3.9
+Content-Language: en-US, fr-BE
+Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Transfer-Encoding: 7bit
+x-ovh-tracer-id: 15849292992772469531
+X-VR-SPAMSTATE: OK
+X-VR-SPAMSCORE: 0
+X-VR-SPAMCAUSE: dmFkZTEFVYtlDtemquSvE3NUlXyexS03r9e1x1KYDqSTaXZUii/dJ95EhUDB268Z1yXGNcCGceTzPNBLwFW1Uvuwsfg5qaQf1yUzBYIxmhTXJ06qq+kxZ12xEleAWbpj0mRIhc4x4J4/KZ0Hg1YV232D+jDA0X98BO1cTHCQmeOXI0RmZ1UCO4bim6GszhOIZpfc2JiumtaPRVibR0EvngNy3BPTeu0I67BoEhstub955y0xAg8PkHrmKzIPWPLq7YT0+9/POmBf+S6YJKFb6QMkhnSa8UeRZ01PXyh40KcpY3a6+vmQu2BnomzTTK9LdnC6vxLQuyL0EVulb23jbD4+ISZonsYpjuGt4JCWnU1DKaG0eqdx5VaKWS9F4y8JuG7sxvlrBb6Wwgu24dugI5mZ1JcFwXZ5PZWinwzmTXw7A/Z+6EfTphHY72aW0wtHFQZKUqNeprMVBZ9dY6iWJcFWCuSNI6x5BlcF4PKS0qiiZiEwG41hmnufFFr+e4eFhsJQYeHZPNj50vYi4Stdmnfk3rrv+eNpDY6aY5cwueK7BSYdSXKciNLHe1SKUr0tUjMsPACYrR+TzXD7b4P45SEJBTFtbNsSDmMuynOHCC7Rxkemgh9ZhkQ4ozuL7dqloShVa5V/iUxFSBDMvtpT212X7oLQE3zjSLE/J4zIyHUzoUjeiA
 
-On Sun, Dec 20, 2026 at 02:48:14PM +0000, Nikolai Dokutovich wrote:
-> [ 6.18.69 backported c78bcbd51976 as aef506d0978d ("net: change
->   sk_filter_reason() to return the reason by value") without this
->   prerequisite.  sk_filter_reason() then returns an uninitialized
->   drop_reason on success; sock_queue_rcv_skb_reason() can drop accepted
->   packets, breaking RAW ICMP/ICMPv6 receive.
+On Fedora 45 with kernel 7.3.9-300.fc45.x86_64, my Navi 48 (1002:7550,
+DCN 4.0.1) panicked during ordinary GNOME desktop use. No game or
+intentional display change. I had used 7.3.8 on this machine without
+observing this panic. Other users report the same version boundary.
+This is intermittent; I have not bisected it or tested 7.3.10 or mainline.
 
-Queued for 6.18, thanks.
+Existing report and discussion:
+https://gitlab.freedesktop.org/drm/amd/-/work_items/6307
 
-c78bcbd51976 ("net: change sk_filter_reason() to return the reason by
-value") is queued for 6.18 again, and this patch now goes in ahead of it.
+The drm_panic QR trace starts mid-oops in commit_work. With matching
+Fedora debuginfo and disassembly (amdgpu build ID
+69287daef00a433bd955396893b4293af4569c40), the call sites are:
 
--- 
-Thanks,
-Sasha
+   memcpy+0xc/0x30 (RSI=0, CR2=0, RCX=RDX=0x160)
+   dml21_program_dc_pipe+0x1e6/0x300 [amdgpu]
+   dml21_calculate_rq_and_dlg_params.isra.0+0x1f2/0x8e0 [amdgpu]
+   dml21_mode_check_and_programming+0x206/0x270 [amdgpu]
+   dcn401_validate_bandwidth+0xca/0x230 [amdgpu]
+
+The caller is the dc_main_pipes call at dml21_wrapper_fpu.c:114, not
+the guarded phantom call at :117. The callee nevertheless takes the
+SUBVP_PHANTOM branch at dml21_utils.c:222 with a null source for
+phantom_plane.pipe_regs[0]. All 11 amdgpu frames and offsets match
+https://gitlab.freedesktop.org/drm/amd/-/work_items/6327
+
+Other reporters saw "Failed to allocate phantom plane" beforehand.
+My local journal did not capture that message. The suspected trigger
+is the kvmalloc fallback restriction in stable commit f0844aaa1144
+(upstream 693c2e04e3f1), not a confirmed culprit. The analysis in
+https://gitlab.freedesktop.org/drm/amd/-/work_items/6307#note_3867836
+suggests a failed plane allocation may leave a phantom stream behind:
+the stream is added first, while subsequent removal requires a plane.
+
+Is anyone already handling the SubVP failure path? I am working on an
+isolated regression test for cleanup and subsequent validation, and
+would like to coordinate rather than duplicate work.
+
+#regzbot introduced: v7.3.8..v7.3.9
+#regzbot link: https://gitlab.freedesktop.org/drm/amd/-/work_items/6307
+
+Analysis and drafting were AI-assisted using the local trace and
+matching debug symbols and sources.
+
+Nicolas da Luz Duque
