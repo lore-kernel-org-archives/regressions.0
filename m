@@ -1,104 +1,75 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.170
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=188.68.63.170
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797923474;
-	b=IT0GYq4ETlBJjwz6tnFcpipw4bkastYPoPb8JQUYjXR6nPDcpfANCiuh95LB1DNmr7Fq
-	 cWQqeJuMezDMILLbOBvUGX4LwFMA1Gm8spxBx5W0m1a3nq47rk3yeQaV4cSio3pjKPsg+
-	 LjVrVVSxdWF9MTNT6plJUP6Srg0FKPWZleN2c1QUCNf2HQCgf1WmhVKYY5HrkRo026QEu
-	 fIFCQN2xRgBLost3wBUHWmY3v5jVbg9geiUc8xaIY9PsquLUcPdGcGZBU74//Ey8eqJIF
-	 dvyCePnonjjzrPs7guZUmQRcqpnT5aLc+W8UuCJ4c2K9y4J8xIdT+UCV18oh5WJGMyA==
+	t=1797930902;
+	b=uY/fVmyj4ZbixyW/z+bd7nArAUDrmufGVoDPi7p3Z/OProdarZ7Z5GxXxv0hirRxknmB
+	 ENt45gzchZFARTwvVxEw7QVniGGVjvs0LxKYzRdS4hZYJE6hBsry0hjr0B35aK/XFvcm0
+	 9trYIBA0dglhe1crhi25rDaqBaPY51Hj6/zufrXD+nCpdxIiPFmVO+XAtafH6RcDbica9
+	 nLbPou4SHDbXjPq/5VzVfIWrr/lLtQFRGgAaZ6A+RSrRHWCZUiKAGQMr4xVjDEPtfvVDk
+	 U43Qmr7uHOZ+2bi5PShl4pBLu/3OFvFeciHStQ/9LdsmiQGJ3phrcS2rkEKwkbwfsxg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797923474;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
-	 MIME-Version:Content-Transfer-Encoding;
-	bh=R/Qf6mL8vxZ9oN1hZtaJf28flPschXQxvK4pylfgVcw=;
-	b=QVm0BOfPwS/KnPuaGdAZL13MItpYU5lU3/EEn41BWwS58tNJe0mnRNztnsrsCAk2Tmzu
-	 MRmzuPrM8NfJLxYoGb5iHyl8bFVnOr5X2D6cCTSOBqd/dfwYOdejym2DGm4BuhtzyhphV
-	 LCmYa/mtkv6L9uR2Sj+lkschXbEuoZpGGrzLcppqEvWRaaeaDEGIxw17nEpEElyh0qxPB
-	 d4iX/E08KVuyhobSV3Fg0qHHZZ62WFqkRelUECj3OChuRsmsno4aEPyqpkCaXHlkw0n9W
-	 3fwqPLOIJthPTenQFNEDgDzUOP07zKF2uPxM0ukEWOQvOI4CqQjrobIQcxKj518399Q==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797930902;
+	h=DMARC-Filter:Received:DKIM-Signature:Received:X-Virus-Scanned:
+	 X-Spam-Flag:X-Spam-Score:X-Spam-Level:X-Spam-Status:Received:Received:
+	 Received-SPF:Message-ID:Date:MIME-Version:User-Agent:Subject:To:
+	 References:From:Content-Language:Cc:In-Reply-To:Content-Type:
+	 Content-Transfer-Encoding:X-PPP-Message-ID:X-Rspamd-Server:
+	 X-Rspamd-Queue-Id:X-Rspamd-Action:X-NC-CID;
+	bh=qb2N3CMH12GdlQ5OuNdKITwx7NEY4o+WoKiymEaen90=;
+	b=3MWlghOEkk0OXhxBPD3lasAj0tmcZvLrSlz67ViiNxUa6i8t9PK9yL7K1xrbLX/2c2/U
+	 oA6ZjInhgnSZTeY0auChZoKK/9ZlGt2bXEbkRITpID7ITTs5VXxW7VXEz8OSTek8ExaMz
+	 EYG6tR2wzIgBSkhPkrBDi6YP3TkTJPqPLp230cnZj6JoPo7qikCTwZC1QF63qI4lkZXzC
+	 auyJsoUl84HfvB1fSEFdp0U7WCQShTBIMTuqghzDUwPyBf+e+v1b3kJD8mHAl9M82dtYp
+	 sGLmo+o3zy/x/871Wzlioue+VSlj4lZWhCkWPBOEGy6frUP0q2pM/ms+IfrJduhie5w==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=kFRyTi6K;
-	arc=none smtp.remote-ip=74.125.82.170
-Received: from mail-dy1-f170.google.com (mail-dy1-f170.google.com [74.125.82.170])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	dmarc=pass header.from=leemhuis.info;
+	spf=pass smtp.mailfrom=leemhuis.info;
+	dkim=pass header.d=leemhuis.info header.i=@leemhuis.info header.a=rsa-sha256 header.s=key2 header.b=lSDb2UR1;
+	arc=none smtp.remote-ip=188.68.63.170
+Received: from relay.yourmailgateway.de (relay.yourmailgateway.de [188.68.63.170])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0BE2B606A682
-	for <regressions@lists.linux.dev>; Tue, 22 Dec 2026 07:11:13 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 0BE2B606A682
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 318A9606A31A
+	for <regressions@lists.linux.dev>; Tue, 22 Dec 2026 09:15:00 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 318A9606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=leemhuis.info
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=leemhuis.info
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=kFRyTi6K
-Received: by mail-dy1-f170.google.com with SMTP id 5a478bee46e88-38a2a394335so650592eec.1
-        for <regressions@lists.linux.dev>; Mon, 21 Dec 2026 23:11:13 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797923473; x=1798528273; darn=lists.linux.dev;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=R/Qf6mL8vxZ9oN1hZtaJf28flPschXQxvK4pylfgVcw=;
-        b=kFRyTi6K9nNkuzwyb/6hgWYlf6VJUktf7+BsrIhKG7XGVBFNeTaxL2XovenQB2aq64
-         xx/2bxkAnulAoiWfqT/Ewvq61EKko7WtCsw7hnf9m+CqG1ZB2CVnVwx3vD0Zwb3wZ43q
-         /+kfvAZG9IKmkKW4Ymr+Ekso1BvRi1aH/tj+roGoPNC4hz8XeCmzbI20gogThTPbZEWx
-         4lkvDwCiH10uyN4fpy5KNShUQnyn5CBpZYOWrB7nyikCQRT/57+m0grB/OHiD22m/sVc
-         S9cGpRhtZxXflqoaJieaUZTd+KtU8jO/7vyGcMZwxg800RrQPC7ioHQcgpVbaGEDgxiD
-         LG5g==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797923473; x=1798528273;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
-         :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=R/Qf6mL8vxZ9oN1hZtaJf28flPschXQxvK4pylfgVcw=;
-        b=AjbTIkiy2IooMQMi7AphpvQlu6CpA9lnoDb2GSOSmph6q3tZs+8bfWj/FDhXniizqL
-         iEMxyTg5M5tqX6MXrBEqUiTOZTImIk0GbLZYY3iTXxstN3s1RUoFHi2fFvRY0+O8eK6k
-         HUSEGIuPUfp+k3K9Ee2l/6EKNrqwFs2egMWiS8jew1nBexp23xFbd9GvWxCkBVJVpccN
-         TNOoUB23iqK5ZocJpJfuZmQY13YGGFwZgNlbIT6igrwj/iqGpWwLbe6b9esQ6eRrNiSD
-         VqR4d3pOR85RuaJg1eDvgKtE+35b+GPzmso1hfqOEfW79iWy31VXf8J/htUW0JCHrepV
-         7w6w==
-X-Forwarded-Encrypted: i=1; AL+hErEgWaKuj4PafkJ5CH9T6UYICr78pch9xp1JIbPnnQz/m4PbgY/fT9lWPa0xFc/AIk2n2dMmSfNVFDUKFQ==@lists.linux.dev
-X-Gm-Message-State: AB4q+uGjtW4EPg1gpVTPOZbZY6dON3mYiKAlZ57NiBppFjV6tPKFTsZY
-	n395RqJ1pvOkm2xuZUcqx7ZwPHjpPJMiJiraDsih3m0p1Kg/oa99+2F4
-X-Gm-Gg: AZFdTZfG6s5p3jbzv4TOoUnbPK0FG5RMgKDn35uajScQBYCv5dG0iRGjD33DUMzp0LT
-	VVL/MYQhRGi6qdhJjPZO94hHhROr7G7j8kQXHam5GcdoKZ99Kqnlms2DYGBO6qzlaaHJHo0q65C
-	j5JPXl/gW4MtRKl3C+O09OPL6wgEAQV54z26pDKQd85tD3iURKBMFyeijjwwh1NUWmLizWL/cZ6
-	zaKVUThNcspBt75hQYWScE5+yExaeUp5hyAiOuYScwP/1lVjnnwe8JS1wzVMX4EmnHuh7RQ3Gy5
-	8MPV1+8n8N1bgB3MSDQhByO2tuCFWaDLedZr29zZ5oXTfCbSwyppDq6Ky0XTjYyOUIKSRywdJgO
-	0Ng2ghxa5jyomGUkZnAJP6GMISNZlFAqSQOfNNOb/3KA+NOJHKQUCyx9DaSEkbsK5n5JtUUDXyx
-	R0LRrfrwaYRxD7yT+XVmIfGMyEmI4bnCLkE7AnsPZjt1iWWXtrBhQvZNMHcnx0MvpO4PzJ5Ii/6
-	0kIJZJA6gMl2hM8g4ELgBvEe1jP2mm1aeVyBmmVnXGucEltHFrBx/sNbQe5WkjKsaahMBa9QGPj
-	LCSfyEemHe2c0dLKpmkaUMvmXpPcj7nu9VHcgF54Tp9uXkKidpHOXGPux5S7MBV5OAG+VTcMEyY
-	83ZeYk26YP3zpmpoF6RQB2p53CqqV9dcHn9L/p36aFMHFJhaddbDaXo953+E7hMlrniD7uiXu
-X-Received: by 2002:a05:7300:504:b0:379:f7aa:1013 with SMTP id 5a478bee46e88-38b182a901cmr1628175eec.15.1797923472985;
-        Mon, 21 Dec 2026 23:11:12 -0800 (PST)
-Received: from Developer ([102.70.111.57])
-        by smtp.gmail.com with ESMTPSA id a92af1059eb24-1c15f8c8a84sm36000863c88.11.2026.12.21.23.11.04
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Mon, 21 Dec 2026 23:11:12 -0800 (PST)
-From: Seke Kazuru <kazuruuni@gmail.com>
-To: Mike Rapoport <rppt@kernel.org>
-Cc: Rob Herring <robh@kernel.org>,
-	Pasha Tatashin <pasha.tatashin@soleen.com>,
-	Pratyush Yadav <pratyush@kernel.org>,
-	Saravana Kannan <saravanak@kernel.org>,
-	Alexander Graf <graf@amazon.com>,
-	Chen Pei <cp0613@linux.alibaba.com>,
-	kexec@lists.infradead.org,
-	linux-mm@kvack.org,
-	devicetree@vger.kernel.org,
-	linux-riscv@lists.infradead.org,
-	regressions@lists.linux.dev,
-	linux-kernel@vger.kernel.org
-Subject: Re: [PATCH] kho: restore the linux,kho-scratch device tree property name
-Date: Tue, 22 Dec 2026 09:10:54 +0200
-Message-ID: <20261222071055.597-1-kazuruuni@gmail.com>
-X-Mailer: git-send-email 2.51.0.windows.1
-In-Reply-To: <ayesLWYsZz_OB3H1@kernel.org>
-References: <20261216102159.1434-1-kazuruuni@gmail.com> <CAL_Jsq+3MBrU14r+Zr1XvvqHc_0nSR-+sAPWCQ0q-7xree9L2w@mail.gmail.com> <CAJATrkyeXgE3Ghqv381xzv-Sj846pB9eet=b7YF_m0eyB0Pf9A@mail.gmail.com> <ayesLWYsZz_OB3H1@kernel.org>
+	dkim=pass (2048-bit key, unprotected) header.d=leemhuis.info header.i=@leemhuis.info header.a=rsa-sha256 header.s=key2 header.b=lSDb2UR1
+Received: from mors-relay8203.netcup.net (localhost [127.0.0.1])
+	by mors-relay8203.netcup.net (Postfix) with ESMTPS id 4jtqG53X2Sz8nb5;
+	Tue, 22 Dec 2026 09:14:53 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=leemhuis.info;
+	s=key2; t=1797930893;
+	bh=uOpKdqmhev6eNSBF5WljO33+lcdSN+AlnW3/2TwBNvI=;
+	h=Date:Subject:To:References:From:Cc:In-Reply-To:From;
+	b=lSDb2UR18EpfqtNHX4Vbc1ee3cO5SXUb912EeWOL7cRyObaAslBHwHIHX0bLm8/kt
+	 nBK53ujJEJdaGNnpz45iWvvLd+eixZZFQ2cJxy6IUTrDx0zICgrQDK4WtNYFPA6y1g
+	 XoiBSKkW/qEFvEnIOayV1wsaaBmfj8pGzkR5MQDPY+3r/3Yo8rNlZEiFWM1PT/6qZN
+	 ho09zdrY8bWxX12RIFh9jRCQuW2dpj0LTA6L8XkSM7W++v+B4NDP+xAwC23uy5jCyx
+	 2q5BuxwilmeTVmV30yA0gvtx3v/ild6453wM+Z4YfsqFMtdvGeT7GxX5IZRY+5Fqet
+	 8hIpvhpGAsE8w==
+Received: from policy01-mors.netcup.net (unknown [46.38.225.35])
+	by mors-relay8203.netcup.net (Postfix) with ESMTPS id 4jtqG52pyhz8nZx;
+	Tue, 22 Dec 2026 09:14:53 +0000 (UTC)
+X-Virus-Scanned: Debian amavisd-new at policy01-mors.netcup.net
+X-Spam-Flag: NO
+X-Spam-Score: -2.901
+X-Spam-Level: 
+Received: from mxe9fb.netcup.net (unknown [10.243.12.53])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange ECDHE (P-256) server-signature RSA-PSS (2048 bits) server-digest SHA256)
+	(No client certificate requested)
+	by policy01-mors.netcup.net (Postfix) with ESMTPS id 4jtqG435T2z8vLH;
+	Tue, 22 Dec 2026 10:14:52 +0100 (CET)
+Received: from [IPV6:2a02:8108:8984:1d00:a0cf:1912:4be:477f] (unknown [IPv6:2a02:8108:8984:1d00:a0cf:1912:4be:477f])
+	by mxe9fb.netcup.net (Postfix) with ESMTPSA id 8B3FC5F783;
+	Tue, 22 Dec 2026 10:14:51 +0100 (CET)
+Authentication-Results: mxe9fb;
+        spf=pass (sender IP is 2a02:8108:8984:1d00:a0cf:1912:4be:477f) smtp.mailfrom=regressions@leemhuis.info smtp.helo=[IPV6:2a02:8108:8984:1d00:a0cf:1912:4be:477f]
+Received-SPF: pass (mxe9fb: connection is authenticated)
+Message-ID: <b5513920-cda5-4b8b-998f-a35bbd750ec3@leemhuis.info>
+Date: Tue, 22 Dec 2026 10:14:50 +0100
 X-Mailing-List: regressions@lists.linux.dev
 List-Id: <regressions.lists.linux.dev>
 List-Post: <mailto:regressions@lists.linux.dev>
@@ -108,32 +79,88 @@ List-Unsubscribe: <mailto:regressions+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:regressions+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
+User-Agent: Mozilla Thunderbird
+Subject: =?UTF-8?Q?Re=3A_Regression=3A_Bluetooth_Intel_=28btintel/btusb=29_b?=
+ =?UTF-8?Q?roken_on_6=2E18=2E69_=E2=80=94_hci0_UP_but_no_MGMT=2C_bluetoothct?=
+ =?UTF-8?Q?l_list_empty_=28multiple_machines=29?=
+To: Domenico Suppa <domenicosuppa@gmail.com>, regressions@lists.linux.dev
+References: 
+ <CADP5X9+SK=hJjUiV3yyRqpHqRT1GKPpGC2BBRGO+Hs+rULD0eQ@mail.gmail.com>
+From: Thorsten Leemhuis <regressions@leemhuis.info>
+Content-Language: de-DE, en-US
+Cc: "stable@vger.kernel.org" <stable@vger.kernel.org>,
+ "linux-bluetooth@vger.kernel.org" <linux-bluetooth@vger.kernel.org>
+In-Reply-To: 
+ <CADP5X9+SK=hJjUiV3yyRqpHqRT1GKPpGC2BBRGO+Hs+rULD0eQ@mail.gmail.com>
+Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
+X-PPP-Message-ID: <179793089190.2310534.5487062606817253462@mxe9fb.netcup.net>
+X-Rspamd-Server: rspamd-worker-8401
+X-Rspamd-Queue-Id: 8B3FC5F783
+X-Rspamd-Action: no action
+X-NC-CID: UjdAV08+ZF7xNb6a+QPsV2WYF2SATdj1A7o/jLa7/XTdM37ifao=
 
-Hi Mike,
+Hi!
 
-On Sun, Dec 20, 2026 at 12:21:33PM +0200, Mike Rapoport wrote:
-> Please don't top-post on the Linux kernel mailing lists.
+On 20.12.26 19:39, Domenico Suppa wrote:
+> 
+> I'm reporting a Bluetooth regression between 6.18.68 and 6.18.69 that
+> affects multiple machines, not just a single model.
+> 
+> On all affected systems, the Intel integrated Bluetooth adapter
+> (btintel/btusb path) stops working after upgrading from 6.18.68 to
+> 6.18.69. A USB Bluetooth dongle works fine on the same 6.18.69 kernel,
+> so the issue is specific to the Intel integrated path.
+> 
+> Affected systems (Intel Bluetooth, btintel/btusb): Lenovo ThinkPad 11e
+> Yoga Gen 6 (20SES06500), Intel Wireless-AC 9260 (USB ID 8087:0025),
+> Slackware64 15.0. Other Intel Bluetooth machines are affected as well.
 
-Sorry about that.
+Thx for the report. I'm not aware of problems that were introduced in
+that range, but that doesn't have to mean anything, because it's hard to
+keep an overview of all the regressions.
 
-> https://lore.kernel.org/kexec/20260811162642.3504565-1-pratyush@kernel.org/
+Anyway: nobody yet came around with an idea what's wrong, so unless that
+changes, please:
 
-Thanks.
+- recheck the latest 6.18.y release
+- check if 7.4 is affected as well
+- bisect as described in
+https://docs.kernel.org/admin-guide/verify-bugs-and-bisect-regressions.html
 
-> The renaming series should have bumped compatibility string, that's the
-> only fix required.
+Ciao, Thorsten
 
-Agreed that the string should change. One thing on arm64: the
-compatible check is in kho_populate(), and early_init_dt_check_kho()
-returns before calling it when linux,kho-bootmem is missing. So with
-"kho-v5", an update from v7.3 on arm64 would still drop the handover
-with no message. On x86 the receiver would print "incompatible with
-'kho-v5'".
+> Symptoms on 6.18.69 (reproduced on all affected machines):
+> - hciconfig shows hci0 UP RUNNING, but "Can't read local name on hci0:
+>   Connection timed out (110)"
+> - bluetoothctl list is empty
+> - bluetoothctl show: "No default controller available"
+> - dmesg shows firmware loaded successfully (e.g. intel/ibt-18-16-1.sfi,
+>   "Firmware revision 0.1 build 201 week 12 2024") but the line
+>   "Bluetooth: MGMT ver 1.23" that appears on 6.18.68 is MISSING
+> 
+> On 6.18.68, the same hardware shows:
+> - hciconfig: UP RUNNING PSCAN
+> - bluetoothctl list: Controller <BD_ADDR> [default]
+> - dmesg: "Bluetooth: MGMT ver 1.23" present
+> - Bluetooth mouse/peripherals work
+> 
+> The rfkill state is identical on both kernels (tpacpi_bluetooth_sw
+> Hard blocked: yes, hci0 Hard blocked: no) — this is normal for the
+> ThinkPad model per ArchWiki and not the cause.
+> 
+> Full diagnostic reports for both kernels are attached
+> (bt_diag_6.18.68.txt and bt_diag_6.18.69.txt), collected on the
+> ThinkPad 11e Yoga Gen 6.
+> 
+> The key difference appears to be the missing MGMT initialization on
+> 6.18.69, suggesting the controller is loaded but not registered with
+> the management interface. Since this affects multiple Intel Bluetooth
+> machines, it looks like a regression in the btintel/btusb path rather
+> than a platform-specific issue.
+> 
+> Please let me know if you need additional information or tests.
+> 
+> Regards,
+> Domenico
 
-Would a two-patch v2 be acceptable: bump KHO_FDT_COMPATIBLE to "kho-v5",
-and add a pr_warn() in early_init_dt_check_kho() when linux,kho-fdt is
-present without linux,kho-bootmem?
-
-Thanks,
-Seke
