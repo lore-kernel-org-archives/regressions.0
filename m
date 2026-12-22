@@ -1,56 +1,56 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=46.235.229.95
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797977194;
-	b=eOpWDvPU4q8M6itD8f6w+wD2gdd06efT3Krlb0eL5lReDodIDj90DBpDzYlg7SRLG72S
-	 9KY09g8KNUWaNlenmeUjH08xQ12+DmbgAGsDHT0XyIgYKrCSpqurdjf8/P0TTXfvR71lE
-	 IWviXzAV+CaKhP5cenlO3C2t7NY1/tp44xocJGaA9pP8mShTyNzE8aQxC9NEJk9y4y+M+
-	 H+obIfJ72Bn9tW49FAMrzL/0bY5Ht/8/O/7BHmiuUxCptSA7JDZ5mXCa2g1Y1Uq6nDagV
-	 zFf4RDNkAwPDYZ1Ug30VEqi4NKmpYkkC3dO6Rj8HISipu6rJQW3ep4FNVsf2JHOiqhA==
+	t=1797977968;
+	b=mtsGKajeHt0LymNsc7cbU39i+6YHpL87nZSpq+MPUZplEgZKvyXUxS4iyC092YZG7SjD
+	 dpsVHo4xC00cgSbAoOcEt7hBVLwhM4TekRA/HliVDX9fWYwYFQVzmmDvZlWs+o7iRaIWO
+	 sgf68+EqcLHJlf0zLpMCUXup4QUgAK9faACwEO1DzSgOMJsAQu+s4VdQGk18JCk4ucG1o
+	 YzkBIaVdfDmoufg2VKCoDJ8rpVVaPb5g3ClY8M8LzVBG8+nkuXe/rrUDaL27KEbOkiqRE
+	 tXfwXCfsEFdDBvL6gnoXejXXvJF8ZT3klzFNjqKT3RG80mUGMuKTV1pCaEPFHBR0n7A==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797977194;
-	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=Dvbm5CaD605Mz+yvY4LBp6JqhrUAo3+12m48cPJWpnA=;
-	b=2MY5yuX+Z1DIcgRJb7OmweJoRv7Zr6Miwqxu7IXN4uM9jMwdhgV+PXFoJmlMnlJ19ulk
-	 XdsTxu8wylEpnqnQfRDc7h8UYBmPCi4TN9sHdwnm/pi7rtaUacHpVQFDaddhTDZa3DIIq
-	 rdFpzWr7fCtKQ/Rawiys+PcVsGGIV2f1U+MkvFcWCvF6+FOQqrxf26ieQVeENE1wvbZz1
-	 pT16JvsVE/Yv01/4oR6qnlMHX8fGv1/KUPk9tQLB5/qYWCvIlbL+L+7QrVGk9C7k3ueJX
-	 jXQHX5RPUXlQXyTOknopDN/yq77AE6IjAC4tKL4WIeWMV2UIyoVtDg07gf9fM12CBLQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797977968;
+	h=DMARC-Filter:DKIM-Signature:Received:Date:From:To:Cc:Subject:
+	 Message-ID:MIME-Version:Content-Type:Content-Disposition:X-Chocolate:
+	 X-Operating-System:X-Uptime:User-Agent;
+	bh=gnqqn1Ktr0Vr+inYJbjTgEY3O96gq95zTohGlIa49r8=;
+	b=cFyXpFa+oOJABtg/cMcjO2CrkAwa8nxE7NU4zXlvkSJIXKyKTy9ko8RYc6+AYKXoISYY
+	 HVAQ1GlZD4v3p9M4lBdhQ4rDzALeKM9Pij/LPSlMpSAatOVccHack9EF6z+guA1Ukb1DM
+	 htUFxXRID1zeJ8jy0/FWGr8HbjW8eJtq4RmU/yD4GrPAxBvZAiimlAKrrev+crnFYJidD
+	 m+0f6cBPxmOv6OQsvVl7emGc5D4UgUghK34SmFSiNB3oDWLODRm3RLfNkJKAlQesi+TZ2
+	 FAVEDffLsFJ07mUL7vme1An42JpnbZi+rAVfM1XOFrcfyUK8GFDMniZMhSk2KmIrTXg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=fGrARAaL;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=pass header.from=treblig.org;
+	spf=pass smtp.mailfrom=treblig.org;
+	dkim=pass header.d=treblig.org header.i=@treblig.org header.a=rsa-sha256 header.s=bytemarkmx header.b=DrEhBvAB;
+	arc=none smtp.remote-ip=46.235.229.95
+Received: from mx.treblig.org (mx.treblig.org [46.235.229.95])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange ECDHE (prime256v1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with UTF8SMTPS id 43C4B606A31A;
-	Tue, 22 Dec 2026 22:06:33 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D3845606A31A
+	for <regressions@lists.linux.dev>; Tue, 22 Dec 2026 22:19:27 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D3845606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=treblig.org
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=treblig.org
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=fGrARAaL
-Received: by smtp.kernel.org (Postfix) with UTF8SMTPSA id D78171F000D9;
-	Tue, 22 Dec 2026 22:06:32 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797977193;
-	bh=Dvbm5CaD605Mz+yvY4LBp6JqhrUAo3+12m48cPJWpnA=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=fGrARAaLNrvOVMSaG1oR1KmLSu8xDolOnWDjfyXSLsKSXol56sz/2YHnsCl6ipvUb
-	 4QYcsLUtBzSRFC5eByM/mFuaC69Uf4RAaJ0Gpm7ThJbgBmPvVvjtUsUojGy4jX4M39
-	 XOSA/AzjRS+0RJ4+v+Rn1nro+62zTJGHC/BhBmBWWuAmNdvW8ywaM2IBo7uN0kv2FH
-	 EiL8/vEZr0xBVQf1+bMkRgpT7GCFWWLPwxnhd7qdI3EK64fEAjRm0Bbq2gPemxN6LH
-	 5M77/yBdlaceKT9y3R+GWhD8/H+smCWrc/jgUGcG+COXDuDY35GpNhiEDWCxhPS/VK
-	 R5ljp2DQ2GI5w==
-Date: Wed, 23 Dec 2026 00:06:29 +0200
-From: Jarkko Sakkinen <jarkko@kernel.org>
-To: Brian Cardozo Unrein <cardozounreinbrian@gmail.com>
-Cc: "Rafael J. Wysocki" <rafael@kernel.org>,
-	Peter Huewe <peterhuewe@gmx.de>, linux-acpi@vger.kernel.org,
-	linux-integrity@vger.kernel.org, regressions@lists.linux.dev,
-	Thorsten Leemhuis <linux@leemhuis.info>,
-	Jason Gunthorpe <jgg@ziepe.ca>, Len Brown <lenb@kernel.org>
-Subject: Re: [REGRESSION] tpm_crb: missing /dev/tpm0 on MSFT0101 with _CID
- PNP0C31 after platform_driver conversion
-Message-ID: <ayr0ZezQFInyqjLb@kernel.org>
-References: <CA+WDs20cUSM48PMf5yFuEpot1-Mz6v3FDpCkpnuj7nMSSrUagw@mail.gmail.com>
+	dkim=pass (2048-bit key, unprotected) header.d=treblig.org header.i=@treblig.org header.a=rsa-sha256 header.s=bytemarkmx header.b=DrEhBvAB
+DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed; d=treblig.org
+	; s=bytemarkmx; h=Content-Type:MIME-Version:Message-ID:Subject:From:Date:From
+	:Subject; bh=gnqqn1Ktr0Vr+inYJbjTgEY3O96gq95zTohGlIa49r8=; b=DrEhBvABrg2TNOQB
+	QqY5F9NXxWZKrYXyW9xqteBPB9A4fhN568mVuFXswcnWpRoSFth/mBN+PFdJl8PCGlfOCEo88Mh0/
+	UkSHtRVObfdpxfdPsRN0fSjLdt6qRqHaSqVjNx49ucchzhAUNiorMG0nEm5MJc+5GmCTyy4Lj7nk8
+	rYXMupR88pjtiX2kuBtTgGhaiqX3+Nqt9P71pA15xP7YGv6dVAZ3tqu99+uwGFMchqjWgrIEDQAPE
+	gxNWVmLnoSIYqsRaJkNbK14r7fJoQfP8oAhwJcL8OebT7Ayr3hnRZ2Ios7s6KJvkbQYyuHQ2CXFgO
+	z5rdGTFJbaBCP+95og==;
+Received: from dg by mx.treblig.org with local (Exim 4.98.2)
+	(envelope-from <dg@treblig.org>)
+	id 1xg8CW-00000002Ono-1WM9;
+	Tue, 22 Dec 2026 22:19:20 +0000
+Date: Tue, 22 Dec 2026 22:19:20 +0000
+From: "Dr. David Alan Gilbert" <linux@treblig.org>
+To: regressions@lists.linux.dev, regressions@leemhuis.info
+Cc: harry.wentland@amd.com
+Subject: Regression with audio and lightdm-gtk-gre crash in head
+Message-ID: <ayr3aPtaYJyujvp4@gallifrey>
 X-Mailing-List: regressions@lists.linux.dev
 List-Id: <regressions.lists.linux.dev>
 List-Post: <mailto:regressions@lists.linux.dev>
@@ -60,116 +60,89 @@ List-Unsubscribe: <mailto:regressions+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:regressions+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
+Content-Type: text/plain; charset=iso-8859-1
 Content-Disposition: inline
-In-Reply-To: <CA+WDs20cUSM48PMf5yFuEpot1-Mz6v3FDpCkpnuj7nMSSrUagw@mail.gmail.com>
+X-Chocolate: 70 percent or better cocoa solids preferably
+X-Operating-System: Linux/6.12.122+deb13-amd64 (x86_64)
+X-Uptime: 22:09:36 up 6 days,  5:54,  2 users,  load average: 0.00, 0.00, 0.00
+User-Agent: Mutt/2.2.13 (2024-03-09)
 
-On Sat, Dec 19, 2026 at 06:57:37PM -0300, Brian Cardozo Unrein wrote:
-> Hi,
-> 
-> Commit 48fe2cddc85c ("tpm_crb: Convert ACPI driver to a platform one")
-> caused a regression on systems whose firmware exposes Intel PTT (TPM 2.0
-> CRB) with both _HID=MSFT0101 and _CID=PNP0C31: /dev/tpm0, /dev/tpmrm0,
-> and /sys/class/tpm/tpm0 are no longer created on 7.x kernels (tested on
-> Arch Linux linux 7.3.6-arch1-2 and linux-cachyos 7.3.x; working on
-> 6.18.66-2-cachyos-lts).
-> 
-> #regzbot introduced: 48fe2cddc85c
-> #regzbot title: tpm_crb: missing /dev/tpm0 when MSFT0101 also declares
-> _CID PNP0C31
-> #regzbot link: https://github.com/CachyOS/linux-cachyos/issues/1200
-> 
-> Cause (still present on mainline a7074f67f842):
-> 
-> 48fe2cddc85c assumed that whenever struct acpi_driver binds to an ACPI
-> device object, the ACPI core already creates a corresponding platform
-> device. That does not hold when _CID is PNP0C31:
-> 
-> - drivers/acpi/acpi_pnp.c:25 lists {"PNP0C31"} in acpi_pnp_device_ids[],
->   and acpi_pnp_attach() (lines 342-346) unconditionally returns true.
-> - In drivers/acpi/scan.c:2457-2464, because acpi_scan_attach_handler()
->   returns > 0, acpi_default_enumeration() is never called and no
->   platform_device is created for MSFT0101:00.
-> - tpm_crb_acpi (drivers/char/tpm/tpm_crb.c:919-929) is now a
->   platform_driver matching MSFT0101, so crb_acpi_probe() (line 786)
->   never runs.
-> - tpm_tis (drivers/char/tpm/tpm_tis.c:138-162) rejects the device with
->   -ENODEV in check_acpi_tpm2() because the TPM2 ACPI table uses CRB
->   rather than ACPI_TPM2_MEMORY_MAPPED.
-> - Booting with pnpacpi=off does not help: pnpacpi_disabled
->   (drivers/pnp/pnpacpi/core.c:295-317) only skips PNPACPI registration,
->   not acpi_pnp_init() (drivers/acpi/scan.c:2909), so acpi_pnp_handler
->   still claims the ACPI device node and prevents platform device creation.
-> 
-> Observed state on my machine (Gigabyte H110M-H, BIOS F28a 07/31/2024,
-> Intel Core i5-7600, Intel PTT enabled, Device Select = TPM 2.0):
-> 
->   Broken (7.3.7-2-cachyos; also reproduced on Arch linux 7.3.6-arch1-2):
->     kernel: ACPI: TPM2 0x00000000AA57F978 000034 (v03 ALASKA A M I
-> 00000001 AMI  00000000)
->     (no tpm_crb / tpm_crb_acpi messages at all)
-> 
->     /sys/bus/acpi/devices/MSFT0101:00:
->       status: 15
->       hid: MSFT0101
->       cid: PNP0C31
->       path: \_SB_.TPM_
->       modalias: acpi:MSFT0101:PNP0C31:
->       physical_node -> ../../../pnp0/00:00
-> 
->     /sys/bus/pnp/devices/00:00:
->       id: PNP0c31
->       resources: state = active, mem 0xfed40000-0xfed4087f
-> 
->     With pnpacpi=off:
->       /sys/bus/acpi/devices/MSFT0101:00/physical_node: No such file or directory
->       /dev/tpm*: No such file or directory
-> 
->     bootctl status: TPM2 Support: firmware only, driver unavailable
-> 
->   Working (6.18.66-2-cachyos-lts):
->     kernel: tpm_crb MSFT0101:00: [Firmware Bug]: ACPI region does not
-> cover the entire command/response buffer. [mem 0xfed40000-0xfed4087f
-> flags 0x200] vs fed40080 f80
->     /dev/tpm0, /dev/tpmrm0 present
->     /sys/class/tpm/tpm0/tpm_version_major: 2
->     /sys/class/tpm/tpm0/pcr-sha256 present (PCR 0-23)
->     bootctl status: TPM2 Support: yes
-> 
-> Other affected Intel 100-series AMI/PTT systems reported with the same
-> pattern (MSFT0101 + _CID PNP0C31, TPM2 start_method 7 / CRB, control
-> area 0xFED40040, no MSFT0101 platform device):
-> - Acer Aspire GX-783 (H110, i7-7700, BIOS F22)
-> - Gigabyte Z170X-Gaming 7 (i7-7700K, BIOS F22m)
-> - Gigabyte Z170X-Gaming 3 (i7-7700K, BIOS F22j)
-> - Gigabyte GA-Z170X-Gaming 3 (i5-6600K) and G1.Sniper B7 (B150, i7-6700):
->   https://github.com/ublue-os/bazzite/issues/6435
-> 
-> Full CachyOS report and logs:
->   https://github.com/CachyOS/linux-cachyos/issues/1200
-> 
-> Possible fix direction:
-> Removing PNP0C31 from acpi_pnp_device_ids[] unconditionally would break
-> legacy TIS/FIFO TPM devices bound via tpm_tis's pnp_driver. A minimal
-> fix for stable/mainline could have acpi_pnp_attach() return 0 when
-> id->id is "PNP0C31", acpi_device_hid(adev) is "MSFT0101", and the ACPI
-> TPM2 table exists with start_method != ACPI_TPM2_MEMORY_MAPPED, so
-> acpi_default_enumeration() creates the MSFT0101 platform device for
-> tpm_crb_acpi while leaving legacy PNP0C31 and FIFO MSFT0101 devices
-> untouched. Alternatively, reverting 48fe2cddc85c (and follow-up
-> ddd3380 "tpm_crb: Check ACPI_COMPANION() against NULL during probe")
-> would restore 6.18 behavior until a fuller conversion/fix lands.
-> 
-> I have not tested a vanilla mainline build or a patch yet, and I am
-> happy to test a proposed patch on the Gigabyte H110M-H.
-> 
-> Best regards,
-> Brian Cardozo Unrein
+Hi,
+  I've not bisected this yet, but somewhere between
+  7.3.10-300.fc45.x86_64
+and
+  Linus' 21st december c912c0c963de8cfd561de2f7711a06eb3a623f6c on head
+I'm seeing a pair of odd regressions, AMD GPU _may_ be a common point:
 
-Please write something understandable in your own words.
+  a) I get no audio output through HDMI
+  b) I get a crash in lightdm-gtk-gre - it won't start, but I can
+manually start an X session with X&xterm and then run a full session.
 
-I will otherwise have to rewrite that LLM dump into compreheable
-summary myself (manually otherwise there is no understanding).
-Not gonna do that.
+  (Whether a is due to b I'm not sure).
 
-Br, Jarkko
+09:00.0 VGA compatible controller: Advanced Micro Devices, Inc. [AMD/ATI] Lexa PRO [Radeon 540/540X/550/550X / RX 540X/550/550X] (rev c7)
+on Ryzen 9 3950X, Fedora 45.
+
+(Note this machine has run upstream kernels plenty before).
+I'm using Fedora45's .config as my starting point.
+
+The lightdm crash ends in :
+#5  0x00007fbe2a29aa32 in g_assertion_message_error
+    (domain=0x7fbe2a6722b4 "Gtk", file=0x7fbe2a682a2f "../gtk/gtkiconhelper.c", line=495, func=0x7fbe2a6db410 <__func__.4.lto_priv.88> "ensure_surface_for_gicon", expr=<optimized out>, error=0x562214a9b060, error_domain=0, error_code=0)
+    at ../glib/gtestutils.c:3648
+#6  0x00007fbe2aaa8f89 in ensure_surface_for_gicon (self=self@entry=0x562214c69740 [GtkIconHelper], style=0x562214c8f070 [GtkCssStaticStyle], dir=dir@entry=GTK_TEXT_DIR_LTR, scale=scale@entry=1, gicon=gicon@entry=0x562214c8e9c0)
+    at ../gtk/gtkiconhelper.c:495
+#7  0x00007fbe2aaa9346 in gtk_icon_helper_load_surface (self=self@entry=0x562214c69740 [GtkIconHelper], scale=1) at ../gtk/gtkiconhelper.c:567
+
+For alsa differences on the working one I see:
+---------------------------------------------------------------------------
+Node 0x02 [Audio Output] wcaps 0x221: Stereo Digital Stripe
+  Converter: stream=0, channel=0
+  Digital: Enabled
+  Digital category: 0x0
+  IEC Coding Type: 0x0
+Node 0x03 [Pin Complex] wcaps 0x400381: Stereo Digital
+  Pincap 0x00000094: OUT Detect HDMI
+  Pin Default 0x185600f0: [Jack] Digital Out at Int HDMI
+    Conn = Digital, Color = Unknown
+    DefAssociation = 0xf, Sequence = 0x0
+  Pin-ctls: 0x40: OUT
+  Unsolicited: tag=00, enabled=0
+  Connection: 1
+     0x02
+Node 0x04 [Audio Output] wcaps 0x221: Stereo Digital Stripe
+  Converter: stream=0, channel=0
+  Digital: Enabled
+  Digital category: 0x0
+  IEC Coding Type: 0x0
+Node 0x05 [Pin Complex] wcaps 0x400381: Stereo Digital
+  Pincap 0x00000094: OUT Detect HDMI
+  Pin Default 0x185600f0: [Jack] Digital Out at Int HDMI
+    Conn = Digital, Color = Unknown
+    DefAssociation = 0xf, Sequence = 0x0
+  Pin-ctls: 0x40: OUT
+  Unsolicited: tag=00, enabled=0
+  Connection: 1
+     0x04
+Node 0x06 [Audio Output] wcaps 0x221: Stereo Digital Stripe
+  Device: name="HDMI 2", type="HDMI", device=8
+  Converter: stream=1, channel=0
+  Digital: Enabled GenLevel
+  Digital category: 0x2
+
+---------------------------------------------------------------------------
+
+but the broken one has both 'Digital:' without the enabled.
+Also on the broken one it's showing 'Subdevices: 1/1' on the monitor I feed
+audio to, but 0/1 on the working kernel.
+
+Shrug.
+I'll bisect.
+
+Dave
+
+-- 
+ -----Open up your eyes, open up your mind, open up your code -------   
+/ Dr. David Alan Gilbert    |       Running GNU/Linux       | Happy  \ 
+\        dave @ treblig.org |                               | In Hex /
+ \ _________________________|_____ http://www.treblig.org   |_______/
