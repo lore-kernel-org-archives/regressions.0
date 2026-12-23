@@ -1,56 +1,54 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=115.124.30.100
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=188.68.63.96
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798007652;
-	b=tyGqJ+AJLpVopDhqEQ5Ko1aeMIzliJRzB1dyqbHCoalQahiRXFkaHiCOpbLHYOkmpNlq
-	 xiCASm/ZTNss+hss+pNLt5b4v8IqfekGWEseISJd+EqNVFDTDzhtC/mDWtY2EcWfDB5XX
-	 8JwMoG9Qmn++qEbEM8Yhex+SLGn5O567x6KQ1SphVV2oryvn445WD6+cSsX+/jAkGofb5
-	 Nt5xVrZg0CYgz74wi1Xd4d+cu0KcAWa9m8Oa827lLHK8A/Gtqi8lEfe8IVgaL5rqWeRH5
-	 f7jwDMN/0C+wNpvF+TmvVzEcmqMcxsgZm7+RFMCZrotZqSxb0gp33SoOXq/4NUaWUPA==
+	t=1798020606;
+	b=3LD8eh1zOSwl6rEHeBIzM2sePofoRqKtZwtPdj+mdZW9E03KCf22uLWXQ6eqENerL25I
+	 YwOoleWVqY1otNO1l78UYW2O8wcUcdba+pOBehoaxhbkUt7ABoV9RJzD4Z4pGKBHx6so3
+	 Mwtenz9GQpYtagPBrruhrbn6yZB1yOk1plnTs0EohASVLhzpFSpNKmc+RNOglujuvIMM6
+	 ZLBS5+eMYr5eR980rEwMqSAEcgqsDAAW3fbTuuxrMewsUm9tjV8Aod/bQu0THCsibkwFA
+	 nsEh1epE28JAmeNaX42K1uBh93bkYPKe+rWdqzD43jjsgmdRa1e5WI0whLQmMjTl7dw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798007652;
-	h=DMARC-Filter:DKIM-Signature:X-Alimail-AntiSpam:Received:Date:From:To:
-	 Cc:Subject:Message-ID:References:MIME-Version:Content-Type:
-	 Content-Disposition:In-Reply-To;
-	bh=Ve3O4FDY02Rs5zBskFecgFPcaYG9WF90fMMLTNLeYr4=;
-	b=ysDkUgwbCh5fQ5YLmeKMeftK3bgmQqF7GtpGJAkssR6eHqUzlqAWGReOPgjbKJW+RThB
-	 ArwBWgM+Hzb8OR7rvzB2hELPeiBzMKk2ZBf1HodKvbMkyWDsXhKPhi8FqPzXA/deK1HWm
-	 hgSlEfCbxgw/EyvlePrkXS7csBLrYJfqZ17ERaLZtcff62RCKAQtZ4r/oz+xAes58OqA+
-	 vx06SIjymeKT4EbLUgmu+FsLMBfUrIzcce0ryTTxQDVNxHEFK+SYnfmtfZaBcGh64Lgr7
-	 KKWrIXWnyqUDPZlYEyRfGqjeyzGvUB3CsfZVvO7VV+gPiViZ36tcwd+InLDJYzhVGfg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798020606;
+	h=DMARC-Filter:Received:Received:Received:Received-SPF:Message-ID:Date:
+	 MIME-Version:User-Agent:Subject:From:To:References:Content-Language:
+	 In-Reply-To:Content-Type:Content-Transfer-Encoding:X-PPP-Message-ID:
+	 X-Rspamd-Queue-Id:X-Rspamd-Server:X-Rspamd-Action:X-NC-CID:
+	 X-MORS-Enabled:X-MORS-DOMAIN:X-MORS-HOSTING:X-MORS-USER;
+	bh=xYwT0HdwwV0bQSLDQHFCfy3L6PMJeTqqDIFPDe6p43I=;
+	b=Io7qQRyuu82m8BSOAm0FHuYP1geS0BSfjT9thYVJFKVb9GAQglN1Jhs+0oKvi93hasrq
+	 wwlhCz4iTb4L5BIDqj/vAlVnwhyzoVgAieAik/qTE+TeoqH0Mop4shtTapv1L6lX4vOkh
+	 EhBgngDErJjgY9cyjf/NPkPR9B6FsR/WJN6Gt9dJRGk3XH+eVm5Qg9Kq0qu7sWIAZAZDZ
+	 oKjduVe0ewQk1ctz3akfFHa6xXOU8+po3mcYNEfFUTlZN4xcbj0e4nQQPw1AsE4lxIYMW
+	 RMJc2MI8FieRHskfMZitY2s+Pbg/dYC4zYCTfQaodc+aUrIoK9pvw6L94bbAuWk8QSQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linux.alibaba.com;
-	spf=pass smtp.mailfrom=linux.alibaba.com;
-	dkim=pass header.d=linux.alibaba.com header.i=@linux.alibaba.com header.a=rsa-sha256 header.s=default header.b="lqJgi/bQ";
-	arc=none smtp.remote-ip=115.124.30.100
-Received: from out30-100.freemail.mail.aliyun.com (out30-100.freemail.mail.aliyun.com [115.124.30.100])
+	dmarc=pass header.from=leemhuis.info;
+	spf=pass smtp.mailfrom=leemhuis.info;
+	arc=none smtp.remote-ip=188.68.63.96
+Received: from mors-relay-2501.netcup.net (relay.yourmailgateway.de [188.68.63.96])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B82B2606A31A
-	for <regressions@lists.linux.dev>; Wed, 23 Dec 2026 06:34:11 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B82B2606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.alibaba.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.alibaba.com
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=linux.alibaba.com header.i=@linux.alibaba.com header.a=rsa-sha256 header.s=default header.b=lqJgi/bQ
-DKIM-Signature:v=1; a=rsa-sha256; c=relaxed/relaxed;
-	d=linux.alibaba.com; s=default;
-	t=1798007648; h=Date:From:To:Subject:Message-ID:MIME-Version:Content-Type;
-	bh=Ve3O4FDY02Rs5zBskFecgFPcaYG9WF90fMMLTNLeYr4=;
-	b=lqJgi/bQeoqaN40CP+n1WjX5PL9ECApavcIREC0mEILAUAXCSDKSOc2bqCv8uC329sYuQhJ8Ph4yZD/NxUvc3mMrbF4p9xUuRXTih+vhY3K7MKMCccnSuSik9Cv6F+XPVRxIwAW8c69NVdx9xNBvXLzJxzKWZK37Xxj/+/dIw00=
-X-Alimail-AntiSpam:AC=PASS;BC=-1|-1;BR=01201311R251e4;CH=green;DM=||false|;DS=||;FP=0|-1|-1|-1|0|-1|-1|-1;HT=maildocker-contentspam033032031034;MF=yaoyuan@linux.alibaba.com;NM=1;PH=DS;RN=5;SR=0;TI=SMTPD_---0XIE7oZA_1798007646;
-Received: from localhost(mailfrom:yaoyuan@linux.alibaba.com fp:SMTPD_---0XIE7oZA_1798007646 cluster:ay36)
-          by smtp.aliyun-inc.com;
-          Wed, 23 Dec 2026 14:34:07 +0800
-Date: Wed, 23 Dec 2026 14:34:06 +0800
-From: Yao Yuan <yaoyuan@linux.alibaba.com>
-To: me@maltehorst.com
-Cc: linux-input@vger.kernel.org, dmitry.torokhov@gmail.com, 
-	regressions@lists.linux.dev, stable@vger.kernel.org
-Subject: Re: [REGRESSION] 7.3.8: JYT_NDT TrackPoint fails after s2idle resume
- on ThinkPad T14 Gen 5 AMD
-Message-ID: <zroy6l2w6vhdpxtk3bgnhylr5gk5npd33svifbqecvbac6rug6@o7wdt7il6lg2>
-References: <c5c356b9-456b-40cb-8103-33cef0b31d31@gmail.com>
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EE4AF606A68E
+	for <regressions@lists.linux.dev>; Wed, 23 Dec 2026 10:10:04 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org EE4AF606A68E
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=leemhuis.info
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=leemhuis.info
+Received: from policy02-mors.netcup.net (unknown [46.38.225.35])
+	by mors-relay-2501.netcup.net (Postfix) with ESMTPS id 4jvSNr5ZrMz5BZZ
+	for <regressions@lists.linux.dev>; Wed, 23 Dec 2026 11:07:56 +0100 (CET)
+Received: from mxe9fb.netcup.net (unknown [10.243.12.53])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange x25519 server-signature RSA-PSS (2048 bits) server-digest SHA256)
+	(No client certificate requested)
+	by policy02-mors.netcup.net (Postfix) with ESMTPS id 4jvSNx1fDsz8sZl
+	for <regressions@lists.linux.dev>; Wed, 23 Dec 2026 11:08:01 +0100 (CET)
+Received: from [IPV6:2a02:8108:8984:1d00:a0cf:1912:4be:477f] (unknown [IPv6:2a02:8108:8984:1d00:a0cf:1912:4be:477f])
+	by mxe9fb.netcup.net (Postfix) with ESMTPSA id 4CBCA5FA1D
+	for <regressions@lists.linux.dev>; Wed, 23 Dec 2026 11:07:56 +0100 (CET)
+Authentication-Results: mxe9fb;
+        spf=pass (sender IP is 2a02:8108:8984:1d00:a0cf:1912:4be:477f) smtp.mailfrom=regressions@leemhuis.info smtp.helo=[IPV6:2a02:8108:8984:1d00:a0cf:1912:4be:477f]
+Received-SPF: pass (mxe9fb: connection is authenticated)
+Message-ID: <830273b0-1cb2-4f50-8aa5-6327b8f7f489@leemhuis.info>
+Date: Wed, 23 Dec 2026 11:07:55 +0100
 X-Mailing-List: regressions@lists.linux.dev
 List-Id: <regressions.lists.linux.dev>
 List-Post: <mailto:regressions@lists.linux.dev>
@@ -60,119 +58,53 @@ List-Unsubscribe: <mailto:regressions+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:regressions+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <c5c356b9-456b-40cb-8103-33cef0b31d31@gmail.com>
+User-Agent: Mozilla Thunderbird
+Subject: Re: Thread for updating minor properties of tracked regressions
+ [consider ignoring it!]
+From: Thorsten Leemhuis <regressions@leemhuis.info>
+To: Linux kernel regressions list <regressions@lists.linux.dev>
+References: <fb0c84ab-5407-4a17-bbe7-832d8c4a51da@leemhuis.info>
+Content-Language: de-DE, en-US
+In-Reply-To: <fb0c84ab-5407-4a17-bbe7-832d8c4a51da@leemhuis.info>
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 7bit
+X-PPP-Message-ID: <179802047653.1398151.4444419071954984080@mxe9fb.netcup.net>
+X-Rspamd-Queue-Id: 4CBCA5FA1D
+X-Rspamd-Server: rspamd-worker-8403
+X-Rspamd-Action: no action
+X-NC-CID: 5dgOMYWuCa05N7IATs4GCBpBEoV9Fb4HZuOk668OuUCnQHF4PM4=
+X-MORS-Enabled: yes
+X-MORS-DOMAIN: leemhuis.info
+X-MORS-HOSTING: hosting235488
+X-MORS-USER: hosting235488
 
-On Sat, Dec 19, 2026 at 03:23:34PM +0800, Malte Horst wrote:
-> Hi,
->
-> Since upgrading from Linux 7.3.7 to 7.3.8, the TrackPoint and its three
-> physical buttons intermittently stop working after resuming from suspend.
->
-> System information:
-> - Lenovo ThinkPad T14 Gen 5 AMD (BIOS R2LET43W (1.24 ))
-> - openSUSE Tumbleweed
-> - Last known good: 7.3.7-1-default
-> - First known bad: 7.3.8-1-default
-> - Suspend mode: s2idle
-> - serio1 firmware_id: PNP: LEN0329 PNP0f13
->
-> The TrackPoint identification changed between these kernel versions.
->
-> On 7.3.7:
->
->     psmouse serio1: logips2pp: Detected unknown Logitech mouse model 4
->     input: PS/2 Logitech Mouse
->
-> On 7.3.8:
->
->     psmouse serio1: trackpoint: JYT_NDT TrackPoint firmware: 0xa1, buttons:
-> 3/3
->     input: TPPS/2 JYT_NDT TrackPoint
->
-> After an affected resume, the kernel repeatedly reports:
->
->     psmouse serio1: TrackPoint at isa0060/serio1/input0 lost
-> synchronization, throwing 2 bytes away.
->     psmouse serio1: resync failed, issuing reconnect request
->
-> Unbinding and rebinding the device restores full functionality:
->
->     echo serio1 > /sys/bus/serio/drivers/psmouse/unbind
->     sleep 1
->     echo serio1 > /sys/bus/serio/drivers/psmouse/bind
->
-> My journal contains 10+ suspend/resume cycles on 7.3.7 without
-> synchronization errors and multiple failures exclusively on 7.3.8.
->
-> I suspect commit ce8010f11f3ea ("Input: trackpoint - add new TP JYT_NDT
-> device variant id 7"), as the regression coincides with the change in device
-> identification. However, I have not tested reverting this commit.
->
-> I currently use a systemd service to rebind the device after resume as a
-> workaround.
 
-Hi,
 
-So it keep stop working until you rebind it again after s2idle ?
+On 09.03.24 11:18, Thorsten Leemhuis wrote:
+> Hi! This is the start of a thread I'll use for updating minor properties
+> of regressions tracked by regzbot. Consider telling your mailer to
+> ignore this thread, the replies are unlikely to be of relevance for you,
+> but done here to ensure a public paper trail.
 
->
-> I'm happy to provide additional logs or perform targeted tests.
->
-> #regzbot introduced: v7.3.7..v7.3.8
->
-> Best regards,
-> Malte
+#regzbot report:
+https://lore.kernel.org/all/fb0c84ab-5407-4a17-bbe7-832d8c4a51da@leemhuis.info/
+#regzbot unlink: https://gitlab.freedesktop.org/drm/amd/-/issues/6307
+#regzbot dup: https://gitlab.freedesktop.org/drm/amd/-/issues/6307
+#regzbot fix: drm/amd/display: Remove phantom streams that have no plane
+#regzbot monitor:
+https://lore.kernel.org/all/20261223081613.3010603-1-ext-github@cwooper.dev/
 
-> Dez 10 18:20:53 particle-8713-a3e3 kernel: Linux version 7.3.7-1-default (geeko@buildhost) (gcc (SUSE Linux) 16.2.1 20261106, GNU ld (GNU Binutils; openSUSE Tumbleweed) 2.47.0.20260921-3) #1 SMP PREEMPT_DYNAMIC Mon Nov 30 20:02:53 UTC 2026 (507a45c)
-> Dez 10 18:20:53 particle-8713-a3e3 kernel: psmouse serio1: logips2pp: Detected unknown Logitech mouse model 4
-> Dez 10 18:20:54 particle-8713-a3e3 kernel: input: PS/2 Logitech Mouse as /devices/platform/i8042/serio1/input/input2
-> Dez 10 18:37:25 thinkpad kernel: PM: suspend entry (s2idle)
-> Dez 10 18:57:21 thinkpad kernel: PM: suspend exit
-> Dez 10 18:57:22 thinkpad kernel: psmouse serio1: logips2pp: Detected unknown Logitech mouse model 4
-> Dez 10 19:15:55 thinkpad kernel: PM: suspend entry (s2idle)
-> Dez 10 19:44:09 thinkpad kernel: PM: suspend exit
-> Dez 10 19:44:10 thinkpad kernel: psmouse serio1: logips2pp: Detected unknown Logitech mouse model 4
-> Dez 10 20:03:52 thinkpad kernel: PM: suspend entry (s2idle)
-> Dez 10 20:05:50 thinkpad kernel: PM: suspend exit
-> Dez 10 20:05:51 thinkpad kernel: psmouse serio1: logips2pp: Detected unknown Logitech mouse model 4
-> Dez 10 20:09:36 thinkpad kernel: PM: suspend entry (s2idle)
-> Dez 11 19:13:37 thinkpad kernel: PM: suspend exit
-> Dez 11 19:13:37 thinkpad kernel: psmouse serio1: logips2pp: Detected unknown Logitech mouse model 4
-> Dez 11 19:13:37 thinkpad kernel: PM: suspend entry (s2idle)
-> Dez 11 19:13:43 thinkpad kernel: PM: suspend exit
-> Dez 11 19:13:43 thinkpad kernel: psmouse serio1: logips2pp: Detected unknown Logitech mouse model 4
+#regzbot report: https://lore.kernel.org/all/ayqmOrAOREbtzgdZ@GRAPHRT/
+#regzbot introduced: b9e7cb89aac8c073f29d897dbf5bda078237ca5e
+#regzbot title: net: pcs: xpcs: the new unremovable xpcs driver breaks video
 
-> Dez 14 18:14:30 particle-b5dd-1cd0 kernel: Linux version 7.3.8-1-default (geeko@buildhost) (gcc (SUSE Linux) 16.2.1 20261106, GNU ld (GNU Binutils; openSUSE Tumbleweed) 2.47.0.20260921-3) #1 SMP PREEMPT_DYNAMIC Mon Dec  7 07:50:55 UTC 2026 (896cf5f)
-> Dez 14 18:14:30 particle-b5dd-1cd0 kernel: psmouse serio1: logips2pp: Detected unknown Logitech mouse model 4
-> Dez 14 18:14:31 particle-b5dd-1cd0 kernel: psmouse serio1: trackpoint: JYT_NDT TrackPoint firmware: 0xa1, buttons: 3/3
-> Dez 14 18:14:31 particle-b5dd-1cd0 kernel: input: TPPS/2 JYT_NDT TrackPoint as /devices/platform/i8042/serio1/input/input2
-> Dez 14 20:11:46 thinkpad kernel: PM: suspend entry (s2idle)
-> Dez 14 20:29:38 thinkpad kernel: PM: suspend exit
-> Dez 14 20:29:39 thinkpad kernel: psmouse serio1: Failed to enable mouse on isa0060/serio1
-> Dez 14 20:44:54 thinkpad kernel: PM: suspend entry (s2idle)
-> Dez 14 21:01:05 thinkpad kernel: PM: suspend exit
-> Dez 14 21:01:25 thinkpad kernel: psmouse serio1: TrackPoint at isa0060/serio1/input0 lost synchronization, throwing 2 bytes away.
-> Dez 14 21:01:27 thinkpad kernel: psmouse serio1: TrackPoint at isa0060/serio1/input0 lost synchronization, throwing 2 bytes away.
-> Dez 14 21:01:31 thinkpad kernel: psmouse serio1: TrackPoint at isa0060/serio1/input0 lost synchronization, throwing 2 bytes away.
-> Dez 14 21:01:33 thinkpad kernel: psmouse serio1: TrackPoint at isa0060/serio1/input0 lost synchronization, throwing 2 bytes away.
-> Dez 14 21:01:34 thinkpad kernel: psmouse serio1: TrackPoint at isa0060/serio1/input0 lost synchronization, throwing 2 bytes away.
-> Dez 14 21:01:34 thinkpad kernel: psmouse serio1: resync failed, issuing reconnect request
-> Dez 14 21:01:36 thinkpad kernel: psmouse serio1: TrackPoint at isa0060/serio1/input0 lost synchronization, throwing 2 bytes away.
-> Dez 14 21:01:39 thinkpad kernel: psmouse serio1: TrackPoint at isa0060/serio1/input0 lost synchronization, throwing 2 bytes away.
-> Dez 14 21:01:43 thinkpad kernel: psmouse serio1: TrackPoint at isa0060/serio1/input0 lost synchronization, throwing 2 bytes away.
-> Dez 14 21:01:43 thinkpad kernel: psmouse serio1: resync failed, issuing reconnect request
-> Dez 14 21:02:22 thinkpad kernel: psmouse serio1: TrackPoint at isa0060/serio1/input0 lost synchronization, throwing 2 bytes away.
-> Dez 14 21:02:22 thinkpad kernel: psmouse serio1: resync failed, issuing reconnect request
-> Dez 14 21:02:25 thinkpad kernel: psmouse serio1: TrackPoint at isa0060/serio1/input0 lost synchronization, throwing 2 bytes away.
-> Dez 14 21:02:26 thinkpad kernel: psmouse serio1: TrackPoint at isa0060/serio1/input0 lost synchronization, throwing 2 bytes away.
-> Dez 14 21:02:26 thinkpad kernel: psmouse serio1: resync failed, issuing reconnect request
-> Dez 14 21:02:36 thinkpad kernel: psmouse serio1: TrackPoint at isa0060/serio1/input0 lost synchronization, throwing 2 bytes away.
-> Dez 14 21:02:38 thinkpad kernel: psmouse serio1: TrackPoint at isa0060/serio1/input0 lost synchronization, throwing 2 bytes away.
-> Dez 14 21:02:40 thinkpad kernel: PM: suspend entry (s2idle)
-> Dez 14 21:02:46 thinkpad kernel: PM: suspend exit
-> Dez 14 21:41:15 thinkpad kernel: PM: suspend entry (s2idle)
-> Dez 14 22:25:08 thinkpad kernel: PM: suspend exit
-> Dez 14 22:33:02 thinkpad kernel: PM: suspend entry (s2idle)
-> Dez 14 22:48:36 thinkpad kernel: PM: suspend exit
+#regzbot report:
+https://lore.kernel.org/all/DNRC2FBY4452.2BZXRJMCL6CTI@siemens.com/
+#regzbot title: net: pcs: xpcs: link detection on Intel mGbE broken
+
+#regzbot report:
+https://gitlab.freedesktop.org/drm/xe/kernel/-/work_items/9872
+#regzbot introduced: cbe565475988
+#regzbot title: drm: i915: vertical dotted line below the cursor
+#regzbot monitor:
+https://lore.kernel.org/all/20261222141219.80706-1-kelloco2@gmail.com/
