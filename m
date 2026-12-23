@@ -1,71 +1,96 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=89.107.70.14
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.222.175
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798056767;
-	b=2vGJyDKUA+jXYBwPVo7/TQ+O4G2ruORkdynRdzvfdj3PQOn+SnPm3qVvTPivGyodm2Oy
-	 CDV53G96/+Ow1WNGFLDeEoBypInxg9jKumTxQIdQ8v7+OOPgmvMH0IJsd3Wl5Hd+2/0z/
-	 Ier35UUqTSjh62Q+h40oS6iKnj3a0lrEqjnkJJWt6VbrUKYwTrG+u9BGfdhUFFDhBovsV
-	 vH5hB33E6AH3pcgpOgzKq5P+mYbTyyi2yop6UxZCKwhB41ZqLu+M8cl+AsNzxPbk3rD2f
-	 NSyygPYlXswBpdun6UaTPYJTqyC4mzgCRqnfp3yBGB6l8Y5M1OF9bYe7hs9OqJOTb2w==
+	t=1798063260;
+	b=5qC9sYuBMitk8TNYvVJiVhBF9JliDYG4cKjzNF7Xrrn7QyUfzHEpCG4qxBS6YCUHuW8G
+	 Nl4+6NYcunv36LVvfI4Y2aSUDZmquZI4UHAolIEVekBQmM30l9VZtlraqELha9fZKkzA+
+	 37YzSO0pd7KaydYoBOmuhKKg0WGscUzk6wxwf3lR8kXrF1RvCjxrIcm/0Vees0SIhcQJ9
+	 IUT/nHMCv6j8LkQRGw6GFXoUTdsgua+RDDyq5X+ZkghpjLFoKBl5ZCaXs5zMPvvozrJKW
+	 lSWs/VcgllHjP3JwiWf9PViwzwb8+Zv09Uk+bJzyrJOLNdRDXFVa+zlz1mBV0m9wWHQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798056767;
-	h=DMARC-Filter:Received:X-Spam-Status:X-Spam-Tests:Received:
-	 Received-SPF:Message-ID:Date:Content-Language:To:Cc:From:Subject:
-	 Content-Type:Content-Transfer-Encoding:X-PPP-Message-ID:X-PPP-Vhost:
-	 X-Virus-Scanned:X-Virus-Status;
-	bh=Ei2tcTyCQRasD/tWdM92ALpz79YLqh9rSyz8BN5YaKA=;
-	b=WjZ5vknxUNLHiFJ/w++p0n7QdG8jzs516XfhsK1hC8iZyRUSLd34QC3HHqgg0TjVt0xl
-	 1jbosS7f7kZrUx+n+s6Ng0nXYpW0P9FIPkRYGlkS3H+e2xxoY8HnpYmcHrO6jgapCBrNE
-	 gdIlTtElM5hbsDrRnheiNQms9+e0z34qg5B0oYiBrklB9s0BRtWYBJsqarrVGtMX0sALM
-	 JVR3vLcebTDvHPOXq3HcLLUeXt4Cl0OkHKSl84ZbRFM+WDI+6DP/4HzPhE/xN3s5axDtN
-	 jKQj4VaTTEceENptPdfoHY+piUXSOT6xsXt/63Z2KyTIHeHmWt2SoamfTYafAPzkvZQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798063260;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=ng8VOe9PD7mqcWBLE95I8TWw+PwRrkgiIcVlxk1Xa0I=;
+	b=QnuW3ck7Rqm2yzhcJxIIEzDbPCnGSF8q18Zcb9YxMR6tg9AhcwxCH76TWLate5I9L9cB
+	 PQvtL1AYENeVE6f62K+enkLCp13bxbeCV8TRJ1WYPBLyqQWB5yvq2Y5eBSUURfK2SqRkt
+	 NizeDprR9Die1eKYcUcYFAjkdpHpXRoLS9PODf1HT6BGH7w4dTC/aYcwC9jyNMwiamEUU
+	 J8O5rlR2I/IT3bRMsabicv0/PS2xZA+STpNP3Qko++RijLnzhoszWLBjd7tgZXJ8WCUTX
+	 qbhXlryXsslpZil4YqPqH46SWkIWpc+YCVqwNLHOohbCKgHXf+vMl51orSqFQSy7fww==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=11110b.de;
-	spf=pass smtp.mailfrom=11110b.de;
-	arc=none smtp.remote-ip=89.107.70.14
-Received: from sm-r-005-dus.org-dns.com (sm-r-005-dus.org-dns.com [89.107.70.14])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=awmVggZC;
+	arc=none smtp.remote-ip=209.85.222.175
+Received: from mail-qk1-f175.google.com (mail-qk1-f175.google.com [209.85.222.175])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BC7EB606A31F
-	for <regressions@lists.linux.dev>; Wed, 23 Dec 2026 20:12:46 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org BC7EB606A31F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=11110b.de
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=11110b.de
-Received: from smarthost-dus.org-dns.com (localhost [127.0.0.1])
-	by smarthost-dus.org-dns.com (Postfix) with ESMTP id D140DA4A4A
-	for <regressions@lists.linux.dev>; Wed, 23 Dec 2026 21:12:39 +0100 (CET)
-X-Spam-Tests: AWL=-0.225,BAYES_50=0.8,DMARC_NONE=0.1,HEXHASH_WORD=1,
-	RCVD_IN_HOSTKARMA_BL=1.5,SPF_HELO_PASS=-0.001
-Received: from ha01s029.org-dns.com (ha01s029.org-dns.com [62.108.32.109])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature RSA-PSS (2048 bits))
-	(No client certificate requested)
-	by smarthost-dus.org-dns.com (Postfix) with ESMTPS id 20E5CA4A32;
-	Wed, 23 Dec 2026 21:12:38 +0100 (CET)
-Authentication-Results: ha01s029.org-dns.com;
-        spf=pass (sender IP is 92.206.49.73) smtp.mailfrom=s@11110b.de smtp.helo=[10.0.0.30]
-Received-SPF: pass (ha01s029.org-dns.com: connection is authenticated)
-Message-ID: <b2df3351-244a-4878-bfdc-ae1a1c1add8f@11110b.de>
-Date: Wed, 23 Dec 2026 21:12:13 +0100
-Content-Language: de-DE
-To: stable@vger.kernel.org, rcu@vger.kernel.org,
- linux-rt-users@vger.kernel.org
-Cc: regressions@lists.linux.dev, Joel Fernandes <joelagnelf@nvidia.com>,
- Frederic Weisbecker <frederic@kernel.org>,
- Neeraj Upadhyay <neeraj.upadhyay@kernel.org>,
- "Paul E. McKenney" <paulmck@kernel.org>, Boqun Feng <boqun.feng@gmail.com>,
- Sasha Levin <sashal@kernel.org>,
- Greg Kroah-Hartman <gregkh@linuxfoundation.org>
-From: =?UTF-8?Q?Sebastian_Drey=C3=9Fig?= <s@11110b.de>
-Subject: [REGRESSION] 6.1.191-rt71: boot hang on uniprocessor PREEMPT_RT after
- "rcu: Fix rcu_read_unlock() deadloop due to IRQ work"
-Content-Type: text/plain; charset=UTF-8; format=flowed
-Content-Transfer-Encoding: 8bit
-X-PPP-Message-ID: 
- <179805675595.660667.12278791423296207217@ha01s029.org-dns.com>
-X-PPP-Vhost: 11110b.de
-X-Virus-Scanned: clamav-milter 1.4.6 at smarthost-dus
-X-Virus-Status: Clean
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8D580606A334
+	for <regressions@lists.linux.dev>; Wed, 23 Dec 2026 22:01:00 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 8D580606A334
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=awmVggZC
+Received: by mail-qk1-f175.google.com with SMTP id af79cd13be357-93a40a9a01aso317616485a.0
+        for <regressions@lists.linux.dev>; Wed, 23 Dec 2026 14:01:00 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1798063259; x=1798668059; darn=lists.linux.dev;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=ng8VOe9PD7mqcWBLE95I8TWw+PwRrkgiIcVlxk1Xa0I=;
+        b=awmVggZCnYfBupYjTD9WWj8IXeUqS1CPRki6PFSTA6+Cv16e10uiJ4M/b3+mVZRzpF
+         5inOeZPfeKZAnJXdDlt+P4+BNBd42gYog9osurU2RgswQDdyC5q3e0UbN3JEubMvj3xq
+         CJbQbgxmIu5T5PsPYFebkMCVprtY5+saeNnopDAoYpBahocfhJbRZOvqfEYerRVHq+uw
+         H+lJQmg0gsVM7kl3+ZbMvt7ROvjSnEulSmLsb4Xh0tMqBf82s7FEn1H14nvz23VbnY/M
+         kccC4MHvFIHYnG9WiaTprq0WaOLnhAfyGySt5oNQkuaQrMV3TAZnj1fQtQMzULC8oK6j
+         GwrA==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1798063259; x=1798668059;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=ng8VOe9PD7mqcWBLE95I8TWw+PwRrkgiIcVlxk1Xa0I=;
+        b=0NuRtptihxcwxUcQ6QStNa3D2cNALPwYMAs5S02XuCsucEbPHdMMS2raOvYYiql4l9
+         ADPTqigH1Aa7ELcHFCyrAUSXKA7CFOqZlDPgJgqyLk2bMrOgtrdSeIRC9XF1k7CSrjW2
+         XGyM4Oqxp1japA2twENiFB2qHVp+ch7kzW/E7XXUx4rT7j+Xo2TGXyS6BM0bQmkbwVjn
+         AEN5yDUCmjqKjK93Dr2aGAtHmvD9VNPs1eY56gQqUFVHp3yjexy35Ztg49gKG7UTjPHA
+         LsFcQHRV9Ve4+Za4R1TBtccq0fMuWEpcxk0Y1qvzZVqWNiR92GN641DMnXOBZ0Sum0hl
+         WEoQ==
+X-Forwarded-Encrypted: i=1; AL+hErHXANiqjZhrMGr0piiXTVyDnU/nilTscqqkW2MLoDICgJTM1Ja3n1FvcYFoMsgFvrOh1Y6Q+V08a4/TZA==@lists.linux.dev
+X-Gm-Message-State: AB4q+uFt7nmh2+ksXSxprXfCXv64/MLvBdaJYUkB3c8WInTRTuJRQx6z
+	bcxIei842TWTjJYZweURovkIy87/dQYGdip/fZVqV/WWLb0unj6/8U2C
+X-Gm-Gg: AZFdTZc36pV39yyV3QkThkrJR+mQbvGS8zyjC36B4tyRLtbbBEh8FGGB8Ps7cMyntGf
+	eVdU06ndP6C2jQktVcs8cxZB50H7uMZvXkgACPbL8Opq58DJTqE9y2I0anC0Qpc2yp8oJMJRcUX
+	9I6vQcZpcpIdjm6i6vQGVUXz5VRF0R7eJIVwqQaPIjFTNTYHR+ABH3ZtG8FNwotn4YW5/670O2v
+	GASf8KigXqouNkQyswokuJIbIxqzRvHszf/Yl5GxQNxND5i+tlRo2tniD3+weigDsTmk2HGExBG
+	zmXG6ootcc0goleZ7Z93bsZXZyePhPSjGZ49iOhWVabdt/BGxYcxuHrepViK0XQCik1acY1O7nF
+	eMA7brkHYBdeu95Br+QltSWDJI77W30G0+IXBgry8qWJcYqXF56WCkHUP2jvN/e+WmDa40zvuz+
+	Ue/Uk58i2M8jn7xzddG1fdWLeg/OZWKZtC6Dbl5/Pd6Dp6+8gtd/UM9wMcGB6o7GdCQUHBaVk84
+	S7jNaPbBODvC4RSWnZxKolPd3y2WShA+Ez3AVI7Rep7jIU+pUDYIA9FSAsdlcQq7U1Ij+1biEcM
+	Xkg1bqpu73dNY9YdvdqxJEURB4PxWhcMNVmBUz+M+GMkCo9EQW/eXunhLWOmb2nO4GgYTulUW8F
+	cyFUhcLO6M2MU8v2Rxo4VGQapeA==
+X-Received: by 2002:a05:620a:172a:b0:951:54a0:1915 with SMTP id af79cd13be357-9562b842e88mr1217531485a.19.1798063259142;
+        Wed, 23 Dec 2026 14:00:59 -0800 (PST)
+Received: from localhost ([138.197.109.108])
+        by smtp.gmail.com with ESMTPSA id af79cd13be357-95262f128dasm1105382785a.31.2026.12.23.14.00.58
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Wed, 23 Dec 2026 14:00:58 -0800 (PST)
+From: Nikolai Dokutovich <ndokutovich@gmail.com>
+To: pbonzini@redhat.com,
+	seanjc@google.com,
+	kvm@vger.kernel.org
+Cc: linux-kernel@vger.kernel.org,
+	linux-kselftest@vger.kernel.org,
+	deepakrajko14@gmail.com,
+	regressions@lists.linux.dev,
+	Nikolai Dokutovich <ndokutovich@gmail.com>
+Subject: [PATCH v4 0/4] KVM: Report event vectoring errors on EPT misconfig/NPF
+Date: Thu, 24 Dec 2026 01:00:52 +0300
+Message-ID: <20261223220056.58-1-ndokutovich@gmail.com>
+X-Mailer: git-send-email 2.43.0
 X-Mailing-List: regressions@lists.linux.dev
 List-Id: <regressions.lists.linux.dev>
 List-Post: <mailto:regressions@lists.linux.dev>
@@ -74,95 +99,135 @@ List-Subscribe: <mailto:regressions+subscribe@lists.linux.dev>
 List-Unsubscribe: <mailto:regressions+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:regressions+owner@lists.linux.dev>
 Precedence: list
+MIME-Version: 1.0
+Content-Transfer-Encoding: 8bit
 
-Hi,
+The report at
+https://lore.kernel.org/regressions/CAMCw+dkFnoSautmGEux9rvUcR7MY+aDLCWN25FfHYBvVmVf6pw@mail.gmail.com/
+shows that a guest can make KVM_RUN loop forever when an EPT misconfig
+occurs while the CPU is delivering an event (e.g., the IDT lives in an
+MMIO page).  handle_ept_misconfig() treats any non-zero return from
+vmx_check_emulate_instruction() as handled and returns 1, including
+X86EMUL_UNHANDLEABLE_VECTORING added by 47ef3ef843c0, so KVM re-enters the
+guest with the same event pending and takes the same exit again.
 
-Starting with 6.1.191-rt71, our uniprocessor PREEMPT_RT board (Microchip
-SAMA5D4, Cortex-A5, single core) hangs early in every boot. 6.1.190-rt70
-boots fine. The hang is still present in 6.1.195-rt75. 6.1.196 does not
-change kernel/rcu.
+Handle X86EMUL_UNHANDLEABLE_VECTORING directly in handle_ept_misconfig()
+and npf_interception(): prepare KVM_INTERNAL_ERROR_DELIVERY_EV with
+kvm_prepare_event_vectoring_exit() using the fault GPA and return 0,
+matching what x86_emulate_instruction() does when it reaches that check.
+Other non-zero results keep returning 1.
 
-Symptom
--------
-The kernel stops at a random point between about 1.2 s and 2.8 s after
-start (somewhere in the initcalls / early user space). There is no oops, no
-panic and no RCU stall warning; the board is dead until power-cycled.
-With "earlycon keep_bootcon initcall_debug ignore_loglevel" the boot
-console and the ttyS0 console stop at exactly the same moment, so the
-whole CPU seems to stop (we assume in interrupt context), not just the
-printk threads.
+Scope and validation:
+- Patch 1 (VMX): runtime-reproduced and fixed on an Intel i7-8700K host
+  under QEMU/KVM, running the selftest in L1 against its /dev/kvm.
+- Patch 2 (SVM NPF): the same misuse in npf_interception() after
+  commit 01cde4eaaecaf ("KVM: SVM: Add support for expedited writes to
+  the fast MMIO bus") wired up its fast-MMIO path.  Runtime-tested on AMD
+  Ryzen 5 7600 bare-metal host with the patched kernel (b1ac9a6291fd
+  #26): the #UD subcase exits with KVM_INTERNAL_ERROR_DELIVERY_EV,
+  suberror=3, data[0..3]=0x700000060/0x400/0x10000000d/0x700000060
+  (SVM_EXIT_NPF) and passes.
+- Patch 3 (SVM): fix the vectoring predicate to test
+  SVM_EXITINTINFO_VALID instead of SVM_EXITINTINFO_TYPE_MASK (type-zero
+  external interrupts).  The selftest's external-interrupt subcase
+  (guest xAPIC self-IPI) exercises this path and passes on the same AMD
+  host: data[0..3]=0x700000200/0x400/0x10000000d/0x700000200.
+- Patch 4 (selftest): exercises the guest on both vendors where
+  supported, using a five-second timeout per KVM_RUN.  The existing
+  test_mmio_during_vectoring() covers an unprimed MMIO IDT access; this
+  test primes an MMIO SPTE first and checks DELIVERY_EV, ndata >= 4 and
+  data[3] (other fields are diagnostics).  It covers both a hardware
+  exception (#UD) and an external interrupt.
+- SEV/SEV-ES/SEV-SNP paths are compile-tested only; no SEV-SNP host
+  was available.
 
-Bisection
----------
-All kernels below are 6.1.y with the matching -rt patch and the same
-config. Within 6.1.190..6.1.191 we bisected by reverting parts of the
-stable range from 6.1.191-rt71:
+Changes in v4:
+- Patches 1 and 2: on X86EMUL_UNHANDLEABLE_VECTORING, call
+  kvm_prepare_event_vectoring_exit(vcpu, gpa) and return 0 directly
+  instead of falling through to kvm_mmu_page_fault().  This restores the
+  pre-commit 47ef3ef843c0 ("KVM: VMX: Handle event vectoring error in
+  check_emulate_instruction()") VMX behavior and keeps vectoring faults
+  away from the MMIO/stale-SPTE paths; patch 2 no longer falls through to
+  kvm_mmu_page_fault() and drops the v3 SEV-SNP PFERR_PRIVATE_ACCESS
+  guard.
+- Patches 1-3: drop Cc: stable per review feedback (not stable
+  material).  Drop the patch 3 backport note.
+- Patch 4: add an external-interrupt subcase using guest xAPIC self-IPI
+  and drop vendor-specific data[0..2] assertions (Sashiko low review).
 
-   6.1.190-rt70                         boots
-   6.1.191-rt71, 6.1.193-rt73, 6.1.195-rt75     hang
-   6.1.191-rt71, stable range cut back to just before
-     6b552ffd21f9 ("rcu: Fix rcu_read_unlock() deadloop
-     due to IRQ work", upstream b41642c87716) boots
-   ... cut back to just after 6b552ffd21f9        hang
-   6.1.191-rt71 with 6b552ffd21f9 and its follow-up
-     d36d8a7cf0e1 ("rcu: Fix rcu_read_unlock() deadloop
-     due to softirq", upstream d41e37f26b31) reverted        boots
-   6.1.195-rt75 with both reverted          boots; 10 plain
-                                     reboots and 5 full
-                                     system reboots OK,
-                                     the board's
-                                     application runs
+Changes in v3:
+- Patch 2: do not set PFERR_PRIVATE_ACCESS for reserved-bit #NPFs on
+  SEV-SNP.  An encrypted access (PFERR_GUEST_ENC_MASK) to a GPA with an
+  MMIO SPTE installed via a shared access would otherwise reach
+  KVM_BUG_ON(error_code & PFERR_PRIVATE_ACCESS) in kvm_mmu_page_fault()
+  through the fallthrough (Sashiko High review of v2).
 
-We reverted the follow-up only because it depends on 6b552ffd21f9. We did
-not test reverting 6b552ffd21f9 on its own (on top of d36d8a7cf0e1).
+Changes in v2:
+- Do not report KVM_INTERNAL_ERROR_DELIVERY_EV early from
+  handle_ept_misconfig() / npf_interception().  On
+  X86EMUL_UNHANDLEABLE_VECTORING, skip only the KVM_FAST_MMIO_BUS shortcut
+  and fall through to kvm_mmu_page_fault(); active MMIO SPTEs reach the
+  emulator, which prepares the delivery-vectoring exit (Sashiko review).
+- Selftest: reuse struct desc_ptr/set_idt(), sizeof(struct idt_entry),
+  shared UD_VECTOR and TEST_ASSERT_KVM_EXIT_REASON(), accept ndata >= 4,
+  report diagnostics through ksft_print_msg(), and use kselftest TAP
+  wrappers (Sashiko low-severity review).  The test remains standalone
+  because it needs hang detection and primed-MMIO-SPTE coverage.
 
-We also ruled out the backlog NAPI threads that are new in rt71 (hang
-with them disabled).
+Link: https://lore.kernel.org/all/20261220144818.1169-1-ndokutovich@gmail.com/
+Link: https://lore.kernel.org/all/20261220171229.35156-1-ndokutovich@gmail.com/
+Link: https://lore.kernel.org/all/20261220194038.58967-1-ndokutovich@gmail.com/
+Link: https://sashiko.dev/#/patchset/20261220194038.58967-1-ndokutovich@gmail.com
 
-The same 6.1.195-rt75 kernel source (different config, CONFIG_SMP=y, four
-cores, i.MX6) runs without problems on another board of ours.
+Fixes and dependencies:
+- Patch 1: Fixes: 47ef3ef843c0 ("KVM: VMX: Handle event vectoring
+  error in check_emulate_instruction()")
+  (added X86EMUL_UNHANDLEABLE_VECTORING to the pre-existing
+  handle_ept_misconfig() pre-check).
+- Patch 2: Fixes: 01cde4eaaecaf ("KVM: SVM: Add support for expedited
+  writes to the fast MMIO bus")
+  (v7.0 fast-MMIO caller; before it npf_interception() did not call
+  svm_check_emulate_instruction()).
+- Patch 3: Fixes: 7bd7ff99110a ("KVM: SVM: Handle event vectoring
+  error in check_emulate_instruction()")
+  (v6.14 TYPE_MASK predicate).
+Patch 3 fixes the SVM predicate used by patch 2's vectoring check; take
+patch 2 before patch 3.
 
-What we think happens (unconfirmed)
------------------------------------
-Before the backport, rcu_read_unlock_special() on PREEMPT_RT (without
-CONFIG_RCU_STRICT_GRACE_PERIOD) set up defer_qs_iw with init_irq_work(),
-so the handler ran from the irq_work kthread. The 6.1 backport always uses
-IRQ_WORK_INIT_HARD(), so on RT the handler now runs in hard interrupt
-context. And when it interrupts an RCU read-side critical section
-(rcu_preempt_depth() > 0) it sets defer_qs_iw_pending back to
-DEFER_QS_IDLE, so the work gets queued again. On a single CPU we suspect
-this turns into an endless queue/run cycle in interrupt context. We have
-not confirmed this with a trace: the board has no JTAG, and the hang
-stops all console output.
+Tested on base d36794e01533.  The Intel VMX logs below are from the
+earlier commit 8bf5614ff01b ("KVM: selftests: Test EPT misconfig/NPF
+during event vectoring") #15 build with the original 1-case selftest:
+- unpatched kernel: not ok 1 KVM_RUN timed out during EPT misconfig/NPF run
+  (EPT misconfig/NPF vectoring loop), PROBE_RC=1
+- patched kernel: # KVM_EXIT_INTERNAL_ERROR suberror=3 ndata=5
+  data[1]=0x31 data[3]=0x700000060,
+  ok 1 EPT_MISCONFIG_VECTORING_RESULT=PASS, PROBE_RC=0
 
-The commit message says "[neeraj: Apply Frederic's suggested fix for
-PREEMPT_RT]". Is the 6.1 backport missing a prerequisite, or does it need
-an RT-specific adjustment for 6.1? We are happy to test patches.
+Runtime-tested on an AMD Ryzen 5 7600 bare-metal host with the patched
+commit b1ac9a6291fd ("KVM: selftests: Test EPT misconfig/NPF during
+event vectoring") #26 and the 2-case selftest (KVM_AMD built-in):
+- #UD: suberror=3 ndata=5 data[0..3]=0x700000060/0x400/0x10000000d/
+  0x700000060, ok 1 EPT_MISCONFIG_VECTORING_RESULT=PASS
+- external interrupt: suberror=3 ndata=5 data[0..3]=0x700000200/0x400/
+  0x10000000d/0x700000200, ok 2
+  EPT_MISCONFIG_VECTORING_EXT_IRQ_RESULT=PASS, EXIT=0
+- SEV/SEV-ES/SEV-SNP remain compile-tested only (no SEV-SNP host).
 
-Not tested: a 6.1.191 kernel without PREEMPT_RT on this board, and
-mainline or newer -rt series.
+Nikolai Dokutovich (4):
+  KVM: VMX: Report event vectoring error on EPT misconfig
+  KVM: SVM: Report event vectoring error on NPF
+  KVM: SVM: Check EXITINT_INFO valid bit when deciding if vectoring
+  KVM: selftests: Test EPT misconfig/NPF during event vectoring
 
-Config (relevant parts)
------------------------
-   ARM, sama5_defconfig based, Cortex-A5 single core
-   # CONFIG_SMP is not set
-   CONFIG_PREEMPT_RT=y
-   CONFIG_PREEMPT_LAZY=y
-   CONFIG_TREE_RCU=y
-   CONFIG_PREEMPT_RCU=y
-   CONFIG_RCU_BOOST=y
-   # CONFIG_RCU_EXPERT is not set
-   # CONFIG_RCU_STRICT_GRACE_PERIOD is not set
-   CONFIG_IRQ_WORK=y
-   CONFIG_HZ_PERIODIC=y
-   CONFIG_HZ=1000
-   CONFIG_CPU_IDLE=y (no SoC cpuidle driver)
+ arch/x86/kvm/svm/svm.c                        |  10 +-
+ arch/x86/kvm/vmx/vmx.c                        |  11 +-
+ tools/testing/selftests/kvm/Makefile.kvm      |   1 +
+ .../kvm/x86/ept_misconfig_vectoring_test.c    | 191 ++++++++++++++++++
+ 4 files changed, 208 insertions(+), 5 deletions(-)
+ create mode 100644 tools/testing/selftests/kvm/x86/ept_misconfig_vectoring_test.c
 
-Full config available on request.
 
-#regzbot introduced: 6b552ffd21f9
-
-Thanks,
-Sebastian Dreyssig
-
+base-commit: d36794e015336c3d3a3778e05a34d58dc3a0ebf6
+-- 
+2.43.0
 
