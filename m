@@ -1,57 +1,97 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=192.99.251.43
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.172
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797993905;
-	b=ERfF+oBoc0K8Q/YrsLWNWrfkpzmcMtHxfpC3BSvyAaxhUHQ3X6NyRa0p3KO0GwGQNUrk
-	 XKeFS9dEdbZwFXoVZK2rIiMY8dvvfRmM7vuGe2Szr3oviBGk+sx+4h3uiW6gFtOJmX8Sr
-	 7PVpVNfL1dek85+lfwO1e22xFhVpVABz92C4QuygvT3L4bEoHBOHrxMU54/x+rdX21UFj
-	 0quuy9c2BlUhftbzINYsBlPQAQDC3MHBVPkb58JjXDWcZqYlCKy+kQTPgNM8IcAY8bh8Q
-	 QXRO4TlNfwLHwoPsdm/JjPAOfyAeX3iw1Q7MKeQ8tUFmfX/f54Cvln+N5Ioc/04nzyA==
+	t=1797994588;
+	b=m6q0PcqpJ3lMzErb5BzpByy0KJIzRcsEg8mHqjVqoN9GVdj/5eDeRj655yJJqv3yRDQu
+	 xdAi6cEfd2TiffdHpmY6Ur7HFNSZw6YP40SEtUgbuz/WOj83sj/vLxpN9jCXUhJret1DM
+	 a/jCbf2crU65XyZYoZyOoSiIpB6bCMwlHtUwdUQu4sROwHPLEKkKHfFXgj6ubyKYqMAPP
+	 q9L8UI1A8NbkDblQ+169tejtZQuix/UqkeNO0AgiA1nAGvhyRjA9yzuig2hC+aOpC+IzM
+	 bR3Up5S2ScJRIEoF0p7WvMO2cYanAiRKMVM9UbSz9Fq9HdoedxPGbuKEr01WPHzQd4Q==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797993905;
-	h=DMARC-Filter:Received:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
-	 MIME-Version:Content-Transfer-Encoding:DKIM-Signature;
-	bh=yyOfhtsDmMiLdq2i+IwRis3lA1jItJ33izO0goYOxXQ=;
-	b=wSWwA2Oc1sijnsR4K9wBUjcin81cCUkS4jpUE70ialMTEoPOxqxmKyjD+tsJcM5FWsNq
-	 4rFNqTJGzsFDk5KW07sH/bTJjtCxm9Tu5enrqKJOMUl0qpv6lm2cavfrGdbkwrTazYwxo
-	 MpPrzFlMme5vPE74CbFtA9S/HnoZNp7VTK4W5yq95Duquo7yj/JARujk97IjXwRemkI9V
-	 NLhbbrzu2lzgoBA+eQ8gHTWqNX7KtBkgJNZoHlcOpF9uY7lgUthrj85uWWxvzvce4Svjh
-	 StNqev0n/LNwoQwW2+LE9paqA0Yzscrrf7BoBMS3vfe4jNWewq7NIGbkSx1OwdYS13Q==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797994588;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 Date:Message-ID:From:To:Cc:Subject:In-Reply-To:References:
+	 MIME-Version:Content-Type:Content-Transfer-Encoding:
+	 Content-Disposition;
+	bh=y+LP1DzJF1/8LxoG2Ycn9t1siMG4Hj72hU7udVaZPnw=;
+	b=otfCUH5Ma/GfZTIwrGzHO/bjPXunqxBh9IGGYWBTc7zPfJBQMbUdgwLVfXjTK6BApn1E
+	 vqpw+iGm4Q/G+BUijLj2XpRuvK1HBkva4V/ZUM5WVkD/djS1cYY5GWYxdPjcuUr+wzleh
+	 VaNGNNASviVxoflBIrUrybXDUIHNlK1efssh8iSTUBmfRYlQruR/4ABfZ28prlEzDP6xg
+	 7wzzSdkB8BBZv5RaE3McDllGg1CWuBQtEVN0+Fk+NF/mvi6nBu6ouKtGjGrjqtcpfFxFw
+	 7fVEscyqfbWLrBo97rGfg2AuxhkXPEnpVNTGiW2EUGWs/6EpwSiWXiB+7NA3uaHGYVA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=fyffe.ca;
-	spf=pass smtp.mailfrom=fyffe.ca;
-	dkim=pass header.d=fyffe.ca header.i=@fyffe.ca header.a=rsa-sha256 header.s=20180930 header.b=Oq9XgXyO;
-	arc=none smtp.remote-ip=192.99.251.43
-Received: from mail.itperspective.ca (mail.itperspective.ca [192.99.251.43])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id 9EE6D606A333
-	for <regressions@lists.linux.dev>; Wed, 23 Dec 2026 02:45:04 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 9EE6D606A333
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=fyffe.ca
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=fyffe.ca
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=NoZqWPLm;
+	arc=none smtp.remote-ip=74.125.82.172
+Received: from mail-dy1-f172.google.com (mail-dy1-f172.google.com [74.125.82.172])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	(No client certificate requested)
+	by smtp.subspace.kernel.org (Postfix) with UTF8SMTPS id 95C03606A31A
+	for <regressions@lists.linux.dev>; Wed, 23 Dec 2026 02:56:27 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 95C03606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=fyffe.ca header.i=@fyffe.ca header.a=rsa-sha256 header.s=20180930 header.b=Oq9XgXyO
-Received: from gentoosaurus.woody.pithed.org (bras-base-toroon0569w-grc-50-184-147-187-18.dsl.bell.ca [184.147.187.18])
-	by mail.itperspective.ca (Postfix) with ESMTPSA id 300AD80060;
-	Tue, 22 Dec 2026 21:45:03 -0500 (EST)
-From: Ian Fyffe <kernel@fyffe.ca>
-To: netdev@vger.kernel.org,
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=NoZqWPLm
+Received: by mail-dy1-f172.google.com with SMTP id 5a478bee46e88-38af265f23cso2640825eec.1
+        for <regressions@lists.linux.dev>; Tue, 22 Dec 2026 18:56:27 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1797994587; x=1798599387; darn=lists.linux.dev;
+        h=content-disposition:content-transfer-encoding:content-type
+         :mime-version:references:in-reply-to:subject:cc:to:from:message-id
+         :date:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=y+LP1DzJF1/8LxoG2Ycn9t1siMG4Hj72hU7udVaZPnw=;
+        b=NoZqWPLmc8BNkp1+e38FsIPx+GcPPMAKOh9ZTaFxzcLtEEkoOrTMqGj277ZzD7QXnU
+         sWI/F7ppnw3plaxnZuNJGBs1XdpP4X2tUL5wvquLt2eaohKlQhn7LSrZmd2oM2k4ULBS
+         kwY46j5U7ui6XvfdmG075vHCGxy9rDPwm0ZSXqw/Git9yAhsvS7htIMN0A6/53GLYF4U
+         5UE1GDCAeKGX6Pc/4wDZea/Jl2OJF/mV3Sm4wHbBofQwkLdo6l4Blnqaj1JjkQCtAgDY
+         W42xA47GH59JbBxAu0zBnrROwa+5QHRg8Qgqc8a5aNVku74r7V0KiNBiunpLekLEUAXT
+         iNNA==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797994587; x=1798599387;
+        h=content-disposition:content-transfer-encoding:content-type
+         :mime-version:references:in-reply-to:subject:cc:to:from:message-id
+         :date:x-gm-gg:x-gm-message-state:from:to:cc:subject:date:message-id
+         :reply-to:content-type;
+        bh=y+LP1DzJF1/8LxoG2Ycn9t1siMG4Hj72hU7udVaZPnw=;
+        b=C5WJ7daHzMQVNAQ3X0/8doLk1o5R2bGwf1fpJhBxBTyGgI13sN2bqNuEmCSI2cWdt8
+         vqW71LBwux/eWdQDzcTQf7f0svAq4G3TyS8bn7lEBaYhhcHo0FAYCodzD/kKJVHit+vX
+         I2nzWgB7Jt20Jvk1/w0deL8CsBFaqufMeL3Zk+qkNrMcwcmXqNNyyowbfNhzccSUqcP0
+         zwBo5Nml1jS5K/GujId519HmSvpI5wCz/6E52wp2fn67TfX/7/r1i3475LxjcG/7YEe7
+         PiW6CiTJ0W+U/0B4d8EWeoyK1MukZGmsZG2PXe/a1mRnX4xsSC9iJIvH5tgbCN+6fEZ/
+         PECQ==
+X-Forwarded-Encrypted: i=1; AL+hErGOaRaVpjml87mbaJNuDHJmBkt3YcqXwXuYkHyEkdJBJDMjn9Q4hgqFTeaMDPHfgRVPrjZLK0SBYQlvNQ==@lists.linux.dev
+X-Gm-Message-State: AB4q+uGkDmhJOAjPRMExHmnwwyiU+1Wn0PRNwkGw6QJUvKgjswQ5X0lj
+	5rESh2g2j8z/I213+Tt+2Jjcpcu565Z0c4xDYuch8gzHtwsOqmn6caY3
+X-Gm-Gg: AZFdTZdjkYve7HI/+g0PKSAsA1emS1DZd73St1aftuPKVdmdG/U3v1FKh5MCix6i3Ra
+	WLbc9bZA/KvNtR9df+TevCNq8rA6YwFCIF5HN+7jxNC+lMljfKraBxz8xQ+u3+lHTW86+C1ChDJ
+	lfYYdtBheuRkuCfp0x5ixy0aIE2jKitEKSmFoczd++6M/HJi6Jo8TKwnWS+9fAsVxuR+tzaQd3M
+	Knxh6qkb/3mA+x/FZrHpvX1oDUTW3redN0Rpaklbs7OxxqSldkn18/goN2iyEZkWPCGSfLYn6dI
+	bHhY6vVSr5vlpSS9NpNasB93cP+P0AXw50VSCrPBr7hfDn0ZJLys2Kg/1V+5o7G14TYsmEWUjU5
+	KJbgctSjaIIaDXdW4bqxxmAn1smRmSJ7oKdJSxKYyTCJdrLl8iJEfCQPOP60dLUu/QZKN/py8WD
+	XJqy/7i9ysCX0UdqWL6IKRFdeKjHCiKJgsbO4m7eDjuJNr1oNWy8tiFecIk5aeDXNjOAO74KFeJ
+	KZFbeLASoEqAmJTVAwMLcIt2rzzvoh3yUwAf/i9z/327Ed/I89XcTsaX7ZLmdVGs5zjzjwjzJwT
+	6OOKyISMRzQHIS47y779FxiSb0ZyKUPK4ZXHwhBDNaSBO0lwq7N/OYzZKri6ZPlOHtmnYPhz343
+	HCQGaVYKR8GVRZ7A=
+X-Received: by 2002:a05:7300:80d6:b0:387:474a:c46c with SMTP id 5a478bee46e88-38b1834725fmr5386280eec.12.1797994586568;
+        Tue, 22 Dec 2026 18:56:26 -0800 (PST)
+Received: from localhost ([2a00:79e0:2ebe:8:4f41:b0b6:750d:5ed9])
+        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-38a9a3376d4sm40300256eec.13.2026.12.22.18.56.25
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Tue, 22 Dec 2026 18:56:25 -0800 (PST)
+Date: Tue, 22 Dec 2026 18:56:25 -0800
+Message-ID: <65a3ddc61df62e23f8f8025ef7b63f08@gmail.com>
+From: Dmitry Torokhov <dmitry.torokhov@gmail.com>
+To: naor livne <naorlivne@gmail.com>
+Cc: lovekeshsolanki00@gmail.com,
+	István Bosznai <istvan@bosznai.hu>,
+	linux-input@vger.kernel.org,
 	regressions@lists.linux.dev
-Cc: Heiner Kallweit <hkallweit1@gmail.com>,
-	nic_swsd@realtek.com,
-	Andrew Lunn <andrew+netdev@lunn.ch>,
-	"David S. Miller" <davem@davemloft.net>,
-	Eric Dumazet <edumazet@kernel.org>,
-	Jakub Kicinski <kuba@kernel.org>,
-	Paolo Abeni <pabeni@redhat.com>,
-	Russell King <linux@armlinux.org.uk>,
-	Javen Xu <javen_xu@realsil.com.cn>,
-	Brian Norris <briannorris@chromium.org>,
-	Thorsten Leemhuis <linux@leemhuis.info>,
-	Ian Fyffe <kernel@fyffe.ca>,
-	stable@vger.kernel.org
-Subject: [PATCH net v2] r8169: suspend and resume phylink during system sleep
-Date: Tue, 22 Dec 2026 21:44:27 -0500
-Message-ID: <20261223024427.8663-1-kernel@fyffe.ca>
-X-Mailer: git-send-email 2.56.1
+Subject: Re: [REGRESSION] Input: synaptics - ThinkPad T490 (LEN205b, TM3471-010) misses short taps over RMI4/SMBus
+In-Reply-To: <CA+zHp_YbGLDNzascC7mDwS5u_Bag=kiV4Q_KB+tRbF=RWNr-Lw@mail.gmail.com>
+References: <CA+zHp_bnBpWbnU3nhFQYvubbAG58XDy+sfUP3DLJpJEYGcjxwQ@mail.gmail.com> <728ed94266ddb69bcfaca30d9fe23678@gmail.com> <CA+zHp_YbGLDNzascC7mDwS5u_Bag=kiV4Q_KB+tRbF=RWNr-Lw@mail.gmail.com>
 X-Mailing-List: regressions@lists.linux.dev
 List-Id: <regressions.lists.linux.dev>
 List-Post: <mailto:regressions@lists.linux.dev>
@@ -61,171 +101,47 @@ List-Unsubscribe: <mailto:regressions+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:regressions+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=fyffe.ca; s=20180930; t=1797993903; bh=yyOfhtsDmMiLdq2i+IwRis3lA1jItJ33izO0goYOxXQ=; h=From:To:Cc:Subject:Date:Message-ID:MIME-Version:Content-Transfer-Encoding; b=Oq9XgXyOJjvr//cO1aKpBQ1Cy2m7Zp4yEm1OGDwuCl147Dq3YApG7oE1QiBO9Y+BoSuyC9zPsLhv+6/FZ+N9OlYNHHdZeR1EwmMl/ssEGzRrwQX3rnLi1RR2aeQ27HKZySPiOYQoIRH3yTgUHrc+ULUCAxiRyQ15z20bBhAmcZ0=
+Content-Type: text/plain; charset=us-ascii
+Content-Transfer-Encoding: 7bit
+Content-Disposition: inline
 
-I noticed SMB transfers topping out at about 12 MB/s after resume on an
-RTL8125B. With Wake-on-LAN disabled, a link that was up at 2.5Gbps
-before suspend to RAM comes back at 100Mbps, and no link change is
-logged across the resume. A 1Gbps link drops to 100Mbps the same way. I
-reproduced this on v7.4, net and net-next, and on a second machine
-running Ubuntu's 7.0 kernel, which has the phylink conversion
-backported.
+On Tue, Dec 22, 2026 at 02:37:26AM +0200, naor livne wrote:
+> F01 defaults on the T490 (LEN205b, TM3471-010, fw id 2867793):
+>
+>   rmi4_f01 rmi4-00.fn01: F01 defaults: ctrl0=0x80 adj_doze=1
+> adj_holdoff=1 doze_interval=3 wakeup_threshold=25 doze_holdoff=0
+>
+> and with the override:
+>
+>   rmi4_f01 rmi4-00.fn01: Overrode F01 doze_interval=6
+>
+> Short answer: doze_interval=6 looks like it fixes it, but only one run
+> compares it directly with the default, so treat this as a strong
+> indication, not proof.
+...
+> The direction of the fix surprised me. If doze_interval is in units of
+> 10 ms, as rmi_f01.c says, 6 means the pad checks for a finger every
+> 60 ms instead of every 30 ms while dozing. I'd have expected a longer
+> interval to miss more short taps, not fewer. Maybe the firmware reads
+> this register differently or I misunderstood something, but I can't
+> tell from here.
 
-After resume, mii-tool shows that the PHY only advertises 10Mbps and
-100Mbps modes, although the link partner still offers 1000baseT-FD.
-mii-tool can't show 2.5Gbps, but that mode appears to be lost too, as
-the link doesn't come up at that speed. ethtool still lists the faster
-modes because it reports phylib's copy. Setting the advertisement again
-with ethtool restores 2.5Gbps without taking the interface down.
+Thanks for running the test and capturing the defaults. Both
+doze_interval=3 and doze_holdoff=0 match what was reported on LEN2073.
 
-Before commit 8a3c76523e44 ("r8169: add support for phylink"),
-rtl8169_down() called phy_stop() and rtl8169_up() called phy_start(),
-which makes phylib write the advertisement back to the PHY. These
-functions run during system suspend and resume also. The phylink
-conversion moved the stop and start calls to the close and open paths,
-so with WoL disabled, nothing restores the advertisement on resume. And
-since r8169 sets mac_managed_pm, phylib doesn't do it either.
+I double-checked rmi_f01.c and it matches the RMI4 F01 register layout
+and units, with doze_interval in 10 ms units followed by
+wakeup_threshold and doze_holdoff in 100 ms units. That rules out a
+driver offset bug and points to a TM3471 firmware quirk, especially
+since doze_interval=6 gave PS/2-like 57-91 ms taps.
 
-Call phylink_suspend() and phylink_resume() during system sleep if the
-interface is running. As in v7.3, this stops the PHY before shutting
-down the MAC.
+Could you please try doze_interval=1 and doze_interval=10 or 20 with the
+module you already built? That should tell us whether the firmware
+interprets this register differently or whether 3 specifically
+misbehaves. If those are inconclusive, we can test a non-zero
+doze_holdoff next since it defaults to 0.
 
-Stopping the PHY clears the link partner's advertisement, which
-phylink_speed_down() needs to reduce the link speed for WoL. Move that
-call out of rtl_prepare_power_down() so that it runs before phylink is
-stopped. Runtime suspend and shutdown still reduce the speed. Closing
-the interface no longer tries to, because phylink was already stopped
-there and the call had no effect.
+Thanks.
 
-Pass false for mac_wol even with WoL armed. The PHY is reset on resume,
-so it needs the full restart. With mac_wol set, phylink restored the old
-link state instead, and the carrier stayed up after the cable was pulled
-during sleep. The PHY stays powered for WoL because phy_suspend() leaves
-it alone while wol_enabled is set.
-
-With this patch, the RTL8125B comes back at 2.5Gbps with WoL disabled
-and enabled, and a 1Gbps link comes back at 1Gbps. With WoL enabled, the
-link drops to 10Mbps during sleep and a magic packet still wakes the
-machine, both from sleep and from poweroff. If the cable is pulled
-before or during sleep, the link returns at 2.5Gbps once it is plugged
-back in. I also checked suspending with the interface down and bringing
-it up afterwards. A kernel with CONFIG_PROVE_LOCKING and
-CONFIG_DEBUG_ATOMIC_SLEEP enabled showed no warnings from this code. I
-did not run the networking selftests, as they don't appear to cover
-suspend.
-
-Claude Code analyzed the source, wrote the patch and ran the build
-checks. Codex and Claude also reviewed it and drafted parts of this
-description. I reproduced the bug, ran the hardware tests, reviewed the
-change and edited the description.
-
-Fixes: 8a3c76523e44 ("r8169: add support for phylink")
-Cc: stable@vger.kernel.org
-Signed-off-by: Ian Fyffe <kernel@fyffe.ca>
----
-v2:
- - Do the WoL speed-down before stopping phylink. In v1 it ran after,
-   so the link stayed at full speed during sleep (Sashiko).
- - Explain why the link drops to 100Mbps. v1 said both ends still
-   advertise 2.5Gbps, but that came from ethtool, which doesn't read
-   the PHY.
- - Explain why mac_wol is false.
-
-I couldn't reproduce the slow link after a runtime resume, so v2 doesn't
-restart the PHY there.
-
-v1: https://lore.kernel.org/netdev/20261218010636.260827-1-kernel@fyffe.ca/
-
- drivers/net/ethernet/realtek/r8169_main.c | 30 ++++++++++++++++++++---
- 1 file changed, 26 insertions(+), 4 deletions(-)
-
-diff --git a/drivers/net/ethernet/realtek/r8169_main.c b/drivers/net/ethernet/realtek/r8169_main.c
-index 0d51ac9123..4aa5075765 100644
---- a/drivers/net/ethernet/realtek/r8169_main.c
-+++ b/drivers/net/ethernet/realtek/r8169_main.c
-@@ -3001,10 +3001,8 @@ static void rtl_prepare_power_down(struct rtl8169_private *tp)
- 	    tp->mac_version == RTL_GIGA_MAC_VER_33)
- 		rtl_ephy_write(tp, 0x19, 0xff64);
- 
--	if (device_may_wakeup(tp_to_dev(tp))) {
--		phylink_speed_down(tp->phylink, false);
-+	if (device_may_wakeup(tp_to_dev(tp)))
- 		rtl_wol_enable_rx(tp);
--	}
- }
- 
- static void rtl_set_tx_config_registers(struct rtl8169_private *tp)
-@@ -5923,6 +5921,16 @@ rtl8169_get_stats64(struct net_device *dev, struct rtnl_link_stats64 *stats)
- 	pm_runtime_put_noidle(&pdev->dev);
- }
- 
-+/*
-+ * Reduce the link speed for WoL. Must run before phy_stop(), which clears
-+ * the link partner's advertisement that phy_speed_down() needs.
-+ */
-+static void rtl_wol_speed_down(struct rtl8169_private *tp)
-+{
-+	if (netif_running(tp->dev) && device_may_wakeup(tp_to_dev(tp)))
-+		phylink_speed_down(tp->phylink, false);
-+}
-+
- static void rtl8169_net_suspend(struct rtl8169_private *tp)
- {
- 	netif_device_detach(tp->dev);
-@@ -5951,6 +5959,10 @@ static int rtl8169_suspend(struct device *device)
- 	struct rtl8169_private *tp = dev_get_drvdata(device);
- 
- 	rtnl_lock();
-+	rtl_wol_speed_down(tp);
-+	/* mac_managed_pm is set, so phylib won't stop the PHY for us */
-+	if (netif_running(tp->dev))
-+		phylink_suspend(tp->phylink, false);
- 	rtl8169_net_suspend(tp);
- 	if (!device_may_wakeup(tp_to_dev(tp)))
- 		clk_disable_unprepare(tp->clk);
-@@ -5962,6 +5974,7 @@ static int rtl8169_suspend(struct device *device)
- static int rtl8169_resume(struct device *device)
- {
- 	struct rtl8169_private *tp = dev_get_drvdata(device);
-+	int ret;
- 
- 	if (!device_may_wakeup(tp_to_dev(tp)))
- 		clk_prepare_enable(tp->clk);
-@@ -5972,7 +5985,14 @@ static int rtl8169_resume(struct device *device)
- 	if (rtl_is_8116af(tp))
- 		rtl_lowpower_hidden_functions(tp->pci_dev);
- 
--	return rtl8169_runtime_resume(device);
-+	ret = rtl8169_runtime_resume(device);
-+
-+	rtnl_lock();
-+	if (netif_running(tp->dev))
-+		phylink_resume(tp->phylink);
-+	rtnl_unlock();
-+
-+	return ret;
- }
- 
- static int rtl8169_runtime_suspend(struct device *device)
-@@ -5986,6 +6006,7 @@ static int rtl8169_runtime_suspend(struct device *device)
- 
- 	rtnl_lock();
- 	__rtl8169_set_wol(tp, WAKE_PHY);
-+	rtl_wol_speed_down(tp);
- 	rtl8169_net_suspend(tp);
- 	rtnl_unlock();
- 
-@@ -6002,6 +6023,7 @@ static void rtl_shutdown(struct pci_dev *pdev)
- 	struct rtl8169_private *tp = pci_get_drvdata(pdev);
- 
- 	rtnl_lock();
-+	rtl_wol_speed_down(tp);
- 	rtl8169_net_suspend(tp);
- 	rtnl_unlock();
- 
-
-base-commit: 3c6ab409dff7480e596f2d1e1e5e29bd583e2d26
 -- 
-2.56.1
-
+Dmitry
