@@ -1,95 +1,56 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.173
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=115.124.30.100
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797997190;
-	b=xKtHShAvThUJYqXvJ3XoJpYOe9SWL0n5CKQAzcpusTojewqRjFN4qUf/KvYVuT7eygeR
-	 cSmhkpIBcgckTH0h3yJLeVpfd1g63eCHwS1Sjba5Y2ZyIY8F+wiQNGgo72Zmpc5ftRiC/
-	 gNT9J9DLrN+i7NpBaqu5vJSl5XFVEh3+EqS8OVZdDpZbIX+DBb9sIWIRiLNUh0cJFn5qg
-	 DcuxJDu+xF1JmgOsR7v7pBSdSVv9iVHWvN8FWtOHviiHWcFCDqh8pnu9cH2fyximB/fC0
-	 +RkhDmMLtLXghyKBqyhUlnkSMEuEN1uU34CPofejOOkVIwjznNqIaYXGZoBmW6BBcSA==
+	t=1798007652;
+	b=tyGqJ+AJLpVopDhqEQ5Ko1aeMIzliJRzB1dyqbHCoalQahiRXFkaHiCOpbLHYOkmpNlq
+	 xiCASm/ZTNss+hss+pNLt5b4v8IqfekGWEseISJd+EqNVFDTDzhtC/mDWtY2EcWfDB5XX
+	 8JwMoG9Qmn++qEbEM8Yhex+SLGn5O567x6KQ1SphVV2oryvn445WD6+cSsX+/jAkGofb5
+	 Nt5xVrZg0CYgz74wi1Xd4d+cu0KcAWa9m8Oa827lLHK8A/Gtqi8lEfe8IVgaL5rqWeRH5
+	 f7jwDMN/0C+wNpvF+TmvVzEcmqMcxsgZm7+RFMCZrotZqSxb0gp33SoOXq/4NUaWUPA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797997190;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:In-Reply-To:References:Subject:Message-Id:Date:
-	 MIME-Version:Content-Type:Content-Transfer-Encoding:X-Mailer;
-	bh=WuzKuYFKqADiViNs1ovth4UTAzUhKyCvt9a+je0IPUE=;
-	b=zbN0lHsf4jTUsmJmGUlXWt5xjTtqd1UBz3uJxf02em/bKNLXBIvIpJotils2BMnKPVJR
-	 l7uInuEb8HjviFaBCWj0EGLi4Lvtc5dyBrSNFYKy7LWzI9IsXlYBn7BuVXwO+RKorrVHX
-	 4g+PPZM9nsWVI6Bf5VAqxxgfKKxk+5Zl62NSXwcJP8+hTyZT4X5yKH56nQpVr6itL5xNT
-	 0Pux3a7XMoqk9g0+iyMfzcYr15SNXLiozvB9nqg1kYj1GzGZ6KK+QaVNGYheck2UVgT6u
-	 MT6PmVrWex2E99LcUtBPR6mE5tJfbMC4DUtYJplV/im7rAM2BA07pT2waMrPKX7CO9g==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798007652;
+	h=DMARC-Filter:DKIM-Signature:X-Alimail-AntiSpam:Received:Date:From:To:
+	 Cc:Subject:Message-ID:References:MIME-Version:Content-Type:
+	 Content-Disposition:In-Reply-To;
+	bh=Ve3O4FDY02Rs5zBskFecgFPcaYG9WF90fMMLTNLeYr4=;
+	b=ysDkUgwbCh5fQ5YLmeKMeftK3bgmQqF7GtpGJAkssR6eHqUzlqAWGReOPgjbKJW+RThB
+	 ArwBWgM+Hzb8OR7rvzB2hELPeiBzMKk2ZBf1HodKvbMkyWDsXhKPhi8FqPzXA/deK1HWm
+	 hgSlEfCbxgw/EyvlePrkXS7csBLrYJfqZ17ERaLZtcff62RCKAQtZ4r/oz+xAes58OqA+
+	 vx06SIjymeKT4EbLUgmu+FsLMBfUrIzcce0ryTTxQDVNxHEFK+SYnfmtfZaBcGh64Lgr7
+	 KKWrIXWnyqUDPZlYEyRfGqjeyzGvUB3CsfZVvO7VV+gPiViZ36tcwd+InLDJYzhVGfg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=kernel.dk;
-	spf=pass smtp.mailfrom=kernel.dk;
-	dkim=pass header.d=kernel.dk header.i=@kernel.dk header.a=rsa-sha256 header.s=google header.b=qThm2zf9;
-	arc=none smtp.remote-ip=74.125.82.173
-Received: from mail-dy1-f173.google.com (mail-dy1-f173.google.com [74.125.82.173])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	dmarc=pass header.from=linux.alibaba.com;
+	spf=pass smtp.mailfrom=linux.alibaba.com;
+	dkim=pass header.d=linux.alibaba.com header.i=@linux.alibaba.com header.a=rsa-sha256 header.s=default header.b="lqJgi/bQ";
+	arc=none smtp.remote-ip=115.124.30.100
+Received: from out30-100.freemail.mail.aliyun.com (out30-100.freemail.mail.aliyun.com [115.124.30.100])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id F1C1D606A680
-	for <regressions@lists.linux.dev>; Wed, 23 Dec 2026 03:39:49 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org F1C1D606A680
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=kernel.dk
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=kernel.dk
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B82B2606A31A
+	for <regressions@lists.linux.dev>; Wed, 23 Dec 2026 06:34:11 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B82B2606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.alibaba.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.alibaba.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.dk header.i=@kernel.dk header.a=rsa-sha256 header.s=google header.b=qThm2zf9
-Received: by mail-dy1-f173.google.com with SMTP id 5a478bee46e88-3282db206d3so416187eec.0
-        for <regressions@lists.linux.dev>; Tue, 22 Dec 2026 19:39:49 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=kernel.dk; s=google; t=1797997189; x=1798601989; darn=lists.linux.dev;
-        h=content-transfer-encoding:content-type:mime-version:date:message-id
-         :subject:references:in-reply-to:cc:to:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=WuzKuYFKqADiViNs1ovth4UTAzUhKyCvt9a+je0IPUE=;
-        b=qThm2zf9aSKISN4rQ00xS2FBzpGQdWEWDr2CHnc+9WM/MwSOoewQz96fKjbEnN9X/9
-         XL7Qal+OptK0dwMqjKwCXpTqOchNfOvnfiRKPGvBtRenT3bNG+mhJBb00x5RFG5FgJIb
-         acO0Uw7bCCI+YnENulLMZRf9hKMUo3Ji7+ozIGB3VrXoWp825Yabu12WoiZ2SjzRHGep
-         hym7+QXasGPVnEUO51c9Y/AdToK2c0WyuhC86xiBkgeSzN9izhAOzVjlU/UvgjE0S83D
-         mqKgRY5MJ+UHb7f/OvSgNVoNZS16L2Z3pkH4OII3cj0fwLIncE3QiNkq3rkhwPVzmht0
-         ODDA==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797997189; x=1798601989;
-        h=content-transfer-encoding:content-type:mime-version:date:message-id
-         :subject:references:in-reply-to:cc:to:from:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=WuzKuYFKqADiViNs1ovth4UTAzUhKyCvt9a+je0IPUE=;
-        b=M9B3iXfV4sIT0smipPik6XXRV/4oOCMHO7ucbnfdQAWTe/sa8X2fsxGZ7VFNl2+hPz
-         Fzpn1IZwoUf3lOIpaZPdw1st+VPrsdV+g4mb/zPvTz+3iR4gsF9r02Ttwd0TkCoyIW60
-         ugNFk1oNb4iaM4Byn9GheOS0gVA48LOTEcIkUxZ0MMKg74GHY0GPtZf8c3/NNeHTkW7u
-         RXxHuOgT2JIBpjqDpEiaqCoC54Geh/y4ROqeSiS52s73MiFw11Qim8ItLDC9vRHCzE4a
-         bOoWhHa3bY0VIC+uvCIsfV0l5GWhE4gxSDaLkO8otooNAVrWdNpgPrNZBpHhuj7gJivA
-         wo/A==
-X-Forwarded-Encrypted: i=1; AL+hErH/SCytv9v/+VQGZJ6gYFKhLnfsWuVSLU3hAegw/5c4vSphiNCgJZIxxxOtFA2YebzM5o3gEc0t0C7iww==@lists.linux.dev
-X-Gm-Message-State: AB4q+uGchGGhoum0p+Nf6HQq4r2EJevNzeRmu7yGD043/9HQ9oWJKavi
-	4gi497y0Nvj0bK1kmndcw9bo3NYhdKoQfJspx0V4BwuY5Cnw9LZU8glC7ia+B0Abk/A=
-X-Gm-Gg: AZFdTZeRkJIrSmKph2i4OE4wsCxmGHMXhQ/KLLrkHJQ7/0NxyQkC+HyV46/f0ie9yy8
-	RI/xO8+cH5G/5mM3vhbj4iWcWcDetrTSn5tKMyYBqCMBKo2FSWmf2r2bcCyohKbOFKaHjr3yBXJ
-	zW/I+EBJI0mq4Dfm+S0e6Jb1BjioH3/7ik/OWhhM5pQM7x2oKcz1IA9tUbwiu4Isc+q6oYz9g0a
-	CQgZa1t8DGTI+auazBn/V27S1fHoHwzSQQmyyNjucHSXgMgoKLllyME/4O/SvGa6Md4a8c0l9gp
-	wsl6W3yGNiPxRgP+yUR0eXGMWjRz8onqWHKpA9FCr2RT3dx7OtmzVQaumHCP4AfAgwUhYY2CMuA
-	isXa6cKFxEXBb+MMa9Y0uzzjqZUw0G5RmYjY5CPfSbeIA/E6DZECq+vgzJZwTlZsg+pRVqJKEGb
-	6rljJoVu6K38TGkm+CL9Y4k+lAnrCGVzon+E+qeruCg5PPg03meBdiIfjv6nNBVdypbkZDSs9Ow
-	0D+fIV/OHfNECQ5sv03aOV+HT8JZNVefHhqGw0dyerQGN2Hf1fHIUYoNLVgpx49fVr5rOgZOWwh
-	bXM2LX2U8eKEVFBYj5PhoVvR5oeH5gmi3AbhcH+/lRcB1haSvCHDB2yhCAyjfn2gK9tz9i5x201
-	x458jmOlgN1JV+suzoJldql0ntREWMojtyGkXjuFFw64TdrGpc6j93+y4uhSFohre474WvOYYGZ
-	0Fwq6KP37Fd+uJw3kBlQ==
-X-Received: by 2002:a05:693c:41cc:10b0:38a:aff9:7220 with SMTP id 5a478bee46e88-38b2796e5b9mr3885955eec.21.1797997189013;
-        Tue, 22 Dec 2026 19:39:49 -0800 (PST)
-Received: from [192.168.1.142] ([198.8.77.135])
-        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-38a9a338226sm38139555eec.14.2026.12.22.19.39.48
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Tue, 22 Dec 2026 19:39:48 -0800 (PST)
-From: Jens Axboe <axboe@kernel.dk>
-To: Matyas Hurtik <matyas.hurtik@cdn77.com>
-Cc: io-uring@vger.kernel.org, regressions@lists.linux.dev
-In-Reply-To: <31003f9b0389f1a59a6de0985d66f1925e448879.1797991871.git.matyas.hurtik@cdn77.com>
-References: <31003f9b0389f1a59a6de0985d66f1925e448879.1797991871.git.matyas.hurtik@cdn77.com>
-Subject: Re: [PATCH 1/2] io_uring: retry running local task_work when a
- push gets in the way
-Message-Id: <179799718845.12964.2026577012291676248.b4-ty@b4>
-Date: Tue, 22 Dec 2026 20:39:48 -0700
+	dkim=pass (1024-bit key, unprotected) header.d=linux.alibaba.com header.i=@linux.alibaba.com header.a=rsa-sha256 header.s=default header.b=lqJgi/bQ
+DKIM-Signature:v=1; a=rsa-sha256; c=relaxed/relaxed;
+	d=linux.alibaba.com; s=default;
+	t=1798007648; h=Date:From:To:Subject:Message-ID:MIME-Version:Content-Type;
+	bh=Ve3O4FDY02Rs5zBskFecgFPcaYG9WF90fMMLTNLeYr4=;
+	b=lqJgi/bQeoqaN40CP+n1WjX5PL9ECApavcIREC0mEILAUAXCSDKSOc2bqCv8uC329sYuQhJ8Ph4yZD/NxUvc3mMrbF4p9xUuRXTih+vhY3K7MKMCccnSuSik9Cv6F+XPVRxIwAW8c69NVdx9xNBvXLzJxzKWZK37Xxj/+/dIw00=
+X-Alimail-AntiSpam:AC=PASS;BC=-1|-1;BR=01201311R251e4;CH=green;DM=||false|;DS=||;FP=0|-1|-1|-1|0|-1|-1|-1;HT=maildocker-contentspam033032031034;MF=yaoyuan@linux.alibaba.com;NM=1;PH=DS;RN=5;SR=0;TI=SMTPD_---0XIE7oZA_1798007646;
+Received: from localhost(mailfrom:yaoyuan@linux.alibaba.com fp:SMTPD_---0XIE7oZA_1798007646 cluster:ay36)
+          by smtp.aliyun-inc.com;
+          Wed, 23 Dec 2026 14:34:07 +0800
+Date: Wed, 23 Dec 2026 14:34:06 +0800
+From: Yao Yuan <yaoyuan@linux.alibaba.com>
+To: me@maltehorst.com
+Cc: linux-input@vger.kernel.org, dmitry.torokhov@gmail.com, 
+	regressions@lists.linux.dev, stable@vger.kernel.org
+Subject: Re: [REGRESSION] 7.3.8: JYT_NDT TrackPoint fails after s2idle resume
+ on ThinkPad T14 Gen 5 AMD
+Message-ID: <zroy6l2w6vhdpxtk3bgnhylr5gk5npd33svifbqecvbac6rug6@o7wdt7il6lg2>
+References: <c5c356b9-456b-40cb-8103-33cef0b31d31@gmail.com>
 X-Mailing-List: regressions@lists.linux.dev
 List-Id: <regressions.lists.linux.dev>
 List-Post: <mailto:regressions@lists.linux.dev>
@@ -99,41 +60,119 @@ List-Unsubscribe: <mailto:regressions+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:regressions+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 7bit
-X-Mailer: b4 0.15.2
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <c5c356b9-456b-40cb-8103-33cef0b31d31@gmail.com>
 
-On Wed, 23 Dec 2026 03:14:33 +0100, Matyas Hurtik wrote:
-> mpscq_pop() returns NULL on an empty queue, and also when a push takes
-> the tail while the last node is being detached. A run of local task_work
-> stops popping on that NULL. If it has already run as many entries as it
-> was asked to wait for, which may be none, it returns with the rest queued:
-> 
->   submitter                           producer
->   // work list: A; eventfd read
->   io_uring_enter()  // GETEVENTS, min_complete 0
->     mpscq_pop()  // head == A
->       READ_ONCE(head->next)  // NULL
->                                       io_req_local_work_add(B)
->                                         xchg(&q->tail, B)  // A
->                                         WRITE_ONCE(A->next, B)
->                                         // list not empty: no signal
->       try_cmpxchg(&q->tail, &head, &q->stub)  // fails; pop returns NULL
->     // nothing ran: no CQE, no eventfd signal
->   epoll_wait()  // on the eventfd
-> 
-> [...]
+On Sat, Dec 19, 2026 at 03:23:34PM +0800, Malte Horst wrote:
+> Hi,
+>
+> Since upgrading from Linux 7.3.7 to 7.3.8, the TrackPoint and its three
+> physical buttons intermittently stop working after resuming from suspend.
+>
+> System information:
+> - Lenovo ThinkPad T14 Gen 5 AMD (BIOS R2LET43W (1.24 ))
+> - openSUSE Tumbleweed
+> - Last known good: 7.3.7-1-default
+> - First known bad: 7.3.8-1-default
+> - Suspend mode: s2idle
+> - serio1 firmware_id: PNP: LEN0329 PNP0f13
+>
+> The TrackPoint identification changed between these kernel versions.
+>
+> On 7.3.7:
+>
+>     psmouse serio1: logips2pp: Detected unknown Logitech mouse model 4
+>     input: PS/2 Logitech Mouse
+>
+> On 7.3.8:
+>
+>     psmouse serio1: trackpoint: JYT_NDT TrackPoint firmware: 0xa1, buttons:
+> 3/3
+>     input: TPPS/2 JYT_NDT TrackPoint
+>
+> After an affected resume, the kernel repeatedly reports:
+>
+>     psmouse serio1: TrackPoint at isa0060/serio1/input0 lost
+> synchronization, throwing 2 bytes away.
+>     psmouse serio1: resync failed, issuing reconnect request
+>
+> Unbinding and rebinding the device restores full functionality:
+>
+>     echo serio1 > /sys/bus/serio/drivers/psmouse/unbind
+>     sleep 1
+>     echo serio1 > /sys/bus/serio/drivers/psmouse/bind
+>
+> My journal contains 10+ suspend/resume cycles on 7.3.7 without
+> synchronization errors and multiple failures exclusively on 7.3.8.
+>
+> I suspect commit ce8010f11f3ea ("Input: trackpoint - add new TP JYT_NDT
+> device variant id 7"), as the regression coincides with the change in device
+> identification. However, I have not tested reverting this commit.
+>
+> I currently use a systemd service to rebind the device after resume as a
+> workaround.
 
-Applied to io_uring-7.5, thanks!
+Hi,
 
-[1/2] io_uring: retry running local task_work when a push gets in the way
-      commit: 71f49a5d95abc275d5e88a1b4c475d39e5ddd4d2
-[2/2] io_uring: announce the local task_work that a run leaves behind
-      commit: 9a7d6da4783b4c4c66aba968ba07dd1e9c851c3b
+So it keep stop working until you rebind it again after s2idle ?
 
-Best regards,
--- 
-Jens Axboe
+>
+> I'm happy to provide additional logs or perform targeted tests.
+>
+> #regzbot introduced: v7.3.7..v7.3.8
+>
+> Best regards,
+> Malte
 
+> Dez 10 18:20:53 particle-8713-a3e3 kernel: Linux version 7.3.7-1-default (geeko@buildhost) (gcc (SUSE Linux) 16.2.1 20261106, GNU ld (GNU Binutils; openSUSE Tumbleweed) 2.47.0.20260921-3) #1 SMP PREEMPT_DYNAMIC Mon Nov 30 20:02:53 UTC 2026 (507a45c)
+> Dez 10 18:20:53 particle-8713-a3e3 kernel: psmouse serio1: logips2pp: Detected unknown Logitech mouse model 4
+> Dez 10 18:20:54 particle-8713-a3e3 kernel: input: PS/2 Logitech Mouse as /devices/platform/i8042/serio1/input/input2
+> Dez 10 18:37:25 thinkpad kernel: PM: suspend entry (s2idle)
+> Dez 10 18:57:21 thinkpad kernel: PM: suspend exit
+> Dez 10 18:57:22 thinkpad kernel: psmouse serio1: logips2pp: Detected unknown Logitech mouse model 4
+> Dez 10 19:15:55 thinkpad kernel: PM: suspend entry (s2idle)
+> Dez 10 19:44:09 thinkpad kernel: PM: suspend exit
+> Dez 10 19:44:10 thinkpad kernel: psmouse serio1: logips2pp: Detected unknown Logitech mouse model 4
+> Dez 10 20:03:52 thinkpad kernel: PM: suspend entry (s2idle)
+> Dez 10 20:05:50 thinkpad kernel: PM: suspend exit
+> Dez 10 20:05:51 thinkpad kernel: psmouse serio1: logips2pp: Detected unknown Logitech mouse model 4
+> Dez 10 20:09:36 thinkpad kernel: PM: suspend entry (s2idle)
+> Dez 11 19:13:37 thinkpad kernel: PM: suspend exit
+> Dez 11 19:13:37 thinkpad kernel: psmouse serio1: logips2pp: Detected unknown Logitech mouse model 4
+> Dez 11 19:13:37 thinkpad kernel: PM: suspend entry (s2idle)
+> Dez 11 19:13:43 thinkpad kernel: PM: suspend exit
+> Dez 11 19:13:43 thinkpad kernel: psmouse serio1: logips2pp: Detected unknown Logitech mouse model 4
 
-
+> Dez 14 18:14:30 particle-b5dd-1cd0 kernel: Linux version 7.3.8-1-default (geeko@buildhost) (gcc (SUSE Linux) 16.2.1 20261106, GNU ld (GNU Binutils; openSUSE Tumbleweed) 2.47.0.20260921-3) #1 SMP PREEMPT_DYNAMIC Mon Dec  7 07:50:55 UTC 2026 (896cf5f)
+> Dez 14 18:14:30 particle-b5dd-1cd0 kernel: psmouse serio1: logips2pp: Detected unknown Logitech mouse model 4
+> Dez 14 18:14:31 particle-b5dd-1cd0 kernel: psmouse serio1: trackpoint: JYT_NDT TrackPoint firmware: 0xa1, buttons: 3/3
+> Dez 14 18:14:31 particle-b5dd-1cd0 kernel: input: TPPS/2 JYT_NDT TrackPoint as /devices/platform/i8042/serio1/input/input2
+> Dez 14 20:11:46 thinkpad kernel: PM: suspend entry (s2idle)
+> Dez 14 20:29:38 thinkpad kernel: PM: suspend exit
+> Dez 14 20:29:39 thinkpad kernel: psmouse serio1: Failed to enable mouse on isa0060/serio1
+> Dez 14 20:44:54 thinkpad kernel: PM: suspend entry (s2idle)
+> Dez 14 21:01:05 thinkpad kernel: PM: suspend exit
+> Dez 14 21:01:25 thinkpad kernel: psmouse serio1: TrackPoint at isa0060/serio1/input0 lost synchronization, throwing 2 bytes away.
+> Dez 14 21:01:27 thinkpad kernel: psmouse serio1: TrackPoint at isa0060/serio1/input0 lost synchronization, throwing 2 bytes away.
+> Dez 14 21:01:31 thinkpad kernel: psmouse serio1: TrackPoint at isa0060/serio1/input0 lost synchronization, throwing 2 bytes away.
+> Dez 14 21:01:33 thinkpad kernel: psmouse serio1: TrackPoint at isa0060/serio1/input0 lost synchronization, throwing 2 bytes away.
+> Dez 14 21:01:34 thinkpad kernel: psmouse serio1: TrackPoint at isa0060/serio1/input0 lost synchronization, throwing 2 bytes away.
+> Dez 14 21:01:34 thinkpad kernel: psmouse serio1: resync failed, issuing reconnect request
+> Dez 14 21:01:36 thinkpad kernel: psmouse serio1: TrackPoint at isa0060/serio1/input0 lost synchronization, throwing 2 bytes away.
+> Dez 14 21:01:39 thinkpad kernel: psmouse serio1: TrackPoint at isa0060/serio1/input0 lost synchronization, throwing 2 bytes away.
+> Dez 14 21:01:43 thinkpad kernel: psmouse serio1: TrackPoint at isa0060/serio1/input0 lost synchronization, throwing 2 bytes away.
+> Dez 14 21:01:43 thinkpad kernel: psmouse serio1: resync failed, issuing reconnect request
+> Dez 14 21:02:22 thinkpad kernel: psmouse serio1: TrackPoint at isa0060/serio1/input0 lost synchronization, throwing 2 bytes away.
+> Dez 14 21:02:22 thinkpad kernel: psmouse serio1: resync failed, issuing reconnect request
+> Dez 14 21:02:25 thinkpad kernel: psmouse serio1: TrackPoint at isa0060/serio1/input0 lost synchronization, throwing 2 bytes away.
+> Dez 14 21:02:26 thinkpad kernel: psmouse serio1: TrackPoint at isa0060/serio1/input0 lost synchronization, throwing 2 bytes away.
+> Dez 14 21:02:26 thinkpad kernel: psmouse serio1: resync failed, issuing reconnect request
+> Dez 14 21:02:36 thinkpad kernel: psmouse serio1: TrackPoint at isa0060/serio1/input0 lost synchronization, throwing 2 bytes away.
+> Dez 14 21:02:38 thinkpad kernel: psmouse serio1: TrackPoint at isa0060/serio1/input0 lost synchronization, throwing 2 bytes away.
+> Dez 14 21:02:40 thinkpad kernel: PM: suspend entry (s2idle)
+> Dez 14 21:02:46 thinkpad kernel: PM: suspend exit
+> Dez 14 21:41:15 thinkpad kernel: PM: suspend entry (s2idle)
+> Dez 14 22:25:08 thinkpad kernel: PM: suspend exit
+> Dez 14 22:33:02 thinkpad kernel: PM: suspend entry (s2idle)
+> Dez 14 22:48:36 thinkpad kernel: PM: suspend exit
