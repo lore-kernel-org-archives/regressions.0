@@ -1,99 +1,61 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.160.173
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=46.235.229.95
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798063272;
-	b=iwBU/1dk0GyGPZ+EvheR6KAzzpk+NYEL5Q6++QeTgKQemWD9U37AV7L4QMBfnTNqEpwC
-	 KBLMjhBBZSv11EIX4wCKYXGX3tz7lioki+kK6LHjdYPv1JYzSo7ViCnA2bJDide5YXBd+
-	 DmUXU3rydR5kNQMTZ74ErXA9gLBWTHA6gGbS2GUWPTa2/WIIhm3GavsUjoEZ+xWgGB0dP
-	 w2T9c9UcndXoQYWXmcMtfFqajfbSJPfaz4ztGXLZVsSCV2uDClSluuKOhD5gGDNHb7OyK
-	 Ry701q4jvIAhPqGhegRXVs76/Vpx4EItFJ+z+e42oraCZtl3x15oq0vzJe7x/xnRMYA==
+	t=1798063403;
+	b=v7MkZwovjbg74wwwjW7QCgy38ai/2nL0xEq0OmAn28Ah+j2WxvcEHqHc7XvYcH04esUG
+	 tHjlo90BDWIJz0b7zObBnJbIoiDyI+3HI6XkU3OVNfi5iirDYCCzSr+1N67qeFxiGswwn
+	 hJjNzG+CN1A6kuuGMZ22OcCXixzpIPIFrLmaBBmfpeM0l8j8V5ThTE0RHk2RSQh+9JknC
+	 PdFRiPIyT1igbZw5vL2irOoEnxPohIsMrxOgRoR/B3ll0XEHhC1O75FYJRSsHl8XsZppq
+	 tGISxpNQc9g696uYLWHI8AGeh3Ub1oAJyRRkxfhM/Nhwl9bHZM0V5z+ZLDxSvECXOrQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798063272;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
-	 MIME-Version:Content-Transfer-Encoding;
-	bh=IIU6VdsGw+7h9pfNpCR8vH84i7HLSjhG9a8kN3DV1E0=;
-	b=tE9qjqXqfkENTWjEu+CU+whzFr+Cuw1sifVa/tmke32TwOh22WbWNTZyT7h0JTG+/I1c
-	 zFwFYqnv5GSTWBJSraATSwFtoij5jYeL3fX64omCV7CUQk0F0up8vDhyUgT1k+2aYKUsI
-	 M4F3gUHBvD1ZkVuFKbP9O+WaUUld90GeDLsXRrzoPrFOsDRvmOO4rP01l2mDK6REC1Zm5
-	 VJEU5fxtzXrn82FjRNqLoXUu2LHGgLL0NbZAxGM24SNmciXkVLHCrr9Ufl66IQ0UCcivv
-	 ovUoCiBxOt5Qf0fauV5GydKWx/VvILJ4Bo+j7XmT2SAVXu4GKvrIV+HyRcS/Aa7flag==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798063403;
+	h=DMARC-Filter:DKIM-Signature:Received:Date:From:To:Cc:Subject:
+	 Message-ID:References:MIME-Version:Content-Type:Content-Disposition:
+	 Content-Transfer-Encoding:In-Reply-To:X-Chocolate:X-Operating-System:
+	 X-Uptime:User-Agent;
+	bh=Nvr8s28PcoGBiewZNdIK9quRFErOgrb7FexmdSKlvV4=;
+	b=Vo/w1rjf4VOQmCDLcXBHCfsUb8n+f6NttZ//WcT7jM2R6CZVZ6K/hTmD7Z84TXqe+bXi
+	 SLKz+vkx6Vi1GDBo+5PFFmQJpLSu5+6unNvKaql6gm6nJ/Th/2pIC1UNbvzVia7jeAwRk
+	 8no2ZfcoCCABn+0nBR7Zxi3U3xc93OaIgo323JFXejNVjAhc/zCHvilVFXI5umRNrRvg3
+	 vOnLMQ/sqreK8rzjWl7jFx3KS05F9/Rq1or0X/77dlsrv99lcATI6QXTYCvNWS/Y2qkbV
+	 IVPaKtZG1GzVckT1WWn8+jlvWKtGNyqiKMaC7cqf5bXPW9WwPfQ7IZV0C5NdYQuP1eA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=x8Zy6I7f;
-	arc=none smtp.remote-ip=209.85.160.173
-Received: from mail-qt1-f173.google.com (mail-qt1-f173.google.com [209.85.160.173])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dmarc=pass header.from=treblig.org;
+	spf=pass smtp.mailfrom=treblig.org;
+	dkim=pass header.d=treblig.org header.i=@treblig.org header.a=rsa-sha256 header.s=bytemarkmx header.b=DkoHHWr5;
+	arc=none smtp.remote-ip=46.235.229.95
+Received: from mx.treblig.org (mx.treblig.org [46.235.229.95])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange ECDHE (prime256v1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D968B606A33A
-	for <regressions@lists.linux.dev>; Wed, 23 Dec 2026 22:01:11 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D968B606A33A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9399B606A31A
+	for <regressions@lists.linux.dev>; Wed, 23 Dec 2026 22:03:22 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 9399B606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=treblig.org
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=treblig.org
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=x8Zy6I7f
-Received: by mail-qt1-f173.google.com with SMTP id d75a77b69052e-55fc7e8596fso27016141cf.0
-        for <regressions@lists.linux.dev>; Wed, 23 Dec 2026 14:01:11 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1798063271; x=1798668071; darn=lists.linux.dev;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=IIU6VdsGw+7h9pfNpCR8vH84i7HLSjhG9a8kN3DV1E0=;
-        b=x8Zy6I7fMq0RIOGwwGU3uLeWqPEk8+8GadJ8uyskFVSzQILe5/WxYzgZ1qQ3ee0DRk
-         pbFqfxTZF0YESCzSuAgp9h9KjkwxJSxajVHAgwN4SaE0LlDPMiMicSbBXbkOkw2HKF51
-         QtXyqR4/P6W+nhSk7uF7SnwR4ljSwOXHDE7LUuXaGv01+urZ7RQAn/oFIEw5eMIOS29g
-         sZQFYMV5/1oOBvMkIZmoPPJg/RoNmZTYsRxucfxy94y5RxRM8be3VMzfb7tXnjn0IZE6
-         wXyJq0iRwt1oR/i8ZJEq8sIW4fZB+YIQkYIK8oDkUCQI8giUyTINoxJiOMTd4PApXztd
-         r6Rw==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798063271; x=1798668071;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
-         :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=IIU6VdsGw+7h9pfNpCR8vH84i7HLSjhG9a8kN3DV1E0=;
-        b=d8mDbMTvBNcfLstezell6y48XootyexG/OX6O2geVf7+pYlyKe9aD3fqiF56oX12se
-         wigzKsgAqQLNJ7gGIppcpBsgbUFLunC9zfTU3+tsSOpMC+UzSVZaKcaDfbRLEohnh+Ad
-         ZgY82Vy/kDWbFPKHRdrNhWunL+7Qan3ggmrylKjt0Od1kUACriH9nvH+8s4JU7IkNwGn
-         dS+JWjVgbj5o9kB3ww6cutBnQX034R8w/EN0j5sVSHB5Lz5rQKdUdlbxkPJPJCjaaEZz
-         tAUq0Ut2CEhcbCkcP+ySCHpHrMAixmARoZh+A6qBObc5HbfDHsAnehnk1C5zq3Fnmjd2
-         TANg==
-X-Forwarded-Encrypted: i=1; AL+hErFOjKdy+54Scv4dw0FPSSElZhmvcQEFIcbRFEK6KR/If26vAtiORc97KQVFdB6lgvuNL0gSzFfsY5cVmg==@lists.linux.dev
-X-Gm-Message-State: AB4q+uGvcRCBh5+NlqqIlp7Z6cHzAnFLeGnYGWThLUrtDRqw0WCVPu+b
-	1ZE7cjOQxZZAYd/xEcP1zYX8Exj7/SxAhYHUg9pc4fTVsv6wLYhbTTnw
-X-Gm-Gg: AZFdTZc7+w2/+Nn7cmQQ1W2AmYvIdPSe265g0auu16OyBISawzLF3IPJdiYLUUx06a+
-	nPF3ghg4ghhDY/AwkDFMKw6CBmu3nVRuFRlQfjMILlP7oBwu1ii9dDfdH7Z22/3HuBT+PSXbtox
-	9Ifdfuowggwc7jAqHG/Zz1cuK8ehyzXlMwWxHGGo5orduy+peMugEExq7S8pvvAMGCjAX+XJZ73
-	I2BysxGqocdD4msIxjw9eJQyYdrCFN7HiH2mSKv/hdJTKITogFEtSwBPuVbtG6sx+Qvd543b134
-	N3CKZsmb/7x+QZBgtZHb4vfFdhHyjJIw4PtItJTqGWRqlu5ThCi7zNpGn7/TI0Yqhw3BsIUyDhF
-	Yq5vXodYf2ilMSzU8DxDcVaSrc4ALZyYZ3w9bi+NBySxCO+TUNxW4dqcPgymmJwpsjRxwCSfTyK
-	UoY9KThzRbh9v44zrs/K1no2VzONzyD0G0AOhCACb7wk9JX8p5SxyNiic3TXytgfpe3eBpPaeuU
-	vSF/kgU+SYALbT7QtnqGayd5zM3tThvt6GPY6VFHXvqsRtJCj8Jqnln/hQC7+jH+jTzeY6rQray
-	JEGFzvZ6bpJ2TKpgscEMR/2gnvXAkoyCSqSw54xFS1Vl8yaBhlIruUPwflFnHIGmNklBt/2mmtN
-	YT2aRf4z+UlFIrVrZaaJyz+5Bzsj5Kn+bt5O+CrR0KNSLKts=
-X-Received: by 2002:a05:622a:446:b0:55d:3721:8732 with SMTP id d75a77b69052e-5608f4d81c5mr132394361cf.35.1798063270640;
-        Wed, 23 Dec 2026 14:01:10 -0800 (PST)
-Received: from localhost ([138.197.109.108])
-        by smtp.gmail.com with ESMTPSA id 6a1803df08f44-9246ef2f49fsm119410256d6.25.2026.12.23.14.01.09
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Wed, 23 Dec 2026 14:01:10 -0800 (PST)
-From: Nikolai Dokutovich <ndokutovich@gmail.com>
-To: pbonzini@redhat.com,
-	seanjc@google.com,
-	kvm@vger.kernel.org
-Cc: linux-kernel@vger.kernel.org,
-	linux-kselftest@vger.kernel.org,
-	deepakrajko14@gmail.com,
-	regressions@lists.linux.dev,
-	Nikolai Dokutovich <ndokutovich@gmail.com>
-Subject: [PATCH v4 4/4] KVM: selftests: Test EPT misconfig/NPF during event vectoring
-Date: Thu, 24 Dec 2026 01:00:56 +0300
-Message-ID: <20261223220056.58-5-ndokutovich@gmail.com>
-X-Mailer: git-send-email 2.43.0
-In-Reply-To: <20261223220056.58-1-ndokutovich@gmail.com>
-References: <20261223220056.58-1-ndokutovich@gmail.com>
+	dkim=pass (2048-bit key, unprotected) header.d=treblig.org header.i=@treblig.org header.a=rsa-sha256 header.s=bytemarkmx header.b=DkoHHWr5
+DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed; d=treblig.org
+	; s=bytemarkmx; h=Content-Type:MIME-Version:Message-ID:Subject:From:Date:From
+	:Subject; bh=Nvr8s28PcoGBiewZNdIK9quRFErOgrb7FexmdSKlvV4=; b=DkoHHWr5PGeAbm8a
+	ov8VRkJqKSn1l54woaQeRaxpZfUY1KkDnmGBbd341cUbfvAg/BHlw50+HLVc1OuYmdECEalBUVf7E
+	Mk0YTs2wEodJjS6iZa5+/F//9FasMh8RkQP0ld1z48EgevDINrCUYLcxkHed+JxY59h80u+QKFsLZ
+	MclHpw5hWoMs/+M1Qh+kvFyzuz38MIT4QHbm2jjYeyyqM5sTh4m0kXOfX2FMMOL8k2QzQpPK3/X4S
+	ct5KYzzXSAbqm2KZCiL2gGHaHDLfnO8WL81V+aVHtCVMvz34PKNxvYl9LMNf2XpLB9NWqjCIJCplP
+	wl8HimDKyCa1bpj0BA==;
+Received: from dg by mx.treblig.org with local (Exim 4.98.2)
+	(envelope-from <dg@treblig.org>)
+	id 1xgUQZ-00000002fwm-30yb;
+	Wed, 23 Dec 2026 22:03:19 +0000
+Date: Wed, 23 Dec 2026 22:03:19 +0000
+From: "Dr. David Alan Gilbert" <linux@treblig.org>
+To: Bradley Morgan <bradley.morgan@linux.dev>
+Cc: brauner@kernel.org, regressions@lists.linux.dev,
+	regressions@leemhuis.info, harry.wentland@amd.com, serge@hallyn.com
+Subject: Re: Regression with audio and lightdm-gtk-gre crash in head
+Message-ID: <ayxFJw4ZiMX8DvT-@gallifrey>
+References: <ayr3aPtaYJyujvp4@gallifrey>
+ <aywN3ttpmRyzMPrU@gallifrey>
+ <90987AF7-30C7-4912-826B-065843F31A07@linux.dev>
 X-Mailing-List: regressions@lists.linux.dev
 List-Id: <regressions.lists.linux.dev>
 List-Post: <mailto:regressions@lists.linux.dev>
@@ -103,245 +65,239 @@ List-Unsubscribe: <mailto:regressions+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:regressions+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
+Content-Type: text/plain; charset=iso-8859-1
+Content-Disposition: inline
 Content-Transfer-Encoding: 8bit
+In-Reply-To: <90987AF7-30C7-4912-826B-065843F31A07@linux.dev>
+X-Chocolate: 70 percent or better cocoa solids preferably
+X-Operating-System: Linux/6.12.122+deb13-amd64 (x86_64)
+X-Uptime: 21:59:38 up 7 days,  5:44,  2 users,  load average: 0.00, 0.00, 0.00
+User-Agent: Mutt/2.2.13 (2024-03-09)
 
-Add a selftest that maps the guest IDT in an MMIO page, triggers a
-single one-byte MMIO exit to install an MMIO SPTE, then executes UD2 so
-the #UD delivery reads the IDT from MMIO and triggers EPT misconfig (VMX)
-or NPF (SVM) with valid IDT-vectoring information.  The existing
-test_mmio_during_vectoring() test covers an unprimed MMIO IDT access;
-this test primes the MMIO SPTE first.
+* Bradley Morgan (bradley.morgan@linux.dev) wrote:
+> On 23 December 2026 18:07:26 GMT, "Dr. David Alan Gilbert"
+> <linux@treblig.org> wrote:
+> >* Dr. David Alan Gilbert (linux@treblig.org) wrote:
+> >> Hi,
+> >>   I've not bisected this yet, but somewhere between
+> >>   7.3.10-300.fc45.x86_64
+> >> and
+> >>   Linus' 21st december c912c0c963de8cfd561de2f7711a06eb3a623f6c on head
+> >> I'm seeing a pair of odd regressions, AMD GPU _may_ be a common point:
+> >> 
+> >>   a) I get no audio output through HDMI
+> >>   b) I get a crash in lightdm-gtk-gre - it won't start, but I can
+> >> manually start an X session with X&xterm and then run a full session.
+> >
+> >I've bisected this to:
+> >2397c70f76451e3d6b8f85458229b8f93b1f5cb7 is the first 'bad' commit
+> >commit 2397c70f76451e3d6b8f85458229b8f93b1f5cb7 (HEAD)
+> >Author: Mickaël Salaün <mic@digikod.net> 
+> >Date:   Tue Nov 10 15:42:04 2026 +0100
+> >
+> >    userns: Let LSMs deny the CAP_SETFCAP snapshot for mapping uid 0
+> >    Reviewed-by: Serge Hallyn <serge@hallyn.com>
+> >    Reviewed-by: Bradley Morgan <bradley.morgan@linux.dev>
+> >    Signed-off-by: Christian Brauner (Amutable) <brauner@kernel.org>
+> 
+> Ah crap, that broke userspace!
 
-Also add a second subcase for an external interrupt: the guest points the
-IDT at the MMIO page, enables the local APIC and sends a self-IPI, then
-enables interrupts.  This exercises the SVM EXITINTINFO type-0 predicate
-used by patch 3.
+Don't worry, they're all asleep for xmas.
 
-Require TDP and MMIO caching and assert that KVM exits with
-KVM_INTERNAL_ERROR_DELIVERY_EV, ndata >= 4 and the IDT gate GPA in
-data[3] instead of looping in KVM_RUN.  Print the remaining data fields
-for diagnostics without asserting non-ABI vendor-specific slots.  Reuse
-shared descriptor and exit helpers and report results through the
-kselftest TAP wrappers.  The timeout uses immediate_exit with SIGALRM
-blocked around userspace phases so no pending signal can time out the
-next run.
+> Here's something small I suggest to fix it, what do you guys reckon?
 
-Signed-off-by: Nikolai Dokutovich <ndokutovich@gmail.com>
----
- tools/testing/selftests/kvm/Makefile.kvm      |   1 +
- .../kvm/x86/ept_misconfig_vectoring_test.c    | 191 ++++++++++++++++++
- 2 files changed, 192 insertions(+)
- create mode 100644 tools/testing/selftests/kvm/x86/ept_misconfig_vectoring_test.c
+Thanks for the patch, but it doesn't seem to be helping here.
+(Tested on the slightly newer current head of 204d9a62039b78714199e4e77b03d07618af1f3e )
 
-diff --git a/tools/testing/selftests/kvm/Makefile.kvm b/tools/testing/selftests/kvm/Makefile.kvm
-index 283c59d7649c..ada26150151a 100644
---- a/tools/testing/selftests/kvm/Makefile.kvm
-+++ b/tools/testing/selftests/kvm/Makefile.kvm
-@@ -79,6 +79,7 @@ TEST_GEN_PROGS_x86 += x86/cpuid_test
- TEST_GEN_PROGS_x86 += x86/cr4_cpuid_sync_test
- TEST_GEN_PROGS_x86 += x86/dirty_log_page_splitting_test
- TEST_GEN_PROGS_x86 += x86/feature_msrs_test
-+TEST_GEN_PROGS_x86 += x86/ept_misconfig_vectoring_test
- TEST_GEN_PROGS_x86 += x86/evmcs_smm_controls_test
- TEST_GEN_PROGS_x86 += x86/exit_on_emulation_failure_test
- TEST_GEN_PROGS_x86 += x86/fastops_test
-diff --git a/tools/testing/selftests/kvm/x86/ept_misconfig_vectoring_test.c b/tools/testing/selftests/kvm/x86/ept_misconfig_vectoring_test.c
-new file mode 100644
-index 000000000000..eca96b63ecef
---- /dev/null
-+++ b/tools/testing/selftests/kvm/x86/ept_misconfig_vectoring_test.c
-@@ -0,0 +1,191 @@
-+// SPDX-License-Identifier: GPL-2.0
-+/*
-+ * Test that an EPT misconfig/NPF raised while the guest is delivering an
-+ * event (with the IDT in an MMIO page) exits to userspace with
-+ * KVM_INTERNAL_ERROR_DELIVERY_EV instead of looping in KVM_RUN.
-+ *
-+ * Two events are covered: a hardware exception (#UD from UD2) and an
-+ * external interrupt (raised by a guest xAPIC self-IPI).  The latter
-+ * exercises the SVM EXITINTINFO type-0 predicate fix.
-+ */
-+#include <errno.h>
-+#include <signal.h>
-+#include <unistd.h>
-+
-+#include "apic.h"
-+#include "kvm_util.h"
-+#include "processor.h"
-+#include "test_util.h"
-+#include "kselftest.h"
-+
-+#define MMIO_GPA	0x700000000ULL
-+#define MMIO_GVA	MMIO_GPA
-+#define IDT_LIMIT	(256 * sizeof(struct idt_entry) - 1)
-+#define EXT_IRQ_VECTOR	0x20
-+#define TIMEOUT_SECS	5
-+#define TIMEOUT_MSG	"KVM_RUN timed out during %s (EPT misconfig/NPF vectoring loop)\n"
-+
-+static volatile sig_atomic_t timed_out;
-+static struct kvm_run *run;
-+
-+static void alarm_handler(int sig)
-+{
-+	timed_out = 1;
-+	run->immediate_exit = 1;
-+}
-+
-+static void prime_mmio(void)
-+{
-+	u8 dummy;
-+
-+	/* Trigger a single one-byte MMIO exit so KVM installs an MMIO SPTE. */
-+	asm volatile("movb (%1), %0" : "=q"(dummy) : "r"((u64)MMIO_GVA)
-+		     : "memory");
-+	(void)dummy;
-+}
-+
-+static void guest_code_ud(void)
-+{
-+	const struct desc_ptr idt_desc = {
-+		.address = MMIO_GVA,
-+		.size = IDT_LIMIT,
-+	};
-+
-+	prime_mmio();
-+	set_idt(&idt_desc);
-+	asm volatile("ud2");
-+}
-+
-+static void guest_code_ext_irq(void)
-+{
-+	const struct desc_ptr idt_desc = {
-+		.address = MMIO_GVA,
-+		.size = IDT_LIMIT,
-+	};
-+
-+	xapic_enable();
-+	prime_mmio();
-+	set_idt(&idt_desc);
-+	xapic_write_reg(APIC_ICR, APIC_DEST_SELF | APIC_DM_FIXED | EXT_IRQ_VECTOR);
-+	asm volatile("sti" ::: "memory");
-+	for (;;)
-+		asm volatile("pause");
-+}
-+
-+static int vcpu_run_with_timeout(struct kvm_vcpu *vcpu, sigset_t *alarm_set)
-+{
-+	int rc, saved_errno;
-+
-+	timed_out = 0;
-+	vcpu->run->immediate_exit = 0;
-+	alarm(TIMEOUT_SECS);
-+	sigprocmask(SIG_UNBLOCK, alarm_set, NULL);
-+	rc = __vcpu_run(vcpu);
-+	saved_errno = errno;
-+	alarm(0);
-+	sigprocmask(SIG_BLOCK, alarm_set, NULL);
-+	errno = saved_errno;
-+
-+	if (rc == -1 && errno == EINTR && timed_out)
-+		return -ETIMEDOUT;
-+	return rc;
-+}
-+
-+static void check_delivery_ev(struct kvm_vcpu *vcpu, gpa_t expected_gpa)
-+{
-+	struct kvm_run *r = vcpu->run;
-+	u32 ndata;
-+
-+	TEST_ASSERT_KVM_EXIT_REASON(vcpu, KVM_EXIT_INTERNAL_ERROR);
-+	ndata = r->internal.ndata;
-+	TEST_ASSERT(ndata >= 4, "unexpected ndata %u", ndata);
-+	TEST_ASSERT_EQ(r->internal.suberror, KVM_INTERNAL_ERROR_DELIVERY_EV);
-+	TEST_ASSERT_EQ(r->internal.data[3], expected_gpa);
-+	ksft_print_msg("suberror=%u ndata=%u data[0..3]=%llx/%llx/%llx/%llx\n",
-+		       r->internal.suberror, ndata,
-+		       (unsigned long long)r->internal.data[0],
-+		       (unsigned long long)r->internal.data[1],
-+		       (unsigned long long)r->internal.data[2],
-+		       (unsigned long long)r->internal.data[3]);
-+}
-+
-+static void run_case(bool ext_irq)
-+{
-+	struct kvm_vcpu *vcpu;
-+	struct kvm_vm *vm;
-+	sigset_t alarm_set;
-+	gpa_t expected_gpa;
-+	unsigned int nr_mmio = 0;
-+	const char *phase;
-+	int rc;
-+
-+	expected_gpa = MMIO_GPA +
-+		(ext_irq ? EXT_IRQ_VECTOR : UD_VECTOR) * sizeof(struct idt_entry);
-+
-+	sigemptyset(&alarm_set);
-+	sigaddset(&alarm_set, SIGALRM);
-+	sigprocmask(SIG_BLOCK, &alarm_set, NULL);
-+
-+	vm = vm_create_with_one_vcpu(&vcpu,
-+		ext_irq ? guest_code_ext_irq : guest_code_ud);
-+	virt_map(vm, MMIO_GVA, MMIO_GPA, 1);
-+	if (ext_irq)
-+		virt_pg_map(vm, APIC_DEFAULT_GPA,
-+			    APIC_DEFAULT_GPA);
-+	run = vcpu->run;
-+
-+	phase = ext_irq ? "external interrupt: MMIO priming run" :
-+			  "#UD: MMIO priming run";
-+	for (;;) {
-+		rc = vcpu_run_with_timeout(vcpu, &alarm_set);
-+		if (rc == -ETIMEDOUT) {
-+			ksft_test_result_fail(TIMEOUT_MSG, phase);
-+			kvm_vm_free(vm);
-+			return;
-+		}
-+		if (rc == -1 && errno == EINTR)
-+			continue;
-+		TEST_ASSERT(!rc, "KVM_RUN failed rc=%d errno=%d", rc, errno);
-+
-+		if (run->exit_reason == KVM_EXIT_MMIO) {
-+			TEST_ASSERT_EQ(nr_mmio, 0);
-+			TEST_ASSERT(!run->mmio.is_write, "expected MMIO read");
-+			TEST_ASSERT_EQ(run->mmio.len, 1);
-+			TEST_ASSERT_EQ(run->mmio.phys_addr, MMIO_GPA);
-+			run->mmio.data[0] = 0;
-+			nr_mmio++;
-+			phase = ext_irq ? "external interrupt: self-IPI/vectoring run" :
-+					  "#UD: EPT misconfig/NPF run";
-+			continue;
-+		}
-+
-+		TEST_ASSERT_EQ(nr_mmio, 1);
-+		check_delivery_ev(vcpu, expected_gpa);
-+		ksft_test_result_pass("%s\n",
-+			ext_irq ? "EPT_MISCONFIG_VECTORING_EXT_IRQ_RESULT=PASS" :
-+				  "EPT_MISCONFIG_VECTORING_RESULT=PASS");
-+		kvm_vm_free(vm);
-+		return;
-+	}
-+}
-+
-+int main(void)
-+{
-+	struct sigaction sa = {};
-+
-+	TEST_REQUIRE(host_cpu_is_intel_compatible || host_cpu_is_amd_compatible);
-+	TEST_REQUIRE(kvm_is_tdp_enabled());
-+	TEST_REQUIRE(get_kvm_param_bool("mmio_caching"));
-+
-+	sa.sa_handler = alarm_handler;
-+	sigemptyset(&sa.sa_mask);
-+	TEST_ASSERT(!sigaction(SIGALRM, &sa, NULL), "sigaction failed");
-+
-+	ksft_print_header();
-+	ksft_set_plan(2);
-+
-+	run_case(false);
-+	run_case(true);
-+
-+	ksft_finished();
-+}
+Dave
+
+> userns: only ask LSMs about CAP_SETFCAP the creator actually has
+> 
+> security_capable() in create_user_ns() runs for every creator,
+> including unprivileged ones with no CAP_SETFCAP to snapshot.
+> That turns a snapshot into a real capability check against
+> LSM policy for domains that never held the cap, e.g. a greeter
+> or audio service creating a sandbox namespace, and the denial
+> then poisons parent_could_setfcap for the uid_map write.
+> 
+> Short circuit on cap_raised() first. Creators without the cap
+> snapshot false exactly as before, no LSM check. Creators with
+> it still get the LSM denial Mickael wanted.
+> 
+> The broken commit introduced a regression in userspace, breaking
+> lightdm-gtk-gre / audio.
+> 
+> Reported-by: Dr. David Alan Gilbert <linux@treblig.org>
+> Fixes: 2397c70f7645 ("userns: Let LSMs deny the CAP_SETFCAP snapshot for mapping uid 0")
+> Signed-off-by: Bradley Morgan <bradley.morgan@linux.dev>
+> ---
+>  kernel/user_namespace.c | 3 ++-
+>  1 file changed, 2 insertions(+), 1 deletion(-)
+> 
+> diff --git a/kernel/user_namespace.c b/kernel/user_namespace.c
+> --- a/kernel/user_namespace.c
+> +++ b/kernel/user_namespace.c
+> @@ -128,13 +128,14 @@ int create_user_ns(struct cred *new)
+>  	if (ns)
+>  		goto fail_dec;
+>  
+>  	/*
+>  	 * verify_root_map() relies on this once the creator only has
+>  	 * capabilities in the new namespace. Let LSMs deny it, but do not
+>  	 * audit: the creator may never map uid 0.
+>  	 */
+> -	ns->parent_could_setfcap =
+> +	ns->parent_could_setfcap = cap_raised(new->cap_effective, CAP_SETFCAP) &&
+>  		!security_capable(new, parent_ns, CAP_SETFCAP, CAP_OPT_NOAUDIT);
+>  
+>  	ret = ns_common_init(ns);
+>  	if (ret)
+> 
+> >
+> >which seems weird, but there we are.
+> >
+> >I checked straight 7.4.0 works fine.
+> >So giving some other random information:
+> >
+> >  a) Fedora 45 x86-64
+> >  b) The core I'm seeing is in the lightdm-gtk-greeter - it's 100% reliable
+> >     crash
+> >  c) It's running X on a Radeon 550
+> >
+> >journal output:
+> >Dec 23 17:55:34 dalek systemd[1]: Started lightdm.service - Light Display
+> >Manager.
+> >Dec 23 17:55:34 dalek audit[1]: SERVICE_START pid=1 uid=0 auid=4294967295
+> >ses=4294967295 subj=system_u:system_r:init_t:s0 msg='unit=lightdm
+> >comm="systemd" exe="/usr/lib/systemd/systemd" hostname=? addr=? terminal=?
+> >res=success'
+> >Dec 23 17:55:35 dalek audit[2800]: CRED_ACQ pid=2800 uid=0 auid=4294967295
+> >ses=4294967295 subj=system_u:system_r:xdm_t:s0-s0:c0.c1023
+> >msg='op=PAM:setcred grantors=pam_env,pam_permit acct="lightdm"
+> >exe="/usr/bin/lightdm" hostname=? addr=? terminal=:0 res=success'
+> >Dec 23 17:55:35 dalek lightdm[2800]: pam_unix(lightdm-greeter:session):
+> >session opened for user lightdm(uid=973) by (uid=0)
+> >Dec 23 17:55:35 dalek systemd-logind[1734]: New session 'c5' of user
+> >'lightdm' with class 'greeter' and type 'x11'.
+> >Dec 23 17:55:35 dalek systemd[1]: Started session-c5.scope - Session c5 of
+> >User lightdm.
+> >Dec 23 17:55:35 dalek audit[2800]: USER_START pid=2800 uid=0
+> >auid=4294967295 ses=4294967295 subj=system_u:system_r:xdm_t:s0-s0:c0.c1023
+> >msg='op=PAM:session_open grantors=pam_unix,pam_systemd acct="lightdm"
+> >exe="/usr/bin/lightdm" hostname=? addr=? terminal=:0 res=success'
+> >Dec 23 17:55:35 dalek audit[2804]: ANOM_ABEND auid=4294967295 uid=973
+> >gid=971 ses=4294967295 subj=system_u:system_r:xdm_t:s0-s0:c0.c1023
+> >pid=2804 comm="lightdm-gtk-gre" exe="/usr/bin/lightdm-gtk-greeter" sig=6
+> >res=1
+> >Dec 23 17:55:35 dalek systemd-coredump[2852]: Process 2804
+> >(lightdm-gtk-gre) of user 973 terminated abnormally with signal 6/ABRT,
+> >processing...
+> >Dec 23 17:55:35 dalek systemd-coredump[2853]: Process 2804
+> >(lightdm-gtk-gre) of user 973 dumped core.
+> >                                              Module liblightdm-gobject-1.so.0 from rpm lightdm-1.33.1-7.fc45.x86_64
+> >                                              Module lightdm-gtk-greeter from rpm lightdm-gtk-2.0.8-17.fc45.x86_64
+> >                                              #46 0x0000562c2a954bd8 greeter_background_set_active_monitor (lightdm-gtk-greeter + 0x1abd8)
+> >                                              #47 0x0000562c2a956c0f greeter_background_connect (lightdm-gtk-greeter + 0x1cc0f)
+> >                                              #48 0x0000562c2a9506be main (lightdm-gtk-greeter + 0x166be)
+> >                                              #51 0x0000562c2a951925 _start (lightdm-gtk-greeter + 0x17925)
+> >Dec 23 17:55:35 dalek lightdm[2800]: pam_unix(lightdm-greeter:session):
+> >session closed for user lightdm
+> >Dec 23 17:55:35 dalek audit[2800]: USER_END pid=2800 uid=0 auid=4294967295
+> >ses=4294967295 subj=system_u:system_r:xdm_t:s0-s0:c0.c1023
+> >msg='op=PAM:session_close grantors=pam_unix,pam_systemd acct="lightdm"
+> >exe="/usr/bin/lightdm" hostname=? addr=? terminal=:0 res=success'
+> >Dec 23 17:55:35 dalek audit[2800]: CRED_DISP pid=2800 uid=0
+> >auid=4294967295 ses=4294967295 subj=system_u:system_r:xdm_t:s0-s0:c0.c1023
+> >msg='op=PAM:setcred grantors=pam_env,pam_permit acct="lightdm"
+> >exe="/usr/bin/lightdm" hostname=? addr=? terminal=:0 res=success'
+> >
+> >Dave
+> >
+> >>   (Whether a is due to b I'm not sure).
+> >> 
+> >> 09:00.0 VGA compatible controller: Advanced Micro Devices, Inc.
+> >[AMD/ATI] Lexa PRO [Radeon 540/540X/550/550X / RX 540X/550/550X] (rev c7)
+> >> on Ryzen 9 3950X, Fedora 45.
+> >> 
+> >> (Note this machine has run upstream kernels plenty before).
+> >> I'm using Fedora45's .config as my starting point.
+> >> 
+> >> The lightdm crash ends in :
+> >> #5  0x00007fbe2a29aa32 in g_assertion_message_error
+> >>     (domain=0x7fbe2a6722b4 "Gtk", file=0x7fbe2a682a2f
+> >"../gtk/gtkiconhelper.c", line=495, func=0x7fbe2a6db410
+> ><__func__.4.lto_priv.88> "ensure_surface_for_gicon", expr=<optimized out>,
+> >error=0x562214a9b060, error_domain=0, error_code=0)
+> >>     at ../glib/gtestutils.c:3648
+> >> #6  0x00007fbe2aaa8f89 in ensure_surface_for_gicon
+> >(self=self@entry=0x562214c69740 [GtkIconHelper], style=0x562214c8f070
+> >[GtkCssStaticStyle], dir=dir@entry=GTK_TEXT_DIR_LTR, scale=scale@entry=1,
+> >gicon=gicon@entry=0x562214c8e9c0)
+> >>     at ../gtk/gtkiconhelper.c:495
+> >> #7  0x00007fbe2aaa9346 in gtk_icon_helper_load_surface
+> >(self=self@entry=0x562214c69740 [GtkIconHelper], scale=1) at
+> >../gtk/gtkiconhelper.c:567
+> >> 
+> >> For alsa differences on the working one I see:
+> >>
+> >---------------------------------------------------------------------------
+> >> Node 0x02 [Audio Output] wcaps 0x221: Stereo Digital Stripe
+> >>   Converter: stream=0, channel=0
+> >>   Digital: Enabled
+> >>   Digital category: 0x0
+> >>   IEC Coding Type: 0x0
+> >> Node 0x03 [Pin Complex] wcaps 0x400381: Stereo Digital
+> >>   Pincap 0x00000094: OUT Detect HDMI
+> >>   Pin Default 0x185600f0: [Jack] Digital Out at Int HDMI
+> >>     Conn = Digital, Color = Unknown
+> >>     DefAssociation = 0xf, Sequence = 0x0
+> >>   Pin-ctls: 0x40: OUT
+> >>   Unsolicited: tag=00, enabled=0
+> >>   Connection: 1
+> >>      0x02
+> >> Node 0x04 [Audio Output] wcaps 0x221: Stereo Digital Stripe
+> >>   Converter: stream=0, channel=0
+> >>   Digital: Enabled
+> >>   Digital category: 0x0
+> >>   IEC Coding Type: 0x0
+> >> Node 0x05 [Pin Complex] wcaps 0x400381: Stereo Digital
+> >>   Pincap 0x00000094: OUT Detect HDMI
+> >>   Pin Default 0x185600f0: [Jack] Digital Out at Int HDMI
+> >>     Conn = Digital, Color = Unknown
+> >>     DefAssociation = 0xf, Sequence = 0x0
+> >>   Pin-ctls: 0x40: OUT
+> >>   Unsolicited: tag=00, enabled=0
+> >>   Connection: 1
+> >>      0x04
+> >> Node 0x06 [Audio Output] wcaps 0x221: Stereo Digital Stripe
+> >>   Device: name="HDMI 2", type="HDMI", device=8
+> >>   Converter: stream=1, channel=0
+> >>   Digital: Enabled GenLevel
+> >>   Digital category: 0x2
+> >> 
+> >>
+> >---------------------------------------------------------------------------
+> >> 
+> >> but the broken one has both 'Digital:' without the enabled.
+> >> Also on the broken one it's showing 'Subdevices: 1/1' on the monitor I
+> >feed
+> >> audio to, but 0/1 on the working kernel.
+> >> 
+> >> Shrug.
+> >> I'll bisect.
+> >> 
+> >> Dave
+> >> 
+> >> -- 
+> >>  -----Open up your eyes, open up your mind, open up your code -------   
+> >> / Dr. David Alan Gilbert    |       Running GNU/Linux       | Happy  \ 
+> >> \        dave @ treblig.org |                               | In Hex /
+> >>  \ _________________________|_____ http://www.treblig.org   |_______/
+> >
+> 
+> --- Thanks!
 -- 
-2.43.0
-
+ -----Open up your eyes, open up your mind, open up your code -------   
+/ Dr. David Alan Gilbert    |       Running GNU/Linux       | Happy  \ 
+\        dave @ treblig.org |                               | In Hex /
+ \ _________________________|_____ http://www.treblig.org   |_______/
