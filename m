@@ -1,55 +1,58 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=fail smtp.remote-ip=95.168.196.40
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=fail;
-	t=1797991779;
-	b=XDESz1W10kTaAO322sojmHhUmwg8oV4uDb0EqGc6k6O9cv/PvDuUbkV9HhEvL/6ZPgqB
-	 WtuvQwxS+xpawB0qPK4VJ1Y0uU87QDHvVRbdtnXv2jA+IEs39D8Husc6tAIFLt+lIznuh
-	 cI7/N/oW3KAybXp+sqpSg+RMYHnZUF7Le1a5jvOgSyJJJvUw/hfXzpBa3zC03K9CYFXka
-	 6fm7Fbtqytw3ChwlVJThJqO4INPu89wSzgJNGpDtAhIo/+9WoWEcAPgVQAPGSNAOvw82M
-	 7IL5HwrkF5dbyWboIeY12ehY4l9vWuOyWQdW4SIeY0IMXuyeOcqLCnJL39V+BoDUDwQ==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797991779;
-	h=DMARC-Filter:DKIM-Signature:Received:From:To:Cc:Subject:Date:
-	 Message-ID:X-Mailer:MIME-Version:Content-Transfer-Encoding:X-CTCH;
-	bh=kg/W/Hxklod477sBdEXkPwIeXBf1mC/eKEHALd/faWs=;
-	b=jOZYB8ORWoQDhaQNhGDHHPcOn0waTMeK+NRXHCu0nycOYysYPtP0JCP1M+Br2KwsX1yc
-	 3/9N8DK2F7o0iM9/ywcYMLbGCyJd80sZBT46otK4Vb9zt+64fMjb+gY67id2IvR8SzNHr
-	 zzz9O3YGQkbPbUzfUeaq5daZfiryZl8/Ct7NxQJCYs930aWWkXjZTIdKdiIDNfL9nCxCy
-	 tfPC0fxYuHP4taE7S8PkX/bOBGl390kdg2qfW2gTtUybSQyj1HLEP78We9+DyDd4mcwWx
-	 jEv/b0lJ7pSluch0NAEqWTDkxxS8ukwOSrl4Zf1UIV8K4eCb5u5MbatldSLtiXkxKAQ==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=cdn77.com;
-	spf=pass smtp.mailfrom=cdn77.com;
-	dkim=pass header.d=cdn77.com header.i=@cdn77.com header.a=rsa-sha256 header.s=dkim2019 header.b=8QV45zOH;
-	arc=fail smtp.remote-ip=95.168.196.40
-Received: from mail-internal.sh.cz (mail-internal.sh.cz [95.168.196.40])
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1797992039;
+	b=wHsLyQPxwzMug+5RX2XgZzD4SmhIb+OcZv/VqMzXT6e404n7xLsfnrO7sRTKGNQNEryz
+	 fXEHkhNteVtkuSC0IXBdKP5WgTAypSazJDhGLTyK8tbq0f6VJmpM8V/C6QRdoErM19iOT
+	 B6MDcng0FhQkSB0uywa27wwuTgpl6i8snu5SIUU4fpdm43p/QrUnbii/tcq/a50zSmYBU
+	 h5sf1KHIKCbDe1A7oBq6FqBXI0lQdPwQds7Tlacg4ZsZ58dPCrGZXtCkKtGpEGCJsZT99
+	 ibQabdm3yZ5PscJSLVv/cGgTjbk9rRNCUc+VzStd/D6FSZwaf4vbg259iNnCM9DHgoA==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797992039;
+	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
+	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
+	bh=zUmk3jeIzpu8VpOpK+P2nBFzdo9KjwKE6A2D4ULwf3Y=;
+	b=bnDHr2vGbrZ67EwvfLDVTG4oFKwesPDHR9/uscpcT3phRBj6xyJc1yDuiVYvo2X3cvO3
+	 2H+X4wHBonYVfL73jUEisSBbRhPfNhbzLOK73JaKUas8XvXbg4ga2COMjwpY9ZfxAJmRA
+	 EOCcXIJMrz3cuFYiz1JKUsfk4k9MphYbyNa7N/4Q3BCtZ/ZkP3pm8RHzfaNvWalgGZQMs
+	 ThnADEEVyW7sBOaLuHyATiEzX/PKeRgPpm+dMmTnJutZq4sYcJKwa0k0o0G/djAfKVQIp
+	 OQ2IjyMFncPplu37ci6ImTCI+o5PleeKNxSVgK4TUAsqs8MG/E1gGaEG4GK7dpVeULw==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=dbeAvMKp;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D26FD606A336
-	for <regressions@lists.linux.dev>; Wed, 23 Dec 2026 02:09:38 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D26FD606A336
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=cdn77.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=cdn77.com
+	by smtp.subspace.kernel.org (Postfix) with UTF8SMTPS id 3F90E606A336;
+	Wed, 23 Dec 2026 02:13:59 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=cdn77.com header.i=@cdn77.com header.a=rsa-sha256 header.s=dkim2019 header.b=8QV45zOH
-ARC-Seal: i=1; a=rsa-sha256; t=1797991769; cv=none; d=cdn77.com; s=dkim2019;
-   b=tItS66xkDPXegnymR9LF5YwE6jEBGWyLDOF+R4OggfhVvgW+ZpzoxqZ955t64ZheDJzUiPaAhK7hv76xuq09Q2Mk2tghPSiDQDrL1XD98Nog5vyoKNgJjJ075qJAz3l2sRvhLwygnx+Pwg09MdcrFqkUYYoYERNpeo1oBlec0kc=
-ARC-Message-Signature: i=1; a=rsa-sha256; s=dkim2019; d=cdn77.com; c=relaxed/relaxed; bh=kg/W/Hxklod477sBdEXkPwIeXBf1mC/eKEHALd/faWs=; h=to:from:subject:message-id:date:mime-version:dkim-signature;
-   b=XOHtaHw5XBuMYlPRjVkp2ggLakrf8Xy1psDVkBRbIaSPbayZ0q4bSwckODX2g5vcs/xtV+HAgPnrFathUIXAHph807eRhUk4lkDgA89m7vFLzC44HOAghAVrrzZqf3XLLd09BT0gUcPfo8kGsyBp+yrmgH1F59xQt+B6JMfnu2g=
-ARC-Authentication-Results: i=1; mail.sh.cz; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; t=1797991769; x=1798596569; s=dkim2019; d=cdn77.com; c=relaxed/relaxed; bh=kg/W/Hxklod477sBdEXkPwIeXBf1mC/eKEHALd/faWs=; h=From:Subject:Date:Message-ID:To:Cc:MIME-Version:Content-Transfer-Encoding;
-   b=8QV45zOHqD6jQxKgTlxqjvx3w/XzCyIit8vnJ/rZF4YnbsnnX4nIPtmiFrPV+KShFCTyNJ+c35OEMuG+DJgDWmEz8uiO5fLMt9Br9yJndHs2FwkPCMrmgB4jCsrS9BUnQ7PxALqrzb/PaCm47XV5V22+C058xubpXbKNmbQe2gg=
-Received: from thunkpad ([78.44.198.142])
-        by mail.sh.cz (14.3.0 build 16 ) with ASMTP (SSL) id 202612230309280978;
-        Wed, 23 Dec 2026 03:09:28 +0100
-From: Matyas Hurtik <matyas.hurtik@cdn77.com>
-To: Jens Axboe <axboe@kernel.dk>
-Cc: io-uring@vger.kernel.org,
-	regressions@lists.linux.dev
-Subject: [REGRESSION] io_uring: DEFER_TASKRUN eventfd wakeup lost
-Date: Wed, 23 Dec 2026 03:08:59 +0100
-Message-ID: <20261223020859.321849-1-matyas.hurtik@cdn77.com>
-X-Mailer: git-send-email 2.56.1
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=dbeAvMKp
+Received: by smtp.kernel.org (Postfix) with UTF8SMTPSA id 816A61F000D9;
+	Wed, 23 Dec 2026 02:13:58 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797992039;
+	bh=zUmk3jeIzpu8VpOpK+P2nBFzdo9KjwKE6A2D4ULwf3Y=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To;
+	b=dbeAvMKpPCl5BUnTLgjTZmJMUFBmqaFVeS2JK3f3a/+MTXv9I/FtP5ntfHT3ZoVbE
+	 /OF/gVIbMlkqi7Z28OD9lFbRSrd+lkj5iN0bfqmqOZfnXVZRuZB8ntXSfHR/WMEp8i
+	 ss7nQWv1YIG9y8zksq2inTxw1rU2byavJmZtwZwyMuh7OIxQ3VZP+bR8g7mUvTNOUl
+	 Akij0/DL3KyNgVV0ZikAC/fwY9HjZ2zfEpYJjca6pkmZtVnOegURREfTRmUkkBk4o/
+	 FVz70W03lSONloFPVZdBYYpKMbH+EjpIkzsOo2SEZ/L/hI4VlVeGt65Q3+tBn6zNkT
+	 OpMakzqtbRPyw==
+Date: Wed, 23 Dec 2026 04:13:55 +0200
+From: Jarkko Sakkinen <jarkko@kernel.org>
+To: Brian Cardozo Unrein <cardozounreinbrian@gmail.com>
+Cc: "Rafael J. Wysocki" <rafael@kernel.org>,
+	Peter Huewe <peterhuewe@gmx.de>, linux-acpi@vger.kernel.org,
+	linux-integrity@vger.kernel.org, regressions@lists.linux.dev,
+	Thorsten Leemhuis <linux@leemhuis.info>,
+	Jason Gunthorpe <jgg@ziepe.ca>, Len Brown <lenb@kernel.org>
+Subject: Re: [REGRESSION] tpm_crb: missing /dev/tpm0 on MSFT0101 with _CID
+ PNP0C31 after platform_driver conversion
+Message-ID: <aysuYwNC4RNZ8VVR@kernel.org>
+References: <CA+WDs20cUSM48PMf5yFuEpot1-Mz6v3FDpCkpnuj7nMSSrUagw@mail.gmail.com>
+ <ayr0ZezQFInyqjLb@kernel.org>
+ <CA+WDs22wgKgT3D2XN6JF54RY43R_qKh0WAQThGrddjAA-LPDgQ@mail.gmail.com>
 X-Mailing-List: regressions@lists.linux.dev
 List-Id: <regressions.lists.linux.dev>
 List-Post: <mailto:regressions@lists.linux.dev>
@@ -59,184 +62,35 @@ List-Unsubscribe: <mailto:regressions+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:regressions+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
-X-CTCH: RefID="str=0001.0A2A0B70.6B2B2D59.0042,ss=1,re=0.000,recu=0.000,reip=0.000,cl=1,cld=1,fgs=0";
- Spam="Unknown"; VOD="Unknown"
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <CA+WDs22wgKgT3D2XN6JF54RY43R_qKh0WAQThGrddjAA-LPDgQ@mail.gmail.com>
 
-Hello,
+On Tue, Dec 22, 2026 at 09:49:36PM -0300, Brian Cardozo Unrein wrote:
+> Sorry about the previous email, English is not my first language so I
+> used an LLM to write it. Here is a short summary translated from
+> Spanish:
+> 
+> On 6.18.66-2-cachyos-lts my TPM 2.0 (Intel PTT) works and creates
+> /dev/tpm0. On 7.3.x (and Arch 7.3.6-arch1-2) /dev/tpm0 is missing and
+> there is nothing from tpm_crb in dmesg, so I can't use the
+> linux-cachyos-eac kernel (eac-setup fails with no TPM 2.0 found).
+> 
+> My hardware is a Gigabyte H110M-H (BIOS F28a, i5-7600) with Intel PTT
+> enabled. In sysfs, MSFT0101:00 has hid MSFT0101 and cid PNP0C31, and
+> points to pnp0/00:00 with no driver. Booting with pnpacpi=off still
+> doesn't create /dev/tpm0.
+> 
+> Other users on Intel 100-series boards (H110/Z170) reported the same
+> thing in my CachyOS issue:
+> https://github.com/CachyOS/linux-cachyos/issues/1200
+> 
+> Thanks,
+> Brian
 
-while benchmarking our proxy's integration of io_uring, which sets
-IORING_SETUP_DEFER_TASKRUN and uses eventfd to wait on the notification
-before calling io_uring_enter(), I noticed event loop stalls in
-epoll_wait(), that were not happening before a kernel upgrade.
+Thank you.
 
-I generated a reproducer program (see below) and bisected the commit
-where it first appeared:
-- Earliest commit it happens on is d46ab2c98aba
-  ("io_uring: switch local task_work to a mpscq")
-- On its parent, 50cb44bd0d5f, the stall was not reproduced
-- Versions since v7.2-rc1, v7.3.10 and v7.4 are affected
+This clarifies a lot. I'll look at this after the holidays and put it
+to my TODO-folder.
 
-The missing eventfd notification is lost because:
-- The eventfd is signalled only when the local work list goes
-  from empty to non-empty
-- After the mpsc queue was introduced, a pop on a non-empty queue
-  can fail when the last entry is being taken out, and a push
-  interleaves with it in the right way (see the diagram in Patch 1).
-
-I made an LLM-assisted patch for this case, so that a failed pop on
-a non-empty queue is retried.
-
-During the review, another case for missing eventfd wakes was found
-by an LLM. For that one and the reproducer program see Patch 2.
-
-(Two patches follow as a reply to this email.)
-
-Thanks,
-Matyas
-
----
-
-Here is the reproducer program:
-
-gcc -O2 -Wall -pthread -o repro repro.c -luring
-taskset -c 0,1 ./repro; echo $?
-
-// SPDX-License-Identifier: MIT
-/*
- * An event loop that waits for completions on an eventfd it watches with
- * epoll, on a ring with IORING_SETUP_DEFER_TASKRUN that four threads send
- * messages to. It is stalled when it is left asleep with completions queued
- * that the eventfd did not announce.
- *
- * Exit status: 0 no stall in 10 s, 1 stall, 2 anything else.
- */
-#include <err.h>
-#include <errno.h>
-#include <liburing.h>
-#include <pthread.h>
-#include <semaphore.h>
-#include <stdint.h>
-#include <stdio.h>
-#include <string.h>
-#include <sys/epoll.h>
-#include <sys/eventfd.h>
-#include <time.h>
-#include <unistd.h>
-
-#define SENDERS	4
-#define WINDOW	8	/* messages on their way at most */
-
-static struct io_uring ring;
-static sem_t window;
-
-/* For calls that return a negative error number. */
-static void check(int ret, const char *what)
-{
-	if (ret < 0)
-		errx(2, "%s: %s", what, strerror(-ret));
-}
-
-static void *sender(void *arg)
-{
-	struct io_uring_sqe *sqe;
-	struct io_uring_cqe *cqe;
-	struct io_uring src;
-	int ret;
-
-	check(io_uring_queue_init(8, &src, 0), "io_uring_queue_init");
-
-	for (;;) {
-		if (sem_wait(&window))
-			err(2, "sem_wait");
-		sqe = io_uring_get_sqe(&src);
-		io_uring_prep_msg_ring(sqe, ring.ring_fd, 0, 0, 0);
-		ret = io_uring_submit(&src);
-		if (ret != 1)
-			errx(2, "io_uring_submit: %d", ret);
-
-		check(io_uring_wait_cqe(&src, &cqe), "io_uring_wait_cqe");
-		check(cqe->res, "IORING_OP_MSG_RING");
-		io_uring_cqe_seen(&src, cqe);
-	}
-}
-
-/* Takes the eventfd's count; 0 if it was not signaled. */
-static uint64_t signals(int efd)
-{
-	uint64_t count = 0;
-
-	if (read(efd, &count, sizeof(count)) < 0 && errno != EAGAIN)
-		err(2, "read");
-	return count;
-}
-
-int main(void)
-{
-	struct epoll_event ev = { .events = EPOLLIN | EPOLLET };
-	unsigned long messages = 0;
-	int efd, epfd, ret, i, asleep;
-	pthread_t thread;
-	unsigned int n;
-	time_t end;
-
-	check(io_uring_queue_init(64, &ring, IORING_SETUP_SINGLE_ISSUER |
-				  IORING_SETUP_DEFER_TASKRUN |
-				  IORING_SETUP_TASKRUN_FLAG),
-	      "io_uring_queue_init");
-
-	efd = eventfd(0, EFD_NONBLOCK);
-	epfd = epoll_create1(0);
-	if (efd < 0 || epfd < 0 || epoll_ctl(epfd, EPOLL_CTL_ADD, efd, &ev))
-		err(2, "eventfd, epoll");
-	check(io_uring_register_eventfd(&ring, efd), "register_eventfd");
-
-	if (sem_init(&window, 0, WINDOW))
-		err(2, "sem_init");
-	for (i = 0; i < SENDERS; i++) {
-		if (pthread_create(&thread, NULL, sender, NULL))
-			errx(2, "pthread_create failed");
-	}
-
-	end = time(NULL) + 10;
-	while (time(NULL) < end) {
-		ret = epoll_wait(epfd, &ev, 1, 1000);
-		if (ret < 0)
-			err(2, "epoll_wait");
-
-		/*
-		 * A stall: 1 s asleep, the eventfd silent, and an enter finds
-		 * completions. That enter signals the eventfd once for the
-		 * CQEs it posts. Any further signal is from a message queued
-		 * meanwhile and announced as it should be: late, not lost.
-		 * (Not told apart: a sender preempted between queueing its
-		 * message and signaling, for all of the enter and the read.)
-		 */
-		asleep = !signals(efd) && !ret;
-		if (asleep) {
-			check(io_uring_get_events(&ring), "io_uring_enter");
-			n = io_uring_cq_ready(&ring);
-			if (n && signals(efd) == 1) {
-				printf("stalled: asleep 1 s with %u completions queued and no eventfd signal, after %lu messages\n",
-				       n, messages);
-				return 1;
-			}
-		}
-
-		/* The eventfd is read: enter if there is work, take the CQEs. */
-		if (IO_URING_READ_ONCE(*ring.sq.kflags) & IORING_SQ_TASKRUN)
-			check(io_uring_get_events(&ring), "io_uring_enter");
-		n = io_uring_cq_ready(&ring);
-		io_uring_cq_advance(&ring, n);
-		messages += n;
-		while (n--)
-			sem_post(&window);
-	}
-
-	if (!messages)
-		errx(2, "no messages in 10 s");
-	printf("no stall: %lu messages in 10 s\n", messages);
-	return 0;
-}
-
-#regzbot introduced: d46ab2c98aba
+Br, Jarkko
