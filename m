@@ -1,101 +1,100 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=fail smtp.remote-ip=209.85.128.182
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=fail;
-	t=1798033963;
-	b=xMaQjRTg1fmtPI5Oxbl9iqw/fG3Z0cTDENe16R27x30wmaq7Ckp2OaC4wT1CivST4GYd
-	 Fz6yYHFw1MfPiNctRB70D5jrJrmoEoCgsyrxZHmLrrghtgCjyetgRM7Vf6rGrBgJG0HeG
-	 RG8RT7i2nN0SkyEKq+rgHZlT8hUJ/MvteGwIaBYCgOOacVOwEefV01OtK2KNqAyMJx5N6
-	 4MRtvElUwjoAWvpqr1a3Z5eyGuNun4Rw0TrwqL0fvN5X50T61Rf9g6wLkFLBqOnoO/NzM
-	 jl5ykFsrPXY4I2/Go+kvFh/y2shn72RHRa3uvlkQByMB/X6z+Jja3OeScjYnMRzxabg==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798033963;
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.215.172
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1798043672;
+	b=NUo3MuZIE803vfd/bDJzEoBfDxpvgItkV5t7t9yRkaPwu1Bo40izr3wUQPP6aqbQcvy8
+	 lq3KrokZtspVexmYzmB4Wc5B49J4SeVs9kuhN1zTTwgduY2A0qoyLiQl9A+k2r3HTdaLU
+	 L2rAtCx4V2so+d9V9fpVDv3pOLtZ/qPlccFnQorFjpyJzbQ8KvlzxlnFnTUQyJGX6sJYJ
+	 gjC1QMt8MQsNKtpU85xBcZvIYZi9Odvh9bJ/I56S+MQgHhMErsN91LTyRA++stvyeTONU
+	 PqugNm9/Pfs0AhbIJPPL+IUCBVIpeaRoGGXt1zH7q6dnkGPZ6IA9CmFOMceyF7eUCDw==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798043672;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
-	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
-	 Message-ID:Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
-	bh=IIm8quyuqPkThEun08j5z2eQTIvslI9I9CZktNOxhfw=;
-	b=CzVUYW5TSDuDuQxq2D4ZuHSaSizi++IZ91tbW1ggaamqD9yJgqwuffZCpbVkPNsm4Q1J
-	 mohKF5z5f2yJrI5o8rTwWuIAivBBdOevRCHvQB2vhvUrIAPMPNlL2FoikcBTyS95HH5g/
-	 LAp9hlAsZmVARA++qBypmMNiJxHZmyLs13uCNB35xKLzwWGUZ48F6atSxh6BpJCkgINxV
-	 Ub2fA+nrE1tZsxAVF1QqT5fevGcbzsdyojScA38AtuQex9RLOZPAqoWsIMHCSYDP7qXqy
-	 EpOS43KFgbgwf1rrZAFXeusDpS/mi/b3EXBYEIZKwgKG5iIoYmvHwjkCaBhj09Rocqg==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-ID:In-Reply-To:References:
+	 Content-Type:Content-Transfer-Encoding:MIME-Version;
+	bh=jHwIY/uHnqr9Ln0m5D2V+0XemHC5axZs022TO7OohUc=;
+	b=t4VC+RW4zjIALroBls6qQaMaHIcAppwv2VFAqx5ErhdUTCZnf3S3RQTF0afBrq+Dwn7M
+	 ZpvVaWXdbiKpACOXYvS/+qsn0IeM11+cgY/G10cbMBx9C4op7MHPKu3GbNLCPhLsJ8LnP
+	 d5w8aAI9YJPWBDmlFe3a9h5lcD9AE+lhveMTDpXh9LJWBF6pRu/MYqcKorKlvkr1y+EQa
+	 zIp3r9PPSsVfC2F3ktpqdwMjk3IgWK+LCFF0iwSX2DV0WHeK02Hdlh0mxrKc0Wy4+FdJL
+	 eXXMb4sECRwm5DCiQviCb/pRqXWkF7jmtQ4GsF01p6zN1RbL9j7J2+m0wkkl3JbBuKA==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=yY+sKK2p;
-	arc=fail smtp.remote-ip=209.85.128.182
-Received: from mail-yw1-f182.google.com (mail-yw1-f182.google.com [209.85.128.182])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Ip7VAtXY;
+	arc=none smtp.remote-ip=209.85.215.172
+Received: from mail-pg1-f172.google.com (mail-pg1-f172.google.com [209.85.215.172])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 64444606A31F
-	for <regressions@lists.linux.dev>; Wed, 23 Dec 2026 13:52:43 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 64444606A31F
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 60B43606A334
+	for <regressions@lists.linux.dev>; Wed, 23 Dec 2026 16:34:32 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 60B43606A334
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=yY+sKK2p
-Received: by mail-yw1-f182.google.com with SMTP id 00721157ae682-8b8fd3018cbso17587977b3.3
-        for <regressions@lists.linux.dev>; Wed, 23 Dec 2026 05:52:43 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1798033962; cv=none;
-        d=google.com; s=arc-20260327;
-        b=KkVBvV5ABYaJL1nbb4Vo8qW91r0LZBJbXt1QLjRhaDEFxA+l7cISTOy0TuVCv+GfWY
-         Itq61QKxArU8L2q6b8QcMJDTDTTqyGfXe7CycDU2Wy56HrfN7lcobXp7ZmZ3CiwOYIws
-         gBkBoSnX1i0dfWpwfIaUz9nHFqBYLN35t9Gk0x7ZdVNoqGdokUt3IvvoR6Bgg1XOq1lj
-         AbcJ3Qln1HGLkEc22SC22eNdHBmAkMN7qbd8xZ06PlGO+kse7+tGXeejjRFQ+MXxZm/6
-         WMhRb8gfmdl1/YzbFvCzRQWD4AGNC36FZc5ZIcKUDL1YgjKLvQT2RP9+CY6aeZMkScaN
-         xD4w==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
-        h=content-transfer-encoding:cc:to:subject:message-id:date:from
-         :in-reply-to:references:mime-version:dkim-signature;
-        bh=IIm8quyuqPkThEun08j5z2eQTIvslI9I9CZktNOxhfw=;
-        fh=nECZIPnnuqlhQ2hJKlIJugcH7eoqjw7JpaeK5QtBaYs=;
-        b=TTwOEcF0h6RLc42wHiV6bacptofaG8NfUFImsm4wKMrlbfY16oopqXqxa/14iTEj3+
-         1QW35CAaZRd6C6Z851Oo0gcktYTRb7bXCwQA63LQ/ugpPYfE6ntQT/cDvp1pbs0Alm5H
-         I6HYyF874TIxgqVtS0tNiH86e60rpfNE2CTzSW2ue6NA6AIBcpgy/E5Lt559av1uRK4F
-         EjezKN1KM2mAH3eKg8JTE+i8BA7tTdWpW65xQDZX7aHav/CYM3AVVMv5ds/VM6EAuT3u
-         TydRDwwkmQ+bvVdok5t+EVW5KojlEU0dRol1wJodDMUk1xKDfQmTZou4N7zGK5k3r0B/
-         xh/w==;
-        darn=lists.linux.dev
-ARC-Authentication-Results: i=1; mx.google.com; arc=none
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Ip7VAtXY
+Received: by mail-pg1-f172.google.com with SMTP id 41be03b00d2f7-ce1525052a1so789687a12.2
+        for <regressions@lists.linux.dev>; Wed, 23 Dec 2026 08:34:32 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1798033962; x=1798638762; darn=lists.linux.dev;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:from:to:cc:subject
+        d=gmail.com; s=20260707; t=1798043672; x=1798648472; darn=lists.linux.dev;
+        h=mime-version:content-transfer-encoding:content-type:references
+         :in-reply-to:message-id:date:subject:cc:to:from:from:to:cc:subject
          :date:message-id:reply-to:content-type;
-        bh=IIm8quyuqPkThEun08j5z2eQTIvslI9I9CZktNOxhfw=;
-        b=yY+sKK2p0Xg2vnS4+8AZ87H5cwMc4SzyK/763pMBY/dNHdg6F3UriZ6bYmXuOpYXkD
-         7GFuOxBRF0VcADdyPxF0NtRRaWFXEU9TxO6L0cBi5bORZBY/Lo2WZ5Gr9rJjnzWoCOp9
-         M8AS+mZIP2G8ngM+7BWf6qMCx8Q/gNzcwRfeFzkCEYg02q7Oog6Vj6loFAyPwVZb+0+4
-         Gdi+A8CzkOiK/gwjHO+HYPcHQdnKI+A9bW5yrV+3XDCpX+UjEsiHa7f79qivlxwP1Ikj
-         SKkDIBNV78Zv0zeyR6kNLKkwaWr2YDzJQVv72tqCUSqGNcOiu4G46OCwqFEVNPfKLCF+
-         qTzg==
+        bh=jHwIY/uHnqr9Ln0m5D2V+0XemHC5axZs022TO7OohUc=;
+        b=Ip7VAtXY70wUy0XCCN3ugA70qCSbp8wZ26Zk9OiRyO4GzahxFwL/eWPvsVD86OFplw
+         7Eafvkq9ttRXOZsUi7V8GRfFR5ysomtn0O84JffppkeNEUywasDCVSjKY89INdBWdWbu
+         T29IGtZBkGR5tlHrlUNM2xpRUSFHDF8lTVhzMkha7h1w8AgsrJ46eSUHEDulkcTv3WJ/
+         sH2kR5cxuAMQwiGQpYLQB/3dOSeccnbpr8JFSwVdfdinfGQ7F98np3nH99vJ5eUBBKEy
+         MTA5E2Py1Joo/p0C7CZPPmcFLXMJcjQa8hjCiXJa7NXjsEGI1EbPP2SpuhhfSfV8svuT
+         7juA==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798033962; x=1798638762;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:x-gm-gg
+        d=1e100.net; s=20260707; t=1798043672; x=1798648472;
+        h=mime-version:content-transfer-encoding:content-type:references
+         :in-reply-to:message-id:date:subject:cc:to:from:x-gm-gg
          :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=IIm8quyuqPkThEun08j5z2eQTIvslI9I9CZktNOxhfw=;
-        b=ZuQ5uSLC3Ffh0VOZzs5pyvnTZtA0xdtLKyZFa0zQCOArBGerZ71ILnBsyl0ZnGI25x
-         xnm70GcyuhtJ3L2/v3vNXYz/DKi66My59uTq/HCGDu1oXj3oszb7S8xEvkL9Y4OrRH21
-         Z14UXMXiFaGfnZyC2qlRKmiMbGhT3NWeB1azWIuw1bwLzE5g3mBySqQ13K1LsKEax3Pq
-         Fhjc73swperDRoSVQcuYbjUX2lP8q5h6e9qw+NymRmcobXw7T8HgvrZKiTWDwUc5wGec
-         ryIAFrZPK/YGFj2DVI8LvUoCeWNneqBWjx+PQpRJs8dcK6E9dH6HV52rqwKek4FVtI2k
-         l1XQ==
-X-Forwarded-Encrypted: i=1; AL+hErFxtJiymwa+Oyv4ksZFaK6lvFLS0IRpkZ+GLCz4xcGMLdNWMWwmXK9ZKIe7Pc6F4RXlRKLarVZuQWSc7A==@lists.linux.dev
-X-Gm-Message-State: AB4q+uFN+ItP90hDhAuyCkkeY4gyzDuqXKlCXU2izhZIyTjHXAxa5ABd
-	iUy6K8sXT5N0OZAxcebObHMsB1/40nly/HB4ehIdM954ct0SLEEx34CwH0/kGV/mZbIqOMdSqhu
-	DTNYJQCKgatqJjFocqFssIXsmJjPyVC8=
-X-Gm-Gg: AZFdTZckacr6RLISXQWYPFc0XROmGmuHPgcYYcYifT2iiufD6vfRZBuKvgfFMGpkYKX
-	m3iCdLpFHqEcdBhevZFxg+xKRoj/6teaFkppVysCzHspS56sYxrLdxcvi0Uk2OnIcbRiTK2A/wm
-	qsij0/FIYdPwT+dK/GCZ4KAhgd+EMgE0140IU7Gx2ua/jUlrTh4abmKupAfSX+n9Mo0HIp3VK5n
-	CZ2KKSv7SDBtphmA3/SG90GpYi9WUpHqjEqz/KWtEq7XJ7hO7+f6tE8+Q4D/HhejLB1qpxUtwDq
-	kBAKyeHclEUPfmJTGmMSY4Jj5lPArQhy7zHvHdJls8hYo10Y6i1N6+Pg8ytDBK2+aAoBYInn+r7
-	dJ5Wm6hxrurnLeO06mDLHvJ4nVB482bQaqE9JqydIDTODeYDEIA4aoNzpU0X5pV7MnDZxqoHiZM
-	K5YtLcRXXutXeygzT2zTOulm2dP7wN6HkUc8uO0AeCS4ftT0A1
-X-Received: by 2002:a05:690c:e146:b0:8b5:27f1:6889 with SMTP id
- 00721157ae682-8b919321e96mr12209687b3.30.1798033962260; Wed, 23 Dec 2026
- 05:52:42 -0800 (PST)
+        bh=jHwIY/uHnqr9Ln0m5D2V+0XemHC5axZs022TO7OohUc=;
+        b=ryBtn4+/7a5upg7Q9EGCaiqAvrfvKaHIgrsoCyl0F1KzoLTcpYw3JvE42brYsE+vQI
+         Vg4rSChmCFC9/l+mk+GbjXiiRmYrCPJbMoofbuSBQuNeMvGkZ/KxrlTpBcQ4Wq8u5gCm
+         cXfaScjdz33TeU7ZrarwdETBP8NbhEvjfTJWCL4CgFmEDOglIfJFL6iEKd/8LkIkegh1
+         UNXDgwNNTb6f3lt6MizRzaHw9gZj2kcrzWvstblsZwoZCyu5aIHGwYx4tUoGRVKkeI3v
+         W0CMUuBeIbLEDvk96lMHbH4EUqp4BfXnum/37NlquXeoPZja/musOYlYOJopYS2+zuUD
+         UD/w==
+X-Forwarded-Encrypted: i=1; AL+hErHJTkzAUOrmFYLr1rAbOCQS0okokpysErSKSJcXaSw4hKX7bn6x9DW3SfqaRYr1sE4as/JTC8/SQjQGbA==@lists.linux.dev
+X-Gm-Message-State: AB4q+uH7IYc+X9l7yWv8WfFf2eGcIPW4UC5SMOgcrksSh54poHYTmzFd
+	3FdSmrvpvUvZOczx9dhOENb4W2Pr6N7Nl+66mmVzUpJzjxXuJKgJLIl3
+X-Gm-Gg: AZFdTZfURKr8VjxBW90Q7U27TpVqtsjVrItM/e9hathjBlOJ9lN5bFTao8LrogC4LBE
+	G83UBq2ZHV/pCIXW/9h+mFFAeVGrCuWnTIsXtLVPbTVTjhUlPnNWvMLx5ph36XR66HvMhfYuCc9
+	wGOj/xAacIbqdQIBC2v+iIXEC2zkacInl4KR+9p46MVuxxNalCvLCnv/EcSPrKPRthGLyW7c9mL
+	gT2qY0Zf2x26XVSch3t6P5XN2pRr1VFiCmCv5pTa7snQbIwICpX3AN8Be25fbAWK1n2TciAwMA0
+	t5scHjKE0Y4pl3ZNq463WzXNeVHd+s3VKO+UQlLa5SggCbqHfNQzcm1YH9Yw6xUTV0//+hV1NLa
+	Xq0tFDoM6qfHJZr5QkR8oJiHhwELd/73q26Vlo5/ljvxK4fej7XFJbL9SQSwKMbUd9Ph6ks3U+x
+	Gj9EepF0FKpuZJBAx0CdBpphecpRWEprKrkK/UGzZrr4BSY7SvzQN3P4LosEWd2t8n/XVrLQN8C
+	lhI7XVWZv+R8NwtT+muHxyydhkbOxd0Gr8xV086+/P+sOWaAAkC9880vnDo6HLdG3ap8xEqAblq
+	XbZS6tXv9xsMAAy2F6n+EQPp8PmMtnUP5sfU3m1zfIpHXE0zs7yFD+pLL3yp4nFsCX4xQrbXLhs
+	zGyRC
+X-Received: by 2002:a17:90a:f01:b0:3bb:fd77:b9ff with SMTP id 98e67ed59e1d1-3bbfd77be96mr412477a91.56.1798043671669;
+        Wed, 23 Dec 2026 08:34:31 -0800 (PST)
+Received: from [127.0.1.1] ([186.153.252.80])
+        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3b9a6a30cf5sm24832572a91.2.2026.12.23.08.34.27
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Wed, 23 Dec 2026 08:34:30 -0800 (PST)
+From: Javier MV <javiermv@gmail.com>
+To: Andy Shevchenko <andriy.shevchenko@linux.intel.com>
+Cc: linux-kernel@vger.kernel.org, mfd@lists.linux.dev,
+ Lee Jones <lee@kernel.org>, correctmost <cmlists@sent.com>,
+ stable@vger.kernel.org, Mika Westerberg <mika.westerberg@linux.intel.com>,
+ linux-i2c@vger.kernel.org, linux-gpio@vger.kernel.org,
+ regressions@lists.linux.dev
+Subject: Re: [PATCH v1 1/1] mfd: intel-lpss: Register dummy IRQ handler for
+ =?utf-8?q?I=C2=B2C?= host controllers
+Date: Wed, 23 Dec 2026 13:33:59 -0300
+Message-ID: <179804363943.12974.15589846603640101168@gmail.com>
+In-Reply-To: <20261219083932.1005277-1-andriy.shevchenko@linux.intel.com>
+References: <20261219083932.1005277-1-andriy.shevchenko@linux.intel.com>
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 8bit
 X-Mailing-List: regressions@lists.linux.dev
 List-Id: <regressions.lists.linux.dev>
 List-Post: <mailto:regressions@lists.linux.dev>
@@ -105,268 +104,44 @@ List-Unsubscribe: <mailto:regressions+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:regressions+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-References: <CA+zHp_bnBpWbnU3nhFQYvubbAG58XDy+sfUP3DLJpJEYGcjxwQ@mail.gmail.com>
- <728ed94266ddb69bcfaca30d9fe23678@gmail.com> <CA+zHp_YbGLDNzascC7mDwS5u_Bag=kiV4Q_KB+tRbF=RWNr-Lw@mail.gmail.com>
- <65a3ddc61df62e23f8f8025ef7b63f08@gmail.com> <CA+zHp_bqDzJ7_WeYBS=CAPT1_qugm5FCyW2cOb1G=LaZdG5UZg@mail.gmail.com>
-In-Reply-To: <CA+zHp_bqDzJ7_WeYBS=CAPT1_qugm5FCyW2cOb1G=LaZdG5UZg@mail.gmail.com>
-From: naor livne <naorlivne@gmail.com>
-Date: Wed, 23 Dec 2026 15:52:30 +0200
-X-Gm-Features: Aa3M54oPJAHUcMlgnec-18aYJFDdCPv6gLXb7dPZno218zX2MLeOHkTa-C8NiXc
-Message-ID: <CA+zHp_ay7Rid02ouFucsuFtx8hhXMqX_0SVehn4Y5pgVgveLpQ@mail.gmail.com>
-Subject: Re: [REGRESSION] Input: synaptics - ThinkPad T490 (LEN205b,
- TM3471-010) misses short taps over RMI4/SMBus
-To: Dmitry Torokhov <dmitry.torokhov@gmail.com>
-Cc: lovekeshsolanki00@gmail.com, =?UTF-8?Q?Istv=C3=A1n_Bosznai?= <istvan@bosznai.hu>, 
-	linux-input@vger.kernel.org, regressions@lists.linux.dev
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
 
-Hi Dmitry,
+On Sat, Dec 19, 2026 at 10:39:32AM +0200, Andy Shevchenko wrote:
+> Work around this by registering a dummy shared IRQ handler for the LPSS
+> I²C host controllers before adding the MFD child devices, so the line is
+> never disabled.
 
-Two more results since my last mail: doze_holdoff only seems to matter
-while the driver is setting up the pad. Setting it later doesn't repair
-a bad load.
+This fixes the touchpad on a Lenovo ThinkBook 14 G4 IAP (21DH, BIOS
+JFCN51WW, Alder Lake-P, FocalTech FTCS0038). I tested it on vanilla
+7.3.8 plus this patch, without my local initramfs workaround.
 
-I wondered why doze_holdoff=3D10 also fixed taps after a 3 second pause,
-when the pad should be dozing again by then. So I ran 15 loads like
-this:
+Boot 1, stock Arch initramfs (intel_lpss and idma64 in it,
+pinctrl_tigerlake and i2c_hid_acpi loaded from disk): the dummy handler
+was registered at 1.010 s and i2c_hid_acpi bound at about 2.89 s. IRQ 27
+took about 118,000 interrupts in between and was not disabled. The
+touchpad works normally.
 
-  1. Load the driver with doze_holdoff=3D10.
-  2. About 3 seconds after the touchpad is up, set doze_holdoff back to
-     0 without reloading the driver, and read it back to check.
-  3. Only then start tapping.
+Boot 2, pinctrl_tigerlake in the initramfs and i2c_hid_acpi
+blacklisted, so nothing clears the routing of the touchpad's pad: IRQ 27
+kept firing at about 18,600/s and was never disabled. Loading
+i2c_hid_acpi at 187 s cleared GPIROUTIOXAPIC on pad 82, the storm
+stopped and the touchpad worked.
 
-So the pad was set up with doze_holdoff=3D10, but all the taps were made
-with doze_holdoff=3D0, the same as on a normal load.
+Tested-by: Javier MV <javiermv@gmail.com>
 
-None of the 15 loads missed a tap: 90 of 90 single taps detected, 3
-seconds apart. In one load two of the six taps were a single frame, so I
-count that one as unclear. I was deliberately tapping very quickly and
-lightly in that part, and a bad load normally misses most taps. None of
-the 15 loads had the slow TrackPoint probe, against 13 of 39 loads with
-doze_holdoff=3D0 in my last mail.
+Two side effects I noticed, in case they matter:
 
-  doze_holdoff                       good loads
-  0 (defaults)                       17 of 28
-  10                                 14 of 14
-  10 during setup, then back to 0    14 of 15 (1 unclear, 0 bad)
+- When no driver ever claims the pad (blacklisted or not installed), the
+  storm never ends. In boot 2 it took about 65% of one core. Before, the
+  kernel disabled the line instead.
+- The handler stays registered after the consumer driver has bound, and
+  claims every interrupt on its line. Here it was registered on IRQs 27,
+  29 and 43 (00:15.0, 00:15.2 and 00:15.3), so a stuck interrupt on any
+  of them would no longer be caught. Lines 29 and 43 saw no interrupts,
+  even though pad 84 is also in Direct IRQ mode, to line 29.
 
-Then I tried the opposite: on two bad loads with the default settings, I
-changed doze_holdoff on the running device, without reloading. Taps
-detected, out of six single taps 3 seconds apart in each step:
+Would it make sense to release the handler once the line has gone quiet,
+or to limit it to the controllers that actually have a GpioInt() pad in
+Direct IRQ mode on their line?
 
-  doze_holdoff      bad load 1   bad load 2
-  0 (as loaded)     1            3
-  10                4            3
-  back to 0         3            4
-
-So the same doze_holdoff=3D10 gives different results depending on when it
-is set:
-
-  set at load and kept at 10       84 of 84 (14 loads, in my last mail)
-  set at load, then back to 0      90 of 90 (15 loads)
-  set later, on a bad load         7 of 12 (2 loads)
-
-So my guess is that the pad sometimes dozes at a bad moment while it is
-being set up, and then stays in a bad state until the next load. If
-that's right, keeping it awake only during setup (the probe and maybe a
-few seconds after it, as in this test) might be enough, for example with
-the nosleep bit. The firmware's own doze settings could stay as they are
-afterwards. I haven't tested nosleep that way.
-
-None of these loads were blind, and two bad loads is not many, so treat
-this as a strong hint, not proof.
-
-As before, an AI assistant (Claude) helped with the test options,
-scripts and analysis. I have manually reviewed all of the AI's work.
-
-Thanks,
-Naor Livne
-
-=E2=80=AB=D7=91=D7=AA=D7=90=D7=A8=D7=99=D7=9A =D7=99=D7=95=D7=9D =D7=93=D7=
-=B3, 23 =D7=91=D7=93=D7=A6=D7=9E=D7=B3 2026 =D7=91-14:43 =D7=9E=D7=90=D7=AA=
- =E2=80=AAnaor livne=E2=80=AC=E2=80=8F
-<=E2=80=AAnaorlivne@gmail.com=E2=80=AC=E2=80=8F>:=E2=80=AC
->
-> Hi Dmitry,
->
-> Dmitry Torokhov wrote:
-> > Could you please try doze_interval=3D1 and doze_interval=3D10 or 20 wit=
-h
-> > the module you already built? That should tell us whether the
-> > firmware interprets this register differently or whether 3
-> > specifically misbehaves.
->
-> Short answer: the doze_interval value doesn't seem to be the cause, and
-> I need to correct my last mail. What does look like it helps is a
-> non-zero doze_holdoff, as you suggested trying next: 14 loads with
-> doze_holdoff=3D10, none of them bad. Setting the nosleep bit in F01 ctrl0
-> also avoids the problem.
->
-> The problem is intermittent per driver load. On a good load every quick
-> tap works. On a bad load most are lost, and many of those that arrive
-> are a single 12-19 ms frame. It stayed that way for the whole recording
-> each time. My earlier "6 fixes it" was probably just a good load.
->
-> doze_interval
-> -------------
-> Same module as before, a fresh load for each run, casual quick taps:
->
->   doze_interval    good loads   bad loads
->   1                2            0
->   3 (default)      8            8
->   6                1            2
->   10               1            0
->   20               see below
->
-> I ran 3 both with and without your override, but rmi_f01_config()
-> writes the value back on every load anyway, so I counted them together.
-> There are too few runs at 1 and 10 to say anything about them.
->
-> 20 was bad in a different way on all three loads: short taps mostly did
-> nothing, and the pointer did not move unless I first held my finger
-> down for a moment. That would fit a 200 ms interval, so the register
-> does seem to work in 10 ms units.
->
-> nosleep and doze_holdoff
-> ------------------------
-> I then added three test options to the module and compared them in a
-> blind series, without knowing which option was active. The first one
-> had 24 loads in random order, 15 seconds of steady tapping each:
->
->   option                                      good   bad
->   defaults                                    6      2
->   reset_delay_ms =3D 500 instead of 30          6      2 (one borderline)
->   RMI_F01_CTRL0_NOSLEEP_BIT set               8      0
->
-> So a longer wait after the reset doesn't help.
->
-> The second one had 12 loads, with six single taps 3 seconds apart, so
-> the pad had time to doze between taps:
->
->   option                                      good   bad
->   defaults                                    3      1
->   doze_holdoff =3D 10                           4      0
->   RMI_F01_CTRL0_NOSLEEP_BIT set               4      0
->
-> On the good loads every tap was detected. On the bad one only 1 of 6
-> was, as a single frame.
->
-> I then ran 10 more loads with doze_holdoff=3D10 only, with the same pause=
-d
-> taps (not blind, since it was the only option). All 10 were good, with
-> every tap detected.
->
-> Summary of all the runs above ("defaults" includes the 16 runs at
-> doze_interval=3D3 from the first table):
->
->   doze_holdoff =3D 10     14 of 14 loads good
->   nosleep               12 of 12 loads good
->   defaults              17 of 28 loads good
->
-> TrackPoint timing
-> -----------------
-> Bad loads go together with a slow TrackPoint probe behind F03. This is
-> the time in dmesg from "serio: RMI4 PS/2 pass-through port" to "input:
-> TPPS/2 Elan TrackPoint", for all of today's recorded loads except the
-> ones at doze_interval=3D20:
->
->   0.14-0.24 s     48 good, 0 bad
->   0.35-0.78 s     5 good, 15 bad
->
-> I also have the timing for 28 more loads where I didn't tap. Together
-> with the series above, that gives:
->
->   defaults or reset_delay_ms =3D 500    13 of 39 loads slow (over 0.3 s)
->   nosleep                             0 of 21 loads slow
->   doze_holdoff =3D 10                   0 of 14 loads slow
->
-> The slow probe looks like a symptom, not the cause: I also tried five
-> loads where psmouse never bound to the pass-through port, and one of
-> them was still bad. Many slow loads take about 0.2 s longer, so maybe a
-> reply gets lost and runs into the 200 ms PS/2 timeout, but I haven't
-> verified that.
->
-> Normal boots with the stock module show the same split: of 16 boots in
-> RMI4 mode between Dec 15 and 20, 7 took about 0.16 s and 9 took
-> 0.27-0.43 s.
->
-> It also explains my last mail. The bad run at 3 was a slow load and the
-> good run at 6 was a fast one. The runs where I tapped deliberately and
-> lost nothing were fast loads too, so they don't show that firmer taps
-> are safe. Longer presses do seem less likely to be missed, though: on
-> bad loads, holding my finger down longer often did register (150 ms and
-> up in the recordings). My guess is that the pad then has more time to
-> wake up and notice the finger.
->
-> My guess is that on some loads the firmware's sleep handling ends up in
-> a bad state and the pad wakes too late. I don't know why it only
-> happens on some loads.
->
-> nosleep only avoids the problem: if the pad never dozes, it can't wake
-> too late. doze_holdoff=3D10 should still let it doze after a second
-> without touches, and taps after a 3 second pause were still detected.
-> So setting power_management.doze_holdoff for this touchpad looks like
-> the better option to me. I only tried the value 10 (1 second), and I
-> haven't measured battery use for either.
->
-> PS/2 mode has been consistently good: no missed taps in daily use since
-> I switched to it on Dec 20. For now I'm staying on it
-> (psmouse.synaptics_intertouch=3D0).
->
-> As before, an AI assistant (Claude) helped with the test options,
-> scripts and analysis. I have manually reviewed all of the AI's work.
->
-> Thanks,
-> Naor Livne
->
-> =E2=80=AB=D7=91=D7=AA=D7=90=D7=A8=D7=99=D7=9A =D7=99=D7=95=D7=9D =D7=93=
-=D7=B3, 23 =D7=91=D7=93=D7=A6=D7=9E=D7=B3 2026 =D7=91-4:56 =D7=9E=D7=90=D7=
-=AA =E2=80=AADmitry Torokhov=E2=80=AC=E2=80=8F
-> <=E2=80=AAdmitry.torokhov@gmail.com=E2=80=AC=E2=80=8F>:=E2=80=AC
-> >
-> > On Tue, Dec 22, 2026 at 02:37:26AM +0200, naor livne wrote:
-> > > F01 defaults on the T490 (LEN205b, TM3471-010, fw id 2867793):
-> > >
-> > >   rmi4_f01 rmi4-00.fn01: F01 defaults: ctrl0=3D0x80 adj_doze=3D1
-> > > adj_holdoff=3D1 doze_interval=3D3 wakeup_threshold=3D25 doze_holdoff=
-=3D0
-> > >
-> > > and with the override:
-> > >
-> > >   rmi4_f01 rmi4-00.fn01: Overrode F01 doze_interval=3D6
-> > >
-> > > Short answer: doze_interval=3D6 looks like it fixes it, but only one =
-run
-> > > compares it directly with the default, so treat this as a strong
-> > > indication, not proof.
-> > ...
-> > > The direction of the fix surprised me. If doze_interval is in units o=
-f
-> > > 10 ms, as rmi_f01.c says, 6 means the pad checks for a finger every
-> > > 60 ms instead of every 30 ms while dozing. I'd have expected a longer
-> > > interval to miss more short taps, not fewer. Maybe the firmware reads
-> > > this register differently or I misunderstood something, but I can't
-> > > tell from here.
-> >
-> > Thanks for running the test and capturing the defaults. Both
-> > doze_interval=3D3 and doze_holdoff=3D0 match what was reported on LEN20=
-73.
-> >
-> > I double-checked rmi_f01.c and it matches the RMI4 F01 register layout
-> > and units, with doze_interval in 10 ms units followed by
-> > wakeup_threshold and doze_holdoff in 100 ms units. That rules out a
-> > driver offset bug and points to a TM3471 firmware quirk, especially
-> > since doze_interval=3D6 gave PS/2-like 57-91 ms taps.
-> >
-> > Could you please try doze_interval=3D1 and doze_interval=3D10 or 20 wit=
-h the
-> > module you already built? That should tell us whether the firmware
-> > interprets this register differently or whether 3 specifically
-> > misbehaves. If those are inconclusive, we can test a non-zero
-> > doze_holdoff next since it defaults to 0.
-> >
-> > Thanks.
-> >
-> > --
-> > Dmitry
+--
+Javier MV
