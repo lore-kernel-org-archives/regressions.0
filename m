@@ -1,61 +1,63 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=178.63.66.53
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798123753;
-	b=Ew0FxQf8u+BByXhyETcMciARyH81BHPSHXs389y2hz4ZbMGPEW+XI5VVrq9sL86mrvTy
-	 dvVXHU8T/SnjtKo62QEo+JfQG7pOyJ2k5Y8ue4sHVGuwFMhDe07QZPMRH/GfcYZEUZfCf
-	 7EZX/C3fgYnUfT93jxh5lLlavNqcp273PpKboVslEKOYFFXwwG84+LrHwSmVyzYmnbKVR
-	 Q03l2xAUqUT2fcaaMW196IAH1427U8m95xCz88KIr+Klyg+S703WEZ8ojw07m9r8oFy+R
-	 NCpXgjmsW6ddkwbIQwhXdk0FWw+qDAUQPgGMjRiXEH/zr+nzrDwgORwOZzODVheDjug==
+	t=1798123898;
+	b=oemQUC5vhxAtk3hvmgNIWIn7aVYb1yrYM4Q33d+6rIf83K7fQ9ZK/zWnL44nKU4HODx9
+	 1qx+GZ4SuwDiMsnm/I92mp3kBJ1zzm7X2xoqtaRDiobeGJdD4MadgprWBhsAgfDGWhNyg
+	 YkTTOrhV/Zg0HSr0ovas4LMfG6B8WZWXFx/Gt6XLsQon4VVEVX3dIgAGNsfqR2cEbgH1P
+	 j+R2Rh2BwPs+aS2SX9W3A/+vISFO36iQnh7uU50o74V93ED4+Y4ZoswzRM2L7iBbc2ckF
+	 cZQWs2rlk+0XMhwOIPWCkSCPG5a3dOomOjB5wto/fRinrUSUca+MRyYpzEDBNg1Q0Ww==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798123753;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798123898;
 	h=DMARC-Filter:DKIM-Signature:Received:Date:From:To:Cc:Subject:
 	 Message-ID:References:MIME-Version:Content-Type:Content-Disposition:
 	 Content-Transfer-Encoding:In-Reply-To;
-	bh=aUvJ/yO+Vr0+pFQpwLAKbzsvKvCcigX0NRQdMowo5Ns=;
-	b=xMNDE5R0CDmkgJIz//ghVc7RhWwyLhz9IXkk49eDRvLE02FbPbKiyn3g9+K4brLAB8lJ
-	 S3Nk5jLOT7whybrycnpbLjPkLNtJ62c54cuIQyLgNC1FDqYnh9yaIzYAgXgA85KigAi4b
-	 bPQmyfGxHaNjaqBVcKAvb9E4sekC403hFa3yng0pyrn0sRUFeLtAlix4jIfHp25wwx8ZO
-	 fSZdx2m8J6AN6nt+YQBsJNiNDWd3YitNede2C0N9ziQNp0mzzM4PtdhU7UUJSxYw9Vjjp
-	 J7KO+bflRdzXIQBI0yU2VTssfud6jA9g8+zHHHUz3JMIy/e6Ev3C32EzfR2OJDJm5lQ==
+	bh=zmTWEqWNU4AAcJQ312p0gadozNLwPn7mWgK9bqQXfLk=;
+	b=N9p1Q2PExDdNnXZTkrw1gHS/0+5St6mxLJ6VNR0sHEUWhb8bXvWECvNqTjBA0kvtSALo
+	 9pdhTenUYC+GkCO3pE5P26i8745wpYeukP9l9cy9zt96skbDO1rzg5VlLa90LiZNNspHu
+	 29GJw7rjEdjLN8QXMHMkPook2Dxj1eupLEjhIwUhZ+Ob/seZEisQRYdyOI8nBw2h7Xcx3
+	 Q50zrTxkkeiV/uBUv3Pm3rU4sQ+3zPmIY57llhemZyO64gbHKxTRfcw6OxLgK+iw/lk2b
+	 zZNbomRuNsNbdRMWgf35CxUlrF/ju/A/wYnyfn3GjPug/MDK1Pf5n4g7pA8TluDHIPw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=hallyn.com;
 	spf=pass smtp.mailfrom=hallyn.com;
-	dkim=pass header.d=hallyn.com header.i=@hallyn.com header.a=rsa-sha256 header.s=mail header.b=I9rJ0kR8;
+	dkim=pass header.d=hallyn.com header.i=@hallyn.com header.a=rsa-sha256 header.s=mail header.b="ncOdI/MA";
 	arc=none smtp.remote-ip=178.63.66.53
 Received: from mail.hallyn.com (mail.hallyn.com [178.63.66.53])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8E4A7606A31A
-	for <regressions@lists.linux.dev>; Thu, 24 Dec 2026 14:49:11 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 8E4A7606A31A
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E9B93606A31A
+	for <regressions@lists.linux.dev>; Thu, 24 Dec 2026 14:51:36 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E9B93606A31A
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=hallyn.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=hallyn.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=hallyn.com header.i=@hallyn.com header.a=rsa-sha256 header.s=mail header.b=I9rJ0kR8
+	dkim=pass (2048-bit key) header.d=hallyn.com header.i=@hallyn.com header.a=rsa-sha256 header.s=mail header.b=ncOdI/MA
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=hallyn.com; s=mail;
-	t=1798123749; bh=mJc9ibDYsNBw9EjpVAqmnPAb8JaX6Mbw4pMOG4vuGM8=;
+	t=1798123895; bh=U6pSjgh+JE2MyGA8AF/oEIzoTmiqYUsblK5UtATcpSU=;
 	h=Date:From:To:Cc:Subject:References:In-Reply-To:From;
-	b=I9rJ0kR8vTVsuBY3WVzDe5K9mzPXHoLkjy7mcEn0qHQbVlSSUq3v4NUuZxIr68jXN
-	 HUAELDFvl2ewhoy/WX9xf4supMuDetFC2oC6pyNa6iZlIBNjbBP6O0qnvT5z+bgGeL
-	 AKb2K/eWkOTD8vED7XWF+hV4lJkt5Jv22h1zibx6ntE3r7IQMnJwoCRh2O9v+cJbAV
-	 pnGLzuqKMyTCJ+TnvEMSpW3NjYBJ9yRSijktIE6cmb9DJcBC+Zxak+HLDT0XogeSSd
-	 ahqNDylJl+BCRFhBed/FzjmxYX3bPVUlUgZ3ZEQ97VCmH0IAG47OQ34mbAzjXyqvGB
-	 dbkHRRV7DUYxQ==
+	b=ncOdI/MAtDPdqcIaT/Ei05xrgoGjqN/fyk8MCXw5+sYtTq/T+2IZBlXURVQqdDMBe
+	 GDTAjVfVTV2bRCb7VZkFdVR943b9fvVUOx+DQ8tcVFVF8GMBn7fG6BSCgVtWGY2SMj
+	 QLnLGM5UOIlElgGp6ZBV1aoKhxGTx7m3W4itPQGR19GJuvaIigkCd7KfILMdLvGo/V
+	 egTF2bfWjJXRZ18htDzJYQcwN6MF/VyRLaIewPaIkkGkm6zT+0OYOtGOzbfJHyR59+
+	 gPPL2xt7gQH+zJSrn+mrhuYJ3uunG4z0jL2gJiGOfYVmT+fo7Rnt0n2ooRcIrO+Tq2
+	 oxuqD9IOPXiIg==
 Received: by mail.hallyn.com (Postfix, from userid 1001)
-	id AFD45102D; Thu, 24 Dec 2026 08:49:09 -0600 (CST)
-Date: Thu, 24 Dec 2026 08:49:09 -0600
+	id 24C80102D; Thu, 24 Dec 2026 08:51:35 -0600 (CST)
+Date: Thu, 24 Dec 2026 08:51:35 -0600
 From: "Serge E. Hallyn" <serge@hallyn.com>
 To: "Dr. David Alan Gilbert" <linux@treblig.org>
-Cc: Bradley Morgan <bradley.morgan@linux.dev>, brauner@kernel.org,
-	regressions@lists.linux.dev, regressions@leemhuis.info,
-	harry.wentland@amd.com, serge@hallyn.com
+Cc: Bradley Morgan <bradley.morgan@linux.dev>, adamwill@fedoraproject.org,
+	brauner@kernel.org, regressions@lists.linux.dev,
+	regressions@leemhuis.info, harry.wentland@amd.com
 Subject: Re: Regression with audio and lightdm-gtk-gre crash in head
-Message-ID: <ay0w5Z63GChU+03X@hallyn.com>
+Message-ID: <ay0xdzaJuasxnnW3@hallyn.com>
 References: <ayr3aPtaYJyujvp4@gallifrey>
  <aywN3ttpmRyzMPrU@gallifrey>
  <90987AF7-30C7-4912-826B-065843F31A07@linux.dev>
  <ayxFJw4ZiMX8DvT-@gallifrey>
+ <2304651C-C8D3-4888-ADE3-DD3A5B9DC2A1@linux.dev>
+ <ay0up2C_-fErCFXs@gallifrey>
 X-Mailing-List: regressions@lists.linux.dev
 List-Id: <regressions.lists.linux.dev>
 List-Post: <mailto:regressions@lists.linux.dev>
@@ -68,233 +70,408 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset=iso-8859-1
 Content-Disposition: inline
 Content-Transfer-Encoding: 8bit
-In-Reply-To: <ayxFJw4ZiMX8DvT-@gallifrey>
+In-Reply-To: <ay0up2C_-fErCFXs@gallifrey>
 
-On Wed, Dec 23, 2026 at 10:03:19PM +0000, Dr. David Alan Gilbert wrote:
+On Thu, Dec 24, 2026 at 02:39:35PM +0000, Dr. David Alan Gilbert wrote:
 > * Bradley Morgan (bradley.morgan@linux.dev) wrote:
-> > On 23 December 2026 18:07:26 GMT, "Dr. David Alan Gilbert"
+> > On 23 December 2026 22:03:19 GMT, "Dr. David Alan Gilbert"
 > > <linux@treblig.org> wrote:
-> > >* Dr. David Alan Gilbert (linux@treblig.org) wrote:
-> > >> Hi,
-> > >>   I've not bisected this yet, but somewhere between
-> > >>   7.3.10-300.fc45.x86_64
-> > >> and
-> > >>   Linus' 21st december c912c0c963de8cfd561de2f7711a06eb3a623f6c on head
-> > >> I'm seeing a pair of odd regressions, AMD GPU _may_ be a common point:
+> > >* Bradley Morgan (bradley.morgan@linux.dev) wrote:
+> > >> On 23 December 2026 18:07:26 GMT, "Dr. David Alan Gilbert"
+> > >> <linux@treblig.org> wrote:
+> > >> >* Dr. David Alan Gilbert (linux@treblig.org) wrote:
+> > >> >> Hi,
+> > >> >>   I've not bisected this yet, but somewhere between
+> > >> >>   7.3.10-300.fc45.x86_64
+> > >> >> and
+> > >> >>   Linus' 21st december c912c0c963de8cfd561de2f7711a06eb3a623f6c on
+> > >head
+> > >> >> I'm seeing a pair of odd regressions, AMD GPU _may_ be a common
+> > >point:
+> > >> >> 
+> > >> >>   a) I get no audio output through HDMI
+> > >> >>   b) I get a crash in lightdm-gtk-gre - it won't start, but I can
+> > >> >> manually start an X session with X&xterm and then run a full session.
+> > >> >
+> > >> >I've bisected this to:
+> > >> >2397c70f76451e3d6b8f85458229b8f93b1f5cb7 is the first 'bad' commit
+> > >> >commit 2397c70f76451e3d6b8f85458229b8f93b1f5cb7 (HEAD)
+> > >> >Author: Mickaël Salaün <mic@digikod.net> 
+> > >> >Date:   Tue Nov 10 15:42:04 2026 +0100
+> > >> >
+> > >> >    userns: Let LSMs deny the CAP_SETFCAP snapshot for mapping uid 0
+> > >> >    Reviewed-by: Serge Hallyn <serge@hallyn.com>
+> > >> >    Reviewed-by: Bradley Morgan <bradley.morgan@linux.dev>
+> > >> >    Signed-off-by: Christian Brauner (Amutable) <brauner@kernel.org>
 > > >> 
-> > >>   a) I get no audio output through HDMI
-> > >>   b) I get a crash in lightdm-gtk-gre - it won't start, but I can
-> > >> manually start an X session with X&xterm and then run a full session.
+> > >> Ah crap, that broke userspace!
 > > >
-> > >I've bisected this to:
-> > >2397c70f76451e3d6b8f85458229b8f93b1f5cb7 is the first 'bad' commit
-> > >commit 2397c70f76451e3d6b8f85458229b8f93b1f5cb7 (HEAD)
-> > >Author: Mickaël Salaün <mic@digikod.net> 
-> > >Date:   Tue Nov 10 15:42:04 2026 +0100
+> > >Don't worry, they're all asleep for xmas.
 > > >
-> > >    userns: Let LSMs deny the CAP_SETFCAP snapshot for mapping uid 0
-> > >    Reviewed-by: Serge Hallyn <serge@hallyn.com>
-> > >    Reviewed-by: Bradley Morgan <bradley.morgan@linux.dev>
-> > >    Signed-off-by: Christian Brauner (Amutable) <brauner@kernel.org>
+> > >> Here's something small I suggest to fix it, what do you guys reckon?
+> > >
+> > >Thanks for the patch, but it doesn't seem to be helping here.
+> > >(Tested on the slightly newer current head of
+> > >204d9a62039b78714199e4e77b03d07618af1f3e )
 > > 
-> > Ah crap, that broke userspace!
+> > oh for god sake...
+> > 
+> > Right, let me turn into a proper debugger..
+> > 
+> > - have you tried on permissive selinux?
 > 
-> Don't worry, they're all asleep for xmas.
-> 
-> > Here's something small I suggest to fix it, what do you guys reckon?
-> 
-> Thanks for the patch, but it doesn't seem to be helping here.
-> (Tested on the slightly newer current head of 204d9a62039b78714199e4e77b03d07618af1f3e )
+> OK, that seems to work.
 
-Hm.  Can you (from a console login) tell the namespaces and capabilities (from
-/proc/pid/status, /proc/pid/attr/current, and /proc/pid/ns) of the lightdm-gtk
-process?  I don't know the best way to determine whether it is confined by
-landlock.  Google suggests 'ausearch -m LANDLOCK_ACCESS,LANDLOCK_DOMAIN'
+Oh, interesting.  So the patch was intended for landlock to be able to
+restrict things, but it sounds like instead it's now selinux.  So the
+selinux policy may need to add a permission.
 
+Can you tell from the syslog which capability was denied?  CAP_SYS_RAWIO?
+
+> > It's a repeated SIGABRT - which is kinda odd, also no avc, nor bwrap.
+> > 
+> > But the underlying sandbox error didn't get outputted, again, what a pain. 
+> 
+> Yeh Adam suggested it was from Glycin (gtk's sandboxed image loader); it's painfully
+> silent when unhappy.
+> 
+> > It confirms the crash path, but not the actual mechanism if that makes
+> > sense.
+> 
+> So I think this is where I do the setenforce to permissive:
+> Dec 24 14:18:58 dalek audit: MAC_STATUS enforcing=0 old_enforcing=1 auid=1000 ses=2 enabled=1 old-enabled=1 lsm=selinux res=1
+> 
+> now it's a bit tricky to figure out which messages are relevant but there's nothing obviously related to me,
+> I think most of this spew is normal for startup; I've put what I think are the bits from after that audit line
+> above to where it mentions my user, 'dg' - which measn I must have typed it into the login box; see spew below.
+> 
+> > Unbelievable how this patch *BROKE* userspace, still, I'm shocked about
+> > this
+> > odd regression :(
+> 
+> It's always possible it's something vaguely in the area and not directly related
+> to the patch; but the fact that it's:
+>   a) Fixed by turning SE to permissive
+>   b) Probably related to Glycin sandboxing
+>   c) In lightdm which I think is running GUI as root.
+> 
+> all kind of smells related doesn't it?
+> 
+> Since Adam says it tripped in their CI, perhaps a Fedora VM could trigger it for you?
+> There's a https://fedoraproject.org/spins/xfce/download/ xfce spin.
+> 
+> Thanks,
+> 
 > Dave
 > 
-> > userns: only ask LSMs about CAP_SETFCAP the creator actually has
-> > 
-> > security_capable() in create_user_ns() runs for every creator,
-> > including unprivileged ones with no CAP_SETFCAP to snapshot.
-> > That turns a snapshot into a real capability check against
-> > LSM policy for domains that never held the cap, e.g. a greeter
-> > or audio service creating a sandbox namespace, and the denial
-> > then poisons parent_could_setfcap for the uid_map write.
-> > 
-> > Short circuit on cap_raised() first. Creators without the cap
-> > snapshot false exactly as before, no LSM check. Creators with
-> > it still get the LSM denial Mickael wanted.
-> > 
-> > The broken commit introduced a regression in userspace, breaking
-> > lightdm-gtk-gre / audio.
-> > 
-> > Reported-by: Dr. David Alan Gilbert <linux@treblig.org>
-> > Fixes: 2397c70f7645 ("userns: Let LSMs deny the CAP_SETFCAP snapshot for mapping uid 0")
-> > Signed-off-by: Bradley Morgan <bradley.morgan@linux.dev>
-> > ---
-> >  kernel/user_namespace.c | 3 ++-
-> >  1 file changed, 2 insertions(+), 1 deletion(-)
-> > 
-> > diff --git a/kernel/user_namespace.c b/kernel/user_namespace.c
-> > --- a/kernel/user_namespace.c
-> > +++ b/kernel/user_namespace.c
-> > @@ -128,13 +128,14 @@ int create_user_ns(struct cred *new)
-> >  	if (ns)
-> >  		goto fail_dec;
-> >  
-> >  	/*
-> >  	 * verify_root_map() relies on this once the creator only has
-> >  	 * capabilities in the new namespace. Let LSMs deny it, but do not
-> >  	 * audit: the creator may never map uid 0.
-> >  	 */
-> > -	ns->parent_could_setfcap =
-> > +	ns->parent_could_setfcap = cap_raised(new->cap_effective, CAP_SETFCAP) &&
-> >  		!security_capable(new, parent_ns, CAP_SETFCAP, CAP_OPT_NOAUDIT);
-> >  
-> >  	ret = ns_common_init(ns);
-> >  	if (ret)
-> > 
-> > >
-> > >which seems weird, but there we are.
-> > >
-> > >I checked straight 7.4.0 works fine.
-> > >So giving some other random information:
-> > >
-> > >  a) Fedora 45 x86-64
-> > >  b) The core I'm seeing is in the lightdm-gtk-greeter - it's 100% reliable
-> > >     crash
-> > >  c) It's running X on a Radeon 550
-> > >
-> > >journal output:
-> > >Dec 23 17:55:34 dalek systemd[1]: Started lightdm.service - Light Display
-> > >Manager.
-> > >Dec 23 17:55:34 dalek audit[1]: SERVICE_START pid=1 uid=0 auid=4294967295
-> > >ses=4294967295 subj=system_u:system_r:init_t:s0 msg='unit=lightdm
-> > >comm="systemd" exe="/usr/lib/systemd/systemd" hostname=? addr=? terminal=?
-> > >res=success'
-> > >Dec 23 17:55:35 dalek audit[2800]: CRED_ACQ pid=2800 uid=0 auid=4294967295
-> > >ses=4294967295 subj=system_u:system_r:xdm_t:s0-s0:c0.c1023
-> > >msg='op=PAM:setcred grantors=pam_env,pam_permit acct="lightdm"
-> > >exe="/usr/bin/lightdm" hostname=? addr=? terminal=:0 res=success'
-> > >Dec 23 17:55:35 dalek lightdm[2800]: pam_unix(lightdm-greeter:session):
-> > >session opened for user lightdm(uid=973) by (uid=0)
-> > >Dec 23 17:55:35 dalek systemd-logind[1734]: New session 'c5' of user
-> > >'lightdm' with class 'greeter' and type 'x11'.
-> > >Dec 23 17:55:35 dalek systemd[1]: Started session-c5.scope - Session c5 of
-> > >User lightdm.
-> > >Dec 23 17:55:35 dalek audit[2800]: USER_START pid=2800 uid=0
-> > >auid=4294967295 ses=4294967295 subj=system_u:system_r:xdm_t:s0-s0:c0.c1023
-> > >msg='op=PAM:session_open grantors=pam_unix,pam_systemd acct="lightdm"
-> > >exe="/usr/bin/lightdm" hostname=? addr=? terminal=:0 res=success'
-> > >Dec 23 17:55:35 dalek audit[2804]: ANOM_ABEND auid=4294967295 uid=973
-> > >gid=971 ses=4294967295 subj=system_u:system_r:xdm_t:s0-s0:c0.c1023
-> > >pid=2804 comm="lightdm-gtk-gre" exe="/usr/bin/lightdm-gtk-greeter" sig=6
-> > >res=1
-> > >Dec 23 17:55:35 dalek systemd-coredump[2852]: Process 2804
-> > >(lightdm-gtk-gre) of user 973 terminated abnormally with signal 6/ABRT,
-> > >processing...
-> > >Dec 23 17:55:35 dalek systemd-coredump[2853]: Process 2804
-> > >(lightdm-gtk-gre) of user 973 dumped core.
-> > >                                              Module liblightdm-gobject-1.so.0 from rpm lightdm-1.33.1-7.fc45.x86_64
-> > >                                              Module lightdm-gtk-greeter from rpm lightdm-gtk-2.0.8-17.fc45.x86_64
-> > >                                              #46 0x0000562c2a954bd8 greeter_background_set_active_monitor (lightdm-gtk-greeter + 0x1abd8)
-> > >                                              #47 0x0000562c2a956c0f greeter_background_connect (lightdm-gtk-greeter + 0x1cc0f)
-> > >                                              #48 0x0000562c2a9506be main (lightdm-gtk-greeter + 0x166be)
-> > >                                              #51 0x0000562c2a951925 _start (lightdm-gtk-greeter + 0x17925)
-> > >Dec 23 17:55:35 dalek lightdm[2800]: pam_unix(lightdm-greeter:session):
-> > >session closed for user lightdm
-> > >Dec 23 17:55:35 dalek audit[2800]: USER_END pid=2800 uid=0 auid=4294967295
-> > >ses=4294967295 subj=system_u:system_r:xdm_t:s0-s0:c0.c1023
-> > >msg='op=PAM:session_close grantors=pam_unix,pam_systemd acct="lightdm"
-> > >exe="/usr/bin/lightdm" hostname=? addr=? terminal=:0 res=success'
-> > >Dec 23 17:55:35 dalek audit[2800]: CRED_DISP pid=2800 uid=0
-> > >auid=4294967295 ses=4294967295 subj=system_u:system_r:xdm_t:s0-s0:c0.c1023
-> > >msg='op=PAM:setcred grantors=pam_env,pam_permit acct="lightdm"
-> > >exe="/usr/bin/lightdm" hostname=? addr=? terminal=:0 res=success'
+> 
+> Dec 24 14:19:12 dalek chronyd[1642]: Selected source 2a00:da00:f475:b00:0:1111:: (2.fedora.pool.ntp.org)
+> Dec 24 14:19:12 dalek chronyd[1642]: System clock TAI offset set to 37 seconds
+> Dec 24 14:19:14 dalek chronyd[1642]: Selected source 2001:8b0:113:7caa::ab (2.fedora.pool.ntp.org)
+> Dec 24 14:19:20 dalek audit[1639]: USER_MAC_STATUS pid=1639 uid=81 auid=4294967295 ses=4294967295 subj=system_u:system_r:system_dbusd_t:s0-s0:c0.c1023 msg='avc:  op=setenforce lsm=selinux enforcing=0 res=1 exe="/usr/bin/dbus-broker" hostname=? addr=? terminal=? res=success'
+> Dec 24 14:19:20 dalek systemd[1]: systemd-hostnamed.service: Deactivated successfully.
+> Dec 24 14:19:20 dalek audit[1]: SERVICE_STOP pid=1 uid=0 auid=4294967295 ses=4294967295 subj=system_u:system_r:init_t:s0 msg='unit=systemd-hostnamed comm="systemd" exe="/usr/lib/systemd/systemd" hostname=? addr=? terminal=? res=success'
+> Dec 24 14:19:20 dalek audit: BPF prog-id=79 op=UNLOAD
+> Dec 24 14:19:41 dalek systemd[1]: Starting lightdm.service - Light Display Manager...
+> Dec 24 14:19:41 dalek systemd[1]: Started lightdm.service - Light Display Manager.
+> Dec 24 14:19:41 dalek audit[1]: SERVICE_START pid=1 uid=0 auid=4294967295 ses=4294967295 subj=system_u:system_r:init_t:s0 msg='unit=lightdm comm="systemd" exe="/usr/lib/systemd/systemd" hostname=? addr=? terminal=? res=success'
+> Dec 24 14:19:41 dalek systemd[2854]: Reached target sound.target - Sound Card.
+> Dec 24 14:19:41 dalek uresourced[2216]: Setting resources on user-1000.slice (MemoryMin: 0, MemoryLow: 0, CPUWeight: 100, IOWeight: 100)
+> Dec 24 14:19:41 dalek uresourced[2216]: Setting resources on user@1000.service (MemoryMin: 0, MemoryLow: 0, CPUWeight: 100, IOWeight: 100)
+> Dec 24 14:19:41 dalek uresourced[2216]: Setting resources on user.slice (MemoryMin: 0, MemoryLow: 0, CPUWeight: -, IOWeight: -)
+> Dec 24 14:19:41 dalek (udev-worker)[3047]: sr0: Process '/usr/sbin/pktsetup -i -d 11:0' failed with exit code 1.
+> Dec 24 14:19:42 dalek accounts-daemon[1657]: Unable to open /etc/tcb: No such file or directory
+> Dec 24 14:19:42 dalek audit[3091]: CRED_ACQ pid=3091 uid=0 auid=4294967295 ses=4294967295 subj=system_u:system_r:xdm_t:s0-s0:c0.c1023 msg='op=PAM:setcred grantors=pam_env,pam_permit acct="lightdm" exe="/usr/bin/lightdm" hostname=? addr=? terminal=:0 res=success'
+> Dec 24 14:19:42 dalek lightdm[3091]: pam_unix(lightdm-greeter:session): session opened for user lightdm(uid=973) by (uid=0)
+> Dec 24 14:19:42 dalek systemd-logind[1668]: New session 'c6' of user 'lightdm' with class 'greeter' and type 'x11'.
+> Dec 24 14:19:42 dalek systemd[1]: Created slice user-973.slice - User Slice of UID 973.
+> Dec 24 14:19:42 dalek systemd[1]: Starting user-runtime-dir@973.service - User Runtime Directory /run/user/973...
+> Dec 24 14:19:42 dalek systemd[1]: Finished user-runtime-dir@973.service - User Runtime Directory /run/user/973.
+> Dec 24 14:19:42 dalek audit[1]: SERVICE_START pid=1 uid=0 auid=4294967295 ses=4294967295 subj=system_u:system_r:init_t:s0 msg='unit=user-runtime-dir@973 comm="systemd" exe="/usr/lib/systemd/systemd" hostname=? addr=? terminal=? res=success'
+> Dec 24 14:19:42 dalek systemd[1]: Starting user@973.service - User Manager for UID 973...
+> Dec 24 14:19:42 dalek audit[3098]: USER_ACCT pid=3098 uid=0 auid=4294967295 ses=4294967295 subj=system_u:system_r:init_t:s0 msg='op=PAM:accounting grantors=pam_unix acct="lightdm" exe="/usr/lib/systemd/systemd-executor" hostname=? addr=? terminal=? res=success'
+> Dec 24 14:19:42 dalek audit[3098]: CRED_ACQ pid=3098 uid=0 auid=4294967295 ses=4294967295 subj=system_u:system_r:init_t:s0 msg='op=PAM:setcred grantors=? acct="lightdm" exe="/usr/lib/systemd/systemd-executor" hostname=? addr=? terminal=? res=failed'
+> Dec 24 14:19:42 dalek audit[3098]: USER_ROLE_CHANGE pid=3098 uid=0 auid=4294967295 ses=4294967295 subj=system_u:system_r:init_t:s0 msg='op=pam_selinux default-context=unconfined_u:unconfined_r:unconfined_t:s0-s0:c0.c1023 selected-context=unconfined_u:unconfined_r:unconfined_t:s0-s0:c0.c1023 exe="/usr/lib/systemd/systemd-executor" hostname=? addr=? terminal=? res=success'
+> Dec 24 14:19:42 dalek systemd-logind[1668]: New session '4' of user 'lightdm' with class 'manager-early' and type 'unspecified'.
+> Dec 24 14:19:42 dalek (systemd)[3098]: pam_unix(systemd-user:session): session opened for user lightdm(uid=973) by lightdm(uid=0)
+> Dec 24 14:19:42 dalek audit[3098]: USER_START pid=3098 uid=0 auid=973 ses=4 subj=system_u:system_r:init_t:s0 msg='op=PAM:session_open grantors=pam_selinux,pam_selinux,pam_loginuid,pam_keyinit,pam_namespace,pam_systemd_home,pam_umask,pam_keyinit,pam_limits,pam_systemd,pam_unix acct="lightdm" exe="/usr/lib/systemd/systemd-executor" hostname=? addr=? terminal=? res=success'
+> Dec 24 14:19:42 dalek uresourced[2216]: Setting resources on user.slice (MemoryMin: 262144000, MemoryLow: 0, CPUWeight: -, IOWeight: -)
+> Dec 24 14:19:42 dalek uresourced[2216]: Setting resources on user-973.slice (MemoryMin: 262144000, MemoryLow: 0, CPUWeight: 500, IOWeight: 500)
+> Dec 24 14:19:42 dalek uresourced[2216]: Setting resources on user@973.service (MemoryMin: 0, MemoryLow: 0, CPUWeight: 100, IOWeight: 100)
+> Dec 24 14:19:42 dalek (udev-worker)[3067]: sr0: Process '/usr/sbin/pktsetup -i -d 11:0' failed with exit code 1.
+> Dec 24 14:19:42 dalek systemd[3098]: Queued start job for default target default.target.
+> Dec 24 14:19:42 dalek systemd[3098]: Created slice app.slice - User Application Slice.
+> Dec 24 14:19:42 dalek systemd[3098]: grub-boot-success.timer - Mark boot as successful after the user session has run 2 minutes skipped, unmet condition check ConditionUser=!@system
+> Dec 24 14:19:42 dalek systemd[3098]: Started systemd-tmpfiles-clean.timer - Daily Cleanup of User's Temporary Directories.
+> Dec 24 14:19:42 dalek systemd[3098]: Reached target paths.target - Paths.
+> Dec 24 14:19:42 dalek systemd[3098]: Reached target timers.target - Timers.
+> Dec 24 14:19:42 dalek systemd[3098]: Starting dbus.socket - D-Bus User Message Bus Socket...
+> Dec 24 14:19:42 dalek systemd[3098]: Listening on pipewire-pulse.socket - PipeWire PulseAudio.
+> Dec 24 14:19:42 dalek systemd[3098]: Listening on pipewire.socket - PipeWire Multimedia System Sockets.
+> Dec 24 14:19:42 dalek systemd[3098]: Listening on systemd-ask-password.socket - Query the User Interactively for a Password.
+> Dec 24 14:19:42 dalek systemd[3098]: Listening on systemd-importd.socket - Disk Image Download Service Socket.
+> Dec 24 14:19:42 dalek systemd[3098]: Listening on systemd-journalctl.socket - Journal Log Access Socket.
+> Dec 24 14:19:42 dalek systemd[3098]: Listening on systemd-machined.socket - Virtual Machine and Container Registration Service Socket.
+> Dec 24 14:19:42 dalek systemd[3098]: Listening on systemd-storage-fs.socket - Simple File System Backed Storage Provider.
+> Dec 24 14:19:42 dalek systemd[3098]: Starting systemd-tmpfiles-setup.service - Create User Files and Directories...
+> Dec 24 14:19:42 dalek systemd[3098]: Listening on dbus.socket - D-Bus User Message Bus Socket.
+> Dec 24 14:19:42 dalek systemd[3098]: Reached target sockets.target - Sockets.
+> Dec 24 14:19:42 dalek systemd[3098]: Finished systemd-tmpfiles-setup.service - Create User Files and Directories.
+> Dec 24 14:19:42 dalek systemd[3098]: Reached target basic.target - Basic System.
+> Dec 24 14:19:42 dalek systemd[3098]: Starting unity-gtk-module.service - Unity GTK Module Environment variables...
+> Dec 24 14:19:42 dalek systemd[1]: Started user@973.service - User Manager for UID 973.
+> Dec 24 14:19:42 dalek audit[1]: SERVICE_START pid=1 uid=0 auid=4294967295 ses=4294967295 subj=system_u:system_r:init_t:s0 msg='unit=user@973 comm="systemd" exe="/usr/lib/systemd/systemd" hostname=? addr=? terminal=? res=success'
+> Dec 24 14:19:42 dalek systemd[1]: Started session-c6.scope - Session c6 of User lightdm.
+> Dec 24 14:19:42 dalek audit[3091]: USER_START pid=3091 uid=0 auid=4294967295 ses=4294967295 subj=system_u:system_r:xdm_t:s0-s0:c0.c1023 msg='op=PAM:session_open grantors=pam_unix,pam_systemd acct="lightdm" exe="/usr/bin/lightdm" hostname=? addr=? terminal=:0 res=success'
+> Dec 24 14:19:42 dalek systemd[3098]: Created slice session.slice - User Core Session Slice.
+> Dec 24 14:19:42 dalek systemd[3098]: Starting dbus-broker.service - D-Bus User Message Bus...
+> Dec 24 14:19:42 dalek dbus-broker-launch[3125]: Service file '/usr/share//dbus-1/services/org.kde.dolphin.FileManager1.service' is not named after the D-Bus name 'org.freedesktop.FileManager1'.
+> Dec 24 14:19:42 dalek dbus-broker-launch[3125]: Service file '/usr/share//dbus-1/services/org.kde.plasma.Notifications.service' is not named after the D-Bus name 'org.freedesktop.Notifications'.
+> Dec 24 14:19:42 dalek dbus-broker-launch[3125]: Service file '/usr/share//dbus-1/services/org.xfce.Thunar.FileManager1.service' is not named after the D-Bus name 'org.freedesktop.FileManager1'.
+> Dec 24 14:19:42 dalek dbus-broker-launch[3125]: Ignoring duplicate name 'org.freedesktop.FileManager1' in service file '/usr/share//dbus-1/services/org.xfce.Thunar.FileManager1.service'
+> Dec 24 14:19:42 dalek dbus-broker-launch[3125]: Service file '/usr/share//dbus-1/services/org.xfce.Tumbler.Cache1.service' is not named after the D-Bus name 'org.freedesktop.thumbnails.Cache1'.
+> Dec 24 14:19:42 dalek dbus-broker-launch[3125]: Service file '/usr/share//dbus-1/services/org.xfce.Tumbler.Manager1.service' is not named after the D-Bus name 'org.freedesktop.thumbnails.Manager1'.
+> Dec 24 14:19:42 dalek dbus-broker-launch[3125]: Service file '/usr/share//dbus-1/services/org.xfce.Tumbler.Thumbnailer1.service' is not named after the D-Bus name 'org.freedesktop.thumbnails.Thumbnailer1'.
+> Dec 24 14:19:42 dalek dbus-broker-launch[3125]: Service file '/usr/share//dbus-1/services/org.xfce.xfce4-notifyd.Notifications.service' is not named after the D-Bus name 'org.freedesktop.Notifications'.
+> Dec 24 14:19:42 dalek dbus-broker-launch[3125]: Ignoring duplicate name 'org.freedesktop.Notifications' in service file '/usr/share//dbus-1/services/org.xfce.xfce4-notifyd.Notifications.service'
+> Dec 24 14:19:42 dalek dbus-broker-launch[3125]: Service file '/usr/share//dbus-1/services/org.xfce.xfce4-notifyd.Notifyd.service' is not named after the D-Bus name 'org.xfce.Notifyd'.
+> Dec 24 14:19:42 dalek dbus-broker-launch[3125]: Policy to allow eavesdropping in /usr/share/dbus-1/session.conf +31: Eavesdropping is deprecated and ignored
+> Dec 24 14:19:42 dalek dbus-broker-launch[3125]: Policy to allow eavesdropping in /usr/share/dbus-1/session.conf +33: Eavesdropping is deprecated and ignored
+> Dec 24 14:19:42 dalek systemd[3098]: Started dbus-broker.service - D-Bus User Message Bus.
+> Dec 24 14:19:42 dalek dbus-broker-launch[3125]: Ready
+> Dec 24 14:19:42 dalek systemd[3098]: Finished unity-gtk-module.service - Unity GTK Module Environment variables.
+> Dec 24 14:19:42 dalek systemd[3098]: Reached target default.target - Main User Target.
+> Dec 24 14:19:42 dalek systemd[3098]: Startup finished in 204ms.
+> Dec 24 14:19:42 dalek systemd[3098]: Starting at-spi-dbus-bus.service - Accessibility services bus...
+> Dec 24 14:19:42 dalek systemd[3098]: Starting gcr-ssh-agent.socket - GCR ssh-agent wrapper...
+> Dec 24 14:19:42 dalek systemd[3098]: Listening on gcr-ssh-agent.socket - GCR ssh-agent wrapper.
+> Dec 24 14:19:42 dalek systemd[3098]: Starting gvfs-daemon.service - Virtual filesystem service...
+> Dec 24 14:19:42 dalek systemd[3098]: Started gvfs-daemon.service - Virtual filesystem service.
+> Dec 24 14:19:42 dalek systemd[3098]: Started at-spi-dbus-bus.service - Accessibility services bus.
+> Dec 24 14:19:42 dalek dbus-broker-launch[3149]: Ready
+> Dec 24 14:19:42 dalek accounts-daemon[1657]: Unable to open /etc/tcb: No such file or directory
+> Dec 24 14:19:43 dalek systemd[3098]: Starting gvfs-metadata.service - Virtual filesystem metadata service...
+> Dec 24 14:19:43 dalek systemd[3098]: Started gvfs-metadata.service - Virtual filesystem metadata service.
+> Dec 24 14:19:43 dalek systemd[3098]: Started dbus-:1.6-org.a11y.atspi.Registry@0.service.
+> Dec 24 14:19:43 dalek at-spi2-registryd[3530]: SpiRegistry daemon is running with well-known name - org.a11y.atspi.Registry
+> Dec 24 14:19:47 dalek lightdm[3529]: gkr-pam: unable to locate daemon control file
+> Dec 24 14:19:47 dalek audit[3529]: USER_AUTH pid=3529 uid=0 auid=4294967295 ses=4294967295 subj=system_u:system_r:xdm_t:s0-s0:c0.c1023 msg='op=PAM:authentication grantors=pam_usertype,pam_localuser,pam_unix,pam_gnome_keyring acct="dg" exe="/usr/bin/lightdm" hostname=? addr=? terminal=:0 res=success'
+> Dec 24 14:19:47 dalek lightdm[3529]: gkr-pam: stashed password to try later in open session
+> 
 > > >
 > > >Dave
 > > >
-> > >>   (Whether a is due to b I'm not sure).
+> > >> userns: only ask LSMs about CAP_SETFCAP the creator actually has
 > > >> 
-> > >> 09:00.0 VGA compatible controller: Advanced Micro Devices, Inc.
-> > >[AMD/ATI] Lexa PRO [Radeon 540/540X/550/550X / RX 540X/550/550X] (rev c7)
-> > >> on Ryzen 9 3950X, Fedora 45.
+> > >> security_capable() in create_user_ns() runs for every creator,
+> > >> including unprivileged ones with no CAP_SETFCAP to snapshot.
+> > >> That turns a snapshot into a real capability check against
+> > >> LSM policy for domains that never held the cap, e.g. a greeter
+> > >> or audio service creating a sandbox namespace, and the denial
+> > >> then poisons parent_could_setfcap for the uid_map write.
 > > >> 
-> > >> (Note this machine has run upstream kernels plenty before).
-> > >> I'm using Fedora45's .config as my starting point.
+> > >> Short circuit on cap_raised() first. Creators without the cap
+> > >> snapshot false exactly as before, no LSM check. Creators with
+> > >> it still get the LSM denial Mickael wanted.
 > > >> 
-> > >> The lightdm crash ends in :
-> > >> #5  0x00007fbe2a29aa32 in g_assertion_message_error
-> > >>     (domain=0x7fbe2a6722b4 "Gtk", file=0x7fbe2a682a2f
-> > >"../gtk/gtkiconhelper.c", line=495, func=0x7fbe2a6db410
-> > ><__func__.4.lto_priv.88> "ensure_surface_for_gicon", expr=<optimized out>,
-> > >error=0x562214a9b060, error_domain=0, error_code=0)
-> > >>     at ../glib/gtestutils.c:3648
-> > >> #6  0x00007fbe2aaa8f89 in ensure_surface_for_gicon
-> > >(self=self@entry=0x562214c69740 [GtkIconHelper], style=0x562214c8f070
-> > >[GtkCssStaticStyle], dir=dir@entry=GTK_TEXT_DIR_LTR, scale=scale@entry=1,
-> > >gicon=gicon@entry=0x562214c8e9c0)
-> > >>     at ../gtk/gtkiconhelper.c:495
-> > >> #7  0x00007fbe2aaa9346 in gtk_icon_helper_load_surface
-> > >(self=self@entry=0x562214c69740 [GtkIconHelper], scale=1) at
-> > >../gtk/gtkiconhelper.c:567
+> > >> The broken commit introduced a regression in userspace, breaking
+> > >> lightdm-gtk-gre / audio.
 > > >> 
-> > >> For alsa differences on the working one I see:
+> > >> Reported-by: Dr. David Alan Gilbert <linux@treblig.org>
+> > >> Fixes: 2397c70f7645 ("userns: Let LSMs deny the CAP_SETFCAP snapshot for
+> > >mapping uid 0")
+> > >> Signed-off-by: Bradley Morgan <bradley.morgan@linux.dev>
+> > >> ---
+> > >>  kernel/user_namespace.c | 3 ++-
+> > >>  1 file changed, 2 insertions(+), 1 deletion(-)
+> > >> 
+> > >> diff --git a/kernel/user_namespace.c b/kernel/user_namespace.c
+> > >> --- a/kernel/user_namespace.c
+> > >> +++ b/kernel/user_namespace.c
+> > >> @@ -128,13 +128,14 @@ int create_user_ns(struct cred *new)
+> > >>  	if (ns)
+> > >>  		goto fail_dec;
+> > >>  
+> > >>  	/*
+> > >>  	 * verify_root_map() relies on this once the creator only has
+> > >>  	 * capabilities in the new namespace. Let LSMs deny it, but do not
+> > >>  	 * audit: the creator may never map uid 0.
+> > >>  	 */
+> > >> -	ns->parent_could_setfcap =
+> > >> +	ns->parent_could_setfcap = cap_raised(new->cap_effective, CAP_SETFCAP) &&
+> > >>  		!security_capable(new, parent_ns, CAP_SETFCAP, CAP_OPT_NOAUDIT);
+> > >>  
+> > >>  	ret = ns_common_init(ns);
+> > >>  	if (ret)
+> > >> 
+> > >> >
+> > >> >which seems weird, but there we are.
+> > >> >
+> > >> >I checked straight 7.4.0 works fine.
+> > >> >So giving some other random information:
+> > >> >
+> > >> >  a) Fedora 45 x86-64
+> > >> >  b) The core I'm seeing is in the lightdm-gtk-greeter - it's 100%
+> > >reliable
+> > >> >     crash
+> > >> >  c) It's running X on a Radeon 550
+> > >> >
+> > >> >journal output:
+> > >> >Dec 23 17:55:34 dalek systemd[1]: Started lightdm.service - Light
+> > >Display
+> > >> >Manager.
+> > >> >Dec 23 17:55:34 dalek audit[1]: SERVICE_START pid=1 uid=0
+> > >auid=4294967295
+> > >> >ses=4294967295 subj=system_u:system_r:init_t:s0 msg='unit=lightdm
+> > >> >comm="systemd" exe="/usr/lib/systemd/systemd" hostname=? addr=?
+> > >terminal=?
+> > >> >res=success'
+> > >> >Dec 23 17:55:35 dalek audit[2800]: CRED_ACQ pid=2800 uid=0
+> > >auid=4294967295
+> > >> >ses=4294967295 subj=system_u:system_r:xdm_t:s0-s0:c0.c1023
+> > >> >msg='op=PAM:setcred grantors=pam_env,pam_permit acct="lightdm"
+> > >> >exe="/usr/bin/lightdm" hostname=? addr=? terminal=:0 res=success'
+> > >> >Dec 23 17:55:35 dalek lightdm[2800]: pam_unix(lightdm-greeter:session):
+> > >> >session opened for user lightdm(uid=973) by (uid=0)
+> > >> >Dec 23 17:55:35 dalek systemd-logind[1734]: New session 'c5' of user
+> > >> >'lightdm' with class 'greeter' and type 'x11'.
+> > >> >Dec 23 17:55:35 dalek systemd[1]: Started session-c5.scope - Session c5
+> > >of
+> > >> >User lightdm.
+> > >> >Dec 23 17:55:35 dalek audit[2800]: USER_START pid=2800 uid=0
+> > >> >auid=4294967295 ses=4294967295
+> > >subj=system_u:system_r:xdm_t:s0-s0:c0.c1023
+> > >> >msg='op=PAM:session_open grantors=pam_unix,pam_systemd acct="lightdm"
+> > >> >exe="/usr/bin/lightdm" hostname=? addr=? terminal=:0 res=success'
+> > >> >Dec 23 17:55:35 dalek audit[2804]: ANOM_ABEND auid=4294967295 uid=973
+> > >> >gid=971 ses=4294967295 subj=system_u:system_r:xdm_t:s0-s0:c0.c1023
+> > >> >pid=2804 comm="lightdm-gtk-gre" exe="/usr/bin/lightdm-gtk-greeter"
+> > >sig=6
+> > >> >res=1
+> > >> >Dec 23 17:55:35 dalek systemd-coredump[2852]: Process 2804
+> > >> >(lightdm-gtk-gre) of user 973 terminated abnormally with signal 6/ABRT,
+> > >> >processing...
+> > >> >Dec 23 17:55:35 dalek systemd-coredump[2853]: Process 2804
+> > >> >(lightdm-gtk-gre) of user 973 dumped core.
+> > >> >                                              Module
+> > >liblightdm-gobject-1.so.0 from rpm lightdm-1.33.1-7.fc45.x86_64
+> > >> >                                              Module
+> > >lightdm-gtk-greeter from rpm lightdm-gtk-2.0.8-17.fc45.x86_64
+> > >> >                                              #46 0x0000562c2a954bd8
+> > >greeter_background_set_active_monitor (lightdm-gtk-greeter + 0x1abd8)
+> > >> >                                              #47 0x0000562c2a956c0f
+> > >greeter_background_connect (lightdm-gtk-greeter + 0x1cc0f)
+> > >> >                                              #48 0x0000562c2a9506be
+> > >main (lightdm-gtk-greeter + 0x166be)
+> > >> >                                              #51 0x0000562c2a951925
+> > >_start (lightdm-gtk-greeter + 0x17925)
+> > >> >Dec 23 17:55:35 dalek lightdm[2800]: pam_unix(lightdm-greeter:session):
+> > >> >session closed for user lightdm
+> > >> >Dec 23 17:55:35 dalek audit[2800]: USER_END pid=2800 uid=0
+> > >auid=4294967295
+> > >> >ses=4294967295 subj=system_u:system_r:xdm_t:s0-s0:c0.c1023
+> > >> >msg='op=PAM:session_close grantors=pam_unix,pam_systemd acct="lightdm"
+> > >> >exe="/usr/bin/lightdm" hostname=? addr=? terminal=:0 res=success'
+> > >> >Dec 23 17:55:35 dalek audit[2800]: CRED_DISP pid=2800 uid=0
+> > >> >auid=4294967295 ses=4294967295
+> > >subj=system_u:system_r:xdm_t:s0-s0:c0.c1023
+> > >> >msg='op=PAM:setcred grantors=pam_env,pam_permit acct="lightdm"
+> > >> >exe="/usr/bin/lightdm" hostname=? addr=? terminal=:0 res=success'
+> > >> >
+> > >> >Dave
+> > >> >
+> > >> >>   (Whether a is due to b I'm not sure).
+> > >> >> 
+> > >> >> 09:00.0 VGA compatible controller: Advanced Micro Devices, Inc.
+> > >> >[AMD/ATI] Lexa PRO [Radeon 540/540X/550/550X / RX 540X/550/550X] (rev
+> > >c7)
+> > >> >> on Ryzen 9 3950X, Fedora 45.
+> > >> >> 
+> > >> >> (Note this machine has run upstream kernels plenty before).
+> > >> >> I'm using Fedora45's .config as my starting point.
+> > >> >> 
+> > >> >> The lightdm crash ends in :
+> > >> >> #5  0x00007fbe2a29aa32 in g_assertion_message_error
+> > >> >>     (domain=0x7fbe2a6722b4 "Gtk", file=0x7fbe2a682a2f
+> > >> >"../gtk/gtkiconhelper.c", line=495, func=0x7fbe2a6db410
+> > >> ><__func__.4.lto_priv.88> "ensure_surface_for_gicon", expr=<optimized
+> > >out>,
+> > >> >error=0x562214a9b060, error_domain=0, error_code=0)
+> > >> >>     at ../glib/gtestutils.c:3648
+> > >> >> #6  0x00007fbe2aaa8f89 in ensure_surface_for_gicon
+> > >> >(self=self@entry=0x562214c69740 [GtkIconHelper], style=0x562214c8f070
+> > >> >[GtkCssStaticStyle], dir=dir@entry=GTK_TEXT_DIR_LTR,
+> > >scale=scale@entry=1,
+> > >> >gicon=gicon@entry=0x562214c8e9c0)
+> > >> >>     at ../gtk/gtkiconhelper.c:495
+> > >> >> #7  0x00007fbe2aaa9346 in gtk_icon_helper_load_surface
+> > >> >(self=self@entry=0x562214c69740 [GtkIconHelper], scale=1) at
+> > >> >../gtk/gtkiconhelper.c:567
+> > >> >> 
+> > >> >> For alsa differences on the working one I see:
+> > >> >>
 > > >>
-> > >---------------------------------------------------------------------------
-> > >> Node 0x02 [Audio Output] wcaps 0x221: Stereo Digital Stripe
-> > >>   Converter: stream=0, channel=0
-> > >>   Digital: Enabled
-> > >>   Digital category: 0x0
-> > >>   IEC Coding Type: 0x0
-> > >> Node 0x03 [Pin Complex] wcaps 0x400381: Stereo Digital
-> > >>   Pincap 0x00000094: OUT Detect HDMI
-> > >>   Pin Default 0x185600f0: [Jack] Digital Out at Int HDMI
-> > >>     Conn = Digital, Color = Unknown
-> > >>     DefAssociation = 0xf, Sequence = 0x0
-> > >>   Pin-ctls: 0x40: OUT
-> > >>   Unsolicited: tag=00, enabled=0
-> > >>   Connection: 1
-> > >>      0x02
-> > >> Node 0x04 [Audio Output] wcaps 0x221: Stereo Digital Stripe
-> > >>   Converter: stream=0, channel=0
-> > >>   Digital: Enabled
-> > >>   Digital category: 0x0
-> > >>   IEC Coding Type: 0x0
-> > >> Node 0x05 [Pin Complex] wcaps 0x400381: Stereo Digital
-> > >>   Pincap 0x00000094: OUT Detect HDMI
-> > >>   Pin Default 0x185600f0: [Jack] Digital Out at Int HDMI
-> > >>     Conn = Digital, Color = Unknown
-> > >>     DefAssociation = 0xf, Sequence = 0x0
-> > >>   Pin-ctls: 0x40: OUT
-> > >>   Unsolicited: tag=00, enabled=0
-> > >>   Connection: 1
-> > >>      0x04
-> > >> Node 0x06 [Audio Output] wcaps 0x221: Stereo Digital Stripe
-> > >>   Device: name="HDMI 2", type="HDMI", device=8
-> > >>   Converter: stream=1, channel=0
-> > >>   Digital: Enabled GenLevel
-> > >>   Digital category: 0x2
-> > >> 
+> > >>---------------------------------------------------------------------------
+> > >> >> Node 0x02 [Audio Output] wcaps 0x221: Stereo Digital Stripe
+> > >> >>   Converter: stream=0, channel=0
+> > >> >>   Digital: Enabled
+> > >> >>   Digital category: 0x0
+> > >> >>   IEC Coding Type: 0x0
+> > >> >> Node 0x03 [Pin Complex] wcaps 0x400381: Stereo Digital
+> > >> >>   Pincap 0x00000094: OUT Detect HDMI
+> > >> >>   Pin Default 0x185600f0: [Jack] Digital Out at Int HDMI
+> > >> >>     Conn = Digital, Color = Unknown
+> > >> >>     DefAssociation = 0xf, Sequence = 0x0
+> > >> >>   Pin-ctls: 0x40: OUT
+> > >> >>   Unsolicited: tag=00, enabled=0
+> > >> >>   Connection: 1
+> > >> >>      0x02
+> > >> >> Node 0x04 [Audio Output] wcaps 0x221: Stereo Digital Stripe
+> > >> >>   Converter: stream=0, channel=0
+> > >> >>   Digital: Enabled
+> > >> >>   Digital category: 0x0
+> > >> >>   IEC Coding Type: 0x0
+> > >> >> Node 0x05 [Pin Complex] wcaps 0x400381: Stereo Digital
+> > >> >>   Pincap 0x00000094: OUT Detect HDMI
+> > >> >>   Pin Default 0x185600f0: [Jack] Digital Out at Int HDMI
+> > >> >>     Conn = Digital, Color = Unknown
+> > >> >>     DefAssociation = 0xf, Sequence = 0x0
+> > >> >>   Pin-ctls: 0x40: OUT
+> > >> >>   Unsolicited: tag=00, enabled=0
+> > >> >>   Connection: 1
+> > >> >>      0x04
+> > >> >> Node 0x06 [Audio Output] wcaps 0x221: Stereo Digital Stripe
+> > >> >>   Device: name="HDMI 2", type="HDMI", device=8
+> > >> >>   Converter: stream=1, channel=0
+> > >> >>   Digital: Enabled GenLevel
+> > >> >>   Digital category: 0x2
+> > >> >> 
+> > >> >>
 > > >>
-> > >---------------------------------------------------------------------------
+> > >>---------------------------------------------------------------------------
+> > >> >> 
+> > >> >> but the broken one has both 'Digital:' without the enabled.
+> > >> >> Also on the broken one it's showing 'Subdevices: 1/1' on the monitor
+> > >I
+> > >> >feed
+> > >> >> audio to, but 0/1 on the working kernel.
+> > >> >> 
+> > >> >> Shrug.
+> > >> >> I'll bisect.
+> > >> >> 
+> > >> >> Dave
+> > >> >> 
+> > >> >> -- 
+> > >> >>  -----Open up your eyes, open up your mind, open up your code -------
+> > >  
+> > >> >> / Dr. David Alan Gilbert    |       Running GNU/Linux       | Happy 
+> > >\ 
+> > >> >> \        dave @ treblig.org |                               | In Hex
+> > >/
+> > >> >>  \ _________________________|_____ http://www.treblig.org   |_______/
+> > >> >
 > > >> 
-> > >> but the broken one has both 'Digital:' without the enabled.
-> > >> Also on the broken one it's showing 'Subdevices: 1/1' on the monitor I
-> > >feed
-> > >> audio to, but 0/1 on the working kernel.
-> > >> 
-> > >> Shrug.
-> > >> I'll bisect.
-> > >> 
-> > >> Dave
-> > >> 
-> > >> -- 
-> > >>  -----Open up your eyes, open up your mind, open up your code -------   
-> > >> / Dr. David Alan Gilbert    |       Running GNU/Linux       | Happy  \ 
-> > >> \        dave @ treblig.org |                               | In Hex /
-> > >>  \ _________________________|_____ http://www.treblig.org   |_______/
+> > >> --- Thanks!
 > > >
 > > 
 > > --- Thanks!
