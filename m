@@ -1,152 +1,63 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=52.103.33.30
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1798120778;
-	b=iovJUN9SDHqtmzwn6Ut3BNXOsdyB7bI0kgFif3c7MJztIDDBiv2DSD4uQP6VE6DAXpHy
-	 mGYAtOlMNgBV26MdAUL8mMjN2br7xOSixcDiagMUC/PkBlC5+7dVMVIhLwiWPfrOMF2bw
-	 3vEkuv/Trx3f8WA+4mB4mux6H4wHV2l+TJrCz20rTIvHGmVAEIfyt6ni/VxA1eN/RfNU0
-	 2vQhKv01WEEUN4rotg8wdm7EmnJCwIzhciI7RmvIj4GSO8pdFykHCeIO5lA6kxJcVYv1G
-	 PRmfRx0tSq09CMts8qou/ND6EB/aAfJxixTAk3/6YXo1TpCwd0Cn4/w2vPN0CcLWDCw==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798120778;
-	h=DMARC-Filter:DKIM-Signature:Received:Received:From:To:CC:Subject:
-	 Thread-Topic:Thread-Index:Date:Message-ID:Accept-Language:
-	 Content-Language:X-MS-Has-Attach:X-MS-TNEF-Correlator:msip_labels:
-	 x-ms-traffictypediagnostic:x-ms-publictraffictype:client-request-id:
-	 request-id:x-ms-office365-filtering-correlation-id:
-	 x-ms-exchange-slblob-mailprops:x-microsoft-antispam:
-	 x-microsoft-antispam-message-info:
-	 x-ms-exchange-antispam-messagedata-chunkcount:
-	 x-ms-exchange-antispam-messagedata-0:Content-Type:
-	 Content-Transfer-Encoding:MIME-Version:X-OriginatorOrg:
-	 X-MS-Exchange-CrossTenant-AuthAs:X-MS-Exchange-CrossTenant-AuthSource:
-	 X-MS-Exchange-CrossTenant-RMS-PersistedConsumerOrg:
-	 X-MS-Exchange-CrossTenant-Network-Message-Id:
-	 X-MS-Exchange-CrossTenant-originalarrivaltime:
-	 X-MS-Exchange-CrossTenant-fromentityheader:
-	 X-MS-Exchange-CrossTenant-id:
-	 X-MS-Exchange-CrossTenant-rms-persistedconsumerorg:
-	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
-	bh=v6/5TFL1SFhWd13EdtG/nbCVjoJjgX/GdRU8k7Z92yA=;
-	b=aWpoHmFvt5tKtoddGv14mFSPqUr3PNa7TkMIDS3Wa+/QY84a4lcebynTCj7v3I1V4JlM
-	 9s7VOLLPfUSfX6HPde7znymR+5gJsN7sDdaLlcgq080b1p5b4l6cT9t95XQeQWXzG6ciB
-	 1M/SW9vlAtu+ovMw5vP5EFWAQsILwMjW5oQSVULUhfVmJz4S8FilnLdM7wMbmIrJs+86V
-	 GNfUph0hcs8ZsIkBkWaZrznaUDUHZKE9sfWgKq1CwPfJRA+BtE42Yy0vha6YJUpamraLf
-	 RXnYGahsEDjXI4BKItzwUaibNlhR/aV+43EojlpUY3R2l0ttON2524CO7rwTLdVJ2jQ==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=outlook.com;
-	spf=pass smtp.mailfrom=outlook.com;
-	dkim=pass header.d=outlook.com header.i=@outlook.com header.a=rsa-sha256 header.s=selector1 header.b=V9yZ1tWu;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=52.103.33.30
-Received: from AS8PR04CU009.outbound.protection.outlook.com (mail-westeuropeazolkn19011030.outbound.protection.outlook.com [52.103.33.30])
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=46.235.229.95
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1798123186;
+	b=cmhb124E7KatVYoGVtbKJgmRr8Ogb4vk26XbvuUTTLgwrTuR99HcX65u9sOhDYwZyn4s
+	 O3rtZG1BmI5urQyRTF3vcEMNzRRHMSvzVqMV1U6YE1U/2sXK4r09pWrjNXKcpoq4khYxt
+	 VYRyqreDMMuhvbHKwNFdZmLmxCaBIvhdRIY5CFh6sky2AM9ULnACVUkEt9P8HlH6+KBws
+	 uRsglLqjb+lgnXCHvVTXP7h4FXgHc3y+k4UOp//MiVU7STeriJ+v1tDjgu/y+4lXdJXgP
+	 /5yyKwAg/Nycc3LLZLkZbfnhDBLv2DTz7HhAtNcwz4sTJhUvsnJJ5WnFvayAYuHhENA==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798123186;
+	h=DMARC-Filter:DKIM-Signature:Received:Date:From:To:Cc:Subject:
+	 Message-ID:References:MIME-Version:Content-Type:Content-Disposition:
+	 Content-Transfer-Encoding:In-Reply-To:X-Chocolate:X-Operating-System:
+	 X-Uptime:User-Agent;
+	bh=dtzur3kqzFlNcF06yDL3ljaIicIw9yIOi9nRwbCFXiY=;
+	b=k15/PXp1i+e3T5Z4wrLASyDdGugpscmP42FKFFk9Y1VM6jQYJBZiN92lRgSe4S+xxGmw
+	 nCvu8V5gHxm1lHumM96WXTXvqA9nA+jy0310mQS+iAHknHjvMYCKqo7U7HvZDMz2DJmDN
+	 wQVd3HUmnHFDbnqo6i9P+raFo//Bm6qV8xwP+d+wqE3EQaeMXGLPoU8fBINC5rEEpmqM8
+	 dl4jH/ZDzpvK15z1IbeBuqyFlQv1Oe4Y5CqaOZthc5IrpPAIdASZHrcZsSJdJighOcXiK
+	 ddoLbLcPDUmca5FIPnLMpJ4XxixvKsvxhWu/oBD6E7gQ4SwwQ7tLa/Gqsk7jk/la1Uw==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=treblig.org;
+	spf=pass smtp.mailfrom=treblig.org;
+	dkim=pass header.d=treblig.org header.i=@treblig.org header.a=rsa-sha256 header.s=bytemarkmx header.b=DnHLENn0;
+	arc=none smtp.remote-ip=46.235.229.95
+Received: from mx.treblig.org (mx.treblig.org [46.235.229.95])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange ECDHE (prime256v1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E9B89606A31F;
-	Thu, 24 Dec 2026 13:59:37 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E9B89606A31F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=outlook.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=outlook.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CE169606A31A
+	for <regressions@lists.linux.dev>; Thu, 24 Dec 2026 14:39:44 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org CE169606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=treblig.org
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=treblig.org
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=outlook.com header.i=@outlook.com header.a=rsa-sha256 header.s=selector1 header.b=V9yZ1tWu
-ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=FseRiQSBKFcG6uXMlNZjtbwphwI2JpdVVZc14nosqNaXVN9yorN1ViLXAWo6T/78qnwfnrQ3UvcZUIRk8LmonMhHe2sjeS8Go3gRj2s6cda2vMF/0AJPN/A0by8Qw39afT7qxWzwZP2NVFdU3mpK2u+H0FIZzG3PczByvzdJMSNUtt1dMkM2yJVfDL9A+Vib0HKIOlX7rv3RJylOHVPZ4UvTNppNN7ExM6eNUtY6lsMuhaB0PVk73RDC75MAakTRdmpokOkQiHtHpy8t9tHRGyg2G6fH3ENcMLyjZDstJK5mVE5Y7+K/8UGl2MuIERZ3k32VuLb5r5yCwdmd2N7tyQ==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
- s=arcselector10001;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=v6/5TFL1SFhWd13EdtG/nbCVjoJjgX/GdRU8k7Z92yA=;
- b=eg6HOTg84TEtDPG1244Vux1cqKP4/rfm2f43Puy/WLaRbbQmaqGAKhRdWOunTgqSDEXGMD26D+4hjcgKcj69sQKI3TsB/5kTFv/o1HsEFfd4swEilan/mV/aARCy6WiC/XHqIZmb/1/MgKszS1vsXg8V4BgOfW8yIYkB9i1TLkjqetiBLzC5NpHUyDudA2Wk7pWFDTvBxGrH2ge0tLDVv83m1dehbF+zy3VFQbNLkynzTWIiGGC/35wN11p7TQrajCWMabxBFwtSK9kUegv5vksOl3nQ+6gZwfxytaDbo21Pk0W06/DVuMwj5UHLuQJGjnqBjbqbvteghsnXp4gYSA==
-ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=none; dmarc=none;
- dkim=none; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=outlook.com;
- s=selector1;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
- bh=v6/5TFL1SFhWd13EdtG/nbCVjoJjgX/GdRU8k7Z92yA=;
- b=V9yZ1tWuAUXZaMibOyTnwr52KhdeEBy6qnkMWv8uaXaX+2FAHonZmweRa3KJCg/BuaU2bVNdofSddUEnJq4SCbF/7t4+gFDXGWINf+ZG964A0vmnZVsD+/YO+nI98GB01yM8WbSL6O5P1jRz8W3+KaiLSm4uEUcYOJP94T4XL983oeh0wltLwHPsjVMFHGg7jxVcpF0AVTw5g4BisSxeakp4KXchvv7My8OhbKlgLATkPx6+oQpOSC/HS5OTNE8+jj6pXr/ajxPP9Zc0XuapNYkMv+3ixsicuXhLN6vS/W1ZWyEpWftg7i+DP3PNrsuVmZY4fxCPO9HZ9Erx08HMhA==
-Received: from DBAP190MB0870.EURP190.PROD.OUTLOOK.COM (2603:10a6:10:1ae::10)
- by AM0P190MB0657.EURP190.PROD.OUTLOOK.COM with HTTP via P2P; Thu, 24 Dec 2026
- 13:59:35 +0000
-Received: from DBAP190MB0870.EURP190.PROD.OUTLOOK.COM
- ([fe80::ee20:3e92:3726:2220]) by DBAP190MB0870.EURP190.PROD.OUTLOOK.COM
- ([fe80::ee20:3e92:3726:2220%6]) with mapi id 15.21.0731.011; Thu, 24 Dec 2026
- 13:59:35 +0000
-From: =?koi8-r?B?7cnIwcrMz9fJ3iDkxc7J0w==?= <d3nchk@outlook.com>
-To: "ntfs@lists.linux.dev" <ntfs@lists.linux.dev>
-CC: "linkinjeon@kernel.org" <linkinjeon@kernel.org>, Hyunchul Lee
-	<hyc.lee@gmail.com>, "zenghongling@kylinos.cn" <zenghongling@kylinos.cn>,
-	"liubaolin@kylinos.cn" <liubaolin@kylinos.cn>, "regressions@lists.linux.dev"
-	<regressions@lists.linux.dev>, "stable@vger.kernel.org"
-	<stable@vger.kernel.org>
-Subject: [REGRESSION][NTFS] Linux 7.3.9 rejects $BadClus:$Bad covering the
- last partial cluster, forcing read-only mount
-Thread-Topic: [REGRESSION][NTFS] Linux 7.3.9 rejects $BadClus:$Bad covering
- the last partial cluster, forcing read-only mount
-Thread-Index: AQHdk65TGTKxS/atlEiGWB1ricvmFw==
-Date: Thu, 24 Dec 2026 13:59:35 +0000
-Message-ID:
- <DBAP190MB08704041C4667B4CE5B9D4038526A@DBAP190MB0870.EURP190.PROD.OUTLOOK.COM>
-Accept-Language: ru-RU, en-US
-Content-Language: ru-RU
-X-MS-Has-Attach:
-X-MS-TNEF-Correlator:
-msip_labels:
-x-ms-traffictypediagnostic: DBAP190MB0870:EE_|AM0P190MB0657:EE_
-x-ms-publictraffictype: Email
-client-request-id: 20419734-e785-4422-b254-2447af4ec020
-request-id: 81b7433e-fd95-44ad-db8f-08df61c62473
-x-ms-office365-filtering-correlation-id: 81b7433e-fd95-44ad-db8f-08df61c62473
-x-ms-exchange-slblob-mailprops:
- ZOmchpTZWj4tKufRuEHUxMxzXcnp0BJInTneyYzTGqUiDs6AVVuWSjtWwYExSofcziZcCmGvYJKVKOCsxdVG/BqV1KRVr7lyLEAklT0JhS8waVUF/nNwBfQn8XLqTPqtvFxyr5RVVrHrPE/2KkmWkHroLJdr11u/t5v6B5ypr30PZ9Q3NmiCEVyxMK+Py4IskC96ZBHoLSpgMcN9odyv9H2/vRoShaitce6mL/ErTo1G8oasz33YX1n7kFlZkBc+5xYwBSGAf/j491N2LJpRKJOEi9T6X9Fy1dGx688eCe4JKO3ibcJpVcDx6rhOU0MYQAe0IyfiY/BK531e+Ci+ePNFWyR7M8FH0o96iv77C8+tWdZFDTaveibq3nu7k598RFtdS9NXTY452gsoDwTqShIVAYqXG9FUyV3UHf3pBuQUx6KtwMVrgnmP8g87FZzfv4S3QPsKTslmFltcqOhV/ALdqV04jBxk/oy1ROvw/XQ8EH4IKfoV3X6CDeu8/SYLQ22376MFQb/Ycn/tbD1ZQZagOq61Tt0cuuQ1xFZ/1DdH9nOS6vI1eAEg6iwAQEC/l8C+X/QHU5qE1iIL/3rXIn6E/KILKCDCG5LbjPHEMQrrxG6ORAwBCmBn6OngQm9BHRFr+1ZjM7PJs8ilJeDPzKStdZ/Gab2hVWKCjjsLCZyJbGG78IG+SXbUr1xJkLGQbICsOWDSct3GMEHkKdP9E8TWj+VjR9PZQKE5fEQ6tWR5jU2rS0TX0XQPD+Ylta5teHvnmYtHHix/TwOO94u9c1LFl1POTwj3Q8zG0wvN46ib09El72JCjhgFnwQIPMgRYmEY8jrdUEGqP0dqKFH2LMGxj9P+ECYdhzdisH3e9mmQHcu+QQX3J5UNIzi1Mfa13CRg9SQ2M78=
-x-microsoft-antispam:
- BCL:0;ARA:14566002|12121999013|24021099003|15080799012|41001999006|4140399003|4040399003|22091999003|15030799006|19110799012|31061999003|24121999003|8060799015|8062599012|5062599005|51005399006|261223233016899003|12091999003|40105399003|1602099012|26121999007|3430499035|102099032|4302099013|26104999009|3412199025|440099028|10035399007;
-x-microsoft-antispam-message-info:
- =?koi8-r?Q?oDEykibe1rejdxzWh48RbRwP1LoBdMQPXHF+0GDi6Sbibsgm5Y0HK7IMG/cpe5?=
- =?koi8-r?Q?iQ5KHpQKzFPZu8qOS0evBlhKMzttB3yTyYI0a3wVEL2XXL78pbBSowYEZjQz9E?=
- =?koi8-r?Q?aVG3T3NeGIgkiKJm5f6t7i/37UQUWiNH13m94ZfNdWp8fkPOQd28yRfVzODfY0?=
- =?koi8-r?Q?36RpJ5JFIXOIxGuA09+z6hjXNKJLgUVw81o4lGiA2aqWc2H38CdOCIyd1h5Qh5?=
- =?koi8-r?Q?AGfCNMyGNQdbDMuzcfzuinGiMglkSny9JMCqCiXEz7qUFy/OSBhN/aZL5A1p2f?=
- =?koi8-r?Q?LlLwkFhTzQ79fUgRellhrop1HnwOPCYi1lbIcfZd6CLX/oVgAeqJuRWvrCf/oo?=
- =?koi8-r?Q?Alkk8UALako4rFIcseHoGiaOofVuuXnOzVfcQB5Gd+RMdt2Er7Jf/8CMoqLEfx?=
- =?koi8-r?Q?gtP7NJpv+b6zHRqol+tkc7YScEhfu1347UpE5RJQZ5YfC7OMHxZ63Juz4wu+sG?=
- =?koi8-r?Q?VoAofRU9oOke2efeKUv7ZMGfzaEzGzpPup+gcGOTjMqalKP9WAjTECkBfnYiYE?=
- =?koi8-r?Q?2LErezY52AOcXkZkq81IlRIxX8IajzPkt2QZ6vnUfNjMUbXRF7goyOcb6jD2zb?=
- =?koi8-r?Q?67RqVVpdA5kOcZD8SW/Xi4Hw/VqU65Eaf63YPVkFuwEGLXdTLNQLY7Aorc9VjJ?=
- =?koi8-r?Q?2DdfrB23TS2GmY87HjRlhP5feLRO6QBUEcXZxhTtmb/M/yOqxLe95koLNb86tv?=
- =?koi8-r?Q?mHJPzyTxP/TvlsStxiCCik31QGLLJa7yF4lIwUHRzEOB8QJatWLWA23LSnCeCC?=
- =?koi8-r?Q?XsAOL2e9fIi/P05sg2XkgKNZi2hOvC3xNx32GguNZea0W/0t9efMvKCVk78//N?=
- =?koi8-r?Q?VAxHKEPQk+gZoqfrmMJV5EoLJFrTt2hV92Q9cWinz3K76Whj9uIGqt0Zpw+3MR?=
- =?koi8-r?Q?xSU9RJ35Ag3k/ZHfxbKdPGY4FzV59ImRWGG9q06qJ85ECrkbGuHXHzgXhwwjP4?=
- =?koi8-r?Q?xMk/dWOdQ2WkWpWEXohUm7/xj+MXYHxheTgFy08mRa/s9tVDFbkAs3LhUCodD3?=
- =?koi8-r?Q?Bftz7AmiJhMTchYxRari5X1ce+mEhFVHI4ZSoWuJjmLkpnEYfoQvV4LoO+ztM6?=
- =?koi8-r?Q?3lHiHSMxulkLsHVaSFtFJZrI5yTJn0buEgk38XaNAXcdEKB2c7/n7wpFYd/URE?=
- =?koi8-r?Q?Hb6pwMQYtT7X/rmyTpvLrp/aixR+mJ6wFZxC6Z3XKNacdK8f9tDv3J8qxZkAZ6?=
- =?koi8-r?Q?0Q1WqQvC+B3LVL3DzSo=3D?=
-x-ms-exchange-antispam-messagedata-chunkcount: 1
-x-ms-exchange-antispam-messagedata-0:
- =?koi8-r?Q?i4/lSvV8E2ox+1Nu+3k+DrFf8LiVFns84InAHLeFfmBnKbRy3U93FjprFX1cTy?=
- =?koi8-r?Q?YGDYFVqTsISrqFIlzqyHzB09fHLHKdfnkkA+lCHwi9a1us8X1kW5BJ/f1pgpY5?=
- =?koi8-r?Q?MuYfu1oehG0Ubc2vjFeOv0W2LEEiMpqSSLrTD7dJQnEXY1GiruGjSub2X4K+Co?=
- =?koi8-r?Q?g4pRx4WrjJVtt7VAI2UYbYUIOthMiO4gb3lkTwh5oNsaP6ar/7qCgfC6hj2e4j?=
- =?koi8-r?Q?AArqe7micI7Z44JK3/4dXG7NAxDH2SIcVQUSflJ/JVBZlvVXkwmn5mA4i7+aB/?=
- =?koi8-r?Q?KnSU+NnvzRlhLNE2cw6ueTUTKGtnAN53Ow6FPq2VKMKH9KWcfzT8LDJUPbB7e2?=
- =?koi8-r?Q?Ju6HPzDWutioOYUTiLcMx+ism25WOAMa6YYAHr7N6L4a8THBR8MGiSQhNid5Ff?=
- =?koi8-r?Q?mHKwuYCJlHIDxwA0djis6mbq6BQWoH9kBrhNKG0W3JSyQov58Or12dZD7caFEz?=
- =?koi8-r?Q?6UATdDaJrQwV9hhbEl09KtrPL6AqNB1pGWq9R0OAtXxovjjbRyqtxOY6bMhvCn?=
- =?koi8-r?Q?x1x4V9nAZ58BMSshmfHxVnmI2s0ekEpwl/nfkJVVQogcJoIBKpNjkH0N1X98q7?=
- =?koi8-r?Q?z+eMWB9zyQPiQHv3tPWCPNPIlMSfPsSqAXj6FeS854Me+MIHP/QeXZdoX5sLky?=
- =?koi8-r?Q?VatDp0soFxMIooFh8R95ziVFCj/DlKu7zWc5x5VXNztm4DX2PrH6DsT+b9Nr7Q?=
- =?koi8-r?Q?WUq2A3qQtP7q1iy+ygPPL6lm+HOdQNpaT7YJF8Rs/5rOtHhLGHxqRqs2t1/ugW?=
- =?koi8-r?Q?S5ag5+sN/21gGwzv1toW+dberF273lMOmilsaztxAQ2jgLs202YygWslg+RgYE?=
- =?koi8-r?Q?LKjUcik2BbnPmP02vlGbO486zRXSwqvrjHEX8gCuvr3p+uBlu57UXx+SGDdf84?=
- =?koi8-r?Q?J2Jplde3jvepruq7ZFL3xyytYHcBzw2KsXacaZ2/Tq4GUAH0xr98LCDYiAPGpN?=
- =?koi8-r?Q?I/nnnYNULvfAxJ5NOYDH5dwX2jDnYrR3xygG72cPlcX/OqBmCG21K/xQU6ege1?=
- =?koi8-r?Q?Q7xtYJ4Oz3m86YfA4whd/0b8lH3VYidq/pGlfEFaXrbDzsCEnY1YkBiScD/PIt?=
- =?koi8-r?Q?yokSbclQI4qNatcsuOT0nNTVDH5Io/ghfpyEYRrOnxqXus9sRKOoO+VLddAsrQ?=
- =?koi8-r?Q?MeAq0saXxfFg9UR4ms3zSfkJZ1s3KJpT5nN8lncuTX84nkKUlH+awjcISiaon2?=
- =?koi8-r?Q?V8si7osYjJE06Bm5971J9y964N53gZJxnMxrRG1Ik8XoDVq7/6Vyo/rtS+x+2S?=
- =?koi8-r?Q?rVbMMf+rjZZFjo4ySOQOu0N3aBXfwWo/7zptq2pG1lg8PjANCO9Ny1ihn4/71p?=
- =?koi8-r?Q?KcfqCZNTSg/XlVV2+iB+/cs=3D?=
-Content-Type: text/plain; charset="koi8-r"
-Content-Transfer-Encoding: quoted-printable
+	dkim=pass (2048-bit key, unprotected) header.d=treblig.org header.i=@treblig.org header.a=rsa-sha256 header.s=bytemarkmx header.b=DnHLENn0
+DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed; d=treblig.org
+	; s=bytemarkmx; h=Content-Type:MIME-Version:Message-ID:Subject:From:Date:From
+	:Subject; bh=dtzur3kqzFlNcF06yDL3ljaIicIw9yIOi9nRwbCFXiY=; b=DnHLENn091jxs9U2
+	Fi+VxyCZRL8d0BJjvFnPh1sZLxVTdyTjRbc9UghOQO0K78UgQVy4U3GmuI5maFYFAp7a0uav12n3Y
+	FDNat/n/wKk+iHYlEl9it9/cnPUG/huvF3amoEddcRQr88aOeANaobFs9cHUd68DDL6Nzrp/gTf8z
+	LUABxevn+U6TvhJ+USK81UVhY+kXLRNraTX9F8peHFthoILvFPcD8Nnqd9Up7HnzvvYIAmrhSklYV
+	a+reVGv20Tc32Ib0CmLJ3yccImRA3sST7a+6WCW4+wIlprZZ+TqZjQxD5NI1xEZYslQRQOXRzS+5r
+	7cxEi5mOoeN9VKSZ/w==;
+Received: from dg by mx.treblig.org with local (Exim 4.98.2)
+	(envelope-from <dg@treblig.org>)
+	id 1xgjyh-00000002rww-1YGA;
+	Thu, 24 Dec 2026 14:39:35 +0000
+Date: Thu, 24 Dec 2026 14:39:35 +0000
+From: "Dr. David Alan Gilbert" <linux@treblig.org>
+To: Bradley Morgan <bradley.morgan@linux.dev>, adamwill@fedoraproject.org
+Cc: brauner@kernel.org, regressions@lists.linux.dev,
+	regressions@leemhuis.info, harry.wentland@amd.com, serge@hallyn.com
+Subject: Re: Regression with audio and lightdm-gtk-gre crash in head
+Message-ID: <ay0up2C_-fErCFXs@gallifrey>
+References: <ayr3aPtaYJyujvp4@gallifrey>
+ <aywN3ttpmRyzMPrU@gallifrey>
+ <90987AF7-30C7-4912-826B-065843F31A07@linux.dev>
+ <ayxFJw4ZiMX8DvT-@gallifrey>
+ <2304651C-C8D3-4888-ADE3-DD3A5B9DC2A1@linux.dev>
 X-Mailing-List: regressions@lists.linux.dev
 List-Id: <regressions.lists.linux.dev>
 List-Post: <mailto:regressions@lists.linux.dev>
@@ -156,330 +67,414 @@ List-Unsubscribe: <mailto:regressions+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:regressions+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-X-OriginatorOrg: outlook.com
-X-MS-Exchange-CrossTenant-AuthAs: Internal
-X-MS-Exchange-CrossTenant-AuthSource: DBAP190MB0870.EURP190.PROD.OUTLOOK.COM
-X-MS-Exchange-CrossTenant-RMS-PersistedConsumerOrg: 00000000-0000-0000-0000-000000000000
-X-MS-Exchange-CrossTenant-Network-Message-Id: 81b7433e-fd95-44ad-db8f-08df61c62473
-X-MS-Exchange-CrossTenant-originalarrivaltime: 24 Dec 2026 13:59:35.2676
- (UTC)
-X-MS-Exchange-CrossTenant-fromentityheader: Hosted
-X-MS-Exchange-CrossTenant-id: 84df9e7f-e9f6-40af-b435-aaaaaaaaaaaa
-X-MS-Exchange-CrossTenant-rms-persistedconsumerorg: 00000000-0000-0000-0000-000000000000
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: AM0P190MB0657
+Content-Type: text/plain; charset=iso-8859-1
+Content-Disposition: inline
+Content-Transfer-Encoding: 8bit
+In-Reply-To: <2304651C-C8D3-4888-ADE3-DD3A5B9DC2A1@linux.dev>
+X-Chocolate: 70 percent or better cocoa solids preferably
+X-Operating-System: Linux/6.12.122+deb13-amd64 (x86_64)
+X-Uptime: 14:24:57 up 7 days, 22:09,  2 users,  load average: 0.24, 0.06, 0.02
+User-Agent: Mutt/2.2.13 (2024-03-09)
 
-Hello,=0A=
-=0A=
-I would like to report another NTFS mount regression affecting=0A=
-the in-kernel fs/ntfs driver.=0A=
-=0A=
-I previously reported a regression involving $MFTMirr mismatches=0A=
-on an NTFS volume with 64 KiB clusters.=0A=
-=0A=
-Previous discussion:=0A=
-https://lore.kernel.org/ntfs/ee94181c-784f-4f9b-8697-cca5abec6b07@163.com/T=
-/=0A=
-=0A=
-Thank you for investigating and fixing that issue.=0A=
-=0A=
-I have now tested Linux 7.3.9, which includes the following fix:=0A=
-=0A=
-98b1c5b674e3 ("ntfs: limit MFT mirror comparisons to system records")=0A=
-=0A=
-The previous $MFTMirr error is no longer reported. However, the=0A=
-same volume still cannot be mounted read-write because of a new=0A=
-$BadClus validation failure.=0A=
-=0A=
-I have collected additional diagnostic information, including=0A=
-the NTFS boot sector geometry, the complete $Bad stream mapping=0A=
-and NVMe SMART information.=0A=
-=0A=
-1. Suspected regression=0A=
------------------------=0A=
-=0A=
-Upstream commit:=0A=
-=0A=
-8506a8031ebfa0e60aaffe7cf4170826399b1f24=0A=
-("ntfs: validate and reserve bad clusters at mount")=0A=
-=0A=
-Linux 7.3.9 stable backport:=0A=
-=0A=
-5111cf12a0508acae751a99f791efe154be0f947=0A=
-=0A=
-This commit appears to introduce a strict size and runlist=0A=
-validation that may reject NTFS volumes where the $Bad stream=0A=
-covers a final partial cluster.=0A=
-=0A=
-2. Environment=0A=
---------------=0A=
-=0A=
-Distribution: Debian 13 Trixie=0A=
-Architecture: x86_64=0A=
-Kernel: 7.3.9+deb14-amd64=0A=
-Kernel package: Official Debian binary package (7.3.9-1)=0A=
-Previously working kernel: 7.2.12+deb13-amd64=0A=
-NTFS driver: fs/ntfs (not ntfs3 or ntfs-3g)=0A=
-CPU: AMD Ryzen 9 7950X=0A=
-Storage: Samsung SSD 990 PRO 4TB=0A=
-Firmware: 8B2QJXD7=0A=
-Partition table: GPT=0A=
-Logical sector size: 512 bytes=0A=
-Physical sector size: 512 bytes=0A=
-Windows environment: Windows Server 2025=0A=
-Filesystem: NTFS 3.1=0A=
-Cluster size: 65536 bytes=0A=
-MFT record size: 1024 bytes=0A=
-=0A=
-Driver module:=0A=
-=0A=
-/lib/modules/7.3.9+deb14-amd64/kernel/fs/ntfs/ntfs.ko.xz=0A=
-=0A=
-3. Observed behaviour=0A=
----------------------=0A=
-=0A=
-Linux 7.2.12:=0A=
-The volume could be mounted read-write and used normally,=0A=
-although $MFTMirr mismatch warnings were present.=0A=
-=0A=
-Linux 7.3.4:=0A=
-The volume was forced into read-only mode due to the previously=0A=
-reported $MFTMirr mismatch.=0A=
-=0A=
-Linux 7.3.9:=0A=
-The $MFTMirr mismatch is no longer reported, but the volume=0A=
-is now forced into read-only mode due to $BadClus initialization=0A=
-failure.=0A=
-=0A=
-The relevant fstab entry uses:=0A=
-=0A=
-UUID=3D<redacted> /mnt/Other ntfs defaults 0 0=0A=
-=0A=
-No explicit read-only mount option is configured.=0A=
-=0A=
-The block device itself is writable (RO=3D0 according to lsblk).=0A=
-=0A=
-Kernel log during normal boot:=0A=
-=0A=
-ntfs: volume version 3.1, dev nvme0n1p1, cluster size 65536=0A=
-ntfs: (device nvme0n1p1): load_system_files(): Failed to initialize $BadClu=
-s (-5). Mounting read-only. Run fsck.ntfs or chkdsk.=0A=
-=0A=
-The resulting filesystem mount is read-only, with=0A=
-errors=3Dcontinue.=0A=
-=0A=
-No NVMe I/O errors were observed in the kernel log.=0A=
-=0A=
-4. NTFS volume information=0A=
---------------------------=0A=
-=0A=
-I unmounted the volume and inspected it using ntfsinfo from=0A=
-ntfs-3g 2022.10.3, independently of the kernel NTFS driver.=0A=
-=0A=
-ntfsinfo -m /dev/nvme0n1p1=0A=
-=0A=
-Volume Flags:              0x0000=0A=
-Volume Version:            3.1=0A=
-Sector Size:               512=0A=
-Cluster Size:              65536=0A=
-Index Block Size:          4096=0A=
-Volume Size in Clusters:   61047135=0A=
-MFT Record Size:           1024=0A=
-FILE_MFTMirr Size:         64=0A=
-Free Clusters:             26369092=0A=
-=0A=
-The NTFS dirty flag is clear.=0A=
-=0A=
-Physical partition size reported by blockdev --getsize64:=0A=
-=0A=
-4000785104896 bytes=0A=
-=0A=
-5. $BadClus metadata=0A=
---------------------=0A=
-=0A=
-ntfsinfo -i 8 -v /dev/nvme0n1p1=0A=
-=0A=
-MFT Record Number:         8=0A=
-Filename:                  $BadClus=0A=
-File attributes:           HIDDEN SYSTEM=0A=
-MFT Record Flags:          IN_USE=0A=
-=0A=
-The unnamed $DATA attribute is resident and empty.=0A=
-=0A=
-The named $DATA attribute has the following properties:=0A=
-=0A=
-Attribute name:            $Bad=0A=
-Attribute type:            $DATA (0x80)=0A=
-Attribute length:          80=0A=
-Resident:                  No=0A=
-Attribute flags:           0x0000=0A=
-Attribute instance:        1=0A=
-Lowest VCN:                0=0A=
-Highest VCN:               61047135 (0x3a3815f)=0A=
-Mapping pairs offset:      72=0A=
-Compression unit:          0=0A=
-Data size:                 4000785104384 (0x3a3815ffe00)=0A=
-Allocated size:            4000785104896 (0x3a381600000)=0A=
-Initialized size:          0=0A=
-=0A=
-Runlist:=0A=
-=0A=
-VCN    LCN       Length=0A=
-0x0    <HOLE>    0x3a38160=0A=
-=0A=
-Total runs: 1=0A=
-=0A=
-The entire $Bad stream consists of a single hole covering=0A=
-61047136 clusters. There are no allocated bad cluster runs.=0A=
-=0A=
-6. Independent verification of NTFS boot sector geometry=0A=
----------------------------------------------------------=0A=
-=0A=
-To verify these values independently of ntfsinfo, I read the=0A=
-first 512 bytes of the partition directly in read-only mode=0A=
-and decoded the NTFS boot sector fields.=0A=
-=0A=
-Bytes per sector:          512=0A=
-Sectors per cluster:       128=0A=
-Cluster size:              65536 bytes=0A=
-Total sectors:             7814033407=0A=
-NTFS volume size:          4000785104384 bytes=0A=
-Complete clusters:         61047135=0A=
-Remaining sectors:         127=0A=
-Remaining bytes:           65024=0A=
-Rounded down size:         4000785039360=0A=
-Rounded up size:           4000785104896=0A=
-Boot sector signature:     55aa=0A=
-=0A=
-The results exactly match the $Bad stream metadata:=0A=
-=0A=
-$Bad data size =3D=0A=
-    NTFS boot sector total sectors * bytes per sector=0A=
-=0A=
-    7814033407 * 512 =3D 4000785104384=0A=
-=0A=
-$Bad allocated size =3D=0A=
-    NTFS volume size rounded up to the cluster boundary=0A=
-=0A=
-    61047136 * 65536 =3D 4000785104896=0A=
-=0A=
-$Bad runlist length =3D=0A=
-    ceil(7814033407 / 128) =3D 61047136 clusters=0A=
-=0A=
-The NTFS volume size is exactly one sector smaller than the=0A=
-partition size.=0A=
-=0A=
-7. Suspected root cause=0A=
------------------------=0A=
-=0A=
-In fs/ntfs/super.c, the number of volume clusters is calculated=0A=
-by rounding down the sector count to complete clusters.=0A=
-=0A=
-For this volume:=0A=
-=0A=
-floor(7814033407 / 128) =3D 61047135 clusters=0A=
-=0A=
-The expected size in load_and_check_badclus() is therefore:=0A=
-=0A=
-61047135 * 65536 =3D 4000785039360 bytes=0A=
-=0A=
-However, the actual values are:=0A=
-=0A=
-Expected size:             4000785039360=0A=
-Actual data size:          4000785104384 (+65024 bytes)=0A=
-Actual allocated size:     4000785104896 (+65536 bytes)=0A=
-=0A=
-The following validation appears to reject this layout:=0A=
-=0A=
-    ni->data_size !=3D size || ni->allocated_size !=3D size=0A=
-=0A=
-Both comparisons fail for this volume, even though the data=0A=
-size matches the NTFS boot sector geometry exactly and the=0A=
-allocated size is correctly rounded up to a cluster boundary.=0A=
-=0A=
-Additionally, ntfs_validate_badclus() appears to require the=0A=
-runlist to cover exactly vol->nr_clusters.=0A=
-=0A=
-In this case:=0A=
-=0A=
-vol->nr_clusters:          61047135=0A=
-$Bad runlist length:       61047136=0A=
-=0A=
-Therefore, relaxing the stream size validation alone may not=0A=
-be sufficient. The runlist validation may also need to account=0A=
-for the final partial cluster.=0A=
-=0A=
-The final additional cluster is part of a hole, not an allocated=0A=
-bad cluster run.=0A=
-=0A=
-This appears to be a compatibility issue with partially filled=0A=
-final clusters rather than evidence of actual bad sectors.=0A=
-=0A=
-I have not performed a kernel bisect or instrumented the driver,=0A=
-so the exact failing branch remains to be confirmed.=0A=
-=0A=
-8. NVMe SMART information=0A=
--------------------------=0A=
-=0A=
-The following information was obtained through UDisks2 from=0A=
-the affected NVMe controller:=0A=
-=0A=
-Model:                     Samsung SSD 990 PRO 4TB=0A=
-Firmware:                  8B2QJXD7=0A=
-Available Spare:           100%=0A=
-Available Spare Threshold: 10%=0A=
-Percentage Used:           2%=0A=
-Media and Data Integrity=0A=
-Errors:                    0=0A=
-Error Information Log=0A=
-Entries:                   0=0A=
-Warning Temperature Time:  0=0A=
-Critical Temperature Time: 0=0A=
-=0A=
-The controller reports no media or data integrity errors and=0A=
-no NVMe error log entries.=0A=
-=0A=
-9. Related issue in the separate ntfs3 driver=0A=
-----------------------------------------------=0A=
-=0A=
-I also found a similar report concerning the handling of the=0A=
-last partial cluster in the separate fs/ntfs3 implementation:=0A=
-=0A=
-[PATCH] fs/ntfs3: accept $Bad covering the last partial cluster=0A=
-=0A=
-https://lists.openwall.net/linux-kernel/2026/11/19/647=0A=
-=0A=
-My report concerns fs/ntfs, not fs/ntfs3, but the underlying=0A=
-filesystem geometry may be relevant to both implementations.=0A=
-=0A=
-10. Questions=0A=
--------------=0A=
-=0A=
-Could you please investigate the following?=0A=
-=0A=
-- Is this $BadClus:$Bad layout valid for an NTFS volume whose=0A=
-  sector count is not an exact multiple of the cluster size?=0A=
-=0A=
-- Should the driver accept a $Bad data size matching the exact=0A=
-  NTFS volume size, with an allocated size rounded up to the=0A=
-  next cluster boundary?=0A=
-=0A=
-- Should the runlist validation accept an additional trailing=0A=
-  hole covering the final partial cluster, while preserving=0A=
-  the existing safety checks for actual bad cluster mappings?=0A=
-=0A=
-- Could this also affect volumes using other cluster sizes?=0A=
-=0A=
-The volume is currently unusable for read-write access with=0A=
-the in-kernel fs/ntfs driver, despite the previous $MFTMirr=0A=
-issue having been addressed.=0A=
-=0A=
-If this is confirmed as a regression, please consider backporting=0A=
-the fix to all affected stable kernel series.=0A=
-=0A=
-I would be happy to provide additional diagnostic information=0A=
-and test a fixed kernel.=0A=
-=0A=
-Thank you for your time and for your continued work on the=0A=
-NTFS driver.=0A=
-=0A=
-Best regards=
+* Bradley Morgan (bradley.morgan@linux.dev) wrote:
+> On 23 December 2026 22:03:19 GMT, "Dr. David Alan Gilbert"
+> <linux@treblig.org> wrote:
+> >* Bradley Morgan (bradley.morgan@linux.dev) wrote:
+> >> On 23 December 2026 18:07:26 GMT, "Dr. David Alan Gilbert"
+> >> <linux@treblig.org> wrote:
+> >> >* Dr. David Alan Gilbert (linux@treblig.org) wrote:
+> >> >> Hi,
+> >> >>   I've not bisected this yet, but somewhere between
+> >> >>   7.3.10-300.fc45.x86_64
+> >> >> and
+> >> >>   Linus' 21st december c912c0c963de8cfd561de2f7711a06eb3a623f6c on
+> >head
+> >> >> I'm seeing a pair of odd regressions, AMD GPU _may_ be a common
+> >point:
+> >> >> 
+> >> >>   a) I get no audio output through HDMI
+> >> >>   b) I get a crash in lightdm-gtk-gre - it won't start, but I can
+> >> >> manually start an X session with X&xterm and then run a full session.
+> >> >
+> >> >I've bisected this to:
+> >> >2397c70f76451e3d6b8f85458229b8f93b1f5cb7 is the first 'bad' commit
+> >> >commit 2397c70f76451e3d6b8f85458229b8f93b1f5cb7 (HEAD)
+> >> >Author: Mickaël Salaün <mic@digikod.net> 
+> >> >Date:   Tue Nov 10 15:42:04 2026 +0100
+> >> >
+> >> >    userns: Let LSMs deny the CAP_SETFCAP snapshot for mapping uid 0
+> >> >    Reviewed-by: Serge Hallyn <serge@hallyn.com>
+> >> >    Reviewed-by: Bradley Morgan <bradley.morgan@linux.dev>
+> >> >    Signed-off-by: Christian Brauner (Amutable) <brauner@kernel.org>
+> >> 
+> >> Ah crap, that broke userspace!
+> >
+> >Don't worry, they're all asleep for xmas.
+> >
+> >> Here's something small I suggest to fix it, what do you guys reckon?
+> >
+> >Thanks for the patch, but it doesn't seem to be helping here.
+> >(Tested on the slightly newer current head of
+> >204d9a62039b78714199e4e77b03d07618af1f3e )
+> 
+> oh for god sake...
+> 
+> Right, let me turn into a proper debugger..
+> 
+> - have you tried on permissive selinux?
+
+OK, that seems to work.
+
+
+> It's a repeated SIGABRT - which is kinda odd, also no avc, nor bwrap.
+> 
+> But the underlying sandbox error didn't get outputted, again, what a pain. 
+
+Yeh Adam suggested it was from Glycin (gtk's sandboxed image loader); it's painfully
+silent when unhappy.
+
+> It confirms the crash path, but not the actual mechanism if that makes
+> sense.
+
+So I think this is where I do the setenforce to permissive:
+Dec 24 14:18:58 dalek audit: MAC_STATUS enforcing=0 old_enforcing=1 auid=1000 ses=2 enabled=1 old-enabled=1 lsm=selinux res=1
+
+now it's a bit tricky to figure out which messages are relevant but there's nothing obviously related to me,
+I think most of this spew is normal for startup; I've put what I think are the bits from after that audit line
+above to where it mentions my user, 'dg' - which measn I must have typed it into the login box; see spew below.
+
+> Unbelievable how this patch *BROKE* userspace, still, I'm shocked about
+> this
+> odd regression :(
+
+It's always possible it's something vaguely in the area and not directly related
+to the patch; but the fact that it's:
+  a) Fixed by turning SE to permissive
+  b) Probably related to Glycin sandboxing
+  c) In lightdm which I think is running GUI as root.
+
+all kind of smells related doesn't it?
+
+Since Adam says it tripped in their CI, perhaps a Fedora VM could trigger it for you?
+There's a https://fedoraproject.org/spins/xfce/download/ xfce spin.
+
+Thanks,
+
+Dave
+
+
+Dec 24 14:19:12 dalek chronyd[1642]: Selected source 2a00:da00:f475:b00:0:1111:: (2.fedora.pool.ntp.org)
+Dec 24 14:19:12 dalek chronyd[1642]: System clock TAI offset set to 37 seconds
+Dec 24 14:19:14 dalek chronyd[1642]: Selected source 2001:8b0:113:7caa::ab (2.fedora.pool.ntp.org)
+Dec 24 14:19:20 dalek audit[1639]: USER_MAC_STATUS pid=1639 uid=81 auid=4294967295 ses=4294967295 subj=system_u:system_r:system_dbusd_t:s0-s0:c0.c1023 msg='avc:  op=setenforce lsm=selinux enforcing=0 res=1 exe="/usr/bin/dbus-broker" hostname=? addr=? terminal=? res=success'
+Dec 24 14:19:20 dalek systemd[1]: systemd-hostnamed.service: Deactivated successfully.
+Dec 24 14:19:20 dalek audit[1]: SERVICE_STOP pid=1 uid=0 auid=4294967295 ses=4294967295 subj=system_u:system_r:init_t:s0 msg='unit=systemd-hostnamed comm="systemd" exe="/usr/lib/systemd/systemd" hostname=? addr=? terminal=? res=success'
+Dec 24 14:19:20 dalek audit: BPF prog-id=79 op=UNLOAD
+Dec 24 14:19:41 dalek systemd[1]: Starting lightdm.service - Light Display Manager...
+Dec 24 14:19:41 dalek systemd[1]: Started lightdm.service - Light Display Manager.
+Dec 24 14:19:41 dalek audit[1]: SERVICE_START pid=1 uid=0 auid=4294967295 ses=4294967295 subj=system_u:system_r:init_t:s0 msg='unit=lightdm comm="systemd" exe="/usr/lib/systemd/systemd" hostname=? addr=? terminal=? res=success'
+Dec 24 14:19:41 dalek systemd[2854]: Reached target sound.target - Sound Card.
+Dec 24 14:19:41 dalek uresourced[2216]: Setting resources on user-1000.slice (MemoryMin: 0, MemoryLow: 0, CPUWeight: 100, IOWeight: 100)
+Dec 24 14:19:41 dalek uresourced[2216]: Setting resources on user@1000.service (MemoryMin: 0, MemoryLow: 0, CPUWeight: 100, IOWeight: 100)
+Dec 24 14:19:41 dalek uresourced[2216]: Setting resources on user.slice (MemoryMin: 0, MemoryLow: 0, CPUWeight: -, IOWeight: -)
+Dec 24 14:19:41 dalek (udev-worker)[3047]: sr0: Process '/usr/sbin/pktsetup -i -d 11:0' failed with exit code 1.
+Dec 24 14:19:42 dalek accounts-daemon[1657]: Unable to open /etc/tcb: No such file or directory
+Dec 24 14:19:42 dalek audit[3091]: CRED_ACQ pid=3091 uid=0 auid=4294967295 ses=4294967295 subj=system_u:system_r:xdm_t:s0-s0:c0.c1023 msg='op=PAM:setcred grantors=pam_env,pam_permit acct="lightdm" exe="/usr/bin/lightdm" hostname=? addr=? terminal=:0 res=success'
+Dec 24 14:19:42 dalek lightdm[3091]: pam_unix(lightdm-greeter:session): session opened for user lightdm(uid=973) by (uid=0)
+Dec 24 14:19:42 dalek systemd-logind[1668]: New session 'c6' of user 'lightdm' with class 'greeter' and type 'x11'.
+Dec 24 14:19:42 dalek systemd[1]: Created slice user-973.slice - User Slice of UID 973.
+Dec 24 14:19:42 dalek systemd[1]: Starting user-runtime-dir@973.service - User Runtime Directory /run/user/973...
+Dec 24 14:19:42 dalek systemd[1]: Finished user-runtime-dir@973.service - User Runtime Directory /run/user/973.
+Dec 24 14:19:42 dalek audit[1]: SERVICE_START pid=1 uid=0 auid=4294967295 ses=4294967295 subj=system_u:system_r:init_t:s0 msg='unit=user-runtime-dir@973 comm="systemd" exe="/usr/lib/systemd/systemd" hostname=? addr=? terminal=? res=success'
+Dec 24 14:19:42 dalek systemd[1]: Starting user@973.service - User Manager for UID 973...
+Dec 24 14:19:42 dalek audit[3098]: USER_ACCT pid=3098 uid=0 auid=4294967295 ses=4294967295 subj=system_u:system_r:init_t:s0 msg='op=PAM:accounting grantors=pam_unix acct="lightdm" exe="/usr/lib/systemd/systemd-executor" hostname=? addr=? terminal=? res=success'
+Dec 24 14:19:42 dalek audit[3098]: CRED_ACQ pid=3098 uid=0 auid=4294967295 ses=4294967295 subj=system_u:system_r:init_t:s0 msg='op=PAM:setcred grantors=? acct="lightdm" exe="/usr/lib/systemd/systemd-executor" hostname=? addr=? terminal=? res=failed'
+Dec 24 14:19:42 dalek audit[3098]: USER_ROLE_CHANGE pid=3098 uid=0 auid=4294967295 ses=4294967295 subj=system_u:system_r:init_t:s0 msg='op=pam_selinux default-context=unconfined_u:unconfined_r:unconfined_t:s0-s0:c0.c1023 selected-context=unconfined_u:unconfined_r:unconfined_t:s0-s0:c0.c1023 exe="/usr/lib/systemd/systemd-executor" hostname=? addr=? terminal=? res=success'
+Dec 24 14:19:42 dalek systemd-logind[1668]: New session '4' of user 'lightdm' with class 'manager-early' and type 'unspecified'.
+Dec 24 14:19:42 dalek (systemd)[3098]: pam_unix(systemd-user:session): session opened for user lightdm(uid=973) by lightdm(uid=0)
+Dec 24 14:19:42 dalek audit[3098]: USER_START pid=3098 uid=0 auid=973 ses=4 subj=system_u:system_r:init_t:s0 msg='op=PAM:session_open grantors=pam_selinux,pam_selinux,pam_loginuid,pam_keyinit,pam_namespace,pam_systemd_home,pam_umask,pam_keyinit,pam_limits,pam_systemd,pam_unix acct="lightdm" exe="/usr/lib/systemd/systemd-executor" hostname=? addr=? terminal=? res=success'
+Dec 24 14:19:42 dalek uresourced[2216]: Setting resources on user.slice (MemoryMin: 262144000, MemoryLow: 0, CPUWeight: -, IOWeight: -)
+Dec 24 14:19:42 dalek uresourced[2216]: Setting resources on user-973.slice (MemoryMin: 262144000, MemoryLow: 0, CPUWeight: 500, IOWeight: 500)
+Dec 24 14:19:42 dalek uresourced[2216]: Setting resources on user@973.service (MemoryMin: 0, MemoryLow: 0, CPUWeight: 100, IOWeight: 100)
+Dec 24 14:19:42 dalek (udev-worker)[3067]: sr0: Process '/usr/sbin/pktsetup -i -d 11:0' failed with exit code 1.
+Dec 24 14:19:42 dalek systemd[3098]: Queued start job for default target default.target.
+Dec 24 14:19:42 dalek systemd[3098]: Created slice app.slice - User Application Slice.
+Dec 24 14:19:42 dalek systemd[3098]: grub-boot-success.timer - Mark boot as successful after the user session has run 2 minutes skipped, unmet condition check ConditionUser=!@system
+Dec 24 14:19:42 dalek systemd[3098]: Started systemd-tmpfiles-clean.timer - Daily Cleanup of User's Temporary Directories.
+Dec 24 14:19:42 dalek systemd[3098]: Reached target paths.target - Paths.
+Dec 24 14:19:42 dalek systemd[3098]: Reached target timers.target - Timers.
+Dec 24 14:19:42 dalek systemd[3098]: Starting dbus.socket - D-Bus User Message Bus Socket...
+Dec 24 14:19:42 dalek systemd[3098]: Listening on pipewire-pulse.socket - PipeWire PulseAudio.
+Dec 24 14:19:42 dalek systemd[3098]: Listening on pipewire.socket - PipeWire Multimedia System Sockets.
+Dec 24 14:19:42 dalek systemd[3098]: Listening on systemd-ask-password.socket - Query the User Interactively for a Password.
+Dec 24 14:19:42 dalek systemd[3098]: Listening on systemd-importd.socket - Disk Image Download Service Socket.
+Dec 24 14:19:42 dalek systemd[3098]: Listening on systemd-journalctl.socket - Journal Log Access Socket.
+Dec 24 14:19:42 dalek systemd[3098]: Listening on systemd-machined.socket - Virtual Machine and Container Registration Service Socket.
+Dec 24 14:19:42 dalek systemd[3098]: Listening on systemd-storage-fs.socket - Simple File System Backed Storage Provider.
+Dec 24 14:19:42 dalek systemd[3098]: Starting systemd-tmpfiles-setup.service - Create User Files and Directories...
+Dec 24 14:19:42 dalek systemd[3098]: Listening on dbus.socket - D-Bus User Message Bus Socket.
+Dec 24 14:19:42 dalek systemd[3098]: Reached target sockets.target - Sockets.
+Dec 24 14:19:42 dalek systemd[3098]: Finished systemd-tmpfiles-setup.service - Create User Files and Directories.
+Dec 24 14:19:42 dalek systemd[3098]: Reached target basic.target - Basic System.
+Dec 24 14:19:42 dalek systemd[3098]: Starting unity-gtk-module.service - Unity GTK Module Environment variables...
+Dec 24 14:19:42 dalek systemd[1]: Started user@973.service - User Manager for UID 973.
+Dec 24 14:19:42 dalek audit[1]: SERVICE_START pid=1 uid=0 auid=4294967295 ses=4294967295 subj=system_u:system_r:init_t:s0 msg='unit=user@973 comm="systemd" exe="/usr/lib/systemd/systemd" hostname=? addr=? terminal=? res=success'
+Dec 24 14:19:42 dalek systemd[1]: Started session-c6.scope - Session c6 of User lightdm.
+Dec 24 14:19:42 dalek audit[3091]: USER_START pid=3091 uid=0 auid=4294967295 ses=4294967295 subj=system_u:system_r:xdm_t:s0-s0:c0.c1023 msg='op=PAM:session_open grantors=pam_unix,pam_systemd acct="lightdm" exe="/usr/bin/lightdm" hostname=? addr=? terminal=:0 res=success'
+Dec 24 14:19:42 dalek systemd[3098]: Created slice session.slice - User Core Session Slice.
+Dec 24 14:19:42 dalek systemd[3098]: Starting dbus-broker.service - D-Bus User Message Bus...
+Dec 24 14:19:42 dalek dbus-broker-launch[3125]: Service file '/usr/share//dbus-1/services/org.kde.dolphin.FileManager1.service' is not named after the D-Bus name 'org.freedesktop.FileManager1'.
+Dec 24 14:19:42 dalek dbus-broker-launch[3125]: Service file '/usr/share//dbus-1/services/org.kde.plasma.Notifications.service' is not named after the D-Bus name 'org.freedesktop.Notifications'.
+Dec 24 14:19:42 dalek dbus-broker-launch[3125]: Service file '/usr/share//dbus-1/services/org.xfce.Thunar.FileManager1.service' is not named after the D-Bus name 'org.freedesktop.FileManager1'.
+Dec 24 14:19:42 dalek dbus-broker-launch[3125]: Ignoring duplicate name 'org.freedesktop.FileManager1' in service file '/usr/share//dbus-1/services/org.xfce.Thunar.FileManager1.service'
+Dec 24 14:19:42 dalek dbus-broker-launch[3125]: Service file '/usr/share//dbus-1/services/org.xfce.Tumbler.Cache1.service' is not named after the D-Bus name 'org.freedesktop.thumbnails.Cache1'.
+Dec 24 14:19:42 dalek dbus-broker-launch[3125]: Service file '/usr/share//dbus-1/services/org.xfce.Tumbler.Manager1.service' is not named after the D-Bus name 'org.freedesktop.thumbnails.Manager1'.
+Dec 24 14:19:42 dalek dbus-broker-launch[3125]: Service file '/usr/share//dbus-1/services/org.xfce.Tumbler.Thumbnailer1.service' is not named after the D-Bus name 'org.freedesktop.thumbnails.Thumbnailer1'.
+Dec 24 14:19:42 dalek dbus-broker-launch[3125]: Service file '/usr/share//dbus-1/services/org.xfce.xfce4-notifyd.Notifications.service' is not named after the D-Bus name 'org.freedesktop.Notifications'.
+Dec 24 14:19:42 dalek dbus-broker-launch[3125]: Ignoring duplicate name 'org.freedesktop.Notifications' in service file '/usr/share//dbus-1/services/org.xfce.xfce4-notifyd.Notifications.service'
+Dec 24 14:19:42 dalek dbus-broker-launch[3125]: Service file '/usr/share//dbus-1/services/org.xfce.xfce4-notifyd.Notifyd.service' is not named after the D-Bus name 'org.xfce.Notifyd'.
+Dec 24 14:19:42 dalek dbus-broker-launch[3125]: Policy to allow eavesdropping in /usr/share/dbus-1/session.conf +31: Eavesdropping is deprecated and ignored
+Dec 24 14:19:42 dalek dbus-broker-launch[3125]: Policy to allow eavesdropping in /usr/share/dbus-1/session.conf +33: Eavesdropping is deprecated and ignored
+Dec 24 14:19:42 dalek systemd[3098]: Started dbus-broker.service - D-Bus User Message Bus.
+Dec 24 14:19:42 dalek dbus-broker-launch[3125]: Ready
+Dec 24 14:19:42 dalek systemd[3098]: Finished unity-gtk-module.service - Unity GTK Module Environment variables.
+Dec 24 14:19:42 dalek systemd[3098]: Reached target default.target - Main User Target.
+Dec 24 14:19:42 dalek systemd[3098]: Startup finished in 204ms.
+Dec 24 14:19:42 dalek systemd[3098]: Starting at-spi-dbus-bus.service - Accessibility services bus...
+Dec 24 14:19:42 dalek systemd[3098]: Starting gcr-ssh-agent.socket - GCR ssh-agent wrapper...
+Dec 24 14:19:42 dalek systemd[3098]: Listening on gcr-ssh-agent.socket - GCR ssh-agent wrapper.
+Dec 24 14:19:42 dalek systemd[3098]: Starting gvfs-daemon.service - Virtual filesystem service...
+Dec 24 14:19:42 dalek systemd[3098]: Started gvfs-daemon.service - Virtual filesystem service.
+Dec 24 14:19:42 dalek systemd[3098]: Started at-spi-dbus-bus.service - Accessibility services bus.
+Dec 24 14:19:42 dalek dbus-broker-launch[3149]: Ready
+Dec 24 14:19:42 dalek accounts-daemon[1657]: Unable to open /etc/tcb: No such file or directory
+Dec 24 14:19:43 dalek systemd[3098]: Starting gvfs-metadata.service - Virtual filesystem metadata service...
+Dec 24 14:19:43 dalek systemd[3098]: Started gvfs-metadata.service - Virtual filesystem metadata service.
+Dec 24 14:19:43 dalek systemd[3098]: Started dbus-:1.6-org.a11y.atspi.Registry@0.service.
+Dec 24 14:19:43 dalek at-spi2-registryd[3530]: SpiRegistry daemon is running with well-known name - org.a11y.atspi.Registry
+Dec 24 14:19:47 dalek lightdm[3529]: gkr-pam: unable to locate daemon control file
+Dec 24 14:19:47 dalek audit[3529]: USER_AUTH pid=3529 uid=0 auid=4294967295 ses=4294967295 subj=system_u:system_r:xdm_t:s0-s0:c0.c1023 msg='op=PAM:authentication grantors=pam_usertype,pam_localuser,pam_unix,pam_gnome_keyring acct="dg" exe="/usr/bin/lightdm" hostname=? addr=? terminal=:0 res=success'
+Dec 24 14:19:47 dalek lightdm[3529]: gkr-pam: stashed password to try later in open session
+
+> >
+> >Dave
+> >
+> >> userns: only ask LSMs about CAP_SETFCAP the creator actually has
+> >> 
+> >> security_capable() in create_user_ns() runs for every creator,
+> >> including unprivileged ones with no CAP_SETFCAP to snapshot.
+> >> That turns a snapshot into a real capability check against
+> >> LSM policy for domains that never held the cap, e.g. a greeter
+> >> or audio service creating a sandbox namespace, and the denial
+> >> then poisons parent_could_setfcap for the uid_map write.
+> >> 
+> >> Short circuit on cap_raised() first. Creators without the cap
+> >> snapshot false exactly as before, no LSM check. Creators with
+> >> it still get the LSM denial Mickael wanted.
+> >> 
+> >> The broken commit introduced a regression in userspace, breaking
+> >> lightdm-gtk-gre / audio.
+> >> 
+> >> Reported-by: Dr. David Alan Gilbert <linux@treblig.org>
+> >> Fixes: 2397c70f7645 ("userns: Let LSMs deny the CAP_SETFCAP snapshot for
+> >mapping uid 0")
+> >> Signed-off-by: Bradley Morgan <bradley.morgan@linux.dev>
+> >> ---
+> >>  kernel/user_namespace.c | 3 ++-
+> >>  1 file changed, 2 insertions(+), 1 deletion(-)
+> >> 
+> >> diff --git a/kernel/user_namespace.c b/kernel/user_namespace.c
+> >> --- a/kernel/user_namespace.c
+> >> +++ b/kernel/user_namespace.c
+> >> @@ -128,13 +128,14 @@ int create_user_ns(struct cred *new)
+> >>  	if (ns)
+> >>  		goto fail_dec;
+> >>  
+> >>  	/*
+> >>  	 * verify_root_map() relies on this once the creator only has
+> >>  	 * capabilities in the new namespace. Let LSMs deny it, but do not
+> >>  	 * audit: the creator may never map uid 0.
+> >>  	 */
+> >> -	ns->parent_could_setfcap =
+> >> +	ns->parent_could_setfcap = cap_raised(new->cap_effective, CAP_SETFCAP) &&
+> >>  		!security_capable(new, parent_ns, CAP_SETFCAP, CAP_OPT_NOAUDIT);
+> >>  
+> >>  	ret = ns_common_init(ns);
+> >>  	if (ret)
+> >> 
+> >> >
+> >> >which seems weird, but there we are.
+> >> >
+> >> >I checked straight 7.4.0 works fine.
+> >> >So giving some other random information:
+> >> >
+> >> >  a) Fedora 45 x86-64
+> >> >  b) The core I'm seeing is in the lightdm-gtk-greeter - it's 100%
+> >reliable
+> >> >     crash
+> >> >  c) It's running X on a Radeon 550
+> >> >
+> >> >journal output:
+> >> >Dec 23 17:55:34 dalek systemd[1]: Started lightdm.service - Light
+> >Display
+> >> >Manager.
+> >> >Dec 23 17:55:34 dalek audit[1]: SERVICE_START pid=1 uid=0
+> >auid=4294967295
+> >> >ses=4294967295 subj=system_u:system_r:init_t:s0 msg='unit=lightdm
+> >> >comm="systemd" exe="/usr/lib/systemd/systemd" hostname=? addr=?
+> >terminal=?
+> >> >res=success'
+> >> >Dec 23 17:55:35 dalek audit[2800]: CRED_ACQ pid=2800 uid=0
+> >auid=4294967295
+> >> >ses=4294967295 subj=system_u:system_r:xdm_t:s0-s0:c0.c1023
+> >> >msg='op=PAM:setcred grantors=pam_env,pam_permit acct="lightdm"
+> >> >exe="/usr/bin/lightdm" hostname=? addr=? terminal=:0 res=success'
+> >> >Dec 23 17:55:35 dalek lightdm[2800]: pam_unix(lightdm-greeter:session):
+> >> >session opened for user lightdm(uid=973) by (uid=0)
+> >> >Dec 23 17:55:35 dalek systemd-logind[1734]: New session 'c5' of user
+> >> >'lightdm' with class 'greeter' and type 'x11'.
+> >> >Dec 23 17:55:35 dalek systemd[1]: Started session-c5.scope - Session c5
+> >of
+> >> >User lightdm.
+> >> >Dec 23 17:55:35 dalek audit[2800]: USER_START pid=2800 uid=0
+> >> >auid=4294967295 ses=4294967295
+> >subj=system_u:system_r:xdm_t:s0-s0:c0.c1023
+> >> >msg='op=PAM:session_open grantors=pam_unix,pam_systemd acct="lightdm"
+> >> >exe="/usr/bin/lightdm" hostname=? addr=? terminal=:0 res=success'
+> >> >Dec 23 17:55:35 dalek audit[2804]: ANOM_ABEND auid=4294967295 uid=973
+> >> >gid=971 ses=4294967295 subj=system_u:system_r:xdm_t:s0-s0:c0.c1023
+> >> >pid=2804 comm="lightdm-gtk-gre" exe="/usr/bin/lightdm-gtk-greeter"
+> >sig=6
+> >> >res=1
+> >> >Dec 23 17:55:35 dalek systemd-coredump[2852]: Process 2804
+> >> >(lightdm-gtk-gre) of user 973 terminated abnormally with signal 6/ABRT,
+> >> >processing...
+> >> >Dec 23 17:55:35 dalek systemd-coredump[2853]: Process 2804
+> >> >(lightdm-gtk-gre) of user 973 dumped core.
+> >> >                                              Module
+> >liblightdm-gobject-1.so.0 from rpm lightdm-1.33.1-7.fc45.x86_64
+> >> >                                              Module
+> >lightdm-gtk-greeter from rpm lightdm-gtk-2.0.8-17.fc45.x86_64
+> >> >                                              #46 0x0000562c2a954bd8
+> >greeter_background_set_active_monitor (lightdm-gtk-greeter + 0x1abd8)
+> >> >                                              #47 0x0000562c2a956c0f
+> >greeter_background_connect (lightdm-gtk-greeter + 0x1cc0f)
+> >> >                                              #48 0x0000562c2a9506be
+> >main (lightdm-gtk-greeter + 0x166be)
+> >> >                                              #51 0x0000562c2a951925
+> >_start (lightdm-gtk-greeter + 0x17925)
+> >> >Dec 23 17:55:35 dalek lightdm[2800]: pam_unix(lightdm-greeter:session):
+> >> >session closed for user lightdm
+> >> >Dec 23 17:55:35 dalek audit[2800]: USER_END pid=2800 uid=0
+> >auid=4294967295
+> >> >ses=4294967295 subj=system_u:system_r:xdm_t:s0-s0:c0.c1023
+> >> >msg='op=PAM:session_close grantors=pam_unix,pam_systemd acct="lightdm"
+> >> >exe="/usr/bin/lightdm" hostname=? addr=? terminal=:0 res=success'
+> >> >Dec 23 17:55:35 dalek audit[2800]: CRED_DISP pid=2800 uid=0
+> >> >auid=4294967295 ses=4294967295
+> >subj=system_u:system_r:xdm_t:s0-s0:c0.c1023
+> >> >msg='op=PAM:setcred grantors=pam_env,pam_permit acct="lightdm"
+> >> >exe="/usr/bin/lightdm" hostname=? addr=? terminal=:0 res=success'
+> >> >
+> >> >Dave
+> >> >
+> >> >>   (Whether a is due to b I'm not sure).
+> >> >> 
+> >> >> 09:00.0 VGA compatible controller: Advanced Micro Devices, Inc.
+> >> >[AMD/ATI] Lexa PRO [Radeon 540/540X/550/550X / RX 540X/550/550X] (rev
+> >c7)
+> >> >> on Ryzen 9 3950X, Fedora 45.
+> >> >> 
+> >> >> (Note this machine has run upstream kernels plenty before).
+> >> >> I'm using Fedora45's .config as my starting point.
+> >> >> 
+> >> >> The lightdm crash ends in :
+> >> >> #5  0x00007fbe2a29aa32 in g_assertion_message_error
+> >> >>     (domain=0x7fbe2a6722b4 "Gtk", file=0x7fbe2a682a2f
+> >> >"../gtk/gtkiconhelper.c", line=495, func=0x7fbe2a6db410
+> >> ><__func__.4.lto_priv.88> "ensure_surface_for_gicon", expr=<optimized
+> >out>,
+> >> >error=0x562214a9b060, error_domain=0, error_code=0)
+> >> >>     at ../glib/gtestutils.c:3648
+> >> >> #6  0x00007fbe2aaa8f89 in ensure_surface_for_gicon
+> >> >(self=self@entry=0x562214c69740 [GtkIconHelper], style=0x562214c8f070
+> >> >[GtkCssStaticStyle], dir=dir@entry=GTK_TEXT_DIR_LTR,
+> >scale=scale@entry=1,
+> >> >gicon=gicon@entry=0x562214c8e9c0)
+> >> >>     at ../gtk/gtkiconhelper.c:495
+> >> >> #7  0x00007fbe2aaa9346 in gtk_icon_helper_load_surface
+> >> >(self=self@entry=0x562214c69740 [GtkIconHelper], scale=1) at
+> >> >../gtk/gtkiconhelper.c:567
+> >> >> 
+> >> >> For alsa differences on the working one I see:
+> >> >>
+> >>
+> >>---------------------------------------------------------------------------
+> >> >> Node 0x02 [Audio Output] wcaps 0x221: Stereo Digital Stripe
+> >> >>   Converter: stream=0, channel=0
+> >> >>   Digital: Enabled
+> >> >>   Digital category: 0x0
+> >> >>   IEC Coding Type: 0x0
+> >> >> Node 0x03 [Pin Complex] wcaps 0x400381: Stereo Digital
+> >> >>   Pincap 0x00000094: OUT Detect HDMI
+> >> >>   Pin Default 0x185600f0: [Jack] Digital Out at Int HDMI
+> >> >>     Conn = Digital, Color = Unknown
+> >> >>     DefAssociation = 0xf, Sequence = 0x0
+> >> >>   Pin-ctls: 0x40: OUT
+> >> >>   Unsolicited: tag=00, enabled=0
+> >> >>   Connection: 1
+> >> >>      0x02
+> >> >> Node 0x04 [Audio Output] wcaps 0x221: Stereo Digital Stripe
+> >> >>   Converter: stream=0, channel=0
+> >> >>   Digital: Enabled
+> >> >>   Digital category: 0x0
+> >> >>   IEC Coding Type: 0x0
+> >> >> Node 0x05 [Pin Complex] wcaps 0x400381: Stereo Digital
+> >> >>   Pincap 0x00000094: OUT Detect HDMI
+> >> >>   Pin Default 0x185600f0: [Jack] Digital Out at Int HDMI
+> >> >>     Conn = Digital, Color = Unknown
+> >> >>     DefAssociation = 0xf, Sequence = 0x0
+> >> >>   Pin-ctls: 0x40: OUT
+> >> >>   Unsolicited: tag=00, enabled=0
+> >> >>   Connection: 1
+> >> >>      0x04
+> >> >> Node 0x06 [Audio Output] wcaps 0x221: Stereo Digital Stripe
+> >> >>   Device: name="HDMI 2", type="HDMI", device=8
+> >> >>   Converter: stream=1, channel=0
+> >> >>   Digital: Enabled GenLevel
+> >> >>   Digital category: 0x2
+> >> >> 
+> >> >>
+> >>
+> >>---------------------------------------------------------------------------
+> >> >> 
+> >> >> but the broken one has both 'Digital:' without the enabled.
+> >> >> Also on the broken one it's showing 'Subdevices: 1/1' on the monitor
+> >I
+> >> >feed
+> >> >> audio to, but 0/1 on the working kernel.
+> >> >> 
+> >> >> Shrug.
+> >> >> I'll bisect.
+> >> >> 
+> >> >> Dave
+> >> >> 
+> >> >> -- 
+> >> >>  -----Open up your eyes, open up your mind, open up your code -------
+> >  
+> >> >> / Dr. David Alan Gilbert    |       Running GNU/Linux       | Happy 
+> >\ 
+> >> >> \        dave @ treblig.org |                               | In Hex
+> >/
+> >> >>  \ _________________________|_____ http://www.treblig.org   |_______/
+> >> >
+> >> 
+> >> --- Thanks!
+> >
+> 
+> --- Thanks!
+-- 
+ -----Open up your eyes, open up your mind, open up your code -------   
+/ Dr. David Alan Gilbert    |       Running GNU/Linux       | Happy  \ 
+\        dave @ treblig.org |                               | In Hex /
+ \ _________________________|_____ http://www.treblig.org   |_______/
