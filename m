@@ -1,107 +1,110 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.216.53
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=202.12.124.158
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798109918;
-	b=3tjNnfUCONLDqbJNd6Apb2ab6z3PswXVkQ3AYviLF08i62XhOUdQQ2ErGhnm/QSjS5TV
-	 HkU6OquOnJ0Wcs1mmC+xvJkyVLXdfAP5yXnVRPQ8rRSHlN9AQXWlxnoE0t+HfDzVmyLul
-	 iM2oJOz1ZFLXY8wRW/TmprF7xTGRZO+TrK+WOnDT+90mLXOCpYg5xPems+YVRM399BTbi
-	 Lu+intOC3OgLhoEJqavRgjAFNgFqYE6l+594oTeoJEfFXK03cz2HRd7zu4YT0qrYubQff
-	 IOnpofhAM4lF2tZhSCh5RzeRpJjzYqgrUKyfnG9PHqdq/Ir33KVc88094VbQij5zT6g==
+	t=1798110875;
+	b=Oc29cLNhtTNrDbJi3RcQ0YY+aKr2BvicnjjpYKvDAUJmoOoFlFs6fKf2h44iKG3CG4MV
+	 X1PI/IOz4acsamt9AHVKFqLyZ83l3p/AWEtEjQpjd7wiqEd3tZrjoYgbqWEEgXKTLg7f9
+	 ojfecnFZOmzYLUfpDy4Y5DW2zOpFK9xSl/aEU4PZHS9A+9AryrWNfG61qqEQCL7OgDO6x
+	 3izZO2msec0h+l1aEynkac66fJOIYJWTde4wPTx+vTS2imoWiuKdpfYNYkUEjwWJT6wAL
+	 87XK8irUxx3Z1pnrqQxqx6hiLHoWM+GqSBgoqHII7gdJR9VNY6lejtTb3ZudNfx+t3g==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798109918;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
+	a=rsa-sha256; c=relaxed/relaxed; t=1798110875;
+	h=DMARC-Filter:Received:Received:DKIM-Signature:DKIM-Signature:
+	 X-DKIM2-Info:DKIM2-Signature:X-DKIM2-Info:Message-Instance:
+	 X-ME-Sender:X-ME-Proxy-Cause:X-ME-Proxy:Feedback-ID:Received:X-Mailer:
+	 MIME-Version:Date:From:To:Cc:Message-Id:Subject:Content-Type:
 	 Content-Transfer-Encoding;
-	bh=hqR1Zc2DdGG2hc3pAHM/bJ0IrKLzsuoutzE8kdnb+Zg=;
-	b=x/CKZRwubshhLU03Afc21WPj53cv4+cLrAxIXv8lG1RBfcBf2GVg8UiewPIypZQ8S36O
-	 RJWMyhsbtXPaFHJe3T0fuT6Oqu+qFBUdTtxx7XjEMXttnH0P1pxC66e0IQ55mrW6X6OGA
-	 xgXHJAOYtN8V4lBhTAhDXGt+ZPQv0OStP68hpT5s5nS/CEukY4fxUkOcDamhOn8dpUxH/
-	 Ik/XgDmSzk+HJ4Fo2X551TYib8crxUEUhkC/qZPWcsGUlLxsmiqH6ysLGJBsSAMM8CMlQ
-	 RuDmQk86+jxSHfc5BpQ3nLvM77oV7VDIXO69VN+/9/xPHzAkUUM7AVtm6yi1JXglG1g==
+	bh=smliVHvyVVef7dcjbqOefKul1mwlH0M3Z24L6iBKGFQ=;
+	b=3gRuuwbQCUbkevB+3evZcJh12ISxm788nkSABYcGt4B/FGTfnz68Zd6Na7IT55jI/siQ
+	 WBOWpUPS3312DzXenRXWDELWdh9yS40jxZb/tleBbC1YHiL+kWiU6XCKBHI4Z1ojuBXut
+	 K4Q7bl4swGnJfmwcNZqIlr5tfu7dudHhJ4Cl/FVG4j4xdbHzC8apqtdYPhh+ZEqjE43Od
+	 +a48SeDcHAdSZOuHOWP4fV9TGWUQGLNAuODpap6Bez4eYvZOKxZZ8MEM41smfnBkShxul
+	 egWwal7cnIAMYo9yE0uTMdnIP/R3zCxlk2fjIbhvmyBSsiVL0gSX4jvB3lCayB8U3qg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=igWNo5cR;
-	arc=none smtp.remote-ip=209.85.216.53
-Received: from mail-pj1-f53.google.com (mail-pj1-f53.google.com [209.85.216.53])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	dmarc=none header.from=mckelvie.org;
+	spf=pass smtp.mailfrom=mckelvie.org;
+	dkim=pass header.d=mckelvie.org header.i=@mckelvie.org header.a=rsa-sha256 header.s=fm3 header.b=W0WmfVPp;
+	dkim=pass header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm1 header.b="ejlvN6//";
+	arc=none smtp.remote-ip=202.12.124.158
+Received: from fhigh-b7-smtp.messagingengine.com (fhigh-b7-smtp.messagingengine.com [202.12.124.158])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 51B34606A31F
-	for <regressions@lists.linux.dev>; Thu, 24 Dec 2026 10:58:38 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 51B34606A31F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 64041606A31A
+	for <regressions@lists.linux.dev>; Thu, 24 Dec 2026 11:14:35 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 64041606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=mckelvie.org
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=mckelvie.org
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=igWNo5cR
-Received: by mail-pj1-f53.google.com with SMTP id 98e67ed59e1d1-3bbd771b6edso983959a91.3
-        for <regressions@lists.linux.dev>; Thu, 24 Dec 2026 02:58:38 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1798109918; x=1798714718; darn=lists.linux.dev;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=hqR1Zc2DdGG2hc3pAHM/bJ0IrKLzsuoutzE8kdnb+Zg=;
-        b=igWNo5cRGIaJbyuE92JN32fb/rVVTZr37SMge6Majw9nt5u7eY7tJkhrAbrvcyaAeu
-         aTdcAzU1vy8hi3IClLzLf9GXODgWxZto8ZTeZOV7EXFnmcZ3AMmEDrtWyBBNc09i6c4Y
-         5zWyfr1H8kYZB8f/jqbgKNSfWP1UFqKITU5Go9wU1nBJu+R2NJbjF/fJMu1Emez2YFMA
-         VxWGkbMUjlclZIQy8yuIN4lpqWFV7eMF8EsdpxeHUnfteWYxjrW9jcUuTE6dxGx2+Z4k
-         1LGCtciiffmOvsBu2bWg9aDC7SEdRnRM3e6gJGs9h3RTLwrSXqDjqEhCZJkxW9gk/Lrm
-         iqJA==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798109918; x=1798714718;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=hqR1Zc2DdGG2hc3pAHM/bJ0IrKLzsuoutzE8kdnb+Zg=;
-        b=PmW7fGr4UPfhqsf1S6jQJAoO8Ri1mmNxuhnZ2E/pvcb0dvn/v96E4fF4ulKizE+18Y
-         mpowaLySeKaNGC5FN7a4p4rIbh3SrK3mKSukTnJmyE+jjUZ+bQuu+ZVvsV99KoruoSeE
-         Wjm6GSm/AZqwpiYyNVv/ucwYKcq/BOC569Rue1utuCjM5WuGkDQR9LRh1Rgn8FYxyXLR
-         vjHQemaYIrdDDN3DWhDWPHm65Flp4yHQ1O6+3T2sYpj3PjdgOTOHC7RIsGgpb89t2hiH
-         JdFwlG2uGLm9bgkIWTDMWjzH0XxkbKY+60jmcE6KRwPfkFT/XoGwMQsxqUlM+Kx/btZW
-         +ePg==
-X-Forwarded-Encrypted: i=1; AL+hErHqR4d5C0neY3Ruyo7y7qVDDkv8Pld/kT9/i9lBiw3j1x5Q6NroXffnmpVqXeoAEaqdEl0FRJ0piRxhtg==@lists.linux.dev
-X-Gm-Message-State: AB4q+uH8m9XNYdaW0Uu3SZpYTLpk5f7IIC9sf6fGET3o6PNY31m51vlE
-	xHCoC8qK3rAbJMWDCUC9WO42IAatjbqwZns2qrPAL9t6EPsPcAYdfSR/
-X-Gm-Gg: AZFdTZcLYmE1KcdWlatPeMdmRR3mC9D6nFeJ2Dmgr2OT+8DWsW6LR6xfmqxnH6qkmFy
-	QoVB9wecNU7Y+vE0z+ZhiQcNVhW2B9bhnnFURIX2Kj8uDoxC65K4U2be6+hSzzmLKJOF4BEveQf
-	rRHt+8Okx4eqpfgdiRp661G3TcIXdtc7clBOwT8jRQKIfXNM7WKDxNEg1Grlf6DDmpqV1/Xzuko
-	ej16C/qthDe3w2girrHVVylYrF8kAA1VIwYsFt+9G9eMNY4atMArRAyV2IBI2HvDjW/0ZelY+cx
-	+OCjOvW5T6IAgTqZZjx37AnCGSsRKLiSt/yW4GPreDGlxHry35tyqJOQWog6shpmNtiigXz6gHA
-	BE0anNfJ10pGNTbHVPrkDUzlfVGOI3twEVPxMEEjazbIqxlVnBySyJgRnsGzJV62crSbbr+wVW2
-	LB2Jd4Pi0DBxfQazBaP6Dd3a1BUALtW0dVpEUqfvZmrEPHW/vehPuZK/urb4NNRJ/IhOt6iJFTY
-	dyQIKadz5A8f7Cf4pbiAvvb4tBQnMgLilbk7SfqMwDkyObWOc+laoHY05K0RvO1qF0xixa4D+ZF
-	rdyjl5HNWIOrFssoqmiHnFDPE2Cbi5BgvEMo5aj+DpQWMa0cBKTlULlKl3VbeiY3vzXClA+Y1Vs
-	e91zYCj9p7Thc
-X-Received: by 2002:a17:90b:1809:b0:3bb:47bc:e88a with SMTP id 98e67ed59e1d1-3bbbb6b6092mr6830123a91.52.1798109917564;
-        Thu, 24 Dec 2026 02:58:37 -0800 (PST)
-Received: from archlinux ([2402:e280:3d52:6ed:433e:591b:123:597e])
-        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3bba0b0f367sm18322200a91.4.2026.12.24.02.58.29
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Thu, 24 Dec 2026 02:58:36 -0800 (PST)
-From: Danish Khateeb <danishkhateeb03@gmail.com>
-To: Willem de Bruijn <willemb@google.com>,
-	"David S . Miller" <davem@davemloft.net>,
-	Eric Dumazet <edumazet@kernel.org>,
-	Jakub Kicinski <kuba@kernel.org>,
-	Paolo Abeni <pabeni@redhat.com>
-Cc: Simon Horman <horms@kernel.org>,
-	Andrew Lunn <andrew+netdev@lunn.ch>,
-	Gal Pressman <gal@nvidia.com>,
-	Alice Mikityanska <alice.kernel@fastmail.im>,
-	Alexander Duyck <alexanderduyck@fb.com>,
-	Daniel Zahka <daniel.zahka@gmail.com>,
-	Tony Nguyen <anthony.l.nguyen@intel.com>,
-	Phan Son <sonunix@gmail.com>,
-	kernel-team@meta.com,
-	netdev@vger.kernel.org,
-	intel-wired-lan@lists.osuosl.org,
-	regressions@lists.linux.dev,
-	Danish Khateeb <danishkhateeb03@gmail.com>,
-	stable@vger.kernel.org
-Subject: [PATCH net] udp: gso: Fix checksums of tunneled GSO_PARTIAL packets
-Date: Thu, 24 Dec 2026 16:28:26 +0530
-Message-ID: <20261224105826.501365-1-danishkhateeb03@gmail.com>
-X-Mailer: git-send-email 2.98.0
+	dkim=pass (2048-bit key, unprotected) header.d=mckelvie.org header.i=@mckelvie.org header.a=rsa-sha256 header.s=fm3 header.b=W0WmfVPp;
+	dkim=pass (2048-bit key, unprotected) header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm1 header.b=ejlvN6//
+Received: from phl-compute-01.internal (phl-compute-01.internal [10.202.2.41])
+	by mailfhigh.stl.internal (Postfix) with ESMTP id AA1587A0134
+	for <regressions@lists.linux.dev>; Thu, 24 Dec 2026 06:14:34 -0500 (EST)
+Received: from phl-imap-04 ([10.202.2.82])
+  by phl-compute-01.internal (MEProxy); Thu, 24 Dec 2026 06:14:34 -0500
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=mckelvie.org; h=
+	cc:cc:content-transfer-encoding:content-type:content-type:date
+	:date:from:from:in-reply-to:message-id:mime-version:reply-to
+	:subject:subject:to:to; s=fm3; t=1798110874; x=1798197274; bh=sm
+	liVHvyVVef7dcjbqOefKul1mwlH0M3Z24L6iBKGFQ=; b=W0WmfVPpIaQ3SYbIg9
+	4XF1gWKgaIPcZ9DnnZ4bNc6Fe4F2hPfrlLfIRSLPIHHmcR283TO0XHHxxddevLAy
+	2LIZgZ/0GmRfhe32zIEvai1Gf1EqnNaX+6cdbisIDmRh/uOukXsrTahHIWCVenby
+	Fnero3ql4DX5QkkOxeE5xxn/2GUOTNBTErfbU9+9LAEEamRE0OLiDY8/hA9viWtg
+	+Tp8CDEAxN0FvuPdy5XR7X5E5vDC9fcAAZff8DHS2lTSbMvVF7NM08KzXrfdA6aH
+	bOguhNyThxuxSwxWoGFff1HjACaJJelIqXdPNg1bjtSHO7/10wWewZZzj2TYPUpQ
+	pXtw==
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=
+	messagingengine.com; h=cc:cc:content-transfer-encoding
+	:content-type:content-type:date:date:feedback-id:feedback-id
+	:from:from:in-reply-to:message-id:mime-version:reply-to:subject
+	:subject:to:to:x-me-proxy:x-me-sender:x-me-sender:x-sasl-enc; s=
+	fm1; t=1798110874; x=1798197274; bh=smliVHvyVVef7dcjbqOefKul1mwl
+	H0M3Z24L6iBKGFQ=; b=ejlvN6//5hxz2hdRnfQsRHNq7ioQJW0jddbhguyj+hY5
+	kWeS/g/RtmBwHbmpAUzNRw0TlR4NBBsoQnnbrQSQU2L0hKcnOp3EUexhfzGQ7Y/E
+	j8VyhujKD+eTFY0LPYOl4ywD8thoGSeSDe4Y0nsBzlhzxI3GwcM+hLe2A6yxFaNF
+	nfaVyzqEz4V9TQtKE++5k11IqQU+J1qhE2TyoLEgaPKpk9dKnjqP3evD+eH9+ehO
+	e3LgTB7dNV5QpYRGbztEPdONRMbY+Pf+5H6rd5RfhylrsBTo4QPv7w4oLePW1p1z
+	TRK+0hFeDA8InsVDPH+9tEQUnBPAOfnlcE2GxWB45w==
+X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
+	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
+	action=sign d=mckelvie.org a=rsa-sha256;
+DKIM2-Signature: i=1; m=1; t=1798110874; d=mckelvie.org;
+	mf=PHdhbHRAbWNrZWx2aWUub3JnPg==;
+	rt=PHJlZ3Jlc3Npb25zQGxpc3RzLmxpbnV4LmRldj4=;
+	s=fm3:rsa-sha256:W+wSLXGKOj/IU/eqvFuK25tnbkgelp+b+/dDoJ7MpYILyOm
+	FHsmXBmDiDULDIlZpz+SnxKLIkHSmB7iVjP6xfxye1BOJZd/rGxxvD2z8YiqWSg/
+	/tt3mH9W2j0bqfFfED4svU0iBmdWqzgjAlmWpQtdP1ys4B6AE3zPK2wGg1tZfke7
+	OJT6YQ3r8k+2RroI1T2QMcbZK6xtcboS3EL6Zx9GucivFjh7TsaV6Htb42qzYA1L
+	D7uKuMWq933qQ5fyIJB8Yxp2Ka4wt03sbka3yBsVVMQ3lPPdfBLRlr8taIFTl8H4
+	kQIXxpHCQWJBu1fVwXITK4ZcVVuQQncTAB5LDLw==;
+X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
+	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
+	action=mi-m=1; hc=10;
+	hn=cc,content-transfer-encoding,content-type,date,feedback-id,
+	from,message-id,mime-version,subject,to;
+Message-Instance: m=1; h=sha256:eYn1/Z1Xq54YF9S+XfeXilnzA4032KFqk3/CnB1zAYw=:gc6m0uFaUoDGe2UjKvi/f7lK0GUQR+EwkRzi0BR+5vg=;
+X-ME-Sender: <xms:mv4sa9_mnWMbBeiKKpvMv3ILTsTRf8hEbZe9xqmgOdQx8O9LOEONKw>
+    <xme:mv4sa8h6ylosBSnDxNf4uAqOfPrkHh1qMtoHGk-ODLzknD2Xav4QOIgWrHo0kc6Vu
+    sFAObZegqYWZeV1RAYiGj1pDudNXJ9FAU4Fx17M4c_-0ravWxHV-PY>
+X-ME-Proxy-Cause: dmFkZTGX/48l+QjXSdDzeAUM/H97sAwzZq9LynrApIEi/+CWKIRNZbE7MMFpn6J94gSwy+
+    LEfe+krSY59kurCJ3FP/qtz8YDhE1vjRcmoWQ8Pycylrzf+NRCCUzrrdO3dGw13kybdm98
+    TwB1UJ5wGhEVW50vMPpFJoEK8e+FMlGu+PjYXtT3/op0KmkfL1Yy9PO0tMboYI6ZEtk8My
+    tF27Jd70TMy1QSrpaSsidAixwbCjs/KNllkaBQgCBAPr4UhXmcFyyYgOn/zRM+6DZrfl04
+    chK852Bu8Pm8NFJxbNmSNTmwE0N7d4VhfGTKlHh1PG73hxzoBccn+E7Ipgh1IczdFU28OU
+    Ig03gEJrvxJatYqGm3+cAp/TJ7wPdPIxkP721OYEOnUO7GMDueuRKfK2YuXFFNUbibBxrn
+    AFRAdiLbIwdIQY/+7w5vp2F6LlXXqfZD/ZMBEf4HTiQw04/HKpmqx8/PbUaYuQv8DchCeO
+    lGUmfIBtFWQiKL6cDyf1pFkA/Fs62uQ/eWI6gmWE+FkcijLT/XfsQ3CSjScuPB3Ntt19bV
+    vPc2WdwAXB6ZjuMqAkXzPHjtVZt+onCz9HcB8n0cmStMsBqz1Fop7/jZ/f2K/UJli3k2qP
+    fWMD81dw3Lqf78TpxYvLODxou0a59OwTe4c0Vo0jD5rJ9H/fGjw9ZfzRJbeQ
+X-ME-Proxy: <xmx:mv4sa4RijdqT30KODWnIxG_T3ht8N_X66RXfSwT-mIQrHDqaGXL7Aw>
+    <xmx:mv4sa5fL1lVqwtCL5ftheDYhLQD2t8ERaqx9ggUVuz9OVhY8oCWd4A>
+    <xmx:mv4sa_qzVXHGY5mMXLugvM0pPCD67NFGysMXNvLp1J0LYZGw2LyHSg>
+    <xmx:mv4say-tldug25xvBAHd4-aK-a0BmruoPOdQzgzqW7n6-ZbQ8_XJzg>
+    <xmx:mv4sawvD8te3KW5UBCSsdBs2BLrEfIncA4iwtN4jE9QQxuhwKlVXRbXM>
+Feedback-ID: i53594642:Fastmail
+Received: by mailuser.phl.internal (Postfix, from userid 501)
+	id EF639B6006E; Thu, 24 Dec 2026 06:14:33 -0500 (EST)
+X-Mailer: MessagingEngine.com Webmail Interface
 X-Mailing-List: regressions@lists.linux.dev
 List-Id: <regressions.lists.linux.dev>
 List-Post: <mailto:regressions@lists.linux.dev>
@@ -111,152 +114,101 @@ List-Unsubscribe: <mailto:regressions+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:regressions+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+Date: Thu, 24 Dec 2026 03:13:47 -0800
+From: "Walter McKelvie" <walt@mckelvie.org>
+To: stable@vger.kernel.org
+Cc: regressions@lists.linux.dev, linux-wireless@vger.kernel.org,
+ "Johannes Berg" <johannes@sipsolutions.net>,
+ "Sasha Levin" <sashal@kernel.org>
+Message-Id: <b9a73b8f-d8bb-4967-a2ed-b81f41c68f18@app.fastmail.com>
+Subject: [REGRESSION] 6.6.y: mac80211 channel switch fails since 6.6.97
+Content-Type: text/plain
+Content-Transfer-Encoding: 7bit
 
-UDP GSO packets sent through a tunnel such as VXLAN can arrive with a
-wrong checksum and get dropped. The reporter sees this with QUIC from a
-VM on a host with an ixgbe NIC.
+Hi,
 
-The tunnel code and the drivers expect the checksum of a GSO_PARTIAL skb
-to cover the whole skb, like for TCP. Since the commits below it only
-covers one segment. Intel NICs and fbnic then send a wrong inner
-checksum. For NICs that calculate that one themselves, the outer
-checksum is wrong.
+I encountered a channel switching regression on Linux 6.6.164 while
+running the OWD (formerly iwd) integration tests with mac80211_hwsim.
 
-Cover the whole skb again, and keep only uh->len at one segment. mpnic
-relies on the changed checksum, so adjust it too.
+The regression appears to have been introduced in 6.6.97 by
 
-Fixes: 5f17ae0f595a ("udp: gso: Fix handling checksum in __udp_gso_segment")
-Fixes: 78effd896eee ("udp: Fix UDP length on last GSO_PARTIAL segment")
-Reported-by: Phan Son <sonunix@gmail.com>
-Closes: https://lore.kernel.org/netdev/CAMTpurBvr-ebHNMB-KF_JD9O2sWL6ydvoqB45uVw8cfZcA4eRA@mail.gmail.com/
-Cc: stable@vger.kernel.org
-Signed-off-by: Danish Khateeb <danishkhateeb03@gmail.com>
----
+    32d0b58079ed ("wifi: mac80211: chan: chandef is non-NULL for reserved")
 
-Notes:
-    b10b446ce7ad, which the report names, still works. It breaks with
-    5f17ae0f595a.
-    
-    Tested with KASAN and igb in QEMU, changed to segment like the 82576
-    datasheet describes. UDP GSO with 1200 byte segments, 2490 packets each
-    over VXLAN (IPv4 and IPv6), GRE with checksum, and from a bridged netns
-    over VXLAN:
-    - Before: only the 120 packets that are not segmented by the NIC arrive.
-      Same when the NIC ignores the inner checksum from the driver, because
-      then the outer one is wrong.
-    - After: all arrive in both cases. TCP over VXLAN and plain UDP work
-      before and after.
-    
-    I also ran the TSO functions of ixgbe, i40e, ice, fbnic and mpnic on such
-    skbs, and the inner checksum they prepare is now correct in all five.
-    udpgso.sh passes.
-    
-    Not tested on real hardware. Son, could you try it on your ixgbe host?
-    
-    VXLAN packets that are segmented a second time in software, after
-    GSO_PARTIAL, have a wrong outer checksum with and without this patch.
-    
-    The mpnic part is only needed since its UDP segmentation offload was
-    added (6617d7ba6ea8), so stable kernels don't need it.
-    
-    An LLM was used to help with this patch.
+which is a backport of upstream commit 9bf7079bc227.
 
- drivers/net/ethernet/meta/mpnic/mpnic_txrx.c |  7 +++----
- net/ipv4/udp_offload.c                       | 20 +++++++++++++++++---
- 2 files changed, 20 insertions(+), 7 deletions(-)
+#regzbot introduced: 32d0b58079ed
 
-diff --git a/drivers/net/ethernet/meta/mpnic/mpnic_txrx.c b/drivers/net/ethernet/meta/mpnic/mpnic_txrx.c
-index c5b606e39090..b3ec16421b80 100644
---- a/drivers/net/ethernet/meta/mpnic/mpnic_txrx.c
-+++ b/drivers/net/ethernet/meta/mpnic/mpnic_txrx.c
-@@ -255,26 +255,25 @@ mpnic_tx_lso(struct mpnic_ring *ring, struct sk_buff *skb, __le64 *meta,
- 	struct skb_shared_info *shinfo;
- 	unsigned int l4len, hdrlen;
- 	unsigned char *l4hdr;
-+	__be16 payload_len;
- 
- 	if (skb_cow_head(skb, 0))
- 		return true;
- 
- 	shinfo = skb_shinfo(skb);
- 	l4hdr = skb_checksum_start(skb);
-+	payload_len = cpu_to_be16(skb->len - skb_checksum_start_offset(skb));
- 
- 	if (hdrs->l4_type == MPNIC_TWD_L4_TYPE_TCP) {
- 		struct tcphdr *tcph = (struct tcphdr *)l4hdr;
--		__be16 payload_len;
- 
- 		l4len = __tcp_hdrlen(tcph);
--		payload_len = cpu_to_be16(skb->len -
--					  skb_checksum_start_offset(skb));
- 		csum_replace_by_diff(&tcph->check, (__force __wsum)payload_len);
- 	} else {
- 		struct udphdr *udph = (struct udphdr *)l4hdr;
- 
- 		l4len = sizeof(*udph);
--		csum_replace_by_diff(&udph->check, (__force __wsum)udph->len);
-+		csum_replace_by_diff(&udph->check, (__force __wsum)payload_len);
- 	}
- 
- 	*meta |= cpu_to_le64(FIELD_PREP(MPNIC_TWD_L4_HLEN, l4len / 4) |
-diff --git a/net/ipv4/udp_offload.c b/net/ipv4/udp_offload.c
-index 8c77f6f95fb1..5823a8f768f8 100644
---- a/net/ipv4/udp_offload.c
-+++ b/net/ipv4/udp_offload.c
-@@ -488,8 +488,10 @@ struct sk_buff *__udp_gso_segment(struct sk_buff *gso_skb,
- 	unsigned int mss;
- 	bool copy_dtor;
- 	__sum16 check;
-+	__be16 oldlen;
- 	int ret = 0;
- 	u16 newlen;
-+	u16 len;
- 
- 	mss = skb_shinfo(gso_skb)->gso_size;
- 	if (gso_skb->len <= sizeof(*uh) + mss)
-@@ -545,6 +547,14 @@ struct sk_buff *__udp_gso_segment(struct sk_buff *gso_skb,
- 						  ip_hdr(gso_skb)->daddr, 0);
- 	}
- 
-+	/* With GSO_PARTIAL, uh->len is the length of one segment, but the
-+	 * checksum covers the whole skb.
-+	 */
-+	if (skb_shinfo(gso_skb)->gso_type & SKB_GSO_PARTIAL)
-+		oldlen = htons(gso_skb->len);
-+	else
-+		oldlen = udp_hdr(gso_skb)->len;
-+
- 	skb_pull(gso_skb, sizeof(*uh));
- 
- 	/* clear destructor to avoid skb_segment assigning it to tail */
-@@ -573,7 +583,10 @@ struct sk_buff *__udp_gso_segment(struct sk_buff *gso_skb,
- 
- 	/* compute checksum adjustment based on old length versus new */
- 	newlen = sizeof(*uh) + mss;
--	check = csum16_add(csum16_sub(uh->check, uh->len), htons(newlen));
-+	if (skb_is_gso(segs))
-+		mss *= skb_shinfo(segs)->gso_segs;
-+	check = csum16_add(csum16_sub(uh->check, oldlen),
-+			   htons(sizeof(*uh) + mss));
- 
- 	for (;;) {
- 		if (copy_dtor) {
-@@ -601,9 +614,10 @@ struct sk_buff *__udp_gso_segment(struct sk_buff *gso_skb,
- 	/* Unless skb fits perfectly as GSO_PARTIAL, the trailing
- 	 * segment may not be full MSS, account for that in the checksum
- 	 */
-+	len = skb_tail_pointer(seg) - skb_transport_header(seg) + seg->data_len;
- 	if (!skb_is_gso(seg))
--		newlen = skb_tail_pointer(seg) - skb_transport_header(seg) + seg->data_len;
--	check = csum16_add(csum16_sub(uh->check, uh->len), htons(newlen));
-+		newlen = len;
-+	check = csum16_add(csum16_sub(uh->check, oldlen), htons(len));
- 
- 	udp_set_len_short(uh, newlen);
- 	uh->check = check;
+The test connects a station to a hostapd AP on channel 1 using two
+single-channel mac80211_hwsim radios, then requests a channel switch
+with
 
-base-commit: 19ccdec18fd37b0d8444f1eccf231f2e344450a2
--- 
-2.98.0
+    hostapd_cli -i wln0 chan_switch 50 2417
 
+The kernel accepts the request and reports CH_SWITCH_STARTED on both
+interfaces. However, when the countdown expires, both the AP and the
+station hit the following warnings:
+
+    WARNING: at net/mac80211/chan.c:92
+    ieee80211_vif_use_reserved_switch+0x676/0xaa0 [mac80211]
+
+    WARNING: at net/mac80211/chan.c:1441
+    ieee80211_vif_use_reserved_switch+0x678/0xaa0 [mac80211]
+
+The AP and station subsequently report:
+
+    wln0: failed to finalize CSA, disconnecting
+    wlan67: failed to use reserved channel context, disconnecting (err=-22)
+    wlan67: failed to finalize channel switch, disconnecting
+
+There is also a warning in ieee80211_beacon_update_cntdwn() at
+net/mac80211/tx.c:5235 after the AP fails to finalize the switch.
+
+hostapd receives NL80211_CMD_STOP_AP and restarts the AP.
+
+The problem appears to be a missing prerequisite for the backport.
+Upstream commit 9bf7079bc227 assumes that the last caller passing NULL
+to ieee80211_chanctx_reserved_chandef() has already been removed by
+its immediate parent,
+
+    0a44dfc07074 ("wifi: mac80211: simplify non-chanctx drivers")
+
+However, 6.6.y still contains ieee80211_chsw_switch_hwconf(), which
+does the following:
+
+    chandef = ieee80211_chanctx_reserved_chandef(local, new_ctx, NULL);
+    if (WARN_ON(!chandef))
+            return -EINVAL;
+
+Since 32d0b58079ed, ieee80211_chanctx_reserved_chandef() itself begins
+with
+
+    if (WARN_ON(!compat))
+            return NULL;
+
+Consequently, this path unconditionally fails with -EINVAL before
+reaching ieee80211_hw_config().
+
+I confirmed the behavior in an isolated C test using the affected
+functions extracted from the corresponding stable kernel sources:
+
+    6.6.96                        success
+    6.6.97                        -EINVAL
+    6.6.164                       -EINVAL
+    6.6.164 reverting 32d0b58079ed success
+
+I also verified that net/mac80211/chan.c is unchanged in 6.6.166.
+I have not yet tested the revert in a running kernel.
+
+Would you consider reverting 32d0b58079ed on 6.6.y? Restoring the
+previous NULL handling appears sufficient to fix this without
+backporting the larger non-chanctx driver refactoring.
+
+The original CI run is available here:
+
+https://github.com/open-wireless-daemon/owd/actions/runs/51515912013/job/159208164048
+
+The affected test is autotests/testChannelSwitch/connection_test.py
+at OWD commit 032646e9.
+
+Thanks,
+Walt
