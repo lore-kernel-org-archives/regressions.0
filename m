@@ -1,96 +1,61 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=202.12.124.153
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=117.135.210.2
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798126500;
-	b=ls1R7L7s6t0vwmVC0ul4xAauLWAbzLcnu28I3DwYLafTgBbmDkQ7WZ47Qv6m/DYzHSMX
-	 Mc9e2iW6Wj5W2+GLPons0+smQ7DSY7l5PeqcK103yjgsvRNncFvJFPxkrl8DeFzLfVYdo
-	 2OhdzmuEE7EPxesZExlX6ErTp/bhzxzdbmsIy9s/DtrGtesShvSn2qmXBEf/gAG1oGYWW
-	 XviBYx3ezqr9gxcxohRibWGo1xIaNwKouTB9xwYTuOijpV5tuK1LktVS3OAyXf3qyxTBN
-	 6+zoH1WNQr1bO2TcLQkAFHEQglZFcXZEenLBQJc0B75deks0BbUXmj3ixPKkhpkhRsw==
+	t=1798128531;
+	b=b0Lx+oRGkq3aTniOdGPzWTwqONvQobrnWvuCyOmTtuRMI4yRxK2bx4fl9QKdMeFaMnHj
+	 H+9sBR72Hg5TcwOW4Kh3oUmswRjGavfdSZSGR6TwLqlbMTmFSD6tNNDMHLfrK/zJTm3r5
+	 skJHwYxwebzQWNQIzZ09EUors8vkWeanTMCJmXjHfC7QqLzDDx3eIBO1SYsmiCKc+vBwF
+	 8GZKuffQr07YAGUBv9rD3fye0/EXDybfzOdj+FQoYyfbGnVCJ4Jh40LNTeqcDXfD+Cl2H
+	 7hl/7IKAuSldCaLvV3qSfA31I9kpe4h+enYPOsHy5d/+yEmY2Cc4aYMkHYIV0FIJGbw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798126500;
-	h=DMARC-Filter:Received:Received:DKIM-Signature:X-ME-Sender:
-	 X-ME-Received:X-ME-Proxy-Cause:X-ME-Proxy:Feedback-ID:Received:
-	 Message-ID:Subject:From:To:Cc:Date:In-Reply-To:References:
-	 Content-Type:Content-Transfer-Encoding:User-Agent:MIME-Version;
-	bh=3zlZGMBnJr41yGBwmeJxDncjD6Jevm3gkwUCEDlSqew=;
-	b=1nnObwM4pPPkM91Jj5HukXACRMp2Nna0WHJ8yezCbh9NWv5YgII3UAQzQCREECE8QBVI
-	 rzeR2jxCJHEO2uLT9Fl7/GIx1r0J00FIV1cVzK1uVb9Bp2SZYM9IxGc1wYAvcGsvmb4XB
-	 zML8hD26PIf1RwFLJoRS6OfbwJeB7jvdLzFM0nwBp2V0qsMcCJ+iGhKdlIxdGP8W6SHNf
-	 kS6cJZ609lGVsw4OE+pzJk+n37PRMUf57yUGH/i/ByURqMyS5lauDiiqHmaTBoRL/cwN5
-	 dz5AMzE+8XTfYwsr2iqqYsJkzXrDBgmv8zmPGkBCr6DN67lo0q/X4O++V4VWNYihVaA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798128531;
+	h=DMARC-Filter:DKIM-Signature:Received:From:To:Cc:Subject:Date:
+	 Message-ID:X-Mailer:MIME-Version:Content-Transfer-Encoding:
+	 X-CM-TRANSID:X-Coremail-Antispam:X-CM-SenderInfo;
+	bh=lL7AXGHA2Vdke5hbbPcVzlwCJiuvZdXfcZvJht+xSa8=;
+	b=WR+Tt7sBJf5P5tP3iZjPqMFNUnZaDx/md/iBWdoBVNOE8yWHw1tZs88wtzkw6FKAPkyg
+	 ltvww+A/Lz0hh+pS81hpH2+U3LkHGEqlkunCniE7hxleOIyJYGsOXR67IT77/l+dqJXev
+	 cqWnxKFVULPTvZmndfQTzELab+fPccSU5GFWOz/Qt5j8uY1Yk2wPLkFKjInBnTjrB94AU
+	 8pvE18GGZryDhieyhayR/VUCfcmHzWHVx1iEv4+WkXUApaOXpBgQ2/HB7AC1R8C5wb47L
+	 s9AEwXhI59RdAPhAjcfpt/REqAGg4uAJxOvfjs7UAQ2IMFiKPCU0KtgopKHxW4L+cuw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=fail header.from=fedoraproject.org;
-	spf=fail smtp.mailfrom=fedoraproject.org;
-	dkim=pass header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm1 header.b=ADcC3pIh;
-	arc=none smtp.remote-ip=202.12.124.153
-Received: from fhigh-b2-smtp.messagingengine.com (fhigh-b2-smtp.messagingengine.com [202.12.124.153])
+	dmarc=pass header.from=163.com;
+	spf=pass smtp.mailfrom=163.com;
+	dkim=pass header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=b4Ls9P2X;
+	arc=none smtp.remote-ip=117.135.210.2
+Received: from m16.mail.163.com (m16.mail.163.com [117.135.210.2])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3D45F606A31A
-	for <regressions@lists.linux.dev>; Thu, 24 Dec 2026 15:34:58 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 3D45F606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=fail (p=none dis=none) header.from=fedoraproject.org
-Authentication-Results: smtp.subspace.kernel.org; spf=fail smtp.mailfrom=fedoraproject.org
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 39DC4606A31A;
+	Thu, 24 Dec 2026 16:08:49 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 39DC4606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=163.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=163.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm1 header.b=ADcC3pIh
-Received: from phl-compute-02.internal (phl-compute-02.internal [10.202.2.42])
-	by mailfhigh.stl.internal (Postfix) with ESMTP id 5574E7A013A;
-	Thu, 24 Dec 2026 10:34:58 -0500 (EST)
-Received: from phl-frontend-04 ([10.202.2.163])
-  by phl-compute-02.internal (MEProxy); Thu, 24 Dec 2026 10:34:58 -0500
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=
-	messagingengine.com; h=cc:cc:content-transfer-encoding
-	:content-type:content-type:date:date:feedback-id:feedback-id
-	:from:from:in-reply-to:in-reply-to:message-id:mime-version
-	:references:reply-to:subject:subject:to:to:x-me-proxy
-	:x-me-sender:x-me-sender:x-sasl-enc; s=fm1; t=1798126498; x=
-	1798212898; bh=3zlZGMBnJr41yGBwmeJxDncjD6Jevm3gkwUCEDlSqew=; b=A
-	DcC3pIhW8Bq9GLATAMNcKbLkGD80WIwqvHheVn2WMShQctL0Haq3HIQaVAece5tX
-	zY1Lj1b3rMQPCKPB8Gbd0gc1lFHMc9d7HUP8mePgtdw4FkDioqQeXgX78pkB40D/
-	vY1w/IXtYGGlA8LaEB3y795gBYl1cx9gBlKWS3vPb5FzMPk3+7Q7acmlQRIiPw1b
-	fKl1amwT7ksAWKj+fhlbnpP8L1CpFPebdBZrHQCTzBJZ2qFXM5HZLsJ7ImNuc2Sl
-	Ow9e9HcAAKtXJ9M8rnAvBZ9qvHDPgmQiUnZvOzQJXs5gNa4whvQ5BXxzAR63BLs6
-	v4YRSQwJINI3XHCcOHHMQ==
-X-ME-Sender: <xms:oTstawAicHEWcW84hvpiagdzwMX4asy7DlJxJU00aHBlZ22Iv0GmOA>
-    <xme:oTsta0x-GGJiux-lfunrXJr8pJFVehnP0dTth1HTfd341wkSZyPKNwIZMTMMTf6gc
-    k7rT0JJMnXWki3kgFvjM5BKFWkFnMldKLtVojDWJWZghMN-sc40UkQ>
-X-ME-Received: <xmr:oTsta13qOQcWcQc4YTuKoS0zUNs3hnQJHIRG_a_tWDBc_VH_ZBBYhguyBsoUNZY3hzGJI7E4bCS2sTlSZXo>
-X-ME-Proxy-Cause: dmFkZTGvGOntHifYeeNLe4l3dpHutCV5zAUCdx+98i32Pel9SPzlB2yZYPxouYtEyLXfdy
-    rgR1KSYu7EK4z0ja3n49XMCud62MJOt7meelYpLYaX4mL2pgvlGr5iIEsPEdA+GB63Bg0m
-    gXy8VGSLrz161P6eUTCiMFHQqZzatPQfLRQTaS8DDOpVPZzo9XjToI73YweQegfib4Y0z1
-    bVuTzVTSw+YVQNtMnZdCK8ksR3MSQYuGbzlf5/FEA1nP74pWk0PTfCkbwudIB+iOBvy12D
-    +8m8SJ10g+wP7mU9FRQoXQTTotERxB6MXtbKQs5GX7HrG6JUlCXJ5EUKBv5Ui1/lUOSgVq
-    7Y2LgbZ+pC7uvkVG5o58l6ARNljA9wm2Y7wrmjqokYNrwJS/YTzlUwdv52/rA+dJs/k76v
-    Vou9OU3o9tB1ldAnWzyOPi8SxrmkY8hJdfYeSpFS/LehSFOC/U7sqp+wMVJuRk/qFZ7P3i
-    NBBcWZ+B/PoHPpSJgNFrdE4OvICQo1ZoZTiZM0aykDISdZ7wzn0XzJlHy+VkbwXPD0xJCM
-    2dKpIDouA8z3RJUawh5TOwVZe+t2cbsfVDC4kYufpiQTT0DsUGyE9JL3xeUM1j5WuzqWrB
-    dnAWCMT4YCIqYX9g7S126JfUdruxGi3DvYJrHjxMfIx2s9IdNes6iD2QdGZw
-X-ME-Proxy: <xmx:oTsta8zFo15ycRieis_VRk1f5vBE_eMEpDSerJEKnYF9istZnQLVeA>
-    <xmx:oTsta0FUNffNJE2ibJTbb684lDHtnC8Y21Sl2K-fa5_5ZbzerrRhCg>
-    <xmx:oTsta3aloIfzEB_eu-AgThHWdRuHQxA5HTeCNSr71bZBiDGK52NCkA>
-    <xmx:oTsta-DSsGTplXSx_lBiUshNxhLBSLQULI7ITYkpV82PHjoio-mtug>
-    <xmx:ojsta86ZLFpHT_Ztavg2FX0l4VSOKBzsHbeWhdVkoQrvhcKoVH69TzZP>
-Feedback-ID: i4d664aa6:Fastmail
-Received: by mail.messagingengine.com (Postfix) with ESMTPA; Thu,
- 24 Dec 2026 10:34:56 -0500 (EST)
-Message-ID: <f3aea018031d267a33ecf53d980aa0aed2808074.camel@fedoraproject.org>
-Subject: Re: Regression with audio and lightdm-gtk-gre crash in head
-From: Adam Williamson <adamwill@fedoraproject.org>
-To: "Dr. David Alan Gilbert" <linux@treblig.org>, Bradley Morgan
-	 <bradley.morgan@linux.dev>
-Cc: brauner@kernel.org, regressions@lists.linux.dev,
- regressions@leemhuis.info, 	harry.wentland@amd.com, serge@hallyn.com
-Date: Thu, 24 Dec 2026 08:34:55 -0700
-In-Reply-To: <ay0up2C_-fErCFXs@gallifrey>
-References: <ayr3aPtaYJyujvp4@gallifrey> <aywN3ttpmRyzMPrU@gallifrey>
-	 <90987AF7-30C7-4912-826B-065843F31A07@linux.dev>
-	 <ayxFJw4ZiMX8DvT-@gallifrey>
-	 <2304651C-C8D3-4888-ADE3-DD3A5B9DC2A1@linux.dev>
-	 <ay0up2C_-fErCFXs@gallifrey>
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
-User-Agent: Evolution 3.62.1 (3.62.1-1.fc45app1) 
+	dkim=pass (1024-bit key) header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=b4Ls9P2X
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=163.com;
+	s=s110527; h=From:To:Subject:Date:Message-ID:MIME-Version; bh=lL
+	7AXGHA2Vdke5hbbPcVzlwCJiuvZdXfcZvJht+xSa8=; b=b4Ls9P2XNAEo+XlFBf
+	+fS1/+vbIG9h5DobcBIbUC1evTFGgRRVCcZGK1/NhRIA4I2z2yg7dW8No+z+6EBC
+	vaT1xuwJVPLCUTyBvrJGqacvSopQDnoCPT60UfkGIeSmZu7k0Jhgc5B0j3V/S37N
+	U9JU3g7rMaffcCnnIhXgPcwW0=
+Received: from liubaolin-ThinkPad-E15-Gen-2 (unknown [])
+	by gzga-smtp-mtada-g1-4 (Coremail) with SMTP id _____wD3v8+EQy1rztogQw--.6875S2;
+	Fri, 25 Dec 2026 00:08:37 +0800 (CST)
+From: Baolin Liu <liubaolin12138@163.com>
+To: linkinjeon@kernel.org,
+	hyc.lee@gmail.com
+Cc: ntfs@lists.linux.dev,
+	linux-kernel@vger.kernel.org,
+	d3nchk@outlook.com,
+	regressions@lists.linux.dev,
+	stable@vger.kernel.org,
+	Baolin Liu <liubaolin12138@163.com>,
+	Baolin Liu <liubaolin@kylinos.cn>
+Subject: [PATCH v1] ntfs: accept $BadClus:$Bad covering the last partial cluster
+Date: Fri, 25 Dec 2026 00:08:34 +0800
+Message-ID: <20261224160834.3280951-1-liubaolin12138@163.com>
+X-Mailer: git-send-email 2.51.0
 X-Mailing-List: regressions@lists.linux.dev
 List-Id: <regressions.lists.linux.dev>
 List-Post: <mailto:regressions@lists.linux.dev>
@@ -100,41 +65,139 @@ List-Unsubscribe: <mailto:regressions+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:regressions+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
+Content-Transfer-Encoding: 8bit
+X-CM-TRANSID:_____wD3v8+EQy1rztogQw--.6875S2
+X-Coremail-Antispam: 1Uf129KBjvJXoWxWry5Ar1DJF4xGw1fCrW5trb_yoWrKw1Upr
+	9ayrs3Kw1rJF9Fgws8KwsFgryfC345Gr4UJ3yDX3W2grn3tr1rJ3WDKr9YvFWvg3s8Jr1D
+	Ja1Duw43ur93Z3DanT9S1TB71UUUUU7qnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
+	9KBjDUYxBIdaVFxhVjvjDU0xZFpf9x0pimsU_UUUUU=
+X-CM-SenderInfo: xolxutxrol0iasrtmqqrwthudrp/xtbC6QYY4mstQ4bLhQAA3Y
 
-On Thu, 2026-12-24 at 14:39 +0000, Dr. David Alan Gilbert wrote:
-> Since Adam says it tripped in their CI, perhaps a Fedora VM could trigger=
- it for you?
-> There's a https://fedoraproject.org/spins/xfce/download/=C2=A0xfce spin.
+Windows sizes $Bad to the volume in bytes, so on a volume that does not
+end on a cluster boundary $Bad covers one cluster more than nr_clusters,
+with its allocated size rounded up to that cluster.  Since commit
+8506a8031ebf ("ntfs: validate and reserve bad clusters at mount") such
+a volume is mounted read-only.
 
-Yeah, it didn't just trip in CI, I was immediately able to reproduce
-myself in a VM. I used i3 rather than Xfce because i3 is the image we
-test that hit the bug (we don't test the Xfce image), but Xfce may well
-trigger it too.
+Accept this layout when the volume does end in a partial cluster, and
+let ntfs_validate_badclus() take the number of clusters $Bad has to
+cover.  Mapped runs are still limited to the volume when the runlist is
+decoded.
 
-The reproducer is simply 'boot the live image, run through the
-installer, try and boot the installed system'. Subsequently downgrading
-to the previous 7.4 kernel build makes it work.
+Fixes: 8506a8031ebf ("ntfs: validate and reserve bad clusters at mount")
+Cc: stable@vger.kernel.org
+Link: https://lore.kernel.org/ntfs/DBAP190MB08704041C4667B4CE5B9D4038526A@DBAP190MB0870.EURP190.PROD.OUTLOOK.COM/
+Signed-off-by: Baolin Liu <liubaolin@kylinos.cn>
+---
+ fs/ntfs/super.c  | 32 ++++++++++++++++++++++++--------
+ fs/ntfs/volume.h |  2 ++
+ 2 files changed, 26 insertions(+), 8 deletions(-)
 
-You can find our Rawhide nightlies at
-https://openqa.fedoraproject.org/nightlies.html (the page David linked
-doesn't easily get you to Rawhide images with 7.5 kernels). If you go
-with i3, and don't already know how to drive it, here's the quick
-guide. On boot of the live it'll ask you whether you want to create a
-config. Say yes and it'll let you pick <alt> or <meta> as a modifier
-key. Whichever you pick, press that key plus <d> to get a launcher.
-Type 'liveinst' to run the installer. Once the install is done, reboot
-the VM, and that should reproduce the issue.
-
-If you leave the desktop unattended for a bit and wind up at a weird
-grey screen where a green circle sometimes pops up, don't panic, this
-is i3's lock screen. Just type the password and hit enter to get out.
-The live user has no password, so just hitting enter should do the
-trick.
---=20
-Adam Williamson (he/him/his)
-Fedora QA
-Fedora Chat: @adamwill:fedora.im | Mastodon: @adamw@fosstodon.org
-https://www.happyassassin.net
-
-
+diff --git a/fs/ntfs/super.c b/fs/ntfs/super.c
+index a939484a01ae..77a67e2ff4d7 100644
+--- a/fs/ntfs/super.c
++++ b/fs/ntfs/super.c
+@@ -995,7 +995,8 @@ static bool parse_ntfs_boot_sector(struct ntfs_volume *vol,
+ 	 * Windows currently only uses 32 bits to save the clusters so we do
+ 	 * the same as it is much faster on 32-bit CPUs.
+ 	 */
+-	ll = le64_to_cpu(b->number_of_sectors) >> sectors_per_cluster_bits;
++	vol->nr_sectors = le64_to_cpu(b->number_of_sectors);
++	ll = vol->nr_sectors >> sectors_per_cluster_bits;
+ 	if (ll >= 1ULL << 32) {
+ 		ntfs_error(vol->sb, "Cannot handle 64-bit clusters.");
+ 		return false;
+@@ -1628,7 +1629,7 @@ static bool load_and_init_upcase(struct ntfs_volume *vol)
+ }
+ 
+ static int ntfs_validate_badclus(struct ntfs_volume *vol,
+-		const struct runlist *runlist, s64 *bad_clusters)
++		const struct runlist *runlist, s64 clusters, s64 *bad_clusters)
+ {
+ 	const struct runlist_element *rl = runlist->rl;
+ 	s64 next_vcn = 0, bad = 0;
+@@ -1640,15 +1641,15 @@ static int ntfs_validate_badclus(struct ntfs_volume *vol,
+ 	for (i = 0; i < runlist->count; i++) {
+ 		if (!rl[i].length) {
+ 			if (i != runlist->count - 1 ||
+-			    rl[i].vcn != vol->nr_clusters ||
++			    rl[i].vcn != clusters ||
+ 			    rl[i].lcn != LCN_ENOENT ||
+-			    next_vcn != vol->nr_clusters)
++			    next_vcn != clusters)
+ 				return -EIO;
+ 			*bad_clusters = bad;
+ 			return 0;
+ 		}
+ 		if (rl[i].vcn != next_vcn || rl[i].length < 0 ||
+-		    rl[i].length > vol->nr_clusters - next_vcn)
++		    rl[i].length > clusters - next_vcn)
+ 			return -EIO;
+ 		if (rl[i].lcn != LCN_HOLE) {
+ 			/* Each bad cluster is mapped to its own volume offset. */
+@@ -1678,6 +1679,8 @@ static int load_and_check_badclus(struct ntfs_volume *vol)
+ 	struct ntfs_inode *ni;
+ 	s64 free_bits = 0;
+ 	u64 size = ntfs_cluster_to_bytes(vol, vol->nr_clusters);
++	u64 volume_size = vol->nr_sectors << vol->sector_size_bits;
++	s64 clusters = vol->nr_clusters;
+ 	size_t i;
+ 	int err;
+ 
+@@ -1695,17 +1698,30 @@ static int load_and_check_badclus(struct ntfs_volume *vol)
+ 		goto iput_base;
+ 	}
+ 	ni = NTFS_I(bad_ino);
+-	if (!NInoNonResident(ni) || NInoCompressed(ni) || NInoEncrypted(ni) ||
+-	    ni->data_size != size || ni->allocated_size != size) {
++	if (!NInoNonResident(ni) || NInoCompressed(ni) || NInoEncrypted(ni)) {
+ 		err = -EIO;
+ 		goto iput_bad;
+ 	}
++	if (ni->data_size != size || ni->allocated_size != size) {
++		/*
++		 * Windows sizes $Bad to the volume in bytes, so with a final
++		 * partial cluster $Bad covers one cluster more than the volume
++		 * holds, and its allocation is rounded up to that cluster.  The
++		 * extra cluster lies beyond the volume, so it is always a hole.
++		 */
++		if (volume_size == size || ni->data_size != volume_size ||
++		    ni->allocated_size != size + vol->cluster_size) {
++			err = -EIO;
++			goto iput_bad;
++		}
++		clusters++;
++	}
+ 
+ 	down_write(&ni->runlist.lock);
+ 	err = ntfs_attr_map_whole_runlist(ni);
+ 	if (err)
+ 		goto unlock;
+-	err = ntfs_validate_badclus(vol, &ni->runlist, &vol->bad_clusters);
++	err = ntfs_validate_badclus(vol, &ni->runlist, clusters, &vol->bad_clusters);
+ 	if (err)
+ 		goto unlock;
+ 	for (i = 0; i < ni->runlist.count - 1; i++) {
+diff --git a/fs/ntfs/volume.h b/fs/ntfs/volume.h
+index 911a27983e13..d43d6038916c 100644
+--- a/fs/ntfs/volume.h
++++ b/fs/ntfs/volume.h
+@@ -48,6 +48,7 @@
+  * @index_record_size: in bytes
+  * @index_record_size_mask: index_record_size - 1
+  * @index_record_size_bits: log2(index_record_size)
++ * @nr_sectors: Volume size in sectors, as recorded in the boot sector.
+  * @nr_clusters: Volume size in clusters == number of bits in lcn bitmap.
+  * @mft_lcn: Cluster location of mft data.
+  * @mftmirr_lcn: Cluster location of copy of mft.
+@@ -125,6 +126,7 @@ struct ntfs_volume {
+ 	u32 index_record_size;
+ 	u32 index_record_size_mask;
+ 	u8 index_record_size_bits;
++	u64 nr_sectors;
+ 	s64 nr_clusters;
+ 	s64 bad_clusters;
+ 	s64 mft_lcn;
+-- 
+2.51.0
 
