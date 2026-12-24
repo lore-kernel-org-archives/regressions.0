@@ -1,87 +1,96 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=211.75.126.72
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.216.46
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798096470;
-	b=5lpGoSclctbpgQiE3HHTEpke9DW3qI3/jBH6yKOAv0BTG7oEW03S6ii0rlP0Z8y2fVqC
-	 szUcA/a7+05bfjK9v8wMa3GKwCs/HkkyJDJjYuLRdYkIDowFkjRDphQBtaHQtwuwWd+3k
-	 w03ZB4R0aOiffhZ8dif3JDeYEafMCvJfT3YdsochD26G9cQ+GGrpgmckP6iqL4pUFAvPM
-	 k5PvCe0rrb7CXSD65jfL7P4TVQjJtOSFnHJQYIW1qr6+wHx2MksvefcFm62ovoTV/B3Cl
-	 uYUhH2KTfENpr2xA4yiltw3JxJY3HoZQdOPKHjGwA2pBJNEf56U0gEwZrRJUUhpPFYg==
+	t=1798103497;
+	b=nceDj3Wq66UA/AEU7Yem58VLqUcoSM+thPNWeKQHnmgqRHub0oh+z8HT9JLfKGvi47sg
+	 4D5EQ1npsOTUQwxZavlpYVrcvsIDYvmL/mQA7M/VBnnMFc8k/dTruj87A8KuQk7vyhYwL
+	 Nf/uCODqlDT63BS+Vj4j/g+323n2fZASAo1Q6HE0OydwhhnKlq9dNA8dnjHz/AVZXZwPD
+	 aLSv8C7fJBkRfEYPArV19Xh5OduhvAPBgJ933ubq09xzLpFPsfnTcPwulTrqiIqymtnNu
+	 SWBGesPAuvKgWRtm7qzJ6LMLe6DlR4Y0B+n4rMWN5ST9//KlBbY4D4f1NnNMpQKZzqA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798096470;
-	h=DMARC-Filter:X-SpamFilter-By:DKIM-Signature:Received:Received:
-	 Received:From:To:CC:Subject:Thread-Topic:Thread-Index:Date:Message-ID:
-	 References:In-Reply-To:Accept-Language:Content-Language:
-	 X-MS-Has-Attach:x-originating-ip:Content-Type:MIME-Version;
-	bh=MErlTwgyLYn2OTZLVWo6YnG60YuyaphRWDA/uhv1XXQ=;
-	b=ZZ1DSG2qFLxPIg74I9KmjSNuo5zuT9ie/638+LGFX+BITznHn1mUNaI6jGUOIeHjctlS
-	 h3zVXV4RDxfGuyYzpvm5IU16rVZAvpgYALG+EN5SIVoGKXukD4+l2D3tEjd2umIPjZ95I
-	 MIxHFZQuGJIZMOWxLtrrikHwcuq/83EvMhbM8OEAczayjiRFzhmm3UqRegY/0kdyxbec3
-	 HMhGQLcHIGvbqDV/Ap8iORd/C1Z2uYGul/ydfiDs9dIGqV7FZmaxD7BMNoCg6P6TFFgXZ
-	 iE1CH8D1+8MqnutaN5F+heHqwoZRliF6hR0hQYZgGqUIeKBNZ7j/ldBzqjPw8KZ5Dyg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798103497;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=G1P/Q6S+ZYbrUlJcegZ7osTPKX4G5TDTsZTqwz3hOQA=;
+	b=b/FAErHZK7jSIF4PLCmF/o3IgvWwKwzoDAS+CnYX+ipmWoWwD0PlUCFZP4PII1v2N76m
+	 Czdmou65VTekgp3l1bJs98ZcqX96GUylXzyOe62gHBhLhFcFhQ+VSJBb54fQJ6FUZvWp/
+	 004ovclr5S9sQ/Ko7hY47GIeKugQC24N/4iF4Qbmc6rpHpwH4/T+c6wZgYuW2FMczFgek
+	 lVm3z6MNW+IPmR7CMSVVUsFxqQ1dvvcbj2RKLzhZ2+WjsQbGQUqyL4+sgoY93jRnQkjPp
+	 Zre5fD2K47FJVxwHRDFjELApuUIVyWUXyS33uFf7UXc76ayowPW9OqMTgjUqaPx2GSw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=realtek.com;
-	spf=pass smtp.mailfrom=realtek.com;
-	dkim=pass header.d=realtek.com header.i=@realtek.com header.a=rsa-sha256 header.s=dkim header.b=OUkr28FN;
-	arc=none smtp.remote-ip=211.75.126.72
-Received: from rtits2.realtek.com.tw (rtits2.realtek.com [211.75.126.72])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b="W7c+l/aA";
+	arc=none smtp.remote-ip=209.85.216.46
+Received: from mail-pj1-f46.google.com (mail-pj1-f46.google.com [209.85.216.46])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 483F4606A31A;
-	Thu, 24 Dec 2026 07:14:28 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 483F4606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=realtek.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=realtek.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1A4EF606A31F
+	for <regressions@lists.linux.dev>; Thu, 24 Dec 2026 09:11:36 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 1A4EF606A31F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=realtek.com header.i=@realtek.com header.a=rsa-sha256 header.s=dkim header.b=OUkr28FN
-X-SpamFilter-By: ArmorX SpamTrap 5.80 with qID 6BO7ENk843199967, This message is accepted by code: ctloc85258
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=realtek.com; s=dkim;
-	t=1798096464; bh=MErlTwgyLYn2OTZLVWo6YnG60YuyaphRWDA/uhv1XXQ=;
-	h=From:To:CC:Subject:Date:Message-ID:References:In-Reply-To:
-	 Content-Type:MIME-Version;
-	b=OUkr28FNnJ4eSqBIPpofJZkzjNDG0msPeull6zIwvAYpq4twgimUwRxnc0iE7nvJW
-	 sl7Qh1O2fg+H0pT2qLGf9hKP7pd7nHXhUAA2FXoup3yJ2H0fhS+Uvoomhr/uQNabsE
-	 1O6ucfwojESDqvtUjYwdwWcdDl1rExykOgCZWpPwEDaIqFef1iOIxT+3V2WjmP0W6P
-	 VWQ4HLcvR6hf85RHhv/leE2UGCv8rt1uYoP9SXDswuJqcCVBcleC87USHYwiD8wU6T
-	 sitwFSTPKgPNzV0nEGSGMA/AQGNP+4ZIJ1wQETLC7b8I1sCNht+ZXBUJaDggtypOb0
-	 X7aeckOe3/ejA==
-Received: from mail.realtek.com (rtkexhmbs04.realtek.com.tw[10.21.1.54])
-	by rtits2.realtek.com.tw (8.15.2/3.29/5.94) with ESMTPS id 6BO7ENk843199967
-	(version=TLSv1.2 cipher=ECDHE-RSA-AES256-GCM-SHA384 bits=256 verify=FAIL);
-	Thu, 24 Dec 2026 15:14:23 +0800
-Received: from RTKEXHMBS06.realtek.com.tw (10.21.1.56) by
- RTKEXHMBS04.realtek.com.tw (10.21.1.54) with Microsoft SMTP Server
- (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
- 15.2.2562.58; Thu, 24 Dec 2026 15:14:24 +0800
-Received: from RTKEXHMBS06.realtek.com.tw ([fe80::e1b8:2185:22f1:b5e3]) by
- RTKEXHMBS06.realtek.com.tw ([fe80::e1b8:2185:22f1:b5e3%10]) with mapi id
- 15.02.2562.058; Thu, 24 Dec 2026 15:14:24 +0800
-From: Ping-Ke Shih <pkshih@realtek.com>
-To: =?utf-8?B?RnJlZHJpayBTw7ZkZXJzdHLDtm0=?= <tirithen@gmail.com>
-CC: Bernie Huang <phhuang@realtek.com>, Zong-Zhe Yang
-	<kevin_yang@realtek.com>, "linux-wireless@vger.kernel.org"
-	<linux-wireless@vger.kernel.org>, "regressions@lists.linux.dev"
-	<regressions@lists.linux.dev>
-Subject: RE: [REGRESSION] wifi: rtw89: P2P-device shadows STA in ADDR_CAM on
- RTL8852AE
-Thread-Topic: [REGRESSION] wifi: rtw89: P2P-device shadows STA in ADDR_CAM on
- RTL8852AE
-Thread-Index: AQHdjnRmLJZonKM2uUCenwUeBWLhA7diGArAgABcsQCABEwecP//iduAgACSaICAA0lZAIABqO/Q
-Date: Thu, 24 Dec 2026 07:14:23 +0000
-Message-ID: <bedb1ba175a242b2a7484cc9f6dc0876@realtek.com>
-References: <38ee62aa-a3d6-4fe2-9645-4ca904207b5f@gmail.com>
- <b259e31df5644450840b49be5ca03fbc@realtek.com>
- <927457f2-2f45-437f-8f1c-73c5436d1be2@gmail.com>
- <8c5ba139f3fb46c1a8fa4915186bef88@realtek.com>
- <0dc764cf-92f7-4093-9bf6-b063ab4193e4@gmail.com>
- <7fc4ca28d3244d2aa399262565f4b674@realtek.com>
- <8c6038c7-f6b4-47fd-b932-51b5ea26ec7c@gmail.com>
-In-Reply-To: <8c6038c7-f6b4-47fd-b932-51b5ea26ec7c@gmail.com>
-Accept-Language: en-US, zh-TW
-Content-Language: zh-TW
-X-MS-Has-Attach: yes
-Content-Type: multipart/mixed;
-	boundary="_002_bedb1ba175a242b2a7484cc9f6dc0876realtekcom_"
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=W7c+l/aA
+Received: by mail-pj1-f46.google.com with SMTP id 98e67ed59e1d1-3b40f4d4b5dso1147375a91.1
+        for <regressions@lists.linux.dev>; Thu, 24 Dec 2026 01:11:36 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1798103496; x=1798708296; darn=lists.linux.dev;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=G1P/Q6S+ZYbrUlJcegZ7osTPKX4G5TDTsZTqwz3hOQA=;
+        b=W7c+l/aAha/sWzJU5LV3UhE7Yyyo0X1DgeXy7uWuOooizie2bia5/ebE3faQgYrdy9
+         4l+UMeFJIs/mIqtRvsipSOyImt5HI7zvrh56R+AtScj/dHoRe63MUku1jDFq7ylJ/F4u
+         xiV6RoUOTPfBGTU1cfFZTt5L7SKePUWrKp0OWZZWe3wAQ0ZVaJPKyLklONfqlv7QX+bM
+         aVik0N6OLJ3nTZBtOZdn4ACXL2Kfby9+8wceFMrX/DQsCcpKh6kthDAvlxj99SNAkDMK
+         Td6uFxPf5VzfboQi2tV19avBx9qWdpupPptNzw2w4aNYlQ2RZhe+Ee375V4oVkkQbZdP
+         7Nbw==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1798103496; x=1798708296;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=G1P/Q6S+ZYbrUlJcegZ7osTPKX4G5TDTsZTqwz3hOQA=;
+        b=JxywLBTTuEu+nF93WrQIsCJFtOGSG9AAu89VYwAYpKpp8dNSmwq2xEO9urcp1WP3at
+         61O776N0W8GbBbPeiRwBgl/EWKxKljg5WoSj2czr0asmUAtE3Jrwcj2zlYHzjxFRP0J3
+         v+j+2/502Zr33pcaBi7FxRQI5gAEapj16g9MuYRbBCQgvuIUePvBwCGAKDUoULl91aL5
+         gmTbU8b0dTfO0YCCDQJB9Bd6zbuBr9hbz/XUl9FU/zvxa8Bp0TZgsojOzySmrQQv6oCD
+         vTgqs5h90W2crW0MpuPmWWCJQgLTuAfNIxRH3B78EItkd4K20EzV9ym44X0VEj0battP
+         I01w==
+X-Forwarded-Encrypted: i=1; AL+hErHKvHb779G5Xk9A4whBdZHPwd/f1FWUaJKIh7IiXGJ8z1dEaDsieYi3IpAr29gcH9BHmFQXm9x6D/nLcQ==@lists.linux.dev
+X-Gm-Message-State: AB4q+uGnRe8FYQU3V3dJxXbK23CW0+wVMyRZ1OfLAkhjgikRsFBpApLS
+	XDg6KC28TBC+n1Aa0e2uAixdbd4jvyGBo66Gwb9oCz1Hk7aKN4xM/gaT
+X-Gm-Gg: AZFdTZdO/aKFcQcmH/WA3fZZuGKzvZcMkmDz62ol2/6QfLp5OtFT7VoWKcWuJDEQNLA
+	bzXlp/S/9JGEjt7m+BC7TaFthbFR98VDuT6a/RDwGbpYCz0xRFCWtLxgG3wGuSdtnhy3KcbzXsk
+	LvbYp80t3TybA/+o+u3buH0iIoLKFS2Ah4pPKyKa5tua/lLONvVkclmw+h8qtjZTQ1mp/7k+BYx
+	ykYcD4JZlMaUbW1ghr0LBoumjqEOFwBG7jeZVGI8r33umjo5K4q3YiNyTXUQHuzPRUYJM1UM6Cl
+	wic4AWOsEc2pC3sW4V9Wr1zJFV+qGaIydLgxxP8tAYDljPkpokIYjN22UIdOokiygNrWg1X90BA
+	EbKsv6iit07moBxKfww8vwnJnGPUeKVJLAsQZLTyVuAUGjlDiJ1opifu+H09XVCykGN5C90ctng
+	UgZs07KwekWzK7XsjhVszDp0uWfnte0tmiEIV6oiJYFVzhEM8TEwxWvAc546eHoCvmYgNq6GV6R
+	gM+uddtGONJw/p+J7NWl2sy0zVg9PzG/SnY28QdQein7xKteyIeCYPY2cC1N7S0JzDFY96xUeaF
+	W9FeUCNe4i2nn/qhf3qlO0UDniOKjgXU7y+xe+roQkLPFY4GizGLBCr/dohpDmBFF9Vw2ZlZY9O
+	4Cq41pD/e3eCv
+X-Received: by 2002:a17:90b:4b03:b0:3b9:ba40:2815 with SMTP id 98e67ed59e1d1-3bbbb7c6cfemr7264917a91.53.1798103496277;
+        Thu, 24 Dec 2026 01:11:36 -0800 (PST)
+Received: from archlinux ([2402:e280:3d52:6ed:433e:591b:123:597e])
+        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3b9a6b5c49esm27520912a91.16.2026.12.24.01.11.32
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Thu, 24 Dec 2026 01:11:35 -0800 (PST)
+From: Danish Khateeb <danishkhateeb03@gmail.com>
+To: Marcel Holtmann <marcel@holtmann.org>,
+	Luiz Augusto von Dentz <luiz.dentz@gmail.com>
+Cc: Pauli Virtanen <pav@iki.fi>,
+	jabla3000@duck.com,
+	linux-bluetooth@vger.kernel.org,
+	regressions@lists.linux.dev,
+	Danish Khateeb <danishkhateeb03@gmail.com>,
+	stable@vger.kernel.org
+Subject: [PATCH] Bluetooth: hci_sync: Fix LE link drop when remote features are slow
+Date: Thu, 24 Dec 2026 14:41:29 +0530
+Message-ID: <20261224091129.416082-1-danishkhateeb03@gmail.com>
+X-Mailer: git-send-email 2.98.0
 X-Mailing-List: regressions@lists.linux.dev
 List-Id: <regressions.lists.linux.dev>
 List-Post: <mailto:regressions@lists.linux.dev>
@@ -91,127 +100,75 @@ List-Unsubscribe: <mailto:regressions+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:regressions+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
+Content-Transfer-Encoding: 8bit
 
---_002_bedb1ba175a242b2a7484cc9f6dc0876realtekcom_
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: base64
+Since v6.19 the host waits for the answer to LE Read Remote Features and
+drops auto-connected and incoming links if it takes more than 2 seconds.
+Older kernels had no such limit.
 
-RnJlZHJpayBTw7ZkZXJzdHLDtm0gPHRpcml0aGVuQGdtYWlsLmNvbT4gd3JvdGU6DQo+IE9uIE1v
-biwgMjEgRGVjIDIwMjYgMDM6NTE6MDggKzAwMDAsIFBpbmctS2UgU2hpaCB3cm90ZToNCj4gPiBJ
-ZiB5b3UgdW5jaGVjayB0aGUgInJhbmRvbSBNQUMiIGluIHlvdXIgZmlyc3Qgc3RlcCAiTmV0d29y
-a01hbmFnZXIgc2V0cw0KPiA+IGEgcmFuZG9tIE1BQyBvbiB3bHAyczAgd2hpbGUgc2Nhbm5pbmci
-LCBpcyBpdCBzdGlsbCBjb2xsaWRlPw0KPiANCj4gTm8sIHdpdGggcmFuZG9tIE1BQyB0dXJuZWQg
-b2ZmIGl0IGRvZXMgbm90IGNvbGxpZGUuDQo+IA0KPiBJIHNldCB3aWZpLnNjYW4tcmFuZC1tYWMt
-YWRkcmVzcz1ubyBpbiBOZXR3b3JrTWFuYWdlciBhbmQgdGVzdGVkIG9uDQo+IHY3LjQtcmM3IHdp
-dGggc3RvY2sgbWFjODAyMTEsIHlvdXIgY29yZS5oIHBhdGNoLCBhbmQgdGhlIDMtTUFDIGNvcmUu
-Yw0KPiBjaGFuZ2UgKHdpdGggZTA6eHg6eHg6eHg6eHg6ZmYgZmlyc3QsIHRhaW50PTAsIHBvd2Vy
-IHNhdmUgb24pLg0KPiANCj4gSSB0ZXN0ZWQgcmVsb2FkaW5nIHRoZSBkcml2ZXIsIHJlc3RhcnRp
-bmcgd3BhX3N1cHBsaWNhbnQsIHRvZ2dsaW5nDQo+IGFpcnBsYW5lIG1vZGUsIGFuZCB0YWtpbmcg
-d2xwMnMwIGRvd24gYW5kIHVwLiBJbiBhbGwgZm91ciBjYXNlcyB3bHAyczANCj4ga2VwdCBlMDp4
-eDp4eDp4eDp4eDpmZiBhbmQgUDJQLWRldmljZSBnb3QgZTY6eHg6eHg6eHg6eHg6ZmYuIEhhcmR3
-YXJlDQo+IGRlY3J5cHRpb24sIFJYIHJhdGVzLCBhbmQgZ2F0ZXdheSBwaW5ncyBkdXJpbmcgc2Nh
-bnMgKDk4LTk5LzEwMCkgYWxsDQo+IHdvcmtlZCBub3JtYWxseS4NCj4gDQo+IE9uY2UgTmV0d29y
-a01hbmFnZXIgZ29lcyBiYWNrIHRvIGl0cyBkZWZhdWx0IHJhbmRvbSBNQUMgc2Nhbm5pbmcsIHRo
-ZQ0KPiB0d28gaW50ZXJmYWNlcyBjb2xsaWRlIGFnYWluIG9uIHN0b2NrIG1hYzgwMjExLCBzbyBk
-ZWZhdWx0IHNldHVwcyBzdGlsbA0KPiBuZWVkIGEgZml4IGluIG1hYzgwMjExIG9yIHJ0dzg5Lg0K
-DQpQbGVhc2UgYXBwbHkgYXR0YWNoZWQgcGF0Y2ggdG8gc2VlIGlmIGl0IGNhbiB3b3JrIHRvIHlv
-dS4NCg0KTm90ZTogaXQgc3RpbGwgY2FuJ3Qgb3BlcmF0ZSBpbiBNQ0MgbW9kZSB0aGF0IHdlIGFy
-ZSBkaWdnaW5nLg0KDQpQaW5nLUtlDQoNCg==
+Devices with a high peripheral latency can take longer, for example a
+mouse while a second LE link is up. They end up in a loop of connecting
+and being disconnected.
 
---_002_bedb1ba175a242b2a7484cc9f6dc0876realtekcom_
-Content-Type: application/octet-stream;
-	name="0001-start-CAM-for-p2p-dev-from-4.patch"
-Content-Description: 0001-start-CAM-for-p2p-dev-from-4.patch
-Content-Disposition: attachment;
-	filename="0001-start-CAM-for-p2p-dev-from-4.patch"; size=4845;
-	creation-date="Thu, 24 Dec 2026 07:12:42 GMT";
-	modification-date="Thu, 24 Dec 2026 07:11:40 GMT"
-Content-Transfer-Encoding: base64
+On timeout, treat the link as connected instead, as is already done when
+encryption finishes first. The features are still stored when they
+arrive.
 
-RnJvbSBiNGEyOTZlMjVhMjE5YzgzNmE0NDdmZDRjMDcyM2U2YzQ2ZmVhNWExIE1vbiBTZXAgMTcg
-MDA6MDA6MDAgMjAwMQpGcm9tOiBQby1IYW8gSHVhbmcgPHBoaHVhbmdAcmVhbHRlay5jb20+CkRh
-dGU6IFdlZCwgMjMgRGVjIDIwMjYgMTc6MjM6NDIgKzA4MDAKU3ViamVjdDogW1BBVENIXSBzdGFy
-dCBDQU0gZm9yIHAycC1kZXYgZnJvbSA0CgpDaGFuZ2UtSWQ6IElhOWQ3Yjk4NjdkMTY2YTY3YzQx
-ZjIxYzU0MDk1ZGQxNDIzYjlkMWQ1ClNpZ25lZC1vZmYtYnk6IFBvLUhhbyBIdWFuZyA8cGhodWFu
-Z0ByZWFsdGVrLmNvbT4KU2lnbmVkLW9mZi1ieTogUGluZy1LZSBTaGloIDxwa3NoaWhAcmVhbHRl
-ay5jb20+Ci0tLQogZHJpdmVycy9uZXQvd2lyZWxlc3MvcmVhbHRlay9ydHc4OS9jYW0uYyAgfCAy
-MSArKysrKysrKysrKysrKysrLS0tLS0KIGRyaXZlcnMvbmV0L3dpcmVsZXNzL3JlYWx0ZWsvcnR3
-ODkvY2FtLmggIHwgIDEgKwogZHJpdmVycy9uZXQvd2lyZWxlc3MvcmVhbHRlay9ydHc4OS9jb3Jl
-LmMgfCAgMyArKy0KIDMgZmlsZXMgY2hhbmdlZCwgMTkgaW5zZXJ0aW9ucygrKSwgNiBkZWxldGlv
-bnMoLSkKCmRpZmYgLS1naXQgYS9kcml2ZXJzL25ldC93aXJlbGVzcy9yZWFsdGVrL3J0dzg5L2Nh
-bS5jIGIvZHJpdmVycy9uZXQvd2lyZWxlc3MvcmVhbHRlay9ydHc4OS9jYW0uYwppbmRleCBmNjU3
-YTkwNDI1YjguLjBhMTVhMDRiMTlhNyAxMDA2NDQKLS0tIGEvZHJpdmVycy9uZXQvd2lyZWxlc3Mv
-cmVhbHRlay9ydHc4OS9jYW0uYworKysgYi9kcml2ZXJzL25ldC93aXJlbGVzcy9yZWFsdGVrL3J0
-dzg5L2NhbS5jCkBAIC02MTIsMTQgKzYxMiwxOSBAQCB2b2lkIHJ0dzg5X2NhbV9yZXNldF9rZXlz
-KHN0cnVjdCBydHc4OV9kZXYgKnJ0d2RldikKIH0KIAogc3RhdGljIGludCBydHc4OV9jYW1fZ2V0
-X2F2YWlsX2FkZHJfY2FtKHN0cnVjdCBydHc4OV9kZXYgKnJ0d2RldiwKKwkJCQkJc3RydWN0IHJ0
-dzg5X3ZpZl9saW5rICpydHd2aWZfbGluaywKIAkJCQkJdTggKmFkZHJfY2FtX2lkeCkKIHsKKwlz
-dHJ1Y3QgaWVlZTgwMjExX3ZpZiAqdmlmID0gcnR3dmlmX2xpbmtfdG9fdmlmKHJ0d3ZpZl9saW5r
-KTsKIAljb25zdCBzdHJ1Y3QgcnR3ODlfY2hpcF9pbmZvICpjaGlwID0gcnR3ZGV2LT5jaGlwOwog
-CXN0cnVjdCBydHc4OV9jYW1faW5mbyAqY2FtX2luZm8gPSAmcnR3ZGV2LT5jYW1faW5mbzsKIAl1
-OCBhZGRyX2NhbV9udW0gPSBjaGlwLT5hY2FtX251bTsKKwl1OCBzdGFydDsKIAl1OCBpZHg7CiAK
-LQlpZHggPSBmaW5kX2ZpcnN0X3plcm9fYml0KGNhbV9pbmZvLT5hZGRyX2NhbV9tYXAsIGFkZHJf
-Y2FtX251bSk7CisJc3RhcnQgPSB2aWYtPnR5cGUgPT0gTkw4MDIxMV9JRlRZUEVfUDJQX0RFVklD
-RSA/IFJUVzg5X01BWF9JTlRFUkZBQ0VfTlVNIDogMDsKKworCWlkeCA9IGZpbmRfbmV4dF96ZXJv
-X2JpdChjYW1faW5mby0+YWRkcl9jYW1fbWFwLCBhZGRyX2NhbV9udW0sIHN0YXJ0KTsKIAlpZiAo
-aWR4ID49IGFkZHJfY2FtX251bSkKIAkJcmV0dXJuIC1FQlVTWTsKIApAQCAtNjQ1LDYgKzY1MCw3
-IEBAIHN0YXRpYyB1OCBydHc4OV9nZXRfYWRkcl9jYW1fZW50cnlfc2l6ZShzdHJ1Y3QgcnR3ODlf
-ZGV2ICpydHdkZXYpCiB9CiAKIGludCBydHc4OV9jYW1faW5pdF9hZGRyX2NhbShzdHJ1Y3QgcnR3
-ODlfZGV2ICpydHdkZXYsCisJCQkgICAgc3RydWN0IHJ0dzg5X3ZpZl9saW5rICpydHd2aWZfbGlu
-aywKIAkJCSAgICBzdHJ1Y3QgcnR3ODlfYWRkcl9jYW1fZW50cnkgKmFkZHJfY2FtLAogCQkJICAg
-IGNvbnN0IHN0cnVjdCBydHc4OV9ic3NpZF9jYW1fZW50cnkgKmJzc2lkX2NhbSkKIHsKQEAgLTY1
-OCw3ICs2NjQsNyBAQCBpbnQgcnR3ODlfY2FtX2luaXRfYWRkcl9jYW0oc3RydWN0IHJ0dzg5X2Rl
-diAqcnR3ZGV2LAogCQlyZXR1cm4gMDsKIAl9CiAKLQlyZXQgPSBydHc4OV9jYW1fZ2V0X2F2YWls
-X2FkZHJfY2FtKHJ0d2RldiwgJmFkZHJfY2FtX2lkeCk7CisJcmV0ID0gcnR3ODlfY2FtX2dldF9h
-dmFpbF9hZGRyX2NhbShydHdkZXYsIHJ0d3ZpZl9saW5rLCAmYWRkcl9jYW1faWR4KTsKIAlpZiAo
-cmV0KSB7CiAJCXJ0dzg5X2VycihydHdkZXYsICJmYWlsZWQgdG8gZ2V0IGF2YWlsYWJsZSBhZGRy
-IGNhbVxuIik7CiAJCXJldHVybiByZXQ7CkBAIC02ODUsMTQgKzY5MSwxOSBAQCBpbnQgcnR3ODlf
-Y2FtX2luaXRfYWRkcl9jYW0oc3RydWN0IHJ0dzg5X2RldiAqcnR3ZGV2LAogfQogCiBzdGF0aWMg
-aW50IHJ0dzg5X2NhbV9nZXRfYXZhaWxfYnNzaWRfY2FtKHN0cnVjdCBydHc4OV9kZXYgKnJ0d2Rl
-diwKKwkJCQkJIHN0cnVjdCBydHc4OV92aWZfbGluayAqcnR3dmlmX2xpbmssCiAJCQkJCSB1OCAq
-YnNzaWRfY2FtX2lkeCkKIHsKKwlzdHJ1Y3QgaWVlZTgwMjExX3ZpZiAqdmlmID0gcnR3dmlmX2xp
-bmtfdG9fdmlmKHJ0d3ZpZl9saW5rKTsKIAljb25zdCBzdHJ1Y3QgcnR3ODlfY2hpcF9pbmZvICpj
-aGlwID0gcnR3ZGV2LT5jaGlwOwogCXN0cnVjdCBydHc4OV9jYW1faW5mbyAqY2FtX2luZm8gPSAm
-cnR3ZGV2LT5jYW1faW5mbzsKIAl1OCBic3NpZF9jYW1fbnVtID0gY2hpcC0+YmNhbV9udW07CisJ
-dTggc3RhcnQ7CiAJdTggaWR4OwogCi0JaWR4ID0gZmluZF9maXJzdF96ZXJvX2JpdChjYW1faW5m
-by0+YnNzaWRfY2FtX21hcCwgYnNzaWRfY2FtX251bSk7CisJc3RhcnQgPSB2aWYtPnR5cGUgPT0g
-Tkw4MDIxMV9JRlRZUEVfUDJQX0RFVklDRSA/IFJUVzg5X01BWF9JTlRFUkZBQ0VfTlVNIDogMDsK
-KworCWlkeCA9IGZpbmRfbmV4dF96ZXJvX2JpdChjYW1faW5mby0+YnNzaWRfY2FtX21hcCwgYnNz
-aWRfY2FtX251bSwgc3RhcnQpOwogCWlmIChpZHggPj0gYnNzaWRfY2FtX251bSkKIAkJcmV0dXJu
-IC1FQlVTWTsKIApAQCAtNzE2LDcgKzcyNyw3IEBAIGludCBydHc4OV9jYW1faW5pdF9ic3NpZF9j
-YW0oc3RydWN0IHJ0dzg5X2RldiAqcnR3ZGV2LAogCQlyZXR1cm4gMDsKIAl9CiAKLQlyZXQgPSBy
-dHc4OV9jYW1fZ2V0X2F2YWlsX2Jzc2lkX2NhbShydHdkZXYsICZic3NpZF9jYW1faWR4KTsKKwly
-ZXQgPSBydHc4OV9jYW1fZ2V0X2F2YWlsX2Jzc2lkX2NhbShydHdkZXYsIHJ0d3ZpZl9saW5rLCAm
-YnNzaWRfY2FtX2lkeCk7CiAJaWYgKHJldCkgewogCQlydHc4OV9lcnIocnR3ZGV2LCAiZmFpbGVk
-IHRvIGdldCBhdmFpbGFibGUgYnNzaWQgY2FtXG4iKTsKIAkJcmV0dXJuIHJldDsKQEAgLTc1Miw3
-ICs3NjMsNyBAQCBpbnQgcnR3ODlfY2FtX2luaXQoc3RydWN0IHJ0dzg5X2RldiAqcnR3ZGV2LCBz
-dHJ1Y3QgcnR3ODlfdmlmX2xpbmsgKnJ0d3ZpZl9saW5rKQogCQlyZXR1cm4gcmV0OwogCX0KIAot
-CXJldCA9IHJ0dzg5X2NhbV9pbml0X2FkZHJfY2FtKHJ0d2RldiwgYWRkcl9jYW0sIGJzc2lkX2Nh
-bSk7CisJcmV0ID0gcnR3ODlfY2FtX2luaXRfYWRkcl9jYW0ocnR3ZGV2LCBydHd2aWZfbGluaywg
-YWRkcl9jYW0sIGJzc2lkX2NhbSk7CiAJaWYgKHJldCkgewogCQlydHc4OV9lcnIocnR3ZGV2LCAi
-ZmFpbGVkIHRvIGluaXQgYWRkciBjYW1cbiIpOwogCQlyZXR1cm4gcmV0OwpkaWZmIC0tZ2l0IGEv
-ZHJpdmVycy9uZXQvd2lyZWxlc3MvcmVhbHRlay9ydHc4OS9jYW0uaCBiL2RyaXZlcnMvbmV0L3dp
-cmVsZXNzL3JlYWx0ZWsvcnR3ODkvY2FtLmgKaW5kZXggMjI4NjhmMjYyMjQzLi43ZGJjOTAyODg3
-OWEgMTAwNjQ0Ci0tLSBhL2RyaXZlcnMvbmV0L3dpcmVsZXNzL3JlYWx0ZWsvcnR3ODkvY2FtLmgK
-KysrIGIvZHJpdmVycy9uZXQvd2lyZWxlc3MvcmVhbHRlay9ydHc4OS9jYW0uaApAQCAtNDMwLDYg
-KzQzMCw3IEBAIHN0cnVjdCBydHc4OV9oMmNfZGN0bGluZm9fdWRfdjMgewogaW50IHJ0dzg5X2Nh
-bV9pbml0KHN0cnVjdCBydHc4OV9kZXYgKnJ0d2Rldiwgc3RydWN0IHJ0dzg5X3ZpZl9saW5rICp2
-aWYpOwogdm9pZCBydHc4OV9jYW1fZGVpbml0KHN0cnVjdCBydHc4OV9kZXYgKnJ0d2Rldiwgc3Ry
-dWN0IHJ0dzg5X3ZpZl9saW5rICp2aWYpOwogaW50IHJ0dzg5X2NhbV9pbml0X2FkZHJfY2FtKHN0
-cnVjdCBydHc4OV9kZXYgKnJ0d2RldiwKKwkJCSAgICBzdHJ1Y3QgcnR3ODlfdmlmX2xpbmsgKnJ0
-d3ZpZl9saW5rLAogCQkJICAgIHN0cnVjdCBydHc4OV9hZGRyX2NhbV9lbnRyeSAqYWRkcl9jYW0s
-CiAJCQkgICAgY29uc3Qgc3RydWN0IHJ0dzg5X2Jzc2lkX2NhbV9lbnRyeSAqYnNzaWRfY2FtKTsK
-IHZvaWQgcnR3ODlfY2FtX2RlaW5pdF9hZGRyX2NhbShzdHJ1Y3QgcnR3ODlfZGV2ICpydHdkZXYs
-CmRpZmYgLS1naXQgYS9kcml2ZXJzL25ldC93aXJlbGVzcy9yZWFsdGVrL3J0dzg5L2NvcmUuYyBi
-L2RyaXZlcnMvbmV0L3dpcmVsZXNzL3JlYWx0ZWsvcnR3ODkvY29yZS5jCmluZGV4IGEyZTY3MTY3
-ZDIzMy4uYWYzNGFhYWFhZWNjIDEwMDY0NAotLS0gYS9kcml2ZXJzL25ldC93aXJlbGVzcy9yZWFs
-dGVrL3J0dzg5L2NvcmUuYworKysgYi9kcml2ZXJzL25ldC93aXJlbGVzcy9yZWFsdGVrL3J0dzg5
-L2NvcmUuYwpAQCAtNTk5OCw3ICs1OTk4LDggQEAgaW50IHJ0dzg5X2NvcmVfc3RhX2xpbmtfYXNz
-b2Moc3RydWN0IHJ0dzg5X2RldiAqcnR3ZGV2LAogCQkJcmN1X3JlYWRfdW5sb2NrKCk7CiAJCX0K
-IAotCQlyZXQgPSBydHc4OV9jYW1faW5pdF9hZGRyX2NhbShydHdkZXYsICZydHdzdGFfbGluay0+
-YWRkcl9jYW0sIGJzc2lkX2NhbSk7CisJCXJldCA9IHJ0dzg5X2NhbV9pbml0X2FkZHJfY2FtKHJ0
-d2RldiwgcnR3dmlmX2xpbmssICZydHdzdGFfbGluay0+YWRkcl9jYW0sCisJCQkJCSAgICAgIGJz
-c2lkX2NhbSk7CiAJCWlmIChyZXQpIHsKIAkJCXJ0dzg5X3dhcm4ocnR3ZGV2LCAiZmFpbGVkIHRv
-IHNlbmQgaDJjIGluaXQgYWRkciBjYW1cbiIpOwogCQkJcmV0dXJuIHJldDsKLS0gCjIuNTMuMAoK
+Fixes: a106e50be74b ("Bluetooth: HCI: Add support for LL Extended Feature Set")
+Reported-by: jabla3000@duck.com
+Closes: https://lore.kernel.org/linux-bluetooth/C3390118-87EF-411C-9D13-C56A46A07815.1@smtp-inbound1.duck.com/
+Link: https://github.com/bluez/bluez/issues/3068
+Cc: stable@vger.kernel.org
+Signed-off-by: Danish Khateeb <danishkhateeb03@gmail.com>
+---
 
---_002_bedb1ba175a242b2a7484cc9f6dc0876realtekcom_--
+Notes:
+    Tested in a VM with KASAN and lockdep, using BlueZ's emulated controller
+    changed to answer late:
+    - Auto-connect with ATT on top, answer after 2.5 s or never: the link was
+      dropped after 2 s every time, now it stays up and ATT works. Same with
+      LE Read All Remote Features.
+    - a106e50be74b drops the link too, its parent doesn't.
+    - "L2CAP LE Server - Success" in l2cap-tester with a 2.5 s answer failed
+      8 out of 8 times, now it always passes.
+    - mgmt-, l2cap-, smp- and 6lowpan-tester give the same results as before.
+      Some iso-tester broadcast receiver tests time out now and then, with and
+      without this patch.
+    
+    Not tested on real hardware. jabla, could you try it with your mouse?
+    
+    Not fixed here: after such a timeout the old request stays in
+    hdev->req_skb until another command completes. A Disconnect sent before
+    that still ends the link at once, but the host waits up to 2 s for it.
+    
+    An LLM was used to help with this patch.
+
+ net/bluetooth/hci_sync.c | 10 ++++++++++
+ 1 file changed, 10 insertions(+)
+
+diff --git a/net/bluetooth/hci_sync.c b/net/bluetooth/hci_sync.c
+index 1213df28abd8..f73631f705c3 100644
+--- a/net/bluetooth/hci_sync.c
++++ b/net/bluetooth/hci_sync.c
+@@ -8675,6 +8675,16 @@ static void le_read_features_complete(struct hci_dev *hdev, void *data, int err)
+ 
+ 	bt_dev_dbg(hdev, "err %d", err);
+ 
++	/* The link is up, only the answer is late */
++	if (err == -ETIMEDOUT) {
++		hci_dev_lock(hdev);
++		if (hci_conn_valid(hdev, conn) && conn->state == BT_CONFIG) {
++			conn->state = BT_CONNECTED;
++			hci_connect_cfm(conn, 0x00);
++		}
++		hci_dev_unlock(hdev);
++	}
++
+ 	hci_conn_drop(conn);
+ 	hci_conn_put(conn);
+ }
+
+base-commit: 19ccdec18fd37b0d8444f1eccf231f2e344450a2
+-- 
+2.98.0
+
