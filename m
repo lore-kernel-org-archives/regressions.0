@@ -1,96 +1,124 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.216.46
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=202.12.124.154
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798103497;
-	b=nceDj3Wq66UA/AEU7Yem58VLqUcoSM+thPNWeKQHnmgqRHub0oh+z8HT9JLfKGvi47sg
-	 4D5EQ1npsOTUQwxZavlpYVrcvsIDYvmL/mQA7M/VBnnMFc8k/dTruj87A8KuQk7vyhYwL
-	 Nf/uCODqlDT63BS+Vj4j/g+323n2fZASAo1Q6HE0OydwhhnKlq9dNA8dnjHz/AVZXZwPD
-	 aLSv8C7fJBkRfEYPArV19Xh5OduhvAPBgJ933ubq09xzLpFPsfnTcPwulTrqiIqymtnNu
-	 SWBGesPAuvKgWRtm7qzJ6LMLe6DlR4Y0B+n4rMWN5ST9//KlBbY4D4f1NnNMpQKZzqA==
+	t=1798105785;
+	b=UdGLq/mAAuPMwJ++12Af9tMcMIZRXzN3g6dU8MUpP/82UhMJFs5iok3aR/F+4wM9VZU7
+	 DfNfXNYZ95cbvES4dWnJj67xHzqIxlgFJJxzNXbvUmu9fthKm2fSRwAnA4YxJPjAm/5uL
+	 WxMcyedqgoZJSpoJujxadwNrXqpUZruchVIGgm2/xc32u4zUAoB+5CYVpeR4tm5zKRU2y
+	 bVlZn1EaUFVuaJzhD4bI+16mvTx3f9JXh2Z677M/0brhR+LJHZGRhwFhGXMrxEiRa22pp
+	 HIFyINlh/iX02URnzOJiIcC8nhxpGXLTJKqPhs+sraup8Kq2ATCscQUgAkXe2vu5cpg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798103497;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
-	 Content-Transfer-Encoding;
-	bh=G1P/Q6S+ZYbrUlJcegZ7osTPKX4G5TDTsZTqwz3hOQA=;
-	b=b/FAErHZK7jSIF4PLCmF/o3IgvWwKwzoDAS+CnYX+ipmWoWwD0PlUCFZP4PII1v2N76m
-	 Czdmou65VTekgp3l1bJs98ZcqX96GUylXzyOe62gHBhLhFcFhQ+VSJBb54fQJ6FUZvWp/
-	 004ovclr5S9sQ/Ko7hY47GIeKugQC24N/4iF4Qbmc6rpHpwH4/T+c6wZgYuW2FMczFgek
-	 lVm3z6MNW+IPmR7CMSVVUsFxqQ1dvvcbj2RKLzhZ2+WjsQbGQUqyL4+sgoY93jRnQkjPp
-	 Zre5fD2K47FJVxwHRDFjELApuUIVyWUXyS33uFf7UXc76ayowPW9OqMTgjUqaPx2GSw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798105785;
+	h=DMARC-Filter:Received:Received:DKIM-Signature:DKIM-Signature:
+	 X-DKIM2-Info:DKIM2-Signature:X-DKIM2-Info:Message-Instance:
+	 X-ME-Sender:X-ME-Received:X-ME-Proxy-Cause:X-ME-Proxy:Feedback-ID:
+	 Received:From:To:Cc:Subject:In-Reply-To:References:Date:Message-ID:
+	 User-Agent:MIME-Version:Content-Type;
+	bh=YH1/IFXmIKmJdM3GqayDJ/R/GcLrpwdpbPva4B6tClE=;
+	b=asSfRFiZzQPL93ZQ50tRzdX+DN/6Y/6lYW71uyuVquxZPOt9WNE1vLMCIGPnQXfIB9nT
+	 W4ivvWrIzLjUeljFLAADRkPZkyaQAysS9ZNLZBJC2OK93utoDXVoFdDb0pjfnQsc5h+rd
+	 Pa3dWgbHrf2hevy2z2XooQ2D1U0f2z/ydIQDWgM87KYiweiGyuERotMDbsMiykBISFhNr
+	 FMRhXQsh6blGTvXrl4ZyJEul0+3/vJhVOsF6/X8tT1BX9hv69kd95eO6GM14IFcDH+VbK
+	 1CWqdye6i1lyvxF/uJmi8frOlEOHf0N/g/2BI6JwWFYN/VIiHc6IfDdQtNLvDI0+/5g==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b="W7c+l/aA";
-	arc=none smtp.remote-ip=209.85.216.46
-Received: from mail-pj1-f46.google.com (mail-pj1-f46.google.com [209.85.216.46])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	dmarc=none header.from=scrivano.org;
+	spf=pass smtp.mailfrom=scrivano.org;
+	dkim=pass header.d=scrivano.org header.i=@scrivano.org header.a=rsa-sha256 header.s=fm1 header.b=YmXwsZVD;
+	dkim=pass header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm1 header.b=KT+kdauy;
+	arc=none smtp.remote-ip=202.12.124.154
+Received: from fhigh-b3-smtp.messagingengine.com (fhigh-b3-smtp.messagingengine.com [202.12.124.154])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1A4EF606A31F
-	for <regressions@lists.linux.dev>; Thu, 24 Dec 2026 09:11:36 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 1A4EF606A31F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6C089606A320
+	for <regressions@lists.linux.dev>; Thu, 24 Dec 2026 09:49:45 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 6C089606A320
+Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=scrivano.org
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=scrivano.org
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=W7c+l/aA
-Received: by mail-pj1-f46.google.com with SMTP id 98e67ed59e1d1-3b40f4d4b5dso1147375a91.1
-        for <regressions@lists.linux.dev>; Thu, 24 Dec 2026 01:11:36 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1798103496; x=1798708296; darn=lists.linux.dev;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=G1P/Q6S+ZYbrUlJcegZ7osTPKX4G5TDTsZTqwz3hOQA=;
-        b=W7c+l/aAha/sWzJU5LV3UhE7Yyyo0X1DgeXy7uWuOooizie2bia5/ebE3faQgYrdy9
-         4l+UMeFJIs/mIqtRvsipSOyImt5HI7zvrh56R+AtScj/dHoRe63MUku1jDFq7ylJ/F4u
-         xiV6RoUOTPfBGTU1cfFZTt5L7SKePUWrKp0OWZZWe3wAQ0ZVaJPKyLklONfqlv7QX+bM
-         aVik0N6OLJ3nTZBtOZdn4ACXL2Kfby9+8wceFMrX/DQsCcpKh6kthDAvlxj99SNAkDMK
-         Td6uFxPf5VzfboQi2tV19avBx9qWdpupPptNzw2w4aNYlQ2RZhe+Ee375V4oVkkQbZdP
-         7Nbw==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798103496; x=1798708296;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=G1P/Q6S+ZYbrUlJcegZ7osTPKX4G5TDTsZTqwz3hOQA=;
-        b=JxywLBTTuEu+nF93WrQIsCJFtOGSG9AAu89VYwAYpKpp8dNSmwq2xEO9urcp1WP3at
-         61O776N0W8GbBbPeiRwBgl/EWKxKljg5WoSj2czr0asmUAtE3Jrwcj2zlYHzjxFRP0J3
-         v+j+2/502Zr33pcaBi7FxRQI5gAEapj16g9MuYRbBCQgvuIUePvBwCGAKDUoULl91aL5
-         gmTbU8b0dTfO0YCCDQJB9Bd6zbuBr9hbz/XUl9FU/zvxa8Bp0TZgsojOzySmrQQv6oCD
-         vTgqs5h90W2crW0MpuPmWWCJQgLTuAfNIxRH3B78EItkd4K20EzV9ym44X0VEj0battP
-         I01w==
-X-Forwarded-Encrypted: i=1; AL+hErHKvHb779G5Xk9A4whBdZHPwd/f1FWUaJKIh7IiXGJ8z1dEaDsieYi3IpAr29gcH9BHmFQXm9x6D/nLcQ==@lists.linux.dev
-X-Gm-Message-State: AB4q+uGnRe8FYQU3V3dJxXbK23CW0+wVMyRZ1OfLAkhjgikRsFBpApLS
-	XDg6KC28TBC+n1Aa0e2uAixdbd4jvyGBo66Gwb9oCz1Hk7aKN4xM/gaT
-X-Gm-Gg: AZFdTZdO/aKFcQcmH/WA3fZZuGKzvZcMkmDz62ol2/6QfLp5OtFT7VoWKcWuJDEQNLA
-	bzXlp/S/9JGEjt7m+BC7TaFthbFR98VDuT6a/RDwGbpYCz0xRFCWtLxgG3wGuSdtnhy3KcbzXsk
-	LvbYp80t3TybA/+o+u3buH0iIoLKFS2Ah4pPKyKa5tua/lLONvVkclmw+h8qtjZTQ1mp/7k+BYx
-	ykYcD4JZlMaUbW1ghr0LBoumjqEOFwBG7jeZVGI8r33umjo5K4q3YiNyTXUQHuzPRUYJM1UM6Cl
-	wic4AWOsEc2pC3sW4V9Wr1zJFV+qGaIydLgxxP8tAYDljPkpokIYjN22UIdOokiygNrWg1X90BA
-	EbKsv6iit07moBxKfww8vwnJnGPUeKVJLAsQZLTyVuAUGjlDiJ1opifu+H09XVCykGN5C90ctng
-	UgZs07KwekWzK7XsjhVszDp0uWfnte0tmiEIV6oiJYFVzhEM8TEwxWvAc546eHoCvmYgNq6GV6R
-	gM+uddtGONJw/p+J7NWl2sy0zVg9PzG/SnY28QdQein7xKteyIeCYPY2cC1N7S0JzDFY96xUeaF
-	W9FeUCNe4i2nn/qhf3qlO0UDniOKjgXU7y+xe+roQkLPFY4GizGLBCr/dohpDmBFF9Vw2ZlZY9O
-	4Cq41pD/e3eCv
-X-Received: by 2002:a17:90b:4b03:b0:3b9:ba40:2815 with SMTP id 98e67ed59e1d1-3bbbb7c6cfemr7264917a91.53.1798103496277;
-        Thu, 24 Dec 2026 01:11:36 -0800 (PST)
-Received: from archlinux ([2402:e280:3d52:6ed:433e:591b:123:597e])
-        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3b9a6b5c49esm27520912a91.16.2026.12.24.01.11.32
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Thu, 24 Dec 2026 01:11:35 -0800 (PST)
-From: Danish Khateeb <danishkhateeb03@gmail.com>
-To: Marcel Holtmann <marcel@holtmann.org>,
-	Luiz Augusto von Dentz <luiz.dentz@gmail.com>
-Cc: Pauli Virtanen <pav@iki.fi>,
-	jabla3000@duck.com,
-	linux-bluetooth@vger.kernel.org,
-	regressions@lists.linux.dev,
-	Danish Khateeb <danishkhateeb03@gmail.com>,
-	stable@vger.kernel.org
-Subject: [PATCH] Bluetooth: hci_sync: Fix LE link drop when remote features are slow
-Date: Thu, 24 Dec 2026 14:41:29 +0530
-Message-ID: <20261224091129.416082-1-danishkhateeb03@gmail.com>
-X-Mailer: git-send-email 2.98.0
+	dkim=pass (2048-bit key, unprotected) header.d=scrivano.org header.i=@scrivano.org header.a=rsa-sha256 header.s=fm1 header.b=YmXwsZVD;
+	dkim=pass (2048-bit key, unprotected) header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm1 header.b=KT+kdauy
+Received: from phl-compute-01.internal (phl-compute-01.internal [10.202.2.41])
+	by mailfhigh.stl.internal (Postfix) with ESMTP id DC56E7A011C
+	for <regressions@lists.linux.dev>; Thu, 24 Dec 2026 04:49:44 -0500 (EST)
+Received: from phl-frontend-03 ([10.202.2.162])
+  by phl-compute-01.internal (MEProxy); Thu, 24 Dec 2026 04:49:44 -0500
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=scrivano.org; h=
+	cc:cc:content-type:content-type:date:date:from:from:in-reply-to
+	:in-reply-to:message-id:mime-version:references:reply-to:subject
+	:subject:to:to; s=fm1; t=1798105783; x=1798192183; bh=YH1/IFXmIK
+	mJdM3GqayDJ/R/GcLrpwdpbPva4B6tClE=; b=YmXwsZVDXwlpsQ8gEjHuJtIT/a
+	i3fCeC6cHDzKkx5u1zq6/xoHTTwc5aTXGnS3yy0ExdpQrcooeMmH4Z8zKjuS6nKq
+	kW66JDFsd7hCkpE0Pd0WwcA8eP3GR33wSbpKTdGnMFsrSf9zGjfA8J7jLZGKjFC3
+	WOnGD1F3sTn1tqxw3oWY37Nf42StOyibAmPi1SAWr6PYBLsmSRQKczMKpEv/Ggsx
+	F1l1LJcg/RNKhMk6uXHmoRhcamRDmgGkdjJgx8yccm74+Hm4mO+TEaJjdqNPDhEr
+	O01ctePzEto7C2K5WNGNvSzKoDH6ugPUf1m2fTC8ddj1+6AcBsbe2oZXz/zg==
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=
+	messagingengine.com; h=cc:cc:content-type:content-type:date:date
+	:feedback-id:feedback-id:from:from:in-reply-to:in-reply-to
+	:message-id:mime-version:references:reply-to:subject:subject:to
+	:to:x-me-proxy:x-me-sender:x-me-sender:x-sasl-enc; s=fm1; t=
+	1798105783; x=1798192183; bh=YH1/IFXmIKmJdM3GqayDJ/R/GcLrpwdpbPv
+	a4B6tClE=; b=KT+kdauysrxXgqVgQ3UNgrl+4F8Zzh1V4B+kOjjZ+anvov7X4to
+	5KbphCEIBky548tIXTyY1B4t070VfrQqjo5NsVrYoEPJifC/MPb83yFMoETC3IY9
+	KBS+8BVpV6vRnylHSzDsAjEDwgN2iFEPO7s24j0FUdw+XD58cQ0axLDqSzs+DPkY
+	KCw/Wz6FPyhFkaXOxuOBpKRZ7r1jS9m7/Ti+ZgB0XFipvVVpZg7pTrCPitb9WIBP
+	B/HTh2q5Fk3M7Yu7q8RkQ9yArLt9t6mCH5iMBN1MjHTJREcSVb7uZgiT0F+R5DG7
+	8JtjaVNDiWTf49uJnb50KYQuGHXhio2xIsg==
+X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
+	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
+	action=sign d=scrivano.org a=rsa-sha256;
+DKIM2-Signature: i=1; m=1; t=1798105783; d=scrivano.org;
+	mf=PGdpdXNlcHBlQHNjcml2YW5vLm9yZz4=;
+	rt=PHJlZ3Jlc3Npb25zQGxpc3RzLmxpbnV4LmRldj4=;
+	s=fm1:rsa-sha256:mnZdHPQ1OU2ptwH60Z+SH3IgDlDtWwb6STuUHpXLzwIuTqP
+	qSR78PMpEYGW2RygTJAK7nsXIQHhNd4WOrikSJu7ll9ePysKiQPKuMrNYcOv3OFP
+	Z4aHJX17848bf4hU1kqk7YX3NTO79j89N5MpAemOtHveBm1+PqSQsf8+hrDCNUrd
+	HZXBhndFNIqvDYTydNTGt9udHmM1Ga3B03XnxXl2jbnUUP5U3dbbuC7eWs2wQe/W
+	cCVKtfsQzhfqo5h24DT8QOHuEPDW6IuUhc8gDIKaGY4DWjKmxt7vNJvXtxoYYA61
+	xboLmmhhOKhPsNVy8oN4aYcobajn2WC6Re7L4UA==;
+X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
+	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
+	action=mi-m=1; hc=12;
+	hn=cc,content-type,date,feedback-id,from,in-reply-to,message-id,
+	mime-version,references,subject,to,user-agent;
+Message-Instance: m=1; h=sha256:EzmI7NP0TDWNEtvJBdZzTJ+mQI/mdglraxMeaURIn+Q=:aeYfZ2gopbjdc9YkO/4v4lE5HvsTSnotFgvlZKO+umw=;
+X-ME-Sender: <xms:t-osa1IQAzl55vth5Esec-1PEskgeOyIj_2nro1qeJQY5aENf-hi4g>
+    <xme:t-osazt_Q2FWoNKaugiR8WhIKLexEGNwk4SgXN6GZA1xRczbymLCGi6xbExQDu0Qd
+    RLXkf6GHBhn0AaqDfevHbm_u_tztbI2jFuHXNUxMumqmacfhsRgs04>
+X-ME-Received: <xmr:t-osaxUDjgkQfcB8LWWPIZxh-hNJNsjL64-QP9ynInt_pfsqUAXStehiAQ>
+X-ME-Proxy-Cause: dmFkZTErsSj3CYcgYng0XiNlOhoP7caf/wgUkJ09gT6qrNkomL2feddEX7ic0Y5llOJrcc
+    xEgknwySRIikUS3vov/WI+tJy4l5UPCYyeSP8ETey0fx7kg6Y8eAMGmx3Q48ZY6Olwr3WR
+    bNl+EvukRQhyrnqx/vR7aCsSeA2dZzmoGs7Tn9OZ/B+N+GDoAYdEnnrKhSB8+BJxSATg2R
+    G1U9LV4ejU0LK2kl5PO3U1HpBJ+4/Zj5OdfTFlN2R8LWtzdgVkbn+qA5MKj9hKDhDi69rN
+    kkiDdLuK1Equ0Z5DzlGMCFLZVbS42bzJXUGLRjWwvIOqFfvs6jS1+GZsa0UncZ8iKIYpA/
+    iAcR5GEgPiSxNpSw9sM4M7k2PkN7B1tlUVdYIt2ejL8EUgt7BapI9sUdr3EzjA0rqJTMFA
+    AC3RZW2gy/m0AfMU7LVyWXjWbdi46SWVTEDTkyuv4202W1xf+70EA5LZbt4mad1Bm/1q4Y
+    zg7V/YAavrHGPic0Ii9bePYb1XoNC6/yZf0PMvOQsh0fXRZBfG9l/7B8SNq9IxntZ5F18Z
+    bXZyUsSNDtVJcdBl0pt2yLdW21TXbmIIhdcfVxohlDSG6QLsuH1E8NTe6ka9hhjv8vfbmK
+    HbcTe5HmtMlMMkfF+MohanktNDvhuhvRr+T7zY16HSao8q1QF9Q7xnaDxdTg
+X-ME-Proxy: <xmx:t-osa2jjJMOPOuMpouzyWOQcJDdI8oaPylQy9d9xHGkX5vI1XO9uMA>
+    <xmx:t-osaxpzZJDYnTu-MTIYL6RE8O-NHQgkC3K9S45wMj24UKVwtyjMsA>
+    <xmx:t-osa0EUyHOxGQv4pjdISQLs5a4szQLo-FUk1tWqFm9ICE9aP6w--w>
+    <xmx:t-osa-4BVuHUpXY4s61-HDAWTg-DQG0L8NrGk4Orxuv49KhVEEs5eg>
+    <xmx:t-osa5L7iyx4-bVqv1pIOzSW-y3X9GqsnUHXS9TVbGeSpGPEjFTUysjr>
+Feedback-ID: i8e6e4897:Fastmail
+Received: by mail.messagingengine.com (Postfix) with ESMTPA; Thu,
+ 24 Dec 2026 04:49:42 -0500 (EST)
+From: Giuseppe Scrivano <giuseppe@scrivano.org>
+To: Christian Brauner <brauner@kernel.org>
+Cc: linux-fsdevel@vger.kernel.org,  Alexander Viro
+ <viro@zeniv.linux.org.uk>,  Jan Kara <jack@suse.cz>,  Josef Bacik
+ <josef@toxicpanda.com>,  Jeff Layton <jlayton@kernel.org>,
+  stable@kernel.org,  regressions@lists.linux.dev
+Subject: Re: [REGRESSION] Re:[PATCH 2/4] nsfs: tighten permission checks for
+ handle opening
+In-Reply-To: <874ic3t4hq.fsf_-_@scrivano.org>
+References: <20260226-work-visibility-fixes-v1-0-d2c2853313bd@kernel.org>
+	<20260226-work-visibility-fixes-v1-2-d2c2853313bd@kernel.org>
+	<874ic3t4hq.fsf_-_@scrivano.org>
+Date: Thu, 24 Dec 2026 10:49:41 +0100
+Message-ID: <87o6abrosq.fsf@scrivano.org>
+User-Agent: Gnus/5.13 (Gnus v5.13)
 X-Mailing-List: regressions@lists.linux.dev
 List-Id: <regressions.lists.linux.dev>
 List-Post: <mailto:regressions@lists.linux.dev>
@@ -100,75 +128,53 @@ List-Unsubscribe: <mailto:regressions+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:regressions+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+Content-Type: text/plain
 
-Since v6.19 the host waits for the answer to LE Read Remote Features and
-drops auto-connected and incoming links if it takes more than 2 seconds.
-Older kernels had no such limit.
+sorry for the extra message, got the regressions address wrong before
+and didn't add the tag.
 
-Devices with a high peripheral latency can take longer, for example a
-mouse while a second LE link is up. They end up in a loop of connecting
-and being disconnected.
+#regzbot introduced: d2324a9317f0 ^
 
-On timeout, treat the link as connected instead, as is already done when
-encryption finishes first. The features are still stored when they
-arrive.
 
-Fixes: a106e50be74b ("Bluetooth: HCI: Add support for LL Extended Feature Set")
-Reported-by: jabla3000@duck.com
-Closes: https://lore.kernel.org/linux-bluetooth/C3390118-87EF-411C-9D13-C56A46A07815.1@smtp-inbound1.duck.com/
-Link: https://github.com/bluez/bluez/issues/3068
-Cc: stable@vger.kernel.org
-Signed-off-by: Danish Khateeb <danishkhateeb03@gmail.com>
----
+Giuseppe Scrivano <giuseppe@scrivano.org> writes:
 
-Notes:
-    Tested in a VM with KASAN and lockdep, using BlueZ's emulated controller
-    changed to answer late:
-    - Auto-connect with ATT on top, answer after 2.5 s or never: the link was
-      dropped after 2 s every time, now it stays up and ATT works. Same with
-      LE Read All Remote Features.
-    - a106e50be74b drops the link too, its parent doesn't.
-    - "L2CAP LE Server - Success" in l2cap-tester with a 2.5 s answer failed
-      8 out of 8 times, now it always passes.
-    - mgmt-, l2cap-, smp- and 6lowpan-tester give the same results as before.
-      Some iso-tester broadcast receiver tests time out now and then, with and
-      without this patch.
-    
-    Not tested on real hardware. jabla, could you try it with your mouse?
-    
-    Not fixed here: after such a timeout the old request stays in
-    hdev->req_skb until another command completes. A Disconnect sent before
-    that still ends the link at once, but the host waits up to 2 s for it.
-    
-    An LLM was used to help with this patch.
-
- net/bluetooth/hci_sync.c | 10 ++++++++++
- 1 file changed, 10 insertions(+)
-
-diff --git a/net/bluetooth/hci_sync.c b/net/bluetooth/hci_sync.c
-index 1213df28abd8..f73631f705c3 100644
---- a/net/bluetooth/hci_sync.c
-+++ b/net/bluetooth/hci_sync.c
-@@ -8675,6 +8675,16 @@ static void le_read_features_complete(struct hci_dev *hdev, void *data, int err)
- 
- 	bt_dev_dbg(hdev, "err %d", err);
- 
-+	/* The link is up, only the answer is late */
-+	if (err == -ETIMEDOUT) {
-+		hci_dev_lock(hdev);
-+		if (hci_conn_valid(hdev, conn) && conn->state == BT_CONFIG) {
-+			conn->state = BT_CONNECTED;
-+			hci_connect_cfm(conn, 0x00);
-+		}
-+		hci_dev_unlock(hdev);
-+	}
-+
- 	hci_conn_drop(conn);
- 	hci_conn_put(conn);
- }
-
-base-commit: 19ccdec18fd37b0d8444f1eccf231f2e344450a2
--- 
-2.98.0
-
+> Christian Brauner <brauner@kernel.org> writes:
+>
+>> Even privileged services should not necessarily be able to see other
+>> privileged service's namespaces so they can't leak information to each
+>> other. Use may_see_all_namespaces() helper that centralizes this policy
+>> until the nstree adapts.
+>>
+>> Fixes: 5222470b2fbb ("nsfs: support file handles")
+>> Cc: stable@kernel.org # v6.18+
+>> Signed-off-by: Christian Brauner <brauner@kernel.org>
+>> ---
+>>  fs/nsfs.c | 2 +-
+>>  1 file changed, 1 insertion(+), 1 deletion(-)
+>>
+>> diff --git a/fs/nsfs.c b/fs/nsfs.c
+>> index be36c10c38cf..c215878d55e8 100644
+>> --- a/fs/nsfs.c
+>> +++ b/fs/nsfs.c
+>> @@ -627,7 +627,7 @@ static struct dentry *nsfs_fh_to_dentry(struct super_block *sb, struct fid *fh,
+>>  		return ERR_PTR(-EOPNOTSUPP);
+>>  	}
+>>  
+>> -	if (owning_ns && !ns_capable(owning_ns, CAP_SYS_ADMIN)) {
+>> +	if (owning_ns && !may_see_all_namespaces()) {
+>>  		ns->ops->put(ns);
+>>  		return ERR_PTR(-EPERM);
+>>  	}
+>
+> Sorry for coming back to this so late.
+>
+> Opening namespaces by handle is useful for us, and this change broke a
+> new feature added to rootless podman to run without a pause process to
+> join an existing user+mount namespace.  It went unnoticed until now
+> because the mode is opt-in and took some time to get into a release.
+>
+> Could the previous check be kept for namespaces not owned by
+> init_user_ns?
+>
+> Thanks,
+> Giuseppe
