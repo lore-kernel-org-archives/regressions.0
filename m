@@ -1,98 +1,61 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=fail smtp.remote-ip=209.85.222.46
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=fail;
-	t=1798080821;
-	b=QgBb7IMi0WsSSbZmHwosN7yDUMEisbnYSMVlzrkilRFYSYajewro1finni+0VUt5u55O
-	 eXTyoJf7fWhvYIu12xU6TxT+CcoRf4jYEyUJ7jrP48tHjMM0EsjBqvnwN4lr9tMSxPWVV
-	 NGhtwWcEnVAC+XLi3OqdLf5jL4iUIkLj6FcqVhW0liEPINCZ5vuVY34PTOuyJQXaxRTqh
-	 g1fFVeJ4veankJ3D53bJKP/g1yZPNkj61Fv0YdyWRqhhABEQDwJ69zAKKHk3Ogrs/lCUu
-	 KBjBLcvNQfh8ec1+YH6b5LEYGnHROgBFKspfcjrmz/zfULx8Vp7+6KfjAdbEagp6HTA==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798080821;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
-	 MIME-Version:From:Date:X-Gm-Features:Message-ID:Subject:To:Cc:
-	 Content-Type;
-	bh=1Qh1XAKYQWBSXTvgIngXUODVS/roSNZt8FGkRvLE8YU=;
-	b=lnCfbVDwXfIiVq+ODAUibng87wROXFUmiukgkAzxqXkY0etN040mgPl/HTipcAmh4IyH
-	 XnHgOTOe7KsxPMFGy9LhnhO0pPLW1XXU/eGp9eLx3KU3CS/irrSNlAvBMAKoNfKsqItm8
-	 ZUgGYTDZBYSrFYghJo2b/H615hdVF4v/ycbSdsrAYssaRPIaDvpV9Fr7Dpvk6JCqqy+t6
-	 WvKvEqXCJ/vZ1GVIYcaGteiV3ZUJwU/i8uVasnhuVMvPI7FKfHN8OGdbPQ9MAPmEg4E5V
-	 AkGr5qlUvxRKS7HB18s1/7HLlwF+24sbObBg8jJwuluJE3yw+cbLZ1H9qzwBH99bh1A==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=fcA+61kC;
-	arc=fail smtp.remote-ip=209.85.222.46
-Received: from mail-ua1-f46.google.com (mail-ua1-f46.google.com [209.85.222.46])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1798083693;
+	b=RaSxWEIb8xYyE9kEskZpaSEIvTO0uMK3bW0vUHagshmuSSrlsgSX6f4h0FjD5SXglTW4
+	 01uN4xWMburs2l+QDrphCfVc5VDO99Ej/ZMe1+pWTgMjINu6xyZmNmyXkDjwhbeU3rP5Q
+	 64AHvEJBPv2fq8CzjXE3tB8TRjAA11txM1FBppbIu5wx3+nwJ5JbmP9NNTx34v0If3IOP
+	 LpRgONoLCk0gQJSDh+146tzHMOaA3tkF0YjP5N0HbAQEjeRbuLOGP1kllshax+OaWbprt
+	 1OdRgcFuj+0NH7EXNlkmrioJmBAvNoIi1y1pfScQgP0JRabGlDSmD7SzEW3AL6A7BCw==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798083693;
+	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
+	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding;
+	bh=fzki+PSqE7RGpUbNc4ci2cLekhyqOP4eN/Jda00/kRY=;
+	b=spxJhFHYF3ufCLVWZQSBXpZWdSKxz9zSSzfjGcHsq3xiGOT/jPN8/ni7XTvcHlHw51md
+	 I5K+rP0ak5D0NxjZEPyn0WI5QzNfnLwqlh8LB9CTotrIieYQKrwBOIjYrCGp1Hyc1JD0a
+	 7Oo1Hij3jOeahHepeA4iBIDG6dP7Ayk+pm9MeC4Wo8B2ThIcxKhHBXblnvg9lrMp1uVD8
+	 vEUoVLtgzWHafQOQcrcPyunTnpvcV8iiFJkg2q6a9pk0HbHrbSJwp3n0/GO/FZ+TdjjsE
+	 c/j3ZN8HWEq38YEZJqeZWdzCEJsD1aJT3myhW2GipYTGj5yAS3BiHWuqxrSFEeNgn5Q==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=HpZCX4uO;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id ADCB6606A31F
-	for <regressions@lists.linux.dev>; Thu, 24 Dec 2026 02:53:40 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org ADCB6606A31F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 70273606A333;
+	Thu, 24 Dec 2026 03:41:33 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=fcA+61kC
-Received: by mail-ua1-f46.google.com with SMTP id a1e0cc1a2514c-9a3adc7b548so335255241.1
-        for <regressions@lists.linux.dev>; Wed, 23 Dec 2026 18:53:40 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1798080820; cv=none;
-        d=google.com; s=arc-20260327;
-        b=pLHqaSWBitXni1RiEzAVJ6r16yb5n9LdUa7O4ZiJRWsPNu1kPigoZpb3RW9R69cGBx
-         wAO+fJHNT7aJi0XqktffwzA71nwjL4TI9bimvqP1myarJCn1ZH2TC1sLkSoApDtEoaBs
-         YxIBF0hT3LndaVOGm2k/xA8c2Z3vA9iRm58gch/2sAvNqel8mPU1iq42asPUwYBOMNiG
-         fu2RvfV3Bu4Cc+GgJ0aINiX7xK3i8lN6vbUBSEItUyy4AGLR+6gEFt7OAgy1ZBW3X3kA
-         NrIN6OX4qNBErKTDpyN5m/C5bbl7raH+raAbAZ2AR076CJYbHdryODZV84U4te+oFwR1
-         cU+w==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
-        h=cc:to:subject:message-id:date:from:mime-version:dkim-signature;
-        bh=1Qh1XAKYQWBSXTvgIngXUODVS/roSNZt8FGkRvLE8YU=;
-        fh=UtwZAkctXutsnFJZmIU9B19mA59kGp32YFgnPV8qk/g=;
-        b=hcCyQZeWQkojbq60f1R0QrhrTK91ynFaBEAxE0PiaQmCCEmU0PoWYkN7RIbiDQ6vrx
-         kDAso7+u3476JJcQId3z1Fl/evR2Gkz/T4FC9UiLLNz9pqpQX6+qwuD4lkCzEVAXppAU
-         CY+hfYjYSpBlxHDgfe+GZQMoxwkkw4xYFHyGijcCXCqMRK5OacGFqzz1moo+ABjspKJi
-         SMyBrGOiLsse+bFra5wMlWw58hBVvflPTd0rA8YWACn7WhF2kvE0sIZXRNtmlKZYEgjF
-         sbtVnC8xec3G7gI+gUyBfW9ZJNJY+sEwLPhgTumMG3czjAd7o/lCFxhnZ51qk+y1iWfQ
-         kaRQ==;
-        darn=lists.linux.dev
-ARC-Authentication-Results: i=1; mx.google.com; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1798080819; x=1798685619; darn=lists.linux.dev;
-        h=content-type:cc:to:subject:message-id:date:from:mime-version:from
-         :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=1Qh1XAKYQWBSXTvgIngXUODVS/roSNZt8FGkRvLE8YU=;
-        b=fcA+61kCCf3p/U+0Fh3087K444Vje15aJY2x1r2MQLYxQM0PX0c3QNDpnOfgcvicIQ
-         QTJBS9+ssccohvXt/7GJP+av8OWxhAS5XF6hS7Qwnr4MF5CA0fgv+1gCL2BE7YI5IEOt
-         PX+hakeR50sbsZSWz77zV1//4IfM1/QwnUawgi3WkRjWME5QXEg2HBCxkPS8MqeBFy67
-         +fHM0pX1hyNw+DfGS539oUrDZxOGeu5jA/h3M2xIGYbN/DJxKLD0necW48DBKb8eRv7w
-         xXGR0KLbbUI8vJmG7ReyylzfguMxHAyvTnwGWuXS+rzQp53aObkiq3c1ax/koVy0P4A1
-         yPwg==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798080819; x=1798685619;
-        h=content-type:cc:to:subject:message-id:date:from:mime-version
-         :x-gm-gg:x-gm-message-state:from:to:cc:subject:date:message-id
-         :reply-to:content-type;
-        bh=1Qh1XAKYQWBSXTvgIngXUODVS/roSNZt8FGkRvLE8YU=;
-        b=RS9QgzDkqS62zKwAqHsEdEY5fdjf5JdJ8KR87TXzcfxpw1FthG+ezhgbn7E2ZnYHk8
-         ocmTTrF6/fyQTzFt8KWRqWVCgr/IiGNphBchoeR+kWqt1JKgudh3yr8cVspDr9vlLOrF
-         +BsXhjTZftqHkqIqUyMeqWa06VrZekTQDxOYSKpE0pdOlZ/Ezf5JGuDd2btNTD9cuw9g
-         n9m4n/7BXpi6U0IMiVgUNlLZPzhgRlhIkLEqXw0NxD9kh7GbdFo1bXLYAxDj2MTsfXby
-         7+BnfKQAVN2a+vZsgSLZK46B60phho0n3bBcLZcEj5Yqqm/z5YHMW2jgDQQryg4/0ksx
-         zJ8w==
-X-Forwarded-Encrypted: i=1; AL+hErGQdQ7dge48eukwgaZ6Rtq2bLQ0NKZQS2gyL87gOmwYp1Q0M2WeXp8EwCs+JyUy+n3R29fEG7GsPE7qiA==@lists.linux.dev
-X-Gm-Message-State: AB4q+uHAvmgiCDPq5wplX7RWsL4yhw2S4vL2QPmGTDNl8bPZ5rXNhIJ4
-	tYqZyh2u7G6Pa6GjvkPpybhIpZ2jRWywqSwNSy2l4SFo0giYYLI8VdgE/lHXMFYSHAKnQui8i4F
-	LWNCT+5qRls440JjoNQOkkygTDJ14iUM=
-X-Gm-Gg: AZFdTZfFrgWvD91sCG9muhOLSNyUC0gFMejSd27Fy3XfPwfWSPxiGN+2IbuARMyzO8J
-	9KW5w9msd8XB0E6eRzt9D58Yiq2T8V95EWJuWMM4yMP6T8jUmeBIsno7BxMUY6X/n9zZ/dF6FW0
-	eULadXfqjXzAsX2gO7M678Fiu2aD507QcWyKoScF3ow7CNIZGHqWn1OOwG8dUHkJMqelfXm87Kf
-	0iKmKqjKxchLR7dvQTy1B/cq8fev4BIOzXJvHC15rll/EK/6f/UrJLzK++XqQI5LYtGWoj2q4ly
-	W8EdTTe0shOa6s2QolI9pNggexZ+0iWs1ocKNJpJgRoNNKkwSqkvpCO3Fo6m3GIboHtWmlZOCe1
-	PZuvTZhX5w6gKN7U9InH3JBcyZm6czYH4JquwH75vjGtAcI01eKBWExWfZK1/UwvumOJZfAHn1l
-	WIkD9VRBwDDlk6PRPa7AleI/acmemubAWvSU5EzQs4
-X-Received: by 2002:a05:6102:e0d:b0:7db:320c:8f2e with SMTP id
- ada2fe7eead31-7ddc004128bmr2783449137.23.1798080819661; Wed, 23 Dec 2026
- 18:53:39 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=HpZCX4uO
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 058B91F000D9;
+	Thu, 24 Dec 2026 03:41:31 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1798083693;
+	bh=fzki+PSqE7RGpUbNc4ci2cLekhyqOP4eN/Jda00/kRY=;
+	h=From:To:Cc:Subject:Date:In-Reply-To:References;
+	b=HpZCX4uO9JJbs4VVHe+2GKDOv8/qOMJvpCYqLLf08vJ+vhp49GrHoOqV/tyMA4++Y
+	 BX4OmPmeC2z5+tVjUgrJ34oc8QWqH2purP4WntjPSKKpOGprlYSYdKWwqoW/XPG/JS
+	 2t7JJ9ahLpSI60XhHzofxulE1PnZr3ujk+U6uIKyFsbAM/oOGsQtFkqvSewIqAbWwq
+	 wPt6s+I6FV2npBBkGjW+Yf3nG+F8706v1Pe2C1LNXmEzaYexpiT6lVKGwfJ8DFIlod
+	 IKOSDy05rmeapzZS6CEtGyPjcEEibpvjiM7D1GkEIy/9Ra4lXrFd2cWD3DF6FXt3jA
+	 6tTQbGPHvtA0w==
+From: Sasha Levin <sashal@kernel.org>
+To: Marton Toth <marton@martontoth.dev>,
+	Zijun Hu <zijun.hu@oss.qualcomm.com>
+Cc: Sasha Levin <sashal@kernel.org>,
+	Thomas Zeitlhofer <thomas.zeitlhofer+lkml@ze-it.at>,
+	Greg KH <gregkh@linuxfoundation.org>,
+	luiz.von.dentz@intel.com,
+	stable@vger.kernel.org,
+	patches@lists.linux.dev,
+	linux-bluetooth@vger.kernel.org,
+	regressions@lists.linux.dev
+Subject: Re: [PATCH 7.3 0291/1005] Bluetooth: hci_conn: Fix SCO/eSCO Transport_Unit_Size for HCI data path
+Date: Wed, 23 Dec 2026 22:41:22 -0500
+Message-ID: <2026-12-23-1-daily-reply-0003@kernel.org>
+X-Mailer: git-send-email 2.53.0
+In-Reply-To: <1796755965.e9e408db17dc@martontoth.dev>
+References: <1796755965.e9e408db17dc@martontoth.dev>
 X-Mailing-List: regressions@lists.linux.dev
 List-Id: <regressions.lists.linux.dev>
 List-Post: <mailto:regressions@lists.linux.dev>
@@ -102,55 +65,18 @@ List-Unsubscribe: <mailto:regressions+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:regressions+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-From: bbb aaa <sfsarfe@gmail.com>
-Date: Thu, 24 Dec 2026 02:53:28 +0000
-X-Gm-Features: Aa3M54qtdU7LBDzoIxomkctfLZJMWVjklDhxoZw4zDc1hlrIecUisj9lnAFSGTk
-Message-ID: <CANcvtg1-60ekRS0MgeDHxR2A_WuyP+gZBuSg1f-WaMW+w_FcRA@mail.gmail.com>
-Subject: [REGRESSION] ASoC: qcom: q6asm-dai: playback stalls on MSM8974 after 222d04cf55bc
-To: srini@kernel.org, broonie@kernel.org, linux-sound@vger.kernel.org
-Cc: tvlad744@gmail.com, srinivas.kandagatla@oss.qualcomm.com, 
-	linux-arm-msm@vger.kernel.org, regressions@lists.linux.dev, 
-	stable@vger.kernel.org
-Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: 8bit
 
-Hi,
+On Tue, Dec 08, 2026 at 07:52:45PM +0100, Marton Toth wrote:
+> The retry (#386) is rejected the same way. Transport_Unit_Size is the
+> only field 3efdadae3a25 changes, so this older Intel firmware refuses 0
+> there regardless of what the spec says. A spec-compliant default still
+> needs a fallback for these controllers, e.g. a quirk or retrying with
+> the previous values on 0x12.
 
-I'm working on a linux port for the Samsung Galaxy S5 (G900F klte).
-After updating the kernel from 7.3.3 to 7.3.11, I noticed a playback
-regression in QDSP6.
+The quirk is in mainline now, set for 8087:0a2b, 8087:0aa7 and 8087:0a2a.
+Queued for 7.4, 7.3, 6.18 and 6.12, thanks.
 
-The speaker initially produces a brief burst of audio and then becomes
-silent, although the userspace PCM stream remains active. In some
-tests the earpiece also stops working. The kernel repeatedly reports:
-```
-q6asm-dai fe200000.remoteproc:smd-edge:apr:service@7:dais: Error
-queuing playback buffer -11
-```
-
-Starting from a kernel with all three PCM ring handling changes
-reverted, separate q6asm and q6asm-dai modules were built with AI
-assistance to reintroduce each change independently. I tested each
-configuration on the device:
-- New hardware pointer calculation only: playback stalls.
-- Reset queue_ptr on prepare only: both outputs work.
-- Reset dsp_buf and hw_ptr on map only: both outputs work
-- Both reset changes together, with the old pointer calculation: both
-outputs work.
-
-The regression therefore appears to be triggered by commit
-222d04cf55bc (ASoC: qcom: q6asm-dai: wrap the position of a full ring
-to 0). Reverting only the pointer calculation restores playback while
-retaining the two reset fixes.
-
-This device uses a downstream MSM8974 machine driver and WCD9320 codec
-driver. The QDSP6 source is otherwise unchanged from upstream. I
-haven't been able to establish whether this also affects other Q6ASM
-devices, so I'm reporting the behavior rather than proposing a generic
-revert.
-
-Does this occur on other hardware? I'd be happy to collect additional
-traces or provide my kernel source.
-Thanks.
-
-(note: the kernel debugging, builds, etc was carried out with AI
-assistance. Playback tests were carried out by me on the device)
+-- 
+Thanks,
+Sasha
