@@ -1,60 +1,60 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=79.135.106.116
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=109.224.244.20
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798134276;
-	b=VQfi/vg+6c0y3nZKdUPCobBHp8AXvZ55PCjTV1FRJlTK0Zml3+qrEDOMWXoJvRxm6kk5
-	 iUAsh+qnc8QoncY0UIYz6ZWKGgMSfqBmhW9VaW0bZKOTckfsv5C/EsRlKUQ8ZdkviNKYF
-	 1yyXepl5+myxTY7qgw6cu4CpcbVpUrWkiKTi+vXgUJwIa5cil7NOPxtuETd7VnRjXoFWW
-	 M1XxZvmYUTyAiUsPp7o05oMDYxdKKWziriz4hUMwOxTtkLUtFoHhe8N6UYLE788cUYY/U
-	 Z+oo0/hYZuSWuR7OxLdr7oujOYF1Fnxs5HiLccDmbjqj7xgvutGBI9GtgOpUplZWvVg==
+	t=1798135431;
+	b=VPT/HZvv5xkcn2/aZJQfTkj6F8+ONGN9jtGwcdXvjlC4AcstRxGtEHLup2eA+MQVS78d
+	 /lg6uZf5ICR4Nzn2niO0356MdibFgVZCNYJvmx/Etdgs7l13Gke4A19uwFwlL6dVcpxZX
+	 qOqs8gg+4lovDR0I3VR/lOJs/68qyTPmIIQ2+OwMpBRLl+br0iLMBk4YUyQ1E+wWPyV7D
+	 ePkkAu14g2WFMWOHOZXIb0AiIESLp/m6xyR4SwSRd4lvfwQMrh0AZOQ6Cka6X0QQ7vcoM
+	 7gPQhLjQ3XtYnV9mEh8tQUEuo+/nvlgtqfHq8OdH3Levl0qn0k7xB3XdOFlfsuEFq4Q==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798134276;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798135431;
 	h=DMARC-Filter:DKIM-Signature:Date:To:From:Cc:Subject:Message-ID:
 	 In-Reply-To:References:Feedback-ID:X-Pm-Message-ID:MIME-Version:
 	 Content-Type:Content-Transfer-Encoding;
-	bh=FVOcyk5IdK1zV98XQAHdAb7jQXmRUJccPof1kSnNPlc=;
-	b=e0VvYS8H8mcNuWf98qFT5kxcWtlz8yMKTZ6HuF8o/rlfQiCIuOmi/SVT5IQC1TFpwLHw
-	 D+q3YI+v89bJqk+pV27480X3V15wXaZNzqo2xby4v9i3pd/+dlEhOBBKeWxOJUbNqmxCh
-	 sNED+1FLOsYocMonXGggqYljhC+bmAEYAjCV3zjJ3dKffl7ZzJEf4+p87NkJuGzIHV0ko
-	 ekdlyagstN9wDwZpIYXbNjwMl2WhD3gXhIfVt91t/hXjYO1Omgf6u4vxGhvFlIsXpGGxr
-	 Xi5rxnE5vJTcTlxJ5PZlElHORr8yX7zLNaQeA6A+RKEIeeXYLryoPmmWfid24UmmdXg==
+	bh=kHWyDtBCTEAgvCAIQ/Pph+sdr+26LDYlcEu1Jqx09oQ=;
+	b=y3JQ8HFtN5DuUEu7/8gQhSERxG7PyCUTheLNRiLqE0Bnf2CGAqyeNcSQ7zQKU3ewWQZu
+	 3Hr/BSTTUDbzsr1Za+g+GTn43F9DhVmGznfkkuDN/iME8Rlr+LTsxMM7vISgkGV7VIliP
+	 2DUy6oFjfIlrBqnuzOU4SaM1O2FyI6RnxzpQCHvvPKo88EthgFmylyFwKi5jo6kDOXxnC
+	 Y5o28gL4kw4f2n7D4f/FGozdi//l52B/gMhfZOdDhixaHuHg2wIfbyaNf0DEL3FO/1eDK
+	 kNSUydDjhzweeueXAtdpifmKCIkCC46NG8gvZ5v/3Ks+4gx2T/O5eBK+Yb4aQFTYcRQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=a7snv.com;
 	spf=pass smtp.mailfrom=a7snv.com;
-	dkim=pass header.d=a7snv.com header.i=@a7snv.com header.a=rsa-sha256 header.s=protonmail header.b=MLeRVHoQ;
-	arc=none smtp.remote-ip=79.135.106.116
-Received: from mail-106116.protonmail.ch (mail-106116.protonmail.ch [79.135.106.116])
+	dkim=pass header.d=a7snv.com header.i=@a7snv.com header.a=rsa-sha256 header.s=protonmail header.b=XsDXtN5c;
+	arc=none smtp.remote-ip=109.224.244.20
+Received: from mail-24420.protonmail.ch (mail-24420.protonmail.ch [109.224.244.20])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2E373606A326
-	for <regressions@lists.linux.dev>; Thu, 24 Dec 2026 17:44:36 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 2E373606A326
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 31D5D606A327
+	for <regressions@lists.linux.dev>; Thu, 24 Dec 2026 18:03:50 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 31D5D606A327
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=a7snv.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=a7snv.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=a7snv.com header.i=@a7snv.com header.a=rsa-sha256 header.s=protonmail header.b=MLeRVHoQ
+	dkim=pass (2048-bit key, unprotected) header.d=a7snv.com header.i=@a7snv.com header.a=rsa-sha256 header.s=protonmail header.b=XsDXtN5c
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=a7snv.com;
-	s=protonmail; t=1798134273; x=1798393473;
-	bh=FVOcyk5IdK1zV98XQAHdAb7jQXmRUJccPof1kSnNPlc=;
+	s=protonmail; t=1798135428; x=1798394628;
+	bh=kHWyDtBCTEAgvCAIQ/Pph+sdr+26LDYlcEu1Jqx09oQ=;
 	h=Date:To:From:Cc:Subject:Message-ID:In-Reply-To:References:
 	 Feedback-ID:From:To:Cc:Date:Subject:Reply-To:Feedback-ID:
 	 Message-ID:BIMI-Selector;
-	b=MLeRVHoQOr+6WNzJy8qLYthapK95P1upcu8fKg7HwQfxlIl+JJucjoD4Dz/7i7cBX
-	 6md25+WTgvC05qUMxdMgyfgrLfsccPRYun0pyWXx9WKtj8MVpZ5DibUHtJ3OuON1qi
-	 Pzw9cKL6r3a8abF0dRb4GZZqb0sUXZz0qfxG2n8Mm96s+EwGXO1CHg52wuUHOSQiUM
-	 kPlzhx7qHkY5LDqHcrh+i5w+E+ropdRIJT4jQrAyZhO+X2Bq0CdFlKGD0kp2WIOZfK
-	 gvhv46PuEJ7Jyz63dx+mCJwGG1SRXkWeKcNPgacOKwNiYyqO4Wsm4dwkIfv8QrYnqy
-	 z8J2gAOa67lEg==
-Date: Thu, 24 Dec 2026 17:44:27 +0000
+	b=XsDXtN5cVMxWD5Tx4OUh40ysvNjsvFmGthwySFN8d4xZtnFo/PKRjNLEnLetNGJTH
+	 a4Tp2VJHnnsgsbWW10Hc+QoFMFG5j9JmXhw6/Lpa63WgSPZVTcrbo0xELEuWHonnzu
+	 LlfTom/j11LtqNDnsID42bMsPt5kytWADDFfAZzHDLBKG152NdjarkHnEI3q6J6/et
+	 ZXvi5unjd8/0g/6lozvnItgY9r72cMLX4MchGcATZf2NEzM1m1hFuBtet5qkdHs56/
+	 50WEntY6MF5NwXoXiU3H4dpBCWv9o6ySKAXWHfA7qirgVZpYdZmQuAq/CuixQeA+V8
+	 NB3ToKU/2o6DA==
+Date: Thu, 24 Dec 2026 18:03:43 +0000
 To: Sasha Levin <sashal@kernel.org>, stable@vger.kernel.org
 From: Yun Wang <arsenova@a7snv.com>
-Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>, Luiz Augusto von Dentz <luiz.dentz@gmail.com>, Marcel Holtmann <marcel@holtmann.org>, Bartosz Golaszewski <brgl@kernel.org>, YuanZhe Liu <25031212351@stu.xidian.edu.cn>, ZhaoJinming <zhaojinming@uniontech.com>, Michael McAllister <me@michaelmcallister.org>, Ibrahim Abdelkader <iabdelka@qti.qualcomm.com>, linux-bluetooth@vger.kernel.org, linux-arm-msm@vger.kernel.org, regressions@lists.linux.dev, Zhao Li <enderaoelyther@gmail.com>
-Subject: [PATCH 6.12.y 4/4] Bluetooth: hci_serdev: Unregister HCI before freeing the TX buffer
-Message-ID: <20261224174346.3616894-5-arsenova@a7snv.com>
-In-Reply-To: <20261224174346.3616894-1-arsenova@a7snv.com>
-References: <20261215115054.4052254-1-arsenova@a7snv.com> <2026-12-23-1-daily-reply-0005@kernel.org> <20261224174346.3616894-1-arsenova@a7snv.com>
+Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>, Luiz Augusto von Dentz <luiz.dentz@gmail.com>, Marcel Holtmann <marcel@holtmann.org>, Bartosz Golaszewski <brgl@kernel.org>, YuanZhe Liu <25031212351@stu.xidian.edu.cn>, ZhaoJinming <zhaojinming@uniontech.com>, Michael McAllister <me@michaelmcallister.org>, Ibrahim Abdelkader <iabdelka@qti.qualcomm.com>, linux-bluetooth@vger.kernel.org, linux-arm-msm@vger.kernel.org, regressions@lists.linux.dev
+Subject: [PATCH 6.6.y 0/2] Bluetooth: hci_serdev: fix hang when unbinding during setup
+Message-ID: <20261224180335.3999269-1-arsenova@a7snv.com>
+In-Reply-To: <2026-12-23-1-daily-reply-0005@kernel.org>
+References: <20261215115054.4052254-1-arsenova@a7snv.com> <2026-12-23-1-daily-reply-0005@kernel.org>
 Feedback-ID: 235448903:user:proton
-X-Pm-Message-ID: 6b4b1e702070320cb5472e39081494fffae4b71d
+X-Pm-Message-ID: 87886f7789a74649036258a12d1e3337e257e8dd
 X-Mailing-List: regressions@lists.linux.dev
 List-Id: <regressions.lists.linux.dev>
 List-Post: <mailto:regressions@lists.linux.dev>
@@ -67,92 +67,64 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
 
-From: Michael McAllister <me@michaelmcallister.org>
+These are the backports for 6.6.y, on top of 6.6.166.
 
-commit 0b70f26a31f3ffd2e4fa3f29f23a0da86dcb1bf5 upstream.
+6.6.166 has 21139b3ac62a ("Bluetooth: hci_serdev: Fix use-after-free in
+hci_uart_unregister_device()"). It fixes the oops I reported, but now
+unbinding hci_uart_qca while the controller setup is still running can
+hang forever. Patch 2 fixes that. Upstream it comes after ee43bade37c4
+("Bluetooth: hci_serdev: serialize flush with transmit work") and
+62fd917f6d2d ("Bluetooth: hci_serdev: stop write_work before closing the
+port"). Both need disable_work(), which 6.6.y does not have, so patch 2
+is adapted to work without them. Patch 1 keeps hci_qca from writing to
+the serial port after it is closed; 7.3 and 6.18 already have it.
 
-Unregister frees hu->tx_skb before hci_unregister_dev() waits for an
-in-flight HCI close or reset. That path can still flush the same frame,
-causing a use-after-free or double free.
+Tested on 6.6.166 in arm64 QEMU with KASAN and lockdep, hci_uart_qca
+bound to an emulated WCN3990 on a serdev UART. Boots that hung while
+unbinding during setup:
 
-Unregister HCI first, before clearing protocol readiness and cancelling
-write_work. Skip the HCI flush and close callbacks during unregister;
-the transport teardown frees the frame and closes the protocol and port
-once setup and HCI close have finished.
+  Unbinds per boot                    6.6.166    with the series
+  10, at fixed delays after bind       1 of 8         0 of 8
+  14, aimed at the baudrate change     4 of 4         0 of 4
 
-Flush controller TX after stopping UART work, before protocol and port
-close, so previously accepted bytes are discarded rather than drained.
+Unbinding after setup works too, in 3 boots with the series: adapter up,
+adapter down, HCI socket and "ibs" debugfs file held open, and 10
+bind/unbind cycles.
 
-Fixes: 21139b3ac62a ("Bluetooth: hci_serdev: Fix use-after-free in hci_uart=
-_unregister_device()")
-Cc: stable@vger.kernel.org
-Signed-off-by: Michael McAllister <me@michaelmcallister.org>
-Signed-off-by: Luiz Augusto von Dentz <luiz.von.dentz@intel.com>
-Assisted-by: Claude:claude-opus-5-6
-Signed-off-by: Yun Wang <arsenova@a7snv.com>
----
+Unbinding during setup can leave the regulators on and print a warning
+from _regulator_put(), because setup turns them on again after the
+driver has turned them off. Before 21139b3ac62a that was so too. 6.6.166
+did not do it in my tests (0 of 15 boots), because setup fails there
+when it is interrupted; with the series setup can finish again, and the
+warning is back (12 of 15 boots). Powering off in qca_close(), as
+upstream does since 9ff5ff0b9175 ("Bluetooth: hci_qca: Fix BT not
+getting powered-off on rmmod"), makes it go away. That is not part of
+this series.
+
+The older use-after-free I mentioned on December 15 is still there:
+qca_serdev_remove() powers the chip off while setup may be reopening the
+port. KASAN reported it in 1 of 15 boots without the series and in 1 of
+15 with it. Michael McAllister's pending series "Bluetooth: qca: Power
+off WCN3950 safely" (v4) [1] fixes it.
+
+The backports and the tests were done with the help of an AI assistant
+(Claude).
+
+[1] https://lore.kernel.org/all/179571958163.81221.3368253997777320112.wcn3=
+950-poweroff-v4-0@michaelmcallister.org/
+
+Ibrahim Abdelkader (1):
+  Bluetooth: hci_qca: Do not write to the serial port after it is closed
+
+Michael McAllister (1):
+  Bluetooth: hci_serdev: Unregister HCI before freeing the TX buffer
+
+ drivers/bluetooth/hci_qca.c    | 14 ++++++++++----
  drivers/bluetooth/hci_serdev.c | 18 ++++++++++++++----
- 1 file changed, 14 insertions(+), 4 deletions(-)
+ 2 files changed, 24 insertions(+), 8 deletions(-)
 
-diff --git a/drivers/bluetooth/hci_serdev.c b/drivers/bluetooth/hci_serdev.=
-c
-index 1d859f6c8b7c..752704d1073b 100644
---- a/drivers/bluetooth/hci_serdev.c
-+++ b/drivers/bluetooth/hci_serdev.c
-@@ -124,6 +124,9 @@ static void __hci_uart_flush(struct hci_dev *hdev, bool=
- resume_tx)
-=20
- static int hci_uart_flush(struct hci_dev *hdev)
- {
-+=09if (hci_dev_test_flag(hdev, HCI_UNREGISTER))
-+=09=09return 0;
-+
- =09__hci_uart_flush(hdev, true);
-=20
- =09return 0;
-@@ -162,6 +165,9 @@ static int hci_uart_close(struct hci_dev *hdev)
-=20
- =09BT_DBG("hdev %p", hdev);
-=20
-+=09if (hci_dev_test_flag(hdev, HCI_UNREGISTER))
-+=09=09return 0;
-+
- =09if (!test_bit(HCI_UART_PROTO_READY, &hu->flags))
- =09=09return 0;
-=20
-@@ -431,6 +437,10 @@ void hci_uart_unregister_device(struct hci_uart *hu)
- =09/* Wait for init_ready to finish to prevent registration races */
- =09cancel_work_sync(&hu->init_ready);
-=20
-+=09/* Drain HCI setup before clearing protocol readiness. */
-+=09if (test_bit(HCI_UART_REGISTERED, &hu->flags))
-+=09=09hci_unregister_dev(hdev);
-+
- =09proto_ready =3D test_bit(HCI_UART_PROTO_READY, &hu->flags);
- =09if (proto_ready) {
- =09=09/* Clear HCI_UART_PROTO_READY under the write lock so a
-@@ -452,16 +462,16 @@ void hci_uart_unregister_device(struct hci_uart *hu)
- =09cancel_work_sync(&hu->write_work);
-=20
- =09/* Free any partially transmitted frame left over by write_work now
--=09 * that the transmit path is fully quiesced. hci_uart_close() would
--=09 * skip hci_uart_flush() because HCI_UART_PROTO_READY is cleared.
-+=09 * that the transmit path is fully quiesced. The HCI close and flush
-+=09 * callbacks leave transport teardown to us during unregister.
- =09 */
- =09if (hu->tx_skb) {
- =09=09kfree_skb(hu->tx_skb);
- =09=09hu->tx_skb =3D NULL;
- =09}
-=20
--=09if (test_bit(HCI_UART_REGISTERED, &hu->flags))
--=09=09hci_unregister_dev(hdev);
-+=09if (proto_ready)
-+=09=09serdev_device_write_flush(hu->serdev);
-=20
- =09/* Close the protocol before freeing hdev (intrinsically purges queues)=
-.
- =09 * Some protocol close handlers (e.g. qca_close) may still access the
+
+base-commit: 92d8838b168bf8ed26c1ac4cc2704287f121cb75
 --=20
 2.98.0
 
