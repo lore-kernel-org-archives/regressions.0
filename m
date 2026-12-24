@@ -1,47 +1,61 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=117.135.210.4
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=220.197.31.5
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798129221;
-	b=Y+TWC8EHsx5tQaNeYcixIhThm1cLCnz7bf33/LMQsZuXclPoU/aIqBBaQcj8Gces2hyZ
-	 V6vkyeKKgokXAfyHVsWRSGL0mjKhhHJR+IWez8fcp9swa83JJkz9gGTnPhMoM7PldhIyk
-	 l4ll8My5RWRFf1+dFYCB10BLoOxpTCG0HPQQnKHtn+5GMGB1nH0lv/6jpyIFA+gqaggEG
-	 HmAl7vad4x6OiDuB/8+dye7zvQ8hY8wFXw+4y+8TOGJNJ9ZPjdFwpy1i9HNjO0HUYoeJt
-	 1OTs480z+/GQh/25oxywk1uH1mB87WkGPT4V997lV4YCr+h7CcjRx3LDdz8dvVLKieg==
+	t=1798129861;
+	b=LcJwyWeAvDZ/Dmh3+6Vo3a0UrvZnR47Z6a++bqz4qFXoPH9eqlDV0xSEf+3JLckXU8lY
+	 xD4+Fs2fMksbm90SNfcEPkuZq9SUK8BWuUykaj790Nhsq8VrK55uC0vLTgmVWGiqaa6Hv
+	 Lm0CX3iRm4HkEnHrPE/L90GnP6oDdq6lX5drWlbfG93/bAA2qn0ZGC6jPemZ3BpoOWAS3
+	 QCS+Huu3/2m6IA44vwmbzmrdeFLHG/QUEuKv8ywsDprV+1pfwXDH890hoVN2hJTT79m4B
+	 xE+FMet0NEjWDUXnAKoGhr1IrHcZZIGR+6um3pegwG9vVHqsYRFh9Ua5Y7P5GuxmVhQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798129221;
-	h=DMARC-Filter:DKIM-Signature:Message-ID:Date:MIME-Version:User-Agent:
-	 Subject:To:Cc:References:Content-Language:From:In-Reply-To:
-	 Content-Type:Content-Transfer-Encoding:X-CM-TRANSID:
-	 X-Coremail-Antispam:X-CM-SenderInfo;
-	bh=iYUIQLkm/uMxIBvesrZuXTBjDXRW6gR3L/FAMS1Gxeo=;
-	b=QOF7MRImDVwd1cO1xHupxboDMRyEqCbZQ516KSO0x6k+HTaqDulaUpyCbb3hjgiT4EVC
-	 aKDXTWLcUImeXIMORKFN128dbIi7LY6qPDbNIHrqXVP/UJo0OpYlSe0SWeN5s+ZbBDzsM
-	 qckz6QNXYrfANuxcyY2lgoMSXpW4uWN6G9OSo9Xw2znUdIYB6qeXxLmVGOlOzqDSHnqGs
-	 1F6DqeNuoEYz0NytZF0/ISjJtimePY4UiWTHo+8o22FN2Oukg9CFw0oBxN9Me1m7pvD/6
-	 MpX95zI3zPQCpzuuKFNFDe661Jr+0lez7c96n5GdEIrg6fhFSLRmEPz+vy2wbNTOBtA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798129861;
+	h=DMARC-Filter:DKIM-Signature:Received:From:To:Cc:Subject:Date:
+	 Message-ID:X-Mailer:MIME-Version:Content-Transfer-Encoding:
+	 X-CM-TRANSID:X-Coremail-Antispam:X-CM-SenderInfo;
+	bh=OFHak3FvlPGL5yUOwLWm8tcLSdGh99ml643yNXjq/8Y=;
+	b=07eWrGytZIZe7TB29g92acHW/EC84mV+/PjTqERpzl2GTr78CH94YBPF1LPv8u3EYgwv
+	 +wjYZyPMb3wANQn1/pNQljRGgPuShCU+n44qh+zaIkwd/dE3+wqtaFfp6/jg4X9EAoPH0
+	 aGW4OIgFEU/ZZzW3ujt6ZGCsQzfOF5PhLiPFfzX/X2fzOvrXK6SrFfQNtBFu4vNu6IeGi
+	 sEqQVJwbwh929ULs4Wi1KhiwAUFi7d/PQC2blVegqptaqLiKm5PM/GyDCnKHmYeyrSFzT
+	 69qiVIS4+2805m9vEoAOUmhtcMJhm5kfI+dk8XD9Skbjd53cJ/6aIjsNZIQ/nKwcoHA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=163.com;
 	spf=pass smtp.mailfrom=163.com;
-	dkim=pass header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=RafCV9ht;
-	arc=none smtp.remote-ip=117.135.210.4
-Received: from m16.mail.163.com (m16.mail.163.com [117.135.210.4])
+	dkim=pass header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b="iEK/EJgr";
+	arc=none smtp.remote-ip=220.197.31.5
+Received: from m16.mail.163.com (m16.mail.163.com [220.197.31.5])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DDF05606A31A;
-	Thu, 24 Dec 2026 16:20:18 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org DDF05606A31A
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5C3FD606A31A;
+	Thu, 24 Dec 2026 16:30:57 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 5C3FD606A31A
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=163.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=163.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=RafCV9ht
+	dkim=pass (1024-bit key) header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=iEK/EJgr
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=163.com;
-	s=s110527; h=Message-ID:Date:MIME-Version:Subject:To:From:
-	Content-Type; bh=iYUIQLkm/uMxIBvesrZuXTBjDXRW6gR3L/FAMS1Gxeo=;
-	b=RafCV9htkNcBvpFolt79dxJch/siZBTkGWP6Ge3k04hYdH8gQMr+NuBqfv6veD
-	e7q9dEqxQAcKydOt/WxlH9KwKzQwXwHym6cM6/zTGNfNIDGze6ltZa5f8/L/GLhP
-	4OxQ3MKTpUX7dJnxgvehIYVl2OuXnAxWWg1o33pwP8d6o=
-Message-ID: <246f6161-eb73-4ac8-9884-cd4fad06b998@163.com>
-Date: Fri, 25 Dec 2026 00:19:56 +0800
+	s=s110527; h=From:To:Subject:Date:Message-ID:MIME-Version; bh=OF
+	Hak3FvlPGL5yUOwLWm8tcLSdGh99ml643yNXjq/8Y=; b=iEK/EJgrifweoHG6kI
+	l98oYlyUo7iDK9RYeIYD/Dk5rD0Yf1zZZl7eA4OK1a4bNMLQGcYaZ/wdO+pXOEyc
+	7cvfKWLXLfGV14kHP2JC4SNoUkVw05aqWPRogkdnyQeRhEoeBwfufXVzHdX3Zncx
+	VSGQRe18ASl7KAimnx8A2FERk=
+Received: from liubaolin-ThinkPad-E15-Gen-2 (unknown [])
+	by gzga-smtp-mtada-g1-0 (Coremail) with SMTP id _____wD318afSC1ru8uDQA--.18369S2;
+	Fri, 25 Dec 2026 00:30:24 +0800 (CST)
+From: Baolin Liu <liubaolin12138@163.com>
+To: linkinjeon@kernel.org,
+	hyc.lee@gmail.com
+Cc: ntfs@lists.linux.dev,
+	linux-kernel@vger.kernel.org,
+	d3nchk@outlook.com,
+	regressions@lists.linux.dev,
+	stable@vger.kernel.org,
+	Baolin Liu <liubaolin12138@163.com>,
+	Baolin Liu <liubaolin@kylinos.cn>
+Subject: [PATCH v2] ntfs: accept $BadClus:$Bad covering the last partial cluster
+Date: Fri, 25 Dec 2026 00:30:13 +0800
+Message-ID: <20261224163013.3317969-1-liubaolin12138@163.com>
+X-Mailer: git-send-email 2.51.0
 X-Mailing-List: regressions@lists.linux.dev
 List-Id: <regressions.lists.linux.dev>
 List-Post: <mailto:regressions@lists.linux.dev>
@@ -51,365 +65,145 @@ List-Unsubscribe: <mailto:regressions+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:regressions+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [REGRESSION][NTFS] Linux 7.3.9 rejects $BadClus:$Bad covering the
- last partial cluster, forcing read-only mount
-To: =?UTF-8?B?0JzQuNGF0LDQudC70L7QstC40Ycg0JTQtdC90LjRgQ==?=
- <d3nchk@outlook.com>, "ntfs@lists.linux.dev" <ntfs@lists.linux.dev>
-Cc: "linkinjeon@kernel.org" <linkinjeon@kernel.org>,
- Hyunchul Lee <hyc.lee@gmail.com>,
- "zenghongling@kylinos.cn" <zenghongling@kylinos.cn>,
- "liubaolin@kylinos.cn" <liubaolin@kylinos.cn>,
- "regressions@lists.linux.dev" <regressions@lists.linux.dev>,
- "stable@vger.kernel.org" <stable@vger.kernel.org>
-References: <DBAP190MB08704041C4667B4CE5B9D4038526A@DBAP190MB0870.EURP190.PROD.OUTLOOK.COM>
-Content-Language: en-US
-From: liubaolin <liubaolin12138@163.com>
-In-Reply-To: <DBAP190MB08704041C4667B4CE5B9D4038526A@DBAP190MB0870.EURP190.PROD.OUTLOOK.COM>
-Content-Type: text/plain; charset=UTF-8; format=flowed
 Content-Transfer-Encoding: 8bit
-X-CM-TRANSID:PygvCgAXDnstRi1rrl0LNw--.41901S2
-X-Coremail-Antispam: 1Uf129KBjvJXoWfJr4UCF1DXw43GF4xZr4ktFb_yoWDXF45pr
-	sxtr13tryDJF1DCws7Ja1Iga4Fv34rJF1UGrn8Jr18Crn5uF18tF1UKrnYvasrCryYq3WD
-	tr1qgwnF9F1DZ3DanT9S1TB71UUUUU7qnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
-	9KBjDUYxBIdaVFxhVjvjDU0xZFpf9x07UV7K3UUUUU=
-X-CM-SenderInfo: xolxutxrol0iasrtmqqrwthudrp/xtbC6Q7CjWstRi4a4QAA39
+X-CM-TRANSID:_____wD318afSC1ru8uDQA--.18369S2
+X-Coremail-Antispam: 1Uf129KBjvJXoW3XFy7Jw17Zw18Kr4Duw48Zwb_yoW7Gw4xpr
+	Zayrs3K3WrJF9FgwsxKwsFgryfC345Gr4UJ3yDXw12grnayw1rJF1DKr9Y9FWvg3s8Jr1D
+	JanF9w47ur93Z3DanT9S1TB71UUUUU7qnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
+	9KBjDUYxBIdaVFxhVjvjDU0xZFpf9x0pilksDUUUUU=
+X-CM-SenderInfo: xolxutxrol0iasrtmqqrwthudrp/xtbC6QFgK2stSKFYRgAA3S
 
+Windows sizes $Bad to the volume in bytes, so on a volume that does not
+end on a cluster boundary $Bad covers one cluster more than nr_clusters,
+with its allocated size rounded up to that cluster.  Since commit
+8506a8031ebf ("ntfs: validate and reserve bad clusters at mount") such
+a volume is mounted read-only.
 
+Accept this layout when the volume does end in a partial cluster, and
+let ntfs_validate_badclus() take the number of clusters $Bad has to
+cover.  Mapped runs are still limited to the volume when the runlist is
+decoded.
 
-在 2026/12/24 21:59, Михайлович Денис 写道:
-> Hello,
-> 
-> I would like to report another NTFS mount regression affecting
-> the in-kernel fs/ntfs driver.
-> 
-> I previously reported a regression involving $MFTMirr mismatches
-> on an NTFS volume with 64 KiB clusters.
-> 
-> Previous discussion:
-> https://lore.kernel.org/ntfs/ee94181c-784f-4f9b-8697-cca5abec6b07@163.com/T/
-> 
-> Thank you for investigating and fixing that issue.
-> 
-> I have now tested Linux 7.3.9, which includes the following fix:
-> 
-> 98b1c5b674e3 ("ntfs: limit MFT mirror comparisons to system records")
-> 
-> The previous $MFTMirr error is no longer reported. However, the
-> same volume still cannot be mounted read-write because of a new
-> $BadClus validation failure.
-> 
-> I have collected additional diagnostic information, including
-> the NTFS boot sector geometry, the complete $Bad stream mapping
-> and NVMe SMART information.
-> 
-> 1. Suspected regression
-> -----------------------
-> 
-> Upstream commit:
-> 
-> 8506a8031ebfa0e60aaffe7cf4170826399b1f24
-> ("ntfs: validate and reserve bad clusters at mount")
-> 
-> Linux 7.3.9 stable backport:
-> 
-> 5111cf12a0508acae751a99f791efe154be0f947
-> 
-> This commit appears to introduce a strict size and runlist
-> validation that may reject NTFS volumes where the $Bad stream
-> covers a final partial cluster.
-> 
-> 2. Environment
-> --------------
-> 
-> Distribution: Debian 13 Trixie
-> Architecture: x86_64
-> Kernel: 7.3.9+deb14-amd64
-> Kernel package: Official Debian binary package (7.3.9-1)
-> Previously working kernel: 7.2.12+deb13-amd64
-> NTFS driver: fs/ntfs (not ntfs3 or ntfs-3g)
-> CPU: AMD Ryzen 9 7950X
-> Storage: Samsung SSD 990 PRO 4TB
-> Firmware: 8B2QJXD7
-> Partition table: GPT
-> Logical sector size: 512 bytes
-> Physical sector size: 512 bytes
-> Windows environment: Windows Server 2025
-> Filesystem: NTFS 3.1
-> Cluster size: 65536 bytes
-> MFT record size: 1024 bytes
-> 
-> Driver module:
-> 
-> /lib/modules/7.3.9+deb14-amd64/kernel/fs/ntfs/ntfs.ko.xz
-> 
-> 3. Observed behaviour
-> ---------------------
-> 
-> Linux 7.2.12:
-> The volume could be mounted read-write and used normally,
-> although $MFTMirr mismatch warnings were present.
-> 
-> Linux 7.3.4:
-> The volume was forced into read-only mode due to the previously
-> reported $MFTMirr mismatch.
-> 
-> Linux 7.3.9:
-> The $MFTMirr mismatch is no longer reported, but the volume
-> is now forced into read-only mode due to $BadClus initialization
-> failure.
-> 
-> The relevant fstab entry uses:
-> 
-> UUID=<redacted> /mnt/Other ntfs defaults 0 0
-> 
-> No explicit read-only mount option is configured.
-> 
-> The block device itself is writable (RO=0 according to lsblk).
-> 
-> Kernel log during normal boot:
-> 
-> ntfs: volume version 3.1, dev nvme0n1p1, cluster size 65536
-> ntfs: (device nvme0n1p1): load_system_files(): Failed to initialize $BadClus (-5). Mounting read-only. Run fsck.ntfs or chkdsk.
-> 
-> The resulting filesystem mount is read-only, with
-> errors=continue.
-> 
-> No NVMe I/O errors were observed in the kernel log.
-> 
-> 4. NTFS volume information
-> --------------------------
-> 
-> I unmounted the volume and inspected it using ntfsinfo from
-> ntfs-3g 2022.10.3, independently of the kernel NTFS driver.
-> 
-> ntfsinfo -m /dev/nvme0n1p1
-> 
-> Volume Flags:              0x0000
-> Volume Version:            3.1
-> Sector Size:               512
-> Cluster Size:              65536
-> Index Block Size:          4096
-> Volume Size in Clusters:   61047135
-> MFT Record Size:           1024
-> FILE_MFTMirr Size:         64
-> Free Clusters:             26369092
-> 
-> The NTFS dirty flag is clear.
-> 
-> Physical partition size reported by blockdev --getsize64:
-> 
-> 4000785104896 bytes
-> 
-> 5. $BadClus metadata
-> --------------------
-> 
-> ntfsinfo -i 8 -v /dev/nvme0n1p1
-> 
-> MFT Record Number:         8
-> Filename:                  $BadClus
-> File attributes:           HIDDEN SYSTEM
-> MFT Record Flags:          IN_USE
-> 
-> The unnamed $DATA attribute is resident and empty.
-> 
-> The named $DATA attribute has the following properties:
-> 
-> Attribute name:            $Bad
-> Attribute type:            $DATA (0x80)
-> Attribute length:          80
-> Resident:                  No
-> Attribute flags:           0x0000
-> Attribute instance:        1
-> Lowest VCN:                0
-> Highest VCN:               61047135 (0x3a3815f)
-> Mapping pairs offset:      72
-> Compression unit:          0
-> Data size:                 4000785104384 (0x3a3815ffe00)
-> Allocated size:            4000785104896 (0x3a381600000)
-> Initialized size:          0
-> 
-> Runlist:
-> 
-> VCN    LCN       Length
-> 0x0    <HOLE>    0x3a38160
-> 
-> Total runs: 1
-> 
-> The entire $Bad stream consists of a single hole covering
-> 61047136 clusters. There are no allocated bad cluster runs.
-> 
-> 6. Independent verification of NTFS boot sector geometry
-> ---------------------------------------------------------
-> 
-> To verify these values independently of ntfsinfo, I read the
-> first 512 bytes of the partition directly in read-only mode
-> and decoded the NTFS boot sector fields.
-> 
-> Bytes per sector:          512
-> Sectors per cluster:       128
-> Cluster size:              65536 bytes
-> Total sectors:             7814033407
-> NTFS volume size:          4000785104384 bytes
-> Complete clusters:         61047135
-> Remaining sectors:         127
-> Remaining bytes:           65024
-> Rounded down size:         4000785039360
-> Rounded up size:           4000785104896
-> Boot sector signature:     55aa
-> 
-> The results exactly match the $Bad stream metadata:
-> 
-> $Bad data size =
->      NTFS boot sector total sectors * bytes per sector
-> 
->      7814033407 * 512 = 4000785104384
-> 
-> $Bad allocated size =
->      NTFS volume size rounded up to the cluster boundary
-> 
->      61047136 * 65536 = 4000785104896
-> 
-> $Bad runlist length =
->      ceil(7814033407 / 128) = 61047136 clusters
-> 
-> The NTFS volume size is exactly one sector smaller than the
-> partition size.
-> 
-> 7. Suspected root cause
-> -----------------------
-> 
-> In fs/ntfs/super.c, the number of volume clusters is calculated
-> by rounding down the sector count to complete clusters.
-> 
-> For this volume:
-> 
-> floor(7814033407 / 128) = 61047135 clusters
-> 
-> The expected size in load_and_check_badclus() is therefore:
-> 
-> 61047135 * 65536 = 4000785039360 bytes
-> 
-> However, the actual values are:
-> 
-> Expected size:             4000785039360
-> Actual data size:          4000785104384 (+65024 bytes)
-> Actual allocated size:     4000785104896 (+65536 bytes)
-> 
-> The following validation appears to reject this layout:
-> 
->      ni->data_size != size || ni->allocated_size != size
-> 
-> Both comparisons fail for this volume, even though the data
-> size matches the NTFS boot sector geometry exactly and the
-> allocated size is correctly rounded up to a cluster boundary.
-> 
-> Additionally, ntfs_validate_badclus() appears to require the
-> runlist to cover exactly vol->nr_clusters.
-> 
-> In this case:
-> 
-> vol->nr_clusters:          61047135
-> $Bad runlist length:       61047136
-> 
-> Therefore, relaxing the stream size validation alone may not
-> be sufficient. The runlist validation may also need to account
-> for the final partial cluster.
-> 
-> The final additional cluster is part of a hole, not an allocated
-> bad cluster run.
-> 
-> This appears to be a compatibility issue with partially filled
-> final clusters rather than evidence of actual bad sectors.
-> 
-> I have not performed a kernel bisect or instrumented the driver,
-> so the exact failing branch remains to be confirmed.
-> 
-> 8. NVMe SMART information
-> -------------------------
-> 
-> The following information was obtained through UDisks2 from
-> the affected NVMe controller:
-> 
-> Model:                     Samsung SSD 990 PRO 4TB
-> Firmware:                  8B2QJXD7
-> Available Spare:           100%
-> Available Spare Threshold: 10%
-> Percentage Used:           2%
-> Media and Data Integrity
-> Errors:                    0
-> Error Information Log
-> Entries:                   0
-> Warning Temperature Time:  0
-> Critical Temperature Time: 0
-> 
-> The controller reports no media or data integrity errors and
-> no NVMe error log entries.
-> 
-> 9. Related issue in the separate ntfs3 driver
-> ----------------------------------------------
-> 
-> I also found a similar report concerning the handling of the
-> last partial cluster in the separate fs/ntfs3 implementation:
-> 
-> [PATCH] fs/ntfs3: accept $Bad covering the last partial cluster
-> 
-> https://lists.openwall.net/linux-kernel/2026/11/19/647
-> 
-> My report concerns fs/ntfs, not fs/ntfs3, but the underlying
-> filesystem geometry may be relevant to both implementations.
-> 
-> 10. Questions
-> -------------
-> 
-> Could you please investigate the following?
-> 
-> - Is this $BadClus:$Bad layout valid for an NTFS volume whose
->    sector count is not an exact multiple of the cluster size?
-> 
-> - Should the driver accept a $Bad data size matching the exact
->    NTFS volume size, with an allocated size rounded up to the
->    next cluster boundary?
-> 
-> - Should the runlist validation accept an additional trailing
->    hole covering the final partial cluster, while preserving
->    the existing safety checks for actual bad cluster mappings?
-> 
-> - Could this also affect volumes using other cluster sizes?
-> 
-> The volume is currently unusable for read-write access with
-> the in-kernel fs/ntfs driver, despite the previous $MFTMirr
-> issue having been addressed.
-> 
-> If this is confirmed as a regression, please consider backporting
-> the fix to all affected stable kernel series.
-> 
-> I would be happy to provide additional diagnostic information
-> and test a fixed kernel.
-> 
-> Thank you for your time and for your continued work on the
-> NTFS driver.
-> 
-> Best regards
+Fixes: 8506a8031ebf ("ntfs: validate and reserve bad clusters at mount")
+Cc: stable@vger.kernel.org
+Link: https://lore.kernel.org/ntfs/DBAP190MB08704041C4667B4CE5B9D4038526A@DBAP190MB0870.EURP190.PROD.OUTLOOK.COM/
+Signed-off-by: Baolin Liu <liubaolin@kylinos.cn>
+---
+Changes in v2:
+- Drop the unused vol parameter from ntfs_validate_badclus(), as
+  sashiko pointed out.
+- Link to v1: https://lore.kernel.org/all/20261224160834.3280951-1-liubaolin12138@163.com/
+ fs/ntfs/super.c  | 34 +++++++++++++++++++++++++---------
+ fs/ntfs/volume.h |  2 ++
+ 2 files changed, 27 insertions(+), 9 deletions(-)
 
-Hi,
-    Thanks for the detailed report, and for checking the boot sector
-geometry against $Bad; that made it easy to reproduce.
-    The cause is as you describe. 8506a8031ebf requires $Bad to be
-exactly nr_clusters * cluster_size bytes, while Windows sizes it to the
-volume in bytes so that it also covers the last partial cluster.  I can
-reproduce it on ntfs-next, with 64 KiB and with 4 KiB clusters.
-
-I have posted a fix:
-https://lore.kernel.org/all/20261224160834.3280951-1-liubaolin12138@163.com/
-
-    It accepts $Bad when its data size is the exact volume size and its
-allocation is rounded up to the cluster, and it still requires every
-mapped bad cluster to lie inside the volume.
-    Could you test it on the volume from the report?
-    I would also like to add a Reported-by tag for you.
-    How would you like your name to read?
-
-Thanks,
-Baolin.
+diff --git a/fs/ntfs/super.c b/fs/ntfs/super.c
+index a939484a01ae..6271fa33761b 100644
+--- a/fs/ntfs/super.c
++++ b/fs/ntfs/super.c
+@@ -995,7 +995,8 @@ static bool parse_ntfs_boot_sector(struct ntfs_volume *vol,
+ 	 * Windows currently only uses 32 bits to save the clusters so we do
+ 	 * the same as it is much faster on 32-bit CPUs.
+ 	 */
+-	ll = le64_to_cpu(b->number_of_sectors) >> sectors_per_cluster_bits;
++	vol->nr_sectors = le64_to_cpu(b->number_of_sectors);
++	ll = vol->nr_sectors >> sectors_per_cluster_bits;
+ 	if (ll >= 1ULL << 32) {
+ 		ntfs_error(vol->sb, "Cannot handle 64-bit clusters.");
+ 		return false;
+@@ -1627,8 +1628,8 @@ static bool load_and_init_upcase(struct ntfs_volume *vol)
+ 	return false;
+ }
+ 
+-static int ntfs_validate_badclus(struct ntfs_volume *vol,
+-		const struct runlist *runlist, s64 *bad_clusters)
++static int ntfs_validate_badclus(const struct runlist *runlist, s64 clusters,
++				 s64 *bad_clusters)
+ {
+ 	const struct runlist_element *rl = runlist->rl;
+ 	s64 next_vcn = 0, bad = 0;
+@@ -1640,15 +1641,15 @@ static int ntfs_validate_badclus(struct ntfs_volume *vol,
+ 	for (i = 0; i < runlist->count; i++) {
+ 		if (!rl[i].length) {
+ 			if (i != runlist->count - 1 ||
+-			    rl[i].vcn != vol->nr_clusters ||
++			    rl[i].vcn != clusters ||
+ 			    rl[i].lcn != LCN_ENOENT ||
+-			    next_vcn != vol->nr_clusters)
++			    next_vcn != clusters)
+ 				return -EIO;
+ 			*bad_clusters = bad;
+ 			return 0;
+ 		}
+ 		if (rl[i].vcn != next_vcn || rl[i].length < 0 ||
+-		    rl[i].length > vol->nr_clusters - next_vcn)
++		    rl[i].length > clusters - next_vcn)
+ 			return -EIO;
+ 		if (rl[i].lcn != LCN_HOLE) {
+ 			/* Each bad cluster is mapped to its own volume offset. */
+@@ -1678,6 +1679,8 @@ static int load_and_check_badclus(struct ntfs_volume *vol)
+ 	struct ntfs_inode *ni;
+ 	s64 free_bits = 0;
+ 	u64 size = ntfs_cluster_to_bytes(vol, vol->nr_clusters);
++	u64 volume_size = vol->nr_sectors << vol->sector_size_bits;
++	s64 clusters = vol->nr_clusters;
+ 	size_t i;
+ 	int err;
+ 
+@@ -1695,17 +1698,30 @@ static int load_and_check_badclus(struct ntfs_volume *vol)
+ 		goto iput_base;
+ 	}
+ 	ni = NTFS_I(bad_ino);
+-	if (!NInoNonResident(ni) || NInoCompressed(ni) || NInoEncrypted(ni) ||
+-	    ni->data_size != size || ni->allocated_size != size) {
++	if (!NInoNonResident(ni) || NInoCompressed(ni) || NInoEncrypted(ni)) {
+ 		err = -EIO;
+ 		goto iput_bad;
+ 	}
++	if (ni->data_size != size || ni->allocated_size != size) {
++		/*
++		 * Windows sizes $Bad to the volume in bytes, so with a final
++		 * partial cluster $Bad covers one cluster more than the volume
++		 * holds, and its allocation is rounded up to that cluster.  The
++		 * extra cluster lies beyond the volume, so it is always a hole.
++		 */
++		if (volume_size == size || ni->data_size != volume_size ||
++		    ni->allocated_size != size + vol->cluster_size) {
++			err = -EIO;
++			goto iput_bad;
++		}
++		clusters++;
++	}
+ 
+ 	down_write(&ni->runlist.lock);
+ 	err = ntfs_attr_map_whole_runlist(ni);
+ 	if (err)
+ 		goto unlock;
+-	err = ntfs_validate_badclus(vol, &ni->runlist, &vol->bad_clusters);
++	err = ntfs_validate_badclus(&ni->runlist, clusters, &vol->bad_clusters);
+ 	if (err)
+ 		goto unlock;
+ 	for (i = 0; i < ni->runlist.count - 1; i++) {
+diff --git a/fs/ntfs/volume.h b/fs/ntfs/volume.h
+index 911a27983e13..d43d6038916c 100644
+--- a/fs/ntfs/volume.h
++++ b/fs/ntfs/volume.h
+@@ -48,6 +48,7 @@
+  * @index_record_size: in bytes
+  * @index_record_size_mask: index_record_size - 1
+  * @index_record_size_bits: log2(index_record_size)
++ * @nr_sectors: Volume size in sectors, as recorded in the boot sector.
+  * @nr_clusters: Volume size in clusters == number of bits in lcn bitmap.
+  * @mft_lcn: Cluster location of mft data.
+  * @mftmirr_lcn: Cluster location of copy of mft.
+@@ -125,6 +126,7 @@ struct ntfs_volume {
+ 	u32 index_record_size;
+ 	u32 index_record_size_mask;
+ 	u8 index_record_size_bits;
++	u64 nr_sectors;
+ 	s64 nr_clusters;
+ 	s64 bad_clusters;
+ 	s64 mft_lcn;
+-- 
+2.51.0
 
