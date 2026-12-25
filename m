@@ -1,94 +1,66 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.210.179
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798235362;
-	b=V025u3pxR0mnlGD77ZgozcKLus5buMiLyiewR3dhb/6xT8NSsKR3vT0dAsw5IVCNkk/q
-	 NxBLRPp+u73oWNklzAd/RpqYEIq3a9ncQfeO8/bfPfg6qSXUNyTCaY+Dp9pIId5SpoXrF
-	 CvQXh6wJibrLvAsixmKWELaO/6Cwkr+cGFlJE5HAEQi2bHNAvJMFtIbvLg9KOJ8TgG/vH
-	 AOOkBw0ih2McrJmhUEiOrakKIGTNXH6GD7WDt2m26diEacEzgWyPsVzWe5Djd2h1rqyqz
-	 uP9Py36j2Tz0mAKTEO/w6fdOkI4aD8W+3TlC2bTps7C1kVmhealxX3jKZJCw6cCZOFg==
+	t=1798237561;
+	b=5I6CpH3KsDE92LdE22R9xGkUtN0c/deZ+S1+ezE61BfstHe9vT/cjbOatJ9LtilBMjJr
+	 yteI+qSpEzvap27LJJTJVRBiNjbGLRHeC6urVkG57lWSV2W7Lbn6Jozm0s3qY9WO6wy9+
+	 cpHqnE2dA1kToZl/F+BPp2tLkam1zdS3CvnHozsALMcwZPZF0y/ptjF+YzDFak7l46KbX
+	 D3k4Ku4QOwvEhLaPNLOdw+lKhDzsK9DjzymufcCUbfI0FVEW63NFvoQPCtZNANBvLLpNQ
+	 YfYo8ulUSUw3QgH3FGgL2YIZd8n2TzVqurMFNxLk2ewfKLamvappiQkJNufp1yfOtpQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798235362;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
-	 Content-Transfer-Encoding;
-	bh=wiXdfZ6XTcyCGnCXdSHFszW/07xzpyfFA3YXibVTYVI=;
-	b=4ffT8iK5BPScg1aAxrYZ3ipRoID4Q3zjdNO8Jya51LlvE0i47hW3FIzwfp6AVO9/6C3Y
-	 vaVHGF6nlu6SAVWqhe8lStXZmTRnZePeaRr3YDgSW8al2QxJu8FjjYuS323gHOfnz0hyo
-	 nFDeKACgurHhkPM+FcrJyzcQI+hhG3dinpuPmQ9Tf/PrV5KS9QLCJEEQpFVvE5ehI2J/c
-	 HeCysUZwQA728orFevyDGRRwtokzrM88c6+GTgrMumxaAIcZPktf73jcERDRGZOqdHuEl
-	 jq45ONmhSTcepDAHl99CYYOt6pynfe+Xx74ErsglkCf/3NQAW+2peBm9n/9Qanb/Sow==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798237561;
+	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
+	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding;
+	bh=mcilwIuX+zAXEJwq+urQOD65i0+cwzUiHlsA60dczrE=;
+	b=OzvP2pNaFgc9uCpKhUBKL/4zV4McvpLW4y3ge7pa/Cewm3O+dcl6gRzvBhxFcsgosrDM
+	 xMLpvfEhOEUI7FCp1uZpKln3Kh3n3WhrNulAiDH6hw9C7OBSfxwFL0bx5V8KeWw17XSkr
+	 FqQTUS0GRHbhu3GFHfzWsUMhhNOb8V9q3G/5otwfNfZSMpxL4wVB3uaGfqmGRPuMh/D6X
+	 MT+TtXTgIMwlYX7VsMCPyyQ05hhMRgiRVRvm/7UsLeFux44Yb2dATozav9U33hj+6894p
+	 lUb/Twda5XE3ExbwyrSJA04RMzRpSgSFkNBfL1A7PmDAQtepoVhf7zUhjpj1en3Zlcw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=TXFbabR3;
-	arc=none smtp.remote-ip=209.85.210.179
-Received: from mail-pf1-f179.google.com (mail-pf1-f179.google.com [209.85.210.179])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=jqEUV61D;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DB211606A320
-	for <regressions@lists.linux.dev>; Fri, 25 Dec 2026 21:49:21 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org DB211606A320
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E87A4606A31A;
+	Fri, 25 Dec 2026 22:26:00 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=TXFbabR3
-Received: by mail-pf1-f179.google.com with SMTP id d2e1a72fcca58-8f2384e6587so1454024b3a.1
-        for <regressions@lists.linux.dev>; Fri, 25 Dec 2026 13:49:21 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1798235361; x=1798840161; darn=lists.linux.dev;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=wiXdfZ6XTcyCGnCXdSHFszW/07xzpyfFA3YXibVTYVI=;
-        b=TXFbabR3iWfsuHjisBdwAqiYXLhHjH64rXzqJR7qOqo5UodlRWV84cahl2CjarzBDr
-         0+d1pFDxDiEYRrJVcvWg8JjnwodYb9QTc4js0sxwfGpNB6Zw5oIwgA3Ji8/fVkl3bNAO
-         cIOAwcNbOGjFVq0FK7taajoDcmWE2IJIhX0IXpaNMQllyWAbZtcnhBPeVSyguhkHVoYs
-         0qmPU3n5PRBU/3N4s2zwPSbMyRuIHBaCBeR+ZBznV1mBRn778Aqeb85snaZVdypuf8b4
-         iaDdicEe9cXeOAGf08+InGAx1HgpQ1R1nLMqW0OZRY2W77N8ZqU6H4I+ECjxhmML/ND/
-         G0gg==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798235361; x=1798840161;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=wiXdfZ6XTcyCGnCXdSHFszW/07xzpyfFA3YXibVTYVI=;
-        b=p4bGOXMtsBYuKVcrRf88Tfk+9+2qh0up5ZmQhqH09MKd8I8LVmvpFb7g/rhHydNpug
-         QbIJRYy1RZfVsY6KaGHg8EbxfQ6T5ua+dW+hCs0L8goBL81F1f/JlPxvw2tuOcPJHauG
-         QoM4Lqb02kcozlT1+Uq+ZvrzlHXwpS/L4mIa7XEjYirCmUmIf36h0jKgLyVTlgQ6vlph
-         gUH2XG3Mdf4wLtmS5z7hENZ8qxJi8yPSIrJ/vlVM0E0z5sjy1tYGjr+k+NTU85AkAz/Y
-         zYrRmMpESJ0d1ypH1xOQmfHw6tSjabW2w7BIWjA+WQNso1WvAspgiCJWK2d/ZnllPHHt
-         gnDw==
-X-Forwarded-Encrypted: i=1; AL+hErFYZ57xzw6fVJSO0SSfgPLPpQZXfAkSPgt9gbPOi+QgU1bExi9txs9uyN49uhYPfZpIlHPD0G+up47cpg==@lists.linux.dev
-X-Gm-Message-State: AB4q+uHWHUxOHCXmfLKhaTBYlSvkz9V+xLacpkhSbEtAF/H4PmAkmkr3
-	h0/VQFM9/aV7VaNt1jtLS7rUwMIMNkCQtGI5cM7Bu3eG9KSmQGFHnq2r
-X-Gm-Gg: AZFdTZcPnfSFFyM2UT8xK7TuRCVnpcoSCnXgPByrcbxUxWPLMO8DxywfHc1sLlxC+9X
-	Ye0gy0BENDYZaVWCCyq0udpRKcFooPjBEcz4deWay1di9tpRSMQ0w2rOVsofDqJvaKSohHURaSv
-	AOOPfm0CRRQkI/lc5AwlhnhiEZnj5mIjeUtKn6+FdLe8999cb9VE1q4bmeBlSgvEwAT4PEZsBDt
-	LSsF5NeKveVQxWDmZYUUFfEIyerwWkCdncjd5ciQOTU5URQmSJhqcykCA+DSDo1ixtzDazuSb36
-	k77iUj31XnhG8DTRQToyBsJd3MjFSjNdyeCyckSdPdztTw8MPkIyb0gv9JmLaS19xfGKdlWuINe
-	crnt6uMbukBJLcnS9IZGz6uQieclDP7WuoOcuzVRy9lbOFVqwAjMPb8VHyJljHS85TnakcBi6lT
-	yoQmphNSI2BMG9HR/zkga4epOW7bQT3g+Oqpsl0LOlCMadsIMxbkAc60yV+W6O4IPWDXBKr36Tt
-	2X5nZiw+Yhv2kjB+GebIJsZU+w+ND37YTRQzGpg4z9DKe7FMfJPGkcPYZJJ5UnBF0qyb38zzQqa
-	PLess7iP+qOUIlBFtv4Ck+DZeNR3JB925Ka77bpE5dD4Yed19/05NwpI4FJ9fX0IxTxsnTtrM34
-	rWyAPK9bE1lZi7mVjwJgJYuPKhcmx2g/SOR1Fwv9gC4+VRwqwLiQsu3CvPA==
-X-Received: by 2002:a05:6a00:999:b0:8e1:2adb:635e with SMTP id d2e1a72fcca58-8f274e281dbmr10921984b3a.47.1798235361105;
-        Fri, 25 Dec 2026 13:49:21 -0800 (PST)
-Received: from swarn-linux.netbird.selfhosted (w185031.wireless.fsr.net. [64.126.185.31])
-        by smtp.gmail.com with ESMTPSA id d2e1a72fcca58-8f24628e3edsm15680415b3a.45.2026.12.25.13.49.20
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Fri, 25 Dec 2026 13:49:20 -0800 (PST)
-From: Swarn Priya <priya13swarn@gmail.com>
-To: bpf@vger.kernel.org
-Cc: eddyz87@gmail.com,
-	ast@kernel.org,
-	andrii@kernel.org,
-	daniel@iogearbox.net,
-	regressions@lists.linux.dev
-Subject: [REGRESSION] bpf: map value access with negative constant offset rejected since 7.1
-Date: Fri, 25 Dec 2026 13:48:50 -0800
-Message-ID: <20261225214850.419544-1-priya13swarn@gmail.com>
-X-Mailer: git-send-email 2.43.0
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=jqEUV61D
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id AAAC11F000D9;
+	Fri, 25 Dec 2026 22:25:58 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1798237560;
+	bh=mcilwIuX+zAXEJwq+urQOD65i0+cwzUiHlsA60dczrE=;
+	h=From:To:Cc:Subject:Date:In-Reply-To:References;
+	b=jqEUV61DkAJlCm4ttf6mBGObWyaviYlVJfhRAA82kz5pXqgOKlm6jq2dyXrwWhwZN
+	 bMT9UiGyE1wF+rRMMb3IvmwAY/PPrPcDq3rod6fagPSyKBrYBSLufITNZgj6Qk1RZi
+	 8H1ndVkfBGd9Sq2BZU6bivi6OxJHarlpDUEULq/tzAmVrgjH2uVrniXcQKdrVgpBFI
+	 TmfWvUtJbPMOgXjkahahUHlR587lA+HyoSN8PP3Tk6cz1HiT7caM6tBnMtlwwAYciE
+	 4Cnksb/875YvBzZ3g6nGqL1NNYdImyd5l0pea8UilCWY7tZ9R111WjTx/cXbWr9PWh
+	 mh5lK+088/gFA==
+From: Sasha Levin <sashal@kernel.org>
+To: Yun Wang <arsenova@a7snv.com>,
+	stable@vger.kernel.org
+Cc: Sasha Levin <sashal@kernel.org>,
+	Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
+	Luiz Augusto von Dentz <luiz.dentz@gmail.com>,
+	Marcel Holtmann <marcel@holtmann.org>,
+	Bartosz Golaszewski <brgl@kernel.org>,
+	YuanZhe Liu <25031212351@stu.xidian.edu.cn>,
+	ZhaoJinming <zhaojinming@uniontech.com>,
+	Michael McAllister <me@michaelmcallister.org>,
+	Ibrahim Abdelkader <iabdelka@qti.qualcomm.com>,
+	linux-bluetooth@vger.kernel.org,
+	linux-arm-msm@vger.kernel.org,
+	regressions@lists.linux.dev,
+	Zhao Li <enderaoelyther@gmail.com>
+Subject: Re: [PATCH 6.12.y 0/4] Bluetooth: hci_serdev: fix hang when unbinding during setup
+Date: Fri, 25 Dec 2026 17:25:48 -0500
+Message-ID: <2026-12-25-1-daily-reply-r2-0001@kernel.org>
+X-Mailer: git-send-email 2.53.0
+In-Reply-To: <20261224174346.3616894-1-arsenova@a7snv.com>
+References: <20261224174346.3616894-1-arsenova@a7snv.com>
 X-Mailing-List: regressions@lists.linux.dev
 List-Id: <regressions.lists.linux.dev>
 List-Post: <mailto:regressions@lists.linux.dev>
@@ -100,74 +72,34 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-Hello,
+On Thu, Dec 24, 2026 at 05:43:58PM +0000, Yun Wang wrote:
+> 6.12.123 has 21139b3ac62a ("Bluetooth: hci_serdev: Fix use-after-free in
+> hci_uart_unregister_device()"). It fixes the oops I reported, but now
+> unbinding hci_uart_qca while the controller setup is still running can
+> hang forever. Patch 4 fixes that and needs patches 2 and 3. Patch 1
+> keeps hci_qca from writing to the serial port after it is closed; 7.3
+> and 6.18 already have it.
 
-I found a BPF verifier regression introduced by commit 022ac0750883
-("bpf: use reg->var_off instead of reg->off for pointers"), which first
-appeared in Linux 7.1.
+Thanks for the backports and the testing.
 
-The verifier rejects the following memory access, where r7 initially
-points to the beginning of a map value:
+Patch 2 folds in the hci_serdev.c hunk of 45e28b01e4d0 ("Bluetooth:
+hci_qca: Don't use the serdev port after a failed reopen") and leaves
+out its hci_qca.c half, so a failed reopen on 6.12 still leaves
+HCI_UART_PROTO_READY set on a closed port. 6.18 and 7.3 took that commit
+whole, as a dependency of 62fd917f6d2d ("Bluetooth: hci_serdev: stop
+write_work before closing the port").
 
-  r7 += -8;
-  *(u64 *)(r7 + 8) = r1;
+Could you send a v2 of the 6.12 series that takes the hci_qca commit
+whole first, instead of folding its hunk into patch 2?
 
-The actual memory access is at offset 0 and is therefore within the
-bounds of the map value.
-The verifier reports: "R7 unbounded memory access, make sure to bounds
-check any such access".
+The 6.6 and 6.1 series wait for the 6.12 v2, since newer trees go first.
+No need to resend them unless you change them.
 
-Reproducer (XDP; map "scratch": array, 1 entry, value u64[100]):
+I also queued 54334774f6fa ("Bluetooth: hci_serdev: serialize receive
+callbacks with protocol teardown") for 6.12, 6.6 and 6.1. It touches
+hci_uart_receive_buf() only, so your v2 can sit on top of it or beside
+it.
 
-   0: r1 = 0
-   1: *(u32 *)(r10 - 4) = r1
-   2: r2 = r10
-   3: r2 += -4
-   4: r1 = scratch ll
-   6: call bpf_map_lookup_elem
-   7: if r0 == 0x0 goto pc+4
-   8: r7 = r0
-   9: r7 += -8
-  10: r1 = 1
-  11: *(u64 *)(r7 + 8) = r1
-  12: r0 = 2
-  13: exit
-
-Verifier log on bpf-next 204d9a62039b:
-
-   9: (07) r7 += -8              ; R7=map_value(map=scratch,ks=4,vs=800,imm=-8)
-  10: (b7) r1 = 1                ; R1=1
-  11: (7b) *(u64 *)(r7 +8) = r1
-  R7 unbounded memory access, make sure to bounds check any such access
-
-It looks like the problem is that the negative offset (-8) is now
-included in the register's unsigned bounds, resulting in a very large
-unsigned value. Before the commit, the constant offset was combined with
-the instruction offset before checking the memory access.
-
-I tested the same programs on the following kernels:
-
-(1) Linux v7.0: accepted
-(2) ed20a14309e0 (parent of the above commit): accepted
-(3) 022ac0750883: rejected
-(4) Latest tested bpf-next (204d9a62039b): rejected
-
-This pattern is also generated by Clang when compiling ordinary array
-loops.
-
-During my testing, I found 21 affected Elastic BPF programs per target
-configuration (63 compiled programs across three configurations).
-Elastic has already run into this on real kernels: they changed their
-code to avoid it in https://github.com/elastic/quark/pull/360 ("fixes
-kernel 7.1.2+"), without reporting it upstream.
-
-I would be happy to send the constant and variable offset cases as BPF
-selftests.
-
-Claude (Anthropic) assisted with the analysis; I verified the results
-myself.
-
-#regzbot introduced: 022ac0750883
-
+-- 
 Thanks,
-Swarn Priya
+Sasha
