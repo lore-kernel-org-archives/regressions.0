@@ -1,96 +1,101 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.128.169
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1798171488;
-	b=fkInMQv75YAt87HWk6448X1ifBIiqaTdaN3+rcocIGaedCVR2NYb/AsLFVyTH5wZCHoD
-	 rBF9hDNAJlnCp07ATYMawTS/y6yrhCf20o75Trjqz/8b0MTyIoSIPK+sCZJXfnRdsfrXB
-	 nYQq4RnBLiLK9ec8Ucp8tEJZYLboW/HouKZreql54uDdgp2eqF14oqTGCHKBGp9l2xEzd
-	 rbyR7iGBmsC1vkyDO7Tnwh83CYkjPIDJGH2CMgVs4FR0j0Ure0/+qxsE6ANX1afRyAHL4
-	 DjlzjWSJkzh+aB068MoTvE7AzqEnNdHyEXbm8uI6b8073nmXhzI3/EVPLiMgkH6Nfmg==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798171488;
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.53
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1798176863;
+	b=uXHjsXrMrHCyjD23jaFOVkdsKWEGSemcKO5izX4q40CW4Gs2I9+uWq/HxOHijsALL+xW
+	 v7ooBIDjpmHFWGoc88TElc9jRr7sYlX3vq0WsScS9HTYA+aacmwiNNeMMSGuJAfz8ZcRS
+	 a+BfjDeXNjTljN2qC5Ocf3GT+XU8L/9n5IY22/JWGB/HWGepBDVk1tHIociqZJ/wDtSe5
+	 4NHSU0DNkxVZ3D3TX7nbOwZsSDqXe3OQyGkjZgZGBHfNqN3oe8yyJO3JoPl94S5IqYZG9
+	 Z5N60tRIdKk2krejog1GKVfFzBhpz3w9maRPn/5CCew7TaF3rlEagD/YJ9FGodTAVHQ==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798176863;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:MIME-Version:From:Date:
-	 X-Gm-Features:Message-ID:Subject:To:Cc:Content-Type;
-	bh=0ywYpSxaqgm76GcPgO5Srt+i5brvJmUXEq2+J7K8mDo=;
-	b=a3vAvwVjg0tjgPEOAlks/bS9RtbxX8P58VA6s2J05SjUd6ZRNttK8s4FQzEJRhrolB9a
-	 d6LPb85xoGjT6CZnRuNj+LGs99FgXiYjZ7Vn7QdEWTQ+ZRlXEeQBSgCavjHaqpnPtbcTQ
-	 KqYetVi63l36t099YP1yjAgErfOfpLRHJxKVAkzNaIPKbj61r2OGoqKjSwhW5vyKP/SIg
-	 p3BK0Gc/Otw9in9s0w2/widG8eewVJuQN06FhglBJ9F5aV8FUAdzNcYMJtqbF2Ywk3cSd
-	 oJMHa+KSF7I9PV8KCRyeIYFh2o/Cg6ZkEMdpJVSeDpulwkcIlIuvGU87BBlcP9FFLvA==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 Date:Message-ID:From:To:Cc:Subject:In-Reply-To:References:
+	 MIME-Version:Content-Type:Content-Transfer-Encoding:
+	 Content-Disposition;
+	bh=QMqD1mvOXCrXKOlKvLCMByYmQhUtF39wsbmRc6QxQnY=;
+	b=WwErCEaaMyZ7ouvx2gxV6LsmuQJ5PD2eNycAt6yiuwn34xdzJrPMTFIllfcBCx5PIyiW
+	 a9acXiaWdH5RvmR7xTX8I+Jg8n1l0hErYTvozhkuGRYZgUq4VMTj94w0H+thm8jUbIW+b
+	 I3O9nkQXC7EY2bhhGtz1jmuYawXnXFLc6AzVM+OEKtRT5wAZNWcely+wyL8XLOkYMxnxB
+	 vvnTfemrDhPE84h5FRJVQpOf3lJJVS86UnHUE8XjpHGWsO3cCtLZTj/3jKpY0q2pr4rh+
+	 tsBhIlVyy4C6wN+utnUP6DGWEJnmL1O6QzsOJ5Cgy1imvA/J/BNqGVtmsJAISfd7MFA==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=PeLJncHk;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.128.169
-Received: from mail-yw1-f169.google.com (mail-yw1-f169.google.com [209.85.128.169])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=jnBnenJj;
+	arc=none smtp.remote-ip=74.125.82.53
+Received: from mail-dl1-f53.google.com (mail-dl1-f53.google.com [74.125.82.53])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id ED460606A31F
-	for <regressions@lists.linux.dev>; Fri, 25 Dec 2026 04:04:47 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org ED460606A31F
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D1391606A320
+	for <regressions@lists.linux.dev>; Fri, 25 Dec 2026 05:34:22 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D1391606A320
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=PeLJncHk
-Received: by mail-yw1-f169.google.com with SMTP id 00721157ae682-8b8fd3018cbso29345897b3.3
-        for <regressions@lists.linux.dev>; Thu, 24 Dec 2026 20:04:47 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1798171486; cv=none;
-        d=google.com; s=arc-20260327;
-        b=DHtknl++dQivDI881k0p7rXo8+q59FCK/rac9qt26Lrzen2wTTpS3P5BNqxYCAd3Wp
-         TmfbVrC2ElCwRgg9PC6Q3IixhxYUDkAWSDopjwYYR+Uzu1VJQWglPnPAEFHb2i229Na4
-         hm6vTb42F8cn5Iv7rvWv0lguDkTm4h/9eTAhszuz6ibepIx/5CcF1Gi5z2LckzBcpALI
-         It3TNZ0Cmdt3pn1h39TJl+vRAhU9b5Kzx5nbkt4G+tBRpHlek4ysTlDOST5EVhVKQ1Z3
-         V3t/xkEEWlKk0kN/40FGSCNTfOoyGQD/tjY/5upLlRTqHCOq63FDFQ2uSVjGaGi9eW9A
-         KSiA==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
-        h=cc:to:subject:message-id:date:from:mime-version:dkim-signature;
-        bh=0ywYpSxaqgm76GcPgO5Srt+i5brvJmUXEq2+J7K8mDo=;
-        fh=56jSFUaB5o1xEo2bBeVKE3dMv9UabJb02HOKYGgT0ZM=;
-        b=BHjyd+49lCipw5yZyuSTpAFW+YiRPny48PkYtf+aZGhtSbjoshm5Kku5/QmKwoX5Ew
-         smwFP7DvM/+zzveWw153qmiU7JkYKTzJh2k39zZsxpM0ux/DcXCodlEK8SXKA11VQ9R2
-         y+3wfgz7GFOiyQN5yv4RncEL9Sd6FFFT71/P2f26nHHPm09q0pluWhzi5U+aSroP5/J4
-         +S9z2LLzA6cDU0LvL4uc7m4FYYfTnDWfVe7n8kyUXA5HyzYUuqu2vq6tL/oFMYnSV7le
-         Fwg+gKyb9GcJypNaFkHC/jf5ULj4bUjqbhS12IVuhBOZkmQnrYgJ6xz2x+xAqGdOL+R3
-         K2Mw==;
-        darn=lists.linux.dev
-ARC-Authentication-Results: i=1; mx.google.com; arc=none
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=jnBnenJj
+Received: by mail-dl1-f53.google.com with SMTP id a92af1059eb24-1aefd1bf74aso3058371c88.1
+        for <regressions@lists.linux.dev>; Thu, 24 Dec 2026 21:34:22 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1798171486; x=1798776286; darn=lists.linux.dev;
-        h=content-type:cc:to:subject:message-id:date:from:mime-version:from
-         :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=0ywYpSxaqgm76GcPgO5Srt+i5brvJmUXEq2+J7K8mDo=;
-        b=PeLJncHkA4nmuF1xI/M4hE1aZBLQnLktpnLxta1lroqj2UhtHZhFi2y7VPn8fJPpYe
-         qsMf8B/oJZlqQlxgRtlofbiB/Bna9kyXSZP6J3ffAtW67U9IXf3JCgqNxmkDDTOBnuv3
-         A/Yn16AyonrM7dwATOa9XH/ykRL10pR63de81xbQ1LD8AYuDbfsavp17qV2F4FRAhluD
-         YevYa+vzmdRgaQvbd6xQ797Pk0CJpn0hrt2qleoT28gFG3R1OmpZ0jQ1QGejxyTPyyuS
-         YoLZMLefb+X2kpco7dStdgG2VoDbKxvmUQsVvxkeC1RnXafDwW+zZdWnHkJyTuKI01XC
-         LDXw==
+        d=gmail.com; s=20260707; t=1798176862; x=1798781662; darn=lists.linux.dev;
+        h=content-disposition:content-transfer-encoding:content-type
+         :mime-version:references:in-reply-to:subject:cc:to:from:message-id
+         :date:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=QMqD1mvOXCrXKOlKvLCMByYmQhUtF39wsbmRc6QxQnY=;
+        b=jnBnenJjkmHu/szccrMukeV3aW/YRnqSa1hlex71BbnloI/aNQyF6YqLJsK72mtajN
+         Ef/CzxboS44unXwQL9Nr03tiGfInbMUhlnVs4STsWMJEV/M2mfD23AF54pD592ULLMlc
+         F+ejhb20t6fqkXAY8QQe60utRkB8apw14LQgDw/aTnAp/0CTd/8x4mXkHX3MgEzC1qFF
+         t9Z8BgINhjxtWNAm4YXUIYbol1ypgBoUrb6u8K+xCIwy/sIKv/p/TXfUNJDJ+JHEAwkb
+         VR2DPU3YKhLpGN+tcHpPDpqe0ImtoGoITdQQvozbh2UGQTUAU91CMc9XMuUzPUt7y7z8
+         ljwg==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798171486; x=1798776286;
-        h=content-type:cc:to:subject:message-id:date:from:mime-version
-         :x-gm-gg:x-gm-message-state:from:to:cc:subject:date:message-id
+        d=1e100.net; s=20260707; t=1798176862; x=1798781662;
+        h=content-disposition:content-transfer-encoding:content-type
+         :mime-version:references:in-reply-to:subject:cc:to:from:message-id
+         :date:x-gm-gg:x-gm-message-state:from:to:cc:subject:date:message-id
          :reply-to:content-type;
-        bh=0ywYpSxaqgm76GcPgO5Srt+i5brvJmUXEq2+J7K8mDo=;
-        b=oXsBj39qAK9MgBJWzwQn54DvW2noqQde8jm/nXwMOFfo8KFmal5sAeSRhuuGYh3mPb
-         61NWXWxYZBAF+e/nIy75LAZQDSqH5s/pykwAr/IAD4SIbutFjFSZZYpmH3HEpXXXbC65
-         F8QKoEju7g6EVxu179awTwCovNobTQO2/oIrV/unXUfii9It54Bh9RqRYlI4x7uxPRHG
-         KE9H6DUZJ/bD9aJizlIbxLthut7ZYY7Tl9ki21A0Y/kBrPMkiVHb3asSoBT8NLu/dpXq
-         sRuNczotP9rppWngP7cDeelCQ9M0VXeVXcFmj3A5kvfZlJuN92e6/dGOnwuhg7AIhqRx
-         yguQ==
-X-Gm-Message-State: AB4q+uGHejG8XAfMkngdDTlROMy9pAArYPHhzxq/OlsU2k/CluHRd52m
-	3d+jq2OwMRScMJBUS1bJgBCut5vCHa0pIQYXj7DZYe3WkG0WAUlXTgmV0FaPqgxJkyYK7CPMcfD
-	VcBRLaKCGmoTOt8UtCoGh1doJV6ZxoH8=
-X-Gm-Gg: AZFdTZfQlyNLBKM1A2+9nYYojuvpztKCmO+G37OngBfvCWHMxW7B+H4GOuAbUq/oW+z
-	cvlyWJx/ka2E7vwN2g6ugBFhQsE/HVYiWMQtHpMlBYDJ6SSQxI7m1ugaVt4OiaWpHUTFv0EtZI3
-	QNM+ozHOjkNl0WR8gZ3Mqz7MyOiHIDcCthymTYJ2DtIqJ5l0P5i7eehSgAlvP9NWv7Nk10iWtTR
-	wuc3lJPzO7bl7iZuKbC4a7zNfyhj+GpKz2UO/nsWl2/ZpHzpmYRXJ2lpBpARoFX5ms1QZeutYtb
-	A/uLSlFT0N57/gxihkK7mQdCEY5VRhexu+tB/ntzQE/69+TREibKNrTvNdh8ZxpjjD1XEjEdf1S
-	htDAWRSJ8be+9X9JZZVb1JDAR/HGhhniHqVcWoqEeflMR6+sJZ+1+Xju6kIjrmViKuiHjCzv0Np
-	dzD80qTaPX3jamtaYt
-X-Received: by 2002:a05:690e:1209:b0:680:b486:e980 with SMTP id
- 956f58d0204a3-6820eb52172mr3481280d50.74.1798171486619; Thu, 24 Dec 2026
- 20:04:46 -0800 (PST)
+        bh=QMqD1mvOXCrXKOlKvLCMByYmQhUtF39wsbmRc6QxQnY=;
+        b=FemJxwPA7l+j7JlO4u/mffJsrMnJVGwJ4KF2VLichikVvLLZFNA0Bb2UZtOIPEMN64
+         apsIhKH3ze/Zuu4uZXMCSzN5dXMYp6UVZOmChg3/rki5DeMcMfpGziT0HQregD6954N5
+         x38y806pe73a6Fk2NWFOLXd2uc1Do6NCkWWY7FRjlha0KIDzyQlLhCkeBKqirbXbWrRu
+         yyZjnH8QqM/likP/ha90fBc0j0IbGcz3hw8zS6OTT466cP7bpTKmSBrCPiKTQqHdJ60d
+         Jf5L3R5Ue0rmSz76Rocogxihmyxt1ETNTNxB8xR1dH+cLr5a/OBJ6hA0Tmbik4zkQuN8
+         Xrfg==
+X-Forwarded-Encrypted: i=1; AL+hErGPgDhioM+Va7827tybbAO1wxLHhFArlN/2u3nWstWJkFkCgjCGXPvVaoLGMIuFntjiCxr/PJqVR08p3w==@lists.linux.dev
+X-Gm-Message-State: AB4q+uETa/YVCxU67LUHSUwOip8IpcrQDFjL+XNgYmt0Urb3Hg6Zxqu0
+	V9uOatJ9IZdtdTvXLIlCap7O1w9pZTB9QLMeI40FN9BvcnaphlBg4DzL
+X-Gm-Gg: AZFdTZfl3AB1A2ya1DJHPf2e/fQSFcs8BAlLPT5cJt0+OltOrKi3Ka6z2Y9KFdx7kNW
+	di2QhLx2XKpublYgvs9H1DFzwSEqmr52wSRBIDZZUiK353jto5N5d1MhO2N02dJWlE0NrG6w7QL
+	SUA59oDBhs/kJwsrWHMvUAt513/4KsvK2ixyk2YdEEPUvso78bfUBXO8GikyQO3C0G2TG4LHus/
+	/cXx1ByvOuCEdytaXyk2UYKPP1td2XQzDDTSwCMJHRR7BcEQ3y4YwSdyQQkAqRzfU4spT8obDhQ
+	25/It9RxPhMN+Xj/V4LyB4wOVPMUYfamytQkJGH1QoQxWGqRujB3yeurs8fblHt607vfHOo25eh
+	lOJmmWou8YgJDykBu1evJoZybxcOgnO3oSDgmOQsZCYStfsNvu1b9z8LDMJSsbTFELFod+q8oma
+	2lluWezSRxkUJZH7YaVIB+6idwV1Yv7cEb6gXy4hxcBSro/OL3suz5kklC87AxLSIAXz3pKYA8j
+	tHU4krQFEasw5mnO/w5+gPpKrw2m+DWYJkG+iZtD06otsp3tqrTLlfk3c+igZFLlgkX9XHJX+gx
+	RhzG7tLtXwdeW6w8gD5VnsD+lMO8qRh1vJK/NZ5WTFnbPHroJ5y3UKBaR6v0A9uF/0CHuLEu3Z8
+	1cLgDkwQ/1R5igg==
+X-Received: by 2002:a05:7023:c9e2:20b0:1c5:f60c:f87d with SMTP id a92af1059eb24-1c8b6996d15mr11785882c88.11.1798176861782;
+        Thu, 24 Dec 2026 21:34:21 -0800 (PST)
+Received: from localhost ([2a00:79e0:2ebe:8:1c59:69ec:849c:eba])
+        by smtp.gmail.com with ESMTPSA id a92af1059eb24-1c49572fea9sm44982875c88.4.2026.12.24.21.34.20
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Thu, 24 Dec 2026 21:34:21 -0800 (PST)
+Date: Thu, 24 Dec 2026 21:34:20 -0800
+Message-ID: <1b6e48b683e74efaa0781a460bfd0a87@gmail.com>
+From: Dmitry Torokhov <dmitry.torokhov@gmail.com>
+To: me@maltehorst.com
+Cc: Malte Horst <maltehorst@gmail.com>,
+	Yuan Yao <yaoyuan0329os@gmail.com>,
+	yaoyuan@linux.alibaba.com,
+	Vishnu Sankar <vishnuocv@gmail.com>,
+	Vishnu Sankar <vsankar@lenovo.com>,
+	linux-input@vger.kernel.org,
+	regressions@lists.linux.dev,
+	stable@vger.kernel.org
+Subject: Re: [REGRESSION] 7.3.8: JYT_NDT TrackPoint fails after s2idle resume on ThinkPad T14 Gen 5 AMD
+In-Reply-To: <d0686162-ea2e-4bab-ab4e-84dbe389212a@gmail.com>
+References: <c5c356b9-456b-40cb-8103-33cef0b31d31@gmail.com> <324b70e749adbbe5ef17c000013d4c89@gmail.com> <d0686162-ea2e-4bab-ab4e-84dbe389212a@gmail.com>
 X-Mailing-List: regressions@lists.linux.dev
 List-Id: <regressions.lists.linux.dev>
 List-Post: <mailto:regressions@lists.linux.dev>
@@ -100,74 +105,86 @@ List-Unsubscribe: <mailto:regressions+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:regressions+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-From: Suryansh Sijwali <suryanshss1011@gmail.com>
-Date: Thu, 24 Dec 2026 23:04:36 -0500
-X-Gm-Features: Aa3M54qLscPMEvpfqtpgodUK-gTz0S2psHS0XKLlhngTdQ8VMra39F_YD0Qzs0Q
-Message-ID: <CADM8ODZZZErUQZ1E2f6zawOxaAr-qkEs0rpCqeqUH0Q6_ytjew@mail.gmail.com>
-Subject: [REGRESSION] media: adv7180: progressive mode no longer programmed in
- 6.1.y, 6.6.y and 6.12.y
-To: stable@vger.kernel.org
-Cc: regressions@lists.linux.dev, linux-media@vger.kernel.org, 
-	sashal@kernel.org, gregkh@linuxfoundation.org, 
-	niklas.soderlund+renesas@ragnatech.se, hverkuil+cisco@kernel.org, 
-	laurent.pinchart+renesas@ideasonboard.com, lars@metafoo.de, 
-	mchehab@kernel.org
-Content-Type: text/plain; charset="UTF-8"
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: 8bit
+Content-Disposition: inline
 
-Hi,
+Hi Malte,
 
-In 6.1.y, 6.6.y and 6.12.y, setting the adv7180 subdev field to
-V4L2_FIELD_NONE no longer switches an I2P-capable chip (ADV7280,
-ADV7282 and their -M variants) to progressive output. The driver
-reports progressive, but the chip keeps sending interlaced video until
-the next suspend/resume. Mainline and 6.18.y are not affected.
+On Tue, Dec 22, 2026 at 11:49:27PM +0100, Malte Horst wrote:
+> Hi,
+>
+> I reproduced the issue on unpatched openSUSE kernel 7.3.9-1-default with 
+> i8042 debugging enabled.
+>
+> The attached log includes four s2idle cycles. After the third resume, it 
+> reports:
+>
+>    [1514.625058] psmouse serio1: Failed to enable mouse on isa0060/serio1
+>
+> The preceding f4 command has no acknowledgement in that sequence. After 
+> another suspend/resume, the TrackPoint worked again without 
+> unbinding/rebinding.
+>
+> I haven’t tested the proposed patch yet. This capture is from 7.3.9 
+> rather than the requested 7.3.8; would it be useful for investigating 
+> the same regression? I had difficulties downgrading my systems kernel 
+> version, so I would prefer keeping to my current version, if possible.
 
-Cause: the backport of 46c1e7814d1c ("media: adv7180: Do not write
-format to device in set_fmt"). It removes the register write from
-.set_fmt because ".s_stream callback already calls
-adv7180_set_field_mode()". That is true in mainline, where
-f55cd3798af8 ("media: adv7180: Power down decoder when configuring the
-device") and the patches around it come first. They were not
-backported, so in these branches .s_stream only sets a flag.
+Yes, 7.3.9 is fine, no need to downgrade to 7.3.8.
 
-91c5d7c84927 ("media: adv7180: Only validate format in querystd") has
-the same problem: after VIDIOC_SUBDEV_QUERYSTD the chip stays in
-autodetect, because nothing programs the selected standard again at
-stream start.
+The i8042 trace was very helpful. On all four resumes, reading
+press-to-select via 0xe2 0x2c in trackpoint_sync() gets ACKed and then
+never returns a data byte, hitting the 500 ms timeout every time. Right
+after that, cycle 1 loses the ACK for 0xf3 and cycle 3 loses the ACK for
+0xf4.
 
-              set_fmt     querystd    first release
-  6.1.y    b24f9769693d  a19feb139702  v6.1.159
-  6.6.y    20e3fe278b2f  98dfcb4c287b  v6.6.117
-  6.12.y   115a068cd28c  f6405d5ea261  v6.12.58
+On top of that, __psmouse_reconnect() currently ignores
+psmouse_activate() failing and leaves the device in PSMOUSE_CMD_MODE
+with timeout resync disabled, so the truncated 2-byte packet on the
+first touch after cycle 3 shifts all subsequent packets off by one byte.
 
-I do not have the hardware. I reproduced this in QEMU with the real
-driver bound to i2c-stub, reading back the registers it wrote. So this
-shows what the driver writes, not what a real chip outputs. ADV7282-M,
-VPP registers 0x55/0x5b/0xa3 after S_FMT with field=none, then stream
-on:
+Vishnu, do you happen to know if JYT_NDT TrackPoints support
+press-to-select at all?
 
-  v6.1.196, v6.6.166, v6.12.123        00 80 70  (interlaced)
-  the same with both commits reverted  80 00 00  (progressive)
-  mainline a79543c10b20                80 00 00  (progressive)
+Malte, could you please give the test patch at the bottom a spin on
+7.3.9? It drops press-to-select on JYT_NDT and makes
+__psmouse_reconnect() fail if psmouse_activate() fails. Let's try it
+without psmouse_reset() first to see if stopping the 0xe2 0x2c command
+is enough to eliminate the dropped ACKs. If it still fails, please
+capture i8042.debug=1 again.
 
-VID_SEL (0x02) after QUERYSTD, then stream on: 0x04 (autodetect) on
-the three releases, 0x54 (NTSC, as selected) with the reverts and on
-mainline.
+Thanks.
 
-Reverting both commits, querystd first, is clean on all three releases
-and builds without warnings. The alternative is to backport the
-patches that 46c1e7814d1c relies on, which is a larger change. I can
-send the reverts or the test setup if that helps.
+-- 
+Dmitry
 
-#regzbot introduced: 20e3fe278b2f
-
-I found this while working on a tool that merges stable updates into
-vendor kernels. Claude Opus 5.6 (an AI model) assisted with finding
-and testing it.
-
-If this leads to a fix, I would appreciate being credited in the commit:
-
-Reported-by: Suryansh Sijwali <suryanshss1011@gmail.com>
-
-Thanks,
-Suryansh Sijwali
+diff --git a/drivers/input/mouse/psmouse-base.c b/drivers/input/mouse/psmouse-base.c
+--- a/drivers/input/mouse/psmouse-base.c
++++ b/drivers/input/mouse/psmouse-base.c
+@@ -1703,8 +1703,10 @@ static int __psmouse_reconnect(struct serio *serio, bool fast_reconnect)
+ 	 * PS/2 devices having SMBus companions should stay disabled
+ 	 * on PS/2 side, in order to have SMBus part operable.
+ 	 */
+-	if (!psmouse->protocol->smbus_companion)
+-		psmouse_activate(psmouse);
++	if (!psmouse->protocol->smbus_companion && psmouse_activate(psmouse)) {
++		psmouse_set_state(psmouse, PSMOUSE_IGNORE);
++		goto out;
++	}
+ 
+ 	rc = 0;
+ 
+diff --git a/drivers/input/mouse/trackpoint.c b/drivers/input/mouse/trackpoint.c
+--- a/drivers/input/mouse/trackpoint.c
++++ b/drivers/input/mouse/trackpoint.c
+@@ -211,7 +211,8 @@ static bool trackpoint_is_attr_available(struct psmouse *psmouse,
+ 
+ 	return tp->variant_id == TP_VARIANT_IBM ||
+ 		attr == &psmouse_attr_sensitivity.dattr.attr ||
+-		attr == &psmouse_attr_press_to_select.dattr.attr;
++		(tp->variant_id != TP_VARIANT_JYT_NDT &&
++		 attr == &psmouse_attr_press_to_select.dattr.attr);
+ }
+ 
+ static umode_t trackpoint_is_attr_visible(struct kobject *kobj,
