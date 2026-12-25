@@ -1,70 +1,75 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=91.218.175.92
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=46.38.247.119
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798189901;
-	b=aNrXn8gOoy0pXoYvmL7Os+tMarGyBirYZw/qFeMd7tW5um1Exs16k9T4713+KzkrTVUX
-	 QWRDY1eomwE/pcomUl+HdI7bRT2SJie1v+ijndf+Y2nhtiHCExYqODsd28QeLsEYTgN2g
-	 w7PRzNrXPYZTR1TrIiXjULWq+NywnOcKNP4vJmwjVRmuL/SaV9EaDgCAB1/vp5o3kPLcp
-	 K9HtNqYspzXQXeJs28jOmSwMBsiLPjm4p+dWuyeC+i9aoJOLwpQW6RDeVl9f4JoD9hEmG
-	 cf7fDM5LBxROC7bITj11k39uB0RHEW48pujFewQRv7o9Gp6dCrDn3AZY3SGzMdJtizg==
+	t=1798190378;
+	b=M34M95+Rf0oLsgrOJl7l5ocMAP281Re4UTzRIpm04dqOEEtZ20ntutUrkM5rllTffMQh
+	 cJHzq25MW/522OjvJHUmUcu+6tl24zUw/2hu77fL3buTgPYreEj+X35iiYHWN9sNUf42o
+	 iXM/fXXsbzPMTa2uOmjYVbLiiej21PB96obCEx5GQsGoP0KJOmeLVHxhzzWs232O1WVEa
+	 jFeJlDiym9cYycn5xwPPK8eO/1fx6VLRW2QkxZXeDNRHfih8iXvXSjjwlr/LJTcNV/QFQ
+	 9ADwd84VZ+bDU+E7Ji4VY31DuUROylD/cl6pw3P7EhFvhpb1taaQVZEYmiAjSeIVe2g==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798189901;
-	h=DMARC-Filter:X-Envelope-To:DKIM-Signature:X-Envelope-To:Received:
-	 X-Mizu-Trace-ID:X-Migadu-Flow:Date:From:To:CC:Subject:In-Reply-To:
-	 References:Message-ID:MIME-Version:Content-Type:
-	 Content-Transfer-Encoding;
-	bh=9JrnFs9FxiXIpKBj24iTiM7wo8Gb+e1iB6NvYmnXyI8=;
-	b=0W4ieAolfnXuNl6pdFyaHAfIaqXdJ5yvdfhp5Tc2ZVOyTHZSqJQqiw+OcIdlg5oI4jrJ
-	 RQ/Lmb9/dm4qW9OaEcwAgrN38LQmeT558JhV3cZQPCUw/FcAe2T+cqTChQaztnQFrSAFq
-	 sy/oKjlcXeEPfVrSwF9fO9cqiMy+Hp4yHyit45lOsXMLBjBRXlHsQ6dE/5O0mCL+R0gRM
-	 Tp6pTdGLYIU8s6jB2DpPkIun4VGgNi1lKFCHtCclk0S7fz53iqqX6L7/3OspHIXGAxlK1
-	 LNipg1ATmW8dV1rOtzlvq4LkJ+olOXS9qxB+MygH3+ZAaQgAageDk2QdWE9OEL/7DDg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798190378;
+	h=DMARC-Filter:DKIM-Signature:Received:Received:X-Virus-Scanned:
+	 X-Spam-Flag:X-Spam-Score:X-Spam-Level:X-Spam-Status:Received:Received:
+	 Received-SPF:Message-ID:Date:MIME-Version:User-Agent:Subject:To:Cc:
+	 References:From:Content-Language:In-Reply-To:Content-Type:
+	 Content-Transfer-Encoding:X-PPP-Message-ID:X-Rspamd-Server:
+	 X-Rspamd-Queue-Id:X-Rspamd-Action:X-NC-CID;
+	bh=3hnCgWl/gh2H0olQ9HNIwQt+F53MTjcmhKZ2EbeQcOM=;
+	b=uGOfI6XMtijo3uI6os3Sc5/CO3GY2XWpDIpam5xE4knx7ICBPmOAz2RFaM1T3/4ksofN
+	 6tJUzTv5MEfQf/LZnGJaja+/iM36tcGr+6WlZn1f+tVA6rLxUcP4VOnUYF7E+BrN033Ny
+	 3KLYmO7VsJNDREqzGfIBjbF7aUI0BrGz2DbDmaUMa9bkjDgqqTI/3n7Tv1evRp7HQD9rQ
+	 aChmjE6FvUz6uEpp89nRNIzRNXzGl2wRVt446x1Tjzry1n/U/U3XWtP2oWPMdM5jmvWh7
+	 gRae0Nd1795r700D1q/2u8qpXTw5aOjyp7WYB+6k6W8AYi0uvE8wg4HIoPl2lg+GfRg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linux.dev;
-	spf=pass smtp.mailfrom=linux.dev;
-	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=ZI7k66ha;
-	arc=none smtp.remote-ip=91.218.175.92
-Received: from out-92.mta0.migadu.com (out-92.mta0.migadu.com [91.218.175.92])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
+	dmarc=pass header.from=leemhuis.info;
+	spf=pass smtp.mailfrom=leemhuis.info;
+	dkim=pass header.d=leemhuis.info header.i=@leemhuis.info header.a=rsa-sha256 header.s=key2 header.b=D2loBCRg;
+	arc=none smtp.remote-ip=46.38.247.119
+Received: from relay.yourmailgateway.de (relay.yourmailgateway.de [46.38.247.119])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EB2BA606A321
-	for <regressions@lists.linux.dev>; Fri, 25 Dec 2026 09:11:40 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org EB2BA606A321
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.dev
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.dev
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8B715606A68C
+	for <regressions@lists.linux.dev>; Fri, 25 Dec 2026 09:19:37 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 8B715606A68C
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=leemhuis.info
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=leemhuis.info
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=ZI7k66ha
-X-Envelope-To: regressions@lists.linux.dev
-DKIM-Signature: a=rsa-sha256; bh=KUmfjliFy7k173zV/rFn5easaqsTz5h5WGpnFpV5Im8=;
- c=simple/simple; d=linux.dev;
- h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
- t=1798189898; v=1; x=1798794698;
- b=ZI7k66hab8FByBBP+2XyBRBmcrgNCm/ULb183ziC4LpQDyQDTrvwOtDrisGUt20jW6rz391Z
- VTpGKYofoPdi8qXVtivBfvHkluOeyRabe+rFDpVaGCc1Qaczjy0EHeMAqeRD6ZURA23WyU1pwo/
- vg90IzU5rKWW004mF96fCcJY=
-X-Envelope-To: regressions@lists.linux.dev
-Received: by smtp.migadu.com with ESMTPS id 2ad41fe8174ac2ac;
-	Fri, 25 Dec 2026 09:11:38 +0000
-X-Mizu-Trace-ID: 2ad41fe8174ac2ac
-X-Migadu-Flow: FLOW_OUT
-Date: Fri, 25 Dec 2026 09:11:35 +0000
-From: Bradley Morgan <bradley.morgan@linux.dev>
-To: Danish Khateeb <danishkhateeb03@gmail.com>, Paul Moore <paul@paul-moore.com>,
- Stephen Smalley <stephen.smalley.work@gmail.com>,
- John Johansen <john.johansen@canonical.com>,
- Georgia Garcia <georgia.garcia@canonical.com>
-CC: =?UTF-8?Q?Ondrej_Mosn=C3=A1=C4=8Dek?= <omosnacek@gmail.com>,
- =?ISO-8859-1?Q?Micka=EBl_Sala=FCn?= <mic@digikod.net>,
- Christian Brauner <brauner@kernel.org>, Serge Hallyn <serge@hallyn.com>,
- "Dr. David Alan Gilbert" <linux@treblig.org>,
- Adam Williamson <adamwill@fedoraproject.org>, selinux@vger.kernel.org,
- apparmor@lists.ubuntu.com, linux-security-module@vger.kernel.org,
- regressions@lists.linux.dev, linux-kernel@vger.kernel.org
-Subject: =?US-ASCII?Q?Re=3A_=5BPATCH_1/2=5D_selinux=3A_don=27t_check_?=
- =?US-ASCII?Q?setfcap_when_creating_a_user_namespace?=
-In-Reply-To: <20261225024254.88465-1-danishkhateeb03@gmail.com>
-References: <20261225024254.88465-1-danishkhateeb03@gmail.com>
-Message-ID: <FC4EB767-6F07-45DE-BF97-C08749FBEB92@linux.dev>
+	dkim=pass (2048-bit key, unprotected) header.d=leemhuis.info header.i=@leemhuis.info header.a=rsa-sha256 header.s=key2 header.b=D2loBCRg
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=leemhuis.info;
+	s=key2; t=1798190368;
+	bh=EI/7GMLnnrSnnAgvnmzKZBQG2JmQP6jOnLwDnyUXyno=;
+	h=Date:Subject:To:Cc:References:From:In-Reply-To:From;
+	b=D2loBCRgWSXb9ZSXC4bxKLNQ/XCvbiDxHsvTljVxEaRxhCbspyLTwkuMfZ5Ae0kdq
+	 W9Cn25iDlEMPqlVi8fJzPcssYmJ6bLoTFtKYx3LFCq2d41WIXMFsKrsJTNlsRxJjUU
+	 BeJ8m3xXs8cmWjJY6ATaQdZH/KvhUsiRcusljkia6BqUK0CW6OyC4/9kvG+CZovPoM
+	 UAsTqPcBCvLKRM579huKEOgBHPmmz9DS1AlTlp4ERs++n/xr2C7FGv2blObx66lXRt
+	 7kYeMicW/fi+E5NqWouGaVhDKFHnGhCxoDF87SFpN5NWYLCcAWUPlzJJ/8PVnqRnVL
+	 hGmQBO3NS/UPQ==
+Received: from mors-relay-8404.netcup.net (localhost [127.0.0.1])
+	by mors-relay-8404.netcup.net (Postfix) with ESMTPS id 4jwgD04VNcz8CHt;
+	Fri, 25 Dec 2026 10:19:28 +0100 (CET)
+Received: from policy01-mors.netcup.net (unknown [46.38.225.35])
+	by mors-relay-8404.netcup.net (Postfix) with ESMTPS id 4jwgD03jwtz50TW;
+	Fri, 25 Dec 2026 10:19:28 +0100 (CET)
+X-Virus-Scanned: Debian amavis at policy01-mors.netcup.net
+X-Spam-Flag: NO
+X-Spam-Score: -2.901
+X-Spam-Level: 
+Received: from mxe9fb.netcup.net (unknown [10.243.12.53])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange x25519 server-signature RSA-PSS (2048 bits) server-digest SHA256)
+	(No client certificate requested)
+	by policy01-mors.netcup.net (Postfix) with ESMTPS id 4jwgD00hLlz8sh6;
+	Fri, 25 Dec 2026 10:19:28 +0100 (CET)
+Received: from [IPV6:2a02:8108:8984:1d00:a0cf:1912:4be:477f] (unknown [IPv6:2a02:8108:8984:1d00:a0cf:1912:4be:477f])
+	by mxe9fb.netcup.net (Postfix) with ESMTPSA id 974F25F762;
+	Fri, 25 Dec 2026 10:19:26 +0100 (CET)
+Authentication-Results: mxe9fb;
+        spf=pass (sender IP is 2a02:8108:8984:1d00:a0cf:1912:4be:477f) smtp.mailfrom=regressions@leemhuis.info smtp.helo=[IPV6:2a02:8108:8984:1d00:a0cf:1912:4be:477f]
+Received-SPF: pass (mxe9fb: connection is authenticated)
+Message-ID: <bbf88436-5996-483c-a2fe-4a8d94a962bb@leemhuis.info>
+Date: Fri, 25 Dec 2026 10:19:25 +0100
 X-Mailing-List: regressions@lists.linux.dev
 List-Id: <regressions.lists.linux.dev>
 List-Post: <mailto:regressions@lists.linux.dev>
@@ -74,91 +79,49 @@ List-Unsubscribe: <mailto:regressions+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:regressions+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain;
- charset=utf-8
-Content-Transfer-Encoding: 8bit
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH] drm/msm/dp: skip the link teardown after a failed enable
+To: Liviu Nicoara <lnicoara@thinkoid.org>, Burke Cates
+ <burke.cates@gmail.com>, Simona Vetter <simona@ffwll.ch>,
+ David Airlie <airlied@gmail.com>
+Cc: Abhinav Kumar <abhinav.kumar@linux.dev>,
+ Dmitry Baryshkov <dmitry.baryshkov@oss.qualcomm.com>,
+ robin.clark@oss.qualcomm.com, Yongxing Mou <yongxing.mou@oss.qualcomm.com>,
+ Jessica Zhang <jesszhan0024@gmail.com>, Sean Paul <sean@poorly.run>,
+ Marijn Suijten <marijn.suijten@somainline.org>,
+ Dmitry Baryshkov <lumag@kernel.org>, Xilin Wu <sophon@radxa.com>,
+ Gianfranco Mariotti <gianfranco.mariotti94@gmail.com>,
+ linux-arm-msm@vger.kernel.org, dri-devel@lists.freedesktop.org,
+ freedreno@lists.freedesktop.org, linux-kernel@vger.kernel.org,
+ regressions@lists.linux.dev
+References: <564c699b-394e-4111-b603-004be2e415e9@gmail.com>
+ <20261224232857.5670-1-lnicoara@thinkoid.org>
+From: Thorsten Leemhuis <regressions@leemhuis.info>
+Content-Language: de-DE, en-US
+In-Reply-To: <20261224232857.5670-1-lnicoara@thinkoid.org>
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 7bit
+X-PPP-Message-ID: <179819036756.1843958.130384844963561070@mxe9fb.netcup.net>
+X-Rspamd-Server: rspamd-worker-8401
+X-Rspamd-Queue-Id: 974F25F762
+X-Rspamd-Action: no action
+X-NC-CID: WmpWQhPxURmwUFcKzuOb2IRYkn7D6MSmmGSZrAsJwufdlOE/qdg=
 
-On 25 December 2026 02:42:53 GMT, Danish Khateeb
-<danishkhateeb03@gmail.com> wrote:
->Since commit 2397c70f7645 ("userns: Let LSMs deny the CAP_SETFCAP
->snapshot for mapping uid 0"), creating a user namespace asks the LSMs for
->CAP_SETFCAP, and if they deny it, the namespace can't map uid 0.
->
->Existing policies never had to allow that.  In Fedora, xdm_t can create
->user namespaces and has cap_userns { sys_admin }, but not setfcap, so
->bubblewrap fails there:
->
->  bwrap: setting up uid map: Operation not permitted
->
->"bwrap --dev" maps the user to uid 0 in one namespace, and then maps that
->uid 0 back to the user in a second one.  It has all capabilities in the
->first one, so this used to work.  GTK loads images in such a sandbox, so
->lightdm-gtk-greeter aborts and there is no login screen.  The check isn't
->audited, so nothing is logged either.
->
->Skip it.  Policies still control the creation of user namespaces with
->user_namespace { create }.
->
->Fixes: 2397c70f7645 ("userns: Let LSMs deny the CAP_SETFCAP snapshot for mapping uid 0")
->Reported-by: "Dr. David Alan Gilbert" <linux@treblig.org>
->Closes: https://lore.kernel.org/all/ayr3aPtaYJyujvp4@gallifrey/
-
-Reviewed-by: Bradley Morgan <bradley.morgan@linux.dev> 
-
-Whole series
-
-
->Signed-off-by: Danish Khateeb <danishkhateeb03@gmail.com>
->---
->
->Notes:
->    Checking cap_raised() first, as suggested in the report's thread, doesn't
->    help because bwrap does have CAP_SETFCAP in the first namespace.
->    
->    Reverting 2397c70f7645 would fix this too, but then a task that Landlock
->    denies CAP_SETFCAP (new in 7.5) could still map uid 0. With this series
->    that is still refused.
->    
->    2397c70f7645 is marked for stable. If it gets backported, it needs this
->    series and 8db7265b44a2, which adds CAP_OPT_USERNS_CREATE.
->    
->    Tested in a VM with Fedora 45 (selinux-policy 45.23-1, enforcing) and
->    a79543c10b20, with KASAN and lockdep:
->    
->                                      before    after
->      lightdm login screen            missing   shown
->      in xdm_t:
->        bwrap --unshare-all           ok        ok
->        bwrap --unshare-all --dev     EPERM     ok
->        unshare -r unshare -r         EPERM     ok
->    
->    The namespaces setfcap_test selftest passes, and the results of Landlock's
->    cap_test are the same before and after. I didn't look into the HDMI audio
->    problem from the report.
->    
->    An LLM was used to help with this patch.
->
-> security/selinux/hooks.c | 4 ++++
-> 1 file changed, 4 insertions(+)
->
->diff --git a/security/selinux/hooks.c b/security/selinux/hooks.c
->index 54bec0ff7680..31315f7e5e92 100644
->--- a/security/selinux/hooks.c
->+++ b/security/selinux/hooks.c
->@@ -2261,6 +2261,10 @@ static int selinux_capset(struct cred *new, const struct cred *old,
-> static int selinux_capable(const struct cred *cred, struct user_namespace
-> *ns,
-> 			   int cap, unsigned int opts)
-> {
->+	/* Policies that allow creating user namespaces may lack setfcap. */
->+	if (opts & CAP_OPT_USERNS_CREATE)
->+		return 0;
->+
-> 	return cred_has_capability(cred, cap, opts, ns == &init_user_ns);
-> }
+On 25.12.26 00:28, Liviu Nicoara wrote:
+> On Fri, 4 Dec 2026 00:58:15 -0800, Burke Cates wrote:
+>> A Tested-by would help if you find the time.
 > 
->
->base-commit: a79543c10b2022bbe6bc557a4c2f945f3b959e9e
->
+> Following up on my earlier status note: the organic
+> disp_cc_mdss_dptx1_link_clk -16 failure has now hit repeatedly on this
+> patched v7.4-rc5 kernel on Dell XPS 13 9345 (X1E80100) during external
+> [...]
+> Tested-by: Liviu Nicoara <lnicoara@thinkoid.org>
 
---- Thanks!
+Sadly this missed 7.4 final. Wondering how many people will be affected
+by this -- and if the answer is "likely quite a few or many" I wonder if
+we should we ask the stable team to pick this up rather sooner that later.
+
+Burke, Liviu, what do you think?
+
+Ciao, Thorsten
+
