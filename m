@@ -1,70 +1,94 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=103.189.189.57
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.210.179
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798234329;
-	b=BnqPtD81kv5KTZf0ffDyoGqw+HWE/04eEQUufZu2Au+C4vraDSZeDG/my7/6afNGnEcH
-	 plVYyvrAjrLMoaO075IUEjabV8NSFLyVP6UaXt6MnkgXUNnqhi5+jHcLj8GlLCHW8Djn5
-	 T8CXiv/KjmCkKGYUts/XjFJUlAYFkriLVemWKyTMVohtPKqVXxgR+Wu2P/KYwPqAxtLli
-	 ReQupftNLxnNFcL3APu06N20m4Mf4Y3jQdCzjL0uXWNgt7z+ws8uqrvubWPECggmRtAVb
-	 4D3dSCNl+53WsI/P2VEMwhaFYuXPzB1y83BrGdmf1hXW5LC4TNlaeldnNAB2pc0vymA==
+	t=1798235362;
+	b=V025u3pxR0mnlGD77ZgozcKLus5buMiLyiewR3dhb/6xT8NSsKR3vT0dAsw5IVCNkk/q
+	 NxBLRPp+u73oWNklzAd/RpqYEIq3a9ncQfeO8/bfPfg6qSXUNyTCaY+Dp9pIId5SpoXrF
+	 CvQXh6wJibrLvAsixmKWELaO/6Cwkr+cGFlJE5HAEQi2bHNAvJMFtIbvLg9KOJ8TgG/vH
+	 AOOkBw0ih2McrJmhUEiOrakKIGTNXH6GD7WDt2m26diEacEzgWyPsVzWe5Djd2h1rqyqz
+	 uP9Py36j2Tz0mAKTEO/w6fdOkI4aD8W+3TlC2bTps7C1kVmhealxX3jKZJCw6cCZOFg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798234329;
-	h=DMARC-Filter:Received:DKIM-Signature:From:To:Cc:Subject:Date:
-	 Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
+	a=rsa-sha256; c=relaxed/relaxed; t=1798235362;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
 	 Content-Transfer-Encoding;
-	bh=tHjIQmEQ/RQIAWQ3BTQK1no/TOe00F6JYNFqTbita2Q=;
-	b=UB+4PeXYp6942uhQPRzBPnUkdprm1x+yFPzgFi1Flu9npVEO6/lakF8vrzJ9D2MivwXX
-	 E2m9+14aABQHQgBxJ/VyBSbDM7362Vcdi+++PD7KOgw5kktN6KWYJktb9NMyOqXmNH03s
-	 irA01yyMRl2XAqPt9yDYqv/vanATUhjBPJ7Fga6KWGOelDyXTd7pEfv/qVL1IVTZfRTQ9
-	 w725iEekJVwKR/EFslp43eqm1zF0aqU/4zl6np2DgNBixHcKqOLw6MyLCQJhgujD8VA82
-	 K7NS56THC26nchnoIh/BGzgd3He2Qk5Go5XQuXkGdzUlJgL8zTCNXFuqD2jd9pTqnaw==
+	bh=wiXdfZ6XTcyCGnCXdSHFszW/07xzpyfFA3YXibVTYVI=;
+	b=4ffT8iK5BPScg1aAxrYZ3ipRoID4Q3zjdNO8Jya51LlvE0i47hW3FIzwfp6AVO9/6C3Y
+	 vaVHGF6nlu6SAVWqhe8lStXZmTRnZePeaRr3YDgSW8al2QxJu8FjjYuS323gHOfnz0hyo
+	 nFDeKACgurHhkPM+FcrJyzcQI+hhG3dinpuPmQ9Tf/PrV5KS9QLCJEEQpFVvE5ehI2J/c
+	 HeCysUZwQA728orFevyDGRRwtokzrM88c6+GTgrMumxaAIcZPktf73jcERDRGZOqdHuEl
+	 jq45ONmhSTcepDAHl99CYYOt6pynfe+Xx74ErsglkCf/3NQAW+2peBm9n/9Qanb/Sow==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=none header.from=ten.jp;
-	spf=pass smtp.mailfrom=ten.jp;
-	dkim=pass header.d=ten.jp header.i=@ten.jp header.a=rsa-sha256 header.s=hina header.b="jSmTnzT/";
-	arc=none smtp.remote-ip=103.189.189.57
-Received: from b.same.jp (b.same.jp [103.189.189.57])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=TXFbabR3;
+	arc=none smtp.remote-ip=209.85.210.179
+Received: from mail-pf1-f179.google.com (mail-pf1-f179.google.com [209.85.210.179])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 68694606A326
-	for <regressions@lists.linux.dev>; Fri, 25 Dec 2026 21:32:08 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 68694606A326
-Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=ten.jp
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=ten.jp
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DB211606A320
+	for <regressions@lists.linux.dev>; Fri, 25 Dec 2026 21:49:21 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org DB211606A320
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=ten.jp header.i=@ten.jp header.a=rsa-sha256 header.s=hina header.b=jSmTnzT/
-Received: from b.same.jp (localhost [127.0.0.1])
-	by b.same.jp (HAKO) with ESMTP id 3BD3E1626F0;
-	Sat, 26 Dec 2026 06:32:01 +0900 (JST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=ten.jp; h=cc:cc
-	:content-transfer-encoding:date:from:from:in-reply-to:message-id
-	:mime-version:references:reply-to:subject:subject:to:to; s=hina;
-	 bh=tHjIQmEQ/RQIAWQ3BTQK1no/TOe00F6JYNFqTbita2Q=; b=jSmTnzT/SSMc
-	Pu6VH0BBXW2Pwfuh4MA1iSr5iZgqvrjCyJnulF2bfw3H+uxhPJAT7PCFX2NRIZ5F
-	Wty4NEw5e73bV3+cP6shDXC0bXpbwvtxRAnRpEmb8ObblxL9XEl1Hs9WnbxtxhD/
-	dZPTEbhcRKNPwrqyE0O6idzHyKbc1bNIDtc5dW7mylUphRDPbMNUmI+6QepzJH1D
-	rzE3/FZgt8T4AGV6fyt2jofefO1EhmcZhcN7yJ/nxYoVAn2ClVANT7QCN431H4OK
-	WfnYVLeng32ivE+d78ywhU/8XOwNFaW6TuY/luIrP2DKhXoilAPDkpeFDKpIeceH
-	1c+jZsfs5g==
-From: haru@ten.jp
-To: Ojaswin Mujoo <ojaswin@linux.ibm.com>
-Cc: Theodore Ts'o <tytso@mit.edu>,
-	Andreas Dilger <adilger.kernel@dilger.ca>,
-	Baokun Li <libaokun@linux.alibaba.com>,
-	Jan Kara <jack@suse.cz>,
-	"Ritesh Harjani (IBM)" <ritesh.list@gmail.com>,
-	Zhang Yi <yi.zhang@huawei.com>,
-	Zhang Yi <yi.zhang@huaweicloud.com>,
-	"Jose Fernandez (Anthropic)" <jose.fernandez@linux.dev>,
-	linux-ext4@vger.kernel.org,
-	linux-kernel@vger.kernel.org,
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=TXFbabR3
+Received: by mail-pf1-f179.google.com with SMTP id d2e1a72fcca58-8f2384e6587so1454024b3a.1
+        for <regressions@lists.linux.dev>; Fri, 25 Dec 2026 13:49:21 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1798235361; x=1798840161; darn=lists.linux.dev;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=wiXdfZ6XTcyCGnCXdSHFszW/07xzpyfFA3YXibVTYVI=;
+        b=TXFbabR3iWfsuHjisBdwAqiYXLhHjH64rXzqJR7qOqo5UodlRWV84cahl2CjarzBDr
+         0+d1pFDxDiEYRrJVcvWg8JjnwodYb9QTc4js0sxwfGpNB6Zw5oIwgA3Ji8/fVkl3bNAO
+         cIOAwcNbOGjFVq0FK7taajoDcmWE2IJIhX0IXpaNMQllyWAbZtcnhBPeVSyguhkHVoYs
+         0qmPU3n5PRBU/3N4s2zwPSbMyRuIHBaCBeR+ZBznV1mBRn778Aqeb85snaZVdypuf8b4
+         iaDdicEe9cXeOAGf08+InGAx1HgpQ1R1nLMqW0OZRY2W77N8ZqU6H4I+ECjxhmML/ND/
+         G0gg==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1798235361; x=1798840161;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=wiXdfZ6XTcyCGnCXdSHFszW/07xzpyfFA3YXibVTYVI=;
+        b=p4bGOXMtsBYuKVcrRf88Tfk+9+2qh0up5ZmQhqH09MKd8I8LVmvpFb7g/rhHydNpug
+         QbIJRYy1RZfVsY6KaGHg8EbxfQ6T5ua+dW+hCs0L8goBL81F1f/JlPxvw2tuOcPJHauG
+         QoM4Lqb02kcozlT1+Uq+ZvrzlHXwpS/L4mIa7XEjYirCmUmIf36h0jKgLyVTlgQ6vlph
+         gUH2XG3Mdf4wLtmS5z7hENZ8qxJi8yPSIrJ/vlVM0E0z5sjy1tYGjr+k+NTU85AkAz/Y
+         zYrRmMpESJ0d1ypH1xOQmfHw6tSjabW2w7BIWjA+WQNso1WvAspgiCJWK2d/ZnllPHHt
+         gnDw==
+X-Forwarded-Encrypted: i=1; AL+hErFYZ57xzw6fVJSO0SSfgPLPpQZXfAkSPgt9gbPOi+QgU1bExi9txs9uyN49uhYPfZpIlHPD0G+up47cpg==@lists.linux.dev
+X-Gm-Message-State: AB4q+uHWHUxOHCXmfLKhaTBYlSvkz9V+xLacpkhSbEtAF/H4PmAkmkr3
+	h0/VQFM9/aV7VaNt1jtLS7rUwMIMNkCQtGI5cM7Bu3eG9KSmQGFHnq2r
+X-Gm-Gg: AZFdTZcPnfSFFyM2UT8xK7TuRCVnpcoSCnXgPByrcbxUxWPLMO8DxywfHc1sLlxC+9X
+	Ye0gy0BENDYZaVWCCyq0udpRKcFooPjBEcz4deWay1di9tpRSMQ0w2rOVsofDqJvaKSohHURaSv
+	AOOPfm0CRRQkI/lc5AwlhnhiEZnj5mIjeUtKn6+FdLe8999cb9VE1q4bmeBlSgvEwAT4PEZsBDt
+	LSsF5NeKveVQxWDmZYUUFfEIyerwWkCdncjd5ciQOTU5URQmSJhqcykCA+DSDo1ixtzDazuSb36
+	k77iUj31XnhG8DTRQToyBsJd3MjFSjNdyeCyckSdPdztTw8MPkIyb0gv9JmLaS19xfGKdlWuINe
+	crnt6uMbukBJLcnS9IZGz6uQieclDP7WuoOcuzVRy9lbOFVqwAjMPb8VHyJljHS85TnakcBi6lT
+	yoQmphNSI2BMG9HR/zkga4epOW7bQT3g+Oqpsl0LOlCMadsIMxbkAc60yV+W6O4IPWDXBKr36Tt
+	2X5nZiw+Yhv2kjB+GebIJsZU+w+ND37YTRQzGpg4z9DKe7FMfJPGkcPYZJJ5UnBF0qyb38zzQqa
+	PLess7iP+qOUIlBFtv4Ck+DZeNR3JB925Ka77bpE5dD4Yed19/05NwpI4FJ9fX0IxTxsnTtrM34
+	rWyAPK9bE1lZi7mVjwJgJYuPKhcmx2g/SOR1Fwv9gC4+VRwqwLiQsu3CvPA==
+X-Received: by 2002:a05:6a00:999:b0:8e1:2adb:635e with SMTP id d2e1a72fcca58-8f274e281dbmr10921984b3a.47.1798235361105;
+        Fri, 25 Dec 2026 13:49:21 -0800 (PST)
+Received: from swarn-linux.netbird.selfhosted (w185031.wireless.fsr.net. [64.126.185.31])
+        by smtp.gmail.com with ESMTPSA id d2e1a72fcca58-8f24628e3edsm15680415b3a.45.2026.12.25.13.49.20
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Fri, 25 Dec 2026 13:49:20 -0800 (PST)
+From: Swarn Priya <priya13swarn@gmail.com>
+To: bpf@vger.kernel.org
+Cc: eddyz87@gmail.com,
+	ast@kernel.org,
+	andrii@kernel.org,
+	daniel@iogearbox.net,
 	regressions@lists.linux.dev
-Subject: Re: [PATCH v3 00/14] ext4: fix endio zeroout corruption by tracking to-be-converted unwritten IOs
-Date: Sat, 26 Dec 2026 06:31:50 +0900
-Message-ID: <20261225213152.13218-1-haru@ten.jp>
-X-Mailer: git-send-email 2.50.1
-In-Reply-To: <20261220-ext4-endio-zero-bug-v3-0-4c55cd5fb5ae@linux.ibm.com>
-References: <20261220-ext4-endio-zero-bug-v3-0-4c55cd5fb5ae@linux.ibm.com>
+Subject: [REGRESSION] bpf: map value access with negative constant offset rejected since 7.1
+Date: Fri, 25 Dec 2026 13:48:50 -0800
+Message-ID: <20261225214850.419544-1-priya13swarn@gmail.com>
+X-Mailer: git-send-email 2.43.0
 X-Mailing-List: regressions@lists.linux.dev
 List-Id: <regressions.lists.linux.dev>
 List-Post: <mailto:regressions@lists.linux.dev>
@@ -76,77 +100,74 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-On Sun, Dec 20, 2026 at 01:50:12PM +0530, Ojaswin Mujoo wrote:
->   Patch 1: disable zeroout, this can be backported by distros as a quick fix
+Hello,
 
-Hi Ojaswin,
+I found a BPF verifier regression introduced by commit 022ac0750883
+("bpf: use reg->var_off instead of reg->off for pointers"), which first
+appeared in Linux 7.1.
 
-Thanks for working on this.  We build our own 7.3 packages and still hit
-the bug on 7.3.11.
+The verifier rejects the following memory access, where r7 initially
+points to the beginning of a map value:
 
-First the backport.  7.3 is a longterm kernel now, projected EOL October
-2028 [1].  On 18 November you were thinking of patch 1 plus Zhang Yi's
-POC fixes for 7.3.y.  Is that still the plan?  If so, could patch 1 get
-a stable tag in v4?
+  r7 += -8;
+  *(u64 *)(r7 + 8) = r1;
 
-If it goes that way, please also include the free count change from
-his second POC [2].  It's not in v3, and patch 1 alone wasn't enough for
-us.  We do get ENOSPC instead of a silent loss, but we also get it
-when blocks that were just freed would have been enough.  And if the
-file is opened again after the error was reported once, fsync() returns
-0.  dpkg does it that way: sync_file_range(), result ignored, then
-open() and fsync().  When we wrote files like that on 7.3.10, some were
-lost and only sync_file_range() ever returned an error.  With the count
-change on top, and Jose's exception for EXT4_MB_USE_RESERVED, every
-write went through.
+The actual memory access is at offset 0 and is therefore within the
+bounds of the map value.
+The verifier reports: "R7 unbounded memory access, make sure to bounds
+check any such access".
 
-Now the other two data-loss paths.  Line numbers are fs/ext4/ in v7.4,
-and they match a79543c10b20.
+Reproducer (XDP; map "scratch": array, 1 entry, value u64[100]):
 
-1) EDQUOT ends up in the same fallback (extents.c:3512), regardless of
-free space.  A sync direct write converts its extent in the writer's
-context, so a hard quota limit applies (workers and root are exempt).
-If the split needs a tree block and the file owner is at the limit,
-dquot_alloc_block() refuses it (mballoc.c:6284), and the rest of the
-extent gets zeroed and marked written.  A concurrent direct write still
-returns success, but the data read back is zeros.
+   0: r1 = 0
+   1: *(u32 *)(r10 - 4) = r1
+   2: r2 = r10
+   3: r2 += -4
+   4: r1 = scratch ll
+   6: call bpf_map_lookup_elem
+   7: if r0 == 0x0 goto pc+4
+   8: r7 = r0
+   9: r7 += -8
+  10: r1 = 1
+  11: *(u64 *)(r7 + 8) = r1
+  12: r0 = 2
+  13: exit
 
-From reading v3, the refused write now fails if there is another
-conversion pending in the extent, and its range stays marked (patch 8:
-"we just don't clear it at all on dio errors").  After that, any later
-write to the rest of the extent that needs a block fails too, even with
-nothing in flight.  You called these leftover marks a known trade-off on
-21 December.  That's fair if it takes an I/O error to get them, but at a
-quota limit they are not rare.
+Verifier log on bpf-next 204d9a62039b:
 
-2) Once a conversion has failed and fsync() has reported so, rewriting
-the same cached page doesn't help.  The buffer_head path, still the
-default, cleared the unwritten bit before the I/O (inode.c:2460) and
-nothing sets it again.  The buffer is still mapped, so the new write
-doesn't ask for a mapping (inode.c:1386), writeback thinks the block
-doesn't need one (inode.c:2315), and it is never converted.  fsync()
-returns 0, and after the page leaves the cache the data reads as zeros.
-Today a failed split already reaches this state if the extent ends past
-i_size, since it isn't zeroed then (extents.c:3885).  With patch 1 it
-always does.
+   9: (07) r7 += -8              ; R7=map_value(map=scratch,ks=4,vs=800,imm=-8)
+  10: (b7) r1 = 1                ; R1=1
+  11: (7b) *(u64 *)(r7 +8) = r1
+  R7 unbounded memory access, make sure to bounds check any such access
 
-Would you prefer these fixed in v4, or in separate patches?
+It looks like the problem is that the negative offset (-8) is now
+included in the register's unsigned bounds, resulting in a very large
+unsigned value. Before the commit, the constant offset was combined with
+the instruction offset before checking the memory access.
 
-We saw both in QEMU (x86-64, no KVM, 4 KiB blocks) with our 7.3.10
-packages; fs/ext4, fs/iomap and fs/quota match upstream.  For 1) we
-silently lost 38 of 156 blocks in one run and 98 in the next,
-with 98% of the filesystem free.  For 2) it was the page in all 12 files
-we tried.  We only read mainline and v3, we didn't run them.
+I tested the same programs on the following kernels:
 
-I don't have a reproducer or a patch to send. We experimented with
-always splitting before the I/O, for direct writes too, and that fixed both,
-but then writeback can fail with EDQUOT.
+(1) Linux v7.0: accepted
+(2) ed20a14309e0 (parent of the above commit): accepted
+(3) 022ac0750883: rejected
+(4) Latest tested bpf-next (204d9a62039b): rejected
 
-I used Claude for the analysis and the testing.
+This pattern is also generated by Clang when compiling ordinary array
+loops.
+
+During my testing, I found 21 affected Elastic BPF programs per target
+configuration (63 compiled programs across three configurations).
+Elastic has already run into this on real kernels: they changed their
+code to avoid it in https://github.com/elastic/quark/pull/360 ("fixes
+kernel 7.1.2+"), without reporting it upstream.
+
+I would be happy to send the constant and variable offset cases as BPF
+selftests.
+
+Claude (Anthropic) assisted with the analysis; I verified the results
+myself.
+
+#regzbot introduced: 022ac0750883
 
 Thanks,
-Haru
-
-[1] https://www.kernel.org/category/releases.html
-[2] https://lore.kernel.org/r/9be1cb3e-4417-4609-bc0d-67dcfa24aa10@huaweicloud.com
-
+Swarn Priya
