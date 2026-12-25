@@ -1,108 +1,96 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.215.180
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798166591;
-	b=Sda7XsDFDnYtkaGMhfH8kwUBjcl9JPlyRa2X5zvlAhpFKIzwZGfuPGE6QTqF+0tFN/Mx
-	 EgbiZY8XgYznKZiIDDJmf+pPtlp9tnYA/XAW9gZm8XMkAGwnp9bnrWuwnfJucSGD/WA/H
-	 pYRuR7ioSK1cjJBMfXBW9O/Ht8agvSonMu9cT7FWm9InDjI/LHlnkdQbRhI7xz4uEVc5w
-	 NRof4VZYzgjU7b77ut1yqwXq5JxL7X4zDBn6JpkCsNrJX2d4klxWz59S+TNM7IjPOYNM4
-	 el+LmQY0BcEpZJ0oCtXgqIl+2S5QoM9Ru4liXnq9EnefeLpddZSOk8u0stb6R6DbYug==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798166591;
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.128.169
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1798171488;
+	b=fkInMQv75YAt87HWk6448X1ifBIiqaTdaN3+rcocIGaedCVR2NYb/AsLFVyTH5wZCHoD
+	 rBF9hDNAJlnCp07ATYMawTS/y6yrhCf20o75Trjqz/8b0MTyIoSIPK+sCZJXfnRdsfrXB
+	 nYQq4RnBLiLK9ec8Ucp8tEJZYLboW/HouKZreql54uDdgp2eqF14oqTGCHKBGp9l2xEzd
+	 rbyR7iGBmsC1vkyDO7Tnwh83CYkjPIDJGH2CMgVs4FR0j0Ure0/+qxsE6ANX1afRyAHL4
+	 DjlzjWSJkzh+aB068MoTvE7AzqEnNdHyEXbm8uI6b8073nmXhzI3/EVPLiMgkH6Nfmg==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798171488;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
-	 MIME-Version:Content-Transfer-Encoding;
-	bh=nj1yStvUrgCNvmA2/JvyFBEBKnFKzBKZ/PrIWLemGeM=;
-	b=1FnSIAVxfN/tLPBeK0vssjL3RHfA4q5avfj8By6OO4A1fBQMbspgjzIK9rgIVPCVaGI6
-	 OeOs05OawyaizLp12oWXa2fZ+jb+k30JHiUMsdxYiyCkC9Iv9U4zPI83Fio++UW38w+ei
-	 whHv2ORQQoELMqITPXefEB4RtR1r6OIJiB6HrMYEgFPThBujYUIGxKj4kzV6n9L7fyPZ+
-	 rLnZae1UVIgyQMVhIdxON6BDmHN8JjgRm0ANk1OiqO7F5pURwqbh2IQT4ju2qMmZHFXX7
-	 reu2GnQqIXQs+cWa9LnNOd9r7HpFDHSjGveO9AXhPqsI7FHVwdoM/29IGDtFPnYaMNA==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:MIME-Version:From:Date:
+	 X-Gm-Features:Message-ID:Subject:To:Cc:Content-Type;
+	bh=0ywYpSxaqgm76GcPgO5Srt+i5brvJmUXEq2+J7K8mDo=;
+	b=a3vAvwVjg0tjgPEOAlks/bS9RtbxX8P58VA6s2J05SjUd6ZRNttK8s4FQzEJRhrolB9a
+	 d6LPb85xoGjT6CZnRuNj+LGs99FgXiYjZ7Vn7QdEWTQ+ZRlXEeQBSgCavjHaqpnPtbcTQ
+	 KqYetVi63l36t099YP1yjAgErfOfpLRHJxKVAkzNaIPKbj61r2OGoqKjSwhW5vyKP/SIg
+	 p3BK0Gc/Otw9in9s0w2/widG8eewVJuQN06FhglBJ9F5aV8FUAdzNcYMJtqbF2Ywk3cSd
+	 oJMHa+KSF7I9PV8KCRyeIYFh2o/Cg6ZkEMdpJVSeDpulwkcIlIuvGU87BBlcP9FFLvA==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b="offRAFQ/";
-	arc=none smtp.remote-ip=209.85.215.180
-Received: from mail-pg1-f180.google.com (mail-pg1-f180.google.com [209.85.215.180])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=PeLJncHk;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.128.169
+Received: from mail-yw1-f169.google.com (mail-yw1-f169.google.com [209.85.128.169])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 85C94606A321
-	for <regressions@lists.linux.dev>; Fri, 25 Dec 2026 02:43:11 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 85C94606A321
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id ED460606A31F
+	for <regressions@lists.linux.dev>; Fri, 25 Dec 2026 04:04:47 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org ED460606A31F
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=offRAFQ/
-Received: by mail-pg1-f180.google.com with SMTP id 41be03b00d2f7-ce1d4b727daso1876234a12.1
-        for <regressions@lists.linux.dev>; Thu, 24 Dec 2026 18:43:11 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=PeLJncHk
+Received: by mail-yw1-f169.google.com with SMTP id 00721157ae682-8b8fd3018cbso29345897b3.3
+        for <regressions@lists.linux.dev>; Thu, 24 Dec 2026 20:04:47 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1798171486; cv=none;
+        d=google.com; s=arc-20260327;
+        b=DHtknl++dQivDI881k0p7rXo8+q59FCK/rac9qt26Lrzen2wTTpS3P5BNqxYCAd3Wp
+         TmfbVrC2ElCwRgg9PC6Q3IixhxYUDkAWSDopjwYYR+Uzu1VJQWglPnPAEFHb2i229Na4
+         hm6vTb42F8cn5Iv7rvWv0lguDkTm4h/9eTAhszuz6ibepIx/5CcF1Gi5z2LckzBcpALI
+         It3TNZ0Cmdt3pn1h39TJl+vRAhU9b5Kzx5nbkt4G+tBRpHlek4ysTlDOST5EVhVKQ1Z3
+         V3t/xkEEWlKk0kN/40FGSCNTfOoyGQD/tjY/5upLlRTqHCOq63FDFQ2uSVjGaGi9eW9A
+         KSiA==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
+        h=cc:to:subject:message-id:date:from:mime-version:dkim-signature;
+        bh=0ywYpSxaqgm76GcPgO5Srt+i5brvJmUXEq2+J7K8mDo=;
+        fh=56jSFUaB5o1xEo2bBeVKE3dMv9UabJb02HOKYGgT0ZM=;
+        b=BHjyd+49lCipw5yZyuSTpAFW+YiRPny48PkYtf+aZGhtSbjoshm5Kku5/QmKwoX5Ew
+         smwFP7DvM/+zzveWw153qmiU7JkYKTzJh2k39zZsxpM0ux/DcXCodlEK8SXKA11VQ9R2
+         y+3wfgz7GFOiyQN5yv4RncEL9Sd6FFFT71/P2f26nHHPm09q0pluWhzi5U+aSroP5/J4
+         +S9z2LLzA6cDU0LvL4uc7m4FYYfTnDWfVe7n8kyUXA5HyzYUuqu2vq6tL/oFMYnSV7le
+         Fwg+gKyb9GcJypNaFkHC/jf5ULj4bUjqbhS12IVuhBOZkmQnrYgJ6xz2x+xAqGdOL+R3
+         K2Mw==;
+        darn=lists.linux.dev
+ARC-Authentication-Results: i=1; mx.google.com; arc=none
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1798166591; x=1798771391; darn=lists.linux.dev;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=nj1yStvUrgCNvmA2/JvyFBEBKnFKzBKZ/PrIWLemGeM=;
-        b=offRAFQ/TLkb+760schSX/osASqJot8xrqQnqQGK0AKlRcdmNARqrPUT7Vrw3RksUH
-         wf5jxX59NrZ6GZO1+9mBn7XEHL0YPWX2j1W+6/GY35NwiSP5J8gUgG9uyJ1L3JQCyQKu
-         mWpSIR4MNPKCKZP7uncFeN+oQM+J6zeKEgEP+oCVffDxNsrBiWluolEOdOU5TY+dC4iO
-         lAAjBzEXeRA9TjghYQpjoYXk6SUPejtyC0DxoAorakrLurbRAiKals6/QN4ece54F/KW
-         L6b0ow21s4e6GMFSvFXejajo7oMRbQYKcU+pBtOO1sndRc36X4sYOPtJE5ORgYMYMbmy
-         HEMQ==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798166591; x=1798771391;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
+        d=gmail.com; s=20260707; t=1798171486; x=1798776286; darn=lists.linux.dev;
+        h=content-type:cc:to:subject:message-id:date:from:mime-version:from
          :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=nj1yStvUrgCNvmA2/JvyFBEBKnFKzBKZ/PrIWLemGeM=;
-        b=ZFSkaFJIqDB63px2CZ7RYM4Tcc8jTVjkjHtYqYBtqhLcmn9Up5UbJfwHyNzVy5UNxL
-         MlXuj+ekEja7Zue+/RXhuzfoqSuiIAauJTyPOhfoyLRjOJGg+vAOuUerO6DhWTjW/mXP
-         Pqh5EioSsgeftl3LnS0vedHCtG1idEuX0KcfK81UtS1y5rgtrkNQAq0cyi1UNamDqMsZ
-         nO26VYAVhhNjEXDtu4ogxDzmwGjp6oIgrRFcEjpNfKO6ryr2BP6UiZKDzj/u08VAUxXP
-         ry9qpKmSk/uXupvrnCWJbjmO30d90V27yWEzQk2VumDC6T667eYnfGNkJrV2Fl7uqCB7
-         dIXg==
-X-Forwarded-Encrypted: i=1; AL+hErGRDPUfIJ0QYdrpr1eNaCUnfE9gKnXrve4BSc4Agf4p0yfsGRXTHIHHxQkT7k+kTsubRqlAt2lwo4jerg==@lists.linux.dev
-X-Gm-Message-State: AB4q+uFlQiy89z0IOD+7xGZM+Q3Ig5Qq/7MjLGJT9gXIcNEUAeKJsbZZ
-	OA4Kd6EH48NGKpA69wnm8Rh4tDHiER0ttofEnn4hkV6x6K7aQmCFpXiL
-X-Gm-Gg: AZFdTZfDIixln7HmGsnHWRDkJzomdKG2lgpEBhnKzWeMy8ZBSj6FuP6EK8FflQcUhGM
-	9xkLLKf0zsU2T4nlHi4YRKzCTcCzfjx3tHpADXB9vZuXfHZFZsvwsE/3btZLOWpqkkNkaiybRHc
-	Alrv+wTX0gP0gwEsjG4ZVDK19Q/7Nh2b7dx/igODu9SALvx8BMC6Ef4SVzMrRh1LLCO8Q3WN+5F
-	VWejK4ng8X8vchxWMR+/L5U9rLbY6vEA91ozrwbype46YqolI6Re8+5xFUj4YWr0aXz+NBXvcsb
-	9T8g5PIhgQLiptMKuEyjKbwbvH4fHb1rqHRUW8lLCY9KjC//bcmSv7lImpJNCyrKrly8TAVk4Oz
-	inaQNWOUUFBuPDO31rIIGBwFUWwV/10e6pqGyvkQtDBdNMshf4d6DIdnWlh9qC4u9hixKZvP/rT
-	V91T0QfMmDHzcOz5bvLDMLHxaxla+KpXCxRpJ9O9tSRFVItcPtt0mGAexBv28qsopKFBqo2GMXj
-	eFhparWNEl38oy5D5+sfc/i6dZG/qUvlrKI365wA5Cgm/ndM28I4EgACrFozLXBn5I0vCorUGdw
-	3zKG3Z1cCFY6zM5EmTcoCTH6AVzuRx3W0SuOUFHpQ+YdjNtb3vrIsJmfCdz4ccIwWoWNT6Qu9Dr
-	R3WHljiVj8kCI
-X-Received: by 2002:a05:6a21:608a:b0:424:fe1e:ecff with SMTP id adf61e73a8af0-4306be78e66mr8332113637.12.1798166590729;
-        Thu, 24 Dec 2026 18:43:10 -0800 (PST)
-Received: from archlinux ([2402:e280:3d52:6ed:433e:591b:123:597e])
-        by smtp.gmail.com with ESMTPSA id 41be03b00d2f7-ce465f05a12sm1162177a12.26.2026.12.24.18.43.04
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Thu, 24 Dec 2026 18:43:10 -0800 (PST)
-From: Danish Khateeb <danishkhateeb03@gmail.com>
-To: Paul Moore <paul@paul-moore.com>,
-	Stephen Smalley <stephen.smalley.work@gmail.com>,
-	John Johansen <john.johansen@canonical.com>,
-	Georgia Garcia <georgia.garcia@canonical.com>
-Cc: =?UTF-8?q?Ondrej=20Mosn=C3=A1=C4=8Dek?= <omosnacek@gmail.com>,
-	=?UTF-8?q?Micka=C3=ABl=20Sala=C3=BCn?= <mic@digikod.net>,
-	Christian Brauner <brauner@kernel.org>,
-	Serge Hallyn <serge@hallyn.com>,
-	Bradley Morgan <bradley.morgan@linux.dev>,
-	"Dr. David Alan Gilbert" <linux@treblig.org>,
-	Adam Williamson <adamwill@fedoraproject.org>,
-	selinux@vger.kernel.org,
-	apparmor@lists.ubuntu.com,
-	linux-security-module@vger.kernel.org,
-	regressions@lists.linux.dev,
-	linux-kernel@vger.kernel.org,
-	Danish Khateeb <danishkhateeb03@gmail.com>
-Subject: [PATCH 2/2] apparmor: don't check setfcap when creating a user namespace
-Date: Fri, 25 Dec 2026 08:12:54 +0530
-Message-ID: <20261225024254.88465-2-danishkhateeb03@gmail.com>
-X-Mailer: git-send-email 2.98.0
-In-Reply-To: <20261225024254.88465-1-danishkhateeb03@gmail.com>
-References: <20261225024254.88465-1-danishkhateeb03@gmail.com>
+        bh=0ywYpSxaqgm76GcPgO5Srt+i5brvJmUXEq2+J7K8mDo=;
+        b=PeLJncHkA4nmuF1xI/M4hE1aZBLQnLktpnLxta1lroqj2UhtHZhFi2y7VPn8fJPpYe
+         qsMf8B/oJZlqQlxgRtlofbiB/Bna9kyXSZP6J3ffAtW67U9IXf3JCgqNxmkDDTOBnuv3
+         A/Yn16AyonrM7dwATOa9XH/ykRL10pR63de81xbQ1LD8AYuDbfsavp17qV2F4FRAhluD
+         YevYa+vzmdRgaQvbd6xQ797Pk0CJpn0hrt2qleoT28gFG3R1OmpZ0jQ1QGejxyTPyyuS
+         YoLZMLefb+X2kpco7dStdgG2VoDbKxvmUQsVvxkeC1RnXafDwW+zZdWnHkJyTuKI01XC
+         LDXw==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1798171486; x=1798776286;
+        h=content-type:cc:to:subject:message-id:date:from:mime-version
+         :x-gm-gg:x-gm-message-state:from:to:cc:subject:date:message-id
+         :reply-to:content-type;
+        bh=0ywYpSxaqgm76GcPgO5Srt+i5brvJmUXEq2+J7K8mDo=;
+        b=oXsBj39qAK9MgBJWzwQn54DvW2noqQde8jm/nXwMOFfo8KFmal5sAeSRhuuGYh3mPb
+         61NWXWxYZBAF+e/nIy75LAZQDSqH5s/pykwAr/IAD4SIbutFjFSZZYpmH3HEpXXXbC65
+         F8QKoEju7g6EVxu179awTwCovNobTQO2/oIrV/unXUfii9It54Bh9RqRYlI4x7uxPRHG
+         KE9H6DUZJ/bD9aJizlIbxLthut7ZYY7Tl9ki21A0Y/kBrPMkiVHb3asSoBT8NLu/dpXq
+         sRuNczotP9rppWngP7cDeelCQ9M0VXeVXcFmj3A5kvfZlJuN92e6/dGOnwuhg7AIhqRx
+         yguQ==
+X-Gm-Message-State: AB4q+uGHejG8XAfMkngdDTlROMy9pAArYPHhzxq/OlsU2k/CluHRd52m
+	3d+jq2OwMRScMJBUS1bJgBCut5vCHa0pIQYXj7DZYe3WkG0WAUlXTgmV0FaPqgxJkyYK7CPMcfD
+	VcBRLaKCGmoTOt8UtCoGh1doJV6ZxoH8=
+X-Gm-Gg: AZFdTZfQlyNLBKM1A2+9nYYojuvpztKCmO+G37OngBfvCWHMxW7B+H4GOuAbUq/oW+z
+	cvlyWJx/ka2E7vwN2g6ugBFhQsE/HVYiWMQtHpMlBYDJ6SSQxI7m1ugaVt4OiaWpHUTFv0EtZI3
+	QNM+ozHOjkNl0WR8gZ3Mqz7MyOiHIDcCthymTYJ2DtIqJ5l0P5i7eehSgAlvP9NWv7Nk10iWtTR
+	wuc3lJPzO7bl7iZuKbC4a7zNfyhj+GpKz2UO/nsWl2/ZpHzpmYRXJ2lpBpARoFX5ms1QZeutYtb
+	A/uLSlFT0N57/gxihkK7mQdCEY5VRhexu+tB/ntzQE/69+TREibKNrTvNdh8ZxpjjD1XEjEdf1S
+	htDAWRSJ8be+9X9JZZVb1JDAR/HGhhniHqVcWoqEeflMR6+sJZ+1+Xju6kIjrmViKuiHjCzv0Np
+	dzD80qTaPX3jamtaYt
+X-Received: by 2002:a05:690e:1209:b0:680:b486:e980 with SMTP id
+ 956f58d0204a3-6820eb52172mr3481280d50.74.1798171486619; Thu, 24 Dec 2026
+ 20:04:46 -0800 (PST)
 X-Mailing-List: regressions@lists.linux.dev
 List-Id: <regressions.lists.linux.dev>
 List-Post: <mailto:regressions@lists.linux.dev>
@@ -112,53 +100,74 @@ List-Unsubscribe: <mailto:regressions+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:regressions+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+From: Suryansh Sijwali <suryanshss1011@gmail.com>
+Date: Thu, 24 Dec 2026 23:04:36 -0500
+X-Gm-Features: Aa3M54qLscPMEvpfqtpgodUK-gTz0S2psHS0XKLlhngTdQ8VMra39F_YD0Qzs0Q
+Message-ID: <CADM8ODZZZErUQZ1E2f6zawOxaAr-qkEs0rpCqeqUH0Q6_ytjew@mail.gmail.com>
+Subject: [REGRESSION] media: adv7180: progressive mode no longer programmed in
+ 6.1.y, 6.6.y and 6.12.y
+To: stable@vger.kernel.org
+Cc: regressions@lists.linux.dev, linux-media@vger.kernel.org, 
+	sashal@kernel.org, gregkh@linuxfoundation.org, 
+	niklas.soderlund+renesas@ragnatech.se, hverkuil+cisco@kernel.org, 
+	laurent.pinchart+renesas@ideasonboard.com, lars@metafoo.de, 
+	mchehab@kernel.org
+Content-Type: text/plain; charset="UTF-8"
 
-Commit 2397c70f7645 ("userns: Let LSMs deny the CAP_SETFCAP snapshot for
-mapping uid 0") also breaks AppArmor profiles that allow userns and
-sys_admin, but not setfcap.
+Hi,
 
-One of them is glycin.bwrap, which AppArmor ships for the bubblewrap
-sandbox that GTK loads images in.  bwrap can't map uid 0 in its second
-user namespace anymore, so loading an image fails, and nothing is logged
-because the check isn't audited.
+In 6.1.y, 6.6.y and 6.12.y, setting the adv7180 subdev field to
+V4L2_FIELD_NONE no longer switches an I2P-capable chip (ADV7280,
+ADV7282 and their -M variants) to progressive output. The driver
+reports progressive, but the chip keeps sending interlaced video until
+the next suspend/resume. Mainline and 6.18.y are not affected.
 
-Skip it.  Profiles still control the creation of user namespaces with
-userns rules.
+Cause: the backport of 46c1e7814d1c ("media: adv7180: Do not write
+format to device in set_fmt"). It removes the register write from
+.set_fmt because ".s_stream callback already calls
+adv7180_set_field_mode()". That is true in mainline, where
+f55cd3798af8 ("media: adv7180: Power down decoder when configuring the
+device") and the patches around it come first. They were not
+backported, so in these branches .s_stream only sets a flag.
 
-Fixes: 2397c70f7645 ("userns: Let LSMs deny the CAP_SETFCAP snapshot for mapping uid 0")
-Signed-off-by: Danish Khateeb <danishkhateeb03@gmail.com>
----
+91c5d7c84927 ("media: adv7180: Only validate format in querystd") has
+the same problem: after VIDIOC_SUBDEV_QUERYSTD the chip stays in
+autodetect, because nothing programs the selected standard again at
+stream start.
 
-Notes:
-    Found while fixing the SELinux side, I haven't seen a report for AppArmor.
-    
-    Tested in a VM by loading an SVG with glycin 2.2.6 under the unmodified
-    glycin.bwrap profile from AppArmor 5.0.2: it failed 3 out of 3 times
-    before and works 3 out of 3 times after. I used bubblewrap 0.11.2 for
-    this, because the profile doesn't allow 0.13.1 to create /proc, with or
-    without this patch.
-    
-    An LLM was used to help with this patch.
+              set_fmt     querystd    first release
+  6.1.y    b24f9769693d  a19feb139702  v6.1.159
+  6.6.y    20e3fe278b2f  98dfcb4c287b  v6.6.117
+  6.12.y   115a068cd28c  f6405d5ea261  v6.12.58
 
- security/apparmor/lsm.c | 4 ++++
- 1 file changed, 4 insertions(+)
+I do not have the hardware. I reproduced this in QEMU with the real
+driver bound to i2c-stub, reading back the registers it wrote. So this
+shows what the driver writes, not what a real chip outputs. ADV7282-M,
+VPP registers 0x55/0x5b/0xa3 after S_FMT with field=none, then stream
+on:
 
-diff --git a/security/apparmor/lsm.c b/security/apparmor/lsm.c
-index c5dab791b1a2..0162c66d7986 100644
---- a/security/apparmor/lsm.c
-+++ b/security/apparmor/lsm.c
-@@ -202,6 +202,10 @@ static int apparmor_capable(const struct cred *cred, struct user_namespace *ns,
- 	struct aa_label *label;
- 	int error = 0;
- 
-+	/* Profiles that allow creating user namespaces may lack setfcap. */
-+	if (opts & CAP_OPT_USERNS_CREATE)
-+		return 0;
-+
- 	label = aa_get_newest_cred_label(cred);
- 	if (!unconfined(label))
- 		error = aa_capable(cred, label, cap, opts);
--- 
-2.98.0
+  v6.1.196, v6.6.166, v6.12.123        00 80 70  (interlaced)
+  the same with both commits reverted  80 00 00  (progressive)
+  mainline a79543c10b20                80 00 00  (progressive)
 
+VID_SEL (0x02) after QUERYSTD, then stream on: 0x04 (autodetect) on
+the three releases, 0x54 (NTSC, as selected) with the reverts and on
+mainline.
+
+Reverting both commits, querystd first, is clean on all three releases
+and builds without warnings. The alternative is to backport the
+patches that 46c1e7814d1c relies on, which is a larger change. I can
+send the reverts or the test setup if that helps.
+
+#regzbot introduced: 20e3fe278b2f
+
+I found this while working on a tool that merges stable updates into
+vendor kernels. Claude Opus 5.6 (an AI model) assisted with finding
+and testing it.
+
+If this leads to a fix, I would appreciate being credited in the commit:
+
+Reported-by: Suryansh Sijwali <suryanshss1011@gmail.com>
+
+Thanks,
+Suryansh Sijwali
