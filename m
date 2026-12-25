@@ -1,71 +1,60 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=109.224.244.117
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798237567;
-	b=TySbvhFmvP0WCWTb3sN4fURaP6DVDQh2Fr7MB0VUmDJ9hugrvBgSxFhop9aXUebXZUR0
-	 Hw50panpWCtoO3QREm+gpUmlB6DL1clfxB7OJhFrSoQuobv3dqiXhy/oLdWCtMHdmvNRr
-	 AYWl/v1gEHRSZMKnebW8XyOfdP9bZzW+UiCeCxOUrhVc5ZjIfG8xUSylYDjcK1uGdDRyJ
-	 sdMOEAxxe0x1XDG0jv4UlFHKMWitiwvcSGfFgY0+y7pb0etHHANr+xSQQFA3DHbdmm7Vl
-	 G3K4M9DREDrCHbMWmkrddjQD+5zYrUI/UrJb7I8onZh6Zm6bBQ2gbLqViRyKnY6QXSg==
+	t=1798239049;
+	b=5lzzAOf+JfgAYOI+m8pPvhImOxE7TPYDMIhLn+yFphfepFqdcESOskD6m42iA3ECedPH
+	 sq6ag4eVhymBZvg4WYUmd26wr2kd2CbX+XueLYK/QwOZV/qxrAECXb3pY3XSyXEFdXJLr
+	 HMWJKDcgEUpcWKSDfj9iyPPeiTJHNZj34OCX/+XjNgWCNgFXJS7siSVgUhNLdurZxp0b+
+	 X6L+YvKbC7c8Is6SDdj1s6EN1N3Tx9EgzgFedFOS4N93fhlDijsmMAW8sl2KYHA3/Zk6k
+	 03JEZgtzTQeI++gCnihTkGMRxayO/HJZN4eyknFbNbQI11v5LSJPeoGss69FVQnw3tQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798237567;
-	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
-	 In-Reply-To:References:MIME-Version:Content-Type:
-	 Content-Transfer-Encoding;
-	bh=yfe5zc5/xYHetzE3bDnD1Huk5XpuJXx9h1I2v3H1eh8=;
-	b=x4ZJy4jJq8X+VnTIweUtuMgM6B5z3xBH5JF+KU3vlribp3cybvbXqgaSlkmRd1uQHaDB
-	 lRdfdoNwYKMnFHFFusNG079Hp04NUIKpEfnXfpIUmZCeuc6VMn7dLoFaqeUpKRQV1p7RW
-	 LpLGAl1APZC6mtMaG/0qLTBZyEPgmCnn9jJ7OOONIgjKbq165UmA6x6hkmYjFiuaNMzkR
-	 Nsh8hX0mkCiueznnFj7P1LfHHmTV92I9kCbQyBuVCFzXq4U5Xe1c3TegRNlIDiSIUyns2
-	 EFlzC7ZMoc3C5kFBomOQDYNaFoRbCGsQ+v76Ag+XycOp1EDPSlVn4JRt3W+YYQ0CyLA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798239049;
+	h=DMARC-Filter:DKIM-Signature:Date:To:From:Cc:Subject:Message-ID:
+	 In-Reply-To:References:Feedback-ID:X-Pm-Message-ID:MIME-Version:
+	 Content-Type:Content-Transfer-Encoding;
+	bh=pR6eEXrNAzU5yGgk7sHorpRxmpAs1o0vRUJDCujuAhc=;
+	b=sJ3ZPjQrFzPLWyspykrvXFccodm/RLgRr1IqobTVx+9IQJfUVEbRC1v8j4EFhCIxXOp0
+	 T30++cy7GuYKihBW5Z3S+A6BKNSSuEIetOB6OCMF6JIEchjyx11ctOWOr2QJfwxlfB8sp
+	 pUuUaUY3pUkWyZpQ6zq9B4gUdQxFBY1Q/G3dzEfB2vNlFBNHd3w6skLffRq+3N8gInD0z
+	 1zifpuAzaygvYnE/ZYuB9pxyFZwbWVpm3MutyIc2HFNTeoSXdbmC4CAb/GB6YsGVJLy2e
+	 CiEkR3ML+7tJ3MKtp68y75ULBLSRPIpZZuS4jv3Sikr7WHuSguKhpGY05466HVRBdXw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=h6jkreBf;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=pass header.from=a7snv.com;
+	spf=pass smtp.mailfrom=a7snv.com;
+	dkim=pass header.d=a7snv.com header.i=@a7snv.com header.a=rsa-sha256 header.s=protonmail header.b=iavXpNFY;
+	arc=none smtp.remote-ip=109.224.244.117
+Received: from mail-244117.protonmail.ch (mail-244117.protonmail.ch [109.224.244.117])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6D1F8606A31A;
-	Fri, 25 Dec 2026 22:26:07 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E9B7A606A31A
+	for <regressions@lists.linux.dev>; Fri, 25 Dec 2026 22:50:47 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E9B7A606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=a7snv.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=a7snv.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=h6jkreBf
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 26AC81F000DD;
-	Fri, 25 Dec 2026 22:26:05 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798237567;
-	bh=yfe5zc5/xYHetzE3bDnD1Huk5XpuJXx9h1I2v3H1eh8=;
-	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=h6jkreBf00HlTyuK2YGZPe/+F/eIC82EokXeBO3JDqdaLT7luYpOwDuI+6+6bA/y8
-	 2dsTKK6Ql1GFQiGfkZT5BK4LVuaNYCDAP8DKHcj0sJGMlc04PjG0xKdZSvW0zTv2yI
-	 e4rke1ogxTufjxqLjsvJKqNpjA6loRSEbia2FZ2+sByrm0qsuKJIBkMxkjFeLK0LMu
-	 ykksKBch4hMTtzMk33o5P/CB+Fjqw8+ETebLxSOwSnwdVXJP3qBd2v67vRscm6xSW9
-	 0U6hze/ltMdOMZnIyN3Ti4pqugVY2gjmUL2fx9hcFdgZAMaEHd2QLtXE+Zmfiarbif
-	 TZ5YJbRpZiKKA==
-From: Sasha Levin <sashal@kernel.org>
-To: =?UTF-8?q?Uwe=20Kleine-K=C3=B6nig?= <u.kleine-koenig@baylibre.com>,
-	Gregor Herburger <gregor.herburger@linutronix.de>
-Cc: Sasha Levin <sashal@kernel.org>,
-	Rob Herring <robh@kernel.org>,
-	Krzysztof Kozlowski <krzk+dt@kernel.org>,
-	Conor Dooley <conor+dt@kernel.org>,
-	Florian Fainelli <florian.fainelli@broadcom.com>,
-	Broadcom internal kernel review list <bcm-kernel-feedback-list@broadcom.com>,
-	Ray Jui <rjui@broadcom.com>,
-	Scott Branden <sbranden@broadcom.com>,
-	Eric Anholt <eric@anholt.net>,
-	Stefan Wahren <wahrenst@gmx.net>,
-	Dave Stevenson <dave.stevenson@raspberrypi.com>,
-	devicetree@vger.kernel.org,
-	linux-rpi-kernel@lists.infradead.org,
-	linux-arm-kernel@lists.infradead.org,
-	linux-kernel@vger.kernel.org,
-	stable@vger.kernel.org,
-	regressions@lists.linux.dev
-Subject: Re: [PATCH v4 2/2] arm64: dts: broadcom: bcm2712-d-rpi-5-b: add compatible
-Date: Fri, 25 Dec 2026 17:25:53 -0500
-Message-ID: <2026-12-25-1-daily-reply-r2-0006@kernel.org>
-X-Mailer: git-send-email 2.53.0
-In-Reply-To: <ay5oircIf0RCLGqV@monoceros>
-References: <ay5oircIf0RCLGqV@monoceros>
+	dkim=pass (2048-bit key, unprotected) header.d=a7snv.com header.i=@a7snv.com header.a=rsa-sha256 header.s=protonmail header.b=iavXpNFY
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=a7snv.com;
+	s=protonmail; t=1798239045; x=1798498245;
+	bh=pR6eEXrNAzU5yGgk7sHorpRxmpAs1o0vRUJDCujuAhc=;
+	h=Date:To:From:Cc:Subject:Message-ID:In-Reply-To:References:
+	 Feedback-ID:From:To:Cc:Date:Subject:Reply-To:Feedback-ID:
+	 Message-ID:BIMI-Selector;
+	b=iavXpNFYDfypCQWYJt0vQX8loZpxL8xMpLk+pW03apE1xALinjgIAFqpCd9qe9uoi
+	 pForCR1CHfEq3Ht1dciA8r8xU89n2G/TFLCVn1kNIgzFPRfYSiJTjvHFyFLHVhuSFu
+	 XAaOfTKvtfCXDVJ/zf2qLO8ifJABn0nuRhcAxyOD4l3ihcXfVe3VLWM5IqR1Babiln
+	 jDy0HVxUauAkiibsxsmAhbOtu351NV5I9/exiup2izIQW8v0GaYengz2GOrlFkNdHu
+	 DhCO5YyBlhlUtwPE9opMTRfjH4vRUk/OH6WVMCbDwFEEc+c7hYiXsvk0XNSyFr56uQ
+	 TrwowYYgDdLyA==
+Date: Fri, 25 Dec 2026 22:50:40 +0000
+To: Sasha Levin <sashal@kernel.org>
+From: Yun Wang <arsenova@a7snv.com>
+Cc: stable@vger.kernel.org, Greg Kroah-Hartman <gregkh@linuxfoundation.org>, Luiz Augusto von Dentz <luiz.dentz@gmail.com>, Marcel Holtmann <marcel@holtmann.org>, Bartosz Golaszewski <brgl@kernel.org>, YuanZhe Liu <25031212351@stu.xidian.edu.cn>, ZhaoJinming <zhaojinming@uniontech.com>, Michael McAllister <me@michaelmcallister.org>, Ibrahim Abdelkader <iabdelka@qti.qualcomm.com>, linux-bluetooth@vger.kernel.org, linux-arm-msm@vger.kernel.org, regressions@lists.linux.dev, Zhao Li <enderaoelyther@gmail.com>
+Subject: Re: [PATCH 6.12.y 0/4] Bluetooth: hci_serdev: fix hang when unbinding during setup
+Message-ID: <qst0RJrX7ZD-hA5F1bujqsjE9qQh3U4HSHxJsMZBAPD0hBDd5YT1JyBDAVntrYXjD8pCNTGoFFPPKSKcz8UyVp9kw9kx6M9b0kHfWvHWIRY=@a7snv.com>
+In-Reply-To: <2026-12-25-1-daily-reply-r2-0001@kernel.org>
+References: <20261224174346.3616894-1-arsenova@a7snv.com> <2026-12-25-1-daily-reply-r2-0001@kernel.org>
+Feedback-ID: 235448903:user:proton
+X-Pm-Message-ID: 73bb8301372f902100b7a527edfb35a65ab716c7
 X-Mailing-List: regressions@lists.linux.dev
 List-Id: <regressions.lists.linux.dev>
 List-Post: <mailto:regressions@lists.linux.dev>
@@ -75,26 +64,21 @@ List-Unsubscribe: <mailto:regressions+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:regressions+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 8bit
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
 
-On Fri, Dec 25, 2026 at 02:06:12PM +0100, Uwe Kleine-König wrote:
-> This patch became v7.4-rc1~162^2~19^2~7 = ef76568f5191 ("arm64: dts:
-> broadcom: bcm2712-d-rpi-5-b: add compatible"). It was also backported to
-> 7.3.x (as v7.3.6~2456 = e5038c8f5007 ("arm64: dts: broadcom:
-> bcm2712-d-rpi-5-b: add compatible"))
+On Sat, Dec 26, 2026 at 06:26 AM +0800, Sasha Levin wrote:
+> Could you send a v2 of the 6.12 series that takes the hci_qca commit
+> whole first, instead of folding its hunk into patch 2?
+>
+> The 6.6 and 6.1 series wait for the 6.12 v2, since newer trees go first.
+> No need to resend them unless you change them.
 
-6.18.y carries it as well, since v6.18.65, as bc94d4d5a346 ("arm64: dts:
-broadcom: bcm2712-d-rpi-5-b: add compatible"), so the stock firmware
-rejects the D0 dtb there too.
+Sorry, my fault. I'll send v2 of the 6.12 series first.
 
-> Patching the dtb to use brcm,bcm2712 again makes the machine boot again.
+6.6 and 6.1 have the same problem: when reopening the port fails, KASAN
+reports a use-after-free there too. So please don't take those two series
+yet, I'll send a v2 of them after the 6.12 one.
 
-We won't revert it in 7.3.y and 6.18.y alone, that would leave 7.4.y as
-the only tree with the bootloop. We'll take what mainline settles on (a
-revert, or a "brcm,bcm2712" fallback in the compatible) for 7.4, 7.3 and
-6.18 together.
-
--- 
 Thanks,
-Sasha
+Yun
