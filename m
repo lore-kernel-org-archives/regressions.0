@@ -1,75 +1,100 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=46.38.247.119
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798190378;
-	b=M34M95+Rf0oLsgrOJl7l5ocMAP281Re4UTzRIpm04dqOEEtZ20ntutUrkM5rllTffMQh
-	 cJHzq25MW/522OjvJHUmUcu+6tl24zUw/2hu77fL3buTgPYreEj+X35iiYHWN9sNUf42o
-	 iXM/fXXsbzPMTa2uOmjYVbLiiej21PB96obCEx5GQsGoP0KJOmeLVHxhzzWs232O1WVEa
-	 jFeJlDiym9cYycn5xwPPK8eO/1fx6VLRW2QkxZXeDNRHfih8iXvXSjjwlr/LJTcNV/QFQ
-	 9ADwd84VZ+bDU+E7Ji4VY31DuUROylD/cl6pw3P7EhFvhpb1taaQVZEYmiAjSeIVe2g==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798190378;
-	h=DMARC-Filter:DKIM-Signature:Received:Received:X-Virus-Scanned:
-	 X-Spam-Flag:X-Spam-Score:X-Spam-Level:X-Spam-Status:Received:Received:
-	 Received-SPF:Message-ID:Date:MIME-Version:User-Agent:Subject:To:Cc:
-	 References:From:Content-Language:In-Reply-To:Content-Type:
-	 Content-Transfer-Encoding:X-PPP-Message-ID:X-Rspamd-Server:
-	 X-Rspamd-Queue-Id:X-Rspamd-Action:X-NC-CID;
-	bh=3hnCgWl/gh2H0olQ9HNIwQt+F53MTjcmhKZ2EbeQcOM=;
-	b=uGOfI6XMtijo3uI6os3Sc5/CO3GY2XWpDIpam5xE4knx7ICBPmOAz2RFaM1T3/4ksofN
-	 6tJUzTv5MEfQf/LZnGJaja+/iM36tcGr+6WlZn1f+tVA6rLxUcP4VOnUYF7E+BrN033Ny
-	 3KLYmO7VsJNDREqzGfIBjbF7aUI0BrGz2DbDmaUMa9bkjDgqqTI/3n7Tv1evRp7HQD9rQ
-	 aChmjE6FvUz6uEpp89nRNIzRNXzGl2wRVt446x1Tjzry1n/U/U3XWtP2oWPMdM5jmvWh7
-	 gRae0Nd1795r700D1q/2u8qpXTw5aOjyp7WYB+6k6W8AYi0uvE8wg4HIoPl2lg+GfRg==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=leemhuis.info;
-	spf=pass smtp.mailfrom=leemhuis.info;
-	dkim=pass header.d=leemhuis.info header.i=@leemhuis.info header.a=rsa-sha256 header.s=key2 header.b=D2loBCRg;
-	arc=none smtp.remote-ip=46.38.247.119
-Received: from relay.yourmailgateway.de (relay.yourmailgateway.de [46.38.247.119])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.214.181
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1798195351;
+	b=hCfD2TRBQc1E6mcNy2mN0fgE80dQUQ5apsCHCNucsa9jzWSz8OxzKoGG/Bm5qzLy1oQC
+	 Q2rCsQ7sdOrsUwHjZfJjgUnAAYvFWmPNzCEWvw5oWKqdvuCqEe1mAkCR3tjuqqSSkFg0q
+	 vi8hQEKIfXC6PZOBRTya3C6C8O/57pOeuSy0rs+nghQvdDGOuzwftxUTiYBJGtDOgQ4lg
+	 kSjRNSGUoh6gIjHe2n9pewjipmZRDccVt5UplK/w3h62W5c1jxDiUFFx6efp4rQpRIbiw
+	 qEUljkcx9eM5SOQUot5qbFzp/smFYhmjZmOtFUqZ2wAybR6qSMi4ETGVUVPxsJ6EVrQ==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798195351;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
+	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
+	 Message-ID:Subject:To:Cc:Content-Type;
+	bh=sjDzlIN3b/URvHVWPhQ+G6L5KFN1VXcU4MnctxSw1Rw=;
+	b=Tws7u/lxpaYTOx6D08Lmo3+R50ll/Hilaj9J8Zef0AkGrDKRd3NWLvdKvMErHm1Lpy0p
+	 Y9wG38/vIqqUuNVUAjFg49LueSBInO/brZya4sjSS4nkWNDTeWaD+OOpOljTs1KvSLRHd
+	 aZ9Jo5kQe1KeQD0+bVC5VcAq7PaAW+TPBanDLLpRailhIlse9CB+tMVl9wzdOS2yjaI7N
+	 2BCxmqPObNziakhilSwRvd6w4M889NXvWKWynErXn0TQJPzGra4eRFdN46gL2o3orkwvk
+	 Jib9eiB1HmIEPinYhvsBqVU8KXoYQ79dAuaFYhjlMQSgPeBt/dLIcL7SgBwQfgiF6oA==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=cD8hMfJp;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.214.181
+Received: from mail-pl1-f181.google.com (mail-pl1-f181.google.com [209.85.214.181])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8B715606A68C
-	for <regressions@lists.linux.dev>; Fri, 25 Dec 2026 09:19:37 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 8B715606A68C
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=leemhuis.info
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=leemhuis.info
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 91048606A31F
+	for <regressions@lists.linux.dev>; Fri, 25 Dec 2026 10:42:31 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 91048606A31F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=leemhuis.info header.i=@leemhuis.info header.a=rsa-sha256 header.s=key2 header.b=D2loBCRg
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=leemhuis.info;
-	s=key2; t=1798190368;
-	bh=EI/7GMLnnrSnnAgvnmzKZBQG2JmQP6jOnLwDnyUXyno=;
-	h=Date:Subject:To:Cc:References:From:In-Reply-To:From;
-	b=D2loBCRgWSXb9ZSXC4bxKLNQ/XCvbiDxHsvTljVxEaRxhCbspyLTwkuMfZ5Ae0kdq
-	 W9Cn25iDlEMPqlVi8fJzPcssYmJ6bLoTFtKYx3LFCq2d41WIXMFsKrsJTNlsRxJjUU
-	 BeJ8m3xXs8cmWjJY6ATaQdZH/KvhUsiRcusljkia6BqUK0CW6OyC4/9kvG+CZovPoM
-	 UAsTqPcBCvLKRM579huKEOgBHPmmz9DS1AlTlp4ERs++n/xr2C7FGv2blObx66lXRt
-	 7kYeMicW/fi+E5NqWouGaVhDKFHnGhCxoDF87SFpN5NWYLCcAWUPlzJJ/8PVnqRnVL
-	 hGmQBO3NS/UPQ==
-Received: from mors-relay-8404.netcup.net (localhost [127.0.0.1])
-	by mors-relay-8404.netcup.net (Postfix) with ESMTPS id 4jwgD04VNcz8CHt;
-	Fri, 25 Dec 2026 10:19:28 +0100 (CET)
-Received: from policy01-mors.netcup.net (unknown [46.38.225.35])
-	by mors-relay-8404.netcup.net (Postfix) with ESMTPS id 4jwgD03jwtz50TW;
-	Fri, 25 Dec 2026 10:19:28 +0100 (CET)
-X-Virus-Scanned: Debian amavis at policy01-mors.netcup.net
-X-Spam-Flag: NO
-X-Spam-Score: -2.901
-X-Spam-Level: 
-Received: from mxe9fb.netcup.net (unknown [10.243.12.53])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange x25519 server-signature RSA-PSS (2048 bits) server-digest SHA256)
-	(No client certificate requested)
-	by policy01-mors.netcup.net (Postfix) with ESMTPS id 4jwgD00hLlz8sh6;
-	Fri, 25 Dec 2026 10:19:28 +0100 (CET)
-Received: from [IPV6:2a02:8108:8984:1d00:a0cf:1912:4be:477f] (unknown [IPv6:2a02:8108:8984:1d00:a0cf:1912:4be:477f])
-	by mxe9fb.netcup.net (Postfix) with ESMTPSA id 974F25F762;
-	Fri, 25 Dec 2026 10:19:26 +0100 (CET)
-Authentication-Results: mxe9fb;
-        spf=pass (sender IP is 2a02:8108:8984:1d00:a0cf:1912:4be:477f) smtp.mailfrom=regressions@leemhuis.info smtp.helo=[IPV6:2a02:8108:8984:1d00:a0cf:1912:4be:477f]
-Received-SPF: pass (mxe9fb: connection is authenticated)
-Message-ID: <bbf88436-5996-483c-a2fe-4a8d94a962bb@leemhuis.info>
-Date: Fri, 25 Dec 2026 10:19:25 +0100
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=cD8hMfJp
+Received: by mail-pl1-f181.google.com with SMTP id d9443c01a7336-2f76bb5e893so26618835ad.2
+        for <regressions@lists.linux.dev>; Fri, 25 Dec 2026 02:42:31 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1798195351; cv=none;
+        d=google.com; s=arc-20260327;
+        b=FFWgGx0+d58QAfCp1jiFiMKOn+EjYNyGFe6hXOmBUja2dBUNmolPA3+KlIfTKEySYD
+         VaqLDfLjZaIhkXUPnZAIOLE0fJf+WM9fCl3xZbiDolM+dk13JSHoGZiEDdpBDrSXxcm/
+         EAXBimS+AcyGdWYjw73HCq8KMIrQOKSDtIjJbdLpHsQm+jcLOYFUCF7eICwKeAsDJZCT
+         iSrzo2PlS1h5HACAV5gq4iU6A2WbEY3hPVxNqsx6gr2NbHpvVUGcgMz8sAJ5S2HJ4VkQ
+         XId77llUJVwZrjV0Ng8BI9oN3MOLyfnQBjl4bMCKMS2+QeNPEinbZz+OTJl8R9HhB3ux
+         CltQ==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
+        h=cc:to:subject:message-id:date:from:in-reply-to:references
+         :mime-version:dkim-signature;
+        bh=sjDzlIN3b/URvHVWPhQ+G6L5KFN1VXcU4MnctxSw1Rw=;
+        fh=xiQFdpqWAnv8fL6C/vW0e0lGmFAJHz2BUPyl05goWJ4=;
+        b=PvkWrS7jxnTuQwE2RIcuPlwIYH0s9x6vA/f3XCXv4g2XT07YnBl3p5oFpCL17C5s15
+         Pu7NBEB45EUYZPJgwBNtVTirUAn05iBc106OXeaRX79cOmOYKUu94NOd0HJVJiPUE4ty
+         ZC3jTgu9SPneq35Lif9CFWPf3g1DB6ra92O9l4BrZrx0ioriHpSOQdEBEFZNcMcq40ba
+         CWT2es+l26YenfxaCYt//0J085IWmVicw2BisQoDxeoQGM1S8r5AkrkdK1plxa+Rxjhx
+         kMcHdB6E65rlGn5WGnacrNzz5eQgiBJLeQR3RZVqsQ5cgl8tK02QRxjW7tA89I2F9Po/
+         S2Vw==;
+        darn=lists.linux.dev
+ARC-Authentication-Results: i=1; mx.google.com; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1798195351; x=1798800151; darn=lists.linux.dev;
+        h=content-type:cc:to:subject:message-id:date:from:in-reply-to
+         :references:mime-version:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=sjDzlIN3b/URvHVWPhQ+G6L5KFN1VXcU4MnctxSw1Rw=;
+        b=cD8hMfJpc/g6BBWsMJikES2zc+WhSHbVE9kwDA07McdPIqD3Am8s3pPENxxIaZbCk1
+         isbe3LEHqlxTXGxrKlSW6TAseXOYGdADHLm1H0QjyR9U3xMkvcy2VMob7Qd30Tu8DwTg
+         /JCOzWfVBnRT9pWaCl/h/v1783+HkYaoMfvy9DBMzuNj55/GVbqWhdeIwbrMfcIv+Df/
+         omXT+yTQRnm9E04E83El7g1ud2xnQyBw0JJ/0AiD1/hFx+CvRShvQ4HfzL6QkPTvj+aW
+         I4AwQZ8NcEGOFWWnewxUjm7xJ4IgXr3UMd0bdA7HHa68ULgGvBpaa6TWis3KYD5RhlC8
+         KwoQ==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1798195351; x=1798800151;
+        h=content-type:cc:to:subject:message-id:date:from:in-reply-to
+         :references:mime-version:x-gm-gg:x-gm-message-state:from:to:cc
+         :subject:date:message-id:reply-to:content-type;
+        bh=sjDzlIN3b/URvHVWPhQ+G6L5KFN1VXcU4MnctxSw1Rw=;
+        b=f8ilvGlyFhdzlfwNeK7Cqej5RQNNju0oi2cPH2V85MTi/qyXSlgh9BE/q20214Uju+
+         5eqs0U//j/BMHy1ZW6xwwx83XiCvVhSQP+8oeB61e55ZBHwh/GYIJxPrVgBb8SAw/xmv
+         8FjAiGgBQnnQKI1tkf2+GjSoOYA6dSlN/s4QyIJy6ymIW/rrJNN1QLpAAhxwQinqsVQu
+         GPVczAexT3yBXbaitIRzqB6nofGyUWSPasrIvHaUUeBBJCGrHYc6DhAmizGSNGu0tdQ1
+         ByTjZnq98a4+a38XMbgPokvMK6nvdzmbV7+heenzhK1P69sl8sjI10MVCPs1ISyZaH1O
+         LD4A==
+X-Forwarded-Encrypted: i=1; AL+hErE3BrNfnFhD3Ww4RhzO9W7g0SpIqLXKOco+VW0X+TbVjuzxR6pbvnXGBhC8SzgP7CXl3uP01pEZmln2uw==@lists.linux.dev
+X-Gm-Message-State: AB4q+uEMAT8nDaWvM3ab2DW69/SfsseDTXtLNKd6yKG999pxv9bRIBJF
+	UN3z2wyT6o/rJM/sIORsPIxasVdUNLYyyX2DCUW1CK2il6jz9Y/AbPqNJE/0//6Odrpmr9a4gPz
+	fAnMGVhMxOEAxKNzAjNNTcIxGybNCY68=
+X-Gm-Gg: AZFdTZcnibAcVoiVppYligvZTogVI/AxM8LCF1nRotLbkWAlxhuid6bVpjXipJ562ZI
+	p+TUnJPfIvo1cFxcdKvXI4y7mC8cH/CRhs2MsYRIc0w8N8EaxvAtSGq59IpTrnKA0tbvJ3AEwud
+	4dCpe+38ta3q9hBxet3vJR8fd8R7luBR5xQnjQvcnPQNqcEkBRIJ7l9LFwQkDzSFh3sr8FPJGBa
+	XRUKPpE1dhGsqBeQ19aIsDb8dw+lbLd8ITJkwN5XRKJHhBXbti9fJN2T9JnAWmqcYog9lafH+uu
+	kynRUpBJKFBDQ59QOWCnxkl3tri+eZOnNof1iR3Q0A+VsC2hXTxSJdChjDk+s3I8ITCIkApwg9V
+	JdO+4dU4ZQ1Oh8vxtql0o0I9UGCwunPhqW2qzfBG7lCzYYrQPtZSRAspTRwzcO5a4/jMke40e/L
+	iN0XfJEUYzJQCMC+zboSr3tneRbAvUh5mCiw==
+X-Received: by 2002:a17:902:ea0e:b0:2f0:3c38:9133 with SMTP id
+ d9443c01a7336-2f77236efa2mr96059565ad.43.1798195350832; Fri, 25 Dec 2026
+ 02:42:30 -0800 (PST)
 X-Mailing-List: regressions@lists.linux.dev
 List-Id: <regressions.lists.linux.dev>
 List-Post: <mailto:regressions@lists.linux.dev>
@@ -79,49 +104,27 @@ List-Unsubscribe: <mailto:regressions+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:regressions+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH] drm/msm/dp: skip the link teardown after a failed enable
-To: Liviu Nicoara <lnicoara@thinkoid.org>, Burke Cates
- <burke.cates@gmail.com>, Simona Vetter <simona@ffwll.ch>,
- David Airlie <airlied@gmail.com>
-Cc: Abhinav Kumar <abhinav.kumar@linux.dev>,
- Dmitry Baryshkov <dmitry.baryshkov@oss.qualcomm.com>,
- robin.clark@oss.qualcomm.com, Yongxing Mou <yongxing.mou@oss.qualcomm.com>,
- Jessica Zhang <jesszhan0024@gmail.com>, Sean Paul <sean@poorly.run>,
- Marijn Suijten <marijn.suijten@somainline.org>,
- Dmitry Baryshkov <lumag@kernel.org>, Xilin Wu <sophon@radxa.com>,
- Gianfranco Mariotti <gianfranco.mariotti94@gmail.com>,
- linux-arm-msm@vger.kernel.org, dri-devel@lists.freedesktop.org,
- freedreno@lists.freedesktop.org, linux-kernel@vger.kernel.org,
- regressions@lists.linux.dev
-References: <564c699b-394e-4111-b603-004be2e415e9@gmail.com>
- <20261224232857.5670-1-lnicoara@thinkoid.org>
-From: Thorsten Leemhuis <regressions@leemhuis.info>
-Content-Language: de-DE, en-US
-In-Reply-To: <20261224232857.5670-1-lnicoara@thinkoid.org>
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 7bit
-X-PPP-Message-ID: <179819036756.1843958.130384844963561070@mxe9fb.netcup.net>
-X-Rspamd-Server: rspamd-worker-8401
-X-Rspamd-Queue-Id: 974F25F762
-X-Rspamd-Action: no action
-X-NC-CID: WmpWQhPxURmwUFcKzuOb2IRYkn7D6MSmmGSZrAsJwufdlOE/qdg=
+References: <6b9ab8fa-b483-46fa-bb93-6940b4b578f7@floating-gate.com>
+In-Reply-To: <6b9ab8fa-b483-46fa-bb93-6940b4b578f7@floating-gate.com>
+From: Pablo Mazzini <pmazzini@gmail.com>
+Date: Fri, 25 Dec 2026 10:42:03 +0000
+X-Gm-Features: Aa3M54pJkzZnIFTCzFylSaz0MTqLRHDtLeX_s-GCGkJTIhgrBe9vg5fmhdi3-GY
+Message-ID: <CAAxh=jvMzahSh-jYtq942aigQ-JCJwD5c2KFPoHo3UDew+Sj4w@mail.gmail.com>
+Subject: Re: [REGRESSION] Linux 7.3.11 boot failure on Radxa Cubie A5E due to
+ missing pinctrl fix
+To: Kanta Imai <work@floating-gate.com>
+Cc: stable@vger.kernel.org, gregkh@linuxfoundation.org, 
+	regressions@lists.linux.dev, linux-sunxi@lists.linux.dev, 
+	linux-gpio@vger.kernel.org, linusw@kernel.org, sashal@kernel.org
+Content-Type: text/plain; charset="UTF-8"
 
-On 25.12.26 00:28, Liviu Nicoara wrote:
-> On Fri, 4 Dec 2026 00:58:15 -0800, Burke Cates wrote:
->> A Tested-by would help if you find the time.
-> 
-> Following up on my earlier status note: the organic
-> disp_cc_mdss_dptx1_link_clk -16 failure has now hit repeatedly on this
-> patched v7.4-rc5 kernel on Dell XPS 13 9345 (X1E80100) during external
-> [...]
-> Tested-by: Liviu Nicoara <lnicoara@thinkoid.org>
+On Fri, Dec 25, 2026 at 5:36 AM Kanta Imai <work@floating-gate.com> wrote:
+> Could e7876aaca263 be reverted in 7.3.y until the corresponding
+> pinctrl fix can be backported?
 
-Sadly this missed 7.4 final. Wondering how many people will be affected
-by this -- and if the answer is "likely quite a few or many" I wonder if
-we should we ask the stable team to pick this up rather sooner that later.
+Yes. The three patches of the series need to go together, but only
+the DT one was picked for stable, so it is better to revert it.
+6.18.y has the same problem (123a453356bc), please revert it there
+too.
 
-Burke, Liviu, what do you think?
-
-Ciao, Thorsten
-
+Thanks for the report and the bisection.
