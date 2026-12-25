@@ -1,101 +1,77 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.53
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.210.173
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798176863;
-	b=uXHjsXrMrHCyjD23jaFOVkdsKWEGSemcKO5izX4q40CW4Gs2I9+uWq/HxOHijsALL+xW
-	 v7ooBIDjpmHFWGoc88TElc9jRr7sYlX3vq0WsScS9HTYA+aacmwiNNeMMSGuJAfz8ZcRS
-	 a+BfjDeXNjTljN2qC5Ocf3GT+XU8L/9n5IY22/JWGB/HWGepBDVk1tHIociqZJ/wDtSe5
-	 4NHSU0DNkxVZ3D3TX7nbOwZsSDqXe3OQyGkjZgZGBHfNqN3oe8yyJO3JoPl94S5IqYZG9
-	 Z5N60tRIdKk2krejog1GKVfFzBhpz3w9maRPn/5CCew7TaF3rlEagD/YJ9FGodTAVHQ==
+	t=1798178227;
+	b=KcqtLb5p1vYYWVT+PO95kzM6pdKT3iGqkhWPZsAZubOLTdapabYarG8XymBgkQQOxyo8
+	 4O90i5JsyX7cc9azdbIKQ40coyRZWWpWEA91F2i8y81Yx3YIxL/gV1cdQJor5Y7qQdoqe
+	 epMGGFAferh1QoNUEjEySsu0l2L4qLRE+yfEbQvJGxN6sWHq6EMtFejcghWSEJoB7zPU7
+	 Kn2aW415HBW8Ww/HL97iN5UyqP2CTS6judugs/+dUF1jLtqAX7gPYY/fWSR1q0xCzwysf
+	 HdeRZ2I4T49VxrOhBOBAAfeOSSj/Ntv+dyxYvPjJzOMVDj08zlHQTUWQBVMSSiYZqyw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798176863;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 Date:Message-ID:From:To:Cc:Subject:In-Reply-To:References:
-	 MIME-Version:Content-Type:Content-Transfer-Encoding:
-	 Content-Disposition;
-	bh=QMqD1mvOXCrXKOlKvLCMByYmQhUtF39wsbmRc6QxQnY=;
-	b=WwErCEaaMyZ7ouvx2gxV6LsmuQJ5PD2eNycAt6yiuwn34xdzJrPMTFIllfcBCx5PIyiW
-	 a9acXiaWdH5RvmR7xTX8I+Jg8n1l0hErYTvozhkuGRYZgUq4VMTj94w0H+thm8jUbIW+b
-	 I3O9nkQXC7EY2bhhGtz1jmuYawXnXFLc6AzVM+OEKtRT5wAZNWcely+wyL8XLOkYMxnxB
-	 vvnTfemrDhPE84h5FRJVQpOf3lJJVS86UnHUE8XjpHGWsO3cCtLZTj/3jKpY0q2pr4rh+
-	 tsBhIlVyy4C6wN+utnUP6DGWEJnmL1O6QzsOJ5Cgy1imvA/J/BNqGVtmsJAISfd7MFA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798178227;
+	h=DMARC-Filter:Received:X-Google-DKIM-Signature:X-Forwarded-Encrypted:
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:Received:
+	 X-Forwarded-Encrypted:X-Received:MIME-Version:From:Date:
+	 X-Gmail-Original-Message-ID:X-Gm-Features:Message-ID:Subject:To:Cc:
+	 Content-Type;
+	bh=2YuV4T/S3ymqyisSXL7/GUMd9DPx0O2/8OTjV7s6UKc=;
+	b=a/zmTzX0iL1vrDXvzZ6+/hLOKodpwiNLkuCum7KIvPvv8Ps/dvbrEGHlA+5DbEYY7wlA
+	 RQK13exVeAkZWqgC4rhSGv6+CaiBZOb5T9uHR5gQL6fgU16aHAoVwP5XXKBqikCXSBKBE
+	 juEf7E0yW/TbuAPVgaslJBB4MfvuHXU2lS1n4qhP5UmKytDYFz45GNJoDcJJMHtpu4h/Q
+	 En9r0R7QKkSVuDbqZLUYhTwiToMmKdgPqkIZ7elJ8/mSOy25G8LWbZA6KZsxb0gOZuIAy
+	 /0a8Ep8uPBk/o4s2g03bLL+t+ayB76MUC2kqc6Do8btCLLlbiNwJqz1j6Re8B277Pjg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
+	dmarc=fail header.from=floating-gate.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=jnBnenJj;
-	arc=none smtp.remote-ip=74.125.82.53
-Received: from mail-dl1-f53.google.com (mail-dl1-f53.google.com [74.125.82.53])
+	arc=none smtp.remote-ip=209.85.210.173
+Received: from mail-pf1-f173.google.com (mail-pf1-f173.google.com [209.85.210.173])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D1391606A320
-	for <regressions@lists.linux.dev>; Fri, 25 Dec 2026 05:34:22 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D1391606A320
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C4FBF606A31A
+	for <regressions@lists.linux.dev>; Fri, 25 Dec 2026 05:57:06 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C4FBF606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=fail (p=none dis=none) header.from=floating-gate.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=jnBnenJj
-Received: by mail-dl1-f53.google.com with SMTP id a92af1059eb24-1aefd1bf74aso3058371c88.1
-        for <regressions@lists.linux.dev>; Thu, 24 Dec 2026 21:34:22 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1798176862; x=1798781662; darn=lists.linux.dev;
-        h=content-disposition:content-transfer-encoding:content-type
-         :mime-version:references:in-reply-to:subject:cc:to:from:message-id
-         :date:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=QMqD1mvOXCrXKOlKvLCMByYmQhUtF39wsbmRc6QxQnY=;
-        b=jnBnenJjkmHu/szccrMukeV3aW/YRnqSa1hlex71BbnloI/aNQyF6YqLJsK72mtajN
-         Ef/CzxboS44unXwQL9Nr03tiGfInbMUhlnVs4STsWMJEV/M2mfD23AF54pD592ULLMlc
-         F+ejhb20t6fqkXAY8QQe60utRkB8apw14LQgDw/aTnAp/0CTd/8x4mXkHX3MgEzC1qFF
-         t9Z8BgINhjxtWNAm4YXUIYbol1ypgBoUrb6u8K+xCIwy/sIKv/p/TXfUNJDJ+JHEAwkb
-         VR2DPU3YKhLpGN+tcHpPDpqe0ImtoGoITdQQvozbh2UGQTUAU91CMc9XMuUzPUt7y7z8
-         ljwg==
+Received: by mail-pf1-f173.google.com with SMTP id d2e1a72fcca58-8f22973cad1so1629653b3a.2
+        for <regressions@lists.linux.dev>; Thu, 24 Dec 2026 21:57:06 -0800 (PST)
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798176862; x=1798781662;
-        h=content-disposition:content-transfer-encoding:content-type
-         :mime-version:references:in-reply-to:subject:cc:to:from:message-id
-         :date:x-gm-gg:x-gm-message-state:from:to:cc:subject:date:message-id
+        d=1e100.net; s=20260707; t=1798178226; x=1798783026;
+        h=content-type:cc:to:subject:message-id:date:from:mime-version
+         :x-gm-gg:x-gm-message-state:from:to:cc:subject:date:message-id
          :reply-to:content-type;
-        bh=QMqD1mvOXCrXKOlKvLCMByYmQhUtF39wsbmRc6QxQnY=;
-        b=FemJxwPA7l+j7JlO4u/mffJsrMnJVGwJ4KF2VLichikVvLLZFNA0Bb2UZtOIPEMN64
-         apsIhKH3ze/Zuu4uZXMCSzN5dXMYp6UVZOmChg3/rki5DeMcMfpGziT0HQregD6954N5
-         x38y806pe73a6Fk2NWFOLXd2uc1Do6NCkWWY7FRjlha0KIDzyQlLhCkeBKqirbXbWrRu
-         yyZjnH8QqM/likP/ha90fBc0j0IbGcz3hw8zS6OTT466cP7bpTKmSBrCPiKTQqHdJ60d
-         Jf5L3R5Ue0rmSz76Rocogxihmyxt1ETNTNxB8xR1dH+cLr5a/OBJ6hA0Tmbik4zkQuN8
-         Xrfg==
-X-Forwarded-Encrypted: i=1; AL+hErGPgDhioM+Va7827tybbAO1wxLHhFArlN/2u3nWstWJkFkCgjCGXPvVaoLGMIuFntjiCxr/PJqVR08p3w==@lists.linux.dev
-X-Gm-Message-State: AB4q+uETa/YVCxU67LUHSUwOip8IpcrQDFjL+XNgYmt0Urb3Hg6Zxqu0
-	V9uOatJ9IZdtdTvXLIlCap7O1w9pZTB9QLMeI40FN9BvcnaphlBg4DzL
-X-Gm-Gg: AZFdTZfl3AB1A2ya1DJHPf2e/fQSFcs8BAlLPT5cJt0+OltOrKi3Ka6z2Y9KFdx7kNW
-	di2QhLx2XKpublYgvs9H1DFzwSEqmr52wSRBIDZZUiK353jto5N5d1MhO2N02dJWlE0NrG6w7QL
-	SUA59oDBhs/kJwsrWHMvUAt513/4KsvK2ixyk2YdEEPUvso78bfUBXO8GikyQO3C0G2TG4LHus/
-	/cXx1ByvOuCEdytaXyk2UYKPP1td2XQzDDTSwCMJHRR7BcEQ3y4YwSdyQQkAqRzfU4spT8obDhQ
-	25/It9RxPhMN+Xj/V4LyB4wOVPMUYfamytQkJGH1QoQxWGqRujB3yeurs8fblHt607vfHOo25eh
-	lOJmmWou8YgJDykBu1evJoZybxcOgnO3oSDgmOQsZCYStfsNvu1b9z8LDMJSsbTFELFod+q8oma
-	2lluWezSRxkUJZH7YaVIB+6idwV1Yv7cEb6gXy4hxcBSro/OL3suz5kklC87AxLSIAXz3pKYA8j
-	tHU4krQFEasw5mnO/w5+gPpKrw2m+DWYJkG+iZtD06otsp3tqrTLlfk3c+igZFLlgkX9XHJX+gx
-	RhzG7tLtXwdeW6w8gD5VnsD+lMO8qRh1vJK/NZ5WTFnbPHroJ5y3UKBaR6v0A9uF/0CHuLEu3Z8
-	1cLgDkwQ/1R5igg==
-X-Received: by 2002:a05:7023:c9e2:20b0:1c5:f60c:f87d with SMTP id a92af1059eb24-1c8b6996d15mr11785882c88.11.1798176861782;
-        Thu, 24 Dec 2026 21:34:21 -0800 (PST)
-Received: from localhost ([2a00:79e0:2ebe:8:1c59:69ec:849c:eba])
-        by smtp.gmail.com with ESMTPSA id a92af1059eb24-1c49572fea9sm44982875c88.4.2026.12.24.21.34.20
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Thu, 24 Dec 2026 21:34:21 -0800 (PST)
-Date: Thu, 24 Dec 2026 21:34:20 -0800
-Message-ID: <1b6e48b683e74efaa0781a460bfd0a87@gmail.com>
-From: Dmitry Torokhov <dmitry.torokhov@gmail.com>
-To: me@maltehorst.com
-Cc: Malte Horst <maltehorst@gmail.com>,
-	Yuan Yao <yaoyuan0329os@gmail.com>,
-	yaoyuan@linux.alibaba.com,
-	Vishnu Sankar <vishnuocv@gmail.com>,
-	Vishnu Sankar <vsankar@lenovo.com>,
-	linux-input@vger.kernel.org,
-	regressions@lists.linux.dev,
-	stable@vger.kernel.org
-Subject: Re: [REGRESSION] 7.3.8: JYT_NDT TrackPoint fails after s2idle resume on ThinkPad T14 Gen 5 AMD
-In-Reply-To: <d0686162-ea2e-4bab-ab4e-84dbe389212a@gmail.com>
-References: <c5c356b9-456b-40cb-8103-33cef0b31d31@gmail.com> <324b70e749adbbe5ef17c000013d4c89@gmail.com> <d0686162-ea2e-4bab-ab4e-84dbe389212a@gmail.com>
+        bh=2YuV4T/S3ymqyisSXL7/GUMd9DPx0O2/8OTjV7s6UKc=;
+        b=Rtv5Mqot+A+7zfIVs0a4kqEhOJPgWprVRxLGN8TMgDC1EJEI+/ZwpVOgpv/LsF9GF5
+         jX1sCr7P8nmRoFa6WZrTBJ5e50wd4hdlNtimyIrtdDwTwjWqHyw7UHLYgUKgmdU/JYnU
+         syXY6BwheOG9vd8ZbDc3GyfOpiLBuOcSJyM1W46j05oI7lGbjrV8Zafkqe+e12FTKkEV
+         r/2SE5ZNDkJr/h+kgsDZFwTlyUuHgyP31VPo6G3at4fY/t7TKCG6FmbZiwPKbeO0UWTe
+         4NYWOl93NQFCibVjStqW06mlYnc8+nJ2JZsZIZF0PjTPJVmFaADMGQhqnmIStQE2FHYm
+         +Hvw==
+X-Forwarded-Encrypted: i=1; AL+hErHp3TxaLaYEKSK5ibNPyuRcsxY6Fib0kVm4r+8S8PwNr26XLfhb112t1Ph2VSUMDsMf7b5RDKmERDNOnQ==@lists.linux.dev
+X-Gm-Message-State: AB4q+uFPsIC6bSvq7J8Z78YOm4nthgmG2KCkQw+WJLdB+j+1UKOJLOYL
+	vcPJm9w3KIqDi8ij5Swlo//xUe9++o3K5JWGUrnAVNir6HxbSloam8ewEsdUpuZV
+X-Gm-Gg: AZFdTZcw0s/utsxtgUMckQ7tTalNA9SXK47QuGiS0wBqbECJiDQh5YOfdBvtrEpjydw
+	+EqBX7ZFNj0l7WmFSox1ptis1zjI7l/UyiVr6zcUDQlxQGLzcHP6FCcKr2b+jt/D31Gs4jo0V1V
+	HH58Ft7r1CUtOJpdpyKHJX+ujJLI9lloLjO7S211cAE2NXWeExMCS6s5Ujrk9cEQ3eKADoNMFSr
+	0QCd61xm+LMU+YDbtBdEHqnsPGWV9dDcj5t8AstOKAb2cEVn5TT3fa+tH+EjXFLmyFdt7swryP1
+	I+mEL6k4+EjQzRb451B1NpzPAT3/ZQhn2cgTDvKznmLsPvCLwc8UQobk70BjNd/20DieXWKzsJA
+	UCH/VLZ3FzcyuioaqEfeNkFXmvFFR99CK4Y5vBqJGNvvhFg+BIPgzMDjY1m/KDl4IIi0mgtJtoG
+	x2uA/Sxt/K5U7J3lXBnXLTiS9q+nyzgjg8EWwNLsB2bAWBC2i/eM5qg7ck76tXVClwgCrBc8QKh
+	hl15pt7utv2SyHPZVUxEaSnluf74Giwvdq989LOC69p0tZEktm8Qq0eDmpzTt6YpdMbzvKSg4YT
+	KHpd6pyOyKbj6VqtQp9mJFKhEYupXhhIbQ+5fz49zoye240ixG+hhL+nC8LNAsb8jSFWDG5wCgy
+	Q3sSVh6FYcUqiJN4=
+X-Received: by 2002:a05:6a00:1882:b0:8e3:ce80:8f2b with SMTP id d2e1a72fcca58-8f274dc319bmr8713246b3a.40.1798178225956;
+        Thu, 24 Dec 2026 21:57:05 -0800 (PST)
+Received: from mail-dl1-f50.google.com (mail-dl1-f50.google.com. [74.125.82.50])
+        by smtp.gmail.com with ESMTPSA id d2e1a72fcca58-8f246097ed7sm14197041b3a.7.2026.12.24.21.57.05
+        for <regressions@lists.linux.dev>
+        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
+        Thu, 24 Dec 2026 21:57:05 -0800 (PST)
+Received: by mail-dl1-f50.google.com with SMTP id a92af1059eb24-1b5ade5e0c1so4709359c88.1
+        for <regressions@lists.linux.dev>; Thu, 24 Dec 2026 21:57:05 -0800 (PST)
+X-Forwarded-Encrypted: i=1; AL+hErFmTPSFFMvmHO/19/ocef4349KIXafOUT7+AKJ/x2Gb9fRKoZnOj4TqD2d4pyTbPYGSoCA1ZWWkVZLeYw==@lists.linux.dev
+X-Received: by 2002:a05:7023:e4a:20b0:1b6:1ed4:a15 with SMTP id
+ a92af1059eb24-1c9b731b864mr10088257c88.15.1798178224800; Thu, 24 Dec 2026
+ 21:57:04 -0800 (PST)
 X-Mailing-List: regressions@lists.linux.dev
 List-Id: <regressions.lists.linux.dev>
 List-Post: <mailto:regressions@lists.linux.dev>
@@ -105,86 +81,70 @@ List-Unsubscribe: <mailto:regressions+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:regressions+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: 8bit
-Content-Disposition: inline
+From: =?UTF-8?B?5LuK5LqV5a+b5aSn?= <kimai@floating-gate.com>
+Date: Fri, 25 Dec 2026 14:56:53 +0900
+X-Gmail-Original-Message-ID: <CAANDXbVamja++QricUuL7fNHOD-D94rSNts_WhssHwABtrNMow@mail.gmail.com>
+X-Gm-Features: Aa3M54ovFNezdjqZcK4jfK-BDWplrc1s6KOSrLtgrZtjr5fnqEVUDjt1GhPrICU
+Message-ID: <CAANDXbVamja++QricUuL7fNHOD-D94rSNts_WhssHwABtrNMow@mail.gmail.com>
+Subject: [REGRESSION] Linux 7.3.11 boot failure on Radxa Cubie A5E due to
+ missing pinctrl fix
+To: stable@vger.kernel.org
+Cc: gregkh@linuxfoundation.org, regressions@lists.linux.dev, 
+	linux-sunxi@lists.linux.dev, linux-gpio@vger.kernel.org, pmazzini@gmail.com, 
+	linusw@kernel.org, sashal@kernel.org
+Content-Type: text/plain; charset="UTF-8"
 
-Hi Malte,
+Hi,
 
-On Tue, Dec 22, 2026 at 11:49:27PM +0100, Malte Horst wrote:
-> Hi,
->
-> I reproduced the issue on unpatched openSUSE kernel 7.3.9-1-default with 
-> i8042 debugging enabled.
->
-> The attached log includes four s2idle cycles. After the third resume, it 
-> reports:
->
->    [1514.625058] psmouse serio1: Failed to enable mouse on isa0060/serio1
->
-> The preceding f4 command has no acknowledgement in that sequence. After 
-> another suspend/resume, the TrackPoint worked again without 
-> unbinding/rebinding.
->
-> I haven’t tested the proposed patch yet. This capture is from 7.3.9 
-> rather than the requested 7.3.8; would it be useful for investigating 
-> the same regression? I had difficulties downgrading my systems kernel 
-> version, so I would prefer keeping to my current version, if possible.
+I have confirmed a regression in Linux 7.3.11 on the Radxa Cubie A5E
+(Allwinner A527).
 
-Yes, 7.3.9 is fine, no need to downgrade to 7.3.8.
+Test results using the same board and USB root filesystem:
 
-The i8042 trace was very helpful. On all four resumes, reading
-press-to-select via 0xe2 0x2c in trackpoint_sync() gets ACKed and then
-never returns a data byte, hitting the 500 ms timeout every time. Right
-after that, cycle 1 loses the ACK for 0xf3 and cycle 3 loses the ACK for
-0xf4.
+  * Vanilla Linux 7.3.10: boots successfully, SSH accessible.
 
-On top of that, __psmouse_reconnect() currently ignores
-psmouse_activate() failing and leaves the device in PSMOUSE_CMD_MODE
-with timeout resync disabled, so the truncated 2-byte packet on the
-first touch after cycle 3 shifts all subsequent packets off by one byte.
+  * Vanilla Linux 7.3.11: fails to boot successfully.
 
-Vishnu, do you happen to know if JYT_NDT TrackPoints support
-press-to-select at all?
+  * Linux 7.3.11 with e7876aaca263 reverted: boots successfully, SSH accessible.
 
-Malte, could you please give the test patch at the bottom a spin on
-7.3.9? It drops press-to-select on JYT_NDT and makes
-__psmouse_reconnect() fail if psmouse_activate() fails. Let's try it
-without psmouse_reset() first to see if stopping the 0xe2 0x2c command
-is enough to eliminate the dropped ACKs. If it still fails, please
-capture i8042.debug=1 again.
+All three builds used the official kernel.org source tarballs and
+equivalent kernel configurations. No additional kernel source patches
+or out-of-tree modules were used, except for the revert in the third
+test.
 
-Thanks.
+With vanilla 7.3.11, the LED heartbeat was observed on the first
+attempt but not on the second. The USB root partition remained
+byte-for-byte identical to the original image after both attempts,
+with no persistent boot logs. As UART is unavailable on my board, I
+could not determine the exact failure stage.
 
--- 
-Dmitry
+The culprit is:
 
-diff --git a/drivers/input/mouse/psmouse-base.c b/drivers/input/mouse/psmouse-base.c
---- a/drivers/input/mouse/psmouse-base.c
-+++ b/drivers/input/mouse/psmouse-base.c
-@@ -1703,8 +1703,10 @@ static int __psmouse_reconnect(struct serio *serio, bool fast_reconnect)
- 	 * PS/2 devices having SMBus companions should stay disabled
- 	 * on PS/2 side, in order to have SMBus part operable.
- 	 */
--	if (!psmouse->protocol->smbus_companion)
--		psmouse_activate(psmouse);
-+	if (!psmouse->protocol->smbus_companion && psmouse_activate(psmouse)) {
-+		psmouse_set_state(psmouse, PSMOUSE_IGNORE);
-+		goto out;
-+	}
- 
- 	rc = 0;
- 
-diff --git a/drivers/input/mouse/trackpoint.c b/drivers/input/mouse/trackpoint.c
---- a/drivers/input/mouse/trackpoint.c
-+++ b/drivers/input/mouse/trackpoint.c
-@@ -211,7 +211,8 @@ static bool trackpoint_is_attr_available(struct psmouse *psmouse,
- 
- 	return tp->variant_id == TP_VARIANT_IBM ||
- 		attr == &psmouse_attr_sensitivity.dattr.attr ||
--		attr == &psmouse_attr_press_to_select.dattr.attr;
-+		(tp->variant_id != TP_VARIANT_JYT_NDT &&
-+		 attr == &psmouse_attr_press_to_select.dattr.attr);
- }
- 
- static umode_t trackpoint_is_attr_visible(struct kobject *kobj,
+e7876aaca263bc59982821b2c60f5239976888e5
+("arm64: dts: allwinner: a523: drop the PA GPIO interrupt")
+
+This commit depends on the following upstream driver fix, which
+appears to be missing from 7.3.y:
+
+c91d61f68440579b3cf7d802e939217c336ac938
+("pinctrl: sunxi: dt: number the IRQ banks from the first one that has IRQs")
+
+Removing the PA interrupt entry without the corresponding pinctrl
+driver changes leaves the IRQ bank numbering inconsistent.
+
+This backport dependency was also raised during the original patch review:
+https://patchwork.armbian.eu/project/patchwork/patch/20261210152926.355111-4-pmazzini@gmail.com/
+
+Detailed test results, kernel configurations, build audits, and boot
+logs are available here:
+https://github.com/canta-9142/cubie-a5e_7-3-11_regression-test/blob/main/RESULTS.md
+
+Reproducible NixOS test configurations are available in the same repository.
+
+Could e7876aaca263 be reverted in 7.3.y until the corresponding
+pinctrl fix can be backported?
+
+#regzbot introduced: e7876aaca263bc59982821b2c60f5239976888e5
+
+Thanks,
+Kanta Imai
