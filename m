@@ -1,73 +1,70 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=103.189.189.57
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798228140;
-	b=aq7ZqRUJiKScINwivDpOs7soAu3ZhDr8EHgufKj9R/HcVoaGmjNu3e9CwWV0feRmmPzu
-	 Q/iGXQGaNfvn5MnvG/h0ZEPmSVUVHd1K735mV9gC8n1G+978pIrdTc8FmVEAqvzG28zsf
-	 8nbVrI3nORDN7r+S+nAm7/g1nSvAWVHgw/UM3n70Vq7le0FsxBjMXtj7pMRpxbFVABQUW
-	 zAutecwzE+C10UYit7sZMG+UyMErWAEsG146lnDu8UKKVSRd25dK2E1754HxcuZkHfcTD
-	 yvsTRFkx7XkfV7SwCibtqpKGvQ1MIX6O5Jq2vkjgHNu3iKPY7gh5Nsij4qJ6CueRWwQ==
+	t=1798234329;
+	b=BnqPtD81kv5KTZf0ffDyoGqw+HWE/04eEQUufZu2Au+C4vraDSZeDG/my7/6afNGnEcH
+	 plVYyvrAjrLMoaO075IUEjabV8NSFLyVP6UaXt6MnkgXUNnqhi5+jHcLj8GlLCHW8Djn5
+	 T8CXiv/KjmCkKGYUts/XjFJUlAYFkriLVemWKyTMVohtPKqVXxgR+Wu2P/KYwPqAxtLli
+	 ReQupftNLxnNFcL3APu06N20m4Mf4Y3jQdCzjL0uXWNgt7z+ws8uqrvubWPECggmRtAVb
+	 4D3dSCNl+53WsI/P2VEMwhaFYuXPzB1y83BrGdmf1hXW5LC4TNlaeldnNAB2pc0vymA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798228140;
-	h=Received:DKIM-Signature:Received:Received:X-ME-Sender:
-	 X-ME-Proxy-Cause:X-ME-Proxy:Feedback-ID:Received:X-Mailer:
-	 MIME-Version:X-ThreadId:Date:From:To:Cc:Message-Id:In-Reply-To:
-	 References:Subject:Content-Type:Content-Transfer-Encoding;
-	bh=QDA6iHj7Nv2sW1cuqnp28jlgE9whNS6H1NxUYE0rYVw=;
-	b=PptOI9pkDYFQCDXHA0A1juv/deumkyvZ/zabOHgxW2m230dQLgHMcFEdjIdcjD4kn4Ar
-	 5esXFDB1L2UNQzQWW4huhA3RK75J/c+eCaSb89DaCPMgf/oNr9biMY9YsVsyB8O9+hQPy
-	 Huz8+syjGP5sAEdsM5pkw7RW/ScQMsw+df9Pv3ns4WqxUGroh3QuJzZX8j+c4g+Nj5BW4
-	 OmP32hh9FIYJlfwHYSMsAg2xchJ+nsUuVtH33vFI6ly3LQE7Dz2MhuDzSTckAdTFtJKqf
-	 J0OkXoLjIveAuejcVQeykPbHC+Y/VbhoUjzWQgf0FblWTBQik8xqNk9o0C47Vc40GhQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798234329;
+	h=DMARC-Filter:Received:DKIM-Signature:From:To:Cc:Subject:Date:
+	 Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=tHjIQmEQ/RQIAWQ3BTQK1no/TOe00F6JYNFqTbita2Q=;
+	b=UB+4PeXYp6942uhQPRzBPnUkdprm1x+yFPzgFi1Flu9npVEO6/lakF8vrzJ9D2MivwXX
+	 E2m9+14aABQHQgBxJ/VyBSbDM7362Vcdi+++PD7KOgw5kktN6KWYJktb9NMyOqXmNH03s
+	 irA01yyMRl2XAqPt9yDYqv/vanATUhjBPJ7Fga6KWGOelDyXTd7pEfv/qVL1IVTZfRTQ9
+	 w725iEekJVwKR/EFslp43eqm1zF0aqU/4zl6np2DgNBixHcKqOLw6MyLCQJhgujD8VA82
+	 K7NS56THC26nchnoIh/BGzgd3He2Qk5Go5XQuXkGdzUlJgL8zTCNXFuqD2jd9pTqnaw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ZRhtrbju;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=none header.from=ten.jp;
+	spf=pass smtp.mailfrom=ten.jp;
+	dkim=pass header.d=ten.jp header.i=@ten.jp header.a=rsa-sha256 header.s=hina header.b="jSmTnzT/";
+	arc=none smtp.remote-ip=103.189.189.57
+Received: from b.same.jp (b.same.jp [103.189.189.57])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 671CB606A31A
-	for <regressions@lists.linux.dev>; Fri, 25 Dec 2026 19:49:00 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 68694606A326
+	for <regressions@lists.linux.dev>; Fri, 25 Dec 2026 21:32:08 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 68694606A326
+Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=ten.jp
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=ten.jp
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ZRhtrbju
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id C3F011F000DC
-	for <regressions@lists.linux.dev>; Fri, 25 Dec 2026 19:48:59 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798228139;
-	bh=QDA6iHj7Nv2sW1cuqnp28jlgE9whNS6H1NxUYE0rYVw=;
-	h=Date:From:To:Cc:In-Reply-To:References:Subject;
-	b=ZRhtrbju0AmCFirzdCUwDpIrorILbQfoiVDHkrocgk/yQ+1/dtcot/OpTeb0qV+vh
-	 5GyR2eAyalaxpoWYJ9UHZqef28QJGvEhy/fzHGnwLXq3s+ojYuRg8RcoFli7WJuwXw
-	 aB+pgFtVqX85b3LfF9R3LMLaElgMfdzlxq/VLhi6HLWAKAkCYW1Cc6p2/kgVxIrTwY
-	 UDljZ9SMm+zHiDJ8/zbT6leHieoJL5O1O1pZ51a5fomSFJgVaWvQ3WoUNCIOWVZP5K
-	 MeVDp+IcqUVm2shCvGdkA93otarxFVSZmiwtx7PrVrCTBNGWEfeDYIKaoB44xfJWSc
-	 QoMKp3RKnT2kQ==
-Received: from phl-compute-10.internal (phl-compute-10.internal [10.202.2.50])
-	by mailfauth.phl.internal (Postfix) with ESMTP id 01208F40066;
-	Fri, 25 Dec 2026 14:48:58 -0500 (EST)
-Received: from phl-imap-15 ([10.202.2.104])
-  by phl-compute-10.internal (MEProxy); Fri, 25 Dec 2026 14:48:59 -0500
-X-ME-Sender: <xms:qsgua2xU1LUp2HnIzp8vOvwenFl9Ghh313WMR5YrR-3ezrmvsVbj8Q>
-    <xme:qsgua9HNX4ZoH-wBduoMawRx5m0boyugDKJTWhKN2fJQpeowOYmOkyaOrIyHrAT4b
-    nflxwbGmzrDhLX9Wj4UFE-llmK_G346NsYi0XnGEOiAOV1Px2y2U3I>
-X-ME-Proxy-Cause: dmFkZTEYsA2N1ZXRnF4IcoFpCz6gXS0COchAn8n6cHW7LGsK6RVird+zzx3GRatPRklTOH
-    XFC5+CzAsZa+3PLQtdwhgePLSK+LLMH0V3+yjdN/9x+cOaCG/hweYXApNVPa0u2l1Q8YXA
-    Ieclms2fPrkTRbE3JgyIWgntbT64L+D5mr8CmUb8JDnEbEf/SoWhgrSKDGyiHIW2Lb8S66
-    SlFPJCZxmughBYpr489kF+Wjnv8QRG/BvtKwTb6GTUZhwyW/qcD+61WlXyptrKJZE2Elnp
-    6aAX6IMXP473ozFC0JEVsvtn/sLmfnXjr8vQX9mirzl0Vpv/r6eklk8mPm83Us88Rz25AF
-    GZC5nRtiwXGan/x0xC4XdKP5ByXvMwcHjmWMAvjva1yAsO1AWJZwP0+G3yzbwPk+Gh2t8y
-    WB76NGzSSFnxlo0Zk8uP3CTt9/idRlTG5KnRyjEz7XIVJT2MoXkI0RF8KqInx3zCW5okvV
-    pEaYqsTzv7qru5Bb67ww/SYYdTmP5W/ManJetpZLEHIJI8PQXGf5hyMQcTU5kg6ScebheG
-    GcCwhlpjYKN8DvQ1+JT1q5DQbPNEdI5iFPKxwMYodwiifaLU6lEIXp7PawsGzKGXaFNkSG
-    ihMqF5EVU1VQTzAYVYJkd0dk8D1QARvkTzkasLni6IoI4/dXJQsNVGBklhIw
-X-ME-Proxy: <xmx:qsgua8IxliZ2F_tOV9SNXXKLU_i780XHNNeOg8jsMWCbCGjcq1_kDg>
-    <xmx:qsgua7u6nReKCDxJ5pEJMJAcqEkQ-BGksDmgW_h4U3_aryUltdGPFg>
-    <xmx:qsguaxAXzPQbXdj6Zya3u8uA26ElhRZ_-ZP3tZchq1Fip_3847sv9w>
-    <xmx:qsgua76xPvs6E46KAXbjIlHSx4EkyW04fUcWFpM4UWAlOQD26IWOzg>
-    <xmx:qsguaxDzRS-4s08sGhsKEqpOur-TMwC36k1TcDum35AlDTF_zIpVfdc0>
-Feedback-ID: ifa6e4810:Fastmail
-Received: by mailuser.phl.internal (Postfix, from userid 501)
-	id CE883780712; Fri, 25 Dec 2026 14:48:58 -0500 (EST)
-X-Mailer: MessagingEngine.com Webmail Interface
+	dkim=pass (2048-bit key, unprotected) header.d=ten.jp header.i=@ten.jp header.a=rsa-sha256 header.s=hina header.b=jSmTnzT/
+Received: from b.same.jp (localhost [127.0.0.1])
+	by b.same.jp (HAKO) with ESMTP id 3BD3E1626F0;
+	Sat, 26 Dec 2026 06:32:01 +0900 (JST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=ten.jp; h=cc:cc
+	:content-transfer-encoding:date:from:from:in-reply-to:message-id
+	:mime-version:references:reply-to:subject:subject:to:to; s=hina;
+	 bh=tHjIQmEQ/RQIAWQ3BTQK1no/TOe00F6JYNFqTbita2Q=; b=jSmTnzT/SSMc
+	Pu6VH0BBXW2Pwfuh4MA1iSr5iZgqvrjCyJnulF2bfw3H+uxhPJAT7PCFX2NRIZ5F
+	Wty4NEw5e73bV3+cP6shDXC0bXpbwvtxRAnRpEmb8ObblxL9XEl1Hs9WnbxtxhD/
+	dZPTEbhcRKNPwrqyE0O6idzHyKbc1bNIDtc5dW7mylUphRDPbMNUmI+6QepzJH1D
+	rzE3/FZgt8T4AGV6fyt2jofefO1EhmcZhcN7yJ/nxYoVAn2ClVANT7QCN431H4OK
+	WfnYVLeng32ivE+d78ywhU/8XOwNFaW6TuY/luIrP2DKhXoilAPDkpeFDKpIeceH
+	1c+jZsfs5g==
+From: haru@ten.jp
+To: Ojaswin Mujoo <ojaswin@linux.ibm.com>
+Cc: Theodore Ts'o <tytso@mit.edu>,
+	Andreas Dilger <adilger.kernel@dilger.ca>,
+	Baokun Li <libaokun@linux.alibaba.com>,
+	Jan Kara <jack@suse.cz>,
+	"Ritesh Harjani (IBM)" <ritesh.list@gmail.com>,
+	Zhang Yi <yi.zhang@huawei.com>,
+	Zhang Yi <yi.zhang@huaweicloud.com>,
+	"Jose Fernandez (Anthropic)" <jose.fernandez@linux.dev>,
+	linux-ext4@vger.kernel.org,
+	linux-kernel@vger.kernel.org,
+	regressions@lists.linux.dev
+Subject: Re: [PATCH v3 00/14] ext4: fix endio zeroout corruption by tracking to-be-converted unwritten IOs
+Date: Sat, 26 Dec 2026 06:31:50 +0900
+Message-ID: <20261225213152.13218-1-haru@ten.jp>
+X-Mailer: git-send-email 2.50.1
+In-Reply-To: <20261220-ext4-endio-zero-bug-v3-0-4c55cd5fb5ae@linux.ibm.com>
+References: <20261220-ext4-endio-zero-bug-v3-0-4c55cd5fb5ae@linux.ibm.com>
 X-Mailing-List: regressions@lists.linux.dev
 List-Id: <regressions.lists.linux.dev>
 List-Post: <mailto:regressions@lists.linux.dev>
@@ -77,50 +74,79 @@ List-Unsubscribe: <mailto:regressions+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:regressions+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-X-ThreadId: AmTNEB5sg7fV
-Date: Fri, 25 Dec 2026 14:48:33 -0500
-From: "Chuck Lever" <cel@kernel.org>
-To: "Salvatore Bonaccorso" <carnil@debian.org>,
- "Trond Myklebust" <trondmy@kernel.org>, "Anna Schumaker" <anna@kernel.org>
-Cc: "Avi Weiss" <thnkslprpt@gmail.com>, "Jeff Layton" <jlayton@kernel.org>,
- NeilBrown <neil@brown.name>,
- "Benjamin Coddington" <bcodding@hammerspace.com>,
- "Steve Dickson" <steved@redhat.com>,
- "Linux kernel -stable discussions" <stable@vger.kernel.org>,
- "Linux kernel regressions" <regressions@lists.linux.dev>,
- linux-nfs@vger.kernel.org, netdev@vger.kernel.org,
- linux-kernel@vger.kernel.org
-Message-Id: <a4d63e3a-1e93-49e5-925f-4a3d7b2cd23c@slotpi15m67>
-In-Reply-To: <ayadDbOGggKFTKqj@eldamar.lan>
-References: <ayadDbOGggKFTKqj@eldamar.lan>
-Subject: Re: [regression] After backport of 702d55edc017 ("SUNRPC: wake poll waiters
- when an empty pipe is unlinked") to at least 6.12.y and earlier:
- "nfsdcld[718]: cld_pipe_read_msg: pipe read failed: Broken pipe" log spam
- when nfsd shutdown
-Content-Type: text/plain
-Content-Transfer-Encoding: 7bit
+Content-Transfer-Encoding: 8bit
 
-On Sat, Dec 19, 2026 at 04:04:45PM +0100, Salvatore Bonaccorso wrote:
-> This possibly could be fixed as well in nfs-utils, as per report in
-> https://lore.kernel.org/linux-nfs/18b45da6abb51186d62cc0f8fb559fe8fa2bd0d2.1795106790.git.bcodding@hammerspace.com/
-> but is at least percieved as regression from the above commit.
->
-> Should it be fixed in nfs-utils or is reporting this a regression the
-> right thing?
+On Sun, Dec 20, 2026 at 01:50:12PM +0530, Ojaswin Mujoo wrote:
+>   Patch 1: disable zeroout, this can be backported by distros as a quick fix
 
-nfs-utils needs the fix, and reporting a kernel regression is also
-right. A kernel change made an existing nfs-utils misbehave. I count
-that as a kernel regression regardless of where the bug is.
+Hi Ojaswin,
 
-The posting of 702d55edc017 does not mention any daemon that needs the
-wakeup. Its only test is epoll_wait() on an empty pipe under QEMU. I
-think 702d55edc017 should be reverted in mainline and in the stable
-trees that picked it up.
+Thanks for working on this.  We build our own 7.3 packages and still hit
+the bug on 7.3.11.
 
-Anna, Trond, would one of you send the revert when you are back? The
-spin lasts only while nfsd is stopped, so I don't think the revert
-has to happen over the holidays.
+First the backport.  7.3 is a longterm kernel now, projected EOL October
+2028 [1].  On 18 November you were thinking of patch 1 plus Zhang Yi's
+POC fixes for 7.3.y.  Is that still the plan?  If so, could patch 1 get
+a stable tag in v4?
 
+If it goes that way, please also include the free count change from
+his second POC [2].  It's not in v3, and patch 1 alone wasn't enough for
+us.  We do get ENOSPC instead of a silent loss, but we also get it
+when blocks that were just freed would have been enough.  And if the
+file is opened again after the error was reported once, fsync() returns
+0.  dpkg does it that way: sync_file_range(), result ignored, then
+open() and fsync().  When we wrote files like that on 7.3.10, some were
+lost and only sync_file_range() ever returned an error.  With the count
+change on top, and Jose's exception for EXT4_MB_USE_RESERVED, every
+write went through.
 
--- 
-Chuck Lever
+Now the other two data-loss paths.  Line numbers are fs/ext4/ in v7.4,
+and they match a79543c10b20.
+
+1) EDQUOT ends up in the same fallback (extents.c:3512), regardless of
+free space.  A sync direct write converts its extent in the writer's
+context, so a hard quota limit applies (workers and root are exempt).
+If the split needs a tree block and the file owner is at the limit,
+dquot_alloc_block() refuses it (mballoc.c:6284), and the rest of the
+extent gets zeroed and marked written.  A concurrent direct write still
+returns success, but the data read back is zeros.
+
+From reading v3, the refused write now fails if there is another
+conversion pending in the extent, and its range stays marked (patch 8:
+"we just don't clear it at all on dio errors").  After that, any later
+write to the rest of the extent that needs a block fails too, even with
+nothing in flight.  You called these leftover marks a known trade-off on
+21 December.  That's fair if it takes an I/O error to get them, but at a
+quota limit they are not rare.
+
+2) Once a conversion has failed and fsync() has reported so, rewriting
+the same cached page doesn't help.  The buffer_head path, still the
+default, cleared the unwritten bit before the I/O (inode.c:2460) and
+nothing sets it again.  The buffer is still mapped, so the new write
+doesn't ask for a mapping (inode.c:1386), writeback thinks the block
+doesn't need one (inode.c:2315), and it is never converted.  fsync()
+returns 0, and after the page leaves the cache the data reads as zeros.
+Today a failed split already reaches this state if the extent ends past
+i_size, since it isn't zeroed then (extents.c:3885).  With patch 1 it
+always does.
+
+Would you prefer these fixed in v4, or in separate patches?
+
+We saw both in QEMU (x86-64, no KVM, 4 KiB blocks) with our 7.3.10
+packages; fs/ext4, fs/iomap and fs/quota match upstream.  For 1) we
+silently lost 38 of 156 blocks in one run and 98 in the next,
+with 98% of the filesystem free.  For 2) it was the page in all 12 files
+we tried.  We only read mainline and v3, we didn't run them.
+
+I don't have a reproducer or a patch to send. We experimented with
+always splitting before the I/O, for direct writes too, and that fixed both,
+but then writeback can fail with EDQUOT.
+
+I used Claude for the analysis and the testing.
+
+Thanks,
+Haru
+
+[1] https://www.kernel.org/category/releases.html
+[2] https://lore.kernel.org/r/9be1cb3e-4417-4609-bc0d-67dcfa24aa10@huaweicloud.com
+
