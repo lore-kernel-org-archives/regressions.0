@@ -1,60 +1,97 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=185.70.43.23
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798284995;
-	b=wg9fniprRX6x+cpPi/P5u4WX/xu8WdZD/xVAZYMAX/aakIuXwLMlMpf8WKlr2SLP7aXV
-	 EHpa0vgSf+Suk+baSVhim/pF3pbfNdZFJhRVPS5NmL/HS7YdxbAbijIy/qjjzDymyYkVf
-	 QzYdqygfb5Nvd3WM/d4SzrYo6mKIjU43DF8HAAL6HLLB0FEIQzjvekSNxNFNWZ78AgzaH
-	 DBovvQaFA4rpAY6NbOwOYKAWaBlVofHYLZ/kIjSHhRE+FKiqrF5exq6hUB+zyN4QnQioq
-	 72yQuWEC+rxelSQSiAhJNKk4w0mVOftsWuVU4cLeiBDGFQj+/XSi/5ro6jwDqErkeWw==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798284995;
-	h=DMARC-Filter:DKIM-Signature:Date:To:From:Cc:Subject:Message-ID:
-	 In-Reply-To:References:Feedback-ID:X-Pm-Message-ID:MIME-Version:
-	 Content-Type:Content-Transfer-Encoding;
-	bh=/o9/shrzjmn87HgpBf9qNOPFErUmjykbLbpMLgRJ4z4=;
-	b=JsTgaOeJrgO/sIcO+sjbnV86M6wIVMAFS0deQEf8nZ0lPGs/l+a2y615McNBoUIbiyJG
-	 JIrK6vYZ9tAE4mLP226cSdX85jtvDOY52CFOmIKFwvY8kJl6hBVRCXGlWTm9pSjWR+cNj
-	 +7Q8MEFNBHpOxJ0y+f1ZHYFRSK09eaYlnmmlschKwB+2tLhxQcXb2fLlooNd7k0EboiNn
-	 TwD+k+5dUuwaJ9UlrJGsoudgZemsmQxxj6tJKyVsFihCu7M05RbWzm3t4YSDWQVFxY3QZ
-	 7XskT+w7iWkK+FoD2QBx723SvNad10oLyeZpOvgyXsQRd9PZUSLFIOtJOpmRKvmnqaA==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=a7snv.com;
-	spf=pass smtp.mailfrom=a7snv.com;
-	dkim=pass header.d=a7snv.com header.i=@a7snv.com header.a=rsa-sha256 header.s=protonmail header.b=H0nmkvk7;
-	arc=none smtp.remote-ip=185.70.43.23
-Received: from mail-4323.protonmail.ch (mail-4323.protonmail.ch [185.70.43.23])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.167.177
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1798285484;
+	b=nWbp2kbElVtFzzuOxk6zBuso8cucb2QmBkxlJy032tDdckn0Xom/PL0lOjAJfYlSwCnm
+	 GLXLcmhd0/LjbbX2fETm0ttqK4lChvtSxLpx0lI53LAUQvYddF5Hff8lF5t6ji0cMwuzq
+	 3B+iXjUzXy+IkjlONmDa7CkzJbJ2bY7Ps73lPTyHar7oxVyq01NbZ8xodZkYrPL7eKrIy
+	 3W9N0O56Afd4toc5UpRl7n1GAqHvdwM71g/Ek/5wQ8e8xF7A+43zKOMiuHlxhU6cpmDnT
+	 a7FEuQf5ZVmyb4ohLJU68E4DH5w+WU6YpF7qlwTT9VKMIxx2RA56gVM4Wb5knlK0wVg==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798285484;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
+	 MIME-Version:From:Date:X-Gm-Features:Message-ID:Subject:To:Cc:
+	 Content-Type;
+	bh=/sPXZSZ/XXJnFUJ6KPP0UXf2N6PkD7hYN+mdgeAFCRg=;
+	b=ztp7kOJsyaLIYph2bi1xrPb8VSCYcnAJ/a3oJYsJ5R31wBBA3D2JBNVtOmTopDj1rlID
+	 OjVpGUm6a6CfoooUjWV09lloRxl6zSWwbM9mgpGBWVHDfBiMKCcIqt2jF8jEQrRU2wMIs
+	 bkZELQu5n0O4HkM2HSWZt3plll+Kyib/Gu9llF+IdTjVJVNiy/JP8RJ7bd/L5bwa+od4Y
+	 e6k0Vi8EyJtyVNtM8IV0XVZSKkbYEpwkjD4nsavYwV7/xSRFHaSYFI5zhuoUeTWM1mUau
+	 K6N6olUcexOVpIZPzYa4uluJGkpMr+xqCYJ1hZEP5yH5vHVLSM4DSzdRrZQQZPn5RZA==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=qAcH2+8i;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.167.177
+Received: from mail-oi1-f177.google.com (mail-oi1-f177.google.com [209.85.167.177])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9FC7E606A320
-	for <regressions@lists.linux.dev>; Sat, 26 Dec 2026 11:36:34 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 9FC7E606A320
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=a7snv.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=a7snv.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A736C606A320
+	for <regressions@lists.linux.dev>; Sat, 26 Dec 2026 11:44:43 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A736C606A320
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=a7snv.com header.i=@a7snv.com header.a=rsa-sha256 header.s=protonmail header.b=H0nmkvk7
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=a7snv.com;
-	s=protonmail; t=1798284992; x=1798544192;
-	bh=/o9/shrzjmn87HgpBf9qNOPFErUmjykbLbpMLgRJ4z4=;
-	h=Date:To:From:Cc:Subject:Message-ID:In-Reply-To:References:
-	 Feedback-ID:From:To:Cc:Date:Subject:Reply-To:Feedback-ID:
-	 Message-ID:BIMI-Selector;
-	b=H0nmkvk79oFA4rEP3f3rZPSvFrYgyzPcTaVnlCVEzB4rXwYvW/mpw2Jobq6rX6CMp
-	 1UDWBIP5jux67ByjDSBAlpDfRVMAHW0yw9ZFA2AntAWW1Nml/0H09dpkFouh0HGqhP
-	 eFzyBZhPv+b5FCc+xTHsQzebOubz0tmKdOL2KRQ9i4S1kJIL27g0S7yDE/QrrtTe65
-	 kztukHH+xsBlQ5AfjifQZyV3yfaeSwGd+tQiOy/uC6QWhDlvIXglPYWXkRV+EIfCIL
-	 bBEa7ZJi0Y8/HgDtLGiPGAsZ+aAOlEYBSA5PM+dQsdZzQK6OrVERmpnKiYI+ac+0W9
-	 ZQiTxATCqtV6Q==
-Date: Sat, 26 Dec 2026 11:36:28 +0000
-To: Sasha Levin <sashal@kernel.org>, stable@vger.kernel.org
-From: Yun Wang <arsenova@a7snv.com>
-Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>, Luiz Augusto von Dentz <luiz.dentz@gmail.com>, Marcel Holtmann <marcel@holtmann.org>, Bartosz Golaszewski <brgl@kernel.org>, YuanZhe Liu <25031212351@stu.xidian.edu.cn>, ZhaoJinming <zhaojinming@uniontech.com>, Michael McAllister <me@michaelmcallister.org>, Ibrahim Abdelkader <iabdelka@qti.qualcomm.com>, linux-bluetooth@vger.kernel.org, linux-arm-msm@vger.kernel.org, regressions@lists.linux.dev, Shuai Zhang <shuai.zhang@oss.qualcomm.com>
-Subject: [PATCH 6.1.y v2 3/3] Bluetooth: hci_serdev: Unregister HCI before freeing the TX buffer
-Message-ID: <20261226113552.1325999-4-arsenova@a7snv.com>
-In-Reply-To: <20261226113552.1325999-1-arsenova@a7snv.com>
-References: <20261224174346.3616894-1-arsenova@a7snv.com> <2026-12-25-1-daily-reply-r2-0001@kernel.org> <20261226113552.1325999-1-arsenova@a7snv.com>
-Feedback-ID: 235448903:user:proton
-X-Pm-Message-ID: 41fa4ae4bc66228d75449bfbd5b314d861975fb0
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=qAcH2+8i
+Received: by mail-oi1-f177.google.com with SMTP id 5614622812f47-58041c193fcso1541418b6e.2
+        for <regressions@lists.linux.dev>; Sat, 26 Dec 2026 03:44:43 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1798285482; cv=none;
+        d=google.com; s=arc-20260327;
+        b=JR1BZSAFFPc/szhTt8XUVv2n9MquCDY2976tFwPIVxXnaZV2VOub7poxNBbvz0zcg5
+         bDleUk5v8iLlFsArGXC7VKGxsrek9ESLwSxjbE79OYCuVFI4bdSrIHcHWJVUTrFXahw+
+         1NLw4IFTXjzWpyggTp4SJwbfIZOKt/i8sM0LQL4qlw8L29f1dQ04K5RiDsUuEu8B8ez7
+         dGlqBcGqO2T9iPdg1NCfWUaaV9xyQ8Jxq8ONRw6uLRzatGy2thF29XSY459WMINoE2LY
+         faCoaJ1wl0ufyBqVgif2nxCLWjhPfCsBHSjnPi5yuwmarSCHn3cuobVtnLQrg6hd3e6j
+         ZAyQ==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
+        h=cc:to:subject:message-id:date:from:mime-version:dkim-signature;
+        bh=/sPXZSZ/XXJnFUJ6KPP0UXf2N6PkD7hYN+mdgeAFCRg=;
+        fh=KwKdcjq9j+UYXejW6eYsDaXZoBsTzG10C7+JGsfBbzw=;
+        b=RTbfBWG+O9/p/RBk8/aYgeYhHFNmclZuDkw7oG9oygbg6Hfwy+dYmr6igbJR0Rz97u
+         lvIaVrq68rpx3xgw2rIJs7ZAUttMyj4pzTBvO34Novhhz7HQlyyGQK2Ihxf3ZwCaE1ac
+         fo83UsNF4InAODyFzJc7CwIEVnxXCjtxJ1+KCIKrhyrA9yqqenGmFV1mKgtBkG7Ufan6
+         155b+8UwD7WakfeZk3ANpuBz/qKYBzKFQfVw9ySOKqmu2BsYJ5HIpry7e/3FFIObN0G0
+         C9dNCLbTa/hhLsGyBOEpqIdy8ggS2Z2Hymq5FxN7tljqSrB0P7PpBWDbCKI6jJAMaM2J
+         IvJA==;
+        darn=lists.linux.dev
+ARC-Authentication-Results: i=1; mx.google.com; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1798285482; x=1798890282; darn=lists.linux.dev;
+        h=content-type:cc:to:subject:message-id:date:from:mime-version:from
+         :to:cc:subject:date:message-id:reply-to:content-type;
+        bh=/sPXZSZ/XXJnFUJ6KPP0UXf2N6PkD7hYN+mdgeAFCRg=;
+        b=qAcH2+8i68LQTxsvcghGT6VBr2Z0cl3qTY66Ut2CyOObVNmv9h8A1CbUeimfmoo5+y
+         T/i7yGazjaVic8lf+sD7RF7Pw6dEkvQVNuLSGGmd4mSGpEglVJjCZ/3XxxgUJhjP0+Uk
+         d+e1KbuyseBn43W5r8GBE2pSlse3Bw+S4njduM7eJTGTnXS70huCrQyvnl7+7qXH0UtI
+         jcWfHpgJfqNIBXCO6MtJ46m0/P6OerXkgT+U72nnlAU54QVShFjzefgXs8iLesl/iFRc
+         g8frtOAMvVYecIj6dZlHL+S0gR1ML5gaEqDTbDVx2F6Hoyw3LVpPtOIpcil2wP/TlqGG
+         Jhpw==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1798285482; x=1798890282;
+        h=content-type:cc:to:subject:message-id:date:from:mime-version
+         :x-gm-gg:x-gm-message-state:from:to:cc:subject:date:message-id
+         :reply-to:content-type;
+        bh=/sPXZSZ/XXJnFUJ6KPP0UXf2N6PkD7hYN+mdgeAFCRg=;
+        b=GHhdn/4SpcW0eCHZZwvRKhGlA1atl3dpm7F5sCZ64m57nzemDrAWePrld3mySmOb/u
+         6y92gjAj+4kpeGGM1oaMWp+7w5V4nY+pRqEg52qoimcEzNMvjRqkwo0u5f6n107Wi5RK
+         ybbZ2WhIIWiWzx4//1//onfI2taRcmaFCmykAKCArTXrEqgjVU9RUeQtMUTq8hUh249n
+         PyywhoZf4SeEu4IY1FSGcTTqh5o/cj95SmGDamfgYNSDbG4HjKatNF+b4rQDXmI2YFFN
+         DxCogZmBWzIcWUm3CWJeLX3Deg31E7umEiu2X74asi5CdwKauAsbWq8bYbh9HS6esDy4
+         PiIQ==
+X-Forwarded-Encrypted: i=1; AL+hErHuY2t0N/jQI3uWFQHDijHBE3Nr0ydAOrvefuj+URPNVkiHwbFXHfeFZgtul4S8rUpfPi/r8Rx872c0wg==@lists.linux.dev
+X-Gm-Message-State: AB4q+uHDIdNDFwNIXZjYOsH9u2Y49cLc2nZz+pa8Ujld9tFJNtjm4/on
+	rvP476xf2kMaXRWYMy2dZUNQWjR5uDmsSO7elNVgYC8ZFduhqqer94i3GqGC401ZWZnVnI8xqTI
+	8y9Y/xBwpeqol/OqaeLrr7QOmEWjTSck=
+X-Gm-Gg: AZFdTZdKxSI9DqsAc1eSHE0cUe1IvBIyb7V9uFRrszaMsdmN4UI1tbbagRvByj5ArYa
+	xDjv4MQTq+bC5UTy5v0vaBJavj5dw+kkFGnFk9O2AIpyuQzCEQaFb5MjXfMxAqETg/RBkWtDrp6
+	83uqwOmfXzD9hg7mYcp8LprGVin8Y494zAqQYqJUv0JCqR9xIniG1+wqKqt4k75haHCrt9CZH6t
+	ZEpyoRpL/D7+bS8AcpMzHLBiHFPk04WPr9KcOxyn9TlsXEEfRdEjpf+8V0szKwvTQVyfDo1gK1d
+	6igjIKPlXFisLLulMTOWqQvXGBZKHO4CEETbtRdxLCAnnQBEt4c1XIQ7YKpGMrg/vFxikLENG/Y
+	KXLxD02hQdwsauUg+hXJqRXbMk+J7dlxer83GffJ2z05LBkuYSYXHR6dY
+X-Received: by 2002:a05:6808:3c4d:b0:586:e203:66b8 with SMTP id
+ 5614622812f47-5899d9d1d90mr11674586b6e.37.1798285482531; Sat, 26 Dec 2026
+ 03:44:42 -0800 (PST)
 X-Mailing-List: regressions@lists.linux.dev
 List-Id: <regressions.lists.linux.dev>
 List-Post: <mailto:regressions@lists.linux.dev>
@@ -64,98 +101,96 @@ List-Unsubscribe: <mailto:regressions+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:regressions+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+From: =?UTF-8?B?SmVzw7pzIFJvZHLDrWd1ZXogR29uesOhbGV6LUN1YWRyb3M=?= <jesus.rguezglezcuadros@gmail.com>
+Date: Sat, 26 Dec 2026 12:44:31 +0100
+X-Gm-Features: Aa3M54rxFCry0mi_mEUtuIMHgD7PFjEuQmOMq-Ackl0RDDaKqN5HR9LGYyaHQUo
+Message-ID: <CALLhKK=PUxo4ByfM4f+C2HHdcP2qJLKZsiDPzjx0kRPSTjpGmg@mail.gmail.com>
+Subject: [REGRESSION] platform/x86: lg-laptop: KEY_UNKNOWN on Caps Lock LED
+ changes since native ACPI events
+To: W_Armin@gmx.de, matan@svgalib.org
+Cc: hansg@kernel.org, ilpo.jarvinen@linux.intel.com, 
+	platform-driver-x86@vger.kernel.org, regressions@lists.linux.dev, 
+	linux-kernel@vger.kernel.org
+Content-Type: text/plain; charset="UTF-8"
 
-From: Michael McAllister <me@michaelmcallister.org>
+Hello,
 
-commit 0b70f26a31f3ffd2e4fa3f29f23a0da86dcb1bf5 upstream.
+Since Linux 7.3, lg-laptop reports KEY_UNKNOWN each time the Caps Lock LED
+changes on LG gram laptops, which makes the LED flicker and end up off.
 
-Unregister frees hu->tx_skb before hci_unregister_dev() waits for an
-in-flight HCI close or reset. That path can still flush the same frame,
-causing a use-after-free or double free.
+The firmware sends an event when the keyboard lock LEDs change. The driver
+has no keymap entry for it, so userspace gets a stray KEY_UNKNOWN press
+from "LG WMI hotkeys". On Hyprland this starts a loop: the compositor
+switches to that "keyboard", whose Caps Lock is off, and clears the LED
+again. Caps Lock stays active, but the LED says it is off. On another LG
+gram the same events also break Korean input while Caps Lock is on [1].
 
-Unregister HCI first, before clearing protocol readiness and cancelling
-write_work. Skip the HCI flush and close callbacks during unregister;
-the transport teardown frees the frame and closes the protocol and port
-once setup and HCI close have finished.
+This looks like the same root cause as the Super key problem fixed by
+9e60bf3fb734 ("platform/x86: lg-laptop: Fix input of super key"). That fix
+does not cover these scancodes, and mainline as of a79543c10b20 has no
+entry for them.
 
-Flush controller TX after stopping UART work, before protocol and port
-close, so previously accepted bytes are discarded rather than drained.
+Hardware: LG gram 14Z90P-G.AA89B (2021), BIOS T2ZF0360, x86_64
+Distribution: Omarchy (Arch Linux based)
+Kernel: 7.3.10-6-omarchy, gcc 16.2.1
+Driver: also reproduced with lg-laptop.c from mainline a79543c10b20,
+built as a module for that kernel
 
-Fixes: 21139b3ac62a ("Bluetooth: hci_serdev: Fix use-after-free in hci_uart=
-_unregister_device()")
-Cc: stable@vger.kernel.org
-Signed-off-by: Michael McAllister <me@michaelmcallister.org>
-Signed-off-by: Luiz Augusto von Dentz <luiz.von.dentz@intel.com>
-[ ee43bade37c4 and 62fd917f6d2d are not in this tree, they need
-  disable_work(). Put the HCI_UNREGISTER check into hci_uart_flush() and
-  hci_uart_close() as they are here. ]
-Assisted-by: Claude:claude-opus-5-6
-Signed-off-by: Yun Wang <arsenova@a7snv.com>
----
- drivers/bluetooth/hci_serdev.c | 18 ++++++++++++++----
- 1 file changed, 14 insertions(+), 4 deletions(-)
+How to reproduce:
 
-diff --git a/drivers/bluetooth/hci_serdev.c b/drivers/bluetooth/hci_serdev.=
-c
-index 57836a3e4ad1..8a2656409ddb 100644
---- a/drivers/bluetooth/hci_serdev.c
-+++ b/drivers/bluetooth/hci_serdev.c
-@@ -97,6 +97,9 @@ static int hci_uart_flush(struct hci_dev *hdev)
-=20
- =09BT_DBG("hdev %p serdev %p", hdev, hu->serdev);
-=20
-+=09if (hci_dev_test_flag(hdev, HCI_UNREGISTER))
-+=09=09return 0;
-+
- =09if (hu->tx_skb) {
- =09=09kfree_skb(hu->tx_skb); hu->tx_skb =3D NULL;
- =09}
-@@ -144,6 +147,9 @@ static int hci_uart_close(struct hci_dev *hdev)
-=20
- =09BT_DBG("hdev %p", hdev);
-=20
-+=09if (hci_dev_test_flag(hdev, HCI_UNREGISTER))
-+=09=09return 0;
-+
- =09if (!test_bit(HCI_UART_PROTO_READY, &hu->flags))
- =09=09return 0;
-=20
-@@ -402,6 +408,10 @@ void hci_uart_unregister_device(struct hci_uart *hu)
- =09/* Wait for init_ready to finish to prevent registration races */
- =09cancel_work_sync(&hu->init_ready);
-=20
-+=09/* Drain HCI setup before clearing protocol readiness. */
-+=09if (test_bit(HCI_UART_REGISTERED, &hu->flags))
-+=09=09hci_unregister_dev(hdev);
-+
- =09proto_ready =3D test_bit(HCI_UART_PROTO_READY, &hu->flags);
- =09if (proto_ready) {
- =09=09/* Clear HCI_UART_PROTO_READY under the write lock so a
-@@ -423,16 +433,16 @@ void hci_uart_unregister_device(struct hci_uart *hu)
- =09cancel_work_sync(&hu->write_work);
-=20
- =09/* Free any partially transmitted frame left over by write_work now
--=09 * that the transmit path is fully quiesced. hci_uart_close() would
--=09 * skip hci_uart_flush() because HCI_UART_PROTO_READY is cleared.
-+=09 * that the transmit path is fully quiesced. The HCI close and flush
-+=09 * callbacks leave transport teardown to us during unregister.
- =09 */
- =09if (hu->tx_skb) {
- =09=09kfree_skb(hu->tx_skb);
- =09=09hu->tx_skb =3D NULL;
- =09}
-=20
--=09if (test_bit(HCI_UART_REGISTERED, &hu->flags))
--=09=09hci_unregister_dev(hdev);
-+=09if (proto_ready)
-+=09=09serdev_device_write_flush(hu->serdev);
-=20
- =09/* Close the protocol before freeing hdev (intrinsically purges queues)=
-.
- =09 * Some protocol close handlers (e.g. qca_close) may still access the
---=20
-2.98.0
+1. Run evtest on the "LG WMI hotkeys" device.
+2. Press Caps Lock twice.
 
+Result with the mainline driver (only the scancode and key press lines,
+Num Lock was on):
 
+Caps Lock on:
+type 4 (EV_MSC), code 4 (MSC_SCAN), value d000006
+type 1 (EV_KEY), code 240 (KEY_UNKNOWN), value 1
+
+Caps Lock off:
+type 4 (EV_MSC), code 4 (MSC_SCAN), value d000002
+type 1 (EV_KEY), code 240 (KEY_UNKNOWN), value 1
+
+Expected: no key event, because no hotkey was pressed.
+
+The owner of an LG gram 14ZD90R (BIOS R0ZH0330) sees the same two
+scancodes. According to the ACPI tables of that machine, the event is
+0xd000000 plus a 3-bit LED state, so 0xd000000 to 0xd000007 are possible
+[1]. Only 0xd000002 and 0xd000006 have been seen so far.
+
+Why I think it is a regression: up to 7.2, wmi_notify() reported an event
+only if the keymap had a KE_KEY entry for it, so unknown codes were
+dropped. Since ad873d634095 ("platform/x86: lg-laptop: Add support for
+native ACPI events") the driver calls sparse_keymap_report_event(), which
+sends KEY_UNKNOWN for unknown codes. This comes from reading the code. I
+have not bisected it or tested 7.2 on this machine.
+
+Possible fix: ignore the eight codes in wmi_keymap, like the Super key
+codes:
+
+/* Lock LEDs changed, low 3 bits are the new LED state */
+{ KE_IGNORE, 0xd000000, { KEY_UNKNOWN }},
+... same for 0xd000001 to 0xd000007
+
+I tested this on top of the same mainline driver: Caps Lock no longer
+produces any event on "LG WMI hotkeys", and the touchpad toggle key still
+sends KEY_F21.
+
+Limits of this report: only the driver was from mainline. The kernel is a
+distribution kernel, not a vanilla one, and it was tainted by the
+VirtualBox modules.
+
+I can test patches on this laptop and send dmesg or the kernel config if
+they help.
+
+I used an AI assistant (Claude Opus 5.6 in Claude Code) to analyse the
+driver, prepare the possible fix and write this report. I recorded the
+evtest output myself with real key presses.
+
+[1] https://www.google.com/url?q=https://github.com/omacom/omarchy/issues/22824&source=gmail&ust=1798371771759000&sa=E
+
+#regzbot introduced: ad873d634095
+
+Thanks,
+Jesus Rodriguez (GitHub: 5d0tal1gat0r)
