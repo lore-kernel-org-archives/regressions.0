@@ -1,153 +1,101 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=52.103.32.37
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=74.125.224.41
 ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1798282082;
-	b=SZK2N/uCRns07POg/JCF63+a11946+KeXEdyFpknz67rFYPZtEpgbWYGFLuGoDlhfdVz
-	 /eFbbmS/o/no7tcfLTiOCc884JPTkkhNPsugPs+5SgBYjYeHe2B7TtWGALkyBmWvSKt4M
-	 zgFEIHSE/WHgL9bpirBIIZGscFCY2x6/8LSXh8c3FgehiUfi6z1c92eO+4W1pVyGPXf6b
-	 4BO6LyAl/R5C6W9ZbNf6rw/JEdnDU9XRcbIu/bTom7I24ADx+lmEGVP+ssjQxoiRbz2M9
-	 ZG30VL61V9wQbNwVIWNlEUdfNlnHts02CelNoUVvySfIqyJ1SSRdjTbqdL4PvpbN03g==
+	t=1798284409;
+	b=TiKzoN3MOO5CHwbzZzQR+rPLXhGjFfx+SzoIvBSAOjZ8MAORLZDzGZZKMC0DVUFac8vn
+	 4gQWoC1vO2MdDpfGUS+XV6v1cbP2bqW3xpnhwSP/CS0SWpVST8BlXnFBXF4hKR/+Lo8cP
+	 CRcEGNgmVkN91KbjqnLKmG1C7cxJiz9PlHO/MiG2aU7OuK6nSlMtWMV3fcdNrkPotQKSf
+	 0Au1jzw1CWYhfjV8JHzex43EwiECWEnInWCU77AyDYXBytkHTtOwwhaaAkFODjagSLtop
+	 u/T0yYdi015dnB+um3PB1IuEF05pYhUINz6VvAJo8Y+6QVMGB1Ww6G1bZyMw7ApbzcA==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798282082;
-	h=DMARC-Filter:DKIM-Signature:Received:Received:From:To:CC:Subject:
-	 Thread-Topic:Thread-Index:Date:Message-ID:Accept-Language:
-	 Content-Language:X-MS-Has-Attach:X-MS-TNEF-Correlator:
-	 x-ms-traffictypediagnostic:x-ms-publictraffictype:client-request-id:
-	 request-id:x-ms-office365-filtering-correlation-id:
-	 x-ms-exchange-slblob-mailprops:x-microsoft-antispam:
-	 x-microsoft-antispam-message-info:
-	 x-ms-exchange-antispam-messagedata-chunkcount:
-	 x-ms-exchange-antispam-messagedata-0:Content-Type:Content-ID:
-	 Content-Transfer-Encoding:MIME-Version:X-OriginatorOrg:
-	 X-MS-Exchange-CrossTenant-AuthAs:X-MS-Exchange-CrossTenant-AuthSource:
-	 X-MS-Exchange-CrossTenant-RMS-PersistedConsumerOrg:
-	 X-MS-Exchange-CrossTenant-Network-Message-Id:
-	 X-MS-Exchange-CrossTenant-originalarrivaltime:
-	 X-MS-Exchange-CrossTenant-fromentityheader:
-	 X-MS-Exchange-CrossTenant-id:
-	 X-MS-Exchange-CrossTenant-rms-persistedconsumerorg:
-	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
-	bh=HPuRQJuKHdTk42SaCo5f8XAwvl02JHEiXADtE7NnK0I=;
-	b=ZwTZcwQwB5ZNyRN45VzSpNo0i5ERNxd7jF72QZXdM7vR/ChygZhnHG1Cf2rrryu/rptS
-	 IMXyRgEYDXqJxdYH6eW4OJkfx6Sa9ybG/pvu9jxymfZ4mF3OHkBtQekZBGG2/4Vg8syTf
-	 so1u6swy/3Tam13LPDV0jQ4XFq48k1AsgXsDxQQitErza2ZI9GblFRpnlV0X0wYLjALdc
-	 oLfx+W0hUUkgrWjhI0qi6x1OLwBr1KvEjthkteapqt/HBzlIEnte++4dEYycJx065sIOm
-	 LuNRcththM+1Av9rBdovuQ2SVBdSRB7mmEPt6gxVcpNw919/iJSjmNjoW4tbHIQsPsQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798284409;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
+	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
+	 Message-ID:Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
+	bh=feIfxKz1k6n96mDxSxlemJhGL3Ur2IU0nIKJpGpbS40=;
+	b=EfxG397asQuQ1TfitFhx6ptSZByxM+WBA/XzfX/3X7PXaBU6NkZKpOZ58XLQ6XiAnQcb
+	 W1pRW3JMA2W6B+qQ9e/zV4aKEHm7wh+hRCg9BJ2jsyQ82qZYaMhYgdgIxWo/CAA+iv9Qe
+	 UpknG4RqkWti2sd7AguF8Tfc9VaGWQodeIwgu4eig+YuA0/sDlo9n8jqgjTK3eM+2b2sX
+	 AsRCX7L/+scVSk0s+t7nTWSvIJ6jy10e5THWW+9Ek8lrn/E1LAk1kyMuBlXoRl/PJZF3a
+	 0j0r9BgOqTSSxbAPf5hgqocN7FY1lkVlU3W9GKMpMDS75DvjGGHD1W0IxztWi1Jte1w==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=outlook.com;
-	spf=pass smtp.mailfrom=outlook.com;
-	dkim=pass header.d=outlook.com header.i=@outlook.com header.a=rsa-sha256 header.s=selector1 header.b=GsL5nW2F;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=52.103.32.37
-Received: from DU2PR03CU002.outbound.protection.outlook.com (mail-northeuropeazolkn19011037.outbound.protection.outlook.com [52.103.32.37])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=zHzQ+18J;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=74.125.224.41
+Received: from mail-yx1-f41.google.com (mail-yx1-f41.google.com [74.125.224.41])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C8FE4606A31A
-	for <regressions@lists.linux.dev>; Sat, 26 Dec 2026 10:48:01 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C8FE4606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=outlook.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=outlook.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 95E98606A31A
+	for <regressions@lists.linux.dev>; Sat, 26 Dec 2026 11:26:48 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 95E98606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=outlook.com header.i=@outlook.com header.a=rsa-sha256 header.s=selector1 header.b=GsL5nW2F
-ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=yDVtYpI8/YgbxgMnEr1rVdCK1caxsE73PB5hcs3F2kp7Ig0VnNsmtsnWV6J7ei6xwdiyWRbqvIAAh/JScubMz1fCZmGusPU8k/XAjjxIWa/ShdB0RxrDfpXtNrZM6IKgD4mlNK81ZuMa6mHSgUDd8vcQ40r2Qkax2vnaSYK4bG8uPan1PNTPSP3itrbZXYELxtSik8oxHvLi2ake7WrzeZW90C8ub4xz+gcfEBmiEp8ardr/ofN2bTKteRC+4dBP4EBJ9Ltx4W47AywSc4iuIxg0QwuykpBGTSW9Opi0r78PG+wP2EJJ8O+hwOkgzxjJ4q5qFJJdbi1zjwZZd9h91w==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
- s=arcselector10001;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=HPuRQJuKHdTk42SaCo5f8XAwvl02JHEiXADtE7NnK0I=;
- b=gsYh6Y15mo4LO3S51PNA5+Mgi9+mtCOpk86WxxQ8VSsFezMpZakXwtENPQigNSO8DUz62x3D+nrdXPqPR3/7X+cvJqqpQhqNI8Cf4GIs91Brz3rQqw2Lji6V3nUAzxbt4DPvAHOU9EDdVYo+2QCgYRTifpWRj8eVyGxefKraJz5Y2hcVvccfylWWT7cG+ZsQ7FZjneDZgBcM3Z4CDIvuSlgjqv4QmDsS58lCZAleWnVP2ZvHC3oZeEOoR/iAZ5D1mu8IrJpLl1r6AeZYjSPEDRSZB/cYWtdDnRMTuIFSqIBnsej6mxeMAihYiX1qQDSURC2+A216uMuiFtOkySKcEA==
-ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=none; dmarc=none;
- dkim=none; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=outlook.com;
- s=selector1;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
- bh=HPuRQJuKHdTk42SaCo5f8XAwvl02JHEiXADtE7NnK0I=;
- b=GsL5nW2FZZK9Nwnr720o1UrcuVjvfS+pxOjWBpjhJbaks5zroXjc/CnOlgNv3bKxBHiP96OET5kNhQLbyOJoBSpo/x9tA+37YxdEuDKCwjl8MLwqdZHGo9rRk/OzILpHbhjwvrwat3k1Yrz9GtsOb7xwde2TurGCcNf+QolflLLo0tJic0gzf5wvUJk5LpFbTJGKRLeMtAs/8YLFHZ8emyJ8as5zzqyMEFcXvNKpOefFP3NR/P32Nl3q8AxzJzLMhNn+qrOqXTCM9ZfT5jc4QeX/I0gF8ApDo9alnw1OwjYvhbnirxZxw9jC2KtINEdF9YO0VVNuFd1x4ZurUU1lQQ==
-Received: from DU4P194MB2971.EURP194.PROD.OUTLOOK.COM (2603:10a6:10:641::19)
- by GV1P194MB1761.EURP194.PROD.OUTLOOK.COM with HTTP via P2P; Sat, 26 Dec 2026
- 10:47:58 +0000
-Received: from DU4P194MB2971.EURP194.PROD.OUTLOOK.COM
- ([fe80::e38e:ed60:52c6:4554]) by DU4P194MB2971.EURP194.PROD.OUTLOOK.COM
- ([fe80::e38e:ed60:52c6:4554%7]) with mapi id 15.21.0755.013; Sat, 26 Dec 2026
- 10:47:58 +0000
-From: James Sawyer <jamessawyer@outlook.com>
-To: Eric Dumazet <edumazet@kernel.org>
-CC: Neal Cardwell <ncardwell@google.com>, Kuniyuki Iwashima
-	<kuniyu@google.com>, "David S. Miller" <davem@davemloft.net>, Jakub Kicinski
-	<kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>, Simon Horman
-	<horms@kernel.org>, "netdev@vger.kernel.org" <netdev@vger.kernel.org>,
-	"regressions@lists.linux.dev" <regressions@lists.linux.dev>,
-	"linux-kernel@vger.kernel.org" <linux-kernel@vger.kernel.org>
-Subject: [REGRESSION] tcp: loopback throughput down 38% with 4K reads since
- d59fc95be9d0
-Thread-Topic: [REGRESSION] tcp: loopback throughput down 38% with 4K reads
- since d59fc95be9d0
-Thread-Index: AQHdlSaSa3mOkk6MYE2c2/hiRZXqmA==
-Date: Sat, 26 Dec 2026 10:47:58 +0000
-Message-ID:
- <DU4P194MB29717D76C0E77493B341D365A724A@DU4P194MB2971.EURP194.PROD.OUTLOOK.COM>
-Accept-Language: en-GB, en-US
-Content-Language: en-US
-X-MS-Has-Attach:
-X-MS-TNEF-Correlator:
-x-ms-traffictypediagnostic: DU4P194MB2971:EE_|GV1P194MB1761:EE_
-x-ms-publictraffictype: Email
-client-request-id: 139bc7b4-72c5-451d-85e8-3c2b802ebdd7
-request-id: 054b1b7e-16d5-47c1-1959-08df633db4dd
-x-ms-office365-filtering-correlation-id: 054b1b7e-16d5-47c1-1959-08df633db4dd
-x-ms-exchange-slblob-mailprops:
- WaIXnCbdHrO+2YmbT5jW+WUSUt4IT5vRUC8H2OlY8F2YL49wesb4Q6HzxERLfiI4YuHLgZ6MpZRAwZH8RjPoBaUGQu3udWJVaMiVBliOIdmJYNKdOhSkWo6Xt0MbsPvpoDKkpFz3t1JE1wbT+Ez0hvT/H0f2mH+ARoUIh+hXj4bjwSQNZUeDKBbgzn/Jk2e86Tdw7Yjq9ctryLs10A2wkqANIg9XjZIrD9tIueAw+Ye2ZQX+XAqdxPB2cYRFLWvHrDyQGoU/K+5/JdNVACZhfDxWNstZS7765hP0d3RpMKCvNUEW+YtHSccfyYQdax/5RW6d21tunHhcgzY5KAfwt83/QJ74S7ggUHV4pN6dgWVpwHP4E7Y4UVaouQh0DiTBtZPWYC2ML7oBTdOorcgFkXB8C6sJuus5Dj0NDrNDXbwTsWxqLzoTRMDllsGc31kiKvCZkufgLqArgL7bwa+gN+0xkjrX4WJjcoSxQxesct/gQHyWmI9V54EzIy0gwWTs4OJgyjspMEmrHpbSiZqKy8Mk0Iaib9o722JZ6vuKf+RZZB9tkMX6M7moqdZaR5FV6Exq2bVVX0/WylBChyfFUUMGf8KjNyYD9/R1oPTVuDEVgyi986pyEeI2MPxdJH9hLlFZd8qRnfdDXVi1D4Tr+5m4b5Qh3N9mIriVkbwnOhXlwt9DG56GvjjilAihpiE3mcUwXLeYPpADO2yg8J2I6RsbyfPetTKb4W3uN5mpJ6ZO/8nil/TSDBocuJ554wN2I8JrAA3gHrM=
-x-microsoft-antispam:
- BCL:0;ARA:14566002|4140399003|25010399006|55001999006|24021099003|261223233016899003|15080799012|37011999003|25031999004|24121999003|22091999003|51005399006|38102599003|31061999003|8060799015|8062599012|19110799012|440099028|3412199025|102099032|40105399003;
-x-microsoft-antispam-message-info:
- =?us-ascii?Q?QM0tWtn15pwvv1ozQLclcCdUMiTWJYIlPKfkDlIUYc9v2zeh5HoCmZioRT7d?=
- =?us-ascii?Q?rV1cC8AofTLUL3udEFRuXvYRj+8BpK885JTNR3uUmelrm4HddwowU4oJ1Kew?=
- =?us-ascii?Q?Jcz3MirE65TOmrLXiTcs+2BtlZlZS1kqrwE9G9Q5qUs31VdwKWC/LrlsTUZw?=
- =?us-ascii?Q?swls0YQGTzNl3V6DnjI2NZPPTzDwgNZYU2wkRFVc6o7+cqy0Be6A+qlN/+wU?=
- =?us-ascii?Q?1HCQk9CQDdrfmEL1R0ZUOmYxqpZYIip4tAQiORXkpFbwwa7msiwoGkYe3d89?=
- =?us-ascii?Q?EYyyRNbJ1/HBUtMoBmVRcn2ZtbpbUljHBxxDkl0xronuU9xthpMPQSB6flOs?=
- =?us-ascii?Q?Dh38NTvSlawg8bBHeGjaG/Ti1smwdU6sp+SrAeezw56P5h2GiKsO+yVrlgvP?=
- =?us-ascii?Q?Ia2qsAbM/cVMGkL7mWH7Cy7s5r5nm1C0hAIWsWufr3CT/viN3rBpla2bRYAn?=
- =?us-ascii?Q?6LeQ+9A6cXNY2rqtIExT9KLxjcvz0VVQO8JxAFhTMivIJtpunr5foXbvJ7Ak?=
- =?us-ascii?Q?G+SUFttjQO3LDqG+2aSUuQmZd9n0n2gUyIwG66BZ3YSTgVof5h27pm+ESHzY?=
- =?us-ascii?Q?gCBf0/Gqg+yxH7bOO3RlksqUJjyFCqUwHpvEBDy+9nQq50ofN8vcx3pLM4nl?=
- =?us-ascii?Q?4VBF9gn3MXDi0LGmxlfQkr0FFN8ok//l1jb9Oq5XZKtPzmIrg8ft/V5A+Esr?=
- =?us-ascii?Q?kkkOFNN3okZFoBIl32dIK0fbShRd5/z+oxvqZFJllm02rDuNUZuSrChVz2X9?=
- =?us-ascii?Q?1B0Izx+YAaTpMR7iocYXEAQPOAa8wBrk+tlZJLq9mg0oTsWXMiUEoGgtF7aM?=
- =?us-ascii?Q?wvx0MkWwXePSan4/GkimPJrWuYkUSBXLW8QEPlA+IaVl19GB494JALaYmxLL?=
- =?us-ascii?Q?KtVAGvxWIvUvDlgn7EUne15Y/59dNWVSfCT9fHUO7RjId4aCk6DVF2NH81G+?=
- =?us-ascii?Q?ByuKXjhx7FMApm/wvzk2Jtbrp+aCfJyo5phyqszM4f7axOGjOKKMEhjBkwwx?=
- =?us-ascii?Q?34m4lh1jKpQm8fXrOMeXnn8zWdpJNxfjuiZHwYmJ9NNQWEfgdA163T2vmAw1?=
- =?us-ascii?Q?lj/cwsS+oYKDmEgNonBHG2eP3amp66XRrsFIfsIdUWrM3fcDO4joO3bz4kY+?=
- =?us-ascii?Q?+h1MoJUwRu9P?=
-x-ms-exchange-antispam-messagedata-chunkcount: 1
-x-ms-exchange-antispam-messagedata-0:
- =?us-ascii?Q?SVKSNnlj73+aHZILyLGjo52K3tMmjUxV9vc7ClbEwOOBCzEoJVNcz8MksKz1?=
- =?us-ascii?Q?O+wPmPl6r3fTIZ9IeaPGHtJdJRXIFl/PfFV+nDafb8iiAG3XZTc64jZ6+ZHm?=
- =?us-ascii?Q?NyorTJhJlW/DsBX1t80N13zBrLOL1Phn0jwVuL2zBx+5Ao9oiZhJygfuyBW7?=
- =?us-ascii?Q?a1HxPgEjXxzRLVO88N5nuc7iSqW/+L4rH9LtxHArjBuhpxwP/kkkVPqokrNQ?=
- =?us-ascii?Q?8V9wGrqTPQbtxv7jUI5dAWNdLH9i8WxpXIaYzYAG7Vl4GEYENGx5xP/zwrdl?=
- =?us-ascii?Q?/1K9ug8zcO5p+Lor1iaRXdlDLxVPB+6qW3jdRoUGQZBx0eoZIb288BR+zylA?=
- =?us-ascii?Q?QTn1hH7RXMFushOVFGr73jOS4cf9OR/NEw0Nv78w6lzTK3MOPryVIZLE91Bx?=
- =?us-ascii?Q?jEj9pSK0IsGSuRiBJQ81PNklepcUQnmjIybDoTKORGGN1F1iGI9UXI3FZh2Q?=
- =?us-ascii?Q?tcDp+MRI9dA/BeNboCPDXbTJeYChu+LTbDR54iuxJKyOqmrBCLPPvrnONleR?=
- =?us-ascii?Q?zBS/+Xoin6b/uS0qDymY9WVi9uVX8OSN0Uwn3WvFEbrhMwkkUpcSlLiCi1vS?=
- =?us-ascii?Q?C/sQh7KXqNH6fAwYtNP9LE31FNP5mAro+ct1qih4f+0Bn5gC4VOMgsppdKR5?=
- =?us-ascii?Q?2xTk5jmqzHg5B9hosG5vJg5eZbSd39lzAJ7FMW0SmSLMs7ZMO2lsDwOQFkEB?=
- =?us-ascii?Q?9f6j9W34rQ0aVfLu7FY0OPN8G7fUdD/DBudsXbJg2q5ILWKDMhiMz2pZkKMM?=
- =?us-ascii?Q?ABHJq+1eGZypClt3SEIR6dnWtK7k7u2Rdb0/dEcvFiiwM4PDJmYaTj8qOFgg?=
- =?us-ascii?Q?VMe/bLp01D62VHvxeEJIrcq73WT3XrKaw6+6tpB433lPIPNmF2jFvF71YeRI?=
- =?us-ascii?Q?9YvDS6kU28MCK+VcdpnRH2raC1hA+H2PR127ytDceaNE4ZtO4UX6eU/rzfxV?=
- =?us-ascii?Q?4HX+Ey6sQce9ltaWUAcM379Rz3Pa+PlDSCso0xUSSbkuTTjC7NergX/CX4qM?=
- =?us-ascii?Q?JAxgz3Zu7H5tsplIMWEn9wW6K7wnGUpJksCmYfz1o1/cKHFCC+non/bXSMJ4?=
- =?us-ascii?Q?6yOrhBBl0sIraZIhs1pczyI74P0sMKh+8kLJFeHt7KVImegO/7OCDceQ3X5Q?=
- =?us-ascii?Q?/z06dcKBg+P2I1CHuZX2N8+oIcRNktNE8iYMh1ZEN4s/527GNaLF9qsAbfPx?=
- =?us-ascii?Q?RI+auUymQUO8UjLN9OUeh8Fez8jfdxaHsqzdg5D0Y5zoGVTUW097/ZkGEO+F?=
- =?us-ascii?Q?GUYtPIbG7chcGUNAqSumKyFDUBFJP20bE4yfcASfRkvUv2y7apptbH0EpRqS?=
- =?us-ascii?Q?/uGBryX5ISSS+PGHHi3VaIvbgOiMoV+lEeKwegY9pbeMgU/xsasigJRL4hKJ?=
- =?us-ascii?Q?u9SlLKdQT/FDGwpVOru9k3tagbMO?=
-Content-Type: text/plain; charset="us-ascii"
-Content-ID: <D31E6FBB93F01D46A0BF0B34828499BA@EURP194.PROD.OUTLOOK.COM>
-Content-Transfer-Encoding: quoted-printable
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=zHzQ+18J
+Received: by mail-yx1-f41.google.com with SMTP id 956f58d0204a3-681ed1a6cf0so3637417d50.0
+        for <regressions@lists.linux.dev>; Sat, 26 Dec 2026 03:26:48 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1798284408; cv=none;
+        d=google.com; s=arc-20260327;
+        b=SQQkn09woz8bjQykssQmPKtqco+VsYtu1RKcnifQaoOrElyVZw8ml3kDrlYR7zjxnN
+         h8UZ/LsBZ3bYxDXponCtTiKUO1RROFGwQ0bCGGhSB864sA2E3oYpLzvD7JB4VDiWB7Rw
+         jOLgxfvgqsr7pd0xV6B3/t94j3EbD4X8BZ6esriba6Iq5EvWWhAKU5LRhJ6izs4Sh4/E
+         LozFZriiSQbvYhQKaZzfIJN1kQPdZblybDgigaJ5o0bg6LyCDXiTqfSGBZzXPfdAyf5K
+         FCVbi/9dGFtXsjP+Ojasp8LFW1wgAM/19emOikKbzCZ5Zb2BHZEY9nGKAT1LwxZoUT04
+         /kSQ==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
+        h=content-transfer-encoding:cc:to:subject:message-id:date:from
+         :in-reply-to:references:mime-version:dkim-signature;
+        bh=feIfxKz1k6n96mDxSxlemJhGL3Ur2IU0nIKJpGpbS40=;
+        fh=Hh+HIDxFeUxBJ3lJyLzMyGEREXkNP0urILgO/CFMe3U=;
+        b=iOPiyHLsp0Cc8WqUoRq0SMQJcfsHCzGLHXknc46WeGY1D+Tr/EZGuPmeq8NLX85mgr
+         xHl/lZXWGD+hiVOepb4alzQOnuTxbwWGmeSC8LAISSZ3LlBQf/3wySdEQb9fVRT0hhAb
+         y72rCSUwJxLKAPiBUy9p9NMKcKME+D51l9wlv/fhvcFHToZCk20/DjF1Mh4wx4l9eJEY
+         EWQKTrj5tVqrqt0OGBtZ08m/Cp9RrDGRr310aYFWhZC5/6ok2rptIIKUBYU2q+h18VH4
+         ZmBwd8pTahSPSJGaqjjDUAvKuhLvpcK5Dzski4Lg7TmWMlhd6ttApYuVzWsVj420cenW
+         HYFA==;
+        darn=lists.linux.dev
+ARC-Authentication-Results: i=1; mx.google.com; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1798284407; x=1798889207; darn=lists.linux.dev;
+        h=content-transfer-encoding:content-type:cc:to:subject:message-id
+         :date:from:in-reply-to:references:mime-version:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=feIfxKz1k6n96mDxSxlemJhGL3Ur2IU0nIKJpGpbS40=;
+        b=zHzQ+18JjM63/vrA5lTDYGoLvhWoW7ezzK0yiPFzFaaWZPhTX5x2c74WLb4kgxf1JV
+         GSXh1Z3kwqPAkmPnqkRyEGMHvZ+QuogCFejFTezVvAVEa8uekUy19F52UwLG0CoSIj51
+         CXiaERF59pb+43fzz4VUcBqSgeZnufeIDe8uesxkJNfFTX3FBVmm8nqgZ8xbiTt4RyJq
+         gikpuAPERwWAA5mPfZNdJyNjBFpdI4oOAyQNw2M+n2KLCK0zUmqN4ZNlWhXcv+yWKuhT
+         Lv3O9PaicmGvoX3jz5CJ2ohaMYB3Y0/fkfJfD3LXax11gEXamZOo/bRsYDn+P5gV+Juh
+         US3Q==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1798284407; x=1798889207;
+        h=content-transfer-encoding:content-type:cc:to:subject:message-id
+         :date:from:in-reply-to:references:mime-version:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=feIfxKz1k6n96mDxSxlemJhGL3Ur2IU0nIKJpGpbS40=;
+        b=kYpQD9DVr/f9AKet91+UFCWCR4wGlLMOPqTB0yytk920I/60jTV+VTqOu94MWTbwPi
+         W0kZmVGlipLdwehIU7+1i+h5wbdDSyw3q2hsQ7wVA2Vva1SkWKni1m1s76wL9cJrwkeQ
+         oCjMzYjhrFdCcQiXDNPX2GajUg7RYd/WJqONVb+593AzQzvRVmE9S25LJZxHin+mTxIw
+         T6vhevcIldNFejvRZIPWegca0CFKFK4PNBb850853hLFdnTwtOhoWgEo6G+TBMjYJyLh
+         igj+OH6zKWV0yDN/uUEeEHFrD2x/qyuVVjmvZCyd2slQXjvN3sHiL89bllkjqj7DqStz
+         XksA==
+X-Forwarded-Encrypted: i=1; AL+hErE7KgWOxeR2uNVE7oIe8K3uJMy9iZiHXNrOScCBZvKJO1vrgSVj4Zwu8HJQa743iSXr75sBgTpheu733A==@lists.linux.dev
+X-Gm-Message-State: AB4q+uFcBjlO2JmeVZ0FdCv/IXbVDwMRkXvjPjVqM+6mEkg2cikSCNZz
+	8siKdMqPADaLaO+YsjwznqtvLnhbjmlpXAbJ0Jre+e+5KND0G8CzJ3GEi/QoknvRe8fBJOvMwVv
+	9oODt4J4IyQ8yi8WCBItk8RXVl6mq954=
+X-Gm-Gg: AZFdTZcQq7o15xwkLFJ7HV6cm0cPPEcgm9Hwioq0/8PbKs/8W8XZE1egjVwwV/uEfAj
+	8ymgtagi5GPxvvYR9N88Y1HgZqUAQH7M/ifQ+4ZqRTv3L+RbmHSROo12Mewz2GP6aPFN+/roloW
+	PFNf2efVh4LhhGhTqXmkznNFiuMLvf+iXgmwB8YQzOD5HOHPzZd3x++eB4GnqxkElth3q1Vxk2Y
+	8J0wFTfQErTyBzgGWDeWXanBm3Fb69B/Ag88Lc07Aa+2xXH14PG9SAHlKF2poJhGCulbKeNSRA9
+	Q9674kAwaFPZnOMBAPqXX9Vbq4i7VjQd0KhmnHkh+TM37b8hqqaNRS81u18gvcMC0n/jJhBs23U
+	x/jJtdOjeYX+VEySmmIlSjHN7eFpFXIJXrlt+0M4R/PAkg5aMBZsQg27lEUrH457Ba3xfxwQfxp
+	Q/0Vx76I80NIxBdC/ttBMSBXUoAXFOzhyJ6aDui1WtlBcZ5txF
+X-Received: by 2002:a05:690e:11c3:b0:682:fd8:54a8 with SMTP id
+ 956f58d0204a3-6820fd85685mr3611307d50.32.1798284407544; Sat, 26 Dec 2026
+ 03:26:47 -0800 (PST)
 X-Mailing-List: regressions@lists.linux.dev
 List-Id: <regressions.lists.linux.dev>
 List-Post: <mailto:regressions@lists.linux.dev>
@@ -157,87 +105,146 @@ List-Unsubscribe: <mailto:regressions+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:regressions+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-X-OriginatorOrg: outlook.com
-X-MS-Exchange-CrossTenant-AuthAs: Internal
-X-MS-Exchange-CrossTenant-AuthSource: DU4P194MB2971.EURP194.PROD.OUTLOOK.COM
-X-MS-Exchange-CrossTenant-RMS-PersistedConsumerOrg: 00000000-0000-0000-0000-000000000000
-X-MS-Exchange-CrossTenant-Network-Message-Id: 054b1b7e-16d5-47c1-1959-08df633db4dd
-X-MS-Exchange-CrossTenant-originalarrivaltime: 26 Dec 2026 10:47:58.7670
- (UTC)
-X-MS-Exchange-CrossTenant-fromentityheader: Hosted
-X-MS-Exchange-CrossTenant-id: 84df9e7f-e9f6-40af-b435-aaaaaaaaaaaa
-X-MS-Exchange-CrossTenant-rms-persistedconsumerorg: 00000000-0000-0000-0000-000000000000
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: GV1P194MB1761
+References: <CA+zHp_bnBpWbnU3nhFQYvubbAG58XDy+sfUP3DLJpJEYGcjxwQ@mail.gmail.com>
+ <728ed94266ddb69bcfaca30d9fe23678@gmail.com> <CA+zHp_YbGLDNzascC7mDwS5u_Bag=kiV4Q_KB+tRbF=RWNr-Lw@mail.gmail.com>
+ <65a3ddc61df62e23f8f8025ef7b63f08@gmail.com> <CA+zHp_bqDzJ7_WeYBS=CAPT1_qugm5FCyW2cOb1G=LaZdG5UZg@mail.gmail.com>
+ <CA+zHp_ay7Rid02ouFucsuFtx8hhXMqX_0SVehn4Y5pgVgveLpQ@mail.gmail.com>
+ <9e19c0580e8466a7b4a8130661c6e605@gmail.com> <CA+zHp_b7F36HeiKOMaUVz_NiFhW2M5X-pMiPAhwLNpFBFkMq+g@mail.gmail.com>
+ <0e35a9d7aecdae580d4469d5334eb059@gmail.com>
+In-Reply-To: <0e35a9d7aecdae580d4469d5334eb059@gmail.com>
+From: naor livne <naorlivne@gmail.com>
+Date: Sat, 26 Dec 2026 13:26:36 +0200
+X-Gm-Features: Aa3M54pn51UDIgXstW0Q0rAVRfCVNakuS9_8OHhRYqHrfdrRgN4FQ7C0a2nCw0M
+Message-ID: <CA+zHp_a58ZhdUgnyyHBEWBUo=TmhN=wOf5+-pMGYwaba5nOUAQ@mail.gmail.com>
+Subject: Re: [REGRESSION] Input: synaptics - ThinkPad T490 (LEN205b,
+ TM3471-010) misses short taps over RMI4/SMBus
+To: Dmitry Torokhov <dmitry.torokhov@gmail.com>
+Cc: lovekeshsolanki00@gmail.com, =?UTF-8?Q?Istv=C3=A1n_Bosznai?= <istvan@bosznai.hu>, 
+	linux-input@vger.kernel.org, regressions@lists.linux.dev
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
 
-Hi Eric,
+Hi Dmitry,
 
-Since v6.16, a loopback TCP receiver that uses small reads is much
-slower with the default tcp_rmem. I bisected it to
+Dmitry Torokhov wrote:
+> Before adding a quirk, could you please try the 2-line patch below with
+> your nosleep toggle test?
 
-  d59fc95be9d0 ("tcp: remove zero TCP TS samples for autotuning")
+It works. With your patch, taps keep working after nosleep is set and
+cleared, and every normal load I tried was good too.
 
-This is that commit against its parent ea33537d8292, with the same
-config, in a KVM guest on a Xeon E5-2698 v3. One sender does 1 MB
-writes, one receiver does fixed-size reads, each pinned to its own CPU.
-Median Gbit/s of 20 runs over two boots, and median final sk_rcvbuf:
+Nosleep toggle test
+-------------------
+Same test as last time, on 7.3.9: only loads that started out good, six
+taps, then nosleep set for 3 seconds and cleared (or nothing), then six
+more taps. The order was random and I didn't know which one it was. Each
+line is one load, counting full taps:
 
-  read size                    parent         d59fc95be9d0
-  4K                           30.9  1365K    19.3   331K
-  16K                          39.0  4015K    25.8   419K
-  64K                          38.9  7411K    34.1   582K
-  4K, tcp_rmem[1] =3D 1 MB       30.9  1260K    30.7  1061K
-  4K, tcp_timestamps =3D 0       17.4   329K    21.8   395K
+                                          before      after
+  your patch, nosleep set and cleared     6 of 6      6 of 6
+                                          6 of 6      6 of 6
+                                          6 of 6      6 of 6
+  your patch, left alone                  6 of 6      6 of 6
+  no patch, nosleep set and cleared       6 of 6      0 of 6
 
-On the slow kernel the 4K reader is only 74% busy and sleeps about 1.2
-times per MB. On the parent it is 100% busy and almost never sleeps.
+Without the patch, that makes 4 of 4 loads that went bad after the
+toggle, counting the 3 from my last mail.
 
-Mainline is still affected. In an arm64 guest, 4K reads, 10 runs each:
+Normal loads
+------------
+The toggle test only uses loads that start out good, so I also loaded
+the driver 8 times with your patch and nothing else changed, and tapped
+six times on each. This one wasn't blind. All 8 were good, 48 of 48 full
+taps. With the 4 loads above, that is 12 of 12 good from the start. In my
+earlier series without a patch, 21 of 32 loads with the defaults were.
 
-  ea33537d8292                                   116.8 Gbit/s
-  d59fc95be9d0                                    70.5
-  a79543c10b20 (mainline, 24 Dec)                 75.2
-  a79543c10b20, zero TS delta counted as 1 ms    121.5
+The slow TrackPoint setup (0.3 s or more) that I saw on bad loads didn't
+show up either: it took about 0.16 s on all 12.
 
-What I think happens: before the commit, a zero timestamp delta gave a
-1 ms RTT sample, so tcp_rcv_space_adjust() looked at about 1 ms worth of
-copied data. Now it uses the window based estimate, about 3 us here.
-In a trace of 12000 decisions on mainline, copied - inq never exceeded
-rcvq_space.space, so sk_rcvbuf stayed at 128K. The parent is just as
-slow with timestamps off, which fits: it has no 1 ms sample then.
+doze_holdoff reads back as 0 with and without your patch, so the
+register itself doesn't show the difference. That fits your idea that
+writing the 0 overwrites something internal to the firmware.
 
-So loopback was fast because of a wrong RTT sample, and I am not asking
-for a revert. The smaller buffers are clearly intended, and with a
-receiver that does heavy work per read, a larger buffer gained nothing
-in my tests. But here the receiver drains the queue and then sleeps, and
-the buffer still does not grow.
+So this laptop doesn't need the doze_holdoff=3D10 quirk with your patch. I
+haven't tested suspend and resume, as I don't use it.
 
-netperf shows it as well:
+If you submit this patch, please add:
 
-  netperf -H 127.0.0.1 -t TCP_STREAM -l 2 -T 1,2 -- -m 1M -M 4K
+Reported-by: Naor Livne <naorlivne@gmail.com>
+Tested-by: Naor Livne <naorlivne@gmail.com>
 
-On a 7.0.14 arm64 guest, six runs each, this gives 57 to 84 Gbit/s with
-the default tcp_rmem and 84 to 96 with tcp_rmem[1] =3D 1 MB.
+No problem about the tests, I'm glad InterTouch can stay. If you change
+the patch, I'm happy to test the final version.
 
-It is not only a VM effect. On the same Xeon without a VM, running a
-patched 7.3.10 (xanmod), 4K reads get 6.9 Gbit/s with tcp_rmem[1] at
-128K and 19.6 with 1 MB. I have no before/after numbers without a VM.
-
-A veth pair between two namespaces does not show it: on the 7.0.14
-guest, 4K reads give 80.5 Gbit/s with the default tcp_rmem and 82.2 with
-1 MB, against 71.5 and 85.3 on loopback in the same run (medians of six
-1 second runs).
-
-I only tested single flows, and no real NIC. The commit was also
-backported to v6.12.35 and v6.15.4, which I have not tested.
-
-Is this an acceptable cost for loopback, or should the receive buffer
-still grow when the reader keeps emptying the queue? I can test patches
-and send my test program.
-
-#regzbot introduced: d59fc95be9d0
-
-I used an AI assistant (Claude) for the bisection, the testing, the
-analysis and this mail.
+As before, an AI assistant (Claude) helped with the test options,
+scripts and analysis. I have manually reviewed all of the AI's work.
 
 Thanks,
-James
+Naor Livne
+
+=E2=80=AB=D7=91=D7=AA=D7=90=D7=A8=D7=99=D7=9A =D7=A9=D7=91=D7=AA, 26 =D7=91=
+=D7=93=D7=A6=D7=9E=D7=B3 2026 =D7=91-4:03 =D7=9E=D7=90=D7=AA =E2=80=AADmitr=
+y Torokhov=E2=80=AC=E2=80=8F
+<=E2=80=AAdmitry.torokhov@gmail.com=E2=80=AC=E2=80=8F>:=E2=80=AC
+>
+> On Fri, Dec 25, 2026 at 01:07:46PM +0200, naor livne wrote:
+> > Setting and clearing nosleep on a good load
+> > -------------------------------------------
+> > To test this directly, I used the driver without your patch and only
+> > loads that started out good. I tapped six times, then the script set
+> > nosleep for 3 seconds and cleared it again, or did nothing, and I tappe=
+d
+> > six more times. I didn't know which one it was:
+> >
+> >                                        before      after
+> >   nosleep set and cleared              6 of 6      0 of 6
+> >                                        5 of 6      1 of 6
+> >                                        6 of 6      0 of 6
+> >   left alone                           6 of 6      6 of 6
+> >                                        6 of 6      6 of 6
+> >                                        6 of 6      6 of 6
+> >   set and cleared, doze_holdoff=3D10     6 of 6      6 of 6
+> >                                        6 of 6      6 of 6
+> ...
+> > Setting doze_holdoff to 10 while the driver loads, and leaving it there=
+,
+> > has worked on every load so far: 20 of 20, including the two above wher=
+e
+> > nosleep was set and cleared. Would setting power_management.doze_holdof=
+f
+> > for this touchpad be acceptable? I'm happy to test a patch, or to send
+> > one myself if you prefer.
+>
+> Sorry for making you run so many tests, I would really like to get
+> InterTouch working instead of simply reverting the commit.
+>
+> Before adding a quirk, could you please try the 2-line patch below with
+> your nosleep toggle test? Even when platform data does not override
+> doze_holdoff, rmi_f01_config() still writes the 0 it read back to the
+> doze_holdoff register during probe, which can overwrite
+> firmware-internal holdoff state with 0. If skipping that write keeps
+> taps working across the nosleep toggle, we can fix rmi_f01.c directly.
+>
+> If clearing nosleep still breaks it, then setting
+> power_management.doze_holdoff =3D 10 for board_id 3471 (covering LEN205b,
+> LEN2068, LEN2072, and LEN2073) looks like the right fix. Feel free to
+> send a patch, or I can put one together depending on the result.
+>
+> Thanks.
+>
+> --
+> Dmitry
+>
+> diff --git a/drivers/input/rmi4/rmi_f01.c b/drivers/input/rmi4/rmi_f01.c
+> --- a/drivers/input/rmi4/rmi_f01.c
+> +++ b/drivers/input/rmi4/rmi_f01.c
+> @@ -615,7 +615,8 @@ static int rmi_f01_config(struct rmi_function *fn)
+>                 }
+>         }
+>
+> -       if (f01->properties.has_adjustable_doze_holdoff) {
+> +       if (f01->properties.has_adjustable_doze_holdoff &&
+> +           f01->device_control.doze_holdoff) {
+>                 error =3D rmi_write(fn->rmi_dev, f01->doze_holdoff_addr,
+>                                   f01->device_control.doze_holdoff);
+>                 if (error) {
