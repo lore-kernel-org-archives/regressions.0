@@ -1,47 +1,108 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=124.71.93.99
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.214.180
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798253478;
-	b=bPTAxXywBOzPJpOb3yN376IizWfINcemwL4K9OpA0732JPLWYMJJL9RvODGUF49Y2M20
-	 ltjKDPaT6Q3tTA5tbkcHu6mT6gwP2p0SSW8jDillh6ooGypF9T6/9lDhmL7TwLXVTcyLz
-	 7eAFVWb4MVGWHQCOm0yjCRMmxWzbm6HiDrRZxGpNu8gKhokrvRXokK0mZFo4r6SWjEjNT
-	 jrBJ+2mINiamm02cBUR2xiG0VhKQtB/AAVvAvsZWrWpfU6tseO4r6dwpCPUlbev+b3/EW
-	 jsTedLRi8Ldue0B7z7tA6saoCCbncoTq1lCRrGJXjOSjtEPWqcAvFPzpVL54PN/4pyQ==
+	t=1798254892;
+	b=me2ajmnxmAmbrOS6WI9qrFbMP2h6kOrtiws/oAT8q6AINJ8wrz6VV1LJCRLf4HrJLCyY
+	 stB62FmgPN8X0wvC5FUmu7BkCXf+cMnvFI2aF/6xoFHeL2t6z9lx1MGuT6cpGwSJoobpJ
+	 fnvmAdMgqu9AL/Gmre2Ztt7hbdUwws0YuWC3KTJdoR9bENBdl1+5+X97w1M5qJbbMWYcg
+	 V8puIA2s5wAq2Tt+UCijTDEaevXvJm4mGjhYe+4Pq3grpX8bf57Q/BGUi/B121KqFfwAb
+	 kaWr/GxcpShYqoAdmaGML3z/PPLihSjIb2VY22rylZmcb4tHZHL5mAMNNWNZRzf/82Q==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798253478;
-	h=DMARC-Filter:Received:Received:Received:Message-ID:Date:MIME-Version:
-	 User-Agent:Subject:To:Cc:References:Content-Language:From:In-Reply-To:
-	 Content-Type:Content-Transfer-Encoding:X-CM-TRANSID:
-	 X-Coremail-Antispam:X-CM-SenderInfo;
-	bh=iIo3ld3ydyKM+yh0bsYZxeD56Xvq0cEio7udgc4pG7c=;
-	b=2Rw+8pJCETN0lSoiG+XBcfdpCBrVDh05SX4hhLia6QYDERePVYNXuqPl+YqyF3ejDsiK
-	 FGcodfyVxAwzFNr61S8Gli+3xUJrfDKXII+i8oUBXYYYg8jSzjrPgxw3RS/mJZjki7e7R
-	 +TjGukggU8uxa6cn1PEFtvxjro5QFMrw3xXuoQAsWxPRULEc+8xUPWg149fhLDqQMHk0P
-	 zXRBkZOU3bA4G4hXFIyTrRp/fIAQdUaqeOtGsNBOuUNPBm5uups1vFB/CUOyqUCt0e58u
-	 GDw8p5sll1IeAWSot09yjXfLQlIuhkG862Ly25FxwTDP+sve1UY3OkCQRDxoDuA9ETA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798254892;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
+	 MIME-Version:Content-Type:Content-Transfer-Encoding;
+	bh=NUVriGP++Y4AZm44SPepjcombGHwz1t2eeiWdpebgwo=;
+	b=wQNpoBxnQB0OqWkHNY5+JQ6Obvqec4VUMSRDPN21gSnXhoTJHRh1wqiBJwlhMehsekr0
+	 ql4AwJerms0vUtdf0X4kMSd4CtjkYuV36FgQLWK3PbTqaF6P05sIGVrD0PcIlye+sLtP2
+	 q+M7977iRUumR8xZA9dvUWm5rPerflqr8Yh74MeAWBw7clmnL6F97LAJON6QtPYfO/VUZ
+	 Oj2sYM+RJZouBDqdT5kjOrWQXccB6cmz7oV5WQaU8vk9Z1pbUZuJWOhydVfiqGUb9nlov
+	 n7Z73/h8EdMWmZJO7UuBciXdzvHXemWMCnfawARoIq/xVpBxwX6jfvlEAryzrKxM5+A==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=none header.from=huaweicloud.com;
-	spf=pass smtp.mailfrom=huaweicloud.com;
-	arc=none smtp.remote-ip=124.71.93.99
-Received: from dggmsgout11.his.huawei.com (dggmsgout11.his.huawei.com [124.71.93.99])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Qfgrz1UQ;
+	arc=none smtp.remote-ip=209.85.214.180
+Received: from mail-pl1-f180.google.com (mail-pl1-f180.google.com [209.85.214.180])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0F8A2606A33D
-	for <regressions@lists.linux.dev>; Sat, 26 Dec 2026 02:51:17 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 0F8A2606A33D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=huaweicloud.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=huaweicloud.com
-Received: from mail.maildlp.com (unknown [172.19.163.177])
-	by dggmsgout11.his.huawei.com (SkyGuard) with ESMTP id 4jx6XM4HhDz1c0Ws
-	for <regressions@lists.linux.dev>; Sat, 26 Dec 2026 10:50:11 +0800 (CST)
-Received: from mail02.huawei.com (unknown [10.116.40.112])
-	by mail.maildlp.com (Postfix) with ESMTP id E564940983
-	for <regressions@lists.linux.dev>; Sat, 26 Dec 2026 10:51:11 +0800 (CST)
-Received: from [10.174.179.19] (unknown [10.174.179.19])
-	by APP1 (Coremail) with UTF8SMTPSA id cCh0CgDnzpWcKy9rnc8uCg--.61942S3;
-	Sat, 26 Dec 2026 10:51:09 +0800 (CST)
-Message-ID: <b8138e92-fe58-49fa-9fd7-db671e56cadb@huaweicloud.com>
-Date: Sat, 26 Dec 2026 10:51:07 +0800
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2BF8D606A321
+	for <regressions@lists.linux.dev>; Sat, 26 Dec 2026 03:14:52 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 2BF8D606A321
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Qfgrz1UQ
+Received: by mail-pl1-f180.google.com with SMTP id d9443c01a7336-2f76bb5e893so29952215ad.2
+        for <regressions@lists.linux.dev>; Fri, 25 Dec 2026 19:14:52 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1798254891; x=1798859691; darn=lists.linux.dev;
+        h=content-transfer-encoding:content-type:mime-version:references
+         :in-reply-to:message-id:date:subject:cc:to:from:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=NUVriGP++Y4AZm44SPepjcombGHwz1t2eeiWdpebgwo=;
+        b=Qfgrz1UQxG/hjqeVpfu8i3a2xASalkQDOWd6qKFJ9/MlbqnxdwlWM/b1IfBOxTga8a
+         aqtVSg/R6S86RblILvFMiemzato4GUKFdVnQxLF5ofFrQm7LMfwWon4+iE66aZC/BAw3
+         oYQJepBkKHM2XdgHMsMd+m5iF9PIfVDXDjkN+g41dE/o2qvqgq6mgjqj+zmEmaSWzQ3n
+         pP7Z1aCJhqMtCWWBlLxYU/WTuMrgEp9bATEVp8O8tT92xtbl13NIJoW2TX+KwlzJ1DIQ
+         LBbV4fzoAgmA9FGnYNfhNodXGcWFnjyAlZ3MtaSsboPMQletyekt1D0sw8K9GocRz/rx
+         DUIg==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1798254891; x=1798859691;
+        h=content-transfer-encoding:content-type:mime-version:references
+         :in-reply-to:message-id:date:subject:cc:to:from:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=NUVriGP++Y4AZm44SPepjcombGHwz1t2eeiWdpebgwo=;
+        b=zUtvXOWSpawvk3mdzqJbn7VIvO1hQSJp9Lsu+eCAht4N0u2LCtTYesgj3iJH8cAwJy
+         fRV82GK3u0fMvXtkTTj1spvQ9OksTwm4to9U8MYjeDgHIydhFS2+g8x7mHhNPNYiIx9h
+         eKIPDsA6bkmaaFO2+m53S69fYnYmm76MPrAIAG+Rm8rbMrT8v3gvt2JcKz/572+62swN
+         uf5lQE0SFPQoUJAyyhZZGSIK2CdXsV5y/dduc/qmm2MttIXDJDaCVdrjAkHqCEyMqkZv
+         pHEAaXqA/AAECiy/eGcD/a0Uslx39oSp1yTg7a/yVUEW7xohyVOWaJXu9yaYk1q//wD8
+         GKHA==
+X-Forwarded-Encrypted: i=1; AL+hErF4ZBVvapdReKGzPxUmoke7ySSxRxHwM1j9qCbJ87kOmE7xeA1I3WGVEAptmwRl6mEQJHaA2b1H6txN5g==@lists.linux.dev
+X-Gm-Message-State: AB4q+uHP/CuifuWs8evF+n+rGDG/V7PzXaWaOqvLEE3kC7X6UKGdggjt
+	R/xucTz8mgBrPXL/MK8NG/M72N44j1ZltLzeGrKfcQpYPBdAw2Z7JjOi
+X-Gm-Gg: AZFdTZfuOueJnqKHnctH2FeEsxLxy5f66OdhiXh+SC35pEO6OykhKTPnv9wqx1S9lhg
+	jcoNJ+CPW8T05t44qLu07XoMmA1A6HQWiwIsNaIvcESUMz1yOvQSn2vn2DVKyAgtf/MvPUZbrES
+	BH/qLgWCIwpkaFUDWDICRGHsijepju4FavtWSbpl3lKF9mLeFyspED3ydgk56gc5qAWTfkb4zze
+	9G9D3uX9Uvny14kecoPoZ47oiER+sHQYeH2XrzslSDObYV8Rk0QcTYea6cnlzMR1benv26lEAtI
+	z3wNYHu7Vcm4aQ16Bc5ikcxQ/dozHQ9XNgaL3lVSJhnFrDol5GSX7+jvKtFM9ZCBo2bwRro7wxW
+	gsBESoPHfouk8JODAOl4AAtYylULzdbWHlok2xk3Osaot76qpK/7V8Vx/BE7O/grrH1GXDaWnQx
+	Tllw6iEXNOdrQ5fL1iKWuYzdXDOaQDDn/3hdXeJkdjdvSw9yYLRqCWTpzu/vq8wUMOXEu5mm7JL
+	05Cg0D4UCs0YyjXK9bn08sIWTMWdAjKYmFkkZ8QBVg8FBixvNRpmlhcjKwfM2JkI3qmEGI4oF3r
+	Nlv/tfCxdjTyidvgGEBxUNMLOgSgxNxrRTf40DQIbI17Hq5jnuUVcwNeTbbk/NOPq80ManrRZUO
+	m86o/8C0Xe9pn
+X-Received: by 2002:a17:903:46c8:b0:2f5:3f6f:128 with SMTP id d9443c01a7336-2f7722fcdcfmr99442755ad.13.1798254891447;
+        Fri, 25 Dec 2026 19:14:51 -0800 (PST)
+Received: from archlinux ([2402:e280:3d52:6ed:433e:591b:123:597e])
+        by smtp.gmail.com with ESMTPSA id d9443c01a7336-2f793fa385esm62993875ad.71.2026.12.25.19.14.43
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Fri, 25 Dec 2026 19:14:50 -0800 (PST)
+From: Danish Khateeb <danishkhateeb03@gmail.com>
+To: "Serge E. Hallyn" <serge@hallyn.com>
+Cc: Paul Moore <paul@paul-moore.com>,
+	Stephen Smalley <stephen.smalley.work@gmail.com>,
+	John Johansen <john.johansen@canonical.com>,
+	Georgia Garcia <georgia.garcia@canonical.com>,
+	=?UTF-8?q?Ondrej=20Mosn=C3=A1=C4=8Dek?= <omosnacek@gmail.com>,
+	=?UTF-8?q?Micka=C3=ABl=20Sala=C3=BCn?= <mic@digikod.net>,
+	Christian Brauner <brauner@kernel.org>,
+	Bradley Morgan <bradley.morgan@linux.dev>,
+	"Dr. David Alan Gilbert" <linux@treblig.org>,
+	Adam Williamson <adamwill@fedoraproject.org>,
+	selinux@vger.kernel.org,
+	apparmor@lists.ubuntu.com,
+	linux-security-module@vger.kernel.org,
+	regressions@lists.linux.dev,
+	linux-kernel@vger.kernel.org
+Subject: Re: [PATCH 1/2] selinux: don't check setfcap when creating a user namespace
+Date: Sat, 26 Dec 2026 08:44:40 +0530
+Message-ID: <20261226031440.23761-1-danishkhateeb03@gmail.com>
+X-Mailer: git-send-email 2.98.0
+In-Reply-To: <ay6fx9dg6zbMnvzT@hallyn.com>
+References: <20261225024254.88465-1-danishkhateeb03@gmail.com> <ay6fx9dg6zbMnvzT@hallyn.com>
 X-Mailing-List: regressions@lists.linux.dev
 List-Id: <regressions.lists.linux.dev>
 List-Post: <mailto:regressions@lists.linux.dev>
@@ -51,166 +112,21 @@ List-Unsubscribe: <mailto:regressions+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:regressions+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH v3 00/14] ext4: fix endio zeroout corruption by tracking
- to-be-converted unwritten IOs
-To: haru@ten.jp, Ojaswin Mujoo <ojaswin@linux.ibm.com>
-Cc: Theodore Ts'o <tytso@mit.edu>, Andreas Dilger <adilger.kernel@dilger.ca>,
- Baokun Li <libaokun@linux.alibaba.com>, Jan Kara <jack@suse.cz>,
- "Ritesh Harjani (IBM)" <ritesh.list@gmail.com>,
- Zhang Yi <yi.zhang@huaweicloud.com>,
- "Jose Fernandez (Anthropic)" <jose.fernandez@linux.dev>,
- linux-ext4@vger.kernel.org, linux-kernel@vger.kernel.org,
- regressions@lists.linux.dev
-References: <20261220-ext4-endio-zero-bug-v3-0-4c55cd5fb5ae@linux.ibm.com>
- <20261225213152.13218-1-haru@ten.jp>
-Content-Language: en-US
-From: Zhang Yi <yi.zhang@huaweicloud.com>
-In-Reply-To: <20261225213152.13218-1-haru@ten.jp>
 Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 7bit
-X-CM-TRANSID:cCh0CgDnzpWcKy9rnc8uCg--.61942S3
-X-Coremail-Antispam: 1UD129KBjvJXoWxKFy7tw4DXw47CrW5Ar1xuFg_yoW7ZrW3pF
-	ZIk398Gr4Dtw1UAF97Aa10qr1Fkw4rJFW3AryrWrWUZF98Wwn2grZ2g3yY9FyjkFs3GayY
-	vF4j9a4rJa4DCaDanT9S1TB71UUUUU7qnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
-	9KBjDU0xBIdaVrnRJUUU9j14x267AKxVW8JVW5JwAFc2x0x2IEx4CE42xK8VAvwI8IcIk0
-	rVWrJVCq3wAFIxvE14AKwVWUJVWUGwA2ocxC64kIII0Yj41l84x0c7CEw4AK67xGY2AK02
-	1l84ACjcxK6xIIjxv20xvE14v26ryj6F1UM28EF7xvwVC0I7IYx2IY6xkF7I0E14v26r4U
-	JVWxJr1l84ACjcxK6I8E87Iv67AKxVWxJr0_GcWl84ACjcxK6I8E87Iv6xkF7I0E14v26r
-	xl6s0DM2AIxVAIcxkEcVAq07x20xvEncxIr21l5I8CrVACY4xI64kE6c02F40Ex7xfMcIj
-	6xIIjxv20xvE14v26r1j6r18McIj6I8E87Iv67AKxVWUJVW8JwAm72CE4IkC6x0Yz7v_Jr
-	0_Gr1lF7xvr2IY64vIr41lF7I21c0EjII2zVCS5cI20VAGYxC7M4IIrI8v6xkF7I0E8cxa
-	n2IY04v7MxkF7I0En4kS14v26r1q6r43MxAIw28IcxkI7VAKI48JMxC20s026xCaFVCjc4
-	AY6r1j6r4UMI8I3I0E5I8CrVAFwI0_Jr0_Jr4lx2IqxVCjr7xvwVAFwI0_JrI_JrWlx4CE
-	17CEb7AF67AKxVWUtVW8ZwCIc40Y0x0EwIxGrwCI42IY6xIIjxv20xvE14v26r1j6r1xMI
-	IF0xvE2Ix0cI8IcVCY1x0267AKxVW8JVWxJwCI42IY6xAIw20EY4v20xvaj40_Jr0_JF4l
-	IxAIcVC2z280aVAFwI0_Jr0_Gr1lIxAIcVC2z280aVCY1x0267AKxVW8JVW8JrUvcSsGvf
-	C2KfnxnUUI43ZEXa7VUbGQ6JUUUUU==
-X-CM-SenderInfo: d1lo6xhdqjqx5xdzvxpfor3voofrz/
+Content-Transfer-Encoding: 8bit
 
-Hi Haru,
+On Fri, 25 Dec 2026 10:54:31 -0600, Serge E. Hallyn wrote:
+> > > Can skipping cred_has_capability() when ns == &init_user_ns let a confined
+> > > root process bypass an SELinux capability setfcap denial?
+[...]
+> Yeah see this is weird.  The CAP_OPT_USERNS_CREATE is in the wrong place,
+> isn't it?  It is not actually gating the namespace creation.  It's only being used
+> to check parent_could_setfcap.  That check should NOT have CAP_OPT_USERNS_CREATE.
 
-Thanks for the report and analysis. Before Ojaswin replies, I'd like to
-share my thoughts for your reference.
+The bot is right, so v2 will only skip the check if the parent isn't
+init_user_ns. The Fedora login screen still works with that.
 
-On 12/26/2026 5:31 AM, haru@ten.jp wrote:
-> On Sun, Dec 20, 2026 at 01:50:12PM +0530, Ojaswin Mujoo wrote:
->>   Patch 1: disable zeroout, this can be backported by distros as a quick fix
-> 
-> Hi Ojaswin,
-> 
-> Thanks for working on this.  We build our own 7.3 packages and still hit
-> the bug on 7.3.11.
-> 
-> First the backport.  7.3 is a longterm kernel now, projected EOL October
-> 2028 [1].  On 18 November you were thinking of patch 1 plus Zhang Yi's
-> POC fixes for 7.3.y.  Is that still the plan?  If so, could patch 1 get
-> a stable tag in v4?
-> 
-> If it goes that way, please also include the free count change from
-> his second POC [2].  
+But SELinux needs the flag to tell this check from a normal CAP_SETFCAP
+one. Would you do it differently?
 
-
-This POC is still pretty rough and can't be merged directly. I'll need
-to split it into patches, clean it up, and run full testing. Also, since
-it has context dependencies with Ojaswin's series, I'll send the formal
-patches once Ojaswin's patch set is mostly ready.
-
-
-> It's not in v3, and patch 1 alone wasn't enough for
-> us.  We do get ENOSPC instead of a silent loss, but we also get it
-> when blocks that were just freed would have been enough.  And if the
-> file is opened again after the error was reported once, fsync() returns
-> 0.  dpkg does it that way: sync_file_range(), result ignored, then
-> open() and fsync().  When we wrote files like that on 7.3.10, some were
-> lost and only sync_file_range() ever returned an error.  With the count
-> change on top, and Jose's exception for EXT4_MB_USE_RESERVED, every
-> write went through.
-> 
-> Now the other two data-loss paths.  Line numbers are fs/ext4/ in v7.4,
-> and they match a79543c10b20.
-> 
-> 1) EDQUOT ends up in the same fallback (extents.c:3512), regardless of
-> free space.  A sync direct write converts its extent in the writer's
-> context, so a hard quota limit applies (workers and root are exempt).
-> If the split needs a tree block and the file owner is at the limit,
-> dquot_alloc_block() refuses it (mballoc.c:6284), and the rest of the
-> extent gets zeroed and marked written.  A concurrent direct write still
-> returns success, but the data read back is zeros.
-> 
-> From reading v3, the refused write now fails if there is another
-> conversion pending in the extent, and its range stays marked (patch 8:
-> "we just don't clear it at all on dio errors").  After that, any later
-> write to the rest of the extent that needs a block fails too, even with
-> nothing in flight.  You called these leftover marks a known trade-off on
-> 21 December.  That's fair if it takes an I/O error to get them, but at a
-> quota limit they are not rare.
-> 
-
-
-Yeah, this is definitely a regression. Previously ext4_split_extent()
-would still do as much zeroout as it could even on EDQUOT, but now that
-extent splitting happens at I/O completion, we lose that fallback, so
-EDQUOT cases will see more I/O failures than before after this series.
-
-My idea is to use dquot_alloc_block_nofail() for extent splitting and
-allow a small overrun of the quota hard limit. I noticed that the
-delalloc path uses EXT4_MB_DELALLOC_RESERVED and only reserves quota for
-the data part, so inserting extents in delalloc was already allowed to
-slightly exceed the hard limit. So I think we can do something similar
-for the unwritten extent splitting case we're hitting now. Thoughts ?
-
-
-> 2) Once a conversion has failed and fsync() has reported so, rewriting
-> the same cached page doesn't help.  The buffer_head path, still the
-> default, cleared the unwritten bit before the I/O (inode.c:2460) and
-> nothing sets it again.  The buffer is still mapped, so the new write
-> doesn't ask for a mapping (inode.c:1386), writeback thinks the block
-> doesn't need one (inode.c:2315), and it is never converted.  fsync()
-> returns 0, and after the page leaves the cache the data reads as zeros.
-> Today a failed split already reaches this state if the extent ends past
-> i_size, since it isn't zeroed then (extents.c:3885).  With patch 1 it
-> always does.
-> 
-
-
-IIUC, this is a separate pre-existing issue, and it can also occur with
-ordinary I/O writeback failures. The reason we call
-clear_buffer_unwritten() on the bh before submitting the I/O instead of
-after the extent conversion is a performance and clarity trade-off.
-ext4_bio_write_folio() doesn't submit unwritten bhs, and having the
-endio worker loop over every bh in a folio to find the ones that need
-the unwritten bit cleared wouldn't be very efficient.
-
-I think we can look at this separately later. For now, we're already
-planning to revert the traditional buffer_head writeback path to
-splitting extents at I/O submission. With the existing ENOSPC retry
-logic and the EDQUOT optimization above, that should take care of the
-wider impact from ea96cb5c4ae3 ("ext4: don't split extent before
-submitting I/O").
-
-Thanks,
-Yi.
-
-
-> Would you prefer these fixed in v4, or in separate patches?
-> 
-> We saw both in QEMU (x86-64, no KVM, 4 KiB blocks) with our 7.3.10
-> packages; fs/ext4, fs/iomap and fs/quota match upstream.  For 1) we
-> silently lost 38 of 156 blocks in one run and 98 in the next,
-> with 98% of the filesystem free.  For 2) it was the page in all 12 files
-> we tried.  We only read mainline and v3, we didn't run them.
-> 
-> I don't have a reproducer or a patch to send. We experimented with
-> always splitting before the I/O, for direct writes too, and that fixed both,
-> but then writeback can fail with EDQUOT.
-> 
-> I used Claude for the analysis and the testing.
-> 
-> Thanks,
-> Haru
-> 
-> [1] https://www.kernel.org/category/releases.html
-> [2] https://lore.kernel.org/r/9be1cb3e-4417-4609-bc0d-67dcfa24aa10@huaweicloud.com
-> 
-
+Danish
