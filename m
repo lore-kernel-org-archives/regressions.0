@@ -1,107 +1,92 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.216.47
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.210.172
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798343552;
-	b=TG0dcxsSimSsibVgqRubPjLy4yALPW9+tW6yE6T/9Vjm87N1fgH4zQ4c5jsR5MIZHzy5
-	 1yfpzUErMzG9PFkFNiSTD/mBjP8m6W37SXCv49ehUUnu60X3GLK2ytQ8ZEYiEo1+D8hRE
-	 yixC+3cSZj2ri9xZryr9OkjcVoLdVwY0yKqhw4//tiOcYgr++i5KSxp69kRjael0kZzBn
-	 FNZIIxNDiA4jQpSzqNlXgNIRk64/dz4deLQ9ueN4f6tozLzKCkWMELu1cQ7IKtiyNzlNC
-	 rDS4S3MPBouJCpvktSPUD6N/SHrYQksGLoW10OgcZYvl/9MZtsHTuW+MF3RiGDyxPAw==
+	t=1798346003;
+	b=bkebmE6JXtDuRW2JSBtRlUuHm0c7BMmX5c0N3ZDGwJmPBz5GkK13EhF/q4GoiukX1byB
+	 lfSnBU16u0KWDmAaoBoTpbj9TPOcJTL4csbIP9qMby4MVPWtbQ/RZYnSiX4h54tF8w2JZ
+	 r6u4aXRTmxzAYpUY61/6d3EZ2LngCD/MJlhJlnvcOTjuM38xK543TkAXQccF3SI9ufxMH
+	 COkPYMaicTbT/+lhHFar9Bo4AHI78yTJI+Ay3hqfRYn+K/XitBjM/CHuLnomjHI3CnkKq
+	 SaPHXVUfxCz0dpbDockRzFS+lEHRMfhRRMjaPgaF4LD7cUyujHtdkq0S+2+p5unkkpQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798343552;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798346003;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
-	 Content-Transfer-Encoding;
-	bh=JM+wypaVtYmDClguWDlrxxoArQHuUcSZA+CHaU1UiUA=;
-	b=ZG7X7FkHMKHWW4aMNGEZ2545DOAjum/EAIk0xAKgj38SkIHEGooR1f39/rJwKLm8y2Fq
-	 3XwIi7L5J4dynWafHsNwYbxZxegYbIFGwz4McqsQtFWLGemyAOBpiMOnBFAv71EG46ppq
-	 KGp+aOdIIIRUliYlaGvcdqT9xNK3F2XtpB6IdzZP63AQl8ymj7ZOO7KEnyU3Cwk4tA+qK
-	 3Tq2OeQ8NBTn06aB8LEMPAD18aWsbP9cxo8RMi6oxckLR4CcxOT0/4Jq/lfl2n+s26jVn
-	 yAnQ8Vet03TX+lPiLlkzm92fnaPOR/HGyIFFv1w8YcUjsJG41NbpY/h8rPHdr1UTXeA==
+	 From:To:Cc:Subject:Date:Message-ID:In-Reply-To:References:
+	 MIME-Version:Content-Type:Content-Transfer-Encoding;
+	bh=yePxMKfr5oTZ3jt1wnl/ARWAUNAduMFioaRssdmz6tU=;
+	b=kMpCkAL2nlVzAg2ulj6uy3zI9Gf6uh//bD0vV91O20+dkp/p+ieOBDOJlWu5UoP7Mcdz
+	 JS4DfPcD/38XjPtonwB+anoIblVOdjBc1HkgrkZNpQdEc/fASHwBsWlj9Ie6bE/u3XUn5
+	 eZDmFuroCtnpRcsPdxvUARiXPIzmiwH9EfAKhD902VRD6YaLkaYkqJuL5pBisbw0StK2c
+	 9sPcsA3pA2lGaQacjLeGCtBRNFQIdMWXUdiQZtDsDG1Wy65qvByoVaU9BlYGs1VELANWz
+	 IOb7SWFLnWhp0T4q+NxUnTwvUdTJQN4sK+IYCY4KP+106Ei2YVN8U79NHFYeZZhtU5A==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=oX3ljIpf;
-	arc=none smtp.remote-ip=209.85.216.47
-Received: from mail-pj1-f47.google.com (mail-pj1-f47.google.com [209.85.216.47])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=IP6+FRwy;
+	arc=none smtp.remote-ip=209.85.210.172
+Received: from mail-pf1-f172.google.com (mail-pf1-f172.google.com [209.85.210.172])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 96D14606A31A
-	for <regressions@lists.linux.dev>; Sun, 27 Dec 2026 03:52:31 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 96D14606A31A
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C96A6606A31F
+	for <regressions@lists.linux.dev>; Sun, 27 Dec 2026 04:33:22 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C96A6606A31F
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=oX3ljIpf
-Received: by mail-pj1-f47.google.com with SMTP id 98e67ed59e1d1-3bbf7ca2ef8so1413951a91.1
-        for <regressions@lists.linux.dev>; Sat, 26 Dec 2026 19:52:31 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=IP6+FRwy
+Received: by mail-pf1-f172.google.com with SMTP id d2e1a72fcca58-8e0bcaeed37so4314416b3a.0
+        for <regressions@lists.linux.dev>; Sat, 26 Dec 2026 20:33:22 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1798343551; x=1798948351; darn=lists.linux.dev;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=JM+wypaVtYmDClguWDlrxxoArQHuUcSZA+CHaU1UiUA=;
-        b=oX3ljIpfq75QaN4CtFTiuq2yI8WITeU3KDDGe8z28HMKLQzffBAwFjK3F6oMGWUO7V
-         SsLjNh2i8W3FMDNBhSX8IVwNe6E4IrnsD6H+Bgtg4O6QyaIIV6DkgdvLe49F1obFzuSl
-         TgjvCmcUPumDdYRgWXaKQRmyTXKKXzXeaRVzHJHnqnOLxJG0g9hvSV8dPG/qsSpNFCfF
-         tswKi6eVUMINot6hpv93AHAGf9ABtcGG2b56CDTlFMF6JW479OqOXZj2Ix1TnrgGqKIu
-         XaPZGdxQye73+DsLhR2tl5sPf5iWg/SeSW39T9UwF/JLpi3KIlOrlVPZxKSBPYyQH/RQ
-         C8Ug==
+        d=gmail.com; s=20260707; t=1798346002; x=1798950802; darn=lists.linux.dev;
+        h=content-transfer-encoding:content-type:mime-version:references
+         :in-reply-to:message-id:date:subject:cc:to:from:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=yePxMKfr5oTZ3jt1wnl/ARWAUNAduMFioaRssdmz6tU=;
+        b=IP6+FRwy/P/VhkPju2zmBj3dP5PI5H2SOmBouhnONdwajaPYkhCZKdg0F76jTr+VyR
+         rEfIxkmcY4dKXkGebrEmSRUWveVcO6DtZTbXS7dArXz/gTcQ1j4uCf3j71nYpy5yufgC
+         NXFfitbawuV5uzrW6hujV7ZPwWt0ln6MMuytciXyg5TxT+FsCR6twMN673TtA78brczo
+         Oqv8KvZknvdPhZcP+Lddykkx6unFU8Cww57/yxhevqpQJS6NrhPxkJc9EgHNLOeKRpej
+         J0usJ/EwU0vEu1lgIYyb1nDTRTstOUzAUnma/km6rstaZ0jvUsLPAlFV8BwaxkHmRb35
+         uAyw==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798343551; x=1798948351;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=JM+wypaVtYmDClguWDlrxxoArQHuUcSZA+CHaU1UiUA=;
-        b=AV/6JhQ6TXFZkIiCKwFaPET84ojG5i3rWN1/qHJZU50wTAmCtGY39dDGTOZ5MEfzQD
-         bCNs4gWc9kUwcMRGpY7hRvynd/dg8L7i68w5Ay8cYYvjNdLAIOd8es5TAvQKGRK33r7g
-         OTK6zZFlLhhjrkDo7ULCIxMYvuRbpbaek6nnSRPZm3aoSYv7RRbC1h5hRloSEItJb3dw
-         mAFQfY3Ei31MawhjjOVFAPjLhJuo+xCAjRRldI4i8U5hjmgDBrIiS7CwPGc432s6oBUZ
-         mGiGMgtAwOJq4jAH1d0tgR+fxrwl1fp7NVq3ROy4gKZzfPWplqjcEcDpmp1zRn0DZ0AM
-         8TVw==
-X-Forwarded-Encrypted: i=1; AL+hErG94rr4YG9JXPwHNFEghuo7wJle74r9+Edj5Ae8ZPNkJrdFKriqmcj8IoaIZkkD7UK6ut5k+gQZ8iViGA==@lists.linux.dev
-X-Gm-Message-State: AB4q+uGLnlfWR7wsDVj86wkJ7zCIuwGILXOKeVCsaO0h8Ds7pAYF1poS
-	sdOl3n40XpZVrNwdxXfNclaN8QE1+3ZkqUsXSZUfl+gqeNCqzJREk/Gs
-X-Gm-Gg: AZFdTZdBu408XTKlayUM6JN5bOuU0aqwowR2UYvdQwLUNfJONadTRLhcwo4t9gEoWHI
-	pNdd84TFm9SSMfz8rQdn+goSlVbLAotagXZi6ZvUXuPr/YPxd6qs0b445sjTqlVcHkGSI9CXL5i
-	NlOz/TPcW/L7Fz6nv02iae/krnFoS0wUwClyTfh4ZWSba30bqTv9eNEs3X/QXN44JZjSHypeVvw
-	qRKUuJCXz/sLvxNfIqaHLVRGYYRFN1+cUluFU1Sw/BAlO7HG4NYaKpDXMNpGyRjDGseV3T/pQnH
-	NU3KQOYdaLIz50iKmP+xhg1YBSLsB0huMbmEa6GTU7QDqPDmXwFTdg2TDryHr1UuhzNdloX2Zw3
-	Qknz2Xx1qGFDkiMR8+M8+AVwFbENrmcQZIeaC2bQfm1S4327IZCBCEjq4WVbCi1LWCWVGzmdDyZ
-	opAH6+HtTjmnkw4agIUeuqvjUNvjuhjzkGtawpex2Pw+8YjiNd3lvKqMhLu1EXT7JoY/CnLv7SA
-	+jP0HoOJv08EYLZM7pyjzHjXgW1ATljcjl1AtBP6pKsAWqLrEX56mtnyd9XBI9mpnneHnFRbj5p
-	zxa5Zk5hwEFsR1tEREcApsl1nwa7+DTgUe7BRQa/tt1e7QNvwxWD8X1A6iNkH0EWwNcOzwKazgo
-	lF3Ib0LqwmNSxC+tFfjUwfPmUinvk24Gu9Q==
-X-Received: by 2002:a17:90b:39cf:b0:3bb:9f9e:5f43 with SMTP id 98e67ed59e1d1-3bbbb8dabd3mr13880351a91.48.1798343550792;
-        Sat, 26 Dec 2026 19:52:30 -0800 (PST)
-Received: from archlinux ([2402:e280:3d52:6ed:433e:591b:123:597e])
-        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3bc7d6f20afsm850675a91.6.2026.12.26.19.52.23
+        d=1e100.net; s=20260707; t=1798346002; x=1798950802;
+        h=content-transfer-encoding:content-type:mime-version:references
+         :in-reply-to:message-id:date:subject:cc:to:from:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=yePxMKfr5oTZ3jt1wnl/ARWAUNAduMFioaRssdmz6tU=;
+        b=zrXQyiQetFAjPO2lrznsP/P0aAC6GkHVOP2J17EwZjutgikap1KXxBBDSOFD9uI1jF
+         pBbb2Vsf6PKnl3eH7EsizUnDyuSW2aVp0P0/ChW5+wmMt4dAt43P9CAtpqt7xGMh5IeZ
+         rQOeqi2gfUJjP34ThY7iG8ydxm9ug2z33HIiF414PW5kgEmwBerBvoCzd17GA2Jf1k9g
+         eXjNCT1Mrfx4CJDtdFz9y5j2DyS7m/zaUFyThh5CKhQdA8wmSdIiCdaxqpMb4T9WYC12
+         G3pFG0RZ/erJM+r/lX58MUg2F6cV5w9VknYY/w5hU7WYMtGMoYvkV0+vkATNHE0gjwIv
+         gsUw==
+X-Forwarded-Encrypted: i=1; AL+hErFqQKLGzVoQjn3As8fn4zgYw1zRmeoF/WT4jrBPk+eElH4t6+H3+gs+4QJYkYGLFytRgpSEeMYb1kYPzw==@lists.linux.dev
+X-Gm-Message-State: AB4q+uGWnfKb56XVIYhZcEqUh3xBjKGuIYBpPQlb5cVlFWn4fbRRBvYz
+	JKZUSiXFI/5XCGt0x/szDHvAphjZqjynihpdJvh4lgapMbH1B4mFmfmL
+X-Gm-Gg: AZFdTZd29wYRp2E2t905l77924XcmBPFrlaSmeMSh1e70pRtEsUZ6PsDLfmdXtGsPTx
+	JTcZ3+3bFmDphkcBXvZXUGizzA+b2b6a1QiHdre52YxnLkQiX2ydnLMPRnq733O/4hyOcZmzgtK
+	/LQ29Prm1Er+OfhGdFQVEzj7BQPY4sCYZY45kt0KRzcnA4wcmowkCGPsx0+eYeGdU42s1lX7kdM
+	jWgaQtb7vVzShWUv/SzoEUoBYAuirzXcih0TJM1tAS/3vTqgoJrQrCm4wXxs+i6QruRuWjNZOPA
+	24vbWPH8M34KKIQQ+gJ/KHKKx135XgnH1+BB2LG2AIB7Ml49AKEvQdbvZeVZkj6mVm46dPaeqOz
+	kypU7ULz7ys85RStso9RdKDIf/tr3/6TYcppK96NaZnMgFZXxGvU/WsGR2kXTJ4UXJqTgZ8Alyy
+	Ew2vRgBJBy6pBJtaVQaFlML8CLgI80c6/D7Ad1196oNgY0uzth1NIUEE4M/n+VKYUlugueaCq+7
+	lagzy19e2qgT5Wo3t4LKYCJ8AlGkehG7oKhMKzlcW5IhJdHq9Qa6jlwmwEGSDu/LKew+MXIy4k/
+	7P8mIYcyYKnUu30jxvzTHhT/Vt+eVXQvU61c47suvvE/5wEpgvAGb2hylP2WIYs=
+X-Received: by 2002:a17:90b:4b89:b0:3b9:6402:1e5d with SMTP id 98e67ed59e1d1-3bbbb49da5fmr14259066a91.34.1798346001996;
+        Sat, 26 Dec 2026 20:33:21 -0800 (PST)
+Received: from [127.0.1.1] ([116.231.106.91])
+        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3b98db38120sm24958702a91.3.2026.12.26.20.33.14
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Sat, 26 Dec 2026 19:52:30 -0800 (PST)
-From: Danish Khateeb <danishkhateeb03@gmail.com>
-To: Willem de Bruijn <willemb@google.com>,
-	"David S . Miller" <davem@davemloft.net>,
-	Eric Dumazet <edumazet@kernel.org>,
-	Jakub Kicinski <kuba@kernel.org>,
-	Paolo Abeni <pabeni@redhat.com>
-Cc: Simon Horman <horms@kernel.org>,
-	Andrew Lunn <andrew+netdev@lunn.ch>,
-	Gal Pressman <gal@nvidia.com>,
-	Alice Mikityanska <alice.kernel@fastmail.im>,
-	Alexander Duyck <alexanderduyck@fb.com>,
-	Daniel Zahka <daniel.zahka@gmail.com>,
-	Tony Nguyen <anthony.l.nguyen@intel.com>,
-	Phan Son <sonunix@gmail.com>,
-	kernel-team@meta.com,
-	netdev@vger.kernel.org,
-	intel-wired-lan@lists.osuosl.org,
-	regressions@lists.linux.dev,
-	Danish Khateeb <danishkhateeb03@gmail.com>,
-	stable@vger.kernel.org
-Subject: [PATCH net v3] udp: gso: Fix checksums of tunneled GSO_PARTIAL packets
-Date: Sun, 27 Dec 2026 09:22:19 +0530
-Message-ID: <20261227035219.91079-1-danishkhateeb03@gmail.com>
-X-Mailer: git-send-email 2.98.0
+        Sat, 26 Dec 2026 20:33:21 -0800 (PST)
+From: Chaosheng Qu <chaosheng.qu.linux@gmail.com>
+To: Steven Rostedt <rostedt@goodmis.org>, Peter Zijlstra <peterz@infradead.org>, Juri Lelli <juri.lelli@redhat.com>
+Cc: Sebastian Andrzej Siewior <bigeasy@linutronix.de>, Martin King <martin3kx@gmail.com>, Thorsten Leemhuis <regressions@leemhuis.info>, David Fisk <lord.xidious@gmail.com>, regressions@lists.linux.dev, linux-kernel@vger.kernel.org, linux-rt-users@vger.kernel.org
+Subject: [PATCH v2] sched/rt: push a queued task when its priority is boosted
+Date: Sun, 27 Dec 2026 12:28:48 +0800
+Message-ID: <1798345728.74227.127490358758355@gmail.com>
+In-Reply-To: <CAJiLh+0QvskU67x2y8mpryq1XHg+f68o=ofynyX_0+bb=myA5w@mail.gmail.com>
+References: <CAEB5A_91hob8ddOhW=PrO1=O7GrFmSxY3r1-_Ard6x8KHHuJGA@mail.gmail.com> <20260814183652.611e7ecf@gandalf.local.home> <6db9c47f-a1f8-49dd-9e80-f9014d75f9e8@leemhuis.info> <20260903092037.5b739980@gandalf.local.home> <20261015061915.126442-1-chaosheng.qu.linux@gmail.com> <20261015084615.05957ae3@gandalf.local.home> <179526068763.97100.12205093734161349836@gmail.com> <20261124120829.53F8ppqc@linutronix.de> <1795844918.22303.56574936672463@163.com> <CAJiLh+0QvskU67x2y8mpryq1XHg+f68o=ofynyX_0+bb=myA5w@mail.gmail.com>
 X-Mailing-List: regressions@lists.linux.dev
 List-Id: <regressions.lists.linux.dev>
 List-Post: <mailto:regressions@lists.linux.dev>
@@ -111,179 +96,59 @@ List-Unsubscribe: <mailto:regressions+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:regressions+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
+Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 8bit
 
-UDP GSO packets sent through a tunnel such as VXLAN can arrive with a
-wrong checksum and get dropped. The reporter sees this with QUIC from a
-VM on a host with an ixgbe NIC.
+A PI boost can make a queued task the highest-priority RT task while it
+still cannot run on its own rq. prio_changed_rt() only calls resched_curr()
+in that case, so the task waits for the current task to schedule out.
 
-The tunnel code and the drivers expect the checksum of a GSO_PARTIAL skb
-to cover the whole skb, like for TCP. Since the commits below it only
-covers one segment. Intel NICs and fbnic then send a wrong inner
-checksum. For NICs that calculate that one themselves, the outer
-checksum is wrong.
+The pull side may not rescue it: pull_rt_task() only picks a task whose
+affinity includes the pulling CPU. With RT_PUSH_IPI off, a task whose mask
+excludes the idle CPUs can wait behind the hog.
 
-Cover the whole skb again, and use skb->len for the old length, since
-uh->len can be the length of one segment. This also fixes nested
-tunnels.
+Queue a push when the priority of a queued, non-current RT task goes up.
+Refresh its pushable entry first, since it still carries the priority from
+enqueue time. push_rt_task() then decides whether a target exists.
 
-Only GSO_PARTIAL needs uh->len to be one segment, so go back to the full
-length for other GSO skbs. mpnic relies on the changed checksum, so
-adjust it too.
-
-Fixes: 5f17ae0f595a ("udp: gso: Fix handling checksum in __udp_gso_segment")
-Fixes: 78effd896eee ("udp: Fix UDP length on last GSO_PARTIAL segment")
-Reported-by: Phan Son <sonunix@gmail.com>
-Closes: https://lore.kernel.org/netdev/CAMTpurBvr-ebHNMB-KF_JD9O2sWL6ydvoqB45uVw8cfZcA4eRA@mail.gmail.com/
-Cc: stable@vger.kernel.org # 7.3.x and older: 335a0378a755: net: gso: clear the GSO state of the last output segment
-Tested-by: Phan Son <sonunix@gmail.com> # ixgbe X520, port to 7.0.14
-Signed-off-by: Danish Khateeb <danishkhateeb03@gmail.com>
+Tested-by: David Fisk <lord.xidious@gmail.com>
+Signed-off-by: Chaosheng Qu <chaosheng.qu.linux@gmail.com>
 ---
+v2:
+- re-add the pushable entry at the new priority before queuing the push; the
+  stale priority could make pick_next_pushable_task() return another task and
+  kept highest_prio.next from showing the boosted task (Sebastian)
+- queue the push only when the boosted task still cannot run locally
+- add David's Tested-by for the November 28 version
 
-Notes:
-    v3:
-    - List 335a0378a755 in the stable tag. With this patch but without that
-      commit, the short last packet gets the length of a full segment. 7.3.y
-      and older don't have it. Found by Phan Son.
-    - Don't claim to fix packets over 64K in the commit message, see below.
-    - Add Son's Tested-by. No code changes.
-    
-    v2: https://lore.kernel.org/netdev/20261226032603.36997-1-danishkhateeb03@gmail.com/
-    - Always use skb->len for the old length, as suggested by Gal. This fixes
-      nested tunnels.
-    - Only set uh->len to one segment with GSO_PARTIAL. v1 broke the checksums
-      of packets that are split because of their frag_list and then segmented
-      again in software. Found by Sashiko.
-    - Use 32 bit lengths for the checksum, for packets over 64K. Found by
-      Sashiko.
-    
-    v1: https://lore.kernel.org/netdev/20261224105826.501365-1-danishkhateeb03@gmail.com/
-    
-    Son's mail about v2 isn't on lore. On an X520 with 7.0.14, 750 of 825
-    packets over VXLAN are bad without this patch, 75 with it, and none with
-    335a0378a755 as well. VXLAN in VXLAN over veth still drops as many as
-    without the patch there.
-    
-    I tested the same on 7.3.11 with an emulated igb. Of 2490 UDP GSO packets
-    over VXLAN, GRE, or VXLAN in VXLAN over veth, 120 arrive without this
-    patch, 2370 with it, and all with 335a0378a755 as well.
-    
-    On net, with KASAN, all of them arrive. TCP over VXLAN and plain UDP still
-    work, and udpgso.sh passes. The inner checksum that the TSO functions of
-    ixgbe, i40e, ice, fbnic and mpnic prepare is correct in all five. I tested
-    the frag_list and over 64K cases with skbs built in a test module.
-    
-    Sashiko: uh->len is still cut to 16 bits when a packet is split because of
-    its frag_list and each part is over 64K. I left that. I only get such
-    packets from a test module, since sendmsg() and GRO stop at 64K for UDP,
-    and inet_gso_segment() cuts iph->tot_len the same way.
-    
-    VXLAN packets that a device passes on after GSO_PARTIAL, and that are then
-    segmented again in software, still have a wrong outer checksum, with and
-    without this patch. I only saw that with a test driver.
-    
-    The mpnic part is only needed since its UDP segmentation offload was
-    added (6617d7ba6ea8), so stable kernels don't need it. I can send the
-    backports.
-    
-    An LLM was used to help with this patch.
+ kernel/sched/rt.c | 12 +++++++++++-
+ 1 file changed, 11 insertions(+), 1 deletion(-)
 
- drivers/net/ethernet/meta/mpnic/mpnic_txrx.c |  7 +++---
- net/ipv4/udp_offload.c                       | 23 +++++++++++++++-----
- 2 files changed, 21 insertions(+), 9 deletions(-)
-
-diff --git a/drivers/net/ethernet/meta/mpnic/mpnic_txrx.c b/drivers/net/ethernet/meta/mpnic/mpnic_txrx.c
-index c5b606e39090..b3ec16421b80 100644
---- a/drivers/net/ethernet/meta/mpnic/mpnic_txrx.c
-+++ b/drivers/net/ethernet/meta/mpnic/mpnic_txrx.c
-@@ -255,26 +255,25 @@ mpnic_tx_lso(struct mpnic_ring *ring, struct sk_buff *skb, __le64 *meta,
- 	struct skb_shared_info *shinfo;
- 	unsigned int l4len, hdrlen;
- 	unsigned char *l4hdr;
-+	__be16 payload_len;
- 
- 	if (skb_cow_head(skb, 0))
- 		return true;
- 
- 	shinfo = skb_shinfo(skb);
- 	l4hdr = skb_checksum_start(skb);
-+	payload_len = cpu_to_be16(skb->len - skb_checksum_start_offset(skb));
- 
- 	if (hdrs->l4_type == MPNIC_TWD_L4_TYPE_TCP) {
- 		struct tcphdr *tcph = (struct tcphdr *)l4hdr;
--		__be16 payload_len;
- 
- 		l4len = __tcp_hdrlen(tcph);
--		payload_len = cpu_to_be16(skb->len -
--					  skb_checksum_start_offset(skb));
- 		csum_replace_by_diff(&tcph->check, (__force __wsum)payload_len);
- 	} else {
- 		struct udphdr *udph = (struct udphdr *)l4hdr;
- 
- 		l4len = sizeof(*udph);
--		csum_replace_by_diff(&udph->check, (__force __wsum)udph->len);
-+		csum_replace_by_diff(&udph->check, (__force __wsum)payload_len);
+diff --git a/kernel/sched/rt.c b/kernel/sched/rt.c
+index 81a71aa5f094..c61cf34544e9 100644
+--- a/kernel/sched/rt.c
++++ b/kernel/sched/rt.c
+@@ -2510,8 +2510,18 @@ prio_changed_rt(struct rq *rq, struct task_struct *p, u64 oldprio)
+ 		 * greater than the current running task
+ 		 * then reschedule.
+ 		 */
+-		if (p->prio < rq->donor->prio)
++		if (p->prio < rq->donor->prio) {
+ 			resched_curr(rq);
++		} else if (oldprio > p->prio && p->nr_cpus_allowed > 1) {
++			/*
++			 * The task's priority increased, but it still
++			 * cannot run here. It may be able to run on
++			 * another CPU now, so refresh its pushable
++			 * entry and ask for a push.
++			 */
++			enqueue_pushable_task(rq, p);
++			rt_queue_push_tasks(rq);
++		}
  	}
+ }
  
- 	*meta |= cpu_to_le64(FIELD_PREP(MPNIC_TWD_L4_HLEN, l4len / 4) |
-diff --git a/net/ipv4/udp_offload.c b/net/ipv4/udp_offload.c
-index 8c77f6f95fb1..efd69bf2836a 100644
---- a/net/ipv4/udp_offload.c
-+++ b/net/ipv4/udp_offload.c
-@@ -485,8 +485,9 @@ struct sk_buff *__udp_gso_segment(struct sk_buff *gso_skb,
- 	unsigned int sum_truesize = 0;
- 	struct sk_buff *segs, *seg;
- 	struct udphdr *uh;
--	unsigned int mss;
-+	unsigned int mss, len;
- 	bool copy_dtor;
-+	__wsum partial;
- 	__sum16 check;
- 	int ret = 0;
- 	u16 newlen;
-@@ -545,6 +546,12 @@ struct sk_buff *__udp_gso_segment(struct sk_buff *gso_skb,
- 						  ip_hdr(gso_skb)->daddr, 0);
- 	}
- 
-+	/* The checksum covers the whole skb, but after GSO_PARTIAL, uh->len is
-+	 * the length of one segment.
-+	 */
-+	partial = csum_sub(csum_unfold(udp_hdr(gso_skb)->check),
-+			   (__force __wsum)htonl(gso_skb->len));
-+
- 	skb_pull(gso_skb, sizeof(*uh));
- 
- 	/* clear destructor to avoid skb_segment assigning it to tail */
-@@ -573,7 +580,12 @@ struct sk_buff *__udp_gso_segment(struct sk_buff *gso_skb,
- 
- 	/* compute checksum adjustment based on old length versus new */
- 	newlen = sizeof(*uh) + mss;
--	check = csum16_add(csum16_sub(uh->check, uh->len), htons(newlen));
-+	if (skb_is_gso(segs))
-+		mss *= skb_shinfo(segs)->gso_segs;
-+	len = sizeof(*uh) + mss;
-+	if (!(skb_shinfo(segs)->gso_type & SKB_GSO_PARTIAL))
-+		newlen = len;
-+	check = ~csum_fold(csum_add(partial, (__force __wsum)htonl(len)));
- 
- 	for (;;) {
- 		if (copy_dtor) {
-@@ -601,9 +613,10 @@ struct sk_buff *__udp_gso_segment(struct sk_buff *gso_skb,
- 	/* Unless skb fits perfectly as GSO_PARTIAL, the trailing
- 	 * segment may not be full MSS, account for that in the checksum
- 	 */
--	if (!skb_is_gso(seg))
--		newlen = skb_tail_pointer(seg) - skb_transport_header(seg) + seg->data_len;
--	check = csum16_add(csum16_sub(uh->check, uh->len), htons(newlen));
-+	len = skb_tail_pointer(seg) - skb_transport_header(seg) + seg->data_len;
-+	if (!(skb_shinfo(seg)->gso_type & SKB_GSO_PARTIAL))
-+		newlen = len;
-+	check = ~csum_fold(csum_add(partial, (__force __wsum)htonl(len)));
- 
- 	udp_set_len_short(uh, newlen);
- 	uh->check = check;
-
-base-commit: 38541e1876059ae879107224d2e9e86d11bb7504
 -- 
-2.98.0
+2.43.0
+
 
