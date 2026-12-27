@@ -1,110 +1,100 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.160.178
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798387727;
-	b=hJgy/iYsf3Yiph/qnonCbAVAbYaliRGhc3MIYWYzqInGVJGBTlTi+gQ+44Js1efhyPbA
-	 sQVqdlHZQpIAtrqmsoshoTqsUK0qTZh7UrXhUwZmwuy59jUuYMmkabHwWM8WUw9KX9U0m
-	 yMedUVCJFMK00+sZG7IIjdAefFT/xtVF+3xu++6rp+yMpHNoKRvTnjCFkvTIVTMdVEAuH
-	 BlSroX1pXbKcN84V1PSads3KXVFWK069OGiLL5GLHQMnB/DUbaKcNTUU3B9oWP/YqEZo+
-	 srZSt8mZTPSeLi70WM+Wo1V2ixcLMl/SOkHP8UfOcW2El/8ASg45N2hCxu/VURF8ZBQ==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798387727;
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.219.44
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1798398392;
+	b=xDrhcm0f6bXh3b3LLMqtrYigxNBNvp09jgSVp9ITGqBxbwtPnbqPQIqkIXQvZdeAMzHU
+	 Hg2PNMcSY/orCbzJ2OsxkDFexyU64YgtH9/Ow43kJiYsVhUnVV/mcf9Q5Rkzal7H+7asz
+	 2rkf/nuCnsqB4Dk+YiNULEL4mUZywy0hgzOCQujvhFxeWcBr/vbdoxsdSBtcbd3HXRF9g
+	 ApRk/9JPLI02WD5Unit6Gx3S4GXv9iI2vPBeMGpNTvlqEbeDDDsLJ7V9qFWXV8Mv5fJ9o
+	 OsAJyH/z2Z8aCPBhUWRLzw7L59+wb+NjYBGITwl1be9Y3iRVRLWAyCenEnjsa7svOOQ==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798398392;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
-	 MIME-Version:Content-Transfer-Encoding;
-	bh=uNuXnCXgYcZB8XMj4rZzbXqbcJnHFdUeD6h5wE67x+E=;
-	b=3ziyOaPQOml1VemN69M9J0wjHYHzZHC6i8cSnhv9nWcMrBsmA17La9BFiOBVuZpiynfJ
-	 Xl5RXqBwQk9LaeYzyXyl3g/uEtuXEkhc7kFEz1ebMg1ivCOpgDcb1KijI3SDBqiRdKpPM
-	 nVcmLBAhpGxxfnaxoqXgIN6031lnqLGKPvj2zAJYop8atyie1bX8fSsOcuA4mKS9cGXjW
-	 mCTKEo6ihGS6bB01hGi7tN8voU+tXjok8GZQ/S49HkjLnQ2fgGcqEW5as5zGnBcjxEWSo
-	 2RNUtwFls7nKXF69/nuEDSvt1an7hFuCoBMAHGVufFPTRgQI5be58HzjlZrEwNUZ12A==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=DH3wgM9d;
-	arc=none smtp.remote-ip=209.85.160.178
-Received: from mail-qt1-f178.google.com (mail-qt1-f178.google.com [209.85.160.178])
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
+	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
+	 Message-ID:Subject:To:Cc:Content-Type;
+	bh=xhOg8UNWP211rTmN0317jHRGyY+NnrRkmWTpfL0vkqY=;
+	b=tnDHDzmnitxxjdPvA1M3Nj6dKdpgXNeBfhxzSOZ8KdWUszCqEMosRTjEhoxmVfvae6DY
+	 ZpYAfoKyIaUKOk8M2I0L4TbvAtNtWWY2KxvpBU0U/OO9kOI/g0yBtfsSZegww8kUsiYMG
+	 3IS7y0Nj+W9OG5aKkT8dWLoLlwn874dOGzmNMMGcZvj0mzLR+Veq+OnZkVFtXXxBW2/Oy
+	 fv86zmeCt+dk9Wz2RvR9tUqKteoiHoIt4MIYV91o6vGVGzu+uIBj6AFLAcXjkCXClZNLw
+	 NBSE6mnZgeO0XanfNJr90jJCeSRe4+sMfO9JgOtnDCDSDg5NztUFrbAWOKjy4I0wirQ==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=googlemail.com;
+	spf=pass smtp.mailfrom=googlemail.com;
+	dkim=pass header.d=googlemail.com header.i=@googlemail.com header.a=rsa-sha256 header.s=20260707 header.b=T0lAtuDF;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.219.44
+Received: from mail-qv1-f44.google.com (mail-qv1-f44.google.com [209.85.219.44])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 53837606A31A
-	for <regressions@lists.linux.dev>; Sun, 27 Dec 2026 16:08:47 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 53837606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6900B606A31A
+	for <regressions@lists.linux.dev>; Sun, 27 Dec 2026 19:06:32 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 6900B606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=googlemail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=googlemail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=DH3wgM9d
-Received: by mail-qt1-f178.google.com with SMTP id d75a77b69052e-5607935b21cso62616931cf.1
-        for <regressions@lists.linux.dev>; Sun, 27 Dec 2026 08:08:47 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=googlemail.com header.i=@googlemail.com header.a=rsa-sha256 header.s=20260707 header.b=T0lAtuDF
+Received: by mail-qv1-f44.google.com with SMTP id 6a1803df08f44-9248f394562so54992786d6.1
+        for <regressions@lists.linux.dev>; Sun, 27 Dec 2026 11:06:32 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1798398391; cv=none;
+        d=google.com; s=arc-20260327;
+        b=mSOVndGEDHb2CeWFKhgmT+VL2OazKPnyeOad4odACkbkKOhKDhUioPjIkJx6TJrPfl
+         7noRP0/2G0E07x0SjFE/4ucD3A1FHkQiArMJ62UK2Ld6GWrtTTneA0964fEN41kTVpgE
+         YiZU8A/tfeav8UQs0cQoULeSWE5PBCKMhtmHlpq5DN80xqg5/iwUzrXwtOtQXVGk8HRe
+         LQ+z4cf/yBHJ8N4s2i8uqu/guLozPKrmYkvvQrGGO4p39pf3wDz41tWUNLIoeBXWswY8
+         bvLdoZJa9foVKBjafv2DY7c+u5HgGDEKkHSaP19UxdPZT+tkhqTH+iC6M3imNDeR723r
+         f9Hw==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
+        h=cc:to:subject:message-id:date:from:in-reply-to:references
+         :mime-version:dkim-signature;
+        bh=xhOg8UNWP211rTmN0317jHRGyY+NnrRkmWTpfL0vkqY=;
+        fh=seHHuFmj/JXRWiS57dtJBf3AdduZPnHXwaUz1Ged3fY=;
+        b=JhzL9JgGPWoxpPat8y8vmLG3kexur06+g7yUS7WfhdF0Ap940Hzt02TGRnkwVEdIFV
+         jiMYWpFCm5Jw0aqJPSnxuqWjoeMmfckCMAeaqhoSIgJXwBZnTs+D3LqEX+hu+4BcGgFC
+         R9rzkMlzykmr+650QQl36i1B7xRf/VJE4RL771TEUgxXc7AIaXadHdl4HJ8BLCQ3SCBs
+         cVAgsdGq2mkVetdda0MP+/TxfBqk56TN8wCX95ODdtpaOonuW54UWSO1Kouvi/xdNePG
+         DzOl3zXTAi0N9XUzo6hvZfMAB0tJQL4cbBYNi8N4UPHCdxJnDv/svggZq4bAiT3Pmihd
+         ty5w==;
+        darn=lists.linux.dev
+ARC-Authentication-Results: i=1; mx.google.com; arc=none
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1798387726; x=1798992526; darn=lists.linux.dev;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=uNuXnCXgYcZB8XMj4rZzbXqbcJnHFdUeD6h5wE67x+E=;
-        b=DH3wgM9dOfrkpS0GFMoAACotu0Ybv9m5LYB52dtMFo9I4260EtPYiYhAiA7f1gf9Jm
-         posGQPoM2hV7ayHnsBfi6jLMyRoM61whqDzfz1b+u5WPHMm6fnNcTkBCdZUTCRu2L1MB
-         5uQi20G4TRsq+C2LCPrhXGT6DtFeJeIUN8bMSr2UQzupuSOlfwLwGLDovwzauXgtHvae
-         kFmzgW9BOzvgsNP6VwT8HKKz0FElU5P2PPW7SmrKFvRFR74rjebxa7jsipWcZWpMkXVS
-         HIi1Gs3LRLsyZOcvdiuBXLedKgEsZmTgyVoC45+lHREPofUK5Gf5UXXfD0mj+foC0CE7
-         Z0Mw==
+        d=googlemail.com; s=20260707; t=1798398391; x=1799003191; darn=lists.linux.dev;
+        h=content-type:cc:to:subject:message-id:date:from:in-reply-to
+         :references:mime-version:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=xhOg8UNWP211rTmN0317jHRGyY+NnrRkmWTpfL0vkqY=;
+        b=T0lAtuDFrlEQUQY6bDUmTVNZqE8GZHyplkTzBAproaYSyW9Sw6aEttYemlu+ufS2cl
+         sIiHkxui1ID6nvn9z0Unld5VHWlLwrH8eIjrwHYAbwnQ72RFbG80uJjRRQBPeg17XQfT
+         E1UJxcOBMbBAcq4SykjV6pJKihGXXHxOo82ysIprwHIA5U7Dben20kLhb1FXx01c3J2h
+         xUfAaj1Y0Tyb1QfyaWMz/0+AfHaB1nso6eWhLzI2mEWXqcTvwuJp41wudl/JDC46P6Co
+         FV6FKJHdRlu+xQpexYcj9Y6iqFo4h2WtV+Xfe5DEHxv8hRnpyzGP7HlUL+t1bEpi4CsG
+         ELAQ==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798387726; x=1798992526;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
-         :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=uNuXnCXgYcZB8XMj4rZzbXqbcJnHFdUeD6h5wE67x+E=;
-        b=dyBe13wYxdPNeaUn1yyCX9k1hw+4pp/AS027I1C768wyatUIiIISWjkLECZ7dHW/9m
-         jE9PdWV0d25Dnwsf4W3f0GAobOFggd40fknR9XD6CW3ecKHzZJyYC0oP0/5gOn8zCjB8
-         OA82A7oLnmN7G8DH7rKFs6GwsNWrxWe5soolOX+lITpOw9WAuNqSBt6edA+SBB+Zcamy
-         NlLzHc5OnYWv83fsbvIiDMkFFOusbFjX+bLSgt+tetT2ghek4aRpRzCMeMkFUzaA07lX
-         hZrOmos6S4913P+iB52qKHbQjR/ylO0pZ5f6q5S7oh8SeApR2fy1GKWG2wrcU2XzXr6u
-         capg==
-X-Forwarded-Encrypted: i=1; AL+hErG5h02A0JY2w6Xr3j9xHrROF6BUUFH+FD1NYfQkcjLefuFTp8HheILE9EdQJ6sR34R2AJRDIZZkyUrSrw==@lists.linux.dev
-X-Gm-Message-State: AB4q+uHOyJDB+czUzz0jrBsv4FIWBYD9e2NXRf7j/88yNqb+xSjNMeiF
-	6+5BwAgk9px/hxzHe1UQjv+r4lgTIh7aVyOXZ9CCV/Rw4AAZnBCY/Js=
-X-Gm-Gg: AZFdTZdJupDnuH3KJvBwxW0n/XsAcLP1xOOX0rLd5hhxPwYAdtcGtxFG8v4ZIAXB/mf
-	ggD9gF9VygLbRsQKbi3sW139jGhosMofpD6wOVK90CPmc1HTGk1L6P8M/aLjvzswNIAH9MyPJtD
-	Vtkr/uZ/jE/f2M3aiMMR1/7+6BWIKyq5nOfYRcPxR8Wk0B8NvcG4Gx+4U0V5qwY+uejKfnrm3Qx
-	VBKrHYRod0ix7JncMHCYir5/VJEPSxWtcOuw/Xgh7/u7xLGXxWEWc/PBvaGhSbIIagHOxqY23Vz
-	JsR5jK4V2aPTs0SRpuTAFVGtMLqfpxrGryLcR1l8yNpb4tRelBP2vWerx6+tvYeA+2P956aU4CJ
-	7xaM1xCawL48+Ei0swKi3MkB7bK/8S1RL/v3gubA8D6ESpuHiUuKxJ5R3l30K+P9QsJ5F20s7DB
-	LI/AIhsPVR3muyx32UjtJYlxrPb+GNDrQq61Rs+xiJfp4o6iSLO9URwOaivxwv9nEALZtwpEsKc
-	i/W+BnEYJ1woiG882VBXtG4yrsOo1ONbkZ8yGmbhTvA56xt8e2ru4f7VqdYKz8RtNboRQbfFOlq
-	vne2VOEATxtBn6DcQWstjV+Mq2Mb/YMIvWn3Wwezt5zXB/It2WTbAouomFdrerAqdbaJ/ai0e7r
-	tyQs=
-X-Received: by 2002:a05:622a:2b4b:b0:560:86b6:9794 with SMTP id d75a77b69052e-5608f4a1b1dmr291568851cf.62.1798387726118;
-        Sun, 27 Dec 2026 08:08:46 -0800 (PST)
-Received: from earl.lan ([2601:46:900:b332:36fd:66bd:67fb:f1d3])
-        by smtp.gmail.com with ESMTPSA id d75a77b69052e-5621f45ad18sm69138041cf.1.2026.12.27.08.08.44
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Sun, 27 Dec 2026 08:08:45 -0800 (PST)
-From: Burke Cates <burke.cates@gmail.com>
-To: regressions@leemhuis.info
-Cc: Liviu Nicoara <lnicoara@thinkoid.org>,
-	Simona Vetter <simona@ffwll.ch>,
-	David Airlie <airlied@gmail.com>,
-	Abhinav Kumar <abhinav.kumar@linux.dev>,
-	Dmitry Baryshkov <dmitry.baryshkov@oss.qualcomm.com>,
-	robin.clark@oss.qualcomm.com,
-	Yongxing Mou <yongxing.mou@oss.qualcomm.com>,
-	Jessica Zhang <jesszhan0024@gmail.com>,
-	Sean Paul <sean@poorly.run>,
-	Marijn Suijten <marijn.suijten@somainline.org>,
-	Dmitry Baryshkov <lumag@kernel.org>,
-	Xilin Wu <sophon@radxa.com>,
-	Gianfranco Mariotti <gianfranco.mariotti94@gmail.com>,
-	linux-arm-msm@vger.kernel.org,
-	dri-devel@lists.freedesktop.org,
-	freedreno@lists.freedesktop.org,
-	linux-kernel@vger.kernel.org,
-	regressions@lists.linux.dev
-Subject: Re: [PATCH] drm/msm/dp: skip the link teardown after a failed enable
-Date: Sun, 27 Dec 2026 11:08:40 -0500
-Message-ID: <20261227160840.260172-1-burke.cates@gmail.com>
-X-Mailer: git-send-email 2.56.1
-In-Reply-To: <bbf88436-5996-483c-a2fe-4a8d94a962bb@leemhuis.info>
-References: <564c699b-394e-4111-b603-004be2e415e9@gmail.com> <20261224232857.5670-1-lnicoara@thinkoid.org> <bbf88436-5996-483c-a2fe-4a8d94a962bb@leemhuis.info>
+        d=1e100.net; s=20260707; t=1798398391; x=1799003191;
+        h=content-type:cc:to:subject:message-id:date:from:in-reply-to
+         :references:mime-version:x-gm-gg:x-gm-message-state:from:to:cc
+         :subject:date:message-id:reply-to:content-type;
+        bh=xhOg8UNWP211rTmN0317jHRGyY+NnrRkmWTpfL0vkqY=;
+        b=mn7X/RNd29PcOr2cBNFhMnnpA3csg6H+6e71extEcex7sWAqAvaJjY6LImErZMzJa9
+         BCkRL9SOilk4X4iWthxiMcZlsQnfU9xRK6IipBlqawo/nzQU/XPH85ZqFl7q3hs7Lpip
+         6m8yq89xqB5mJSr+fm5ZEnPFSQkmoV64oPzUa2WeD9tANqQ+/7svO343KZw6yZqkxADs
+         7U1mKFJ3llsiXAVb9JqUdMv0rE+AJMqI2+FbtkjgKfeuDNsoz+cGLseFMxdW2yZiUdZG
+         4oyd1cQzQcgubUjtnYhBwHdjml+3zfPZ8+KtoTXsqgfaRwUYVkg0trfYLICVjLoI/D+/
+         HpIw==
+X-Forwarded-Encrypted: i=1; AL+hErE+anMdkqQvqcpYzSaG2Bd7w6HzZ8BK7FDnbsWldywW0CXELIRhaKbRfjnDiWUsvQEy4ScAW1IWhxIxxA==@lists.linux.dev
+X-Gm-Message-State: AB4q+uFXmqHBOSNXW0oMRqagJUQx3JqgCbh2w3wKlFKjl/Og7YykGZmN
+	2ertXfzgVvwbZfoHf5n0VT/8oZc5Ve6daXs6NzEpjgMfBHsd1kEK/YALtqgg1D/31L0r8VFXYN6
+	lv10q8ZaWkIw9CGuABCXt4yGLFuRv71g=
+X-Gm-Gg: AZFdTZfPba9xE8GJ7DPkVH9TJM0agB9V2QCUFWe+dPG5fUpCrqbDtZtAc9rUVqZTA/r
+	0gvHD0vti5U0tSxemRwpSL8kmkYJqXbhDXfTL5Cw4K1fTglvo+EBhya+eykF/28hWaHwExShKf7
+	B5ywZ2WR+FrIHq8cVGMaQifCOO1Yb3U2pXZjvhHP0WE5N6seEOuZfVCK5cV8iIWvZfTtv+g/p7s
+	gLgGZfcj94zoCutoflpD8Ov87IJdrC3UqEHbjQ11KkRycN8rb5alNQfpGnbLv5+HSGCnwjLTDz1
+	cyea8+wZ5ECiHwaaQqNsMSemIr/tKUTYgp8oh2s579z4n2pj7MFvWYoYGE9vkzE0184Lm5w+eP0
+	UY7/XAdznexzGApprQNnnEgjToXNO0Dvz1mtzELd7vHRwdQQcoU6mD+rQUCMWSZSByrbIlVj9B8
+	+qo0SXTJA1t2eS5feIwdWDFZMrpdGnBeyzl9JNUVXgv7AUwjNbit04cX4t17310oBkA5YOmtM=
+X-Received: by 2002:a05:6214:509d:b0:921:db80:45e1 with SMTP id
+ 6a1803df08f44-9249fba21dfmr334097666d6.8.1798398391158; Sun, 27 Dec 2026
+ 11:06:31 -0800 (PST)
 X-Mailing-List: regressions@lists.linux.dev
 List-Id: <regressions.lists.linux.dev>
 List-Post: <mailto:regressions@lists.linux.dev>
@@ -114,25 +104,231 @@ List-Unsubscribe: <mailto:regressions+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:regressions+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+References: <CAEF3JwhDPySQxRozqwHBB1DiAXzn6ULMpFrPBZzfP7DiTUs--w@mail.gmail.com>
+ <12b37283-4300-43d1-86de-16431369d010@cachyos.org>
+In-Reply-To: <12b37283-4300-43d1-86de-16431369d010@cachyos.org>
+From: "M. G." <matthias.g104@googlemail.com>
+Date: Sun, 27 Dec 2026 20:06:20 +0100
+X-Gm-Features: Aa3M54rcCHoywtKmi-Y1yP26vC_0qNp2j08DPvTwXPdcq4uIfTXK9T9j8ONfgH0
+Message-ID: <CAEF3JwgvCRkSv9g5T51TYg=01VxRPcN4WgLmQfnyqeuA46J7oQ@mail.gmail.com>
+Subject: Re: [REGRESSION] nvme-pci: IO_PAGE_FAULT on Kingston FURY Renegade G5
+ (2646:502a) since 7.4
+To: Peter Jung <ptr1337@cachyos.org>
+Cc: linux-nvme@lists.infradead.org, Keith Busch <kbusch@kernel.org>, 
+	Christoph Hellwig <hch@lst.de>, regressions@lists.linux.dev
+Content-Type: text/plain; charset="UTF-8"
 
-On 12/25/26 10:19, Thorsten Leemhuis wrote:
-> Sadly this missed 7.4 final. Wondering how many people will be affected
-> by this -- and if the answer is "likely quite a few or many" I wonder if
-> we should we ask the stable team to pick this up rather sooner that later.
-> 
-> Burke, Liviu, what do you think?
+Hi Peter,
 
-Yes, please. It's in mainline as 190629f1cdcd and fixes 1bda647ce61b,
-which first shipped in v7.4, so only 7.4.y needs it. It cherry-picks
-cleanly onto v7.4.
+thanks, that helps a lot.
 
-It hits any msm DP/eDP output on 7.4 where link training fails. I hit
-it first on a Glymur laptop's built-in panel, and Liviu hit it on an
-X1E with ordinary USB-C monitor hotplug. The result is an abort or a
-silent SoC reset instead of a recoverable error.
+> I'm also seeing this on my WD_BLACK SN8100 2TB (15b7:5050, firmware
+> 830ZRR0A), with 66 IO_PAGE_FAULT events in about 23 hours of uptime. All
+> fault addresses are page-aligned.
 
-AI coding assistants helped check the trees and draft this reply.
+According to reviews the SN8100 uses the same controller as my drive, the
+SM2508. Do your faults have flags=0x0000 or flags=0x0050? The reports seem
+to fall into two groups:
+
+  flags=0x0000 (page not mapped)
+    Kingston FURY Renegade G5   2646:502a   my report
+    WD_BLACK SN8100 4TB         15b7:5050   [1]
+    UMIS RPJYJ1T24MML1AWY       1cc4:6c14   CachyOS issue 1257
+    KIOXIA BG6                  1e0f:001a   [2]
+
+  flags=0x0050 (page mapped, but no read permission)
+    Kingston NV2                2646:5017   CachyOS issue 1257
+    Intel 670p                  8086:f1aa   CachyOS issue 1257
+
+In the Intel 670p trace you linked, the fault address is the last data
+page of the read, so there the drive seems to use the last PRP entry as a
+pointer to another list. My faults look more like a read past the end of
+the list: only 3 different addresses in 9 faults, none of them mapped.
+That is a guess, I have not traced it.
+
+The quirk is reported to stop the faults in both groups (Intel 670p and
+UMIS 1cc4:6c14).
+
+> There's also an interesting investigation from an Omarchy user [5], who
+> traced all 60 faults on their Intel 670p to PRP lists at offset 0xf00.
+
+This may also explain why my USB test found nothing. They got no faults
+with only 4 reads at a time, because offset 0xf00 was never used. My data
+check had only 8 reads at a time. The fio runs had 16, but only 4500
+reads per drive and block size. So my 0 faults without the quirk say
+little.
+
+> Given the growing number of affected controllers across different
+> vendors, I'm wondering whether it would make sense to default to
+> 512-byte alignment for the small DMA pool instead of continuing to add
+> individual PCI IDs.
+
+I can't judge the performance side. It would cover 2646:502a as well,
+which is not in the mainline or CachyOS table yet. I still have not shown
+that the alignment helps on this drive. Has anyone tried it on the SN8100?
+
+I can repeat the read-only test from the USB stick with many more parallel
+reads, with and without the quirk, or with a patch.
+
+As before, I used an AI assistant (Claude) to compare the reports and write
+this mail.
+
+[1] https://github.com/omacom/omarchy/issues/24182#issuecomment-8073211582
+[2] https://github.com/omacom/omarchy/issues/24182#issuecomment-8116459380
 
 Thanks,
-Burke
+Matthias
+
+On Sun, 27 Dec 2026 at 14:53, Peter Jung <ptr1337@cachyos.org> wrote:
+>
+> Hi Matthias,
+>
+> We're seeing quite a few reports of this on CachyOS since 7.4.0 as well.
+>
+> So far, we've received reports for the following drives:
+> - Kingston NV2 (2646:5017) [1]
+> - Kingston NV3 (2646:5028) [2]
+> - UMIS RPJYJ1T24MML1AWY (1cc4:6c14) [3]
+> - Intel 670p (8086:f1aa) [4]
+> I'm also seeing this on my WD_BLACK SN8100 2TB (15b7:5050, firmware
+> 830ZRR0A), with 66 IO_PAGE_FAULT events in about 23 hours of uptime. All
+> fault addresses are page-aligned.
+>
+> We've already added the alignment quirk downstream for these four
+> drives, with positive feedback from affected users.
+>
+> There's also an interesting investigation from an Omarchy user [5], who
+> traced all 60 faults on their Intel 670p to PRP lists at offset 0xf00.
+> With the alignment quirk enabled, they observed zero faults across
+> roughly 243,000 reads.
+>
+> Given the growing number of affected controllers across different
+> vendors, I'm wondering whether it would make sense to default to
+> 512-byte alignment for the small DMA pool instead of continuing to add
+> individual PCI IDs.
+>
+> Are there any performance concerns with doing so, apart from the
+> increased memory usage?
+>
+> [1]
+> https://github.com/CachyOS/linux-cachyos/issues/1257#issuecomment-8059598070
+> [2]
+> https://github.com/CachyOS/linux-cachyos/issues/1263#issuecomment-8049493302
+> [3]
+> https://github.com/CachyOS/linux-cachyos/issues/1257#issuecomment-8078315322
+> [4]
+> https://github.com/CachyOS/linux-cachyos/issues/1257#issuecomment-8081114913
+> [5] https://github.com/omacom/omarchy/issues/24182#issuecomment-7977169910
+>
+> Regards,
+> Peter
+>
+> On 27.12.26 11:31, M. G. wrote:
+> > Hi,
+> >
+> > since Linux 7.4.0 my Kingston FURY Renegade G5 logs AMD-Vi IO_PAGE_FAULT
+> > events. 7.3.9 and 7.3.11 on the same machine do not. It looks like the
+> > problem that NVME_QUIRK_DMAPOOL_ALIGN_512 already handles for other
+> > drives (e.g. Micron 2200, UMIS AM6B0). 2646:502a has no such entry in
+> > nvme_id_table, neither in 7.4 nor in current mainline.
+> >
+> > Drives (two, same PCI ID and firmware):
+> >
+> >    04:00.0 Non-Volatile memory controller [0108]: Kingston Technology
+> >      Company, Inc. FURY Renegade G5 NVMe SSD [SM2508] [2646:502a] (rev 03)
+> >      KINGSTON SFYR2S1T0, 1 TB, firmware SGW00110, root filesystem (ext4)
+> >    0c:00.0 same controller, [2646:502a] (rev 03)
+> >      KINGSTON SFYR2S2T0, 2 TB, firmware SGW00110, data drive (ext4)
+> >
+> > Results:
+> >
+> >    7.4.0    9 faults in one boot of 3 hours, all on 04:00.0, normal
+> >             desktop use, no stress test
+> >    7.3.9    0 faults on 8 boots (Dec 21 to Dec 26)
+> >    7.3.11   0 faults, but less than an hour of uptime so far
+> >
+> > All faults of the 7.4.0 boot:
+> >
+> > [   83.621013] nvme 0000:04:00.0: AMD-Vi: Event logged [IO_PAGE_FAULT
+> > domain=0x0014 address=0xffc0c000 flags=0x0000]
+> > [   85.598025] nvme 0000:04:00.0: AMD-Vi: Event logged [IO_PAGE_FAULT
+> > domain=0x0014 address=0xffc0c000 flags=0x0000]
+> > [  991.113034] nvme 0000:04:00.0: AMD-Vi: Event logged [IO_PAGE_FAULT
+> > domain=0x0014 address=0xff99d000 flags=0x0000]
+> > [ 1746.010067] nvme 0000:04:00.0: AMD-Vi: Event logged [IO_PAGE_FAULT
+> > domain=0x0014 address=0xf74c0000 flags=0x0000]
+> > [ 2723.930043] nvme 0000:04:00.0: AMD-Vi: Event logged [IO_PAGE_FAULT
+> > domain=0x0014 address=0xff99d000 flags=0x0000]
+> > [ 2985.051043] nvme 0000:04:00.0: AMD-Vi: Event logged [IO_PAGE_FAULT
+> > domain=0x0014 address=0xff99d000 flags=0x0000]
+> > [ 3280.084013] nvme 0000:04:00.0: AMD-Vi: Event logged [IO_PAGE_FAULT
+> > domain=0x0014 address=0xff99d000 flags=0x0000]
+> > [ 4505.691010] nvme 0000:04:00.0: AMD-Vi: Event logged [IO_PAGE_FAULT
+> > domain=0x0014 address=0xff99d000 flags=0x0000]
+> > [ 5678.170042] nvme 0000:04:00.0: AMD-Vi: Event logged [IO_PAGE_FAULT
+> > domain=0x0014 address=0xf74c0000 flags=0x0000]
+> >
+> > Every address is the start of a page, which would fit a read past the end
+> > of a PRP list in the last block of a dmapool page. max_sectors_kb is 256
+> > on 7.4.0 and 128 on 7.3.11, so 7.4 allows the larger requests described in
+> > the UMIS AM6B0 commit (2e8e30b3cf9f, the revert of the max_hw_sectors
+> > clamp).
+> >
+> > I could not reproduce the faults with a synthetic read test. I booted
+> > 7.4.0 from a USB stick, once without and once with
+> > nvme.quirks=2646:502a:dmapool_align_512, both drives unmounted and set
+> > read-only, max_sectors_kb 256, sysctl.vm.mem_profiling=0 on both boots.
+> > Results per boot, both drives added up:
+> >
+> >                                        without quirk    with quirk
+> >    fio randread 128k, 3 runs/drive     0 faults         0 faults
+> >    fio randread 132k, 3 runs/drive     0 faults         0 faults
+> >    O_DIRECT reads of 32 pages          582646, 0 wrong  581431, 0 wrong
+> >    O_DIRECT reads of 33 pages          584199, 0 wrong  582676, 0 wrong
+> >    O_DIRECT reads of 34 pages          582669, 0 wrong  583038, 0 wrong
+> >    faults during the O_DIRECT reads    0                0
+> >
+> > fio was --rw=randread --direct=1 --ioengine=io_uring --iodepth=16
+> > --number_ios=1500 --iomem_align=4k --blockalign=4k. The O_DIRECT test
+> > runs 8 readers for 30 s per drive, fills the buffer with 0xAA and
+> > compares each read with the same range read in 8 page pieces.
+> >
+> > So this drive does not seem to have the 33 page read corruption of the
+> > Micron 2200. An access past the end of the PRP list, as on the UMIS
+> > AM6B0, would still fit: it only faults if the block is the last one in
+> > its dmapool page and the next page is not mapped, and my short test may
+> > not have hit that case.
+> >
+> > What I do not know:
+> >
+> >    - Whether the quirk fixes it. The test shows no difference, because
+> >      there were no faults without the quirk either.
+> >    - What triggers the faults. The test only did reads, each run was about
+> >      3 minutes, and the faults in normal use were minutes apart.
+> >    - I have not bisected.
+> >
+> > I saw no I/O errors, controller resets or ext4 errors in the log.
+> >
+> > I went back to 7.3 because this is my system drive.
+> >
+> > System: MSI MAG X870 TOMAHAWK WIFI (MS-7E51), BIOS 1.A82, AMD Ryzen 9
+> > 9950X, NixOS unstable with its 7.4.0 kernel, IOMMU at its default
+> > (translated, lazy).
+> >
+> > Similar reports for other Kingston drives (2646:5028 and 2646:5017):
+> >    https://github.com/CachyOS/linux-cachyos/issues/1263
+> >    https://github.com/CachyOS/linux-cachyos/issues/1257
+> >
+> > Does this look like the same problem, and should 2646:502a get the quirk
+> > as well? If there is a better way to trigger it, I can run another
+> > read-only test from the USB stick.
+> >
+> > I used an AI assistant (Claude) to collect the data and write this mail.
+> > The log lines and numbers are from my machine.
+> >
+> > #regzbot introduced: v7.3..v7.4
+> >
+> > Thanks,
+> > Matthias
+> >
+>
