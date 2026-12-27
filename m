@@ -1,61 +1,107 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.216.47
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798340256;
-	b=KKXO6Yd/bTbIocU3C6NsLdmFDTpM5D265psvuMaPQU6mWP7mJz6DqYWmjRGAUT0+LPdq
-	 m1AsXQBYijHCSjO+SHo3HHYDI+GU+q7GMnYFRqjOLLAOiK37oBnhC4ONZz2dW3kALsqZd
-	 NpgHpHhcMXAWGmr2BlFZIMseH7Zk+ydKDRFC+zvUa/ez946foGXrRcOOqQGI+u5nOF9qE
-	 wbO5LHb4jRSOWg0lMren+V6ba88WGOCIhNxBOBaapLB0pvv4WqJQaFYmz+QyX8ZW2fIu+
-	 IQjikvzbR9pHgCYCz9ot4X+x0jFyd11yf4I4DculQGWAFsz6qGPNncAfiQyF2odtVtw==
+	t=1798343552;
+	b=TG0dcxsSimSsibVgqRubPjLy4yALPW9+tW6yE6T/9Vjm87N1fgH4zQ4c5jsR5MIZHzy5
+	 1yfpzUErMzG9PFkFNiSTD/mBjP8m6W37SXCv49ehUUnu60X3GLK2ytQ8ZEYiEo1+D8hRE
+	 yixC+3cSZj2ri9xZryr9OkjcVoLdVwY0yKqhw4//tiOcYgr++i5KSxp69kRjael0kZzBn
+	 FNZIIxNDiA4jQpSzqNlXgNIRk64/dz4deLQ9ueN4f6tozLzKCkWMELu1cQ7IKtiyNzlNC
+	 rDS4S3MPBouJCpvktSPUD6N/SHrYQksGLoW10OgcZYvl/9MZtsHTuW+MF3RiGDyxPAw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798340256;
-	h=Received:DKIM-Signature:Subject:From:To:Cc:Date:Message-ID:
-	 In-Reply-To:References:X-sashiko-severity:Content-Type:
-	 Content-Transfer-Encoding:MIME-Version;
-	bh=hJcNytgVjXbVoCA9oU1HjXvvbvT0gtLYRHPyYotS24I=;
-	b=g0+hxUyWxspB0LCM7eirgNJLSJAcO3ilFueR5Xmkb5tMNbN+dKv7hJZx0GNgCpyZ4KBz
-	 c5Ps+VLocY97tzBb3MadqHD8VTDfPy1nv7lZ7VRqgyldcBsK++abb5szvXUTRIwk8JA/a
-	 Y9i+zMfbayI6ztsC27TJh1DIYJScUMpkLPL3dekQH4qnba/G8EULedVbrL2rbrmkqLm2h
-	 qSVm8NVRxeU128eKS3ftkhgBj0CtFgRasXHa4sQj+Id4Zl2NAteS4Rk1j1vPdQ07Xind5
-	 Gx4LRukaQvRYbstg24uyOpMUa75yrKWB/pn9pJSTPvcD875Bu8aVpVkmUPd45meYD4A==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798343552;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=JM+wypaVtYmDClguWDlrxxoArQHuUcSZA+CHaU1UiUA=;
+	b=ZG7X7FkHMKHWW4aMNGEZ2545DOAjum/EAIk0xAKgj38SkIHEGooR1f39/rJwKLm8y2Fq
+	 3XwIi7L5J4dynWafHsNwYbxZxegYbIFGwz4McqsQtFWLGemyAOBpiMOnBFAv71EG46ppq
+	 KGp+aOdIIIRUliYlaGvcdqT9xNK3F2XtpB6IdzZP63AQl8ymj7ZOO7KEnyU3Cwk4tA+qK
+	 3Tq2OeQ8NBTn06aB8LEMPAD18aWsbP9cxo8RMi6oxckLR4CcxOT0/4Jq/lfl2n+s26jVn
+	 yAnQ8Vet03TX+lPiLlkzm92fnaPOR/HGyIFFv1w8YcUjsJG41NbpY/h8rPHdr1UTXeA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=eShy+X+O;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=oX3ljIpf;
+	arc=none smtp.remote-ip=209.85.216.47
+Received: from mail-pj1-f47.google.com (mail-pj1-f47.google.com [209.85.216.47])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A2E31606A31A;
-	Sun, 27 Dec 2026 02:57:36 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 96D14606A31A
+	for <regressions@lists.linux.dev>; Sun, 27 Dec 2026 03:52:31 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 96D14606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=eShy+X+O
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 4C2671F000DA;
-	Sun, 27 Dec 2026 02:57:35 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798340256;
-	bh=hJcNytgVjXbVoCA9oU1HjXvvbvT0gtLYRHPyYotS24I=;
-	h=Subject:From:To:Cc:Date:In-Reply-To:References;
-	b=eShy+X+O6PD7WlnGk5ChVYqGVuiSJ2k94klvamb52ZzB/A6a1yrMeLorOV64dSbTr
-	 XWIS/d1ABynPgfUs6IpWs1ahnmQx5B8hqT7vn1UhXNFRSvx32zmew4l2PfmcX38wxj
-	 hUMD+1KYcSj0ZSOG9NB1bmNq7TR31ujXr4OVEgy0cfPsMLk+VQowSeSm6U5XLHjB0d
-	 S2inVs5vet9vzvaWxAlj2/0joWDl52VTjURUEZ1562AZZ9yNRLsAghJUEZeABVVs4S
-	 WRZk7+tsfnRmW3uuVb6OPpHRvPRJmY9I2QpE3PUy5wwrpKEVMpeiHeQ7tCIRYyKoBg
-	 uBmg80OqrSGQg==
-Subject:
- Re: [PATCH net v2] r8169: suspend and resume phylink during system sleep
-From: netdev-bot+sashiko@kernel.org
-To: kernel@fyffe.ca
-Cc: netdev@vger.kernel.org, regressions@lists.linux.dev, hkallweit1@gmail.com,
- nic_swsd@realtek.com, andrew+netdev@lunn.ch, davem@davemloft.net,
- edumazet@kernel.org, kuba@kernel.org, pabeni@redhat.com,
- linux@armlinux.org.uk, javen_xu@realsil.com.cn, briannorris@chromium.org,
- linux@leemhuis.info, stable@vger.kernel.org
-Date: Sun, 27 Dec 2026 02:57:34 +0000
-Message-ID: <179834025479.179043.4541627823345900684@kernel.org>
-In-Reply-To: <20261223024427.8663-1-kernel@fyffe.ca>
-References: <20261223024427.8663-1-kernel@fyffe.ca>
-X-sashiko-severity: Medium
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 8bit
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=oX3ljIpf
+Received: by mail-pj1-f47.google.com with SMTP id 98e67ed59e1d1-3bbf7ca2ef8so1413951a91.1
+        for <regressions@lists.linux.dev>; Sat, 26 Dec 2026 19:52:31 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1798343551; x=1798948351; darn=lists.linux.dev;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=JM+wypaVtYmDClguWDlrxxoArQHuUcSZA+CHaU1UiUA=;
+        b=oX3ljIpfq75QaN4CtFTiuq2yI8WITeU3KDDGe8z28HMKLQzffBAwFjK3F6oMGWUO7V
+         SsLjNh2i8W3FMDNBhSX8IVwNe6E4IrnsD6H+Bgtg4O6QyaIIV6DkgdvLe49F1obFzuSl
+         TgjvCmcUPumDdYRgWXaKQRmyTXKKXzXeaRVzHJHnqnOLxJG0g9hvSV8dPG/qsSpNFCfF
+         tswKi6eVUMINot6hpv93AHAGf9ABtcGG2b56CDTlFMF6JW479OqOXZj2Ix1TnrgGqKIu
+         XaPZGdxQye73+DsLhR2tl5sPf5iWg/SeSW39T9UwF/JLpi3KIlOrlVPZxKSBPYyQH/RQ
+         C8Ug==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1798343551; x=1798948351;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=JM+wypaVtYmDClguWDlrxxoArQHuUcSZA+CHaU1UiUA=;
+        b=AV/6JhQ6TXFZkIiCKwFaPET84ojG5i3rWN1/qHJZU50wTAmCtGY39dDGTOZ5MEfzQD
+         bCNs4gWc9kUwcMRGpY7hRvynd/dg8L7i68w5Ay8cYYvjNdLAIOd8es5TAvQKGRK33r7g
+         OTK6zZFlLhhjrkDo7ULCIxMYvuRbpbaek6nnSRPZm3aoSYv7RRbC1h5hRloSEItJb3dw
+         mAFQfY3Ei31MawhjjOVFAPjLhJuo+xCAjRRldI4i8U5hjmgDBrIiS7CwPGc432s6oBUZ
+         mGiGMgtAwOJq4jAH1d0tgR+fxrwl1fp7NVq3ROy4gKZzfPWplqjcEcDpmp1zRn0DZ0AM
+         8TVw==
+X-Forwarded-Encrypted: i=1; AL+hErG94rr4YG9JXPwHNFEghuo7wJle74r9+Edj5Ae8ZPNkJrdFKriqmcj8IoaIZkkD7UK6ut5k+gQZ8iViGA==@lists.linux.dev
+X-Gm-Message-State: AB4q+uGLnlfWR7wsDVj86wkJ7zCIuwGILXOKeVCsaO0h8Ds7pAYF1poS
+	sdOl3n40XpZVrNwdxXfNclaN8QE1+3ZkqUsXSZUfl+gqeNCqzJREk/Gs
+X-Gm-Gg: AZFdTZdBu408XTKlayUM6JN5bOuU0aqwowR2UYvdQwLUNfJONadTRLhcwo4t9gEoWHI
+	pNdd84TFm9SSMfz8rQdn+goSlVbLAotagXZi6ZvUXuPr/YPxd6qs0b445sjTqlVcHkGSI9CXL5i
+	NlOz/TPcW/L7Fz6nv02iae/krnFoS0wUwClyTfh4ZWSba30bqTv9eNEs3X/QXN44JZjSHypeVvw
+	qRKUuJCXz/sLvxNfIqaHLVRGYYRFN1+cUluFU1Sw/BAlO7HG4NYaKpDXMNpGyRjDGseV3T/pQnH
+	NU3KQOYdaLIz50iKmP+xhg1YBSLsB0huMbmEa6GTU7QDqPDmXwFTdg2TDryHr1UuhzNdloX2Zw3
+	Qknz2Xx1qGFDkiMR8+M8+AVwFbENrmcQZIeaC2bQfm1S4327IZCBCEjq4WVbCi1LWCWVGzmdDyZ
+	opAH6+HtTjmnkw4agIUeuqvjUNvjuhjzkGtawpex2Pw+8YjiNd3lvKqMhLu1EXT7JoY/CnLv7SA
+	+jP0HoOJv08EYLZM7pyjzHjXgW1ATljcjl1AtBP6pKsAWqLrEX56mtnyd9XBI9mpnneHnFRbj5p
+	zxa5Zk5hwEFsR1tEREcApsl1nwa7+DTgUe7BRQa/tt1e7QNvwxWD8X1A6iNkH0EWwNcOzwKazgo
+	lF3Ib0LqwmNSxC+tFfjUwfPmUinvk24Gu9Q==
+X-Received: by 2002:a17:90b:39cf:b0:3bb:9f9e:5f43 with SMTP id 98e67ed59e1d1-3bbbb8dabd3mr13880351a91.48.1798343550792;
+        Sat, 26 Dec 2026 19:52:30 -0800 (PST)
+Received: from archlinux ([2402:e280:3d52:6ed:433e:591b:123:597e])
+        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3bc7d6f20afsm850675a91.6.2026.12.26.19.52.23
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Sat, 26 Dec 2026 19:52:30 -0800 (PST)
+From: Danish Khateeb <danishkhateeb03@gmail.com>
+To: Willem de Bruijn <willemb@google.com>,
+	"David S . Miller" <davem@davemloft.net>,
+	Eric Dumazet <edumazet@kernel.org>,
+	Jakub Kicinski <kuba@kernel.org>,
+	Paolo Abeni <pabeni@redhat.com>
+Cc: Simon Horman <horms@kernel.org>,
+	Andrew Lunn <andrew+netdev@lunn.ch>,
+	Gal Pressman <gal@nvidia.com>,
+	Alice Mikityanska <alice.kernel@fastmail.im>,
+	Alexander Duyck <alexanderduyck@fb.com>,
+	Daniel Zahka <daniel.zahka@gmail.com>,
+	Tony Nguyen <anthony.l.nguyen@intel.com>,
+	Phan Son <sonunix@gmail.com>,
+	kernel-team@meta.com,
+	netdev@vger.kernel.org,
+	intel-wired-lan@lists.osuosl.org,
+	regressions@lists.linux.dev,
+	Danish Khateeb <danishkhateeb03@gmail.com>,
+	stable@vger.kernel.org
+Subject: [PATCH net v3] udp: gso: Fix checksums of tunneled GSO_PARTIAL packets
+Date: Sun, 27 Dec 2026 09:22:19 +0530
+Message-ID: <20261227035219.91079-1-danishkhateeb03@gmail.com>
+X-Mailer: git-send-email 2.98.0
 X-Mailing-List: regressions@lists.linux.dev
 List-Id: <regressions.lists.linux.dev>
 List-Post: <mailto:regressions@lists.linux.dev>
@@ -65,447 +111,179 @@ List-Unsubscribe: <mailto:regressions+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:regressions+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-
-Thank you for your contribution! Sashiko AI review found 6 potential
-issue(s) to consider.
-
-Critical: 0 · High: 0 (2) · Medium: 4 (3) · Low: 2
-
-If you believe none of the issues are legitimate, please reply to each
-issue of Medium severity or higher and explain why the AI is wrong.
-If any of them are legitimate and you plan to respin, please let patchwork
-know by including "pw-bot: cr" as a separate line at the end of your reply
-(one such reply per series is enough).
-
-- [Medium] In rtl_shutdown() with WoL armed and the interface up, the
-  patch moves the speed-down ahead of rtl8169_net_suspend(), so…
-- [Medium] On system resume with WoL disabled, a LinkChg interrupt can
-  race with the new phylink_resume() call and leave the PHY powered down.
-- [Medium] On DASH-enabled controllers, the new
-  phylink_suspend(tp->phylink, false) call in rtl8169_suspend() can…
-- [Medium] r8169: rtl8169_resume() runs runtime resume and attach outside
-  rtnl_lock()
-- [Low] The commit body does not say that runtime resume lost the same
-  phy_stop()/phy_start() pair in commit 8a3c76523e44 ("r8169: add…
-- [Low] rtl8169_suspend() passes a literal `false` as the @mac_wol
-  argument of phylink_suspend(), even when MAC-handled Wake-on-LAN is…
-
-Pre-existing issues:
-- [High] This problem wasn't introduced by this patch, but the runtime PM
-  resume path still brings the MAC up without restarting phylink, and on…
-- [High] This problem wasn't introduced by this patch, but
-  rtl8169_runtime_suspend() can deadlock against rtl8169_close().
-- [Medium] This problem wasn't introduced by this patch, but the new
-  rtl_wol_speed_down() comment points to an ordering bug in the phylink…
-- [Medium] This problem wasn't introduced by this patch, but
-  rtl8169_resume() ignores the return value of…
-- [Medium] This problem wasn't introduced by this patch, but
-  rtl8169_resume() calls rtl8169_runtime_resume() without RTNL and takes…
-
---
-
-r8169: suspend and resume phylink during system sleep
-
-This commit calls phylink_suspend() and phylink_resume() from the r8169
-system sleep handlers so that the PHY advertisement is restored on resume.
-It also moves the Wake-on-LAN speed-down out of rtl_prepare_power_down() and
-into the suspend, runtime suspend and shutdown paths, so that it runs before
-the PHY is stopped.
-
-> Before commit 8a3c76523e44 ("r8169: add support for phylink"),
-> rtl8169_down() called phy_stop() and rtl8169_up() called phy_start(),
-> which makes phylib write the advertisement back to the PHY. These
-> functions run during system suspend and resume also. The phylink
-> conversion moved the stop and start calls to the close and open paths,
-> so with WoL disabled, nothing restores the advertisement on resume.
-
-[ ... ]
-
-> Pass false for mac_wol even with WoL armed. The PHY is reset on resume,
-> so it needs the full restart.
-
-[Severity: Low]
-This isn't a bug, but could the changelog say that runtime resume lost the
-same phy_stop()/phy_start() pair and is deliberately left unchanged?
-
-The only statement about this is below the --- line, so it is dropped when
-the patch is applied:
-
-    I couldn't reproduce the slow link after a runtime resume, so v2 doesn't
-    restart the PHY there.
-
-The rationale "The PHY is reset on resume, so it needs the full restart" also
-reads as if it applies to rtl8169_runtime_resume() in
-drivers/net/ethernet/realtek/r8169_main.c, which goes through the same reset:
-
-rtl8169_runtime_resume()
-  rtl8169_up()
-    rtl8169_init_phy()
-      phy_speed_up()
-      genphy_soft_reset()
-
-> diff --git a/drivers/net/ethernet/realtek/r8169_main.c b/drivers/net/ethernet/realtek/r8169_main.c
-> index 0d51ac91237a1..4aa5075765f56 100644
-> --- a/drivers/net/ethernet/realtek/r8169_main.c
-> +++ b/drivers/net/ethernet/realtek/r8169_main.c
-
-[ ... ]
-
-> @@ -5923,6 +5921,16 @@ rtl8169_get_stats64(struct net_device *dev, struct rtnl_link_stats64 *stats)
->  	pm_runtime_put_noidle(&pdev->dev);
->  }
->  
-> +/*
-> + * Reduce the link speed for WoL. Must run before phy_stop(), which clears
-> + * the link partner's advertisement that phy_speed_down() needs.
-> + */
-
-[Severity: Medium]
-This isn't a bug introduced by this patch, but does phylink_suspend() in
-drivers/net/phy/phylink.c break the ordering rule described in this comment?
-
-When phylink_phy_pm_speed_ctrl() is true, it stops the PHY first and reduces
-the speed afterwards:
-
-	} else {
-		phylink_stop(pl);
-	}
-
-	if (phylink_phy_pm_speed_ctrl(pl))
-		phylink_speed_down(pl, false);
-
-If the link was up, phylink_stop()->phy_stop() clears
-phydev->lp_advertising. The later phy_speed_down() then finds no common speed
-and returns -EINVAL, which is ignored.
-
-Would drivers that set wol_phy_speed_ctrl, such as stmmac, then stay at full
-link speed during suspend with PHY WoL? r8169 doesn't set that flag, so it is
-not affected, and this would belong in a separate fix.
-
-> +static void rtl_wol_speed_down(struct rtl8169_private *tp)
-> +{
-> +	if (netif_running(tp->dev) && device_may_wakeup(tp_to_dev(tp)))
-> +		phylink_speed_down(tp->phylink, false);
-> +}
-> +
-
-[ ... ]
-
-> @@ -5951,6 +5959,10 @@ static int rtl8169_suspend(struct device *device)
->  	struct rtl8169_private *tp = dev_get_drvdata(device);
->  
->  	rtnl_lock();
-> +	rtl_wol_speed_down(tp);
-> +	/* mac_managed_pm is set, so phylib won't stop the PHY for us */
-> +	if (netif_running(tp->dev))
-> +		phylink_suspend(tp->phylink, false);
-
-[Severity: Low]
-This isn't a bug, but could the comment in rtl8169_suspend() also explain why
-false is passed when WoL is armed?
-
-The phylink_suspend() kernel-doc describes the argument as:
-
- * @mac_wol: true if the MAC needs to receive packets for Wake-on-Lan
-
-r8169 programs its wake modes in the MAC through __rtl8169_set_wol(), and
-rtl_wol_enable_rx() keeps the MAC accepting frames, so false looks like a
-mismatch with that description.
-
-It works today because rtl_mac_link_down() leaves MAC RX alone and
-phy_suspend() returns -EBUSY while wol_enabled is set. The commit message
-covers the choice, but nothing in the source records it.
-
-[Severity: Medium]
-Can this phylink_suspend() call power down the internal PHY on DASH-enabled
-controllers after WoL has been enabled and then disabled from userspace?
-
-rtl_init_one() sets dev->ethtool->wol_enabled = 1 for DASH devices, and
-__rtl8169_set_wol() leaves the flag alone in that case:
-
-	if (!tp->dash_enabled) {
-		rtl_set_d3_pll_down(tp, !wolopts);
-		tp->dev->ethtool->wol_enabled = wolopts ? 1 : 0;
-	}
-
-But the ethtool core overwrites it after a successful set_wol, for example in
-net/ethtool/wol.c:ethnl_set_wol():
-
-	dev->ethtool->wol_enabled = !!wol.wolopts;
-
-After "wol g" followed by "wol d" the flag is 0, so phy_suspend() is no
-longer blocked:
-
-rtl8169_suspend()
-  phylink_suspend()
-    phylink_stop()
-      phy_stop()
-        phy_suspend()
-          genphy_suspend()    <- sets BMCR_PDOWN
-
-Before this patch, system suspend didn't stop the PHY. Whether the DASH
-firmware powers the PHY up again after the driver stop command can't be
-determined from the source. If it doesn't, would the out-of-band management
-link be lost during sleep?
-
->  	rtl8169_net_suspend(tp);
->  	if (!device_may_wakeup(tp_to_dev(tp)))
->  		clk_disable_unprepare(tp->clk);
-> @@ -5962,6 +5974,7 @@ static int rtl8169_suspend(struct device *device)
->  static int rtl8169_resume(struct device *device)
->  {
->  	struct rtl8169_private *tp = dev_get_drvdata(device);
-> +	int ret;
->  
->  	if (!device_may_wakeup(tp_to_dev(tp)))
->  		clk_prepare_enable(tp->clk);
-
-[Severity: Medium]
-This is a pre-existing issue, but should rtl8169_resume() check the return
-value of clk_prepare_enable(tp->clk)?
-
-On boards that provide the optional ether_clk, if re-enabling it fails with
-WoL disabled, resume still programs the MAC and PHY registers and now also
-runs phylink_resume(). It then returns 0 to the PM core, because
-rtl8169_runtime_resume() always returns 0.
-
-clk_prepare_enable() holds no reference on failure. Would the next
-rtl8169_suspend() with WoL disabled, or the devm release on unbind, then call
-clk_disable_unprepare() on a clock that was never re-enabled?
-
-> @@ -5972,7 +5985,14 @@ static int rtl8169_resume(struct device *device)
->  	if (rtl_is_8116af(tp))
->  		rtl_lowpower_hidden_functions(tp->pci_dev);
->  
-> -	return rtl8169_runtime_resume(device);
-> +	ret = rtl8169_runtime_resume(device);
-> +
-> +	rtnl_lock();
-
-[Severity: Medium]
-Can an open or close of the interface slip in between this unlocked
-rtl8169_runtime_resume() call and the rtnl_lock() below it?
-
-rtl8169_suspend() does all of its work under RTNL, but here the chip
-bring-up and netif_device_attach() run without it. Only the
-netif_running() check and phylink_resume() are covered.
-
-If the interface was down across suspend, an open can run as soon as the
-device is marked present:
-
-CPU0                              CPU1
-rtl8169_resume()
-  rtl8169_runtime_resume()
-    netif_device_attach()
-                                  rtnl_lock()
-                                  __dev_open()
-                                    rtl_open()
-                                      phylink_start()
-                                        phy_start()
-                                          state = PHY_UP
-                                  rtnl_unlock()
-  rtnl_lock()
-  netif_running() is now true
-  phylink_resume()
-    phylink_start()
-      phy_start()    <- WARN, state is not READY or HALTED
-
-phylink_resume() is then called without a matching phylink_suspend().
-This case is new with this patch.
-
-If the interface was up across suspend, __dev_close_many() calls
-rtl8169_close() even while the device is detached. That can free the
-rings and clear tp->TxDescArray while rtl8169_up() is still using them,
-which is a pre-existing problem. With this patch the close also reaches
-phy_stop() with the PHY already in PHY_HALTED, which triggers the WARN
-there.
-
-The pm_runtime_get_sync() calls in rtl_open() and rtl8169_close() don't
-serialize against this, because the device is already RPM_ACTIVE during
-system resume and they return immediately.
-
-Userspace is frozen at this point, so the open or close would have to
-come from a kernel context such as a workqueue, and the window is
-narrow.
-
-Could rtl8169_resume() take rtnl_lock() before calling
-rtl8169_runtime_resume() and hold it until after phylink_resume()? The
-lock can't go into rtl8169_runtime_resume() itself, since rtl_open() can
-reach that function through pm_runtime_get_sync() with RTNL already
-held.
-
-[Severity: Medium]
-This isn't a bug introduced by this patch, but should rtnl_lock() be taken
-before the rtl8169_runtime_resume() call in rtl8169_resume()?
-
-rtl8169_runtime_resume() checks tp->TxDescArray and brings the chip up without
-RTNL on this path:
-
-	if (tp->TxDescArray)
-		rtl8169_up(tp);
-
-	netif_device_attach(tp->dev);
-
-rtl8169_close() frees the rings and clears tp->TxDescArray under RTNL. If the
-interface is closed in this window, can rtl8169_up() enable NAPI and program
-the chip with descriptor rings that are being freed?
-
-Userspace is frozen here, so the close would have to come from a kernel
-context. Network namespace teardown on the netns workqueue is one candidate,
-but it isn't established that it can overlap this window in practice.
-
-With this patch, a close between phylink_suspend() and phylink_resume() would
-also hit the phy_stop() warning for a PHY in PHY_HALTED.
-
-> +	if (netif_running(tp->dev))
-> +		phylink_resume(tp->phylink);
-> +	rtnl_unlock();
-> +
-> +	return ret;
->  }
-
-[Severity: Medium]
-Can a LinkChg interrupt race with this phylink_resume() call in
-rtl8169_resume() and leave the PHY powered down when WoL is disabled?
-
-rtl8169_suspend() now leaves phydev->state at PHY_HALTED across sleep, while
-rtl8169_runtime_resume() resumes the PHY and unmasks interrupts before
-phylink_resume() restarts it:
-
-CPU0                                 CPU1
-                                     rtl8169_runtime_resume()
-                                       rtl8169_up()
-                                         rtl8169_init_phy()
-                                           phy_resume()
-                                         rtl_hw_start()
-                                           rtl_irq_enable()
-rtl8169_interrupt()
-  phy_mac_interrupt()
-
-phy_state_machine()
-  mutex_lock(&phydev->lock)
-  sees PHY_HALTED, picks
-    PHY_STATE_WORK_SUSPEND
-  mutex_unlock(&phydev->lock)
-                                     phylink_resume()
-                                       phy_start()
-                                         __phy_resume()
-                                         phydev->state = PHY_UP
-  phy_suspend()
-    genphy_suspend()
-      sets BMCR_PDOWN
-
-phy_suspend() runs here without the lock and without rechecking the state. The
-following PHY_UP pass calls genphy_restart_aneg(), which doesn't clear
-BMCR_PDOWN.
-
-Would the link then stay down until something resumes the PHY again, such as
-an interface down/up? Before this patch the PHY state machine wasn't halted
-across system sleep, so an early LinkChg didn't take this path.
-
->  
->  static int rtl8169_runtime_suspend(struct device *device)
-> @@ -5986,6 +6006,7 @@ static int rtl8169_runtime_suspend(struct device *device)
->  
->  	rtnl_lock();
-
-[Severity: High]
-This is a pre-existing issue, but can this rtnl_lock() in
-rtl8169_runtime_suspend() deadlock against rtl8169_close()?
-
-This needs runtime PM set to auto and the interface up without carrier, so
-that the autosuspend delay expires while the interface is being set down:
-
-CPU0                                 CPU1
-rpm_suspend()
-  status = RPM_SUSPENDING
-                                     __dev_close_many()    <- RTNL held
-                                       rtl8169_close()
-                                         pm_runtime_get_sync()
-                                           rpm_resume()
-                                             waits for the status to
-                                             leave RPM_SUSPENDING
-  rtl8169_runtime_suspend()
-    rtnl_lock()    <- blocks
-
-The wait in rpm_resume() is uninterruptible and has no timeout. The suspend
-callback can't finish without RTNL, and RTNL isn't released until the suspend
-finishes.
-
-The new rtl_wol_speed_down() call sits inside this existing RTNL section.
-
->  	__rtl8169_set_wol(tp, WAKE_PHY);
-> +	rtl_wol_speed_down(tp);
->  	rtl8169_net_suspend(tp);
->  	rtnl_unlock();
-
-[Severity: High]
-This isn't a bug introduced by this patch, but does a runtime suspend and
-resume cycle leave the SerDes unprogrammed on RTL8127 ATF fiber devices
-(RTL_SFP_8127_ATF)?
-
-rtl8169_runtime_suspend()->rtl8169_net_suspend()->rtl8169_down() resets it:
-
-	/* Reset SerDes PHY to bring down fiber link */
-	if (tp->sfp_mode == RTL_SFP_8127_ATF)
-		rtl_sfp_reset(tp);
-
-On the way back, rtl8169_runtime_resume()->rtl8169_up() skips PHY init,
-because tp->phydev is NULL in SFP mode:
-
-	if (tp->phydev)
-		rtl8169_init_phy(tp);
-
-r8127_sfp_init_10g() and r8127_sfp_init_1g() are only called from
-rtl8169_pcs_config(), which needs a phylink major config. The new
-phylink_resume() call is only in rtl8169_resume(), so runtime resume doesn't
-trigger one.
-
-With runtime PM set to auto and the interface up without a fiber link until
-autosuspend expires, would the link then stay down even after the fiber is
-plugged back in? It looks like it would take an interface close and reopen, an
-interface mode change or a system sleep cycle to recover.
-
-Before the phylink conversion, rtl8169_init_phy() called rtl_sfp_init() on
-every resume. This comes from reading the code and was not tested on hardware.
-
->  
-> @@ -6002,6 +6023,7 @@ static void rtl_shutdown(struct pci_dev *pdev)
->  	struct rtl8169_private *tp = pci_get_drvdata(pdev);
->  
->  	rtnl_lock();
-> +	rtl_wol_speed_down(tp);
->  	rtl8169_net_suspend(tp);
->  	rtnl_unlock();
-
-[Severity: Medium]
-With WoL armed and the interface up, can the PHY state machine and the phylink
-resolver now race with the MAC teardown in rtl_shutdown()?
-
-Previously phylink_speed_down() ran from rtl_prepare_power_down(), after
-rtl8169_cleanup() had masked and acked interrupts. Now autonegotiation
-restarts while LinkChg is still unmasked, so the link drop can do this:
-
-rtl8169_interrupt()
-  phy_mac_interrupt()
-    phy_state_machine()        <- queued work
-      phylink_resolve()        <- queued work
-
-phy_state_machine() takes phydev->lock rather than RTNL, so holding RTNL here
-doesn't exclude it. Nothing in this path stops phylib or phylink, whereas
-rtl8169_suspend() is covered by phylink_suspend().
-
-If LPI was active, phylink_link_down()->rtl_mac_disable_tx_lpi() does an ERI
-read-modify-write. On RTL_GIGA_MAC_VER_34 to 38, can that interleave with the
-one in rtl8169_down()->rtl_disable_exit_l1()? The ERIDR/ERIAR sequences have
-no lock.
-
-Could the queued work also access MDIO or MMIO registers after
-pci_prepare_to_sleep() has put the device in D3?
-
-rtl8169_runtime_suspend() has the same ordering, but its link is normally
-already down, in which case phy_speed_down() returns -EINVAL and doesn't
-restart autonegotiation.
-
+Content-Transfer-Encoding: 8bit
+
+UDP GSO packets sent through a tunnel such as VXLAN can arrive with a
+wrong checksum and get dropped. The reporter sees this with QUIC from a
+VM on a host with an ixgbe NIC.
+
+The tunnel code and the drivers expect the checksum of a GSO_PARTIAL skb
+to cover the whole skb, like for TCP. Since the commits below it only
+covers one segment. Intel NICs and fbnic then send a wrong inner
+checksum. For NICs that calculate that one themselves, the outer
+checksum is wrong.
+
+Cover the whole skb again, and use skb->len for the old length, since
+uh->len can be the length of one segment. This also fixes nested
+tunnels.
+
+Only GSO_PARTIAL needs uh->len to be one segment, so go back to the full
+length for other GSO skbs. mpnic relies on the changed checksum, so
+adjust it too.
+
+Fixes: 5f17ae0f595a ("udp: gso: Fix handling checksum in __udp_gso_segment")
+Fixes: 78effd896eee ("udp: Fix UDP length on last GSO_PARTIAL segment")
+Reported-by: Phan Son <sonunix@gmail.com>
+Closes: https://lore.kernel.org/netdev/CAMTpurBvr-ebHNMB-KF_JD9O2sWL6ydvoqB45uVw8cfZcA4eRA@mail.gmail.com/
+Cc: stable@vger.kernel.org # 7.3.x and older: 335a0378a755: net: gso: clear the GSO state of the last output segment
+Tested-by: Phan Son <sonunix@gmail.com> # ixgbe X520, port to 7.0.14
+Signed-off-by: Danish Khateeb <danishkhateeb03@gmail.com>
+---
+
+Notes:
+    v3:
+    - List 335a0378a755 in the stable tag. With this patch but without that
+      commit, the short last packet gets the length of a full segment. 7.3.y
+      and older don't have it. Found by Phan Son.
+    - Don't claim to fix packets over 64K in the commit message, see below.
+    - Add Son's Tested-by. No code changes.
+    
+    v2: https://lore.kernel.org/netdev/20261226032603.36997-1-danishkhateeb03@gmail.com/
+    - Always use skb->len for the old length, as suggested by Gal. This fixes
+      nested tunnels.
+    - Only set uh->len to one segment with GSO_PARTIAL. v1 broke the checksums
+      of packets that are split because of their frag_list and then segmented
+      again in software. Found by Sashiko.
+    - Use 32 bit lengths for the checksum, for packets over 64K. Found by
+      Sashiko.
+    
+    v1: https://lore.kernel.org/netdev/20261224105826.501365-1-danishkhateeb03@gmail.com/
+    
+    Son's mail about v2 isn't on lore. On an X520 with 7.0.14, 750 of 825
+    packets over VXLAN are bad without this patch, 75 with it, and none with
+    335a0378a755 as well. VXLAN in VXLAN over veth still drops as many as
+    without the patch there.
+    
+    I tested the same on 7.3.11 with an emulated igb. Of 2490 UDP GSO packets
+    over VXLAN, GRE, or VXLAN in VXLAN over veth, 120 arrive without this
+    patch, 2370 with it, and all with 335a0378a755 as well.
+    
+    On net, with KASAN, all of them arrive. TCP over VXLAN and plain UDP still
+    work, and udpgso.sh passes. The inner checksum that the TSO functions of
+    ixgbe, i40e, ice, fbnic and mpnic prepare is correct in all five. I tested
+    the frag_list and over 64K cases with skbs built in a test module.
+    
+    Sashiko: uh->len is still cut to 16 bits when a packet is split because of
+    its frag_list and each part is over 64K. I left that. I only get such
+    packets from a test module, since sendmsg() and GRO stop at 64K for UDP,
+    and inet_gso_segment() cuts iph->tot_len the same way.
+    
+    VXLAN packets that a device passes on after GSO_PARTIAL, and that are then
+    segmented again in software, still have a wrong outer checksum, with and
+    without this patch. I only saw that with a test driver.
+    
+    The mpnic part is only needed since its UDP segmentation offload was
+    added (6617d7ba6ea8), so stable kernels don't need it. I can send the
+    backports.
+    
+    An LLM was used to help with this patch.
+
+ drivers/net/ethernet/meta/mpnic/mpnic_txrx.c |  7 +++---
+ net/ipv4/udp_offload.c                       | 23 +++++++++++++++-----
+ 2 files changed, 21 insertions(+), 9 deletions(-)
+
+diff --git a/drivers/net/ethernet/meta/mpnic/mpnic_txrx.c b/drivers/net/ethernet/meta/mpnic/mpnic_txrx.c
+index c5b606e39090..b3ec16421b80 100644
+--- a/drivers/net/ethernet/meta/mpnic/mpnic_txrx.c
++++ b/drivers/net/ethernet/meta/mpnic/mpnic_txrx.c
+@@ -255,26 +255,25 @@ mpnic_tx_lso(struct mpnic_ring *ring, struct sk_buff *skb, __le64 *meta,
+ 	struct skb_shared_info *shinfo;
+ 	unsigned int l4len, hdrlen;
+ 	unsigned char *l4hdr;
++	__be16 payload_len;
+ 
+ 	if (skb_cow_head(skb, 0))
+ 		return true;
+ 
+ 	shinfo = skb_shinfo(skb);
+ 	l4hdr = skb_checksum_start(skb);
++	payload_len = cpu_to_be16(skb->len - skb_checksum_start_offset(skb));
+ 
+ 	if (hdrs->l4_type == MPNIC_TWD_L4_TYPE_TCP) {
+ 		struct tcphdr *tcph = (struct tcphdr *)l4hdr;
+-		__be16 payload_len;
+ 
+ 		l4len = __tcp_hdrlen(tcph);
+-		payload_len = cpu_to_be16(skb->len -
+-					  skb_checksum_start_offset(skb));
+ 		csum_replace_by_diff(&tcph->check, (__force __wsum)payload_len);
+ 	} else {
+ 		struct udphdr *udph = (struct udphdr *)l4hdr;
+ 
+ 		l4len = sizeof(*udph);
+-		csum_replace_by_diff(&udph->check, (__force __wsum)udph->len);
++		csum_replace_by_diff(&udph->check, (__force __wsum)payload_len);
+ 	}
+ 
+ 	*meta |= cpu_to_le64(FIELD_PREP(MPNIC_TWD_L4_HLEN, l4len / 4) |
+diff --git a/net/ipv4/udp_offload.c b/net/ipv4/udp_offload.c
+index 8c77f6f95fb1..efd69bf2836a 100644
+--- a/net/ipv4/udp_offload.c
++++ b/net/ipv4/udp_offload.c
+@@ -485,8 +485,9 @@ struct sk_buff *__udp_gso_segment(struct sk_buff *gso_skb,
+ 	unsigned int sum_truesize = 0;
+ 	struct sk_buff *segs, *seg;
+ 	struct udphdr *uh;
+-	unsigned int mss;
++	unsigned int mss, len;
+ 	bool copy_dtor;
++	__wsum partial;
+ 	__sum16 check;
+ 	int ret = 0;
+ 	u16 newlen;
+@@ -545,6 +546,12 @@ struct sk_buff *__udp_gso_segment(struct sk_buff *gso_skb,
+ 						  ip_hdr(gso_skb)->daddr, 0);
+ 	}
+ 
++	/* The checksum covers the whole skb, but after GSO_PARTIAL, uh->len is
++	 * the length of one segment.
++	 */
++	partial = csum_sub(csum_unfold(udp_hdr(gso_skb)->check),
++			   (__force __wsum)htonl(gso_skb->len));
++
+ 	skb_pull(gso_skb, sizeof(*uh));
+ 
+ 	/* clear destructor to avoid skb_segment assigning it to tail */
+@@ -573,7 +580,12 @@ struct sk_buff *__udp_gso_segment(struct sk_buff *gso_skb,
+ 
+ 	/* compute checksum adjustment based on old length versus new */
+ 	newlen = sizeof(*uh) + mss;
+-	check = csum16_add(csum16_sub(uh->check, uh->len), htons(newlen));
++	if (skb_is_gso(segs))
++		mss *= skb_shinfo(segs)->gso_segs;
++	len = sizeof(*uh) + mss;
++	if (!(skb_shinfo(segs)->gso_type & SKB_GSO_PARTIAL))
++		newlen = len;
++	check = ~csum_fold(csum_add(partial, (__force __wsum)htonl(len)));
+ 
+ 	for (;;) {
+ 		if (copy_dtor) {
+@@ -601,9 +613,10 @@ struct sk_buff *__udp_gso_segment(struct sk_buff *gso_skb,
+ 	/* Unless skb fits perfectly as GSO_PARTIAL, the trailing
+ 	 * segment may not be full MSS, account for that in the checksum
+ 	 */
+-	if (!skb_is_gso(seg))
+-		newlen = skb_tail_pointer(seg) - skb_transport_header(seg) + seg->data_len;
+-	check = csum16_add(csum16_sub(uh->check, uh->len), htons(newlen));
++	len = skb_tail_pointer(seg) - skb_transport_header(seg) + seg->data_len;
++	if (!(skb_shinfo(seg)->gso_type & SKB_GSO_PARTIAL))
++		newlen = len;
++	check = ~csum_fold(csum_add(partial, (__force __wsum)htonl(len)));
+ 
+ 	udp_set_len_short(uh, newlen);
+ 	uh->check = check;
+
+base-commit: 38541e1876059ae879107224d2e9e86d11bb7504
 -- 
-Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20261223024427.8663-1-kernel%40fyffe.ca
+2.98.0
+
