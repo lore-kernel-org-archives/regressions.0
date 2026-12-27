@@ -1,104 +1,77 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.42
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=212.227.17.21
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798380150;
-	b=wq3qrQwdGkikCfkd4vJkvYkDXBzbsJDBgcWXK9d/WBadf/Tnb+m6eTrz94Kth/9paV28
-	 T5lAgh58i+unA6Pxx2UmMFpMqLkcxnSMpracbaD7djrqaxUqIH975JTHbkWOcTWvXACaj
-	 7bAA85qxu8YP0LQktv82l/oVL6wW05/1QTR6ABm2O04tjhS3Sj8HEAEzFA6/rLm4HG8ok
-	 afZw86ElpBluhp/r7+eBz8g8FUyFWqpS3QJJaB+2tU2XEGEvKyYifauTtiKE9frMG1jUN
-	 2zSEXRXLKTWdcWhx9US9UiLrV3aCCS3mSWrgqD03OpiuWuSTADoHHrIFck66f8KigFw==
+	t=1798384459;
+	b=y33vytetqYNzNbO9tXkQSsD/UjK+aWI2vgD20bKF7vyxLR6stFpmwjGLZnLDy7Oiqzqp
+	 IK36Ex7IVPgeFjDYDn9tChbIQeVxo2k7LFpGKVImzx4GxMJpLfJzX35bCLkcAh0IZ+zNV
+	 nHZOteMp6hpueSUx7SxWlPCCOqUpJUoz66dLth3RG09BwZ3jsMcLu7zV/blKgMPLmx6nz
+	 6AqBS5B+CTZ4UjPs0l85BRTK3XvOsOK6gF8ARFcxRMRK+ZyNsxGHPJpVSi+kAgd02ChH5
+	 kGS5HcbjzaPclUg4Nrm0SLdMaWMauT9UVXbUCjxCDL7aenlhMC+jOkrwU8NwkpMliQw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798380150;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 Date:From:To:Cc:Subject:Message-ID:References:MIME-Version:
-	 Content-Type:Content-Disposition:In-Reply-To;
-	bh=34E1ot8SPGzh4OhsxdRJmH+DLvyut6gctsfrvja3238=;
-	b=wUZtj2bAEKq3zcSJh7KkiyYgATBhGWPrMP6uzzR7pS/VdIFTITPnwjg2q1i7Km8avhq/
-	 OEtpqKCsAfN3Asr8j/L8rFaCcGxLum3EgDb/bMzYHqEXSs5T1bqZe+ZuUregpjH5MBXgl
-	 QmG0q+evJ4SIzVGTIeWS3zQwWDTCi6CGersOPeiVxS5/FB1QaYENkM1WpfMY9jdHcWFkT
-	 Z57I5RAWdEZ3eukMrUPRPQUfw/S674cmhjl3XRDwfxyCknwIKmRz9d+iGf/mRZ6DJy4zl
-	 IjL/QxU0EIQewv/K5kIDPSDlOXuKRLh7s8H1+TSsOXg6LgjapTCEqBMD2YqEttehGsw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798384459;
+	h=DMARC-Filter:DKIM2-Signature:Message-Instance:DKIM-Signature:
+	 X-UI-Sender-Class:Received:Message-ID:Date:MIME-Version:User-Agent:
+	 Subject:To:Cc:References:Content-Language:From:Autocrypt:In-Reply-To:
+	 Content-Type:Content-Transfer-Encoding:X-Provags-ID:X-Spam-Flag:
+	 UI-OutboundReport;
+	bh=13o1+SStM9IHNV7zkI9p0n+ZPlIaom9iifaiYdDvYyk=;
+	b=XxtEK2VvHTCz9fxtCMHnXgEvCX8gt3MFipyY1jx6IDdsdma7vegWsDzVVNRuD5K1m7f1
+	 jO8WxtnSexD2VeFLIodEDfQgeSK93ogyB/bYZQC1nqTW4O3wvYaDZsKNDTemHpWHmRnVx
+	 KX6x827n9ou4cbKNcynfdysDJR4HRJaBGRxz5gAREflQ3uKt12CdVQ3Cm3B0x4RSTmW+0
+	 z/HspyBm76Ny+uv5uL5jgCBRufjJ6zwizA2vnSc2K5qsGpDl3T3eiuU7IewoZWIWS/rls
+	 HVTo1OpzoCKhykaM7ZINVW9bljZzMcBoMzBwwaSUMf2ISfC6dQT9kJRmoipR+EBUheA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=baylibre.com;
-	spf=pass smtp.mailfrom=baylibre.com;
-	dkim=pass header.d=baylibre.com header.i=@baylibre.com header.a=rsa-sha256 header.s=google header.b=kzRDN8F1;
-	arc=none smtp.remote-ip=209.85.221.42
-Received: from mail-wr1-f42.google.com (mail-wr1-f42.google.com [209.85.221.42])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dmarc=pass header.from=gmx.net;
+	spf=pass smtp.mailfrom=gmx.net;
+	dkim=pass header.d=gmx.net header.i=wahrenst@gmx.net header.a=rsa-sha256 header.s=s31663417 header.b="RaBr/GXK";
+	arc=none smtp.remote-ip=212.227.17.21
+Received: from mout.gmx.net (mout.gmx.net [212.227.17.21])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange ECDHE (prime256v1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B6553606A320
-	for <regressions@lists.linux.dev>; Sun, 27 Dec 2026 14:02:29 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B6553606A320
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=baylibre.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=baylibre.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4DE07606A31A
+	for <regressions@lists.linux.dev>; Sun, 27 Dec 2026 15:14:17 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 4DE07606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=gmx.net
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmx.net
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=baylibre.com header.i=@baylibre.com header.a=rsa-sha256 header.s=google header.b=kzRDN8F1
-Received: by mail-wr1-f42.google.com with SMTP id ffacd0b85a97d-4ef78b685b8so3642421f8f.3
-        for <regressions@lists.linux.dev>; Sun, 27 Dec 2026 06:02:29 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=baylibre.com; s=google; t=1798380148; x=1798984948; darn=lists.linux.dev;
-        h=in-reply-to:content-disposition:content-type:mime-version
-         :references:message-id:subject:cc:to:from:date:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=34E1ot8SPGzh4OhsxdRJmH+DLvyut6gctsfrvja3238=;
-        b=kzRDN8F1P173vNBi2hWm8Fm4zlU0DRplLw/zObBCs6NuzvC+YfjfpnYy4Von6UQ4jC
-         N0wH/c54sVLkAjcQ82Jko+WqS++Cuy1HO/UY6iXMXhbySshYnrX+Yp5dZ0ITe22GW24t
-         yFEJhFDDI84r8o0ZnaLu2NIL4eceBnJUGZtf6dBPntDhqijtjo/W5a+pAupEDJVSSodr
-         gyWrHow+tjhJqI+XcSlWnN6qNvqAPWUmEHGT2BRhs6CEAji2msASEhuQP0ieAmPuTVYh
-         SayzDKy87ZmpAfk9QhFcmHhB3So1BA7aHv8RLY/dJcHIv8UlBUvEamCt/RRhlO+pvVLf
-         OA4A==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798380148; x=1798984948;
-        h=in-reply-to:content-disposition:content-type:mime-version
-         :references:message-id:subject:cc:to:from:date:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=34E1ot8SPGzh4OhsxdRJmH+DLvyut6gctsfrvja3238=;
-        b=dnbcu1JRquwhgL3mqOcYCG5q8tsGv45lN5+LDwQCkjWlbwCLqo/JgqicKKUQ+mZMeY
-         p7IRSRM1KtE4F+bo3aM2WHx3fMGvrz8bCoKUplK23uA1J2GgZU56tfjm3UI4uPgtNMSy
-         EwLPIzA1e6nAUocgGIqd3QeqjPk0magiCG07/vbEAGKLqMgZQTICcO5mpPPk1UpZfoE/
-         bwjKXzrMK8tngNMQhOWR06bcrydeL/UBPn2SiRFIwn/+j6AD0WknnNFdKYCm4OGjhO/u
-         /t5MYallh/GhI/ovcT3OEMRJiXqPYSLve45nPOWQDJH9LMukRTfMBzKdYHNgzLwozHv6
-         ancg==
-X-Forwarded-Encrypted: i=1; AL+hErHil3kN4b1PigvqT6gkdhGI5OEJdQ+r+qakrlSfVlNo8bhlRmZMSmJsVm3hx0CY5+wv6md5JohkSqTNBQ==@lists.linux.dev
-X-Gm-Message-State: AB4q+uFrZ5V0kpp6aHSIJJEjGUe/okw/Ta1eNc2aDCaRxHhHVaGCvarT
-	leC4jaYuqpi/2YKzfUT0P8xL6s4aL+GYne2DsfZVyOF8Al0SxsGVdgb6g3VwmjoVglk=
-X-Gm-Gg: AZFdTZcpqHLmUxchZuDQ5nsbX8ouUuMnpG3Hrxl40PnEcPnt81AotpNGP+faK0wTbtZ
-	wOTPzsX8w//Rote4lIZhZKRCuJl7VhhoqdY/K2EUmJNtYLuQ9UgmRYuUMZXiwoJf3MIOMs9gX8d
-	w+dC85nW1Fou+M53F6zz2sNzAcwJaOXLDoy86to1JtJ4q9m/r+FAEYJGS9jXawKwSCSXohZJt+D
-	WSJs2e9lLrqt3Gor/HdalAcB2Wy6V40Y7cEcM3qVyRRvIPGEPexmSC4Z8Lf7WpXoX729ocrAKmP
-	wNr83zirvjjn+PvFCY7Nw+lM2thHqbyvazfi/O70rhyCxA186ruL3BAyhxJBN9ZIsQOVOl590wX
-	CjePu9PP7wQm0BQDUhxCI+e3oyGxuPPOitkTlAGgGQfjzFFFWl6c7a5oQrvHP8fNWVOplsXerKb
-	iIP/WwJSaIuHq11DfM3TCxJoX4WDhKTxpbddilQ9GAvX7RZQTtmp289YOQfXFPMkQOnMrxlFMeq
-	bxZbmmIDIrUy7u7vw1IEpMTfRjpUjWgLHcjP85nVPJcPjRRYcDSgqZy4DN0tRKwg8fMgq15/7f2
-	cBGsOYB7odBCP64V/ca4lMnGidaXO1C6pyHo8Qw8nnwVMSLUycQnf1qPcv3QUD14VnIMZeNKGoz
-	LKw==
-X-Received: by 2002:a5d:584c:0:b0:4f1:58dc:890f with SMTP id ffacd0b85a97d-4f158dc8b3fmr10995053f8f.9.1798380147828;
-        Sun, 27 Dec 2026 06:02:27 -0800 (PST)
-Received: from localhost ([2a02:8071:6e30:8500:1d24:d58d:2b65:c291])
-        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4eee1cd030asm52625271f8f.50.2026.12.27.06.02.24
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Sun, 27 Dec 2026 06:02:25 -0800 (PST)
-Date: Sun, 27 Dec 2026 15:02:22 +0100
-From: Uwe =?utf-8?Q?Kleine-K=C3=B6nig?= <u.kleine-koenig@baylibre.com>
-To: Stefan Wahren <wahrenst@gmx.net>
-Cc: Gregor Herburger <gregor.herburger@linutronix.de>, 
-	Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>, 
-	Conor Dooley <conor+dt@kernel.org>, Florian Fainelli <florian.fainelli@broadcom.com>, 
-	Broadcom internal kernel review list <bcm-kernel-feedback-list@broadcom.com>, Dave Stevenson <dave.stevenson@raspberrypi.com>, 
-	devicetree@vger.kernel.org, linux-rpi-kernel@lists.infradead.org, 
-	linux-arm-kernel@lists.infradead.org, linux-kernel@vger.kernel.org, stable@vger.kernel.org, 
-	regressions@lists.linux.dev, Artem Martus <artemmartus2012@gmail.com>, 
-	Peter Robinson <pbrobinson@gmail.com>
-Subject: Re: [PATCH v4 2/2] arm64: dts: broadcom: bcm2712-d-rpi-5-b: add
- compatible
-Message-ID: <azEZi38YEIVuAT5v@monoceros>
-References: <20260810-bcm2712-d-stepping-compatible-v4-0-73f74479539c@linutronix.de>
- <20260810-bcm2712-d-stepping-compatible-v4-2-73f74479539c@linutronix.de>
- <ay5oircIf0RCLGqV@monoceros>
- <a74b3a97-1aaf-40c7-a95f-f707f924c2a1@gmx.net>
- <azBmJwDKBRqGDbs7@monoceros>
+	dkim=pass (2048-bit key, unprotected) header.d=gmx.net header.i=wahrenst@gmx.net header.a=rsa-sha256 header.s=s31663417 header.b=RaBr/GXK
+DKIM2-Signature:  i=1; m=1; t=1798384456;
+ mf=PHdhaHJlbnN0QGdteC5uZXQ+;
+ rt=PHJlZ3Jlc3Npb25zQGxpc3RzLmxpbnV4LmRldj4=;
+ d=gmx.net;
+ s=s31663417:rsa-sha256:CYvMm3sfwEH0E/ef9n/OQCkwhll2
+   LffJB/GYo9m7JTOhT4lTQcBFM+G10EU8qJoUFXyAE6BN0rkNhaqUSjXtklyckN5qxAEcY0bVpBg
+   mHjzT6ITKfheuQ4859c5ny+dMv15dRAbLSwfvVe5VJA7yn+v218mEYt05XNyXdqgYGOcW4EMoot
+   iJ8wRVxY2fYhBl1a7MBb7r0Jkty9/M3VWD4u6bmk5PoR0hApbRXpFs8l6RdyNWBroX2CVepgoht
+   4n+5dRunA0b4z4wI1ImUtuQthbtAe2IqQXea1sdyHomH/H7ZQkmRUDz33v3lXCJr9uENng7dpVj
+   yUJ7/TgiVSIsGw==;
+Message-Instance:  m=1;
+ h=sha256:
+   2xPFFe0OKH07fKVEAG0a0j9KCnTpU8Sy/Uz89JgXX+w=:
+   /aFwlbq2k+wT+G4B01u5iVHNOcF1PIv0jjS6UE8wC6w=,
+  sha512:
+   08Q9izC2L4/07VPURYZcEwz1z9R5P1rCvNsKgWKyRayrMU6jmqW6/XfEL9ag+qbJ+Vv6wjqd41Eu3LqL1+ZKzA==:
+   cRuC3VIsgo/bBDB/vFlSzrzjD25Ptvb33Om+p3hK2fzRdig7WjZTlW4LdDDPg2XCcPvhWtAekpvi5EVSZ/UPBQ==;
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmx.net;
+	s=s31663417; t=1798384429; x=1798989229; i=wahrenst@gmx.net;
+	bh=13o1+SStM9IHNV7zkI9p0n+ZPlIaom9iifaiYdDvYyk=;
+	h=X-UI-Sender-Class:Message-ID:Date:MIME-Version:Subject:To:Cc:
+	 References:From:In-Reply-To:Content-Type:
+	 Content-Transfer-Encoding:cc:content-transfer-encoding:
+	 content-type:date:from:message-id:mime-version:reply-to:subject:
+	 to;
+	b=RaBr/GXK1JGSJ/fvLCTvlWU470OIVsI+LrNGrHcudfGTYGDekxaXLHzM/qo+XC4y
+	 H7wBW4hajrXWCIDLbGy1v+ULISn5tZeaYAJt91MRG8S0V6RYbhkv1RqCeSTKkKd2Z
+	 FxZf1m7kv+Q1K02Hc22gLh3M0icMG4OCwTxchJMtt8XwSHMkzgD6gdH9A5lj4KhHb
+	 N09MF5djxBStUv3uXkr2Vmd7imBS68ZtoEO3v/ayPzcAvn2roxa0kS6qbfSy0uFJK
+	 SnWg8Lxw6SFmcN7AIgmimnV1OCCtqwb/XfQgF38TjO3BtNUUcEnln27MwL+svH8G/
+	 ZN+qpNeR7bQo4rBBFg==
+X-UI-Sender-Class: 724b4f7f-cbec-4199-ad4e-598c01a50d3a
+Received: from client.hidden.invalid by mail.gmx.net (mrgmx105
+ [212.227.17.168]) with ESMTPSA (Nemesis) id 1My32F-1yY1cg1eU3-00w85T; Sun, 27
+ Dec 2026 16:13:49 +0100
+Message-ID: <f1363f4a-6144-4af5-9d04-c45407dc7b21@gmx.net>
+Date: Sun, 27 Dec 2026 16:13:48 +0100
 X-Mailing-List: regressions@lists.linux.dev
 List-Id: <regressions.lists.linux.dev>
 List-Post: <mailto:regressions@lists.linux.dev>
@@ -108,86 +81,172 @@ List-Unsubscribe: <mailto:regressions+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:regressions+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: multipart/signed; micalg=pgp-sha512;
-	protocol="application/pgp-signature"; boundary="dwodsxigpgly4lu7"
-Content-Disposition: inline
-In-Reply-To: <azBmJwDKBRqGDbs7@monoceros>
-
-
---dwodsxigpgly4lu7
-Content-Type: text/plain; protected-headers=v1; charset=iso-8859-1
-Content-Disposition: inline
-Content-Transfer-Encoding: quoted-printable
+User-Agent: Mozilla Thunderbird
 Subject: Re: [PATCH v4 2/2] arm64: dts: broadcom: bcm2712-d-rpi-5-b: add
  compatible
-MIME-Version: 1.0
+To: =?UTF-8?Q?Uwe_Kleine-K=C3=B6nig?= <u.kleine-koenig@baylibre.com>
+Cc: Gregor Herburger <gregor.herburger@linutronix.de>,
+ Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>,
+ Conor Dooley <conor+dt@kernel.org>,
+ Florian Fainelli <florian.fainelli@broadcom.com>,
+ Broadcom internal kernel review list
+ <bcm-kernel-feedback-list@broadcom.com>,
+ Dave Stevenson <dave.stevenson@raspberrypi.com>, devicetree@vger.kernel.org,
+ linux-rpi-kernel@lists.infradead.org, linux-arm-kernel@lists.infradead.org,
+ linux-kernel@vger.kernel.org, stable@vger.kernel.org,
+ regressions@lists.linux.dev, Artem Martus <artemmartus2012@gmail.com>,
+ Peter Robinson <pbrobinson@gmail.com>, Phil Elwell <phil@raspberrypi.com>
+References: <20260810-bcm2712-d-stepping-compatible-v4-0-73f74479539c@linutronix.de>
+ <20260810-bcm2712-d-stepping-compatible-v4-2-73f74479539c@linutronix.de>
+ <ay5oircIf0RCLGqV@monoceros> <a74b3a97-1aaf-40c7-a95f-f707f924c2a1@gmx.net>
+ <azBmJwDKBRqGDbs7@monoceros> <azEZi38YEIVuAT5v@monoceros>
+Content-Language: en-US
+From: Stefan Wahren <wahrenst@gmx.net>
+Autocrypt: addr=wahrenst@gmx.net; keydata=
+ xjMEZ1dOJBYJKwYBBAHaRw8BAQdA7H2MMG3q8FV7kAPko5vOAeaa4UA1I0hMgga1j5iYTTvN
+ IFN0ZWZhbiBXYWhyZW4gPHdhaHJlbnN0QGdteC5uZXQ+wo8EExYIADcWIQT3FXg+ApsOhPDN
+ NNFuwvLLwiAwigUCZ1dOJAUJB4TOAAIbAwQLCQgHBRUICQoLBRYCAwEAAAoJEG7C8svCIDCK
+ JQ4BAP4Y9uuHAxbAhHSQf6UZ+hl5BDznsZVBJvH8cZe2dSZ6AQCNgoc1Lxw1tvPscuC1Jd1C
+ TZomrGfQI47OiiJ3vGktBc44BGdXTiQSCisGAQQBl1UBBQEBB0B5M0B2E2XxySUQhU6emMYx
+ f5QR/BrEK0hs3bLT6Hb9WgMBCAfCfgQYFggAJhYhBPcVeD4Cmw6E8M000W7C8svCIDCKBQJn
+ V04kBQkHhM4AAhsMAAoJEG7C8svCIDCKJxoA/i+kqD5bphZEucrJHw77ujnOQbiKY2rLb0pE
+ aHMQoiECAQDVbj827W1Yai/0XEABIr8Ci6a+/qZ8Vz6MZzL5GJosAA==
+In-Reply-To: <azEZi38YEIVuAT5v@monoceros>
+Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Transfer-Encoding: quoted-printable
+X-Provags-ID: V03:K1:JxAkU0S8BX+bngjmJzVtNv4VzdVsvlqW8hGzUFt6GB9AKmgPsuZ
+ eXvqUdH9MYRDOFxa6ifNAuhQznM+hQ1GajJIg+Djyw65TOLrQTjubnyPUUb66tINa5yLiVx
+ e96rBMf7epfO0ak/dahonOQa+97dF97xRWEu0/yL7fISTNPJsmQWX2BJeW5aMLHIilTW3Zx
+ 1sMrPzM0vBsl+wOIhDsig==
+X-Spam-Flag: NO
+UI-OutboundReport: notjunk:1;M01:P0:mI565XIdF0g=;BjoEYDNqw4sOIqRbSHDzBE6UPjN
+ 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
 
-On Sun, Dec 27, 2026 at 02:26:15AM +0100, Uwe Kleine-K=F6nig wrote:
-> Hello Stefan,
->=20
-> On Sat, Dec 26, 2026 at 09:44:33AM +0100, Stefan Wahren wrote:
-> > Could you please check if os_check=3D0 as mention here [1] avoid the is=
-sue?
->=20
-> While the documentation suggests this would work, it doesn't.
+Hi Uwe,
+>> While the documentation suggests this would work, it doesn't.
+> After some reports in this thread that os_check=3D0 help, I double check=
+ed,
+> and I still confirm I get
+>
+>   62.30 Read bcm2712-d-rpi-5-b.dtb bytes    27088 hnd 0xafb
+>   62.93 dt-match: compatible: raspberrypi,5-model-b-d0 match: brcm,bcm27=
+12
+>   62.93 dt-match: compatible: brcm,bcm2712-d0 match: brcm,bcm2712
+>   62.45 DT: bcm2712-d-rpi-5-b.dtb does not match compatible string brcm,=
+bcm2712
+>   62.52
+>   62.53 The installed operating system (OS) does not indicate support fo=
+r Raspberry Pi 5
+>   62.60 Update the OS or set os_check=3D0 in config.txt to skip this che=
+ck.
+So it seems your os_check entry in the config.txt seems to be ignored.
 
-After some reports in this thread that os_check=3D0 help, I double checked,
-and I still confirm I get
-
- 62.30 Read bcm2712-d-rpi-5-b.dtb bytes    27088 hnd 0xafb
- 62.93 dt-match: compatible: raspberrypi,5-model-b-d0 match: brcm,bcm2712
- 62.93 dt-match: compatible: brcm,bcm2712-d0 match: brcm,bcm2712
- 62.45 DT: bcm2712-d-rpi-5-b.dtb does not match compatible string brcm,bcm2=
-712
- 62.52
- 62.53 The installed operating system (OS) does not indicate support for Ra=
-spberry Pi 5
- 62.60 Update the OS or set os_check=3D0 in config.txt to skip this check.
-
-in the bootrom output with the following content of config.txt:
-
-	# Do not modify this file!
-	#
-	# It is automatically generated upon install or update of either the
-	# firmware or the Linux kernel.
-	#
-	# If you need to set boot-time parameters, do so via the
-	# /etc/default/raspi-firmware, /etc/default/raspi-firmware-custom or
-	# /etc/default/raspi-extra-cmdline files.
-
-	# Switch the CPU from ARMv7 into ARMv8 (aarch64) mode
-	arm_64bit=3D1
-	os_check=3D0
-
-	enable_uart=3D1
-	upstream_kernel=3D1
-	kernel=3Dvmlinuz-7.3.9+deb14-arm64
-	# For details on the initramfs directive, see
-	# https://www.raspberrypi.org/forums/viewtopic.php?f=3D63&t=3D10532
-	initramfs initrd.img-7.3.9+deb14-arm64
-
-	# Inserted by /etc/default/raspi-firmware-custom
-
-
-	[pi5]
-	device_tree=3Dbcm2712-d-rpi-5-b.dtb
+Nevertheless there was a related issue [1], which has been fixed in the=20
+EEPROM bootloader. Could you please tell your firmware version?
 
 Best regards
-Uwe
 
---dwodsxigpgly4lu7
-Content-Type: application/pgp-signature; name="signature.asc"
+[1] - https://github.com/raspberrypi/firmware/issues/2044
 
------BEGIN PGP SIGNATURE-----
 
-iQEzBAABCgAdFiEEP4GsaTp6HlmJrf7Tj4D7WH0S/k4FAmsxGmsACgkQj4D7WH0S
-/k4IaQf8CxsN1htLgIDfClkzmZuSQKEiDXj6LY8GE08/8RdECwxjNg96zR0FGXgT
-gVlnQuqk4QUM646lNarQTs58LTHXdNqfi6jdq0AXgpFgG5dq06mspIiLHy5fIBCL
-IMtLEMFvQs97gQdrNvqT6MElVwvlClTZJJBidg2/FexywF6nBwC2/xKYvhbcZ1zZ
-xcbZHdvEdN1YAvIhKSLoh5bWe4IeptB4YxO7NWu9OkQiXvldSl0fu/22vhqP7xow
-kzAqjtv6kMK5OzbDLY+j0fkP2S66QroIZLtdcgj+5/sZtCps/2xHsQIDOZsqiXHn
-Cov0H+LQkSBdE/opnkN13hJ+gb6wog==
-=+yhH
------END PGP SIGNATURE-----
-
---dwodsxigpgly4lu7--
