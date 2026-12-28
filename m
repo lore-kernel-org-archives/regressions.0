@@ -1,64 +1,74 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=80.241.56.151
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798467138;
-	b=nEtfGr/laRIx/L+4fE63sn2oqckJ3iJTGnM+WO7g+d84+QjroWIvPKF23e45aMB++HVg
-	 hrJLmg9D0c09K602F+g6T4DhiWWqzr0qm62pJcxazM/RUil5VfjaPaTU4IkH8C8eXfGYF
-	 seiSfEuRF2i3IdZtDLm3FPTTizsLLGNXfW/nG3523zBS4LevYk7X+UDh989yNr9O7a01I
-	 rXVRSXE6vLvRx+mWMKghZ6Bn1nG9mWDRmY5MbpbTmq+LwWqxZEUZ5cEv9d03So0G71iqv
-	 +V/bBQ0w01220d5v3PVP+pjSbAeUe+X7b/W9TfSVCKys6x3OGXEpqKRSqYl8zmSdx+g==
+	t=1798468121;
+	b=Th3j1+K5ScHU2C3IkHwu+kmacZQw3XQaPSzHbQxdYjyzP+pMh5wnl05STaCcBY+vS6vB
+	 eLYYSGZDJwJ0VQl/afAUE+wk3YXQXpe7t0sGWroBRNVtPJmnmAWTVsObaMHl+LoyKIUMA
+	 5IYJpOlEcOUPJrz0fkKLBumPhKM1tFdLZKjWqkTotTL0K7bbFB8OVsx89ulXuCjpJVU50
+	 AYFGFb8NajqtkItuw3U+JE5dzQLHhmtL3Zi0T6USXBGAd2Rvpmm531kDjH0dO/WFBGetz
+	 fOrf1CKYA2d4xkSXR4naxLIjCK6qhislnfnniWxD4RIte6d/3rhlEduKjoBHXvENFMw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798467138;
-	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=or/rw1Rrgs0EtlK4WCsYVPNvasz8QqBwJOd9M1c+CLQ=;
-	b=SfV9PWZmoqrfndxJr9DJl4lAFNStxBxGqUjuZKXffIvTVtSr1MRlT+irKHzMy2YQgAQw
-	 zxcNTgzzln99aodyDotRLeibrJGC5PM8i3cWGniFDF1frBPiVUA/rGWQatQ+gsN+fCFgY
-	 yF/G0Z/0IU/pehND+uHbemVSTNGkbCt5Otfjzr51iAYBcaORw7LOfG+OuOrGRXZd2VMsr
-	 g9+XJTBiaafDso4T4weAZqYqowLuoSESRK1URfxLJDWr6YcdbHo9FL0w4Ujl40XHx/1H0
-	 x/EkaU/dEoilr51+N68Un0YLfiMVL0Ws8oj6mZxYLpJNW0mFiv8fMcrs1NTA0lMx/TQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798468121;
+	h=DMARC-Filter:Received:DKIM-Signature:Date:From:To:Cc:Message-ID:
+	 In-Reply-To:References:Subject:MIME-Version:Content-Type:
+	 Content-Transfer-Encoding:X-Priority:Importance:X-Mailer:
+	 X-Originating-Client:X-Rspamd-Queue-Id;
+	bh=3R0X6OXTvLai3RpeivkVvuSE7CDDSs6TEXzbB9Sk8bI=;
+	b=IS56Ubgy3NS1xCCYHseq7K6gngKn87IAdWDKPxJOmiK/C3NEoFIbTeJdkNgzxzb2X9yS
+	 43UmOej76G3jt4DYDXJaU3c+qUx1IZzR/e1Vb4iJ8DSPcVNdpdEooK/icmeNOoBum3jMl
+	 VK3lv7zGSbMWcSGED+T+Buyxo0ybcNc2ltPim1XSVMQ3FZxMpFWwfuP+4ftkeBWxiqrdW
+	 eAhe2kK+aKb/rJN32Y6mYxXCqpFiZ53K7opwkxFyhqv/bKLqp4vjeL4R4wS+h8v20ElGl
+	 WVYMrV444bf37qM5Ly7U3hmWg/7CF3aPUFSU6rmwWSsBs9bx9Yr6gbYPnRsK3OxU5Cw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=EG6OHSkt;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=pass header.from=hsal.es;
+	spf=pass smtp.mailfrom=hsal.es;
+	dkim=pass header.d=hsal.es header.i=@hsal.es header.a=rsa-sha256 header.s=MBO0001 header.b=j45pL50e;
+	arc=none smtp.remote-ip=80.241.56.151
+Received: from mout-p-101.mailbox.org (mout-p-101.mailbox.org [80.241.56.151])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C8941606A31F;
-	Mon, 28 Dec 2026 14:12:18 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1E379606A699;
+	Mon, 28 Dec 2026 14:28:38 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 1E379606A699
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=hsal.es
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=hsal.es
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=EG6OHSkt
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id A23BC1F000DA;
-	Mon, 28 Dec 2026 14:12:17 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1798467138;
-	bh=or/rw1Rrgs0EtlK4WCsYVPNvasz8QqBwJOd9M1c+CLQ=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=EG6OHSktWSTVeqh+4Kwh//GQnSSpoKz6Mw/KM396II/eK51dhkT1uqKLQXShFhP6V
-	 4PTvTYGb3C/Rd+oG6OG/50s+3zDY0yGVjSaRgdaIBCTbiy8WjliFVNEBSlLbViyLCa
-	 ldgqN4+e334m3NaU9t2saNcHSW5VrPRYOFlMMn3k=
-Date: Mon, 28 Dec 2026 15:12:52 +0100
-From: Greg KH <gregkh@linuxfoundation.org>
-To: Thorsten Leemhuis <regressions@leemhuis.info>
-Cc: Sasha Levin <sashal@kernel.org>,
-	"stable@vger.kernel.org" <stable@vger.kernel.org>,
-	Abhinav Kumar <abhinav.kumar@linux.dev>,
-	Dmitry Baryshkov <dmitry.baryshkov@oss.qualcomm.com>,
-	robin.clark@oss.qualcomm.com, David Airlie <airlied@gmail.com>,
-	Simona Vetter <simona@ffwll.ch>,
-	Liviu Nicoara <lnicoara@thinkoid.org>,
-	Yongxing Mou <yongxing.mou@oss.qualcomm.com>,
-	Jessica Zhang <jesszhan0024@gmail.com>, Sean Paul <sean@poorly.run>,
-	Marijn Suijten <marijn.suijten@somainline.org>,
-	Dmitry Baryshkov <lumag@kernel.org>, Xilin Wu <sophon@radxa.com>,
-	Gianfranco Mariotti <gianfranco.mariotti94@gmail.com>,
-	linux-arm-msm@vger.kernel.org, dri-devel@lists.freedesktop.org,
-	freedreno@lists.freedesktop.org, linux-kernel@vger.kernel.org,
-	regressions@lists.linux.dev, Burke Cates <burke.cates@gmail.com>
-Subject: Re: [PATCH] drm/msm/dp: skip the link teardown after a failed enable
-Message-ID: <2026122845-coconut-slip-f121@gregkh>
-References: <bbf88436-5996-483c-a2fe-4a8d94a962bb@leemhuis.info>
- <20261225122724.9187-1-lnicoara@thinkoid.org>
- <f89f9ecc-bc60-4b5f-8c2e-d246bc64951b@leemhuis.info>
+	dkim=pass (2048-bit key, unprotected) header.d=hsal.es header.i=@hsal.es header.a=rsa-sha256 header.s=MBO0001 header.b=j45pL50e
+Received: from smtp2.mailbox.org (smtp2.mailbox.org [IPv6:2001:67c:2050:b231:465::2])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519MLKEM768 server-signature RSA-PSS (4096 bits) server-digest SHA256)
+	(No client certificate requested)
+	by mout-p-101.mailbox.org (Postfix) with ESMTPS id 4jydxH3ngRz8vMq;
+	Mon, 28 Dec 2026 15:28:35 +0100 (CET)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=hsal.es; s=MBO0001;
+	t=1798468115;
+	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
+	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
+	 content-transfer-encoding:content-transfer-encoding:
+	 in-reply-to:in-reply-to:references:references;
+	bh=3R0X6OXTvLai3RpeivkVvuSE7CDDSs6TEXzbB9Sk8bI=;
+	b=j45pL50e1jt2lt91xf7lPYrilTiwSBhskHbKbbxeNzu9GgfDMENp7gXI/FWAWNZkQ3Ak+F
+	sumnvNdfGcbxxNi0fERvQBEafIfUWPiO97uEfcdN10DOIrqacsebtRt3ij+RODAStN7KS4
+	RV+HS2/7bmrG2KV7h4pE2eDXTI8ChvrjOHiT4BqQp3iUdcu+NQHNQQP4I3SbnhwwfVmOgV
+	Z2DoSrdEKgLY8x26SZucrRtaZOTDQWLA+tRbTUl2+i8mZY5bNGmS+HQm2Qq/2SrwTlMp3s
+	f71PyWKarcha4iYe0Et6ht0rxUi9bds6HH6aRNfd5u6BlANYbSp6Vbwwg5kNEg==
+Authentication-Results: outgoing_mbo_mout;
+	dkim=none;
+	spf=pass (outgoing_mbo_mout: domain of hugo@hsal.es designates 2001:67c:2050:b231:465::2 as permitted sender) smtp.mailfrom=hugo@hsal.es
+Date: Mon, 28 Dec 2026 14:28:31 +0000 (WET)
+From: Hugo Sales <hugo@hsal.es>
+To: Oleksii Voronov <alex0plays007@gmail.com>, rafael@kernel.org
+Cc: lenb@kernel.org, pavel@kernel.org, gregkh@linuxfoundation.org,
+	dakr@kernel.org, johan@kernel.org, xujiakai24@mails.ucas.ac.cn,
+	sashal@kernel.org, mdawid@gmail.com, flo@geekplace.eu,
+	matthew.leach@collabora.com, linux-pm@vger.kernel.org,
+	driver-core@lists.linux.dev, regressions@lists.linux.dev,
+	linux-kernel@vger.kernel.org, stable@vger.kernel.org
+Message-ID: <2096760396.105968.1798468111162@app.mailbox.org>
+In-Reply-To: <179789462207.15228.13611865095687990943@gmail.com>
+References: <179789462207.15228.13611865095687990943@gmail.com>
+Subject: Re: [PATCH] PM: sleep: Fix deadlock on devices added after
+ dpm_prepare()
 X-Mailing-List: regressions@lists.linux.dev
 List-Id: <regressions.lists.linux.dev>
 List-Post: <mailto:regressions@lists.linux.dev>
@@ -68,28 +78,56 @@ List-Unsubscribe: <mailto:regressions+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:regressions+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <f89f9ecc-bc60-4b5f-8c2e-d246bc64951b@leemhuis.info>
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 7bit
+X-Priority: 3
+Importance: Normal
+X-Mailer: Open-Xchange Mailer v8.54.538
+X-Originating-Client: open-xchange-appsuite
+X-Rspamd-Queue-Id: 4jydxH3ngRz8vMq
 
-On Sun, Dec 27, 2026 at 08:14:02AM +0100, Thorsten Leemhuis wrote:
-> On 25.12.26 13:27, Liviu Nicoara wrote:
-> > On Fri, 25 Dec 2026, Thorsten Leemhuis wrote:
-> >> Sadly this missed 7.4 final. Wondering how many people will be affected
-> >> by this -- and if the answer is "likely quite a few or many" I wonder if
-> >> we should we ask the stable team to pick this up rather sooner that later.
-> >>
-> >> Burke, Liviu, what do you think?
-> > 
-> > Yes, please -- it is well worth getting into 7.4.y stable sooner rather
-> > than later.
-> 
-> Greg, Sasha, could you please pick up the following commit for 7.4.y:
-> 
-> 190629f1cdcd98 ("drm/msm/dp: skip the link teardown after a failed enable")
-> 
-> For the reasoning see the quote below or earlier messages in this thread.
+On Tue, Dec 22, 2026 at 01:10:22AM +0200, Oleksii Voronov wrote:
+> I could not get a stack trace of the blocked task, so the place where it
+> blocks is derived from the code and from the effect of the patch.
 
-Now queued up, thanks.
+I hit the same deadlock on 7.4 with s2idle, on a laptop whose PCIe
+hotplug slot changed while it was suspending. This is the task that
+suspends the hotplug port, waiting for the new device, with line numbers
+from v7.4:
 
-greg k-h
+  wait_for_completion (kernel/sched/completion.c:153)
+  dpm_wait_fn (drivers/base/power/main.c:269)
+  device_for_each_child (drivers/base/core.c:4107)
+  dpm_wait_for_subordinate (drivers/base/power/main.c:360)
+  device_suspend_noirq (drivers/base/power/main.c:1528)
+  dpm_noirq_suspend_devices (drivers/base/power/main.c:1642)
+  dpm_suspend_noirq (drivers/base/power/main.c:1686)
+  suspend_devices_and_enter (kernel/power/suspend.c:537)
+
+It blocks in the noirq phase instead of the late one, because the device
+was added while its parent was already in dpm_suspend()
+
+I tested your patch with pm_test set to "platform" and a test module that
+adds a child device from its parent's suspend callback, like pciehp did on
+my laptop. The child had async suspend enabled, as PCI devices do,
+because otherwise the parent wouldn't wait for it. 7.4 hangs on the first
+suspend. With the patch, both suspends I tried finish
+
+Separately, what do you think of also adding a WARN_ONCE() on the waiting
+side, and not blocking there, when suspend is about to wait for a child or
+consumer that isn't prepared and isn't completed? Nothing reports this
+hang today
+
+It would also catch a case that I think this patch doesn't cover. libata 
+links the scsi_device to its port in ata_scsi_sdev_init(), before the device 
+is added. If the scan overlaps a suspend and then fails, device_pm_add()
+never runs for that scsi_device, and nothing completes it. With your patch
+applied, I got dpm_suspend_late() to hang that way, but only by holding
+the INQUIRY for 12 seconds from a test module. I haven't seen it happen
+without that
+
+That shouldn't hold up this fix. I have the warning as a separate patch on
+top of yours and can send it, and the test modules, if you want them
+
+Reviewed-by: Hugo Sales <hugo@hsal.es>
+Tested-by: Hugo Sales <hugo@hsal.es>
