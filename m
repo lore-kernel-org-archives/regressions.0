@@ -1,59 +1,49 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798493688;
-	b=B4BAHi9H9FL0WaUd6AsHp9hsf0sE+8bbJn9hoEhU5Sj7PBTDp2nUgkCTMJ/fGpKhhS1z
-	 XXvnwnhnilscx9kFi+jtW1sFPLSNf/TwjfpR6QLPpxm3uOX9vnAvEveyqLyglI77yHyYy
-	 jrupV95ruxX7FtprDFud1GAxpPk1wkAs/qBQb7GADhR/vCfNwy96ELsvpImegCFPXrt6X
-	 35qt2eodNssGw5mu11FFo1OvnbZ/7qiRQfKn0aYyqr48qrCHUa4rF9XZO1n8JOI80QGHT
-	 WdIOu3BTEVrEt5As4LUcTgoJ+hr0l0sCPiyMHErqU/1DsFgcfy0Qd+pL5UdaBVy5tvw==
+	t=1798501206;
+	b=h6+89P1UpGQ0Yc3Csvt03nwxGAZkFJ2MO4I+HPoXvpX9VeVQntW23Ps5OmX3hhFbtnJf
+	 nvL6Hom0KDAG7YEwqnM7sMwrV3H1oFFVOKZ+mLNuqyfOLJum9ErK1VgTwXpubsrPJhb6n
+	 P0bp4W/xvLO8lRwBPpIDEcAmIQqCPSJ9aDFvqvI31nGrzLKUquTs5HsbByZL/T2/8q3w5
+	 Yf1izbile9mGPL7L4lZEB6asd1Xjs+NZX2w/x3L8GedcL5Y4c5PRyTkis/j1rgnEz5Ve1
+	 L4a3Ea+hO0RvRLZgnxTTzyW5SUzhWDYdkGtVkcYDkJJ0gioypFGYH0FStFIhNxRN8jw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798493688;
-	h=Received:DKIM-Signature:From:To:Cc:Subject:In-Reply-To:References:
-	 User-Agent:Date:Message-ID:MIME-Version:Content-Type;
-	bh=16K2xGU0KV9cuPlmIpvOnkMZXHmjFU+sFYJL2SCj+3Q=;
-	b=2SwWgmdPlotDYEFdCBeuR0iraUjFHdrgu0tX0foGCoXPxrakimDY4uQSqbnnwth6xxj/
-	 QVpAsYwRjO3E+Tkh5Rtbe0gQm5s0w1KCmhp+M7syMK+7QZo+YKjzjh1pPLY2QAbmat+MM
-	 l1XWAT27lILETkXTDRGYex34HuM9vhbpITK3LNFB2HqklhjGG9I35L2TVJE9fhkGVmIGr
-	 Z/JSdO/1MpYgQKxKLMLOZWDPoA4XTcsqguGUoV80SsYZGhSpgsZEpj+C8qXGgTtTFQr76
-	 d6iyKP4QVNbL229RmUU/yLx2LpAHNWKFjbEm2o9Gge1RG5ouNpyFf13dPJQrpcGKPEA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798501206;
+	h=Received:DKIM-Signature:Received:Content-Type:MIME-Version:
+	 Content-Transfer-Encoding:Subject:From:Message-Id:Date:References:
+	 In-Reply-To:To:Cc;
+	bh=nNBfGltfRQYtssyKCkQIgUp2ex+cvMOrqwkPqcDItGg=;
+	b=2RDMSjRQsieI/8oxhmy05txyXXk5smTm8qMpFJx3EV9hbIMvBOzgqF5jFYoBiLdSaYe6
+	 9HvHyVGU1spwWnS37Pp8Zy/IFSBDM/C9reYxTXsugM1AyRKpO9CUP+6UC3aCgeLqZBOiW
+	 NjLimPJZAwUnoBJd8yz977izWBrGkvYN5AysdLb6I02zVuXMh210UoYaiPCPEDlEOBTDv
+	 siYzgZ4VWsbyD0DbwTrMpGUHUH5qlXyUs1t5xP0nx0xOvxQNB7Fx8ExSOT5ZGIAH4gKb4
+	 XTQnCOkQpcRQ/O4Ltz7ANtPFxGbWqsQEMejZ1DA9fHYODoIi35QZ2cdpFSE1o2Hwa/A==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=gaqRxB6j;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=UUCbDq32;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 16B9D606A31F;
-	Mon, 28 Dec 2026 21:34:47 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8461C606A31F;
+	Mon, 28 Dec 2026 23:40:06 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=gaqRxB6j
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 814301F000D9;
-	Mon, 28 Dec 2026 21:34:47 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=UUCbDq32
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 10A521F000DA;
+	Mon, 28 Dec 2026 23:40:06 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798493687;
-	bh=16K2xGU0KV9cuPlmIpvOnkMZXHmjFU+sFYJL2SCj+3Q=;
-	h=From:To:Cc:Subject:In-Reply-To:References:Date;
-	b=gaqRxB6jazpBQBQX3ssLl2To/I3/5Yw5S7qQIGuJaowWzQNt88C9fVwwiV9QbO2H7
-	 WbaPXI3eIKJq7MsueWOlOkQw9eiho6mKDdjWG4DyFz8sFt2OvwcczabotF6REksyDH
-	 6sV4dArni9KtaHQQyGL4B+vcJ0lVCtB7OCZs3iE+d1tHyfjPGSODKUocwbPpGFAqNY
-	 3o41xd08iax8eWT8QdER6gkQvn5IFXPGTyttr0jfmmpkly3+qz4CSLFVqOEeCdgSLN
-	 0qTSyPmebbvpt1qTvwHLEkM9UybN2tktDYEmPrgcjmZYA3J2V0gYm0wwjQCjG78Io/
-	 Wmx44phsH4RAg==
-From: Roman Gushchin <roman@kernel.org>
-To: Robert Kolchmeyer <rkolchmeyer@google.com>
-Cc: linux-mm@kvack.org,  cgroups@vger.kernel.org,  Shakeel Butt
- <shakeel.butt@linux.dev>,  Andrew Morton <akpm@linux-foundation.org>,
-  Johannes Weiner <hannes@cmpxchg.org>,  Michal Hocko <mhocko@kernel.org>,
-  Roman Gushchin <roman.gushchin@linux.dev>,  Muchun Song
- <muchun.song@linux.dev>,  regressions@lists.linux.dev
-Subject: Re: [REGRESSION] memcg: inflated memory.current and OOM kills on
- 64K kernels after f735eebe55f8
-In-Reply-To: <20261228175443.1531068-1-rkolchmeyer@google.com> (Robert
-	Kolchmeyer's message of "Mon, 28 Dec 2026 09:54:40 -0800")
-References: <20261228175443.1531068-1-rkolchmeyer@google.com>
-User-Agent: mu4e 1.14.2; emacs 30.2
-Date: Mon, 28 Dec 2026 21:34:47 +0000
-Message-ID: <7ia4ecb13x8o.fsf@castle.c.googlers.com>
+	s=k20260515; t=1798501206;
+	bh=nNBfGltfRQYtssyKCkQIgUp2ex+cvMOrqwkPqcDItGg=;
+	h=Subject:From:Date:References:In-Reply-To:To:Cc;
+	b=UUCbDq32dkx5x81FXbv+l/itkNxKSWY0UaJivWUOyFEiUd3sStdSdUwJK9QnBUAeh
+	 aNnIJdhr17e2ffFSnTtmKKeYOzo3ZFtxp2wzhPJUI8MCPHsmlK+ROrfyPuQ/nNQNMa
+	 wCBqjIxVIBXMjvPiWnd9rNeA/vST82AijJ/Hu/GRRo5VBsD5e2Qy/ukYyvHd+lhAmF
+	 ZyP4WFdCC7VdnH037/GLY1uvQeJ7AXoAAcr3TLd8ExBTDCs84LxCr1ZR+QpA2oXYss
+	 BxM81CGsJqHdEZRoPFPTp6Bf0YsLxWxgfQGM1Y5zkaRpH4tZYmOKDmZWX7lvX8yLvl
+	 MM5BAxx5P8+pA==
+Received: from [10.30.226.235] (localhost [IPv6:::1])
+	by aws-us-west-2-korg-oddjob-rhel9-1.codeaurora.org (Postfix) with ESMTP id F3D58393106A;
+	Mon, 28 Dec 2026 23:40:05 +0000 (UTC)
+Content-Type: text/plain; charset="utf-8"
 X-Mailing-List: regressions@lists.linux.dev
 List-Id: <regressions.lists.linux.dev>
 List-Post: <mailto:regressions@lists.linux.dev>
@@ -63,61 +53,46 @@ List-Unsubscribe: <mailto:regressions+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:regressions+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain
+Content-Transfer-Encoding: 8bit
+Subject: Re: [PATCH net] Revert "r8152: Use BMSR to detect the link state"
+From: patchwork-bot+netdevbpf@kernel.org
+Message-Id: 
+ <179850120454.2065759.16492729939769862892.git-patchwork-notify@kernel.org>
+Date: Mon, 28 Dec 2026 23:40:04 +0000
+References: <20261221024059.3427569-1-lilinmao@kylinos.cn>
+In-Reply-To: <20261221024059.3427569-1-lilinmao@kylinos.cn>
+To: Linmao Li <lilinmao@kylinos.cn>
+Cc: andrew+netdev@lunn.ch, davem@davemloft.net, edumazet@kernel.org,
+ kuba@kernel.org, pabeni@redhat.com, hayeswang@realtek.com,
+ nic_swsd@realtek.com, hsu.chih.kai@realtek.com, mail@birger-koblitz.de,
+ vladimir@vtimofeenko.com, sashal@kernel.org, regressions@lists.linux.dev,
+ stable@vger.kernel.org, linux-usb@vger.kernel.org, netdev@vger.kernel.org,
+ linux-kernel@vger.kernel.org
 
-Robert Kolchmeyer <rkolchmeyer@google.com> writes:
+Hello:
 
-> Hi all,
->
-> We hit a regression after upgrading high-CPU 64K page systems from 6.12 to
-> 6.18 (also observed on 7.0), pointing to commit f735eebe55f8 ("memcg:
-> multi-memcg percpu charge cache").
->
-> Environment & workload
-> ----------------------
-> - High-CPU ARM64 nodes (72 to 352 CPUs) running 64K page kernels
-> - Standard Kubernetes containers under cgroup v2 with small memory limits
->
-> Before / after observations (6.12 vs. 6.18)
-> -------------------------------------------
-> 1. Higher memory.current without a matching change in memory.stat:
->    On identical hardware and workloads, system containers reported a mean
->    memory.current of ~78 MiB on 6.12 versus ~282 MiB on 6.18, while
->    memory.stat remained unchanged.
->
-> 2. OOM kills on small-limit containers:
->    - In production, a container with memory.max=50M was OOM-killed on ~96% of
->      nodes over 24 hours on 6.18, compared to 0 OOM kills on 6.12.
->    - In a local repro on a 72-CPU ARM64 64K page machine running 6.18, a
->      container with memory.max=50M was OOM-killed while actual memory usage
->      was ~29 MiB.
->
-> Reproducer
-> ----------
-> On a 72+ CPU 64K page host, run a long-lived process in a cgroup v2 with
-> memory.max=50M using ~25-30 MiB of memory while scheduled across CPUs on a
-> lightly loaded system. memory.current climbs to 50 MiB and triggers OOM while
-> memory.stat stays near actual usage.
->
-> Workaround
-> ----------
-> Setting NR_MEMCG_STOCK back to 1 on 64K page kernels (restoring pre-6.16
-> behavior) eliminated the production OOM kills and brought memory.current
-> reporting back in line with 6.12. We're currently carrying this change in our
-> kernels to avoid this regression.
+This patch was applied to netdev/net.git (main)
+by Jakub Kicinski <kuba@kernel.org>:
 
-Thank you for the report!
+On Mon, 21 Dec 2026 10:40:59 +0800 you wrote:
+> This reverts commit 85b4bc79dde77aadda0929a22f3532b208a3e1f8.
+> 
+> With that commit, the carrier of an RTL8156B never comes up: the link
+> partner sees the link, but the interface stays NO-CARRIER. The commit
+> turns the carrier on only when BMSR_LSTATUS is set, and PLA_PHYSTATUS
+> only triggers a recheck, so the carrier stays off if BMSR keeps
+> reporting link down. The reporter confirmed that reverting the commit
+> on top of 6.18.68 restores the link.
+> 
+> [...]
 
-It's not completely unexpected, a larger NR_MEMCG_STOCK leads to
-a potentially larger charge sitting idle in stocks. And the flushing
-mechanism on the oom path is fully async and best effort.
+Here is the summary with links:
+  - [net] Revert "r8152: Use BMSR to detect the link state"
+    https://git.kernel.org/netdev/net/c/0c82fd813518
 
-But reverting it back to 1 upstream is not a good option either - it
-will regress scenarios with multiple cgroups.
+You are awesome, thank you!
+-- 
+Deet-doot-dot, I am a bot.
+https://korg.docs.kernel.org/patchwork/pwbot.html
 
-What I'd try instead on ARM64 is to reduce MEMCG_CHARGE_BATCH, which is
-64x4k pages on x86-64.
 
-I have some longer-term ideas here, but likely too invasive to backport.
-
-Thanks!
