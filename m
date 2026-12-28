@@ -1,54 +1,102 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=95.215.58.14
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798462346;
-	b=mER615MAVrl+gzcmStbURixJR+qJ7MKO7djWPNd/pnzcx+Ann436SKBblLmiiNtuUMhn
-	 Y6LHEG+i5iIxnIs6Y6zZFgir6HoQIjk6ScTVZpe/Q0Achjr8s9bR/3G7C0AM5UBsdoxhp
-	 kyecRlyaMpWp6JNm46vShCwYPQuY3lmseThhMozuuFyeswcnqS0GHVRyxeQUtfNqm6Yd4
-	 3VKTI/ROxAqPVcR3d01sr/A4GOrSscagtbJlyy4N/McYDCL/h0b2u8UqpWH5NUz+8Aij2
-	 La3YEqEUs+aki6gChyZZGDAAIMl0gDtZrIkJZuzyYQ8f1cb9f/tJ/ClwhKF/fwW8wsQ==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798462346;
-	h=DMARC-Filter:X-Envelope-To:DKIM-Signature:X-Envelope-To:Received:
-	 X-Mizu-Trace-ID:X-Migadu-Flow:Message-ID:Date:MIME-Version:User-Agent:
-	 Subject:To:Cc:References:From:In-Reply-To:Content-Type:
-	 Content-Transfer-Encoding;
-	bh=ZLnpd855tOTrWKZPmwCzEsxe2REerXM0pCbg7oZJeI8=;
-	b=J3Jp53YQtbT8vg5+M7xnXT6FFR/CX90JVOIUjKFJ02FiIp4sZ4cK7C1bZl4IX+QOTMdV
-	 elEWceutNZYpofqdDpnoVg3D3Os4PhIxdTDvM85x0+FqiOHbFm+YmrfHxftaYp3ctCArk
-	 VirwQn2JBL43ycUHHB1KPkMtCgYLNyrw3xZDVu7gzfkMZsje6DNYpTbGTs5Kl+alrvGVN
-	 qakWkMpaYKhirlcEVBOoY4O6ZDxwGl+WcRjUiZxyohI62LuIJJbye5gI0HE+VUF0HN1o+
-	 lYlpmg6H4um9OzNzcg1cTD7+PpU7He6ogqvHEbi70O6Oa4cew2Y1Lq2xdoD+xW69Qnw==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linux.dev;
-	spf=pass smtp.mailfrom=linux.dev;
-	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=pObjJ39O;
-	arc=none smtp.remote-ip=95.215.58.14
-Received: from out-14.mta1.migadu.com (out-14.mta1.migadu.com [95.215.58.14])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.46.0
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1798462921;
+	b=U5nom4TdUrWiU4pC6buTR90yDjfzRpNOOXHDVBfOx0DGY7lSZzkMBdiCqspjW35OktmJ
+	 dh9aICjNd9KzvTyJJG607hnW+1YTqXVAhD4u47chniQoLPI7T1K1hTDfQMqdoxDbsA5dr
+	 hAuBjTDpMmPA8DxQIDWHZYdiwM8YjtyHrcxzVQLfA2OLGobxu9ycEEo1UBbIzjxFiSg79
+	 fwRM/0+qxA4FOBOGpJSfunB5A3+I8K8sl952apT6kx3Ffqti4Af3rXF3NpHtz3dwZ02LY
+	 mjfT00on+3JpFJnxk9tKKvpYxCa4uD7Emyp/9g/pABeYRI+rLU0FUJqU8+8WwlI+YTg==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798462921;
+	h=DMARC-Filter:DKIM-Signature:Received:Received:Message-ID:Date:
+	 User-Agent:Subject:To:Cc:References:From:Content-Language:In-Reply-To:
+	 Content-Type:Content-Transfer-Encoding:X-ClientProxiedBy:MIME-Version:
+	 X-MS-PublicTrafficType:X-MS-TrafficTypeDiagnostic:
+	 X-MS-Office365-Filtering-Correlation-Id:X-MS-Exchange-SenderADCheck:
+	 X-MS-Exchange-AntiSpam-Relay:X-Microsoft-Antispam:
+	 X-Microsoft-Antispam-Message-Info:X-Forefront-Antispam-Report:
+	 X-MS-Exchange-AntiSpam-MessageData-ChunkCount:
+	 X-MS-Exchange-AntiSpam-MessageData-0:X-OriginatorOrg:
+	 X-MS-Exchange-CrossTenant-Network-Message-Id:
+	 X-MS-Exchange-CrossTenant-AuthSource:X-MS-Exchange-CrossTenant-AuthAs:
+	 X-MS-Exchange-CrossTenant-OriginalArrivalTime:
+	 X-MS-Exchange-CrossTenant-FromEntityHeader:
+	 X-MS-Exchange-CrossTenant-Id:X-MS-Exchange-CrossTenant-MailboxType:
+	 X-MS-Exchange-CrossTenant-UserPrincipalName:
+	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
+	bh=M6v4dZ4PLyOvxC2169IV4uXfyx4vhk4NowvNba8fvxA=;
+	b=dgJ56djyDHzR++ulCsRa39JbD8alLWpNGsy/kadAKCau2RqKNt+uPKFkMVoI0oMv5x7v
+	 SVRTwIHX0xs6XXVNp8s6ky+u2RUz4oLxo9V22N8iZYGL5efJo3V7NtPQzJg+2LmiL6c3D
+	 /b02L80hrsDkkvF8DIcP0rZ9ZxsliGwUlKye6kcTytdDKKJHjqWzgHflpvOjlOK59iCjy
+	 bRK7gmNN0wYGoK5rNgoZvxtXNKmIXnOYuJKDHorQsxSp5DBTNOLJ2NQIqJLkymHUZbkSm
+	 pKE8+7xbq8vLjlnBHi/0+jw2lHQz7S2fcJGlcFJuLhsW0cNYWwidor/cYP/rqQqvsnA==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=nvidia.com;
+	spf=fail smtp.mailfrom=nvidia.com;
+	dkim=pass header.d=Nvidia.com header.i=@Nvidia.com header.a=rsa-sha256 header.s=selector2 header.b=OyM392IR;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.46.0
+Received: from CO1PR03CU002.outbound.protection.outlook.com (mail-westus2azon11010000.outbound.protection.outlook.com [52.101.46.0])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7A0E2606A693
-	for <regressions@lists.linux.dev>; Mon, 28 Dec 2026 12:52:25 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 7A0E2606A693
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.dev
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.dev
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A54F7606A690
+	for <regressions@lists.linux.dev>; Mon, 28 Dec 2026 13:02:00 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A54F7606A690
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=nvidia.com
+Authentication-Results: smtp.subspace.kernel.org; spf=fail smtp.mailfrom=nvidia.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=pObjJ39O
-X-Envelope-To: regressions@lists.linux.dev
-DKIM-Signature: a=rsa-sha256; bh=97FQqc6BqWLBjW5lequhQEL6pxHd7N2POjHKqRtPIso=;
- c=simple/simple; d=linux.dev;
- h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
- t=1798462343; v=1; x=1799067143;
- b=pObjJ39Oj1FgfrDsvS9706Oaim2UtBxxzO4YOIvy6rHgF7D1oAf6Idc1dHR3U9ERQ5GrkBdn
- oE0Eyu0I3yqajrOR9PowOLde4yfaSl4VLdYGhGg1qHzrn979Gy0BGtNcbO1/Nr6fBCMfdDCdKB0
- +exmrJY87sOzPiX9IE/1dLOQ=
-X-Envelope-To: regressions@lists.linux.dev
-Received: by smtp.migadu.com with ESMTPS id b43cfed080bc0b97;
-	Mon, 28 Dec 2026 12:52:23 +0000
-X-Mizu-Trace-ID: b43cfed080bc0b97
-X-Migadu-Flow: FLOW_OUT
-Message-ID: <66eded1a-9192-43cb-aa04-5d1caba5cd4e@linux.dev>
-Date: Mon, 28 Dec 2026 20:52:16 +0800
+	dkim=pass (2048-bit key, unprotected) header.d=Nvidia.com header.i=@Nvidia.com header.a=rsa-sha256 header.s=selector2 header.b=OyM392IR
+ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
+ b=rB9Zsfmq1Is3Sr/0Idm+WOhyJm/iD3LIvflkCwU7mH4n/KwlKD+aAYDDxtTIVMPtUZG9MpQn1pnykdmDKa3eRcEgvI9MmlwplBz7dB8ON+euq4p6bT5D/yfsVwGX6eJRNBF3VqeNyqzul0WQ7dJJ0RYdaIRwEK6uLZ0bMBnPcQrBsp7cL3mVAyFLppyNDJFFpQm1Nf9cr+vz3/IKSipz3TAsoUxuA+t9mq9pW2hmnePdGTCqaLkaCYhte2P51rq50t4VYBKsljN2VYvINluQnNcgD/jrjT6OPdmjFfgDHdjbkdCkeRfegOYmoomO8007tOt3zaiFN9eQEN3uM1R61Q==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
+ s=arcselector10001;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
+ bh=M6v4dZ4PLyOvxC2169IV4uXfyx4vhk4NowvNba8fvxA=;
+ b=QX5oTetPLUgWsI+MWIqxzLs7vMKYuusTX+eq6NPaLmkX+paAYdl0+hnt6hdIzr4NCyLzDa3CmRM50cuk7KO9cIq0M8KJMs5XMKQwJealx8pVoewP5+3JCblvIG2DAY5S+5bzW4Tjqq9zdEo1ocB+iMOfdvT0cjR/97cj2ILNVtVy7qW+igHqFmy2ET4exer1oOFBTJjvUV0nzOOGNm0YhwldQOhpUiNQ4wSgnfdUWpMA2bDssiXL+f46yLYeuCVOwxykFQk+7ALre20urEoKiyce0mnBv5rKc6qx++R0DjfsXr3mDncWCA8VymsJA0PVoZvPAvzI7gEPIfkZdtYisg==
+ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
+ smtp.mailfrom=nvidia.com; dmarc=pass action=none header.from=nvidia.com;
+ dkim=pass header.d=nvidia.com; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=Nvidia.com;
+ s=selector2;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
+ bh=M6v4dZ4PLyOvxC2169IV4uXfyx4vhk4NowvNba8fvxA=;
+ b=OyM392IRlw0jydcv+nX7HTUBEhxR4tsPjoeHzanFyiIeMt21j5/l83C1/sBfqh97K/cO+GJVE/pCrdyToXaEaK9hYEELb2a9E0ds0t9PtOoiw/jDSIfVanUP6Ba+z1zdBWUZoaU5vtGlbRrgx1+xtTjflcXsN/z+R7dpRu78wpUASGRHuWluIOlGRn2XHnIFn68oqvSGSz6DWM5MvZ6FGUkkA9v54CGa99yAxDO8AgiB0JdRnSh28xukKw2PBwQCNFoSRVPH73mIm6PqDZsnI/96SdIcCI+2xRdElgULy/UGRWjELQ3xv6IMZIAZ6Ic4gTLb6o25xPm7CyDOmI0huA==
+Authentication-Results: mx.microsoft.com 1; dkim=none (message not signed)
+ header.d=none;dmarc=none action=none header.from=nvidia.com;
+Received: from DM4PR12MB5248.namprd12.prod.outlook.com (2603:10b6:5:39c::15)
+ by CY5PR12MB6454.namprd12.prod.outlook.com (2603:10b6:930:36::22) with
+ Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.755.14; Mon, 28 Dec
+ 2026 13:01:57 +0000
+Received: from DM4PR12MB5248.namprd12.prod.outlook.com
+ ([fe80::92d8:797b:4db0:d385]) by DM4PR12MB5248.namprd12.prod.outlook.com
+ ([fe80::92d8:797b:4db0:d385%5]) with mapi id 15.21.0755.013; Mon, 28 Dec 2026
+ 13:01:57 +0000
+Message-ID: <974fb2b8-2392-4139-a6ca-74f4601c556e@nvidia.com>
+Date: Mon, 28 Dec 2026 15:01:50 +0200
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH net v3] udp: gso: Fix checksums of tunneled GSO_PARTIAL
+ packets
+To: Danish Khateeb <danishkhateeb03@gmail.com>,
+ Willem de Bruijn <willemb@google.com>, "David S . Miller"
+ <davem@davemloft.net>, Eric Dumazet <edumazet@kernel.org>,
+ Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>
+Cc: Simon Horman <horms@kernel.org>, Andrew Lunn <andrew+netdev@lunn.ch>,
+ Alice Mikityanska <alice.kernel@fastmail.im>,
+ Alexander Duyck <alexanderduyck@fb.com>,
+ Daniel Zahka <daniel.zahka@gmail.com>,
+ Tony Nguyen <anthony.l.nguyen@intel.com>, Phan Son <sonunix@gmail.com>,
+ kernel-team@meta.com, netdev@vger.kernel.org,
+ intel-wired-lan@lists.osuosl.org, regressions@lists.linux.dev,
+ stable@vger.kernel.org
+References: <20261227035219.91079-1-danishkhateeb03@gmail.com>
+From: Gal Pressman <gal@nvidia.com>
+Content-Language: en-US
+In-Reply-To: <20261227035219.91079-1-danishkhateeb03@gmail.com>
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 7bit
+X-ClientProxiedBy: TL2P290CA0006.ISRP290.PROD.OUTLOOK.COM (2603:1096:950:2::6)
+ To DM4PR12MB5248.namprd12.prod.outlook.com (2603:10b6:5:39c::15)
 X-Mailing-List: regressions@lists.linux.dev
 List-Id: <regressions.lists.linux.dev>
 List-Post: <mailto:regressions@lists.linux.dev>
@@ -58,112 +106,90 @@ List-Unsubscribe: <mailto:regressions+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:regressions+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [REGRESSION] tcp: loopback throughput down 38% with 4K reads
- since d59fc95be9d0
-To: James Sawyer <jamessawyer@outlook.com>, Eric Dumazet <edumazet@kernel.org>
-Cc: Neal Cardwell <ncardwell@google.com>,
- Kuniyuki Iwashima <kuniyu@google.com>, "David S. Miller"
- <davem@davemloft.net>, Jakub Kicinski <kuba@kernel.org>,
- Paolo Abeni <pabeni@redhat.com>, Simon Horman <horms@kernel.org>,
- "netdev@vger.kernel.org" <netdev@vger.kernel.org>,
- "regressions@lists.linux.dev" <regressions@lists.linux.dev>,
- "linux-kernel@vger.kernel.org" <linux-kernel@vger.kernel.org>
-References: <DU4P194MB29717D76C0E77493B341D365A724A@DU4P194MB2971.EURP194.PROD.OUTLOOK.COM>
-From: Jiayuan Chen <jiayuan.chen@linux.dev>
-In-Reply-To: <DU4P194MB29717D76C0E77493B341D365A724A@DU4P194MB2971.EURP194.PROD.OUTLOOK.COM>
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 7bit
+X-MS-PublicTrafficType: Email
+X-MS-TrafficTypeDiagnostic: DM4PR12MB5248:EE_|CY5PR12MB6454:EE_
+X-MS-Office365-Filtering-Correlation-Id: 33c041b6-1795-46fd-3d8b-08df64e2c0a5
+X-MS-Exchange-SenderADCheck: 1
+X-MS-Exchange-AntiSpam-Relay: 0
+X-Microsoft-Antispam:
+	BCL:0;ARA:13230040|261223233116899003|366016|376014|7416014|1800799024|23010399003|11063799006|56012099006|18002099003|22082099003|10067099003;
+X-Microsoft-Antispam-Message-Info:
+	xuMQDmMTsTcgjWYhQNLJK9Tgnc9f51F3R4msS1P1CtUEQKoGXP6EJOreQWl2MAXy069Nx79Hm17VLTyv7VmXv5AkFYCzs55L4FWOwYS3boZ0ab16a0SM6k9wjxT+5vc5lkRMdh45JPvsVR+QKmh88PAKSTDrl2g2JckDLYRz2qTkIWpKGv6rXrYZd4B4Mutu25D3Qvxa5L2sEpqRle65TxqXKFaWWF8RF/mB2fhTxxe1WSDqio0Q09Gma3Vv1hg+PHpNuBm25qGLHl2fclE+uE6yQSsLEt+XKgoCKwJxKVE24NFFpXDJnfMchxRaBfIm/e82edRG9ub1W73cIjdgipaEjDJkV94Jz9qeUR6OoHV2U2g1Mm3ri5W/KfBpzrLcqWM9Bn+BZEXI+gr14W/xy1x/D7oz4V3p9GTjLgfOlbV2zBxtdNpvYZLVQltnCvFnlZAM6xYCvH3Mlcu99kIMl/w5YEUUMaZXJxEfj0RZO8Yao9W3XlqHMTocT4O0LshREjzI0xNuW4n/Jpbe4NVmKGjJbQdcymfxCjbjtOh0Tz33ENBaV0YO5UaVYSd5hGGloEy1uie82NFHeZjIgqucrlctQGlKHijnrzUcoT1gVyQdlcPaF621wnw8HK9jJ1F5bdtMto4ydaI8L54HBGf1RnK9rtWhvvvklv3q0pPqBCA=
+X-Forefront-Antispam-Report:
+	CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:DM4PR12MB5248.namprd12.prod.outlook.com;PTR:;CAT:NONE;SFS:(13230040)(261223233116899003)(366016)(376014)(7416014)(1800799024)(23010399003)(11063799006)(56012099006)(18002099003)(22082099003)(10067099003);DIR:OUT;SFP:1101;
+X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
+X-MS-Exchange-AntiSpam-MessageData-0:
+	=?utf-8?B?SjJ2VXlxY3ltckNPbnVxWjFhYWlHZUlUVnhYbFd4UTN2RFI5VVpEam1SYklW?=
+ =?utf-8?B?U3U3MFhlOFl1RHdGc3RKRUJsNGxtekNOVnU2RktDbFhYUStLTWU1RzQ0Q1NB?=
+ =?utf-8?B?c0VBYk5zU3B3QURjbTJDdm9WNDBTSndFVkJnVTFoTXpVbkxvYkFRNHh6dWZY?=
+ =?utf-8?B?OTFjRSs0NFovcHp0YjZiTjlCZXlISmladjdQYlNrV3gzNXZWYjJjbDVyMVdD?=
+ =?utf-8?B?RnZTNjdtQVlFRnlDZnNERXlocUphdFoyTS9IQzd0VE9kUHNVRnF6SitVSUJz?=
+ =?utf-8?B?Q3pIeXMxRmtpN1loZENVTVprc0dkY0xhakIxbWpWVHo5OC80VS9XR1V3TlQ1?=
+ =?utf-8?B?REtkckJFUFloSElsZGhScythamJBdTAvQ2dOMTdQZ25Pd0dockN3ZmNXUU5j?=
+ =?utf-8?B?MkRycFJiUnFTb3E3OWpNaVUybjJweVVTRGd3ckdUYlRwMDlBMSt1clZVSGVR?=
+ =?utf-8?B?RmNWR2JnaGxPTkpZSnVvb1VveWFlVHE4aE9CMENFS0NLNzRCTFVER2F2Q0Fa?=
+ =?utf-8?B?SmZyK3FRR09xVnN4c1ZqSHd6NEdNMjZiSGRZNGdwUlRzaDVnSUhhNjNtK3NT?=
+ =?utf-8?B?UExoaHAwYlBMb2M4N3E5bndwS0NZNmU4T3ppVTA1MDZmL1hVa0NJblFEc0RZ?=
+ =?utf-8?B?NDMzSnlIbWN5WE5WQzI4RllJODY4ZGE1L2MyMWI0aTJIUkRldFlnRUpvTE9i?=
+ =?utf-8?B?L1JGZWJicGthcnRqMDE5Z1haL1RJVndSbUdsZlNJcHNhNVU2bkxJVGZKdzRL?=
+ =?utf-8?B?TWpXM3pyckZLQTRNNWhkWFN6VUpvekVFK0RUcHZ3aWlvbUFqdVlyYXFsOHgw?=
+ =?utf-8?B?SGZCenZrek12ZHZad2ZKK0ltSVVhWldnSGNjcmd2TGVXRDNCT1hjOTgySjVG?=
+ =?utf-8?B?aDhxTUp2MHYrRE1kR01oQy9RY1I4RkxTaEtENndEQ0Ezb091aFFrMjFCcGdy?=
+ =?utf-8?B?MDBsMEkwL2N5Y01hQWFrNmJnaEhmNHRiTGNPQVFKZFp1UU4vQnJoSzJkTER3?=
+ =?utf-8?B?OWN6bFlRcWxON0FlRmczNWZHaEVQV3dOaTk4WkdCa0VlWHV2d3ZZV2NXbkM1?=
+ =?utf-8?B?RE1vL0c3QXcwMmZKV2U3Rk1nSlZxTmNOaHpCWlhQSEttL3huL0dQcSt6Wmhy?=
+ =?utf-8?B?REt5bjRieVhTWG5tRnFoUnZ2MyttNEZSMnc0Uzc0VkFWUSt2Tks0ZVlJbjNu?=
+ =?utf-8?B?ZktGRWR6M2JSOTd5eGJOeFZVN1BTc3lYdWs5c2tlamZyVGZwQXJDZktHdUFL?=
+ =?utf-8?B?U1VHcStMbUVQOWhwZVhDWXRhdmdMbUdpL1VFRmhWSCtGN1VPditrZWFVTE1l?=
+ =?utf-8?B?clN6TUtuS1lFMUxXWHRKbHo0OW83Z2lLTUF0N2dpQnQ5SEI1cEcyUXBKYmFi?=
+ =?utf-8?B?VUFyVnlpNFkwQXhoTVNNcytkUEZkOW1vN2V2WVNCREtOV0UrNkd5TkQrYk9k?=
+ =?utf-8?B?VmRTcmxqNFM5dmxCMVR2T2E5Z0JjMzRBbWVhOE1yQjkwcGlnamg3L2lNNkxI?=
+ =?utf-8?B?WFRyVmpyclFsb2o2ME5aMTJ1TlFXOG84TTRqYm5SVEt3bXcralBHRXRrVEMy?=
+ =?utf-8?B?ODh5aW9KK0E2dGtpSE9ZUmZvb3o4MllxU2tTM0hZZEttaWlPQ0hYSkJaa00v?=
+ =?utf-8?B?VkRZMW9FRTNWUGkzV0JTU0loNTlqb0psMWt3STJZSDJTT09SaUJ4bGU5ZVRp?=
+ =?utf-8?B?ODBlZDNvYy9EU0ViTUpWSUlLWkxoSkg2QzAvcmlvK0cwdzk3U2ZUOTRPQVNt?=
+ =?utf-8?B?VEFVSWVqajNpaGE4VkVscWdTRE03akZHc1Uvd2tveEtxMVVWOExpelE3KzBD?=
+ =?utf-8?B?OGg1ZEVIMWN0QVZGRjduMSsxU1JYU1lMcFZ1UkxqQ0RBeDU4YXk2dXo3Y0Ji?=
+ =?utf-8?B?N3hrUVo1VUFWZE8zamlYSEFGSStzV1R5QUlyVTZVY0dyMXY2d2pkQjVOZnhJ?=
+ =?utf-8?B?Ry9kSVpSalV1UWZEOTRFSHFSdkVndXEvR2cwR2lqQVFXdkU0ZlFJaWlwb1cw?=
+ =?utf-8?B?dXNKckgrMkJPRXlSc2pkYVhVV2JlNXYxVXg2TVFPc0J2WkpCc3VNMG51Wkpq?=
+ =?utf-8?B?akhqUnJPZDdPOENMY2VGMGRYWnFCbVRaTU5rVTBGUnoxcDhEWEkrNGdOT3BK?=
+ =?utf-8?B?RzVIdW9HZnF6TVZyTWdBZlF6Z2NORncvQUF4MmFMR0tqTDN4QWg4R1YzQnZI?=
+ =?utf-8?B?c3RJSGpWRkp1MFpkejQyb3V5TTV6V1Y2T1IvSDIzNGpKT3ZTQzlZM2w0Qk9r?=
+ =?utf-8?B?bmIxdTBQL2xodzA1UiszQXJqZVpWalFCWmh5Um1KaVFDOWR5dzhRNzJuTkp2?=
+ =?utf-8?Q?ZvXOwPXbE2ehJc7Q4k?=
+X-OriginatorOrg: Nvidia.com
+X-MS-Exchange-CrossTenant-Network-Message-Id: 33c041b6-1795-46fd-3d8b-08df64e2c0a5
+X-MS-Exchange-CrossTenant-AuthSource: DM4PR12MB5248.namprd12.prod.outlook.com
+X-MS-Exchange-CrossTenant-AuthAs: Internal
+X-MS-Exchange-CrossTenant-OriginalArrivalTime: 28 Dec 2026 13:01:57.0443
+ (UTC)
+X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
+X-MS-Exchange-CrossTenant-Id: 43083d15-7273-40c1-b7db-39efd9ccc17a
+X-MS-Exchange-CrossTenant-MailboxType: HOSTED
+X-MS-Exchange-CrossTenant-UserPrincipalName: rhqk/OUswX6TcRkORjjwB5a5y4P1zwb5hCzovHaatoj91A8a0o8ixaniSjgLLr2v
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: CY5PR12MB6454
 
+On 27/12/2026 5:52, Danish Khateeb wrote:> diff --git
+a/net/ipv4/udp_offload.c b/net/ipv4/udp_offload.c
+> index 8c77f6f95fb1..efd69bf2836a 100644
+> --- a/net/ipv4/udp_offload.c
+> +++ b/net/ipv4/udp_offload.c
+> @@ -485,8 +485,9 @@ struct sk_buff *__udp_gso_segment(struct sk_buff *gso_skb,
+>  	unsigned int sum_truesize = 0;
+>  	struct sk_buff *segs, *seg;
+>  	struct udphdr *uh;
+> -	unsigned int mss;
+> +	unsigned int mss, len;
 
+Small nit: you broke the xmas tree.
 
-On 12/26/26 6:47 PM, James Sawyer wrote:
-> Hi Eric,
-> 
-> Since v6.16, a loopback TCP receiver that uses small reads is much
-> slower with the default tcp_rmem. I bisected it to
-> 
->   d59fc95be9d0 ("tcp: remove zero TCP TS samples for autotuning")
-> 
-> This is that commit against its parent ea33537d8292, with the same
-> config, in a KVM guest on a Xeon E5-2698 v3. One sender does 1 MB
-> writes, one receiver does fixed-size reads, each pinned to its own CPU.
-> Median Gbit/s of 20 runs over two boots, and median final sk_rcvbuf:
-> 
->   read size                    parent         d59fc95be9d0
->   4K                           30.9  1365K    19.3   331K
->   16K                          39.0  4015K    25.8   419K
->   64K                          38.9  7411K    34.1   582K
->   4K, tcp_rmem[1] = 1 MB       30.9  1260K    30.7  1061K
->   4K, tcp_timestamps = 0       17.4   329K    21.8   395K
-> 
-> On the slow kernel the 4K reader is only 74% busy and sleeps about 1.2
-> times per MB. On the parent it is 100% busy and almost never sleeps.
-> 
-> Mainline is still affected. In an arm64 guest, 4K reads, 10 runs each:
-> 
->   ea33537d8292                                   116.8 Gbit/s
->   d59fc95be9d0                                    70.5
->   a79543c10b20 (mainline, 24 Dec)                 75.2
->   a79543c10b20, zero TS delta counted as 1 ms    121.5
-> 
-> What I think happens: before the commit, a zero timestamp delta gave a
-> 1 ms RTT sample, so tcp_rcv_space_adjust() looked at about 1 ms worth of
-> copied data. Now it uses the window based estimate, about 3 us here.
-> In a trace of 12000 decisions on mainline, copied - inq never exceeded
-> rcvq_space.space, so sk_rcvbuf stayed at 128K. The parent is just as
-> slow with timestamps off, which fits: it has no 1 ms sample then.
-> 
-> So loopback was fast because of a wrong RTT sample, and I am not asking
-> for a revert. The smaller buffers are clearly intended, and with a
-> receiver that does heavy work per read, a larger buffer gained nothing
-> in my tests. But here the receiver drains the queue and then sleeps, and
-> the buffer still does not grow.
-> 
-> netperf shows it as well:
-> 
->   netperf -H 127.0.0.1 -t TCP_STREAM -l 2 -T 1,2 -- -m 1M -M 4K
-> 
-> On a 7.0.14 arm64 guest, six runs each, this gives 57 to 84 Gbit/s with
-> the default tcp_rmem and 84 to 96 with tcp_rmem[1] = 1 MB.
-> 
-> It is not only a VM effect. On the same Xeon without a VM, running a
-> patched 7.3.10 (xanmod), 4K reads get 6.9 Gbit/s with tcp_rmem[1] at
-> 128K and 19.6 with 1 MB. I have no before/after numbers without a VM.
-> 
-> A veth pair between two namespaces does not show it: on the 7.0.14
-> guest, 4K reads give 80.5 Gbit/s with the default tcp_rmem and 82.2 with
-> 1 MB, against 71.5 and 85.3 on loopback in the same run (medians of six
-> 1 second runs).
-> 
-> I only tested single flows, and no real NIC. The commit was also
-> backported to v6.12.35 and v6.15.4, which I have not tested.
-> 
-> Is this an acceptable cost for loopback, or should the receive buffer
-> still grow when the reader keeps emptying the queue? I can test patches
-> and send my test program.
-> 
-> #regzbot introduced: d59fc95be9d0
-> 
-> I used an AI assistant (Claude) for the bisection, the testing, the
-> analysis and this mail.
-> 
-> Thanks,
-> James
+>  	bool copy_dtor;
+> +	__wsum partial;
+>  	__sum16 check;
+>  	int ret = 0;
+>  	u16 newlen;
+Other than that:
 
-
-possible solution is that we ignore one mss in inq.
-
-
-diff --git a/net/ipv4/tcp_input.c b/net/ipv4/tcp_input.c
-index ac236ec958a8..e21f5fc22f9e 100644
---- a/net/ipv4/tcp_input.c
-+++ b/net/ipv4/tcp_input.c
-@@ -1021,6 +1021,7 @@ void tcp_rcv_space_adjust(struct sock *sk)
-        copied = tp->copied_seq - tp->rcvq_space.seq;
-        /* Number of bytes in receive queue. */
-        inq = tp->rcv_nxt - tp->copied_seq;
-+       inq -= min_t(int, inq, inet_csk(sk)->icsk_ack.rcv_mss);
-        copied -= inq;
-        if (copied <= tp->rcvq_space.space)
-                goto new_measure;
+Reviewed-by: Gal Pressman <gal@nvidia.com>
+Tested-by: Gal Pressman <gal@nvidia.com>
