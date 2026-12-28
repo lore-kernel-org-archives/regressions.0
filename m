@@ -1,105 +1,72 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=170.10.129.124
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.69
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798480238;
-	b=Wm1/PkNjqcGNjFeMHVmREdF0rh4zLUxPpK27Kku9jM3e1LbWuv4aBXF1i37kwFS/bYIg
-	 n8rp6PLWtSKbqizy5l6L0H/lA/8s5LL6Ra0c86rXEsjIloRW+VJEz9Xv9HT2XtnYrjKdf
-	 SBlOkv+9DZwFJc6cuRGm03XxWihjPoxgtaVVqDno21YeTauosBytqtvxm9o8mWOwkzQqQ
-	 3iMVoJFxr+0t2fI0R+cKWwv9Rg8NKB326flrehXLhc905gCHP4ChD2/E4iUTZc9zMgo5q
-	 rHqnunjFO1NkOIANQTnedVWJTzrok/vNlluOtczr86zQnhKM+8UY+HKluN8/OMPA73w==
+	t=1798480562;
+	b=YkVjOdYkjOQHeQAXOzJ6Y+9SAmd6G5qmdQ4oCmjIN+VrzFeJTP9e2XWyLZWHbjKHNmaR
+	 d6eXeZGhWyqMvCei0OLvvRFCO+clYqeD1kcPKCN/id9CsVGAwt5wFLQm1Kx3dOZ2A9U7Y
+	 OFEKPDDZ9aRGPghPzbYhg90xNwXpzVt0V/6gM5IwOL3UACLDkVoXT/uV5LU+6esi4Jqn6
+	 tSFP5ALYQQpY+zNbpgVHcoataYzJJWv6l8Xz32Doc10JTN13F5qOa1p0DPE9hB1YCoSWx
+	 XWGKTa5URn8iGagIBRapV6xBT+bhK50Go3IxdQ1vkxL3y2e4hzHAja6J+eycdKAzmzQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798480238;
-	h=DMARC-Filter:DKIM-Signature:Received:X-MC-Unique:
-	 X-Mimecast-MFC-AGG-ID:Received:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
-	 X-Received:Received:Message-ID:Subject:From:To:Cc:Date:In-Reply-To:
-	 References:User-Agent:MIME-Version:X-Mimecast-Spam-Score:
-	 X-Mimecast-MFC-PROC-ID:X-Mimecast-Originator:Content-Type:
-	 Content-Transfer-Encoding;
-	bh=ab6OKgv2zQhHwbw44dxOazeY9BLZMxmDeoTY4LYfBcU=;
-	b=C+/5bM9+mP1h5ju35FoSbptuBaV7A14uPUX6Pddn1kAPSd9f8AlLd6kH6goxSzPCX86c
-	 pMVTX2YmQ5220yi3ZZPIjq3fDlG8ON0LZLuDgPEcdbkPYJscSTic5oUTnN0W/jLznSSb0
-	 mU9WEsUKVTpg74ZkrootRwJOfTStT86TMM4hHpwQ7wJ+1iRtkq/gvqVs2fjFoNQqGiIpl
-	 uPjvH67mr6EVkhwyE8G0el9bUJSH357IipZj4/bejstYdTW4MDNl43mzYcE+3k3WPM9lm
-	 c8+l2pn4OG+SsljLGOOM/hPb/FHiv3ZNaL1Ly275egRTfpQranA+wWfUDjkq+IzFTEw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798480562;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Received:Date:Mime-Version:
+	 X-Mailer:Message-ID:Subject:From:To:Cc:Content-Type;
+	bh=V4roHs3tpdcEQM10WLsDNjuTnvM23Bbw8hhUPEIs3o8=;
+	b=DkuJKOEBhQ6Ml8m3ybGbagqlNfAYO9qXj3qvLSMBX3TZsVDy4wRm0uNr08J24kvcI7bl
+	 C5WjdA2Y4o64hfGRV2MNF7h4AvaHQNeI5LEBPhx8oB/ZW5BQ2TvZFMa2TJ9GsEt7rKhnF
+	 q4TrP89u7NW6WUyl28TAMULGFNapFNNMQrGSU2Qw3FyiSCzMurC+YHInjhPRZMWpl7z/5
+	 o7IX3QBl2dUpXmFd+gYiuFfBv2HGz0BE+UOIyvToQ8rnUgOJsjtkf1o78OiBPHvJVTk1Y
+	 40p0Wy/ksu96+EYs2qfsbh8KECzBTICJEFpXh1FPRYh7Rmqpf3URNAs8EIQEAPTSl3Q==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=redhat.com;
-	spf=pass smtp.mailfrom=redhat.com;
-	dkim=pass header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=ODoXI6M4;
-	arc=none smtp.remote-ip=170.10.129.124
-Received: from us-smtp-delivery-124.mimecast.com (us-smtp-delivery-124.mimecast.com [170.10.129.124])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	dmarc=pass header.from=google.com;
+	spf=pass smtp.mailfrom=flex--rkolchmeyer.bounces.google.com;
+	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=pyFo+PaE;
+	arc=none smtp.remote-ip=74.125.82.69
+Received: from mail-dl1-f69.google.com (mail-dl1-f69.google.com [74.125.82.69])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A76A8606A31F
-	for <regressions@lists.linux.dev>; Mon, 28 Dec 2026 17:50:37 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A76A8606A31F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=redhat.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=redhat.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5739B606A335
+	for <regressions@lists.linux.dev>; Mon, 28 Dec 2026 17:56:02 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 5739B606A335
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=google.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=flex--rkolchmeyer.bounces.google.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=ODoXI6M4
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=redhat.com;
-	s=mimecast20190719; t=1798480236;
-	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
-	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
-	 content-transfer-encoding:content-transfer-encoding:
-	 in-reply-to:in-reply-to:references:references;
-	bh=ab6OKgv2zQhHwbw44dxOazeY9BLZMxmDeoTY4LYfBcU=;
-	b=ODoXI6M4z1zDSMShtmnY9s2WstjTik3iT2pgFCbXsvZ0UTuaJvC5dqtGjediuOOq5i1DV2
-	pt5IkNgtyXtCjk5jk/70HniIlheLxXSADf3pXK5VZ6px/SQ88w0lcX7gxOF+nrIJGHU3S7
-	KhdBuZACorMijEy9Z3jusY6keErrPz8=
-Received: from mail-qk1-f199.google.com (mail-qk1-f199.google.com
- [209.85.222.199]) by relay.mimecast.com with ESMTP with STARTTLS
- (version=TLSv1.3, cipher=TLS_AES_256_GCM_SHA384) id
- us-mta-349-AahMtxk1Na2AHdJMj0LWWw-1; Mon, 28 Dec 2026 17:50:33 +0000
-X-MC-Unique: AahMtxk1Na2AHdJMj0LWWw-1
-X-Mimecast-MFC-AGG-ID: AahMtxk1Na2AHdJMj0LWWw_1798480233
-Received: by mail-qk1-f199.google.com with SMTP id af79cd13be357-9528b562a8eso672986685a.3
-        for <regressions@lists.linux.dev>; Mon, 28 Dec 2026 09:50:33 -0800 (PST)
+	dkim=pass (2048-bit key, unprotected) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=pyFo+PaE
+Received: by mail-dl1-f69.google.com with SMTP id a92af1059eb24-1c04a487203so11763010c88.1
+        for <regressions@lists.linux.dev>; Mon, 28 Dec 2026 09:56:02 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=google.com; s=20260707; t=1798480561; x=1799085361; darn=lists.linux.dev;
+        h=content-type:cc:to:from:subject:message-id:mime-version:date:from
+         :to:cc:subject:date:message-id:reply-to:content-type;
+        bh=V4roHs3tpdcEQM10WLsDNjuTnvM23Bbw8hhUPEIs3o8=;
+        b=pyFo+PaEdLP1seAN3BQT6nD3gxoAy9CLFA+HmcGod7uPWoEaT1FtyG9UfLsdQVmkxy
+         nC/qQfu4fFydYyd2SEL5xQYqqmoE8X1utfoTWDWB/yycJj6dl/3Bu1fGi6m8xEhzSW6B
+         hY0W3mhTStilBe/YZr0ZM96AoLBXYQgke6/eStYGiNH+WHqqwV0NRezDAtJeHCCpppw6
+         lw5m5EQNW0H65cbW1o/PTf+jJM9BX14/lffmeqtMORc1I9exnmLz+sNpAtK4nTRSFtQo
+         C+niX4MsCKkAlwWfnR5oPI5FsjNNtK/RM/p5CN8GfewXi6r/xE+jXUhL01WOCznqrjFQ
+         Tc/Q==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798480233; x=1799085033;
-        h=mime-version:user-agent:content-transfer-encoding:content-type
-         :references:in-reply-to:date:cc:to:from:subject:message-id:x-gm-gg
+        d=1e100.net; s=20260707; t=1798480561; x=1799085361;
+        h=content-type:cc:to:from:subject:message-id:mime-version:date
          :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=ab6OKgv2zQhHwbw44dxOazeY9BLZMxmDeoTY4LYfBcU=;
-        b=iORj3iRyQeVcbMEpSGHFRKlPi/yCsijB9ucEPZAjqsVn9PgOitzV1IOpmAlgZ5TvpJ
-         IalMr1DN+ZmQZnhpfYPoCktGzZMFPsJWW29PrcjYZ41iuhATtX3WlVjlcBNnLMGAI4V8
-         sbSVbciZ0Y4P1S/SQawUTzOcMCpf5u8hle0A9T8uKknA5TW8pVvKKOubOpgqeA+GJ76v
-         8/NFTTZNahizkizqhUOFoNHgaoMeE5xGTmiShvcTf5ynxWMBo68cl3IzuOTetuDn4c8l
-         iMS41OBJqIv7wmALZTze7jJ2k9/amu5dFwbFzH+KKOkSFqo1dcwBB3FeZS0oIeACEjbn
-         rTdA==
-X-Forwarded-Encrypted: i=1; AL+hErGeZL/YDc0sos9RyOpTyApjDO6s2rVB/+3O90kyFJRsm/IlVQ5hrjpgJCTDBSZDMfM1+KLzHxWLSnHhdw==@lists.linux.dev
-X-Gm-Message-State: AB4q+uEdYno75I0uGnmsO/WMMJq1goZThupqlwIEqbWcsL0DNdqrDMz4
-	IR2isrBmi7auvxIA6jrtLrsqUOSLYSDpj7LP1cvcJ+PArS2bqkBbXj6YYdkvgHU87z6y4CG7wJ3
-	NcTcEvv1iN4cD6Aqv2XfdK/hmq94d+JSzZ2pKpPCBNNw8UH6m744s0Bw4Ba79UYNu
-X-Gm-Gg: AZFdTZd7dQYXt+tszk58ZHSyUcKQyVJBUgSe7F0l38dVDCG2wzgjR3oAKdWQXeC57PW
-	UqcH0HOYz7KnVO1rYw1NZ05SqVeTYsI4nQ2QM4Ojj07GPSMyROLxbRvW/acQwWJ8VDW7kYttgXD
-	Yjg8IK1WqoxjOAeWRIqKlOG+nFR1f+jO5qAnheSNI29Wrvo5cYbFhH9b+irAKpijN4Pmc9vzSER
-	bOoSHjBqfNrSN0OZjeYS4KuNY1u7e1xCaoMo8HKcbE27F7ImMd/UgHOHJ3FtsslJk1KVtK81GfC
-	qc0qL0VfiY37fChMD7H/fExXux5tUVARSUfjSTuwsDz4DNbpjs9d9LDRcEg9DI/yPkyfwawMOcB
-	WDZ/hXCLPGB8VU+0qZ2UJpWdUoyjTlYM32dNPsSLN4slByNoewM9fDhcmZKj3QGZGaC7HPUsNE3
-	qL4kKFhIhetYZgHIfvty5Wv0MpsPknmxpcOdIBOcCJo54DW09PTjvzGiQo780QntDT8PAG3tKmP
-	6jG5Iru8891BgQfCkVp2DBqL3QdG2tz
-X-Received: by 2002:a05:620a:1711:b0:94e:55f:763b with SMTP id af79cd13be357-9562c9bd7d6mr4250597485a.52.1798480232676;
-        Mon, 28 Dec 2026 09:50:32 -0800 (PST)
-X-Received: by 2002:a05:620a:1711:b0:94e:55f:763b with SMTP id af79cd13be357-9562c9bd7d6mr4250594685a.52.1798480232223;
-        Mon, 28 Dec 2026 09:50:32 -0800 (PST)
-Received: from [192.168.1.108] ([47.14.99.77])
-        by smtp.gmail.com with ESMTPSA id af79cd13be357-9659dc0e2d7sm166355585a.42.2026.12.28.09.50.30
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Mon, 28 Dec 2026 09:50:31 -0800 (PST)
-Message-ID: <e902e281f1f01c9f4f795981acf04d9cb45aa7b6.camel@redhat.com>
-Subject: Re: [PATCH 0/4] nvme-pci: align small PRP lists on four more
- controllers
-From: Laurence Oberman <loberman@redhat.com>
-To: Peter Jung <ptr1337@cachyos.org>, linux-nvme@lists.infradead.org
-Cc: Keith Busch <kbusch@kernel.org>, Jens Axboe <axboe@kernel.dk>, Christoph
- Hellwig <hch@lst.de>, Sagi Grimberg <sagi@grimberg.me>,
- regressions@lists.linux.dev
-Date: Mon, 28 Dec 2026 12:50:30 -0500
-In-Reply-To: <20261228161632.188571-1-ptr1337@cachyos.org>
-References: <20261228161632.188571-1-ptr1337@cachyos.org>
-User-Agent: Evolution 3.60.2 (3.60.2-3.fc44)
+        bh=V4roHs3tpdcEQM10WLsDNjuTnvM23Bbw8hhUPEIs3o8=;
+        b=qcNRnORNLQfa4XtJv2i/klwayUQ6sRkItNx9pRsZXL+dOqCRJUZsPpma9mZYjN+2/X
+         yoyIfcBoHAOwYVoCtxhcmq/ApaSBCVi3QvCACnDpX01w7mzvMi1FI5xTKGpFWiwsp9uh
+         qyZMuG9sToBMDl8xGcEq/GVNOW47Q6dDPUq51TBs0kW8HpE3f6PB37pVPTmKrExjjvIu
+         eQpwiuDxoGsv0PtPKQ27/f2DvuZUwaYsuNSNUXo4Yfa3TZccp2Sb64qXF5cX8zgkQ8tc
+         +uekzVcmPYKYMyUBW1mXxIk/RTVtpAi8qEOogxrrBizvIYGNOu3kvNGYekmI83fNIQT8
+         O4RQ==
+X-Forwarded-Encrypted: i=1; AL+hErFi8e5d5flND2BffW6/hlNtbm0PBsQiAfAYCrMUAK/qjvZzjzRkjQ7MOOCRXS/cBGGCfwBdLFyYtOMewg==@lists.linux.dev
+X-Gm-Message-State: AB4q+uEhwBiDxzomOY+MnUFbRd7JUq4WY486HfKuJAtcybYA3Xv2+oSu
+	NQZ7PI1nmCemD+N00hEnrcOCKHrJSDzM87UYPM7RW55DexgTE9npcMnSCkkaAce0Vcay70DySCc
+	OBe1RJGhwDOzRFCtqkhB0Hy4a
+X-Received: from dlbqw4-n1.prod.google.com ([2002:a05:701a:8144:10b0:1b6:208d:e939])
+ (user=rkolchmeyer job=prod-delivery.src-stubby-dispatcher) by
+ 2002:a05:7022:29c:10b0:1b7:8073:c168 with SMTP id a92af1059eb24-1c9b6883c87mr19429317c88.6.1798480561107;
+ Mon, 28 Dec 2026 09:56:01 -0800 (PST)
+Date: Mon, 28 Dec 2026 09:54:40 -0800
 X-Mailing-List: regressions@lists.linux.dev
 List-Id: <regressions.lists.linux.dev>
 List-Post: <mailto:regressions@lists.linux.dev>
@@ -108,67 +75,61 @@ List-Subscribe: <mailto:regressions+subscribe@lists.linux.dev>
 List-Unsubscribe: <mailto:regressions+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:regressions+owner@lists.linux.dev>
 Precedence: list
-MIME-Version: 1.0
-X-Mimecast-Spam-Score: 0
-X-Mimecast-MFC-PROC-ID: AA-nH7_DeYL9KelqHv4Uyl6lc78aoOt4uLmP_5CGOSk_1798480233
-X-Mimecast-Originator: redhat.com
+Mime-Version: 1.0
+X-Mailer: git-send-email 2.98.0.rc2.307.g244b56dba8-goog
+Message-ID: <20261228175443.1531068-1-rkolchmeyer@google.com>
+Subject: [REGRESSION] memcg: inflated memory.current and OOM kills on 64K
+ kernels after f735eebe55f8
+From: Robert Kolchmeyer <rkolchmeyer@google.com>
+To: linux-mm@kvack.org, cgroups@vger.kernel.org
+Cc: Shakeel Butt <shakeel.butt@linux.dev>, Andrew Morton <akpm@linux-foundation.org>, 
+	Johannes Weiner <hannes@cmpxchg.org>, Michal Hocko <mhocko@kernel.org>, 
+	Roman Gushchin <roman.gushchin@linux.dev>, Muchun Song <muchun.song@linux.dev>, 
+	regressions@lists.linux.dev, Robert Kolchmeyer <rkolchmeyer@google.com>
 Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
 
-On Mon, 2026-12-28 at 17:16 +0100, Peter Jung wrote:
-> Hi Keith,
->=20
-> Following up on the 7.4 regression reports, here are four PCI
-> IDs for which users saw the IOMMU faults stop with dmapool_align_512.
-> Each patch adds one entry and leaves the default alignment alone.
->=20
-> The clearest trace is from the Intel 670p. All 60 logged faults
-> came from reads with a full PRP list at offset 0xf00. With the
-> quirk enabled, that offset disappeared and the faults stopped.
-> The ADATA test also reproduced the problem with a 128 KiB read
-> when the buffer started 512 bytes into a page.
->=20
-> Dmitry Bakhmatov already posted the UMIS 1cc4:6c14 fix. The
-> SN8100 and FURY Renegade G5 still need a comparison that shows
-> the quirk helps, so I've left them out.
->=20
-> The hardware results come from the linked reports. The NVMe PCI
-> driver was built for x86-64 with W=3D1 after each patch, and the
-> compiled PCI ID table was checked against the original.
->=20
-> Thanks,
-> Peter
->=20
-> Link: https://lore.kernel.org/linux-nvme/azKHUPuxkPwG0A8J@kbusch-mbp/
-> Link:
-> https://lore.kernel.org/linux-nvme/CAB6ZMDzz8V1Jw0v9z8eVYz=3DcScD+GyXrX07=
-ggjerMOtDGuv65g@mail.gmail.com/
->=20
-> Peter Jung (4):
-> =C2=A0 nvme-pci: add NVME_QUIRK_DMAPOOL_ALIGN_512 for Intel 670p
-> =C2=A0 nvme-pci: add NVME_QUIRK_DMAPOOL_ALIGN_512 for Kingston NV2
-> =C2=A0 nvme-pci: add NVME_QUIRK_DMAPOOL_ALIGN_512 for Kingston NV3
-> =C2=A0 nvme-pci: add NVME_QUIRK_DMAPOOL_ALIGN_512 for ADATA LEGEND 800
->=20
-> =C2=A0drivers/nvme/host/pci.c | 8 ++++++++
-> =C2=A01 file changed, 8 insertions(+)
->=20
-> base-commit: 19ccdec18fd37b0d8444f1eccf231f2e344450a2
+Hi all,
 
-Hi Peter,
+We hit a regression after upgrading high-CPU 64K page systems from 6.12 to
+6.18 (also observed on 7.0), pointing to commit f735eebe55f8 ("memcg:
+multi-memcg percpu charge cache").
 
-The series looks good to me. A few comments:
+Environment & workload
+----------------------
+- High-CPU ARM64 nodes (72 to 352 CPUs) running 64K page kernels
+- Standard Kubernetes containers under cgroup v2 with small memory limits
 
-- Patch 4: "which was 128 KiB before enabling the quirk" reads as if
-the   quirk changes the request limit. Maybe just say that the queue
-limit was 128 KiB.
+Before / after observations (6.12 vs. 6.18)
+-------------------------------------------
+1. Higher memory.current without a matching change in memory.stat:
+   On identical hardware and workloads, system containers reported a mean
+   memory.current of ~78 MiB on 6.12 versus ~282 MiB on 6.18, while
+   memory.stat remained unchanged.
 
-- There is also a report of an NV2 with ID 2646:501d in omarchy issue
-  24197. That can be a separate patch once someone has tested it with
-  the quirk.
+2. OOM kills on small-limit containers:
+   - In production, a container with memory.max=50M was OOM-killed on ~96% of
+     nodes over 24 hours on 6.18, compared to 0 OOM kills on 6.12.
+   - In a local repro on a 72-CPU ARM64 64K page machine running 6.18, a
+     container with memory.max=50M was OOM-killed while actual memory usage
+     was ~29 MiB.
 
-For the series:
-Reviewed-by: Laurence Oberman <loberman@redhat.com>
+Reproducer
+----------
+On a 72+ CPU 64K page host, run a long-lived process in a cgroup v2 with
+memory.max=50M using ~25-30 MiB of memory while scheduled across CPUs on a
+lightly loaded system. memory.current climbs to 50 MiB and triggers OOM while
+memory.stat stays near actual usage.
 
-Regards,
-Laurence
+Workaround
+----------
+Setting NR_MEMCG_STOCK back to 1 on 64K page kernels (restoring pre-6.16
+behavior) eliminated the production OOM kills and brought memory.current
+reporting back in line with 6.12. We're currently carrying this change in our
+kernels to avoid this regression.
+
+Happy to provide any additional details if helpful.
+
+Thanks,
+Robert
+
+#regzbot introduced: f735eebe55f8
