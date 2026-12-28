@@ -1,94 +1,44 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=148.163.158.5
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798451437;
-	b=iL9Onvk4hAALb0P+Y3vxks1GGBpIjePX4LSoxFziXe3XmsQDiBp1q7fwmi8b+jmNmnBL
-	 FimqY64sMbvOavodvDPVBDYmmVKY/vCifAStqpKgblmN+fEl+ugcs7dnB5RCVw4cKlhhl
-	 LyYNa1gERhqp8oMG7qovB3+cP3f5MvklycNqPrlwthb7BDtOLGf75l6XhAljPdbaR241H
-	 2lbA+QjvNY1w/0qb6FD454Mv90onpb/PITs8+m/WOnRsdnNlPy9PMzPNbQsTgqFXMdEm4
-	 0ihRrvM1ilb+GYEnSa9mCoFSUPV+2ihe3JnpK4fZpQPmd8qm0fnNStEodRlD+fVAp3A==
+	t=1798455245;
+	b=VN/dY11SXgYbT3C4r29KuvEeOwx/n8fSS+V4u7Q8cSP9Qn3QsiPYe3sdZ+N02BLDbHzI
+	 +fNUxZKnoT+Fo1QyDDDacVBQ2YvesvGJzB3/j/uRKHIh8v9dM4LMFwaQn4SVekc4NIpJh
+	 UJWv0gbarQ/TENG5Bo1yp1E7rMevVutQ6C1HOTP5jL+MoUnAyu0I/O5UUEWflSTFO3Zag
+	 bfZUXO50u278Twa2uBDAvRx40PChRf9AbpOkorD2DVSfmAmoypQH5rwJ+YqcVAJMn3SmP
+	 +YDOLXVTrp8raxnOiDwuqOehQT1IbY6Wt01nenEsaRLoe8x72yudtK9fAfoBTO/4myw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798451437;
-	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:Received:
-	 Received:Received:Received:Received:Date:From:To:Cc:Subject:
-	 Message-ID:References:MIME-Version:Content-Type:Content-Disposition:
-	 In-Reply-To:X-TM-AS-GCONF:X-Proofpoint-Reinject:
-	 X-Proofpoint-ORIG-GUID:X-Proofpoint-Spam-Info:
-	 X-Proofpoint-Spam-Details-Enc:X-Authority-Analysis:X-Proofpoint-GUID:
-	 X-Proofpoint-Virus-Version:X-Proofpoint-Spam-Details;
-	bh=H3WKSEv9o6d1Upp3N60IMobO2y6UUXr8IkFgzUboGtY=;
-	b=omYDcRER/XDDHuImio1FnDD1F+hEfnLEzqAyngSvbX9K+d0+81x+lv9bLR5uTgapb46T
-	 v1UCpq+ieDuyBohIt/5VExls3DXBhPufswJErBhjf3KipF4EI8ARvHAcxGdCTKBMVM+Uk
-	 ofQW2ELqusiDwl7jYt/3iONdJmiX0KPSJxH5qvBePVOJdDjart/37LSq9Uf9SjfdrYDIM
-	 GpLsM3Z7UxQXYOlQVHfrk6kfENKLK1Hx9x6DiZxUZKjRHEg3F+kqPB4U8+GYHvOMmycMr
-	 4Q9cfMrFJyofi6HmZm5RIYUno0JzofqO1SLrH/X0Qb+9e8r9xWqyplhmiB8WnmyXyqQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798455245;
+	h=Received:DKIM-Signature:Mime-Version:Content-Type:Date:Message-Id:To:
+	 Subject:Cc:From:X-Mailer:References:In-Reply-To;
+	bh=gjTSoVH5nbwPrt1XLBUiYjxz4zvaO13nuTtHQRFhucI=;
+	b=thRgLP3d3wZIlLDs75NikaJxFdRRDYCTpBbyW1DoHUsI4FhUBTye3HS3dMLbyiK8iRWn
+	 xxlcQLmw7f2g9RDQ3kc97yCzx5Y2z4XOXa+zrezWi/YTPV9P7kcg9H0FuNGpzf5oNgowe
+	 AmdhadWqBXNDBBpTYoz1VK0WRaySBUaXOxadW8gYspmSs5MvvSw/D5hfWFIOvJZ1aonNj
+	 BIxqevPAqwR1vusEcJ331SMW8qvBfyLQrLEmNwnP2z8BbFGr+V7YwNHgdKliX7++gwgrE
+	 YDRbapMZrPkiTDHnG7AVCPbJxCx4nrDHlgeVAa4mcHeks/pVIGtrJIEOv5QXSpQKHVQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linux.ibm.com;
-	spf=pass smtp.mailfrom=linux.ibm.com;
-	dkim=pass header.d=ibm.com header.i=@ibm.com header.a=rsa-sha256 header.s=pp1 header.b=JK8bs8Kw;
-	arc=none smtp.remote-ip=148.163.158.5
-Received: from mx0b-001b2d01.pphosted.com (mx0b-001b2d01.pphosted.com [148.163.158.5])
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=C25YpPBT;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 55463606A31F
-	for <regressions@lists.linux.dev>; Mon, 28 Dec 2026 09:50:37 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 55463606A31F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.ibm.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.ibm.com
+	by smtp.subspace.kernel.org (Postfix) with UTF8SMTPS id 82CB7606A31F;
+	Mon, 28 Dec 2026 10:54:05 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=ibm.com header.i=@ibm.com header.a=rsa-sha256 header.s=pp1 header.b=JK8bs8Kw
-Received: from pps.filterd (m0360072.ppops.net [127.0.0.1])
-	by mx0a-001b2d01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6BS80QAX352252;
-	Mon, 28 Dec 2026 09:50:19 GMT
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=ibm.com; h=cc
-	:content-type:date:from:in-reply-to:message-id:mime-version
-	:references:subject:to; s=pp1; bh=H3WKSEv9o6d1Upp3N60IMobO2y6UUX
-	r8IkFgzUboGtY=; b=JK8bs8Kw4dhqjdL2aH4uavj1DNTNNu0QrPYV9iRulJrdoO
-	CiBzDEmxGkop+wcr3KBxZ/rFV4oCrJ2wC3Zoa1N0Wtgrd8wj8Idphy4TjWqyeuWe
-	7r/EdwEPU1ZgCQ+d8edFPMQnXepHkeXFx+OkOiY/a2HV8QKBh4JN6Wb3a5vLqjjl
-	plSlLdXTvTNl9VgBvlpDSLyuxiRtPVgeaiqH6NamMzd86GckpPAdQWr7t/8n2v5N
-	ATCTPHD7+Q5Uf6XPJdRCsas+YEPKmbe0rcs9qG0DU6DL67DL8A6suiBpRr05k60s
-	DqIWqLLgNORFyx23GWzPeOW2gJLoBE4ngUovcvqA==
-Received: from ppma11.dal12v.mail.ibm.com (db.9e.1632.ip4.static.sl-reverse.com [50.22.158.219])
-	by mx0a-001b2d01.pphosted.com (PPS) with ESMTPS id 4jt57up2sx-1
-	(version=TLSv1.3 cipher=TLS_AES_256_GCM_SHA384 bits=256 verify=NOT);
-	Mon, 28 Dec 2026 09:50:18 +0000 (GMT)
-Received: from pps.filterd (ppma11.dal12v.mail.ibm.com [127.0.0.1])
-	by ppma11.dal12v.mail.ibm.com (8.18.1.11/8.18.1.11) with ESMTP id 6BS7ng7H1087965;
-	Mon, 28 Dec 2026 09:50:18 GMT
-Received: from smtprelay07.fra02v.mail.ibm.com ([9.218.2.229])
-	by ppma11.dal12v.mail.ibm.com (PPS) with ESMTPS id 4jttkyksm0-1
-	(version=TLSv1.2 cipher=ECDHE-RSA-AES256-GCM-SHA384 bits=256 verify=NOT);
-	Mon, 28 Dec 2026 09:50:17 +0000 (GMT)
-Received: from smtpav02.fra02v.mail.ibm.com (smtpav02.fra02v.mail.ibm.com [10.20.54.101])
-	by smtprelay07.fra02v.mail.ibm.com (8.14.9/8.14.9/NCO v10.0) with ESMTP id 6BS9oG6j49807822
-	(version=TLSv1/SSLv3 cipher=DHE-RSA-AES256-GCM-SHA384 bits=256 verify=OK);
-	Mon, 28 Dec 2026 09:50:16 GMT
-Received: from smtpav02.fra02v.mail.ibm.com (unknown [127.0.0.1])
-	by IMSVA (Postfix) with ESMTP id 2CB0C20043;
-	Mon, 28 Dec 2026 09:50:16 +0000 (GMT)
-Received: from smtpav02.fra02v.mail.ibm.com (unknown [127.0.0.1])
-	by IMSVA (Postfix) with ESMTP id 490E920040;
-	Mon, 28 Dec 2026 09:50:02 +0000 (GMT)
-Received: from li-dc0c254c-257c-11b2-a85c-98b6c1322444.ibm.com (unknown [9.39.24.58])
-	by smtpav02.fra02v.mail.ibm.com (Postfix) with ESMTPS;
-	Mon, 28 Dec 2026 09:50:01 +0000 (GMT)
-Date: Mon, 28 Dec 2026 15:19:59 +0530
-From: Ojaswin Mujoo <ojaswin@linux.ibm.com>
-To: Zhang Yi <yi.zhang@huaweicloud.com>
-Cc: haru@ten.jp, "Theodore Ts'o" <tytso@mit.edu>,
-        Andreas Dilger <adilger.kernel@dilger.ca>,
-        Baokun Li <libaokun@linux.alibaba.com>, Jan Kara <jack@suse.cz>,
-        "Ritesh Harjani (IBM)" <ritesh.list@gmail.com>,
-        "Jose Fernandez (Anthropic)" <jose.fernandez@linux.dev>,
-        linux-ext4@vger.kernel.org, linux-kernel@vger.kernel.org,
-        regressions@lists.linux.dev
-Subject: Re: [PATCH v3 00/14] ext4: fix endio zeroout corruption by tracking
- to-be-converted unwritten IOs
-Message-ID: <azIwxz8_Zse8HAaT@li-dc0c254c-257c-11b2-a85c-98b6c1322444.ibm.com>
-References: <20261220-ext4-endio-zero-bug-v3-0-4c55cd5fb5ae@linux.ibm.com>
- <20261225213152.13218-1-haru@ten.jp>
- <b8138e92-fe58-49fa-9fd7-db671e56cadb@huaweicloud.com>
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=C25YpPBT
+Received: by smtp.kernel.org (Postfix) with UTF8SMTPSA id 96CDA1F000DA;
+	Mon, 28 Dec 2026 10:54:04 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1798455245;
+	bh=gjTSoVH5nbwPrt1XLBUiYjxz4zvaO13nuTtHQRFhucI=;
+	h=Date:To:Subject:Cc:From:References:In-Reply-To;
+	b=C25YpPBT7yzmwy79HFCkH34bl9grlPRoVtHoDuF1XN2JqlJ88iUscahUdIHUSO0mH
+	 R1gzUF3ypeWUk82LMoMYBAnMk/bofiEqVD5NPYNYtBRmveVopE7mpXsk/bXWwlvb+m
+	 3y/eLFAF7lpABNNUVRslP6rXEVlGuuanUxxleFwcciniQNeWPNUFpFTK+JklEuENav
+	 /2fY0p0gdFXSB8j12wshuiGZI89fesXJufrMJcZLI4smqwn7tXn52pcgPxFuWZ5kP4
+	 XjB+gaBFbyYsmeC95vximgNbY/hRSkgAgMEtbf8s2FrK65dJEFoxLpOrskIQv8ZAFr
+	 lnxnZtzylMg0A==
 X-Mailing-List: regressions@lists.linux.dev
 List-Id: <regressions.lists.linux.dev>
 List-Post: <mailto:regressions@lists.linux.dev>
@@ -97,190 +47,105 @@ List-Subscribe: <mailto:regressions+subscribe@lists.linux.dev>
 List-Unsubscribe: <mailto:regressions+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:regressions+owner@lists.linux.dev>
 Precedence: list
-MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <b8138e92-fe58-49fa-9fd7-db671e56cadb@huaweicloud.com>
-X-TM-AS-GCONF: 00
-X-Proofpoint-Reinject: loops=2 maxloops=12
-X-Proofpoint-ORIG-GUID: wNW3ZrwU75v7pknzz-WL76i0k5J4tiJ2
-X-Proofpoint-Spam-Info: AW1haW4tMjYxMjI4MDAzNiBTYWx0ZWRfX1XZ1VePEMXUo
- bB3jpwAe0YzRTtDy79ODGj/OQlO9H4/aO0X9ozjEc5zrEWOKpriZ67mK7i3YYQyUfNo4v4bB6Ia
- enR8P5YzYYa2V+Y/9kRfG8jB6o2FRZU=
-X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjI4MDAzNiBTYWx0ZWRfX4AMytnir1UKd
- d1oFoVqh2sMgcUEA3JNw5rR2ti9p5O0dGG0T9sISs8q8AHDLvFQN9NWERKiHlhNi08qglAPrIJM
- DdEP2rqZyBfW9mSwnqMAiU2cyzz6tAAhe6VA1isg+A0WGN3B5rmLSoCafvySxrdLE+m+fN8NULU
- Atkl/SOXFnSr34Sy2ZdSAc20XhA/51AnfRhIWX2tfcd+dFSM/5dvCWPOHzQaqS34yXmHE2NVneJ
- g0WBczXUIs4ORhDGr09CJvfQxsWifYPDgGotwflQhc2xoFJwlRcFAjzOIxeFpqFjRgCR+kRTKRi
- wtB0bJfmM940Rwz2jbj1P/yVcNBs+VVnMWKyNFnWu7Zcnf2EzRLBh8/VMh8fOtxnoDG8LuvWWVf
- RKhoEt4w+ZUd/OGP2Hbei22U8lzF+RqLASpCPSEDQJszCmqipxpYMJmbhWjUglieZzdcgPdAlMo
- MHxszVyRMgT3MXL+zZg==
-X-Authority-Analysis: v=2.4 cv=bvTZl0ai c=1 sm=1 tr=0 ts=6b3230db cx=c_pps
- a=aDMHemPKRhS1OARIsFnwRA==:117 a=aDMHemPKRhS1OARIsFnwRA==:17
- a=kj9zAlcOel0A:10 a=pUM-KoujPXoA:10 a=VkNPw1HP01LnGYTKEx00:22
- a=RnoormkPH1_aCDwRdu11:22 a=RzCfie-kr_QcCd8fBx8p:22 a=VwQbUJbxAAAA:8
- a=AiHppB-aAAAA:8 a=sWoroopAmg10tIhCxpgA:9 a=CjuIK1q_8ugA:10
-X-Proofpoint-GUID: nsLRVCRX9jnBWoinFA5QVVU3TD0oc_GM
-X-Proofpoint-Virus-Version: vendor=baseguard
- engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
- definitions=2026-12-28_03,2026-12-23_01,2025-10-01_01
-X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
- phishscore=0 priorityscore=1501 suspectscore=0 adultscore=0 impostorscore=0
- spamscore=0 clxscore=1011 malwarescore=0 bulkscore=0 lowpriorityscore=0
- classifier=typeunknown authscore=0 authtc= authcc= route=outbound adjust=0
- reason=mlx scancount=1 engine=8.22.0-2612040000 definitions=main-2612280036
+Mime-Version: 1.0
+Content-Type: multipart/signed;
+ boundary=76177c365e22653ea5662a48996ebe5f7421a1af098da034bf25a374f314;
+ micalg=pgp-sha384; protocol="application/pgp-signature"
+Date: Mon, 28 Dec 2026 11:54:01 +0100
+Message-Id: <DNWB6BXQ818J.M1Z4U51WV9EI@kernel.org>
+To: "Carlos Caiza" <ccelc7@gmail.com>, "Miquel Raynal"
+ <miquel.raynal@bootlin.com>
+Subject: Re: [REGRESSION] mtd: spi-nor: 5 s stall on every s2idle resume
+ since v7.2
+Cc: "Pratyush Yadav" <pratyush@kernel.org>, "Takahiro Kuwano"
+ <takahiro.kuwano@infineon.com>, "Mika Westerberg" <westeri@kernel.org>,
+ <linux-mtd@lists.infradead.org>, <regressions@lists.linux.dev>,
+ <linux-kernel@vger.kernel.org>
+From: "Michael Walle" <mwalle@kernel.org>
+X-Mailer: aerc 0.20.0
+References: <CAKBaGX3-KW1T0xXXewziRBKPEKuZv3Vb2Jxs=CMfs-M-x9ZvDw@mail.gmail.com>
+In-Reply-To: <CAKBaGX3-KW1T0xXXewziRBKPEKuZv3Vb2Jxs=CMfs-M-x9ZvDw@mail.gmail.com>
 
-On Sat, Dec 26, 2026 at 10:51:07AM +0800, Zhang Yi wrote:
-> Hi Haru,
-> 
-> Thanks for the report and analysis. Before Ojaswin replies, I'd like to
-> share my thoughts for your reference.
-> 
-> On 12/26/2026 5:31 AM, haru@ten.jp wrote:
-> > On Sun, Dec 20, 2026 at 01:50:12PM +0530, Ojaswin Mujoo wrote:
-> >>   Patch 1: disable zeroout, this can be backported by distros as a quick fix
-> > 
-> > Hi Ojaswin,
-> > 
-> > Thanks for working on this.  We build our own 7.3 packages and still hit
-> > the bug on 7.3.11.
-> > 
-> > First the backport.  7.3 is a longterm kernel now, projected EOL October
-> > 2028 [1].  On 18 November you were thinking of patch 1 plus Zhang Yi's
-> > POC fixes for 7.3.y.  Is that still the plan?  If so, could patch 1 get
-> > a stable tag in v4?
-> > 
-> > If it goes that way, please also include the free count change from
-> > his second POC [2].  
-> 
-> 
-> This POC is still pretty rough and can't be merged directly. I'll need
-> to split it into patches, clean it up, and run full testing. Also, since
-> it has context dependencies with Ojaswin's series, I'll send the formal
-> patches once Ojaswin's patch set is mostly ready.
-> 
-> 
-> > It's not in v3, and patch 1 alone wasn't enough for
-> > us.  We do get ENOSPC instead of a silent loss, but we also get it
-> > when blocks that were just freed would have been enough.  And if the
-> > file is opened again after the error was reported once, fsync() returns
-> > 0.  dpkg does it that way: sync_file_range(), result ignored, then
-> > open() and fsync().  When we wrote files like that on 7.3.10, some were
-> > lost and only sync_file_range() ever returned an error.  With the count
-> > change on top, and Jose's exception for EXT4_MB_USE_RESERVED, every
-> > write went through.
+--76177c365e22653ea5662a48996ebe5f7421a1af098da034bf25a374f314
+Content-Transfer-Encoding: quoted-printable
+Content-Type: text/plain; charset=UTF-8
 
-Hi Haru, Zhang
+Hi Carlos,
 
-Yes you would need Zhang's poc over the zeroout disable patch to
-completely fix the corruption and the frequent enospc during endio.
-Although, it feels a bit weird that dpkg skips sync_file_range() errors.
+thanks for the report!
 
-> > 
-> > Now the other two data-loss paths.  Line numbers are fs/ext4/ in v7.4,
-> > and they match a79543c10b20.
-> > 
-> > 1) EDQUOT ends up in the same fallback (extents.c:3512), regardless of
-> > free space.  A sync direct write converts its extent in the writer's
-> > context, so a hard quota limit applies (workers and root are exempt).
-> > If the split needs a tree block and the file owner is at the limit,
-> > dquot_alloc_block() refuses it (mballoc.c:6284), and the rest of the
-> > extent gets zeroed and marked written.  A concurrent direct write still
-> > returns success, but the data read back is zeros.
-> > 
-> > From reading v3, the refused write now fails if there is another
-> > conversion pending in the extent, and its range stays marked (patch 8:
-> > "we just don't clear it at all on dio errors").  After that, any later
-> > write to the rest of the extent that needs a block fails too, even with
-> > nothing in flight.  You called these leftover marks a known trade-off on
-> > 21 December.  That's fair if it takes an I/O error to get them, but at a
-> > quota limit they are not rare.
-> > 
-> 
-> 
-> Yeah, this is definitely a regression. Previously ext4_split_extent()
-> would still do as much zeroout as it could even on EDQUOT, but now that
-> extent splitting happens at I/O completion, we lose that fallback, so
-> EDQUOT cases will see more I/O failures than before after this series.
-> 
-> My idea is to use dquot_alloc_block_nofail() for extent splitting and
-> allow a small overrun of the quota hard limit. I noticed that the
-> delalloc path uses EXT4_MB_DELALLOC_RESERVED and only reserves quota for
-> the data part, so inserting extents in delalloc was already allowed to
-> slightly exceed the hard limit. So I think we can do something similar
-> for the unwritten extent splitting case we're hitting now. Thoughts ?
+On Sat Dec 26, 2026 at 8:14 AM CET, Carlos Caiza wrote:
+> Since v7.2, my laptop freezes for 5 seconds on every resume from s2idle.
+>
+> The cause is b7b63475903c ("mtd: spi-nor: Create a local SR cache"). It
+> reads the status register in spi_nor_init(), which also runs on resume.
+> By then the driver can't reach the Intel SPI controller: soon after boot,
+> the firmware moves BAR 0 back to its own address (0xfe010000), while the
+> driver keeps using the one the kernel assigned (0x4f800000). The driver
+> reads all ones, takes that for a cycle in progress, and waits for the 5 s
+> INTEL_SPI_TIMEOUT.
+>
+> BAR 0 moves on v7.1 too, but v7.1 didn't read the flash on resume. The
+> move itself looks like a firmware bug, so that would be a separate report
+> for the firmware provider. Also, I could only test this laptop, so I
+> don't know how many other machines are affected.
+>
+> #regzbot introduced: b7b63475903c
+>
+> Tested on mainline kernels.
+>
+>     Stalls:
+>       7.4
+>       7.2-rc7
+>       7.1 with spi-nor as of b7b63475903c
+>
+>     Doesn't stall:
+>       7.1
+>       7.1 with spi-nor as of the commit just before b7b63475903c
+>       7.4 with the read moved to spi_nor_scan()
+>
+> A plain revert isn't possible on v7.4, because later code uses the cache.
+>
+> The read move could be a fix, if the cache doesn't need a refresh on
+> resume.
 
-I agree Zhang, we already us dquot nofail for extent tree allocations in
-delayed allocation, I don't think it should be much of an issue to
-generaliz it to all write paths. A quick LLM assisted calculation tells
-the space taken by extent tree blocks in the worst fragmentation case
-should account for 0.3% of the data it holds, which should be an
-acceptable amount of overshoot.
+I'm not so sure about that one, as there are also other reads on the
+resume path, eg. for locking etc depending on the configuration and
+flash. I don't think this should be fixed in the core.
 
-I'll make that change in v4.
-> 
-> 
-> > 2) Once a conversion has failed and fsync() has reported so, rewriting
-> > the same cached page doesn't help.  The buffer_head path, still the
-> > default, cleared the unwritten bit before the I/O (inode.c:2460) and
-> > nothing sets it again.  The buffer is still mapped, so the new write
-> > doesn't ask for a mapping (inode.c:1386), writeback thinks the block
-> > doesn't need one (inode.c:2315), and it is never converted.  fsync()
-> > returns 0, and after the page leaves the cache the data reads as zeros.
-> > Today a failed split already reaches this state if the extent ends past
-> > i_size, since it isn't zeroed then (extents.c:3885).  With patch 1 it
-> > always does.
-> > 
-> 
-> 
-> IIUC, this is a separate pre-existing issue, and it can also occur with
-> ordinary I/O writeback failures. The reason we call
-> clear_buffer_unwritten() on the bh before submitting the I/O instead of
-> after the extent conversion is a performance and clarity trade-off.
-> ext4_bio_write_folio() doesn't submit unwritten bhs, and having the
-> endio worker loop over every bh in a folio to find the ones that need
-> the unwritten bit cleared wouldn't be very efficient.
-> 
-> I think we can look at this separately later. For now, we're already
-> planning to revert the traditional buffer_head writeback path to
-> splitting extents at I/O submission. With the existing ENOSPC retry
-> logic and the EDQUOT optimization above, that should take care of the
-> wider impact from ea96cb5c4ae3 ("ext4: don't split extent before
-> submitting I/O").
+Mika, we could do some checking in read code for all-one reads on
+the accessed register (HSFSTS_CTL?) and return EIO. Though this
+looks like an awful hack :( Funny enough there seems to be a macro
+for that: PCI_POSSIBLE_ERROR()
 
-Yes, sounds good to me aswell.
+The real fix should be to fix the firmware. But I doubt that will
+ever be happening.
 
-So Haru, I'll work on the feedback and make the changes. I think some of
-the design decisions (mainly leaving the covnert pending entries after
-dio failure) needs a bit of discussion, so if I feel that'd take some
-time I'll see if I can send the fix + disabling zeroout bits separately
+-michael
 
-Thanks,
-ojaswin
+>
+> Hardware: HP 250 G8 (board 881D, BIOS F.71), Core i5-1135G7, SPI
+> controller 8086:a0a4, XM25QH128A flash. Running Arch Linux.
+>
+> As a disclaimer, claude helped with the diagnosis and report.
+>
+> I can send dmesg, .config, traces or the change I tested, and I'm happy
+> to test patches.
+>
+> Best Regards,
+> Carlos
 
-> 
-> Thanks,
-> Yi.
-> 
-> 
-> > Would you prefer these fixed in v4, or in separate patches?
-> > 
-> > We saw both in QEMU (x86-64, no KVM, 4 KiB blocks) with our 7.3.10
-> > packages; fs/ext4, fs/iomap and fs/quota match upstream.  For 1) we
-> > silently lost 38 of 156 blocks in one run and 98 in the next,
-> > with 98% of the filesystem free.  For 2) it was the page in all 12 files
-> > we tried.  We only read mainline and v3, we didn't run them.
-> > 
-> > I don't have a reproducer or a patch to send. We experimented with
-> > always splitting before the I/O, for direct writes too, and that fixed both,
-> > but then writeback can fail with EDQUOT.
-> > 
-> > I used Claude for the analysis and the testing.
-> > 
-> > Thanks,
-> > Haru
-> > 
-> > [1] https://www.kernel.org/category/releases.html
-> > [2] https://lore.kernel.org/r/9be1cb3e-4417-4609-bc0d-67dcfa24aa10@huaweicloud.com
-> > 
-> 
+
+--76177c365e22653ea5662a48996ebe5f7421a1af098da034bf25a374f314
+Content-Type: application/pgp-signature; name="signature.asc"
+
+-----BEGIN PGP SIGNATURE-----
+
+iKgEABMJADAWIQTIVZIcOo5wfU/AngkSJzzuPgIf+AUCazI/yRIcbXdhbGxlQGtl
+cm5lbC5vcmcACgkQEic87j4CH/iUsAF/YDkAY4sjUXL8u1+seR1JZ3abZZmiLAKI
+5O04HKcRsqZ4PKc+b625wlvqaTZOJq9PAX97jANTrKpnrkTPrDRfDkh5thzGTL3v
+wO3WRYqf3ispRMD4zPoKg6okVhKOHBDjtXU=
+=Zm4R
+-----END PGP SIGNATURE-----
+
+--76177c365e22653ea5662a48996ebe5f7421a1af098da034bf25a374f314--
