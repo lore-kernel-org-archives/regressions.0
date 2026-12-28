@@ -1,106 +1,88 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=170.10.133.124
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=211.75.126.72
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798405259;
-	b=g/KFLVBJKim7L/awLruGw7nUuKrH8O1jycaW/yUQFlD2IUlIxNQ/vlBW0Q40gkghVUX8
-	 2SifOMAu0dDjG8k8JiQD5/PxXg9q+t14qL0JcoMMGeexd0/wQEzAIWKv9t+Qs7KQAki2E
-	 CCq7lxO8FlP1DpKMDULViS10MwzS/i7ixRqz7T1+vgSZBoPGp+hNlH4sWypaWvoFrqnnn
-	 3rU7+08cSsS5Eu8CCxteSGujGgpHydoLivF0/hfyIQbV+Wi+yukKRNoCioxP5Xfh5zpYG
-	 L0/9LmqS0NcEuGVX+RRex7AqxLKSNKcD5hjENu9sFoAN2Q27p2wU7TqmvxC7JcYU3ug==
+	t=1798422565;
+	b=PCNtX93lC5A2YDUR/8vuDr0oXyWlbYwYHY+0UxDIVBvatu1sMPbU7NMztXndYFpFfSKK
+	 m48v4EvlkkhJgXrKdjmwmDNMGC+EGzRg/FgkSMI1nLDEAC3EYpxqd8QnGqgV0vF2e2kEB
+	 Ih5wcEisSvEL7C1ECL3Q3arSgAaTd3hurpKRipM0x9lmxR98+tp9h3OJ7Mc2vOzWqJXSE
+	 UA88Jckfx9Zks+E3SCSIzo4wb5XCBLezeANnLZJg6d18uxHEpv/yLuRtGV24YDXMPm5Ig
+	 BSB0yXC0SFD0y97+G5RSDteQOKDrabnqD8/qpsN3qMV+pzF66/eZ711uf2gHUc+8LTQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798405259;
-	h=DMARC-Filter:DKIM-Signature:Received:X-MC-Unique:
-	 X-Mimecast-MFC-AGG-ID:Received:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
-	 X-Received:Received:Message-ID:Subject:From:To:Cc:Date:In-Reply-To:
-	 References:User-Agent:MIME-Version:X-Mimecast-Spam-Score:
-	 X-Mimecast-MFC-PROC-ID:X-Mimecast-Originator:Content-Type:
-	 Content-Transfer-Encoding;
-	bh=fcppmVVASR9flUY+EYagm3IYuO7VoNQ0k0l/K6DSlWM=;
-	b=SrbVvtYun2r11n1MsuILDjsE/7pEX2t6Ts6h55WJNpwrySyR+AHhLP+z6Rv4e4XuFtTE
-	 lqvY9/WhuJtXaYUsDZqEmu1tXy5CgqCBfCBQPPcpGUsToj+1ZObbdKgBuYj6KK4dl1C0+
-	 dslOC+o56QgDPLYAwM3qdGhtfSwFo198dl3crDmrNHGmh6D1Uo4HhFsMdd2XDuBpP4N1A
-	 cEE3vkt4xN9B6TDIgn6FW42oCeoPJDElrHkcbFlu2wreiwuiGxU3pDqydqACOxhvLN1lo
-	 PRnv4WMCDmMZTfoIXemeJCFeF5eHQs9oAsOvs0wIWoNN6hPOhlkggyb4rC/+yXRXv/g==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798422565;
+	h=DMARC-Filter:X-SpamFilter-By:DKIM-Signature:Received:Received:
+	 Received:Received:From:To:CC:Subject:Thread-Topic:Thread-Index:Date:
+	 Message-ID:References:In-Reply-To:Accept-Language:Content-Language:
+	 X-MS-Has-Attach:x-originating-ip:Content-Type:MIME-Version;
+	bh=yzIcTcxFw3EUvqpWDuCHOMGK81s+hkwZLx4Hkxf8828=;
+	b=LzGdDY9MJOsu3JVXlHoKcj1rQfR1t4jMJrJOY6S1p2ra16Ove3WlXWiMqk4EQ1F3jzxV
+	 FJoAf+VdnpEDSU4qrnnvJ8AL8HbZ7vXmQKuKSoWw/k01t9YaErL9dEeDMV4DcO9rzx5t5
+	 6blBDozMbpKpBZZEGYxINIpBe0lwitbG+wvRFAaqip5QNdkWWn9llyljLiU4LFwAzAPMb
+	 u+SX/Vhmb8vsB1NgZp1Uk+mZZVppNN0fONsKd8aazE3ZY1FAUes5XySGIAnDXerPQYtFl
+	 /0FQH0WCF8J4L9Gj5wrMBSgixpCRXOlbDs40fFI4Qds4p5B2ucwBSIKKuI6PGzHMGUQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=redhat.com;
-	spf=pass smtp.mailfrom=redhat.com;
-	dkim=pass header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=Mp+zv+jR;
-	arc=none smtp.remote-ip=170.10.133.124
-Received: from us-smtp-delivery-124.mimecast.com (us-smtp-delivery-124.mimecast.com [170.10.133.124])
+	dmarc=pass header.from=realtek.com;
+	spf=pass smtp.mailfrom=realtek.com;
+	dkim=pass header.d=realtek.com header.i=@realtek.com header.a=rsa-sha256 header.s=dkim header.b=Uwxs8bN+;
+	arc=none smtp.remote-ip=211.75.126.72
+Received: from rtits2.realtek.com.tw (rtits2.realtek.com [211.75.126.72])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9F4FF606A31F
-	for <regressions@lists.linux.dev>; Sun, 27 Dec 2026 21:00:58 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 9F4FF606A31F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=redhat.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=redhat.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E1A4A606A31F
+	for <regressions@lists.linux.dev>; Mon, 28 Dec 2026 01:49:24 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E1A4A606A31F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=realtek.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=realtek.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=Mp+zv+jR
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=redhat.com;
-	s=mimecast20190719; t=1798405257;
-	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
-	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
-	 content-transfer-encoding:content-transfer-encoding:
-	 in-reply-to:in-reply-to:references:references;
-	bh=fcppmVVASR9flUY+EYagm3IYuO7VoNQ0k0l/K6DSlWM=;
-	b=Mp+zv+jRlxhe4E7uChhb5wsvCG8kP7r9TLMhvTkPCjjOqyVWcucP/li3Fzht1tDldQjAG/
-	F/3UVxk47SYRP9RCBhzt7kERFLJ+K1QKyXmFY+w9n1a9mZvWtO70G55QCU2uTLFJZBZojE
-	UavL/42FDG6a0m1Vm/tzpEkwQv7JigE=
-Received: from mail-qt1-f199.google.com (mail-qt1-f199.google.com
- [209.85.160.199]) by relay.mimecast.com with ESMTP with STARTTLS
- (version=TLSv1.3, cipher=TLS_AES_256_GCM_SHA384) id
- us-mta-696-EYZJn3FBMLmXQxx4jXcBYA-1; Sun, 27 Dec 2026 21:00:54 +0000
-X-MC-Unique: EYZJn3FBMLmXQxx4jXcBYA-1
-X-Mimecast-MFC-AGG-ID: EYZJn3FBMLmXQxx4jXcBYA_1798405254
-Received: by mail-qt1-f199.google.com with SMTP id d75a77b69052e-56074375dc5so41861941cf.2
-        for <regressions@lists.linux.dev>; Sun, 27 Dec 2026 13:00:54 -0800 (PST)
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798405254; x=1799010054;
-        h=mime-version:user-agent:content-transfer-encoding:content-type
-         :references:in-reply-to:date:cc:to:from:subject:message-id:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=fcppmVVASR9flUY+EYagm3IYuO7VoNQ0k0l/K6DSlWM=;
-        b=tdtQuMzMSkx6JGwLQ4LW4LWXqV2XTTSLpUhwQDnKaAxv5GcIadp2msW6OjVHt7VbeW
-         hQX3RP86yfRQVY+sH7y0bmtgd8LenBrxHCTFlwiLr+R49GMkj804QQduCkClEvLfBk/l
-         Oyud7eGGEhNrSXiYZ+5uJe2VbznYgdnpZHgOJMsXGAoU14A2rplXn+Ue3pDtOlaKuHPN
-         tIZ3E+IPDy/aQhkqOGAb0gkun6xYyh9r96qwJviu1KGOgMjNPS4uHVmF0B8ng0MKQCpE
-         wEhIYGrcgf2TeMF4Iw6akGQv7r1NkZfuaXDUiGhktm3DFWvoFZ7kzlX2dznE5l5UJ/7O
-         vkHw==
-X-Forwarded-Encrypted: i=1; AL+hErEHYHohCNc4hnq3zquccZaEnHVr/3lqKsQM4AoEgQnhs4+XBu2O/eIwsYK3mhNpf1S/BYAIDSY/NwKVOQ==@lists.linux.dev
-X-Gm-Message-State: AB4q+uELE92fOhYycMDnPnTV1nEZhCX5b3sJroJ09Kcwo/JyHZaEracX
-	wKemg7QeG2KZLWvv6ziy4j1B1cd2qzyb7e+BCo7/qy7esRo71OpAaUNi+yKL7Oxuu+0a+Rg3SIq
-	Pgm6AVtRjHU26DrVa62Bn7SBKYbEV3qa2Aba/KeVOeAzJ/oWPjt0nUYzAGWQ2WLN6
-X-Gm-Gg: AZFdTZeKn5I5Eup2fQpdsB0IuoTRXLHBlkSsgiexRvhH5IIa2H7BPD7lQPO6qScaoKb
-	xPCQHk7LembrL2yO1kYUx3UsV7q+sYH3DbWnHFm4luC1pl95GZjFIN4Y9NKJvlHw/b/J0YNshp/
-	K9xkl6lkdPHbm1DrsRcW8Mt7kcDqLNHmYDio6Wr7pdMpFUnmBFFdUsBoN2qQ8KgavtW/OqfFh6C
-	Bn9WvJf6qEarw2xa8gw905GiWTBQEWZmMTMQd8KOWyYxH0OO4vBbiMVAXvtpdO/DTsbcoO0kPNR
-	hiS/e4SbtsghvI3w/epLHPbglOgb6isumF6YQ51wKdcSUIkcD6Q1gFpZw3tPUQcJEMPEHslL6kW
-	hfS3C199Zy9SkOWaVLOqj0G1o6hwgMxEGPzXm5sdh9wep07vpZUOYIS8JKAypXC+HksrnoJ324n
-	2WPykHs+XLEWAJ3Uyy5kKZrxCn2Lmz3lhno8NyTQLzhHo7SFUSrCO9aCmSY8L+wYkXdwfozEgKk
-	Q==
-X-Received: by 2002:a05:622a:34d:b0:55c:5ebd:8824 with SMTP id d75a77b69052e-5608f4a1b0bmr315262791cf.71.1798405253901;
-        Sun, 27 Dec 2026 13:00:53 -0800 (PST)
-X-Received: by 2002:a05:622a:34d:b0:55c:5ebd:8824 with SMTP id d75a77b69052e-5608f4a1b0bmr315261941cf.71.1798405253276;
-        Sun, 27 Dec 2026 13:00:53 -0800 (PST)
-Received: from loberman-thinkpadp1gen5.rmtusma.csb ([47.14.99.77])
-        by smtp.gmail.com with ESMTPSA id 6a1803df08f44-9246ef2f5e4sm215899936d6.27.2026.12.27.13.00.51
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Sun, 27 Dec 2026 13:00:51 -0800 (PST)
-Message-ID: <7454e09cdd94b71d6ea4e6186ac97e82a829c980.camel@redhat.com>
-Subject: Re: [REGRESSION] nvme-pci: IO_PAGE_FAULT on Kingston FURY Renegade
- G5 (2646:502a) since 7.4
-From: Laurence Oberman <loberman@redhat.com>
-To: Peter Jung <ptr1337@cachyos.org>, "M. G."
- <matthias.g104@googlemail.com>, 	linux-nvme@lists.infradead.org
-Cc: Keith Busch <kbusch@kernel.org>, Christoph Hellwig <hch@lst.de>, 
-	regressions@lists.linux.dev
-Date: Sun, 27 Dec 2026 16:00:50 -0500
-In-Reply-To: <12b37283-4300-43d1-86de-16431369d010@cachyos.org>
-References: <CAEF3JwhDPySQxRozqwHBB1DiAXzn6ULMpFrPBZzfP7DiTUs--w@mail.gmail.com>
-			 <12b37283-4300-43d1-86de-16431369d010@cachyos.org>
-User-Agent: Evolution 3.60.2 (3.60.2-3.fc44)
+	dkim=pass (2048-bit key) header.d=realtek.com header.i=@realtek.com header.a=rsa-sha256 header.s=dkim header.b=Uwxs8bN+
+X-SpamFilter-By: ArmorX SpamTrap 5.80 with qID 6BS1nGO412071854, This message is accepted by code: ctloc85258
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=realtek.com; s=dkim;
+	t=1798422556; bh=yzIcTcxFw3EUvqpWDuCHOMGK81s+hkwZLx4Hkxf8828=;
+	h=From:To:CC:Subject:Date:Message-ID:References:In-Reply-To:
+	 Content-Type:MIME-Version;
+	b=Uwxs8bN+lDVuG6vxrc9dT//6r+akNRWLzOpECd9FU643Ovz0XhbciCVzYzdqOJdnH
+	 Cfq8sfpKYZCEdgNi/4eOQfz8UKqGwparymeBFRU0hiq6XlgAxnxSwfiiSBol8CaCXP
+	 Cu5Z3nIc7njBv2jUyZqzbFjo+xRklGLWmPU5nJeTNjw4Ske+J23wz0Ug3O5SqICr0X
+	 ApTRNeR38gU2abFrq2aesR5nyhoUYT4+IRnT+d79LCcX5phG1t9NqNrmnVNae2VvoJ
+	 6BDPeZ7sR/ZKIHSiw6xqEDbXiJScUJj2SWlL/Bd2HksSfPkpUAV1t56lhMiLwRsUbv
+	 GalpjoPsYHwPA==
+Received: from mail.realtek.com (rtkexhmbs04.realtek.com.tw[10.21.1.54])
+	by rtits2.realtek.com.tw (8.15.2/3.29/5.94) with ESMTPS id 6BS1nGO412071854
+	(version=TLSv1.2 cipher=ECDHE-RSA-AES256-GCM-SHA384 bits=256 verify=FAIL);
+	Mon, 28 Dec 2026 09:49:16 +0800
+Received: from RTKEXHMBS05.realtek.com.tw (10.21.1.55) by
+ RTKEXHMBS04.realtek.com.tw (10.21.1.54) with Microsoft SMTP Server
+ (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
+ 15.2.2562.58; Mon, 28 Dec 2026 09:49:16 +0800
+Received: from RTKEXHMBS06.realtek.com.tw (10.21.1.56) by
+ RTKEXHMBS05.realtek.com.tw (10.21.1.55) with Microsoft SMTP Server
+ (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
+ 15.2.2562.58; Mon, 28 Dec 2026 09:49:13 +0800
+Received: from RTKEXHMBS06.realtek.com.tw ([fe80::e1b8:2185:22f1:b5e3]) by
+ RTKEXHMBS06.realtek.com.tw ([fe80::e1b8:2185:22f1:b5e3%10]) with mapi id
+ 15.02.2562.058; Mon, 28 Dec 2026 09:49:13 +0800
+From: Ping-Ke Shih <pkshih@realtek.com>
+To: ju jb <jujb233@outlook.com>
+CC: "kvalo@kernel.org" <kvalo@kernel.org>, "johannes@sipsolutions.net"
+	<johannes@sipsolutions.net>, "regressions@lists.linux.dev"
+	<regressions@lists.linux.dev>
+Subject: RE: [BUG] rtw89: soft lockup in rtw89_core_free_sta_pending_forbid_ba
+  (RTL8852CE) during deauth, triggered by a SER/power-save failure storm
+Thread-Topic: [BUG] rtw89: soft lockup in
+ rtw89_core_free_sta_pending_forbid_ba  (RTL8852CE) during deauth, triggered
+ by a SER/power-save failure storm
+Thread-Index: AQHdh8oKJwM1R+GU7kiP3ygGRFHn6LdVcBLggAnbKgCACCICgoAKXJwg
+Date: Mon, 28 Dec 2026 01:49:13 +0000
+Message-ID: <f23169c22eec4731b9ffb83765159a4c@realtek.com>
+References: <TY0PR02MB68310C08D595B80DDB5151BEF9552@TY0PR02MB6831.apcprd02.prod.outlook.com>
+ <0e6e9bfa60b9469ebe5d2bcfd9e4fba2@realtek.com>
+ <c7c1aa667dba42f5af6fdae3b6a98675@realtek.com>
+ <TY0PR02MB68316256BD9430EEB3E2E002F9592@TY0PR02MB6831.apcprd02.prod.outlook.com>
+In-Reply-To: <TY0PR02MB68316256BD9430EEB3E2E002F9592@TY0PR02MB6831.apcprd02.prod.outlook.com>
+Accept-Language: en-US, zh-TW
+Content-Language: zh-TW
+X-MS-Has-Attach: yes
+Content-Type: multipart/mixed;
+	boundary="_002_f23169c22eec4731b9ffb83765159a4crealtekcom_"
 X-Mailing-List: regressions@lists.linux.dev
 List-Id: <regressions.lists.linux.dev>
 List-Post: <mailto:regressions@lists.linux.dev>
@@ -110,287 +92,184 @@ List-Unsubscribe: <mailto:regressions+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:regressions+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-X-Mimecast-Spam-Score: 0
-X-Mimecast-MFC-PROC-ID: ONs4PzdCm6qUMVUHtkvMpChoa_c70JUoOYczRG1S_yI_1798405254
-X-Mimecast-Originator: redhat.com
-Content-Type: text/plain; charset="UTF-8"
+
+--_002_f23169c22eec4731b9ffb83765159a4crealtekcom_
+Content-Type: text/plain; charset="us-ascii"
 Content-Transfer-Encoding: quoted-printable
 
-On Sun, 2026-12-27 at 14:53 +0100, Peter Jung wrote:
-> Hi Matthias,
->=20
-> We're seeing quite a few reports of this on CachyOS since 7.4.0 as
-> well.
->=20
-> So far, we've received reports for the following drives:
-> - Kingston NV2 (2646:5017) [1]
-> - Kingston NV3 (2646:5028) [2]
-> - UMIS RPJYJ1T24MML1AWY (1cc4:6c14) [3]
-> - Intel 670p (8086:f1aa) [4]
-> I'm also seeing this on my WD_BLACK SN8100 2TB (15b7:5050, firmware=20
-> 830ZRR0A), with 66 IO_PAGE_FAULT events in about 23 hours of uptime.
-> All=20
-> fault addresses are page-aligned.
->=20
-> We've already added the alignment quirk downstream for these four=20
-> drives, with positive feedback from affected users.
->=20
-> There's also an interesting investigation from an Omarchy user [5],
-> who=20
-> traced all 60 faults on their Intel 670p to PRP lists at offset
-> 0xf00.=20
-> With the alignment quirk enabled, they observed zero faults across=20
-> roughly 243,000 reads.
->=20
-> Given the growing number of affected controllers across different=20
-> vendors, I'm wondering whether it would make sense to default to=20
-> 512-byte alignment for the small DMA pool instead of continuing to
-> add=20
-> individual PCI IDs.
->=20
-> Are there any performance concerns with doing so, apart from the=20
-> increased memory usage?
->=20
-> [1]=20
-> https://github.com/CachyOS/linux-cachyos/issues/1257#issuecomment-8059598=
-070
-> [2]=20
-> https://github.com/CachyOS/linux-cachyos/issues/1263#issuecomment-8049493=
-302
-> [3]=20
-> https://github.com/CachyOS/linux-cachyos/issues/1257#issuecomment-8078315=
-322
-> [4]=20
-> https://github.com/CachyOS/linux-cachyos/issues/1257#issuecomment-8081114=
-913
-> [5]
-> https://github.com/omacom/omarchy/issues/24182#issuecomment-7977169910
->=20
-> Regards,
-> Peter
->=20
-> On 27.12.26 11:31, M. G. wrote:
-> > Hi,
-> >=20
-> > since Linux 7.4.0 my Kingston FURY Renegade G5 logs AMD-Vi
-> > IO_PAGE_FAULT
-> > events. 7.3.9 and 7.3.11 on the same machine do not. It looks like
-> > the
-> > problem that NVME_QUIRK_DMAPOOL_ALIGN_512 already handles for other
-> > drives (e.g. Micron 2200, UMIS AM6B0). 2646:502a has no such entry
-> > in
-> > nvme_id_table, neither in 7.4 nor in current mainline.
-> >=20
-> > Drives (two, same PCI ID and firmware):
-> >=20
-> > =C2=A0=C2=A0 04:00.0 Non-Volatile memory controller [0108]: Kingston
-> > Technology
-> > =C2=A0=C2=A0=C2=A0=C2=A0 Company, Inc. FURY Renegade G5 NVMe SSD [SM250=
-8] [2646:502a]
-> > (rev 03)
-> > =C2=A0=C2=A0=C2=A0=C2=A0 KINGSTON SFYR2S1T0, 1 TB, firmware SGW00110, r=
-oot filesystem
-> > (ext4)
-> > =C2=A0=C2=A0 0c:00.0 same controller, [2646:502a] (rev 03)
-> > =C2=A0=C2=A0=C2=A0=C2=A0 KINGSTON SFYR2S2T0, 2 TB, firmware SGW00110, d=
-ata drive (ext4)
-> >=20
-> > Results:
-> >=20
-> > =C2=A0=C2=A0 7.4.0=C2=A0=C2=A0=C2=A0 9 faults in one boot of 3 hours, a=
-ll on 04:00.0, normal
-> > =C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0 desk=
-top use, no stress test
-> > =C2=A0=C2=A0 7.3.9=C2=A0=C2=A0=C2=A0 0 faults on 8 boots (Dec 21 to Dec=
- 26)
-> > =C2=A0=C2=A0 7.3.11=C2=A0=C2=A0 0 faults, but less than an hour of upti=
-me so far
-> >=20
-> > All faults of the 7.4.0 boot:
-> >=20
-> > [=C2=A0=C2=A0 83.621013] nvme 0000:04:00.0: AMD-Vi: Event logged
-> > [IO_PAGE_FAULT
-> > domain=3D0x0014 address=3D0xffc0c000 flags=3D0x0000]
-> > [=C2=A0=C2=A0 85.598025] nvme 0000:04:00.0: AMD-Vi: Event logged
-> > [IO_PAGE_FAULT
-> > domain=3D0x0014 address=3D0xffc0c000 flags=3D0x0000]
-> > [=C2=A0 991.113034] nvme 0000:04:00.0: AMD-Vi: Event logged
-> > [IO_PAGE_FAULT
-> > domain=3D0x0014 address=3D0xff99d000 flags=3D0x0000]
-> > [ 1746.010067] nvme 0000:04:00.0: AMD-Vi: Event logged
-> > [IO_PAGE_FAULT
-> > domain=3D0x0014 address=3D0xf74c0000 flags=3D0x0000]
-> > [ 2723.930043] nvme 0000:04:00.0: AMD-Vi: Event logged
-> > [IO_PAGE_FAULT
-> > domain=3D0x0014 address=3D0xff99d000 flags=3D0x0000]
-> > [ 2985.051043] nvme 0000:04:00.0: AMD-Vi: Event logged
-> > [IO_PAGE_FAULT
-> > domain=3D0x0014 address=3D0xff99d000 flags=3D0x0000]
-> > [ 3280.084013] nvme 0000:04:00.0: AMD-Vi: Event logged
-> > [IO_PAGE_FAULT
-> > domain=3D0x0014 address=3D0xff99d000 flags=3D0x0000]
-> > [ 4505.691010] nvme 0000:04:00.0: AMD-Vi: Event logged
-> > [IO_PAGE_FAULT
-> > domain=3D0x0014 address=3D0xff99d000 flags=3D0x0000]
-> > [ 5678.170042] nvme 0000:04:00.0: AMD-Vi: Event logged
-> > [IO_PAGE_FAULT
-> > domain=3D0x0014 address=3D0xf74c0000 flags=3D0x0000]
-> >=20
-> > Every address is the start of a page, which would fit a read past
-> > the end
-> > of a PRP list in the last block of a dmapool page. max_sectors_kb
-> > is 256
-> > on 7.4.0 and 128 on 7.3.11, so 7.4 allows the larger requests
-> > described in
-> > the UMIS AM6B0 commit (2e8e30b3cf9f, the revert of the
-> > max_hw_sectors
-> > clamp).
-> >=20
-> > I could not reproduce the faults with a synthetic read test. I
-> > booted
-> > 7.4.0 from a USB stick, once without and once with
-> > nvme.quirks=3D2646:502a:dmapool_align_512, both drives unmounted and
-> > set
-> > read-only, max_sectors_kb 256, sysctl.vm.mem_profiling=3D0 on both
-> > boots.
-> > Results per boot, both drives added up:
-> >=20
-> > =C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=
-=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=
-=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=
-=A0=C2=A0 without quirk=C2=A0=C2=A0=C2=A0 with quirk
-> > =C2=A0=C2=A0 fio randread 128k, 3 runs/drive=C2=A0=C2=A0=C2=A0=C2=A0 0 =
-faults=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0 0 faults
-> > =C2=A0=C2=A0 fio randread 132k, 3 runs/drive=C2=A0=C2=A0=C2=A0=C2=A0 0 =
-faults=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0 0 faults
-> > =C2=A0=C2=A0 O_DIRECT reads of 32 pages=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=
-=C2=A0=C2=A0=C2=A0=C2=A0 582646, 0 wrong=C2=A0 581431, 0
-> > wrong
-> > =C2=A0=C2=A0 O_DIRECT reads of 33 pages=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=
-=C2=A0=C2=A0=C2=A0=C2=A0 584199, 0 wrong=C2=A0 582676, 0
-> > wrong
-> > =C2=A0=C2=A0 O_DIRECT reads of 34 pages=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=
-=C2=A0=C2=A0=C2=A0=C2=A0 582669, 0 wrong=C2=A0 583038, 0
-> > wrong
-> > =C2=A0=C2=A0 faults during the O_DIRECT reads=C2=A0=C2=A0=C2=A0 0=C2=A0=
-=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=
-=A0=C2=A0 0
-> >=20
-> > fio was --rw=3Drandread --direct=3D1 --ioengine=3Dio_uring --iodepth=3D=
-16
-> > --number_ios=3D1500 --iomem_align=3D4k --blockalign=3D4k. The O_DIRECT
-> > test
-> > runs 8 readers for 30 s per drive, fills the buffer with 0xAA and
-> > compares each read with the same range read in 8 page pieces.
-> >=20
-> > So this drive does not seem to have the 33 page read corruption of
-> > the
-> > Micron 2200. An access past the end of the PRP list, as on the UMIS
-> > AM6B0, would still fit: it only faults if the block is the last one
-> > in
-> > its dmapool page and the next page is not mapped, and my short test
-> > may
-> > not have hit that case.
-> >=20
-> > What I do not know:
-> >=20
-> > =C2=A0=C2=A0 - Whether the quirk fixes it. The test shows no difference=
-,
-> > because
-> > =C2=A0=C2=A0=C2=A0=C2=A0 there were no faults without the quirk either.
-> > =C2=A0=C2=A0 - What triggers the faults. The test only did reads, each =
-run
-> > was about
-> > =C2=A0=C2=A0=C2=A0=C2=A0 3 minutes, and the faults in normal use were m=
-inutes apart.
-> > =C2=A0=C2=A0 - I have not bisected.
-> >=20
-> > I saw no I/O errors, controller resets or ext4 errors in the log.
-> >=20
-> > I went back to 7.3 because this is my system drive.
-> >=20
-> > System: MSI MAG X870 TOMAHAWK WIFI (MS-7E51), BIOS 1.A82, AMD Ryzen
-> > 9
-> > 9950X, NixOS unstable with its 7.4.0 kernel, IOMMU at its default
-> > (translated, lazy).
-> >=20
-> > Similar reports for other Kingston drives (2646:5028 and
-> > 2646:5017):
-> > =C2=A0=C2=A0 https://github.com/CachyOS/linux-cachyos/issues/1263
-> > =C2=A0=C2=A0 https://github.com/CachyOS/linux-cachyos/issues/1257
-> >=20
-> > Does this look like the same problem, and should 2646:502a get the
-> > quirk
-> > as well? If there is a better way to trigger it, I can run another
-> > read-only test from the USB stick.
-> >=20
-> > I used an AI assistant (Claude) to collect the data and write this
-> > mail.
-> > The log lines and numbers are from my machine.
-> >=20
-> > #regzbot introduced: v7.3..v7.4
-> >=20
-> > Thanks,
-> > Matthias
-> >=20
->=20
->=20
+// please keep in plain text. Otherwise, mailing list drops it.
 
-Hi Matthias, Peter, Trying to help and I also took this to an LLM for a
-review.
+ju jb <jujb233@outlook.com>  wrote:
+> Hi Ping-Ke,=20
+> I tested your patch [1] ("wifi: rtw89: ser: clean up pending forbid BA if=
+=20
+> any when core start") with the firmware reverted to the bad v0.27.138.1, =
+as=20
+> you asked.=20
+> Result in short: the rtw89_core_free_sta_pending_forbid_ba() soft lockup =
+did=20
+> not happen anymore, but the machine still hung later in a different place=
+ --=20
+> rtw89_entity_recalc(). Details below.=20
 
-This looks like the same problem to me, and I agree with Peter that we
-should consider 512 byte alignment for everyone.
+With the same setup, and apply additionally attached patch to see if it=20
+can resolve.
 
-On why 7.4 shows it: 7.3 limited max_hw_sectors with
-dma_opt_mapping_size(), 7.4 does not (2e8e30b3cf9f). A page aligned
-128k request needs 31 entries in the PRP list, 132k needs 32, and that
-exactly fills the 256 byte small pool block. 7.3 could already hand out
-the block at offset 0xf00, so a drive that always fetches 512 bytes
-should have faulted there as well. With 0 faults on 7.3, I think the
-trigger is a completely full list at the end of the page.
+> Setup=20
+> - Same laptop: Lenovo Legion Y7000P IRX9, RTL8852CE 10ec:c852 / 17aa:5852=
+=20
+> - NixOS 27.05, kernel 7.3.7 + your patch from [1] (applied cleanly; built=
+ the=20
+> kernel with the patch; verified the new rtw89_core_start contains the=20
+> forbid_ba_list cleanup loop under ba_lock)=20
+> - Firmware: reverted to v0.27.138.1 (3e6fe838) from linux-firmware 202611=
+24,=20
+> i.e. the SER-storm firmware=20
+> - Power-save/ASPM params left at defaults:=20
+> disable_ps_mode=3DN, disable_aspm_l1=3DN, disable_aspm_l1ss=3DN, disable_=
+clkreq=3DN=20
+> - kernel.sysrq=3D1 (used SysRq R/E to reboot)=20
+> Test and results=20
+> The SER storm reproduced as expected: 5733 "SER catches" and 2855 "Hardwa=
+re=20
+> restart" during the 36 minutes before the hang.=20
+> The original bug did NOT occur. I triggered deauth + reconnect cycles whi=
+le=20
+> the storm was active:=20
+> - 18:46:53 deauth -> reconnected 18:47:01, no soft lockup=20
+> - 18:49:56 deauth -> reconnected 18:50:04, no soft lockup=20
+> - 19:03:27 disconnect -> reconnected 19:03:31, no soft lockup=20
+> - 19:16:28 deauth -> wifi stack hung in a different place (see below)=20
+> No "soft lockup", no RCU stall and no trace in=20
+> rtw89_core_free_sta_pending_forbid_ba() during the whole boot (before you=
+r=20
+> patch, a single deauth during the storm was enough to trigger it). So the=
+=20
+> patch appears to fix the forbid-BA self-link bug.=20
+> What hung on the 4th deauth (19:16:28)=20
+> Instead of the soft lockup, the cfg80211 wiphy work item got stuck inside=
+=20
+> rtw89_entity_recalc():=20
+> kworker/u97:0, Workqueue: events_unbound cfg80211_wiphy_work [cfg80211],=
+=20
+> state R, stack:=20
+> ? rtw89_entity_recalc+0x207/0x560 [rtw89_core]=20
+> ? rtw89_set_channel+0x46/0xd0 [rtw89_core]=20
+> ? rtw89_chanctx_proceed+0x2a/0xa0 [rtw89_core]=20
+> ? rtw89_hw_scan_complete+0x4e/0x70 [rtw89_core]=20
+> ? __pfx_rtw89_hw_scan_complete_cb+0x10/0x10 [rtw89_core]=20
+> ? rtw89_mac_c2h_scanofld_rsp+0x245/0x2f0 [rtw89_core]=20
+> ? rtw89_fw_c2h_work+0xb2/0xf0 [rtw89_core]=20
+> ? cfg80211_wiphy_work+0xce/0x1c0 [cfg80211]=20
 
-Matthias, I don't think your read test rules this out. The dmapool free
-list is LIFO, and a new pool page is handed out from offset 0 upwards.
-With 8 synchronous readers there are only about 8 lists outstanding, so
-the block at 0xf00 is probably never used. fio with iodepth=3D16 only
-gets there when all 16 are in flight. The Micron 2200 test had a mixed
-size background load on top of its 8 readers, and it saw 5.65% bad
-reads, close to the 1 in 16 blocks that end at a page boundary.
+(The attached patch is aim to this.)
 
-Could you try this from the USB stick, with and without the quirk? It
-only reads:
+> It holds the wiphy mutex:=20
+> - 19:18:58 (122 s): kworker/u97:6 in cfg80211_rfkill_poll blocked on that=
+=20
+> mutex (blocker =3D kworker/u97:0 above)=20
+> - 19:21:01: wpa_supplicant (nl80211_pre_doit) blocked on the same mutex, =
+and=20
+> kworker/u96:1 blocked behind wpa_supplicant=20
+> - Later samples still at rtw89_entity_recalc+0x209, same loop.=20
+> No "BUG: soft lockup" message this time (task is state R and interleaves =
+with=20
+> timer interrupts; the other tasks just sleep on the mutex), and no RCU st=
+all.=20
+> After ~4.5 minutes without recovery I rebooted (KDE reboot + SysRq R/E).=
+=20
+> Where it spins in 7.3.7=20
+> In the 7.3.7 build, rtw89_entity_recalc_mgnt_roles() is inlined into=20
+> rtw89_entity_recalc(); +0x207/+0x209 falls inside the inner link loop of =
+the=20
+> first list_for_each_entry(role, &mgnt->active_list, mgnt_entry) loop in t=
+hat=20
+> function (drivers/net/wireless/realtek/rtw89/chan.c). That suggests=20
+> active_list never reaches the list head (cyclic/self-linked), so the list=
+=20
+> walk never ends. The trigger seems to be the scan-complete path after the=
+=20
+> deauth while the SER storm is running: rtw89_mac_c2h_scanofld_rsp ->=20
+> rtw89_hw_scan_complete -> rtw89_chanctx_proceed -> rtw89_set_channel ->=20
+> rtw89_entity_recalc.=20
+>
+> Questions=20
+> 1. Is this the "existing issue but rarely encountered" you mentioned? It=
+=20
+> does not look like the forbid_ba bug - it is a different code path.=20
 
-  fio --name=3Dprp33 --filename=3D/dev/nvmeXn1 --readonly --rw=3Drandread \
-      --bs=3D132k --blockalign=3D4k --direct=3D1 --ioengine=3Dio_uring \
-      --iodepth=3D256 --numjobs=3D4 --iomem_align=3D4k \
-      --time_based --runtime=3D600 --group_reporting
+This is another rare case and different from forbid_ba.=20
 
-Please boot with nvme.sgl_threshold=3D0 for both runs. If the drive
-supports SGLs, large contiguous buffers may not use PRP lists at all.
+> 2. Would you like me to test a patch for this one as well? I can reproduc=
+e=20
+> with the same setup (bad firmware + SER storm + deauth/scan). I kept the=
+=20
+> build recipe for a patched 7.3.7 kernel, so I can add lockdep/list-debug=
+=20
+> or a consistency check on active_list if useful.=20
 
-It would also help to repeat your 0xAA compare test at 33 pages with
-that fio job running on the same drive. The Micron 2200 returned bad
-data with a good status, so no faults does not prove the data is good.
+Yes, please test with attached patch.=20
 
-Peter, on the cost: it is 8 blocks per 4k page instead of 16, so at
-most 256 bytes more for each outstanding small descriptor. The pool
-selection does not change and there is no extra work per I/O. I would
-not expect a measurable difference, but I have not benchmarked it.
+> 3. Of course I can also re-test once the fix is queued.=20
+> Attached is the excerpt with the hung-task reports and the full blocker s=
+tack=20
+> (241 lines). The complete kernel log of that boot is ~87k lines; I can se=
+nd=20
+> it on request.=20
 
-Using '<' instead of '<=3D' in the small pool check would also avoid full
-PRP lists in the small pool. It would not help drives that always fetch
-512 bytes, which is how the Micron 4100AT was described.
+Test our proposed patch first. Thanks.=20
 
-One case neither change covers is a 513 page transfer, where 512
-entries exactly fill a 4k list. That needs an MDTS above 2M, so not
-Matthias's drive, but it may matter if some of these controllers treat
-the last entry in a page as a chain pointer.
+Ping-Ke
 
-Would a patch that makes 512 the default be acceptable, or
-do you prefer to keep adding IDs?=20
 
-I have an RFC patch
+--_002_f23169c22eec4731b9ffb83765159a4crealtekcom_
+Content-Type: application/octet-stream;
+	name="20261228_00_test_rtw89_entity_recalc.patch"
+Content-Description: 20261228_00_test_rtw89_entity_recalc.patch
+Content-Disposition: attachment;
+	filename="20261228_00_test_rtw89_entity_recalc.patch"; size=2200;
+	creation-date="Mon, 28 Dec 2026 01:44:03 GMT";
+	modification-date="Mon, 28 Dec 2026 01:40:50 GMT"
+Content-Transfer-Encoding: base64
 
-Regards,
-Laurence
+ZGlmZiAtLWdpdCBhL2RyaXZlcnMvbmV0L3dpcmVsZXNzL3JlYWx0ZWsvcnR3ODkvY2hhbi5jIGIv
+ZHJpdmVycy9uZXQvd2lyZWxlc3MvcmVhbHRlay9ydHc4OS9jaGFuLmMKaW5kZXggNmE0ZWExYzNm
+OWNhLi5mYjJmOTMzZGEyZTkgMTAwNjQ0Ci0tLSBhL2RyaXZlcnMvbmV0L3dpcmVsZXNzL3JlYWx0
+ZWsvcnR3ODkvY2hhbi5jCisrKyBiL2RyaXZlcnMvbmV0L3dpcmVsZXNzL3JlYWx0ZWsvcnR3ODkv
+Y2hhbi5jCkBAIC0zMTcsNyArMzE3LDE0IEBAIGludCBydHc4OV9lbnRpdHlfaW5pdChzdHJ1Y3Qg
+cnR3ODlfZGV2ICpydHdkZXYpCiAJYml0bWFwX3plcm8oaGFsLT5jaGFuZ2VzLCBOVU1fT0ZfUlRX
+ODlfQ0hBTkNUWF9DSEFOR0VTKTsKIAlhdG9taWNfc2V0KCZoYWwtPnJvY19jaGFuY3R4X2lkeCwg
+UlRXODlfQ0hBTkNUWF9JRExFKTsKIAotCUlOSVRfTElTVF9IRUFEKCZtZ250LT5hY3RpdmVfbGlz
+dCk7CisJaWYgKHJ0dzg5X2xpc3RfbmVlZF9pbml0KCZtZ250LT5hY3RpdmVfbGlzdCkpIHsKKwkJ
+SU5JVF9MSVNUX0hFQUQoJm1nbnQtPmFjdGl2ZV9saXN0KTsKKwl9IGVsc2UgeworCQlzdHJ1Y3Qg
+bGlzdF9oZWFkICpwb3MsICp0bXA7CisKKwkJbGlzdF9mb3JfZWFjaF9zYWZlKHBvcywgdG1wLCAm
+bWdudC0+YWN0aXZlX2xpc3QpCisJCQlsaXN0X2RlbF9pbml0KHBvcyk7CisJfQogCiAJZm9yIChp
+ID0gMDsgaSA8IFJUVzg5X01BWF9JTlRFUkZBQ0VfTlVNOyBpKyspIHsKIAkJZm9yIChqID0gMDsg
+aiA8IF9fUlRXODlfTUxEX01BWF9MSU5LX05VTTsgaisrKQpkaWZmIC0tZ2l0IGEvZHJpdmVycy9u
+ZXQvd2lyZWxlc3MvcmVhbHRlay9ydHc4OS9tYWM4MDIxMS5jIGIvZHJpdmVycy9uZXQvd2lyZWxl
+c3MvcmVhbHRlay9ydHc4OS9tYWM4MDIxMS5jCmluZGV4IGFlYTA2MjcyYjEwNC4uM2ZlM2Q5NjY4
+Y2EyIDEwMDY0NAotLS0gYS9kcml2ZXJzL25ldC93aXJlbGVzcy9yZWFsdGVrL3J0dzg5L21hYzgw
+MjExLmMKKysrIGIvZHJpdmVycy9uZXQvd2lyZWxlc3MvcmVhbHRlay9ydHc4OS9tYWM4MDIxMS5j
+CkBAIC0yMjQsOCArMjI0LDEyIEBAIHN0YXRpYyBpbnQgcnR3ODlfb3BzX2FkZF9pbnRlcmZhY2Uo
+c3RydWN0IGllZWU4MDIxMV9odyAqaHcsCiAKIAlpZiAoIXJ0dzg5X3J0d3ZpZl9pbl9saXN0KHJ0
+d2RldiwgcnR3dmlmKSkgewogCQlsaXN0X2FkZF90YWlsKCZydHd2aWYtPmxpc3QsICZydHdkZXYt
+PnJ0d3ZpZnNfbGlzdCk7Ci0JCUlOSVRfTElTVF9IRUFEKCZydHd2aWYtPm1nbnRfZW50cnkpOwog
+CQlJTklUX0xJU1RfSEVBRCgmcnR3dmlmLT5kbGlua19wb29sKTsKKworCQlpZiAocnR3ODlfbGlz
+dF9uZWVkX2luaXQoJnJ0d3ZpZi0+bWdudF9lbnRyeSkpCisJCQlJTklUX0xJU1RfSEVBRCgmcnR3
+dmlmLT5tZ250X2VudHJ5KTsKKwkJZWxzZQorCQkJbGlzdF9kZWxfaW5pdCgmcnR3dmlmLT5tZ250
+X2VudHJ5KTsKIAl9CiAKIAlldGhlcl9hZGRyX2NvcHkocnR3dmlmLT5tYWNfYWRkciwgdmlmLT5h
+ZGRyKTsKZGlmZiAtLWdpdCBhL2RyaXZlcnMvbmV0L3dpcmVsZXNzL3JlYWx0ZWsvcnR3ODkvdXRp
+bC5oIGIvZHJpdmVycy9uZXQvd2lyZWxlc3MvcmVhbHRlay9ydHc4OS91dGlsLmgKaW5kZXggMDhh
+OWI5ODc4NmQxLi44Njg5ZmY2OWEyYzEgMTAwNjQ0Ci0tLSBhL2RyaXZlcnMvbmV0L3dpcmVsZXNz
+L3JlYWx0ZWsvcnR3ODkvdXRpbC5oCisrKyBiL2RyaXZlcnMvbmV0L3dpcmVsZXNzL3JlYWx0ZWsv
+cnR3ODkvdXRpbC5oCkBAIC01MSw2ICs1MSwxMiBAQCBzdGF0aWMgaW5saW5lIGJvb2wgcnR3ODlf
+cnR3dmlmX2luX2xpc3Qoc3RydWN0IHJ0dzg5X2RldiAqcnR3ZGV2LAogCXJldHVybiBmYWxzZTsK
+IH0KIAorLyogbmV4dCAmIHByZXYgc2hvdWxkIGJlIE5VTEwgb3Igbm9uLU5VTEwgdG9nZXRoZXIg
+aWYgbGlzdCBpc24ndCBjb3JydXB0ZWQgKi8KK3N0YXRpYyBpbmxpbmUgYm9vbCBydHc4OV9saXN0
+X25lZWRfaW5pdChzdHJ1Y3QgbGlzdF9oZWFkICpsaXN0KQoreworCXJldHVybiAhbGlzdC0+bmV4
+dCB8fCAhbGlzdC0+cHJldjsKK30KKwogLyogVGhlIHJlc3VsdCBvZiBuZWdhdGl2ZSBkaXZpZGVu
+ZCBhbmQgcG9zaXRpdmUgZGl2aXNvciBpcyB1bmRlZmluZWQsIGJ1dCBpdAogICogc2hvdWxkIGJl
+IG9uZSBjYXNlIG9mIHJvdW5kLWRvd24gb3Igcm91bmQtdXAuIFNvLCBtYWtlIGl0IHJvdW5kLWRv
+d24gaWYgdGhlCiAgKiByZXN1bHQgaXMgcm91bmQtdXAuCg==
+
+--_002_f23169c22eec4731b9ffb83765159a4crealtekcom_--
