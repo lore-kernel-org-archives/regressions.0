@@ -1,57 +1,59 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=79.135.106.97
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=202.61.224.105
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798473689;
-	b=ciZCXSDfsuATLXtYqFwHfdkstB4Moo8dZutxH5+J9Ocv5j61fxq/Mr8hUa3r5+Sc2dGt
-	 puW+/ofX2Q18iLFJlE7ewR0O5z3rtAAxmQaFmSFRZCKHcomk5++k9riVQ5Uvaqu7b4RZw
-	 /NmevSU6zbxRx0W+Qd0siOz083i8kfgx6TaQSEChpk4QAfIM+t4Tx0BCxW8GJFCkakyf4
-	 s1abBfKN2slUbTHqO2vXFvM82qB4Xcu4BriNHie0jwzyuJJvyjfd8BUB/nP8muPbz9v9O
-	 lLaxkZQshA9IfswwJgZgQ++JDB6OxIsezEF1sxpcFbzfdvMZrhPRtn02HlCg4o+Qb5g==
+	t=1798474610;
+	b=z1YALjV61A5R7RSpSob8m80HM6mr03B6+wvKgQ97ss6d/F5xYn37g5QVPyi5+w2MC9v1
+	 xsogB6OxI6v3/w8I4xclKS979GIKYNXWPE7Mhdh3t93UfAWI0V6t8YdAOhA9KfZzHULTJ
+	 viLyHqVNo0NHZBKstBAq6EN6BBTWmT0FeA7XVSGoU2DuqGJL1z0aIWupgnOp1/4UfxZQq
+	 d4jV6n8iVOEi1SmnTUSVikoMdMK1Y2nOvSEe1+bHEqeyBoboS+f7zb8R7yiwJiDEZ3m/5
+	 TebNxBkgms+pivDPIBs7S44o7fefqyvglJf9k9BcuKoSqTQbdtNbFXshBf/JWDGTYtg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798473689;
-	h=DMARC-Filter:DKIM-Signature:Date:To:From:Cc:Subject:Message-ID:
-	 Feedback-ID:X-Pm-Message-ID:MIME-Version:Content-Type:
-	 Content-Transfer-Encoding;
-	bh=kdThVbMaJU7X5ViB9VhYuouPWbdN86iL1Bf90r1ZP+k=;
-	b=WLOie46yR4UqPBzvVr5bRzZNcO+siYJEuHqZEEM7KmcoZvaL5QtaL47JcxC2Z4n/TnLW
-	 NR7qzc/KKuYAV/AfmDIeMvN9TxG6nZ3xElMNxCWjCapHxpmzcjR9wPXZyVzoqE+/0qw2D
-	 Xa7EPTHk5v7D4DbCG7zRrhjNKI/uwLdzCb8yOEnzhpd5t5E6/Rn33t6l19uJ53X9OTrgQ
-	 Qg7PxKX+Dr+MLNXSWEuxf+lhZzqS0i1lZEpqeKkJY0UAyyo94tKtd4iusPHOi8M11t+Mx
-	 4B6NZOhQIrEa+JQkGxU/GLEbT5iZouc1wVD5SmCJghx4fxj66kfg+N2Qw6Gq0Gf69Zg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798474610;
+	h=DMARC-Filter:Received:DKIM-Signature:From:To:Cc:Subject:Date:
+	 Message-ID:X-Mailer:MIME-Version:Content-Transfer-Encoding:
+	 X-Last-TLS-Session-Version;
+	bh=Zy5Sc2QJKRThwi7kC+PMwxUhdwxaGJdB6hrgezC8wLI=;
+	b=jQR+zAWBtrzJQlJxOOubSUvy/YYIqjNhHkMYEa+b13o8APkc4HCUgpb5mx7a3NlIK/Tc
+	 nrNCIV2AEg6XFDNyXdED4lq4QVj0bCIi9E+NenWHQoYjECkPdsnC2iywFWLL5Jn6q2tko
+	 aTtWXB5UYjC83vd/ZN2BByt/UnCg79DR32rGFLcV2lzhZQfoScaugNAuHPUG5r3C1W4/F
+	 dEWAIGcIIym4j5cZx7ggtUMgJTODaz9+/DcVaoqvgi7FB7Gne0ET+PFlqdsq+E5VD3ziv
+	 BofEojX1feuIzUJwWMyXxI4x6sIqwIWXkkub2rXraiN7cpLuoPkJ5gFc4AipzUACsIA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=protonmail.com;
-	spf=pass smtp.mailfrom=protonmail.com;
-	dkim=pass header.d=protonmail.com header.i=@protonmail.com header.a=rsa-sha256 header.s=protonmail3 header.b=cZ8EkIgI;
-	arc=none smtp.remote-ip=79.135.106.97
-Received: from mail-10697.protonmail.ch (mail-10697.protonmail.ch [79.135.106.97])
+	dmarc=pass header.from=cachyos.org;
+	spf=pass smtp.mailfrom=cachyos.org;
+	dkim=pass header.d=cachyos.org header.i=@cachyos.org header.a=rsa-sha256 header.s=dkim header.b=H85+tb1p;
+	arc=none smtp.remote-ip=202.61.224.105
+Received: from mail.ptr1337.dev (mail.ptr1337.dev [202.61.224.105])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 95139606A335
-	for <regressions@lists.linux.dev>; Mon, 28 Dec 2026 16:01:28 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 95139606A335
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=protonmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=protonmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AA55B606A31F
+	for <regressions@lists.linux.dev>; Mon, 28 Dec 2026 16:16:49 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org AA55B606A31F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=cachyos.org
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=cachyos.org
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=protonmail.com header.i=@protonmail.com header.a=rsa-sha256 header.s=protonmail3 header.b=cZ8EkIgI
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=protonmail.com;
-	s=protonmail3; t=1798473686; x=1798732886;
-	bh=kdThVbMaJU7X5ViB9VhYuouPWbdN86iL1Bf90r1ZP+k=;
-	h=Date:To:From:Cc:Subject:Message-ID:Feedback-ID:From:To:Cc:Date:
-	 Subject:Reply-To:Feedback-ID:Message-ID:BIMI-Selector;
-	b=cZ8EkIgIom9fI9AYP8JvuGail6xvBSLcqcXGOcfs+BDHLC2MFnV+nEwiGkYROuHcL
-	 o72akT3uh+9rRk2IyWMe/VSIpAODP61P5k7zEbFK6mlDQR1KTvNJgILvQFGkxcJ5Ai
-	 jRy5brz3wWquem0hD2AGU/oBiATrMSZJ1J/Vp2cLzylRlohs6N23ybl5TydbSxqXqk
-	 sdwuzByGzpIebAgvt4Tnt2owxVDhS4q5gMAbNXWFCM3HmXJEUtMTOZKGa0SqlJmY8P
-	 +VqrECRa0Q2N39R8wOcCvBuJZGQlf9KB6Vuu1pV+U130P5/6zTTnFnwnTll8YDUUWP
-	 u6H1XD9ZcvMgQ==
-Date: Mon, 28 Dec 2026 16:00:52 +0000
-To: Karlos Abel <kabel@voidship.net>
-From: CKMz17 <CKMz17@protonmail.com>
-Cc: =?utf-8?Q?Ilpo_J=C3=A4rvinen?= <ilpo.jarvinen@linux.intel.com>, Hans de Goede <hansg@kernel.org>, Dmitry Torokhov <dmitry.torokhov@gmail.com>, Mark Pearson <mpearson-lenovo@squebb.ca>, Henrique de Moraes Holschuh <hmh@hmh.eng.br>, "Derek J. Clark" <derekjohn.clark@gmail.com>, Rong Zhang <i@rong.moe>, "platform-driver-x86@vger.kernel.org" <platform-driver-x86@vger.kernel.org>, "ibm-acpi-devel@lists.sourceforge.net" <ibm-acpi-devel@lists.sourceforge.net>, "linux-input@vger.kernel.org" <linux-input@vger.kernel.org>, "linux-kernel@vger.kernel.org" <linux-kernel@vger.kernel.org>, "stable@vger.kernel.org" <stable@vger.kernel.org>, "sashiko-bot@kernel.org" <sashiko-bot@kernel.org>, "regressions@lists.linux.dev" <regressions@lists.linux.dev>
-Subject: Re: [PATCH] platform/x86: thinkpad_acpi: Sync initial switch states
-Message-ID: <2k2eIBI1Roojs3A6fAVtqh770YbDkNe2pFFD2h7ldMmKV7KcQt6c6DvO5nRbOrbVnPtgue5Jw7uZzpkw1z9m-edJsk1fHvO2EAKI4mmb3Ok=@protonmail.com>
-Feedback-ID: 244945115:user:proton
-X-Pm-Message-ID: 482df925f7b3236abacafd5236d118c8416fe8d2
+	dkim=pass (2048-bit key, unprotected) header.d=cachyos.org header.i=@cachyos.org header.a=rsa-sha256 header.s=dkim header.b=H85+tb1p
+Received: from [127.0.0.1] (localhost [127.0.0.1]) by localhost (Mailerdaemon) with ESMTPSA id 525BC2825CE;
+	Mon, 28 Dec 2026 17:16:39 +0100 (CET)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=cachyos.org; s=dkim;
+	t=1798474601; h=from:subject:date:message-id:to:cc:mime-version:
+	 content-transfer-encoding; bh=Zy5Sc2QJKRThwi7kC+PMwxUhdwxaGJdB6hrgezC8wLI=;
+	b=H85+tb1pxvAHcFX/JCOdFY24Q+7lgKUwZS9xfeaxZzNbfEX/BXMqwhQCFWSx8iMvfNnEIw
+	tzEwCHo0CeDkVmE7e1tw0OuVVSsYkJTHzmywTcp5bXY1TF8UFlAhm6/ToKWd6MhFsdoTqa
+	mpLvzMGOsS7qxDb8RacklJmLdTl5jcHP7aeWay6Fm/zuj8IYXgQU4dBROzqqbrK7ivMMWv
+	Ztyf6185vaVBdSYCslfCL/65FWDpUVQX6O6VXRoOWA0HqIXBgzI6IyU96c33cWmXav5A+Z
+	IMStCSS8JZecpsZaFuXcv7IE6Xyh2bYY/WeACoWBtEhuJK8rr7/V46R3ukJQGQ==
+From: Peter Jung <ptr1337@cachyos.org>
+To: linux-nvme@lists.infradead.org
+Cc: Keith Busch <kbusch@kernel.org>,
+	Jens Axboe <axboe@kernel.dk>,
+	Christoph Hellwig <hch@lst.de>,
+	Sagi Grimberg <sagi@grimberg.me>,
+	regressions@lists.linux.dev
+Subject: [PATCH 0/4] nvme-pci: align small PRP lists on four more controllers
+Date: Mon, 28 Dec 2026 17:16:28 +0100
+Message-ID: <20261228161632.188571-1-ptr1337@cachyos.org>
+X-Mailer: git-send-email 2.98.0
 X-Mailing-List: regressions@lists.linux.dev
 List-Id: <regressions.lists.linux.dev>
 List-Post: <mailto:regressions@lists.linux.dev>
@@ -61,37 +63,45 @@ List-Unsubscribe: <mailto:regressions+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:regressions+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+Content-Transfer-Encoding: 8bit
+X-Last-TLS-Session-Version: TLSv1.3
 
-Hi,
+Hi Keith,
 
-This is a reply to the patch at
-https://lore.kernel.org/r/20261014014409.14579-1-kabel@voidship.net/
-sent as a new thread because my webmail can't set In-Reply-To.
+Following up on the 7.4 regression reports, here are four PCI
+IDs for which users saw the IOMMU faults stop with dmapool_align_512.
+Each patch adds one entry and leaves the default alignment alone.
 
-I hit this on my ThinkPad with 6.18.68 (Arch linux-lts), which already
-has the backport of c1d13bfdb9c7 ("Input: always accept EV_SYN in
-input_event()"). Radios soft-blocked at boot get unblocked once per
-boot. Xorg sets the keyboard LEDs after login, and that first
-SYN_REPORT delivers the stale SW_RFKILL_ALL=3D1 to rfkill-input.
+The clearest trace is from the Intel 670p. All 60 logged faults
+came from reads with a full PRP list at offset 0xf00. With the
+quirk enabled, that offset disappeared and the faults stopped.
+The ADATA test also reproduced the problem with a 128 KiB read
+when the buffer started 512 bytes into a page.
 
-I tested the same fix, an input_sync() right after the initial switch
-reports, on 6.18.68 with rfkill.master_switch_mode=3D0 removed from the
-command line. Writing one SYN_REPORT to the "ThinkPad Extra Buttons"
-device from a text console no longer returns anything, and Bluetooth
-stays blocked after login. Without the fix the same write returns
-EV_SW SW_RFKILL_ALL 1 and Bluetooth gets unblocked.
+Dmitry Bakhmatov already posted the UMIS 1cc4:6c14 fix. The
+SN8100 and FURY Renegade G5 still need a comparison that shows
+the quirk helps, so I've left them out.
 
-The input core change is in mainline now, so this patch can go in on
-its own. Could it be applied? It already has the Fixes: tag and the
-stable Cc.
+The hardware results come from the linked reports. The NVMe PCI
+driver was built for x86-64 with W=1 after each patch, and the
+compiled PCI ID table was checked against the original.
 
-I used an LLM for the analysis and the reproducer. The test ran on my
-laptop.
+Thanks,
+Peter
 
-#regzbot introduced: 0cd587735205
-#regzbot title: thinkpad_acpi: stale switch event unblocks radios
-#regzbot fix: platform/x86: thinkpad_acpi: Sync initial switch states
+Link: https://lore.kernel.org/linux-nvme/azKHUPuxkPwG0A8J@kbusch-mbp/
+Link: https://lore.kernel.org/linux-nvme/CAB6ZMDzz8V1Jw0v9z8eVYz=cScD+GyXrX07ggjerMOtDGuv65g@mail.gmail.com/
 
-Thanks
+Peter Jung (4):
+  nvme-pci: add NVME_QUIRK_DMAPOOL_ALIGN_512 for Intel 670p
+  nvme-pci: add NVME_QUIRK_DMAPOOL_ALIGN_512 for Kingston NV2
+  nvme-pci: add NVME_QUIRK_DMAPOOL_ALIGN_512 for Kingston NV3
+  nvme-pci: add NVME_QUIRK_DMAPOOL_ALIGN_512 for ADATA LEGEND 800
+
+ drivers/nvme/host/pci.c | 8 ++++++++
+ 1 file changed, 8 insertions(+)
+
+base-commit: 19ccdec18fd37b0d8444f1eccf231f2e344450a2
+-- 
+2.98.0
+
