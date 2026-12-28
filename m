@@ -1,86 +1,58 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.46
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798458348;
-	b=jyp71zhfCEi8QuYYIVUN0u2AvV4WYAfI9Pq5czfWxsU/FWyyMGkt3De4enT7xn/z3Hun
-	 IvKON9m8VKcJewvcbGd2PHPLpA3e4Mvuv8hmHjDAoZhTjR8RN6T2pQE1VoOVH0C0Wz/bO
-	 L4gVYMOUorUlYmNToulR+B4ORUKKTpznxRvrZnLzCEDZ8JoRM9eX+XynKiqwz+xgih7gO
-	 eMrPWCEXwwlml4fdwcC5LDmVeNlMcqCjaPGo1bgBkMCxA197zCkzjUQ7E9CHU3MM9axGU
-	 kVCCRcF6W6OFCYIzrZ6OHipIldRifddveaWpOtdI0TrlCo2PGLcsBDH+fnrvEbaR59w==
+	t=1798459656;
+	b=4kOFuroPFr+h9WSOUvAatGbVCJFRLYrAv31AXGV6CXZi/q0pQ0cYYbj0P0/EARKjA9AL
+	 8BenO3Ty99x7UXIBPmkoZA0PbGjGvTfMH0Qua6tDRAPuupA9PsY34DbMUm15JsehY7iOk
+	 Il0jwcp72vM+s+dBOXu+4A5fUgOWLSY8GtMyM1AwawMGf3gaB5IfLuaf4F8EdTTGrh52m
+	 P6rlfMa3I3YyroedvoIexWJSaYOJ+rD3UM7ePh//1C2qoOJaj/HbqaZVdOa2gTGSRB5/2
+	 ABAqLcK1EH2SPM57yt9vLhn4zgRQnqKnZv8VM4bg1eiV6KRf9FUjPNES4xiINfgiFGg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798458348;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 Message-ID:Date:MIME-Version:User-Agent:Subject:Content-Language:To:
-	 Cc:From:Content-Type:Content-Transfer-Encoding;
-	bh=22JM3e0k2qmJW1agTh2SiU/0Mo6fwW9hSuf5z2Gbmek=;
-	b=nRoSTO1JvitLEO0RWpeR8qh5ccrSkz105AT0hQPW46z5IoYmX9P3/m563a2r6O0t2d35
-	 x9Ju5Bg1jTLlM+QB/QnZsEb/NXio0kgV9Ne27H2FartwPMBAlw5eoawdd4SIZeFN0FfiG
-	 kZprzInrvNFNJS4jSA3Afxw3wd0LcMkjyE5Va7Amxx5CfAZ9Gh39INsfjNboi3xom5Zw3
-	 oz+RrqrsG7bdT84mjhMjbpYyu3JnGuNUIFOYnpAOc1i7ua8VrqMwSBMMC6G2ehjZ8Q8Sj
-	 DrGh21mhNB9b4acBMduRawXZWAX39GBghJoPwPILYfxmHFexFvdHD+sg0W+THFKp3Ew==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798459656;
+	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
+	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
+	bh=mYNMDilukyybNxUVOMXpbXw1wK/VKwToq0PBn3m8LMM=;
+	b=tJWw6BqDaTGG5sTVZplEuqRz2fQpO8fWniZqR76urmoCQ3bakW8McJgKQfPtd5LMOY9z
+	 JUaR0uVuqJYk6CznkSBzOZXH3VPcmMSQLCASq8K1tXMQmBkSAD+Y+y5LqkwiHJIa/STd8
+	 GDp0uDkx2usXAnSAGc7Q9+XV3sw8/2YdvThek1ayWZrDAMpAefaNkVhezl3OB0zU/DEBM
+	 LaD/+Zo6oV57bbkXj8fyi4rHgkGJRZHjDMWT4Lwrymzm1UKnaDXOIToeWaWFY6rQNq9We
+	 lxcZZt9sOVSdUeY4jKoGJHZHy5XrM/bd5bH6YF6Y7zk41E+77uElqXJiaVkIWtQ+SMw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=W+xHRLKR;
-	arc=none smtp.remote-ip=209.85.128.46
-Received: from mail-wm1-f46.google.com (mail-wm1-f46.google.com [209.85.128.46])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="k+/wWomd";
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4C5AC606A685
-	for <regressions@lists.linux.dev>; Mon, 28 Dec 2026 11:45:48 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 4C5AC606A685
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AF8E5606A31F;
+	Mon, 28 Dec 2026 12:07:36 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=W+xHRLKR
-Received: by mail-wm1-f46.google.com with SMTP id 5b1f17b1804b1-4bdb38d83adso37393855e9.3
-        for <regressions@lists.linux.dev>; Mon, 28 Dec 2026 03:45:48 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1798458347; x=1799063147; darn=lists.linux.dev;
-        h=content-transfer-encoding:content-type:from:cc:to:content-language
-         :subject:user-agent:mime-version:date:message-id:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=22JM3e0k2qmJW1agTh2SiU/0Mo6fwW9hSuf5z2Gbmek=;
-        b=W+xHRLKRMZMhXXWw+aB4q8mc1k413/yKgUXZ1IV7XBr/pAcV2uggBakUTVKhP/IehR
-         iZ7q2qj01PCukSV0Gb3HKwqR5zBiAH0xkAbtIdY7YpWeeGXk57joTZto9oUUGml5Ptki
-         3fyDFy2zZccp6Myyq+Yu9CEe8SbM5S2fKiBsGBHm0WD0zf67E0yCBC1XjoRdnOrf4NF6
-         7L3glSdXmDLO0FJhRksb0epZMgqNKJgnUK1Z/qY9HfqolpIjPIyvmeR5yhC6pHGSy7vB
-         ZAeYZLddKfw4jx9N+dkjOW2D/0NHcsNBq7bsVZqprlp1evPH/GpnIwQTEhvT3789Tp7d
-         gUCw==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798458347; x=1799063147;
-        h=content-transfer-encoding:content-type:from:cc:to:content-language
-         :subject:user-agent:mime-version:date:message-id:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=22JM3e0k2qmJW1agTh2SiU/0Mo6fwW9hSuf5z2Gbmek=;
-        b=bXWV9GUb11rnTYv3nL9QBR/3Q0pIMcCY6dSKgyeHYKn7qOIwAyYQ29u7bXzEN5DycY
-         lc4V24kX6KDIlpCqZDYkSXoyEQarcIGb05mPqjRMQN2tDaZkINRG87OpZXznk1T++jK5
-         5p/7fqLMZnGOMMI7k0hm2iMhS/HZC6zYC950PuWXtuZpHx/c1j7dghAXqySTATky52UY
-         4JrXuAOkb9txMt3vKOcRSnSLtJzrEDXXaVwm4n26dwzZQSM2h7G1ywGcK3NduVvhUey9
-         bK7SAFZrtc4VziJFqwbdncEjI3MiXomnuDWXeSJxYeTBtNBQMNAOjaJfAeMqNkOhlKp6
-         xRAw==
-X-Forwarded-Encrypted: i=1; AL+hErEQjJqAqrUsr2fLLiOsG6bgAdIEnORjQppePk5daueK2tHYmnj2PW7hFDDzYSXsYazGiQv2DlcoFrtjDA==@lists.linux.dev
-X-Gm-Message-State: AB4q+uHKZ/xdTKL2E9YuAS6Pxm4aWckMm0D38kuZMyIDyAUL0yGUM+KS
-	/rLcjmiSS7KiSHRD767svHlFFE1V76lZhwICjP0dzkQSHd45Dhf4FUbo
-X-Gm-Gg: AZFdTZfG49JwdvE5ERSAaN3IwhSXKWorNX4u6afuOT4YyDM0joaoaLu5PhtXKrzfpjo
-	Oqd5pn1XuqBQnCZ/tGIjDCdk9m8Ilng2miowKeW/3uszZlEQ6rvzxO7QdIwAHqW5J0VWkj0wd2r
-	BEcbGdlhMsGpMR6CLINzNtky7KbU+ayCIKdd0mlcOP1omaSTNfF4B5vDgmYavQ9FUR/m0y8WXas
-	OKEBH13wt4Ke/EUsfkarQPcDpcC7wQG2GT2PKtDLy8lVCS122nwZJJGYLExBZB9o/Isj80kKtVa
-	09M3Rv5NMJZvVnwaMxsEmGAJS08gbzcz695gXoELj733uPELxAjkVb6fINQhOFPRdPyW/B0+ZTg
-	+gaaHOuX3/qWDAVdd3iDRVuyTNwRuvmYzNsjA+4wwtnZoHgseToDG8vSw0zq3wGjdDqShaOx6Xw
-	LVriYi9//Fu64C8ovX/NgUrSdkw2Jrq1pHdjcOGAhoCOyZe0Uj055lOJ4pqVozyVqLdpB6KwgpY
-	mIGJxU2AJCHM4CkNv+sqk9QwpWpLHg5DIbrnDLmF6h+xldK/FDWByQfT8x7QXm/1OcuCO8FFccj
-	t6or5E0mmY7b5zwNhUmc+C4MAvyRLtA526MpZCxsospQZuVgefA=
-X-Received: by 2002:a05:600d:2:b0:4bd:ca55:7187 with SMTP id 5b1f17b1804b1-4bdcf8b7642mr240599705e9.5.1798458346530;
-        Mon, 28 Dec 2026 03:45:46 -0800 (PST)
-Received: from ?IPV6:2a07:b944::2:2? ([2a02:6ea0:dc0e:6209::11])
-        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4efbba2373fsm52639250f8f.27.2026.12.28.03.45.45
-        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
-        Mon, 28 Dec 2026 03:45:46 -0800 (PST)
-Message-ID: <21a33116-9886-426a-b1d5-89859abf25dc@gmail.com>
-Date: Mon, 28 Dec 2026 12:45:44 +0100
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=k+/wWomd
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id B77A41F000D9;
+	Mon, 28 Dec 2026 12:07:34 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1798459656;
+	bh=mYNMDilukyybNxUVOMXpbXw1wK/VKwToq0PBn3m8LMM=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To;
+	b=k+/wWomdK57VqGzG8BHB31lFgmrqZar+LKKMR1fcd8TFhQKkwQiBoL3fcClKw4C1k
+	 FhFUaho8O+WW5wwYhCv0XTw++wPKjKwBQIivAHAWzxQ3Ix91f+U/4xU9k8y8q5eZPo
+	 /6G8r8+2ptAm+mpvGUTI+wAw0AOerUBtO+c+a7Yzgv6YVnA8p4XPfsGZW0hTH4yPTX
+	 js9P/+Nb0F5c+il04VEvSjAL/3z6i9bzchtOHx5nFp1dBFJ53TAEgpljB2EJ8ekiuz
+	 j9T4thOglfxstei0ISjutCjdcUJ8fGtjbfOEW5+WpZMNCWfgyaLb8V7NTb0NEWPhAi
+	 lsdf43CM6/PTg==
+Date: Mon, 28 Dec 2026 14:07:32 +0200
+From: Mika Westerberg <westeri@kernel.org>
+To: Michael Walle <mwalle@kernel.org>
+Cc: Carlos Caiza <ccelc7@gmail.com>,
+	Miquel Raynal <miquel.raynal@bootlin.com>,
+	Pratyush Yadav <pratyush@kernel.org>,
+	Takahiro Kuwano <takahiro.kuwano@infineon.com>,
+	linux-mtd@lists.infradead.org, regressions@lists.linux.dev,
+	linux-kernel@vger.kernel.org
+Subject: Re: [REGRESSION] mtd: spi-nor: 5 s stall on every s2idle resume
+ since v7.2
+Message-ID: <20261228120732.GA6557@qnap.lan>
+References: <CAKBaGX3-KW1T0xXXewziRBKPEKuZv3Vb2Jxs=CMfs-M-x9ZvDw@mail.gmail.com>
+ <DNWB6BXQ818J.M1Z4U51WV9EI@kernel.org>
 X-Mailing-List: regressions@lists.linux.dev
 List-Id: <regressions.lists.linux.dev>
 List-Post: <mailto:regressions@lists.linux.dev>
@@ -90,113 +62,71 @@ List-Unsubscribe: <mailto:regressions+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:regressions+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Fwd: Re: [REGRESSION] nvme-pci: IO_PAGE_FAULT on Kingston FURY
- Renegade G5 (2646:502a) since 7.4
-Content-Language: en-US
-To: linux-nvme@lists.infradead.org, ptr1337@cachyos.org
-Cc: kbusch@kernel.org, hch@lst.de, regressions@lists.linux.dev
-From: Kemelvor <kemelvorkorp@gmail.com>
-Content-Type: text/plain; charset=UTF-8; format=flowed
-Content-Transfer-Encoding: 7bit
+Content-Type: text/plain; charset=utf-8
+Content-Disposition: inline
+In-Reply-To: <DNWB6BXQ818J.M1Z4U51WV9EI@kernel.org>
 
-Hello,
+Hi,
 
-I have another affected SM2508 drive, this time an Acer Predator GM9000
-2 TB. My logs are in the flags=0x0000 group, and the kernel A/B result
-matches the request-size correlation described in this thread.
+On Mon, Dec 28, 2026 at 11:54:01AM +0100, Michael Walle wrote:
+> Hi Carlos,
+> 
+> thanks for the report!
+> 
+> On Sat Dec 26, 2026 at 8:14 AM CET, Carlos Caiza wrote:
+> > Since v7.2, my laptop freezes for 5 seconds on every resume from s2idle.
+> >
+> > The cause is b7b63475903c ("mtd: spi-nor: Create a local SR cache"). It
+> > reads the status register in spi_nor_init(), which also runs on resume.
 
-Drive/controller:
+Hmm, is there any reason why it does this on resume?
 
-   0c:00.0 Non-Volatile memory controller [0108]: Biwin Storage
-     Technology Co., Ltd. Device [1dee:2508] (rev 03)
-   Predator SSD GM9000 2TB, firmware FWX1222A
-   Silicon Motion SM2508, 2 GB LPDDR4 DRAM (i.e. not DRAM-less)
-   Logical/physical sector size: 512/512
-   Root filesystem: Btrfs on /dev/nvme1n1p6
-   IOMMU group: 23
+> > By then the driver can't reach the Intel SPI controller: soon after boot,
+> > the firmware moves BAR 0 back to its own address (0xfe010000), while the
+> > driver keeps using the one the kernel assigned (0x4f800000). The driver
+> > reads all ones, takes that for a cycle in progress, and waits for the 5 s
+> > INTEL_SPI_TIMEOUT.
+> >
+> > BAR 0 moves on v7.1 too, but v7.1 didn't read the flash on resume. The
+> > move itself looks like a firmware bug, so that would be a separate report
+> > for the firmware provider. Also, I could only test this laptop, so I
+> > don't know how many other machines are affected.
+> >
+> > #regzbot introduced: b7b63475903c
+> >
+> > Tested on mainline kernels.
+> >
+> >     Stalls:
+> >       7.4
+> >       7.2-rc7
+> >       7.1 with spi-nor as of b7b63475903c
+> >
+> >     Doesn't stall:
+> >       7.1
+> >       7.1 with spi-nor as of the commit just before b7b63475903c
+> >       7.4 with the read moved to spi_nor_scan()
+> >
+> > A plain revert isn't possible on v7.4, because later code uses the cache.
+> >
+> > The read move could be a fix, if the cache doesn't need a refresh on
+> > resume.
+> 
+> I'm not so sure about that one, as there are also other reads on the
+> resume path, eg. for locking etc depending on the configuration and
+> flash. I don't think this should be fixed in the core.
+> 
+> Mika, we could do some checking in read code for all-one reads on
+> the accessed register (HSFSTS_CTL?) and return EIO. Though this
+> looks like an awful hack :( Funny enough there seems to be a macro
+> for that: PCI_POSSIBLE_ERROR()
 
-System:
+Typically if a device falls off the PCI bus it returns all ones but
+SPI-NOR is part of the host bridge so it should not happen. For this
+particular system one option is to fail the probe completely based on
+the DMI strings of the machine or something like that. After single
+suspend/resume cycle the controller is not usable anyway.
 
-   CachyOS rolling, x86_64
-   ASUS PRIME B650-PLUS, BIOS 4016 (2026-11-22)
-   AMD Ryzen 7 9800X3D, 60 GiB RAM
-   KDE Plasma 6.8.4 / KWin
-   Two NVIDIA GPUs, open driver 620.85.02 on both test kernels
-   SCX scheduler disabled
-   No NVMe quirk and no iommu=pt used
+> The real fix should be to fix the firmware. But I doubt that will
+> ever be happening.
 
-A/B results on the same machine and root filesystem:
-
-   linux-cachyos 7.4.0-6:
-     - One short boot produced 3 IO_PAGE_FAULTs in 84 seconds.
-     - A later supervised light-desktop boot produced another fault after
-       11 min 51 s, without a stress test and without Basalt loaded.
-     - Root GM9000 queue: max_sectors_kb=512, max_hw_sectors_kb=512,
-       max_segments=129.
-     - Second NVMe (Crucial P3 Plus): max_sectors_kb=256,
-       max_segments=65; it has not been named in these faults.
-
-   linux-cachyos-lts 6.18.69-1:
-     - 0 IO_PAGE_FAULTs during 6 h 08 min of normal use, including
-       desktop, browser, Vesktop/Fluxer video and Basalt inference.
-     - 0 NVMe timeout/reset/I/O-error records.
-     - Root GM9000 queue: max_sectors_kb=128, max_hw_sectors_kb=128,
-       max_segments=33.
-     - Second NVMe: max_sectors_kb=128, max_segments=33.
-
-The latest reproduced 7.4.0-6 fault was:
-
-   2026-12-28T12:24:02+01:00 cachyos-x8664 kernel: nvme 0000:0c:00.0:
-   AMD-Vi: Event logged [IO_PAGE_FAULT domain=0x0019
-   address=0xff392000 flags=0x0000]
-
-The three faults from the earlier short 7.4.0-6 boot were:
-
-   2026-12-28T00:48:05+01:00 ... domain=0x0019 address=0xfd7dd000 
-flags=0x0000
-   2026-12-28T00:49:08+01:00 ... domain=0x0019 address=0xfbed2000 
-flags=0x0000
-   2026-12-28T00:49:29+01:00 ... domain=0x0019 address=0xfc6ab000 
-flags=0x0000
-
-All addresses are page-aligned. At the latest reproduction there was
-about 52 GiB RAM available and only 1.36 GiB VRAM used; Basalt was not
-loaded. There was no NVMe timeout/reset, NVIDIA Xid, lockup or panic.
-Btrfs corruption_errs remained at its pre-existing value of 5, so this
-particular fault did not increment that counter. An earlier 7.4.0-4
-crash boot had 35 faults on the same controller; the counter had
-previously been 2, but I cannot attribute all of the increase to one
-boot because the counter is persistent.
-
-NVMe health currently reports:
-
-   Critical Warning: 0x00
-   Available Spare: 100%
-   Percentage Used: 0%
-   Media and Data Integrity Errors: 0
-   Error Information Log Entries: 0
-   Temperature: 37 Celsius
-
-This looks consistent with the PRP-list/dmapool alignment mechanism
-being discussed here, especially the change in allowed request size,
-but I have not proven the mechanism on this controller. I have not
-tested dmapool_align_512, a vanilla kernel, or a bisect. The NVIDIA
-module also taints these vendor kernels, so this is not a clean
-vanilla-kernel report.
-
-Given that this is another SM2508 with flags=0x0000 and a large
-7.4-vs-LTS request-size difference, could 1dee:2508 be added to the
-list of affected controllers? If useful, I can perform a supervised
-A/B test with 512-byte small-pool alignment, or with max_sectors_kb
-limited to 128, after backing up the root filesystem. I will not use
-iommu=pt because that could hide rather than fix invalid DMA.
-
-I used Mistral 5 Flash to collect and organize the measurements and 
-draft this message as I am not a tech person, and I apology if it's 
-unwelcomed. The log lines and numerical results above are from my machine.
-
-#regzbot introduced: v7.3..v7.4
-
-Thanks,
-Kemelvor
+Agree we can make it also match BIOS version via DMI strings.
