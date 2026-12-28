@@ -1,69 +1,57 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=103.189.189.57
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798471354;
-	b=cJpPC14bWEWcHwh7StUSl5EdI9ZVBEn5H/mneXeIBxqFhY6aJBpW+7WLTLZwDI9r6FYR
-	 CjWHXkPDdsPtcV7DIX7DrQLCcEPSHnA1jSBx6iIrZmU+5BKjbhwo1AgmUdhBtpHIIGHXN
-	 8Btc9X7oM3SckmKP28QAIosCyslV8KaNXkXn/rFE4eD2lT7zfOsVOlv+69r+cDAjGCGrY
-	 Wflw+7yNdOadIFWiXHty30HkhRdS77OBs2kMm9FuaKziGh8rVRAcdS4edwBVLWBL9v9k7
-	 kwzG8DxWHDbfkhjyQkCo7BH6yqHTWfFgxvSlz4+FN0tTboRWtdQWvkUQEekihGPsaRQ==
+	t=1798473554;
+	b=Lz0rGXPkSp+WDbAxOTv/+2dusPQyvgKsFxbt3Hx1IEbSa2AHVvHaOXDhr/xd1izm0I2u
+	 HkrfCPtdqyWe7SKCMQQ7xCpLjAU/lQk1w34WbpNFA/3dI2IRk/1L/RRzbQULjIePJwCs0
+	 /W7U44EXMAJl0kKFO2AFb2XTmZRfa0wujcW8/BEmosPvpQE1mrZ3KeFFaYsX4+P43oMQt
+	 rvt8wNLjRXqfPFBjEDnlxk2DZdSRgRsOP6D9bTV0O0T5N8+T7BlKgBWVrAJYc9jA2YDJx
+	 x/ELMtrtR+8MK2wkG/NmrUXXWrpCB8nZoOOXEVMc0UnaEz3uFmy3ODQDT5JY6zTigFw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798471354;
-	h=DMARC-Filter:Received:DKIM-Signature:From:To:Cc:Subject:Date:
-	 Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
-	 Content-Transfer-Encoding;
-	bh=hc92Nfyj47ApJulADDsc+Wns8mnB6RfUngdaVi/JU8E=;
-	b=1eLb0KyZhIz18XK/O237bX40UREd9ti0FSU0tndB0iRI4wPs2b+tJwyjslkkw1mfPSQ+
-	 hgfkE/x5TaQ6u+MN6KajInTYhkotoI9oYEyY7WhIGnugRVryOfqN8IWyvAYw1CO/7QdwM
-	 aB/NtCT3egzemgUkzQl1gpsKMVTx07xwqSRbOpu/SerO35uWi48/ncCHwRMAEoM4LkuLg
-	 IcLuTCnuRqpYl1hdTPcERuYbGTsPGdPZIXAk2TBxUH0hV68aXHpDPukgsZAb6r6RACyMx
-	 yNA3IGu22osPbylNkfLRNCpbWRRQKeoTEHzGENJhAfKpAhIf4y9s0k93nM8SiIa+3/g==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798473554;
+	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
+	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
+	bh=TEOa1xZb3fbwOQ+5H3t85oE3s3A+l3veuf4Kx2pnWUQ=;
+	b=RrhuKipfjlhUE7ReBCgecgusaSfAH7RBxSoWtXsadS6T+vZ952VR7JbFfI4g13mVWO+4
+	 DHmFHST/flX64OREK8U4gpnxyRWaQjDiRf2eYmjsD7Cw4KmZGTOZBzJNAFu2xA0+gd4k0
+	 PPkLbwdxb1ehaoAjjE0nmKvnKnIre4bYvTzie9Qjgkhll+2yy/sbCVerVRoGG3Zd6HUdq
+	 90Y5HiDYNbwzfkL4Z3s/734zZcj5G6LMreZZSDTOqauR93OMPWBGZE4qoSzJK8/hoZB2V
+	 G3O3/1fJhoO9Akz8btuREBzCcDEgUDqyvJls8D9hZp2866cTzhdqe8iTtV0En1w4LKQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=none header.from=ten.jp;
-	spf=pass smtp.mailfrom=ten.jp;
-	dkim=pass header.d=ten.jp header.i=@ten.jp header.a=rsa-sha256 header.s=hina header.b=dYbGuXZr;
-	arc=none smtp.remote-ip=103.189.189.57
-Received: from b.same.jp (b.same.jp [103.189.189.57])
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=NhMPSjNM;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9614F606A691
-	for <regressions@lists.linux.dev>; Mon, 28 Dec 2026 15:22:33 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 9614F606A691
-Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=ten.jp
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=ten.jp
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B761E606A31F
+	for <regressions@lists.linux.dev>; Mon, 28 Dec 2026 15:59:14 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=ten.jp header.i=@ten.jp header.a=rsa-sha256 header.s=hina header.b=dYbGuXZr
-Received: from b.same.jp (localhost [127.0.0.1])
-	by b.same.jp (HAKO) with ESMTP id CBA0A164D37;
-	Tue, 29 Dec 2026 00:22:31 +0900 (JST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=ten.jp; h=cc:cc
-	:content-transfer-encoding:date:from:from:in-reply-to:message-id
-	:mime-version:references:reply-to:subject:subject:to:to; s=hina;
-	 bh=hc92Nfyj47ApJulADDsc+Wns8mnB6RfUngdaVi/JU8E=; b=dYbGuXZr+CNg
-	h50uBa+Czl++f+JOhS/83qYLYMgvbALgETO6rahtNL6SERBfgg4D2oHopZ0SGCD/
-	AoxTMuMccbBfblDVcmiiCUAS3BLrGB9G/sV6oBjKAtopKEv/NPDRc0SyJHAwIihO
-	/cLFBb4L7olhTElfnDPPvbZWBv5/6C3hyDkwN9aSbv2FmgCnc7sy3NPngINlFbxM
-	/yao5xEBpcqRqXPwULpJx6U4+BisRfH4SPWlPKtQAR1pBZKQHOSMXNsqyMT6r2Ep
-	L1kWUv9RY0EtL04bFVH2yqbSPiHse1as1NMUCPEgZD7iNKrhVNYOslsNd4DmBMuI
-	RzW1wy7eYw==
-From: Haru Yang <haru@ten.jp>
-To: Ojaswin Mujoo <ojaswin@linux.ibm.com>,
-	Zhang Yi <yi.zhang@huaweicloud.com>
-Cc: Theodore Ts'o <tytso@mit.edu>,
-	Andreas Dilger <adilger.kernel@dilger.ca>,
-	Baokun Li <libaokun@linux.alibaba.com>,
-	Jan Kara <jack@suse.cz>,
-	"Ritesh Harjani (IBM)" <ritesh.list@gmail.com>,
-	"Jose Fernandez (Anthropic)" <jose.fernandez@linux.dev>,
-	linux-ext4@vger.kernel.org,
-	linux-kernel@vger.kernel.org,
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=NhMPSjNM
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 4F6CB1F000D9;
+	Mon, 28 Dec 2026 15:59:14 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1798473554;
+	bh=TEOa1xZb3fbwOQ+5H3t85oE3s3A+l3veuf4Kx2pnWUQ=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To;
+	b=NhMPSjNM1R3XMpCIr7pFnLY4i2iCYlY8vDxTfOP/FQIRgGFbnZc0X0xgbR6AFKMNS
+	 sBlg6843U5Qmo6inhuvqb08xXJJUCaWY/YPnVsMgd0ctRLTpl0gtDwyqi6/j28vDSp
+	 vWRckH5PCnYFRxKFzTk6BsUfffkAGqzoy9+LUq9n3KMR6593acze8KQJuZY68U/2cW
+	 2779rIjZTYhb2sVM2s9NMYvpYwUX7w4rAd8qjRLrwQxLuaXC5b+sWlz9LkwazrtUSV
+	 lxUUbtChdlCWtOSgYzVbvzPAupuAciSbrWpJpWiqYDH8ydQTYVQSRmQFT/SV7eQugB
+	 YC6jnxaKXs9hg==
+Date: Mon, 28 Dec 2026 08:59:12 -0700
+From: Keith Busch <kbusch@kernel.org>
+To: Laurence Oberman <loberman@redhat.com>
+Cc: Peter Jung <ptr1337@cachyos.org>,
+	"M. G." <matthias.g104@googlemail.com>,
+	linux-nvme@lists.infradead.org, Christoph Hellwig <hch@lst.de>,
 	regressions@lists.linux.dev
-Subject: Re: [PATCH v3 00/14] ext4: fix endio zeroout corruption by tracking to-be-converted unwritten IOs
-Date: Tue, 29 Dec 2026 00:22:15 +0900
-Message-ID: <20261228152217.40045-1-haru@ten.jp>
-X-Mailer: git-send-email 2.50.1
-In-Reply-To: <azIwxz8_Zse8HAaT@li-dc0c254c-257c-11b2-a85c-98b6c1322444.ibm.com>
-References: <20261220-ext4-endio-zero-bug-v3-0-4c55cd5fb5ae@linux.ibm.com> <b8138e92-fe58-49fa-9fd7-db671e56cadb@huaweicloud.com> <azIwxz8_Zse8HAaT@li-dc0c254c-257c-11b2-a85c-98b6c1322444.ibm.com>
+Subject: Re: [REGRESSION] nvme-pci: IO_PAGE_FAULT on Kingston FURY Renegade
+ G5 (2646:502a) since 7.4
+Message-ID: <azKHUPuxkPwG0A8J@kbusch-mbp>
+References: <CAEF3JwhDPySQxRozqwHBB1DiAXzn6ULMpFrPBZzfP7DiTUs--w@mail.gmail.com>
+ <12b37283-4300-43d1-86de-16431369d010@cachyos.org>
+ <7454e09cdd94b71d6ea4e6186ac97e82a829c980.camel@redhat.com>
 X-Mailing-List: regressions@lists.linux.dev
 List-Id: <regressions.lists.linux.dev>
 List-Post: <mailto:regressions@lists.linux.dev>
@@ -73,22 +61,19 @@ List-Unsubscribe: <mailto:regressions+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:regressions+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <7454e09cdd94b71d6ea4e6186ac97e82a829c980.camel@redhat.com>
 
-Hi Ojaswin,
+On Sun, Dec 27, 2026 at 04:00:50PM -0500, Laurence Oberman wrote:
+> This looks like the same problem to me, and I agree with Peter that we
+> should consider 512 byte alignment for everyone.
 
-Thanks, nofail for all write paths sounds good to me.
+I think the vendor should fix their protocol non-compliance issues
+instead. It's just not right for makers to keep getting this wrong, and
+the 2M limit will just hit the same problem with the larger pool as you
+pointed out.
 
-On Mon, Dec 28, 2026 at 03:19:59PM +0530, Ojaswin Mujoo wrote:
-> Although, it feels a bit weird that dpkg skips sync_file_range() errors.
-
-It only uses sync_file_range() to get writeback started early, and
-relies on the fsync() before the rename to catch errors.  The catch is
-that sync_file_range(SYNC_FILE_RANGE_WAIT_BEFORE) reports the error too,
-and marks it as seen.  dpkg then opens the file again for the fsync(),
-and a new open doesn't get an error that was already seen, so that
-fsync() returns 0.
-
-Thanks,
-Haru
-
+In the meantime, we can add quirk entries as needed. I don't think we
+should penalize devices that did this correctly by doubling the memory
+pool allocations.
