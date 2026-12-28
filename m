@@ -1,106 +1,98 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=67.231.145.42
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1798476704;
-	b=t0L8lkK2RKpyh1pbav72lzT3bkdDI++GhZwT+CTvBa0dFBBataDZvP5xh6szzZhsWHHz
-	 4bsORoayARYXRN72/JycTdtYBrdlVK9oxfUV38df2tlCxDhSezbDnTnXCwmZblTMRWMpV
-	 NIl6w6URmliUpZI9N5tDcdJ1kUd9K7c9c2wDUEUle0VZwYCUJ9wo3w+H9UQcLTtwvha/2
-	 q7eZuCV/WN6KCRLfBcUq1x0Xyb6hHqbHPw7VQtGNYFKWrU9CXiyHL00Zp6hxs/bg1W7dB
-	 7ebjcAuBEeivQtb52KhWDTx8M2UOsQwGYe8PyOeBxVaEipPpzpYaektfJH/HWiJE4wg==
+Authentication-Results: smtp.subspace.kernel.org; arc=fail smtp.remote-ip=74.125.224.42
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=fail;
+	t=1798478415;
+	b=GUwPn3tmWnaIpK0lb24R+MEq1birdcu+k//gFKUhol52mTJiYKPIportzqtEcEndIOKX
+	 YYmHLoLJkzcAz7x0fJtstORcmBLfCtIxWc58H1LY81KVFY4L6OppeNlxGttXSqG8XmTDQ
+	 OWvUq1vSrbf8k/L0vABiCgwPXrl5WONk8HgKao2yRvGewhlfbTx7yzW4utoxqNYtIFJzd
+	 5QdHgJP1wbxQrJKeqCF7hR04jgJMw9+FoEQsLcOlQzpjzw1u0kfMpIQTABmXHC7QxUbz4
+	 Gi2/fGIb3pefqafRJHzkmn+cwXPOWu1h/LViCRTmQVw/eiwxeuXz4/yOXlkqFStb6Ug==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798476704;
-	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:
-	 X-Google-DKIM-Signature:X-Forwarded-Encrypted:X-Gm-Message-State:
-	 X-Gm-Gg:X-Received:X-Received:MIME-Version:References:In-Reply-To:
-	 From:Date:X-Gm-Features:Message-ID:Subject:To:Cc:Content-Type:
-	 X-Authority-Analysis:X-Proofpoint-Spam-Details-Enc:
-	 X-Proofpoint-Spam-Info:X-Proofpoint-ORIG-GUID:X-Proofpoint-GUID:
-	 X-Proofpoint-Virus-Version;
-	bh=qv96egcWj0Aw4zj8C+wEPmvF0Acgn9si79tE3ta76so=;
-	b=gNr10yWVbQ08aom9gSo5S3U5TubrEkn+ta+Jt1Kww7bW9VOK5p1h45jYCgpxfcLmaMed
-	 5fxuvGYbH2a1ZGlZ+/zImGHgyIxdxCYZj0hv9OAigbFb60FuglgCYzm0uKTlZTpLSe7BW
-	 /8vMWE6Qko5U/DmYT9tRnOWpHzXzrxESaGpB/2mepTmyueWL77mxy0syP3Ou/3UzjDyet
-	 /bG6YyaTo58QbHVEnzW+ZTG771JCIsFzMUQv0oqihjYcAn53sAF1N4kiJM/k1gXH2Ope2
-	 gIs2PE9HGSoNRZv4SIFwzsHOyNg8+1KSjbJxbBsjcYnpN+O5oTDGas09DQTry3XEU5g==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798478415;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
+	 MIME-Version:From:Date:X-Gm-Features:Message-ID:Subject:To:Cc:
+	 Content-Type;
+	bh=DhiNU7kbG6MklzfW3UZ9m83TJNgQuST93WrEvViOr3w=;
+	b=kCWuRfHa34+TecvlThUmKj1ejwYByhM+5elO+nUCLfDcB65APFHyULClzZynPrBiZjSu
+	 Mb5jjsj84rUI38Hyig66bFZd/Af7kdX97epnnt6GeYrcKEfEUpYHL8saWM7xyof7aB5j0
+	 L3GbfJJ8SGCTrcmCzNiM7rGqCfJ/PLCklGsqR5+tTcWl4lxqu5HhgQrieCpl2Acz78fjw
+	 K6Naf+NBuFZDRA7bzy79bcu2Un6BK73eJM/A2MDNPmQDkkO2ABGMHxlpsR6snVOqb2Yu2
+	 vMJZomv+G22CTJ6inPR9HH8mHWf3vCTkZVZ3W2wpLfhsk4VsxomBm1HYbS7x+6CD8BA==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=meta.com;
-	spf=pass smtp.mailfrom=meta.com;
-	dkim=pass header.d=meta.com header.i=@meta.com header.a=rsa-sha256 header.s=pps82601-s2048-2026-q3 header.b=mdUAeO8x;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=67.231.145.42
-Received: from mx0a-00082601.pphosted.com (mx0a-00082601.pphosted.com [67.231.145.42])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=R+LNMcdf;
+	arc=fail smtp.remote-ip=74.125.224.42
+Received: from mail-yx1-f42.google.com (mail-yx1-f42.google.com [74.125.224.42])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D2AB0606A31F
-	for <regressions@lists.linux.dev>; Mon, 28 Dec 2026 16:51:43 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D2AB0606A31F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=meta.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=meta.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id F1687606A335
+	for <regressions@lists.linux.dev>; Mon, 28 Dec 2026 17:20:14 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org F1687606A335
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=meta.com header.i=@meta.com header.a=rsa-sha256 header.s=pps82601-s2048-2026-q3 header.b=mdUAeO8x
-Received: from pps.filterd (m0528008.ppops.net [127.0.0.1])
-	by mx0a-00082601.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6BSFmntU2373693
-	for <regressions@lists.linux.dev>; Mon, 28 Dec 2026 08:51:43 -0800
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=meta.com; h=cc
-	:content-type:date:from:in-reply-to:message-id:mime-version
-	:references:subject:to; s=pps82601-s2048-2026-q3; bh=qv96egcWj0A
-	w4zj8C+wEPmvF0Acgn9si79tE3ta76so=; b=mdUAeO8xbigCJQMipoCwicFFbQz
-	0zAjyevpATsDCctTcXI1mWVLAjr2L96/PAQXJIuXFenOk4wVJsAStvMPoEqJLmrF
-	tITMVnuaCqXjLoHIVWTk73BfjKUNh0YWhswtPr4mhfWD2I7s5zMYqNiHwz4XqOAj
-	ftXGiq+CMaWA91BpSfdyeqNMmtIJqeBfA3O3OUY+TQOScWrY+vHerPnOxHGuZqsY
-	Pa+uhDTn6e4pYr9Mhf4kmjQZEnH4vWO3BqQzb06hC8xJEbGzdE4/cvXOVvyAMkJt
-	8Vsw4jZCDL7KMLdTdDelyT3QCZmjHowOAcsuD2shWr076zPrnLH2OxIy/8g==
-Received: from mail-ot1-f70.google.com (mail-ot1-f70.google.com [209.85.210.70])
-	by mx0a-00082601.pphosted.com (PPS) with ESMTPS id 4ju32md70a-1
-	(version=TLSv1.3 cipher=TLS_AES_128_GCM_SHA256 bits=128 verify=NOT)
-	for <regressions@lists.linux.dev>; Mon, 28 Dec 2026 08:51:42 -0800 (PST)
-Received: by mail-ot1-f70.google.com with SMTP id 46e09a7af769-86629c38626so2593073a34.1
-        for <regressions@lists.linux.dev>; Mon, 28 Dec 2026 08:51:42 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1798476702; cv=none;
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=R+LNMcdf
+Received: by mail-yx1-f42.google.com with SMTP id 956f58d0204a3-681edb86d64so3870194d50.3
+        for <regressions@lists.linux.dev>; Mon, 28 Dec 2026 09:20:14 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1798478414; cv=none;
         d=google.com; s=arc-20260327;
-        b=j0TNbYABkHc+F4aepiFoCC7RCcv5IzOQsPlKzl2MuzIC3aE8jPDbI1J9V5BYqLc6hN
-         Zs2OHRoQw2mGSCSit3k13uvhJP7FPPf4qcMuQmHDcCaIFCtcBbdyKhHIwcm4nL6hxvK6
-         yRfn1ABodUCFHwws9JUcl9vFf7JfMjGrUx1NgwODtQvRz3ci6rIxEcCVCW/lbhEL95bx
-         uzfdTr8oDHvYTVYGTHI1gKCI17ucc2NHiIhnP8wk570ZffBsXCMhjVoA8bQIeTxY+fME
-         e/mbW4eyQz32EGfwJLnVrmoccTvDL35QXA7V66iBpzntth6hWmesOEaAjy85ewjXN3n8
-         yIXw==
+        b=lu5GqYJhuujqrxVtB0IadXu1hMg6hhMOJVOTN3tnwiAOK6KIO9VO4aXlhfQ/xzouwa
+         rCvJAFdEA1/qL+kUAkkIX5plpVSbJdoPlLilw/Rhl3Dyytp1hAxsTu8KvW7Wo1PqogFB
+         uV0mRksWcCeZALPWP3aQmcRrls6+S0F7Dsg4H5SM3YJgI/EH05GKl0BJOV2DUg8mY8dO
+         VsA3jo1tVIJ1baLScfiWbhVtI5o9ehMU2+yAUKVLIXNQtahTDvb1V43MUKsu8ZXh9slS
+         E9ChE0GgX14kMsdTQIAMkQ11mMV2ynluGyywwEvy8NoGrhorQz9uwN5mcPUNE5izHF5r
+         mOPA==
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
-        h=cc:to:subject:message-id:date:from:in-reply-to:references
-         :mime-version;
-        bh=qv96egcWj0Aw4zj8C+wEPmvF0Acgn9si79tE3ta76so=;
-        fh=2dV3OSyBfxby5+KW3Fg/NoVAKTXg4EyCZRGouMvn6YE=;
-        b=hwknsWBjcDEEHQS9eg9CJORcwha32fbAuFoUl1nbndieT5ltJzDC8tcjFwz3JpVItm
-         S3aek+2u5hRx0D+edxS4V9RwDaBtCaHXAtZ10k4m92PtA2CZGv9xcst97ttElfu2ZSsW
-         Ib45zyUCSHHLbWfaQWwyphWQqniAwTzkWpUTmml8ZchvmY4oFOtj3PLDMCq1i2jh7cfx
-         Pzmi7JfLvhcnyF65CFdq6GnZqSpf27gSxyC8TksK7db4MFvSWnQLOoJ5xHuxMaisFRwd
-         Fs9VY2KWe9BKDyNCpzqFzaEUj2YDKVITKBCet6NR8MN06lorV/jkDaP6g/ddSvU7jQJ4
-         NLtA==;
+        h=cc:to:subject:message-id:date:from:mime-version:dkim-signature;
+        bh=DhiNU7kbG6MklzfW3UZ9m83TJNgQuST93WrEvViOr3w=;
+        fh=j6CdPW/y2RH4knGTyZsIJruEK3n9ArOEEhDFsh4a/4Q=;
+        b=OTu/QQdqBZuHlAGeSLltfvYR4V1K2AfRqSNKSYbVrtHaPqHds47eNdA4GCuTWPj+2A
+         LptwhaBMfCuWbawKCmg0IQQQNYKb1mURqOR4CB3KnHMbSfBZnC33WZEBbVPGafwOKBNM
+         5rkv3jb28yX13ncTk/3e9fYrkuEMZZU7UA2x54xXZCDcfeRaHfPWBH7DAYTaYb9xalJz
+         rsjpxvfSlX9nlEo+DOvBUihmDh2iN179OddO0WUJQxKoaQ3Xivp3X5it92gcTJeXltCx
+         a7NDgJRzuCLqxJ8L3Qn6yNQthZTjL6hSP0naLa6MYolGIenGhljFRmX5edALSw8+/wLh
+         AmiA==;
         darn=lists.linux.dev
 ARC-Authentication-Results: i=1; mx.google.com; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1798478414; x=1799083214; darn=lists.linux.dev;
+        h=content-type:cc:to:subject:message-id:date:from:mime-version:from
+         :to:cc:subject:date:message-id:reply-to:content-type;
+        bh=DhiNU7kbG6MklzfW3UZ9m83TJNgQuST93WrEvViOr3w=;
+        b=R+LNMcdfvVFiOHgLfpFONYsUWTXVmbdZuD0lvPo9jTY3hmiicQRCL/Bt+4PviJuDoS
+         QUsqIIVtdi8lkUeMX8kAV7WHyhOq0XyDNAAOl2wth4wmwA1y21mrlYgDAwkGlfX/z+5y
+         lGQeVhySj3sYgdI7+EqgPoyv1v2IAoH9YlFV4zRADmo/qQXy2EGl6ff3TOnvtx9mL7dC
+         vi2cAa5QbDmwZeObaZWombJd63XnKHhJe93HY/j/YSFs7Eo0S2pNKFQOTB9llJ713TdF
+         lLCp+SzZn7frDtoQi/gi8F566Y1Ca2JDoeFo7y/rl5hzCVVYg1O6m7qwgpEq8rQ0TL3Z
+         OHyQ==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798476702; x=1799081502;
-        h=content-type:cc:to:subject:message-id:date:from:in-reply-to
-         :references:mime-version:x-gm-gg:x-gm-message-state:from:to:cc
-         :subject:date:message-id:reply-to:content-type;
-        bh=qv96egcWj0Aw4zj8C+wEPmvF0Acgn9si79tE3ta76so=;
-        b=Taa67ndUtDhORBCh1LbF1xrQBm8CLy10FpfTtxlm7kr5cEDJ6pxCblCwB36rT/zT4n
-         RMrQ/TnGbT8mn0AB52udVh5pNSVaI4QOCRmSYSchaFs1srN+uvwRSmX7Be3wcENLn1Hx
-         kHN986xmh/Xvjgd6e9RBFXaEPj99WTnxIvaNXVAcY/Bg62GBI/EYT7cQgvbjxZ6JGZ5Z
-         rGXH0hZ6k/n18abOO/FEj+2wqhrlzwOV2eEolVWTrJzX7CzL0AJQ67Pgm6ksNon9n3t4
-         /200mIi+wk/QAtF1RTfZFJTGg72FMlDTXeL0Ux0vAT5cV/PAcfpmpvlZR99R19u3qYds
-         nN3g==
-X-Forwarded-Encrypted: i=1; AL+hErFryz48XN7JRqk4OQgd1HUBqKu9Aa+2hJMT2MAQsgETQuYn7aMUw/9gaITIoSxcfdqJJGxCP3tw/YIeuw==@lists.linux.dev
-X-Gm-Message-State: AB4q+uG89Z4TcjS/r7EQ32oAK269IysODVZDU9Hfcw1luuZSyOFYXroJ
-	6hQxUCHhHObPZEuIPINIiUwfOAy5Rd2ZhPOq3DUsiWkiW/eAQEN6xlCf5OWmqj8AoU4eRB8+pQk
-	c3MfSKcTEt0yMG+ruZLFV+ts69PfwAVkASTS9Qi2j6WtwM8mrtvNIY3W1IpURHdWem1iCDTAVPo
-	gU9Sr40Kv1BbH2UTLLFRK0l44jLMqHlCasShmz3Q==
-X-Gm-Gg: AZFdTZe/5CPszjx4qP8++9vcv90XWgBUNUlmSKOxFSDGpAiW85VSeovpAKqw7R1NlFL
-	6CqMFKLxavSeWgytfZ/XC8RqZ7pXpNo9DkXG//aJiSQG1C39tQdmcr9qnZw3x5scHOZHVNC+8o/
-	HQ1FZUnixqJgHPYQztsTMX+5A1OyNaj83fc+Iws7nLd7PbNFVRhpVWgzli7TaLJbIk0w==
-X-Received: by 2002:a05:6808:bce:b0:4e5:2f2e:45b4 with SMTP id 5614622812f47-5899d8b0da1mr14897638b6e.21.1798476702001;
-        Mon, 28 Dec 2026 08:51:42 -0800 (PST)
-X-Received: by 2002:a05:6808:bce:b0:4e5:2f2e:45b4 with SMTP id
- 5614622812f47-5899d8b0da1mr14897602b6e.21.1798476701533; Mon, 28 Dec 2026
- 08:51:41 -0800 (PST)
+        d=1e100.net; s=20260707; t=1798478414; x=1799083214;
+        h=content-type:cc:to:subject:message-id:date:from:mime-version
+         :x-gm-gg:x-gm-message-state:from:to:cc:subject:date:message-id
+         :reply-to:content-type;
+        bh=DhiNU7kbG6MklzfW3UZ9m83TJNgQuST93WrEvViOr3w=;
+        b=HPQUTh5cL5iUee24wGKirXlY+zE4gLEt4tptgbOMEJd2vg0RUjlsUvHnNdfV8ASbG+
+         H3lpdF3ShbQsqDEK8vQucuxR6IYYDDqnJ6qHw7Py6oSI8aEOHL7FRhwGpxO4/DjGSr6X
+         pkAdm/TmNQmyBo7eMk8OBiXYDQipfSGtO++ndC0PAQeN+NcKW2OOp0YV5H8WxB3wMazd
+         mOWeRHA7y/GPQAEV1Q8vHU0IdwA+wgNd9h1/KJCVYiIwLuidDVdMNy2y9H3o5wtYXZTb
+         4WuJ9OTILhOckLfj1zCd5WWtIAydQHAD9YvqjNiGcS5b2RB0bZOroTcKcjqmVoxdsiPQ
+         C8Pw==
+X-Forwarded-Encrypted: i=1; AL+hErF+gYVMWSERA4InCh2GEQHpQU2AB+LekVlnQ914Q5+dm4tMmEj+PSLGG6tFzP5vd+iAbG3asAqtqJdz9A==@lists.linux.dev
+X-Gm-Message-State: AB4q+uFqWcpwz2p7eO0YkTtoLrSFUOPM0Ykn3rrCbUBxYocD6zleLYFd
+	pn1vByE45M3qb1ePVBE/nbRtEn6m5sRu8xPUZdw8tvUPIIZTVmJ38e+UVj2dAoYp9mkXd13sPff
+	Pn4JmPAp7ahpIBSu5gGbLOwW5bC/KeH4=
+X-Gm-Gg: AZFdTZcmp0+wZY4jODGuUTPM5x3eutXsgSfiRUsJhcOJ8k1KiRI2gISXIIQ9hO3zsub
+	YF4b/AH1rZzPf8zH+7qXMpWCSJHMdVR+dgHT5p4iPSNGwqTZDn41Jt4mJvU9d2MVSKnaEFR3dm+
+	/NxItsaJ0pkbMOhQ+p+Ql6ECb70XNow5+fRF1P/X7vQaZMD6ZmgJgtG+5RpbtMoTIhJC0/tK3sD
+	8KEKIauZ+nn7NNPhuoi3T9pHoiwb4m/ElIlm4hW0XEbS2GJ449ZKCPZXnWnJd66Jl0mc4pfJR1e
+	gVidFHsRhZpnVuHexSP5zWd8HzRQyAQKIv0bnQmOWZqHfsB82b/l3IVkbG2c4TtRPDIBxJ5rShP
+	xk0hoz50l6QZn0w4DOfsJM48nvpAvyot89Gb6x0xHI3+qKvBMZRhZGYofUkOkKWJLlin6c08ZCX
+	uwKlhp/NA05niP6u5zTgPIWuvxQQYcNAHUTnj7N1/7NjXrZnyOmsIwSu+vxlwLrQ==
+X-Received: by 2002:a05:690e:1c1d:b0:680:380a:1125 with SMTP id
+ 956f58d0204a3-6820eb7da14mr6118173d50.90.1798478413756; Mon, 28 Dec 2026
+ 09:20:13 -0800 (PST)
 X-Mailing-List: regressions@lists.linux.dev
 List-Id: <regressions.lists.linux.dev>
 List-Post: <mailto:regressions@lists.linux.dev>
@@ -110,84 +102,100 @@ List-Unsubscribe: <mailto:regressions+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:regressions+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-References: <20261227035219.91079-1-danishkhateeb03@gmail.com>
-In-Reply-To: <20261227035219.91079-1-danishkhateeb03@gmail.com>
-From: Alexander Duyck <alexanderduyck@meta.com>
-Date: Mon, 28 Dec 2026 08:51:29 -0800
-X-Gm-Features: Aa3M54pTd-AXPby1RVoIFj0emBmB8Km1CMAbo3oeL7lBNnd4qL9nLYSK9CYSZgk
-Message-ID: <CAOqJK27NQgtqEBTMQ2VXrhQbvSd81vt3GonJU-t8wNMY-qyJGA@mail.gmail.com>
-Subject: Re: [PATCH net v3] udp: gso: Fix checksums of tunneled GSO_PARTIAL packets
-To: Danish Khateeb <danishkhateeb03@gmail.com>
-Cc: Willem de Bruijn <willemb@google.com>,
-        "David S . Miller" <davem@davemloft.net>,
-        Eric Dumazet <edumazet@kernel.org>, Jakub Kicinski <kuba@kernel.org>,
-        Paolo Abeni <pabeni@redhat.com>, Simon Horman <horms@kernel.org>,
-        Andrew Lunn <andrew+netdev@lunn.ch>, Gal Pressman <gal@nvidia.com>,
-        Alice Mikityanska <alice.kernel@fastmail.im>,
-        Alexander Duyck <alexanderduyck@fb.com>,
-        Daniel Zahka <daniel.zahka@gmail.com>,
-        Tony Nguyen <anthony.l.nguyen@intel.com>, Phan Son <sonunix@gmail.com>,
-        kernel-team@meta.com, netdev@vger.kernel.org,
-        intel-wired-lan@lists.osuosl.org, regressions@lists.linux.dev,
-        stable@vger.kernel.org
+From: =?UTF-8?B?5YiY5rez6YCG?= <liuchunni520@gmail.com>
+Date: Tue, 29 Dec 2026 01:20:02 +0800
+X-Gm-Features: Aa3M54pXCQukSofXYzgcuMfaeLThTGS3qeXPsl6EvQR6qT90xF2hdM76KHUeftk
+Message-ID: <CA+9NNZoDbaLyoEsQRGiFOKkXV9wMcWFJuTZv8YFVhm+5xK2g3Q@mail.gmail.com>
+Subject: [BUG] ath12k: WCN7850 5 GHz silently stops passing traffic while
+ associated (TX stall) on 7.3.x
+To: linux-wireless@vger.kernel.org
+Cc: ath12k@lists.infradead.org, jjohnson@kernel.org, 
+	regressions@lists.linux.dev
 Content-Type: text/plain; charset="UTF-8"
-X-Authority-Analysis: v=2.4 cv=PPyaavqC c=1 sm=1 tr=0 ts=6b32939e cx=c_pps
- a=7uPEO8VhqeOX8vTJ3z8K6Q==:117 a=IkcTkHD0fZMA:10 a=pUM-KoujPXoA:10
- a=VkNPw1HP01LnGYTKEx00:22 a=7x6HtfJdh03M6CCDgxCd:22 a=_1IyUuN4QrATX339ibzo:22
- a=FOH2dFAWAAAA:8 a=ZdOJq5TVHUfLlYI95PwA:9 a=QEXdDO2ut3YA:10
- a=EXS-LbY8YePsIyqnH6vw:22
-X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjI4MDA2NSBTYWx0ZWRfXwSvW83lIUgVN
- cj08Iy52ljCrMg62ubsv7XIBunSLqWJxHqdvgubnx+cTj3yNBRYabp4F06RCpmiiaVZma95RZhp
- rPZCAOYbmqu5pVv5QBoLk9l0c6dhKVpplWVsPHrsdXrj6AdVUlaPtetm0rHkoSbsBXHLM+IEJ0A
- cGjYawu5L6trnPqLiLyXrJENGEbL7TX6KR63krdJkKjz7SHlVg8d7L7lyyzjUCeFJxLmFmxCYH2
- /wil7w7sRmIitltAAqvghJe/mEtHY9eiaUtwfqyIb+7CB4jKMC1kB6bQ6L/TgzzwGlPg+i+Xw39
- xDGe06Wg0YyDWDeAhTvzjmnVjpI5qnJZTPWlk7GlZEr7YfWzu5E5NtZVxEjFjRhE7YW6jJzTc3V
- KiOYiWlC2KdE4YGxCDC7LMmd2D4mYgf8cdoX7mCmzWWI/EPo95xH5ssxY/ir7eIzgkwN5+htI1T
- 1FLKW6TrtVxmeNOuPFg==
-X-Proofpoint-Spam-Info: AW1haW4tMjYxMjI4MDA2NSBTYWx0ZWRfX8ujzWMutsrBJ
- K8S0TW+1whZifeE2ZjNMTg6jK+Xtj2ZRkVfrY0y3IMR6P5epD+Cp2zQFVGB2v2uJftFE8qmLs6G
- y0n7KdXEiFPSS6l4i5RIKaQGWgTyk5c=
-X-Proofpoint-ORIG-GUID: YmpDpL6FLkviiF4KKDUjmAAWYadJK-51
-X-Proofpoint-GUID: YmpDpL6FLkviiF4KKDUjmAAWYadJK-51
-X-Proofpoint-Virus-Version: vendor=baseguard
- engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
- definitions=2026-12-28_05,2026-12-23_01,2025-10-01_01
 
-On Sun, Dec 27, 2026 at 09:22 +0530, Danish Khateeb wrote:
-> Only GSO_PARTIAL needs uh->len to be one segment, so go back to the full
-> length for other GSO skbs. mpnic relies on the changed checksum, so
-> adjust it too.
+Hi,
 
-The mpnic change matches what the device expects. Its segmentation
-engine wants the L4 checksum seeded without the length, as for TCP,
-and with this patch the seed covers the whole skb, so the driver has
-to take out the whole L4 length. fbnic already does that for UDP, so
-it needs no change. It is the driver that currently sends the bad
-inner checksum.
+I am reporting a 5 GHz connectivity stall with WCN7850 (FastConnect
+7800) on Linux 7.3.x. The link stays associated, but no traffic passes
+until the radio is reset or the machine is rebooted. I believe this is
+a kernel/ath12k regression because the firmware is unchanged.
 
-I ran this in QEMU, with the mpnic and fbnic device models, on
-mainline a79543c10b20 with and without the patch, and checked the
-checksums in a capture of the NIC wire. The traffic was UDP GSO with
-inner IPv6 over VXLAN with and without the outer checksum, over
-GENEVE (mpnic only), and without a tunnel.
+Environment
+-----------
+- Distribution: Manjaro Linux 27.1 (rolling), distro kernel, no patches.
+- Kernel with bug: 7.3.9-1-MANJARO (same behavior seen repeatedly on
+7.3.9 and earlier 7.3.x kernels).
+- Kernel currently testing: 7.4.0-1-MANJARO.
+- Host: MSI MS-7E62 / AMD Ryzen 9 9950X, BIOS 1.A60, x86_64.
+- Wi-Fi: 09:00.0 Network controller [0280]: Qualcomm Technologies, Inc
+[17cb] NCM8x5/WCN785x Wi-Fi 7 [1107] rev 01; subsystem Foxconn [105b]
+[e0f7]; driver ath12k_wifi7_pci (modules ath12k_wifi7, ath12k).
+- Firmware: WLAN.HMT.1.1.c7-00108, fw_version 0x1103006c, built 2026-03-06.
+  md5sums:
+  1cacb8347a9275aa29f7cd92f1fea54c amss.bin.zst
+  2e88663961a1def5865ae92b36bda976 board-2.bin.zst
+  2ecd46cdee0ae8de657d900dd9824ad6 m3.bin.zst
+- AP: Xiaomi_301; 5 GHz BSSID 14:90:7a:d7:fb:d8, channel 149 (5745
+MHz), 80 MHz, EHT/802.11be, signal -67..-69 dBm. Another 5 GHz BSSID
+is ...fb:d7 on 5180 MHz.
+- Regulatory domain: country 00 (regdom unset). Power save is off. The
+NetworkManager profile is restricted to band=a (5 GHz only).
 
-- mpnic: every inner and outer checksum is correct with and without
-  the patch, since the driver and the stack change together.
-- fbnic: without the patch every full-size inner segment has a bad
-  checksum and only the short last segment is good. With the patch
-  all of them are good.
+Symptom
+-------
+After associating to 5 GHz, traffic works normally for roughly 15-30
+minutes (I observed ~18 minutes), then all traffic stops in both
+directions while "iw dev wlp9s0 link" still reports "Connected to
+14:90:7a:d7:fb:d8" with a valid signal and bitrate. Pings to the
+gateway get 100% loss; TCP connections stall and time out. There is no
+deauthentication/disassociation from the AP and no ath12k error in
+dmesg; the only deauth line is the local one when I manually
+disconnect or reboot.
 
-> - csum_replace_by_diff(&udph->check, (__force __wsum)udph->len);
-> + csum_replace_by_diff(&udph->check, (__force __wsum)payload_len);
+Timeline (local time, CST, kernel 7.3.9):
+- 00:23:51 kernel: wlp9s0: associated (5 GHz BSSID ...fb:d8)
+- ~00:41:30 onwards: all network requests time out (ping gateway
+fails; application TCP connections time out / ECONNRESET)
+- 00:42:32 kernel: wlp9s0: deauthenticating from 14:90:7a:d7:fb:d8 by
+local choice (Reason: 3=DEAUTH_LEAVING) -- manual disconnect
+- After reboot into 7.4.0: 5 GHz works again so far (~20 minutes at
+time of writing).
+I have seen the same stall after a cold boot that associates directly
+to 5 GHz, and after switching from 2.4 GHz (band=bg) to 5 GHz.
 
-On the Sashiko point about padding: it can happen, but only for a GSO
-skb shorter than 60 bytes that never went through
-mpnic_features_check(), such as the last skb from a frag_list split.
-mpnic_xmit_frame_ring() pads it, and the device then sends the
-padding as payload, so that skb is already wrong before this patch.
-That is a separate driver problem, and fbnic has it too. We will fix
-it in both drivers separately, so it should not hold this patch up.
+dmesg | grep ath12k (7.4.0 boot; the 7.3.9 boot messages are identical
+apart from timestamps):
+ath12k_wifi7_pci 0000:09:00.0: BAR 0 [mem 0xdf400000-0xdf5fffff 64bit]: assigned
+ath12k_wifi7_pci 0000:09:00.0: enabling device (0000 -> 0002)
+ath12k_wifi7_pci 0000:09:00.0: Wi-Fi 7 Hardware name: wcn7850 hw2.0
+ath12k_wifi7_pci 0000:09:00.0: MSI vectors: 16
+ath12k_wifi7_pci 0000:09:00.0: qmi dma allocation failed (7274496 B
+type 1), will try later with small size
+ath12k_wifi7_pci 0000:09:00.0: chip_id 0x2 chip_family 0x4 board_id
+0xff soc_id 0x40170200
+ath12k_wifi7_pci 0000:09:00.0: fw_version 0x1103006c
+fw_build_timestamp 2026-03-06 09:10 fw_build_id
+QC_IMAGE_VERSION_STRING=WLAN.HMT.1.1.c7-00108-QCAHMTSWPL_V1.0_V2.0_SILICONZ_UPSTREAM-3
+ath12k_wifi7_pci 0000:09:00.0 wlp9s0: renamed from wlan0
 
-For the mpnic and fbnic parts:
+There are no further ath12k kernel messages during the stall.
 
-Reviewed-by: Alexander Duyck <alexanderduyck@fb.com>
+Additional context
+------------------
+The symptoms match omarchy/omarchy#22484 (Surface Pro 11, same WCN7850
+and same firmware WLAN.HMT.1.1.c7-00108, kernels 7.3.6-47/48), where
+wpa_supplicant emitted STATION_LOW_ACK while beacons still arrived,
+and teardown logged "ath12k_wifi7_pci ...: failed to flush transmit
+queue, data pkts pending 51". I could not capture wpa_supplicant debug
+logs on this machine yet; normal logs only show the local deauth.
+Separately, a 5 GHz scan sometimes fails right after changing band
+(NetworkManager reports "network could not be found") and succeeds on
+rescan.
+
+Could you advise whether this is a known regression and whether there
+is a patch to test? I can collect more data (wpa_supplicant debug,
+station dump, debugfs) or test patches on 7.4.0/7.3.9.
+
+Thanks,
+Liu Chunni
+liuchunni520@gmail.com
