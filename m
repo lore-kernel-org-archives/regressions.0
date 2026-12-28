@@ -1,108 +1,40 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=170.10.133.124
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=192.99.251.43
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798479595;
-	b=XGy4ZztJe/xgSXbW/r6n04bhhkcZstSdrMCgHLsrfeQ/E0nB28N6C9m574OcfdUsoV3Q
-	 fYsFS9edFjaXcp8/vhyzbzgWQ2ZRxOEgHP95iF6JApfoiARZUjQr5QdnZI/ObtT3POtg3
-	 /ef6iM97/DGldbVXMX4Q7fg4kFH5NImdbhxWIdlU5m0mg50MAUefbjLoW4vuQjJGrXFWm
-	 iZR/0E+lUaEeKnKHa3ETJ+rQ+6/Ks/hYB/0jvKXDlb1f8WAaejJRo9ctSqZHhrQ2Hlh4W
-	 2JDePq5lqA3HY2Jy26qL77L8Ab6p1zOyZVuiFtJlx0fLB3y13xBjblNIXlsuX4ZOpZg==
+	t=1798479651;
+	b=EzSL0Chw3CDC+/YtkRiavfhJ4HktSIaNX9kOMiMcFdmGNmz+Lsjopt8advv82ipfja0X
+	 xpD4cGuQ8QMJhiq6UqfnqVTJ8sfyHAZjNsPMYdaHbnlIYAOEfkjnBx4sJvuoeMaRHl55X
+	 6DIHoGK4v6YOp0L4svBIal3+RYWqWSFYZpGQt9bIFNl4NKZzv+eXj+tEaZQlo7Yonucsi
+	 R6mwZkvaMwyhqTpwh9Poec3pekX8vLHr2XR/cGmA8gY5nffjxs9Y4/+fcD8nX8vr723Hs
+	 8eWFPNOqARfcK1VOqtE4WwIcd0KlHVa1oBFj2RgH3+3dIrA/4vEL2r+jZO7USAi5onA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798479595;
-	h=DMARC-Filter:DKIM-Signature:Received:X-MC-Unique:
-	 X-Mimecast-MFC-AGG-ID:Received:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
-	 X-Received:Received:Message-ID:Subject:From:To:Cc:Date:In-Reply-To:
-	 References:User-Agent:MIME-Version:X-Mimecast-Spam-Score:
-	 X-Mimecast-MFC-PROC-ID:X-Mimecast-Originator:Content-Type:
-	 Content-Transfer-Encoding;
-	bh=GXqzmKi9Bvvpv831DNnbcwNfvlGUTGiy7D7o7kk/y7c=;
-	b=r3KXy9zqjrTGmyXCsLUhC5m/4NeTL1jrcrn4YIlQjhc3jKzNHPORSUejEPkWuBaWtvKG
-	 iCdET7rHo8xI8gI7wy9lCaxPnPRJbiEhhKFOc0OEHT65BuQsRXLYfy8TJ6wzSoM5Ldysd
-	 TOE9cCYOpjcdSc/03565HM2ChmoFL02VUQ1EPg4MGCIBelk6v2KzbD0KHBdSrt9s97PvT
-	 JXMqF5uypS57CgYii5btVJ2jNucHMAGPFEYhM1gnFTjsv6FjVgDi3f3+vsDgG219Kyz9F
-	 JWm7OpIXvlhL6kQD7FGR7D5FX/U0iZnvKGI9HCn3Sqgm3d7FYyctLI0krnul7Re400g==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798479651;
+	h=DMARC-Filter:Received:Message-ID:Date:MIME-Version:User-Agent:
+	 Subject:To:Cc:References:Content-Language:From:In-Reply-To:
+	 Content-Type:Content-Transfer-Encoding:DKIM-Signature;
+	bh=VJ5BwLxgy0GQcIw6NiuTBf96aAaGHEFEvXUmkkx4hgI=;
+	b=JG4o4tda1F5ePtN08w3KciUUHELcHipgHgW4V5ohrPdiMhiqX+/P/Ciy0NsyY6gJoLQn
+	 O0oJdUNpS84YKcADgJlFhBl1whbetDpQOh8neCRvFVR2ZiZEkUY4KQ24VLGozqHCgYpar
+	 ozx3UvtjuAaihYGiSC3QYRCJ18cGOsjwtbXHkKmumj8xfyJS3oqmYufQh17eHL00tC//n
+	 QkTmCm7Fsq+muQTNHQE+vrrxTy6hLfJlAQsgvODKZDnQ7QcwFa42iNtHBkSg2OnGBrIP8
+	 PTJF2Wg0z0TCXs+bx1jgirLMWP4Is/wdDixnbUoxL99TbY+ENKIFVvlSAgxwRscQpDg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=redhat.com;
-	spf=pass smtp.mailfrom=redhat.com;
-	dkim=pass header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=dbDk3Mur;
-	arc=none smtp.remote-ip=170.10.133.124
-Received: from us-smtp-delivery-124.mimecast.com (us-smtp-delivery-124.mimecast.com [170.10.133.124])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
-	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2EF48606A31F
-	for <regressions@lists.linux.dev>; Mon, 28 Dec 2026 17:39:54 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 2EF48606A31F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=redhat.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=redhat.com
+	dmarc=pass header.from=fyffe.ca;
+	spf=pass smtp.mailfrom=fyffe.ca;
+	dkim=pass header.d=fyffe.ca header.i=@fyffe.ca header.a=rsa-sha256 header.s=20180930 header.b=16hlIA8q;
+	arc=none smtp.remote-ip=192.99.251.43
+Received: from mail.itperspective.ca (mail.itperspective.ca [192.99.251.43])
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id C2E40606A682
+	for <regressions@lists.linux.dev>; Mon, 28 Dec 2026 17:40:50 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C2E40606A682
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=fyffe.ca
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=fyffe.ca
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=dbDk3Mur
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=redhat.com;
-	s=mimecast20190719; t=1798479594;
-	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
-	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
-	 content-transfer-encoding:content-transfer-encoding:
-	 in-reply-to:in-reply-to:references:references;
-	bh=GXqzmKi9Bvvpv831DNnbcwNfvlGUTGiy7D7o7kk/y7c=;
-	b=dbDk3MurY5yax0fP99kd0zbaS4j7eQtQT1Q5z+t0Iom07N9xVKJo2hgpdS6TthLhYByJND
-	Pnu2KvtkBKXvKd0bpA9so5YwvYSEBquntpenwnKldvixkQZP235Na+MEk9gHS7Bnm/13Tx
-	b+4yOw/uGKCwVxq0PNSqrFsxFxxGM/k=
-Received: from mail-qt1-f200.google.com (mail-qt1-f200.google.com
- [209.85.160.200]) by relay.mimecast.com with ESMTP with STARTTLS
- (version=TLSv1.3, cipher=TLS_AES_256_GCM_SHA384) id
- us-mta-226-jWGT5tI2OXG7S_F1a2UVfw-1; Mon, 28 Dec 2026 17:39:52 +0000
-X-MC-Unique: jWGT5tI2OXG7S_F1a2UVfw-1
-X-Mimecast-MFC-AGG-ID: jWGT5tI2OXG7S_F1a2UVfw_1798479592
-Received: by mail-qt1-f200.google.com with SMTP id d75a77b69052e-55effa881b1so58287711cf.0
-        for <regressions@lists.linux.dev>; Mon, 28 Dec 2026 09:39:52 -0800 (PST)
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798479591; x=1799084391;
-        h=mime-version:user-agent:content-transfer-encoding:content-type
-         :references:in-reply-to:date:cc:to:from:subject:message-id:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=GXqzmKi9Bvvpv831DNnbcwNfvlGUTGiy7D7o7kk/y7c=;
-        b=U+6l2oZNAGkrL3GUYpGbl7lsMLb5V5Wma766Ewd5jtJLuWoTlZS6WTbn2Tg3zM6zPy
-         IzeYivnMN4BtgigjIPW8lLR/ea+g/aKZ2kKZZpGIg8v+NcA9aguWhxIasp5WWmZw+/2G
-         vIRyfGAdd0zJ9C3X1u1W4UtlczEC3w9RQoavOJg+h36xaCOsrl9xWYISpARAEmUU3U0g
-         0/w7j6l3YghXUNswjghVp9dpSHbzJjMC8Opo83D33d4sOr0hYsc1TGOQqxsCRPeoGsz1
-         6NcEee+kRcMx1mWEzDgjy6Ux9OGx+tRU3O38RYQgbEmrLU2wAFBlFuWjiYuRtPHjKzoz
-         NRzw==
-X-Forwarded-Encrypted: i=1; AL+hErH+YQVNC/qW3g5sXQNvrBiBD9OfpVqm81//zvH+wBr0Lcc5u6DPmQ5bjPgr829Va3sp+VGkG7q5y/3bQQ==@lists.linux.dev
-X-Gm-Message-State: AB4q+uFjao+1oWDiH0e1QQKqwnnbEEgLmIvn0pLHbKWLyU/tE4Z7KMN2
-	TmrYuR/dV9oaCXhrnvTOi47By6ThvfWr8IC+S2yQb1c47aPFO8PlMzzznCeUo1A3mfWr0q4kAYp
-	Gh4715rUVsvVYhvmPeGmU3xJ5YIhmXJXmo4W0zFl0Je5E0GkjthklVVqu7Rw4dNWd3Uq5gKO5
-X-Gm-Gg: AZFdTZfxGMuh/PsAkPvRZzWgFw7IA3t52qWMiaWBUNf5LL7e2ZNFe5UGf6Uog4qafCw
-	o3aIvdvL7KBWc8Jt+slGagob+N102EK3FBX2JZsz9Vbrr57xKT2WaOuUTXrcOUyqPMwhHoy+vOR
-	YOdpT33Oi6KqEs8OxvDkkjLX0Go/MfbnKAuinqpXUTZysqsb3RIlUVp3BOnceY3KZ2GB5lJDb54
-	PJSo3rWQ7mXHndxJu73eyiTKU1i1H2qNN/GGHejHcC0hYiFeDz/KwfcncAg+Zmv8nXLRp2VAExK
-	ZCGqbXxVWWoQ977FgbHJunmxdx1aoqnhPcgUq2SS8U5ldzGOncd+fNE4lMvRgoZ92sVHkshMMY7
-	HjpeU4Yt8wgRewHxOrftn01nJzj6vVKdMh8d+YcolBhdzHAFYAtpXqD5hZLGZKkKVhcB92jV0cI
-	AzWxwQggFy3lggssdPGo3E/7TMHmKNgYlbQPdGv0Y2u3JCbwFc0sulFcJAMubHdad25NkL5XpLi
-	V8fLcbs/Yg8Lb2BHM0MnnqF5Hexzg3Z
-X-Received: by 2002:a05:622a:a98d:10b0:560:1f7b:71cd with SMTP id d75a77b69052e-5608f49ad05mr264826771cf.72.1798479591582;
-        Mon, 28 Dec 2026 09:39:51 -0800 (PST)
-X-Received: by 2002:a05:622a:a98d:10b0:560:1f7b:71cd with SMTP id d75a77b69052e-5608f49ad05mr264826521cf.72.1798479591218;
-        Mon, 28 Dec 2026 09:39:51 -0800 (PST)
-Received: from [192.168.1.108] ([47.14.99.77])
-        by smtp.gmail.com with ESMTPSA id d75a77b69052e-5606a4cfcdbsm233618281cf.2.2026.12.28.09.39.50
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Mon, 28 Dec 2026 09:39:50 -0800 (PST)
-Message-ID: <d4432d58aef8a33119c31417dd07427b52bc8224.camel@redhat.com>
-Subject: Re: [REGRESSION] nvme-pci: IO_PAGE_FAULT on Kingston FURY Renegade
- G5 (2646:502a) since 7.4
-From: Laurence Oberman <loberman@redhat.com>
-To: Keith Busch <kbusch@kernel.org>
-Cc: Peter Jung <ptr1337@cachyos.org>, "M. G."
- <matthias.g104@googlemail.com>, 	linux-nvme@lists.infradead.org, Christoph
- Hellwig <hch@lst.de>, 	regressions@lists.linux.dev
-Date: Mon, 28 Dec 2026 12:39:49 -0500
-In-Reply-To: <azKHUPuxkPwG0A8J@kbusch-mbp>
-References: <CAEF3JwhDPySQxRozqwHBB1DiAXzn6ULMpFrPBZzfP7DiTUs--w@mail.gmail.com>
-	 <12b37283-4300-43d1-86de-16431369d010@cachyos.org>
-	 <7454e09cdd94b71d6ea4e6186ac97e82a829c980.camel@redhat.com>
-	 <azKHUPuxkPwG0A8J@kbusch-mbp>
-User-Agent: Evolution 3.60.2 (3.60.2-3.fc44)
+	dkim=pass (1024-bit key) header.d=fyffe.ca header.i=@fyffe.ca header.a=rsa-sha256 header.s=20180930 header.b=16hlIA8q
+Received: from [10.10.10.117] (bras-base-toroon0569w-grc-48-174-95-154-24.dsl.bell.ca [174.95.154.24])
+	by mail.itperspective.ca (Postfix) with ESMTPSA id BEDC77FE8E;
+	Mon, 28 Dec 2026 12:40:37 -0500 (EST)
+Message-ID: <52e602d7-ba50-4e93-b42e-cf39dbfc25d2@fyffe.ca>
+Date: Mon, 28 Dec 2026 12:40:37 -0500
 X-Mailing-List: regressions@lists.linux.dev
 List-Id: <regressions.lists.linux.dev>
 List-Post: <mailto:regressions@lists.linux.dev>
@@ -112,48 +44,83 @@ List-Unsubscribe: <mailto:regressions+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:regressions+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-X-Mimecast-Spam-Score: 0
-X-Mimecast-MFC-PROC-ID: 6RvixqO4LLgGQijbiYlDkWQe8kkreDwvpqPxhh1jc8Q_1798479592
-X-Mimecast-Originator: redhat.com
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH net v2] r8169: suspend and resume phylink during system
+ sleep
+To: netdev-bot+sashiko@kernel.org
+Cc: netdev@vger.kernel.org, regressions@lists.linux.dev,
+ hkallweit1@gmail.com, nic_swsd@realtek.com, andrew+netdev@lunn.ch,
+ davem@davemloft.net, edumazet@kernel.org, kuba@kernel.org,
+ pabeni@redhat.com, linux@armlinux.org.uk, javen_xu@realsil.com.cn,
+ briannorris@chromium.org, linux@leemhuis.info, stable@vger.kernel.org
+References: <20261223024427.8663-1-kernel@fyffe.ca>
+ <179834025479.179043.4541627823345900684@kernel.org>
+Content-Language: en-US
+From: Ian Fyffe <kernel@fyffe.ca>
+In-Reply-To: <179834025479.179043.4541627823345900684@kernel.org>
+Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Transfer-Encoding: 7bit
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=fyffe.ca; s=20180930; t=1798479643; bh=VJ5BwLxgy0GQcIw6NiuTBf96aAaGHEFEvXUmkkx4hgI=; h=Message-ID:Date:MIME-Version:Subject:To:Cc:References:From:In-Reply-To:Content-Type:Content-Transfer-Encoding; b=16hlIA8q56cAwStJXM9Jf9QpP/lteykWiwk/8pK05YKnYOWs6bes3Vn42o1sRanqvBQfxRu95dTGZkKzE7M5B2IhGCV32ydnApOaMVINkKZqu7LockI6+0nTfmOZyc00sDBncBL9uHJxQUdQNfY1MnookTcUBQFMbb+HAoBAJiI=
 
-On Mon, 2026-12-28 at 08:59 -0700, Keith Busch wrote:
-> On Sun, Dec 27, 2026 at 04:00:50PM -0500, Laurence Oberman wrote:
-> > This looks like the same problem to me, and I agree with Peter that
-> > we
-> > should consider 512 byte alignment for everyone.
->=20
-> I think the vendor should fix their protocol non-compliance issues
-> instead. It's just not right for makers to keep getting this wrong,
-> and
-> the 2M limit will just hit the same problem with the larger pool as
-> you
-> pointed out.
->=20
-> In the meantime, we can add quirk entries as needed. I don't think we
-> should penalize devices that did this correctly by doubling the
-> memory
-> pool allocations.
+Some of these are valid, so I'll need a v3. I'm now planning two 
+patches: one to ignore link changes while the PHY is stopped, then an 
+updated version of this one to suspend and resume phylink on system sleep.
 
-Hi Keith,
+ > can the PHY state machine and the phylink resolver now race with the 
+MAC teardown in rtl_shutdown()?
 
-On Mon, Dec 28, 2026, Keith Busch wrote:
-> In the meantime, we can add quirk entries as needed. I don't think we
-> should penalize devices that did this correctly by doubling the
-memory
-> pool allocations.
+Yes, and v2 introduced that. For v3 I'll do the speed-down after 
+rtl8169_net_suspend() in rtl_shutdown() and rtl8169_runtime_suspend(), 
+so it runs with interrupts masked, as it does in net now. Neither path 
+stops the PHY first, so the speed-down still works there.
 
-That makes sense, I agree. Quirk entries it is, and the vendors should
-fix their firmware.
+ > Can a LinkChg interrupt race with this phylink_resume() call in 
+rtl8169_resume() and leave the PHY powered down when WoL is disabled?
 
-One data point: I tested four Intel 660p (8086:f1a8, firmware 004C) on
-7.4.0-rc1 with a read-only compare test, using 128k reads at a 512 byte
-buffer offset so that the PRP list is full. About 2.4 million reads per
-drive, no bad data and no faults logged, so I see no reason to add an
-entry for those.
+ From reading the code, yes. v7.3 had the same window, because 
+rtl8169_up() enabled interrupts before calling phy_start(). I haven't 
+seen it happen, but in v3 r8169 will only pass link changes to phylib 
+while the PHY is started.
 
-I will look at Peter's series.
+ > Can this phylink_suspend() call power down the internal PHY on 
+DASH-enabled controllers after WoL has been enabled and then disabled 
+from userspace?
 
-Regards,
-Laurence
+It appears so, and v7.3 also powered down the PHY in this case. net 
+still does when the interface is closed. The phylink conversion stopped 
+it form happening on suspend, but this patch brings it back.
+
+I don't have DASH hardware, so I can't tell whether it breaks 
+out-of-band management. I'd rather fix the flag separately, unless it is 
+requested for this series.  If so, someone else would have to help with 
+testing.
+
+ > Could rtl8169_resume() take rtnl_lock() before calling 
+rtl8169_runtime_resume() and hold it until after phylink_resume()?
+
+Yes, I'll do that in v3, so nothing can open or close the interface 
+between the two. A close from a kernel worker between suspend and resume 
+is still possible. With this patch that would trigger the phy_stop() 
+warning. It would also run rtl8169_down() a second time, which can hang 
+in napi_disable() with or without this patch, so I think it needs a 
+separate fix.
+
+ > could the changelog say that runtime resume lost the same 
+phy_stop()/phy_start() pair and is deliberately left unchanged?
+
+ > could the comment in rtl8169_suspend() also explain why false is 
+passed when WoL is armed?
+
+I'll add both in v3. I couldn't reproduce the slow link after runtime 
+resume on the RTL8125B. On the RTL8168C, though, 
+rtl8168c_1_hw_phy_config() clears MII_CTRL1000, so that chip may need a 
+separate fix. I don't have one to test.
+
+The other issues are marked as pre-existing, so I'd rather keep them out 
+of this fix: the phylink_suspend() speed-down order, the unchecked 
+clk_prepare_enable(), the RTNL deadlock in runtime suspend and the 
+RTL8127 ATF runtime resume.
+
+Stefano Munari has already posted a patch for the deadlock.
+
+pw-bot: cr
