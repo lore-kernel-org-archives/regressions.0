@@ -1,99 +1,101 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.217.52
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798512276;
-	b=ucdcjH6oSICp9Svmo0H7Q204ShKVLUa6eLenqyO0OAJNdYa0Rna01TjVN5zj5ZJvozOw
-	 8grtaQnqMVn8i9OaLoJ6Z59VA8YKJCyeJOwjA5WekuuqUFprFLsn3uvImuJ8Yu8MJVa0b
-	 Q4GDwWmvTwhAIltVMm6gMRtz/zQ6PcF58RqzoqrCUP0YK+RykF33vosQKfxfsE43MS6iw
-	 WdcJqvvLVAyF42fCjLC3Ye6mIfa10ISl+/iU+NVYiaBirPJz7GyoMxtka3VeO0RHJ7lhY
-	 K8fiCu+QtZTD7iZaiLd6R55kpEQOOPth+MLgnSfFSiNE92KZ+aQPNjv0Tb4JGpPYd6A==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798512276;
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.160.169
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1798513278;
+	b=tp/PLnUkcx8EJaSf0c5p+LW16RB8crpdsFj8b+lpkRnFj4NOkry5MXXxM9Ld/bCCkUGp
+	 pnOHQSK4BbddyWmhyjrKeU3JER3WIhJh0Aai03c/vYbuC4bUj2dwKt6Dss6RqFjD2xSbs
+	 ERkeaAJGHOFspnoidfW4JpLHFhrWUwfZUtOuTj94wCzzDuoTuo/3Ipys4pzT5UJ8riBk5
+	 56n1B9Co7tD+li3tu0w4aqS6aQf/dlsfrI8eWNZKLrXIj2ffp62MS2DehC2YY1DZCFtbW
+	 Q+4NGHsrfQn7YC0ou0NgzNs/yNEWgAHTfHBoPnpi6HTsuYlkeDHTnEL80CuSoVp81rg==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798513278;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
-	 MIME-Version:Content-Transfer-Encoding;
-	bh=4S43SXFRPe0BAK7+pHMLuCVMcGoDb8gt43u9EP2U4rQ=;
-	b=gp0aAe3iz1pFzPnUPSUwkYub79/y1tuuWs78snhSOM8ANYwdtRZeunPucZW//vIpxJ2A
-	 Ye5EYLcc+mLGpBDhPlBl1ymMh2h3qBeSGdOIIoaDaOz4cT462CJ196acdME9Iq+rFD8o9
-	 O5cNNpx4RHjBSKAYktqI/66SFMPRziUyqU3HTnVtGPVmvYegArUn+bQcl5ajVJLogQ3Hb
-	 4/m5Zqrzh5MNibaw2eMeV3Sls9FyZQuzsZ3KP8/5Yv8y1KOnefGmoMXcEzHOQR4DCIS5U
-	 WjsnNJ1ZdWH6tfQP1nbmbvlOGp3CNvLuCQlRWXTdhrLDJJB5WLvXbPdoA0N2kIWqOhg==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
+	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
+	 Message-ID:Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
+	bh=GPz0TnDLqyTEsf+6vOJdFx/ff7XWfDFzK2SZ8h2VXw8=;
+	b=JXb0Z9w5JCbKDcx3MizkxMWr+Z21ACOssQ+pBkPvhTjDX/7a6q2GovNAs9z+p7S0Fmgs
+	 3WXZankJvVXEHTvI34qopWnWzkmqMcoxvr06a0jGr8NHOinL3hwH5ruOhj1B08OxDARKz
+	 I0CyaJ15r8x1pb9+zkn7cH29Iu/zX7mJZ6+iuUhZ3B1dM+BdK4T4beC9iMhKb5jI4Kbzu
+	 cnSsPuAVwwPaw9tMTh5bI0o4RounQ8Slm++/jRDQyr9DTmism7BrKqIwls1v/LXssmt4e
+	 447p4EqfP2PuUxjoq9Xj5HIDkGm3/SdoTqKhbcpP9nwUZWOHqRREwdxIGvtIjE1ajog==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Y4rkNE0P;
-	arc=none smtp.remote-ip=209.85.217.52
-Received: from mail-vs1-f52.google.com (mail-vs1-f52.google.com [209.85.217.52])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=nRNlt70A;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.160.169
+Received: from mail-qt1-f169.google.com (mail-qt1-f169.google.com [209.85.160.169])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EB1EE606A335
-	for <regressions@lists.linux.dev>; Tue, 29 Dec 2026 02:44:34 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org EB1EE606A335
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4C8B3606A31F
+	for <regressions@lists.linux.dev>; Tue, 29 Dec 2026 03:01:18 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 4C8B3606A31F
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Y4rkNE0P
-Received: by mail-vs1-f52.google.com with SMTP id ada2fe7eead31-7dd924f6485so1545058137.1
-        for <regressions@lists.linux.dev>; Mon, 28 Dec 2026 18:44:34 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=nRNlt70A
+Received: by mail-qt1-f169.google.com with SMTP id d75a77b69052e-5623b93f4bdso16239291cf.1
+        for <regressions@lists.linux.dev>; Mon, 28 Dec 2026 19:01:18 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1798513277; cv=none;
+        d=google.com; s=arc-20260327;
+        b=dofVvw/MyaxmWTICBWmR4CS4mlEMaWQQyXY7gaUIqbAc8AqOk2IXQNNozSbt7VTuAa
+         xkbJn9eWEKP6pTFhETmrRvxnvb6uYsiTyon3SSJY0TmIRh+vGxZ9hnnMftsmmhF5eRwZ
+         c+83BfvORH8xM4hoc/lji31EtJLn9n5aClmqfJn9WWJUbUrCmPm8qaJR4fvaxYEH3gXk
+         1BqyspPYMFTMWrBpp3R0Viywln8e76FPWMovdUBu9iensZ7/VQS2yfMKzJEinvmYmIEL
+         A6TG8Ab1bOYvkXh4JI9nOM2lOdkoBNsirZog7N/6ra+4LAxTHKXnnGGKRn3+C8xVDUz7
+         LeHQ==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
+        h=content-transfer-encoding:cc:to:subject:message-id:date:from
+         :in-reply-to:references:mime-version:dkim-signature;
+        bh=GPz0TnDLqyTEsf+6vOJdFx/ff7XWfDFzK2SZ8h2VXw8=;
+        fh=K/BBBD2tBNeMfI8cy7Z0JNWRphVbqc2qeKJsUW3/7fQ=;
+        b=rQBrLmtNUP8pngN3s68Qh6M7YAIsTeuEtAEITQ0ZIvuifiVM5cRiE/q5Mg/qd7zBtl
+         6G3uBYM+yjncEQXS6/LX0ERQPx+v2I9pbNbGFgExPqJCryFm8+XBIsasU1La4H8sactG
+         a0gNu/9wNu+NfToLWadXmUqBhyCXqukGxLFsteO3l2/1q2weGRhEbCKyrPLqnsrf2rZE
+         MvDG2PQf5rYAQ0skxfLUX6oyPWJqeqzf1MtUY6/EMoPlv70YqyOGLwS25QyePL+eXe8P
+         0+NN/DH8dPMG2BRp0ELU796MZtUA0f4ebUhGY19GyeCZvDY0ynFYPtZhDxdVlosNJAAR
+         Mb9g==;
+        darn=lists.linux.dev
+ARC-Authentication-Results: i=1; mx.google.com; arc=none
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1798512274; x=1799117074; darn=lists.linux.dev;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=4S43SXFRPe0BAK7+pHMLuCVMcGoDb8gt43u9EP2U4rQ=;
-        b=Y4rkNE0PPvznDWajlgSS+n3OwhoK3n56Nv0x09eMBe1X8ALhODrNWIBy/rVvCqtKOE
-         TuwNnUITBxEf7UgO1JJR+0l73IAC+9aYofNoIyM3GSQQJ4WcfOpmNWzbu6B8aWMNw6Z1
-         nk1RKyBRRE3WZ8kGA99VyawcsdHolhc4d+rOTMONQTWmCcNcn+yu6iCUJXTz2TETjFHa
-         +2VKreMWP4C4W4qGh73B9/fwpVt9w096glL/mMLz06+VTIV3DGAh4hV7H3GVGkpflFtQ
-         9aPrG0N0dGd2sf1ceLHhlHK6zu02kPUc7W61JcvvUGQfmkDxiINQbZNN2auHXdbSCUJm
-         U6BA==
+        d=gmail.com; s=20260707; t=1798513277; x=1799118077; darn=lists.linux.dev;
+        h=content-transfer-encoding:content-type:cc:to:subject:message-id
+         :date:from:in-reply-to:references:mime-version:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=GPz0TnDLqyTEsf+6vOJdFx/ff7XWfDFzK2SZ8h2VXw8=;
+        b=nRNlt70A/iweaxNiLs7UOP8bCq5qD1N9bU4wrk5Lws4upZsjCr51AotSdCsWfpuRHQ
+         rtolric/+ROOaoEKBdTwISewEBdZmHL1GABHVzZoTfksz6WHnnaErw19DC0dWX/CFE2n
+         eOC2AQod9QFhQ4TrmJwbm6Q8S1ekwtAqIxNBrRpBiTSDYzlAwy1jndTL+mdvenJdLSwZ
+         YuM3x0kN94yZU/q4y8ApU2JydTcVTcVb8QLsW2wL8TCWEo4hZJA8w1lC+xF8zApYAp5K
+         +J4RgQWY4mPJOt6dD0S3iR606y+u5mHbqKEAiOI11n8/dpAy62vvFDheBJhUhD/b1f3Y
+         s3Fw==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798512274; x=1799117074;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
-         :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=4S43SXFRPe0BAK7+pHMLuCVMcGoDb8gt43u9EP2U4rQ=;
-        b=ZAVOrEHq6f+ER/er5H+vlD0lSb3acyzNq5nyZV5E6AGrN6N77Aol/Ay49UpKKj0ftO
-         /IxeFYUafXMBK+rGzDcdkzh5gI5hvtnnsnw95AqyptMTYe3muLpcwilh5cnY+eaEhAxR
-         HLkAlhFqVw0uI3UaXebCIUFMr+MBCeCqju8SFO7HbE2xAbg4CmW3bq6diy99eOtPfz6i
-         7rc61Vzx4nM5p2VH4EdYX7r60lizyNAo6Qc9epH8F28BjrZmMI13CNwUIq+xqpMic55D
-         Ry5eCQkygKsrtOCgt9SFFJMd7USMxhuX/wjhe/vEevm9cFERC8Rr5Dk4FpPPQsD29H0z
-         0uSA==
-X-Forwarded-Encrypted: i=1; AL+hErH3Lp3R2tvHqap9KWEVTxDFLqiWa3S1BPAH/BFZcf3BuOnhxr03y9kh7cDJ4Di5MGz4tWn/j+8k/OtkJA==@lists.linux.dev
-X-Gm-Message-State: AB4q+uGcWiveJ5ru1G27MXNoi6NjDD877cRjygija892wnL4IQELJ9jX
-	gwOTWK2KjZyaalezgbQHD3jlzoQl+fvSsiYUta+Er9LTCNj5sYbv3qck
-X-Gm-Gg: AZFdTZdcmlhud7tveflkF6MzrKA7aQY/SLXmXvQSULZZY9ubP+C62cbp5XAZMWkUDaq
-	qNvXniPvx2W36AfSnpmzRZXzm04kw4qb0hgKt+VoGgyv6wVqIe3Zkl7NPbgo9zLzty9XLCYz/lo
-	GTAlDrMKcp+uMbjaiDee4CrmJQhmU75IJbwSs6ywiI2pdzsdf5/aw/IZ8dn+x/Jmzca32X2h5LL
-	rHekKYIUqhoAUK/eoPbQPo8lmtCKxN1ZzPgKClb5tJCBR79qQiF8zudshOI+o6vogx9UzKUUXCO
-	bdbbvifGRBzD9lqt0viUC4m0YCF2MwKFqEokRu0MWVYYP2u0mcv9s8hs4s2rmnUtRnIQtJ49B2E
-	KgabW9e8fssaPrwXC7/FxDkXUYjjhoU3/iDaIT5laIBsF+RFhwi3ODownAPJn7rqA3w67ysftH3
-	Uy7oqW4yXtG34L36k0PLimM+IThmF1yPANvY+9ev8O3gwKPMxoBFAgyIxdB6/gUKIIFG7Ow093J
-	ZnuUokTrSO4ec3uHJGHMypRM2Z0KxBnw5nlQ4+Ou8XNpzsvO48MIwqTN25u9rSs8/d6UX4FrGZC
-	hv1ZuqCOsVbhX/zPWuCU/61Nvq2XyrmhX7vvZ4Pbh/c05uslwy8BR1PiDON0kp8CyvyLO19G4+v
-	gb+TAbTN4
-X-Received: by 2002:a05:6102:5088:b0:7db:1890:ba6b with SMTP id ada2fe7eead31-7ddbffe5467mr5400158137.13.1798512273733;
-        Mon, 28 Dec 2026 18:44:33 -0800 (PST)
-Received: from localhost.localdomain ([188.241.177.232])
-        by smtp.gmail.com with ESMTPSA id a1e0cc1a2514c-9a3b0b43c8bsm3647486241.1.2026.12.28.18.44.31
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Mon, 28 Dec 2026 18:44:33 -0800 (PST)
-From: Augusto Cesar Perin <augustocesarperin@gmail.com>
-To: stable@vger.kernel.org
-Cc: sashal@kernel.org,
-	gregkh@linuxfoundation.org,
-	johannes@sipsolutions.net,
-	linux-wireless@vger.kernel.org,
-	regressions@lists.linux.dev,
-	walt@mckelvie.org,
-	Augusto Cesar Perin <augustocesarperin@gmail.com>
-Subject: [PATCH 6.6.y] Revert "wifi: mac80211: chan: chandef is non-NULL for reserved"
-Date: Mon, 28 Dec 2026 23:44:24 -0300
-Message-ID: <20261229024424.981-1-augustocesarperin@gmail.com>
-X-Mailer: git-send-email 2.48.1.windows.1
-In-Reply-To: <b9a73b8f-d8bb-4967-a2ed-b81f41c68f18@app.fastmail.com>
-References: <b9a73b8f-d8bb-4967-a2ed-b81f41c68f18@app.fastmail.com>
+        d=1e100.net; s=20260707; t=1798513277; x=1799118077;
+        h=content-transfer-encoding:content-type:cc:to:subject:message-id
+         :date:from:in-reply-to:references:mime-version:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=GPz0TnDLqyTEsf+6vOJdFx/ff7XWfDFzK2SZ8h2VXw8=;
+        b=zIb1q5nC3ZkYSu46bG+333CBVTlKQXSlB0SVIkAPM8u1HKQni8LTJPlFz4t6Pjq9pb
+         r9rbqMCPIoiHX0Jeo7rLrvtarnqqtl/y73RfII4NxtwFRXONef+npuFnQ2PTqq+8xCCf
+         QhUQEB0LyNvzF5zi+d3Ff7MDek33m2y04UlBdQr2Vulo83jeVt+IyA+wnqkt5NwA1Al4
+         68R9Vb7c5QNbwYseBsFYvSwKxs4Y7dnYhUo1gYSrBANmPImDTmCt7dV0D71ds+7Vr74t
+         W/AI6WEVFSI2KJ6wDI/+8sw3xQypnf5xGzpGfSkwPCBeaPMoAnxCRIsabdviyrsspynD
+         b6cQ==
+X-Forwarded-Encrypted: i=1; AL+hErHadZPyY5CporwkvQECxwusBrFmkEAcEqudn8jOCSMwPtPjPzyf7CmumDrITpyhlFoFirrmzHJ9mESpxg==@lists.linux.dev
+X-Gm-Message-State: AB4q+uHofoGvnEROioL88d4SCrNRnGjm3h482JACU45afpnZYvxV0HB8
+	E0WgDPpE/UrHrTUZuBNLtlOYfQj+QP6zZ1yTu9sh+Is+65vD1jXYdTdtI3XdadvfTvKraOiZXiD
+	rwoDMxeF2G5tB8diMyWdIi+xM0Zy/I5uogW4uja0=
+X-Gm-Gg: AZFdTZc3RBX76zxDCEz/GHy/2CO+WTuK1/glBQ/u3Y1lZIuIJhUBG+3hht7p5N7sgIr
+	GcnoBY7itg/ZHRBcHT0AWPKa1kEBbai8/TXoCYwFwCM2k9BeoXEo60p4tCLuqfp2JNpNi9zhFV4
+	BFLs6zd7JMg9stgdJgP0C7JZSCbANIid41lFlvjIOpGqlOFKSTgvUOBbSDN/ZdrpjaLwZItph0K
+	OBRsDFSJfYCTiN+l+zveGacYmWWqN7B6lRYliF+gjZGb07KaA+FKo8bfi3P2+X/3NTAhzqaw2U6
+	YPYnVoTIsByCzrZPtBwCheaY7BhmMfcDid6he9amlZqjFazf812QhaXt4F61l0bjhdOHcXdlj/C
+	NUVeOsW9G1zFV9yJPDdM7jOt1AZZqkF1TqAp/ReKPIe0lpcPJVOSwjCYwOwlm+ZZ8DApWF5qVf3
+	PbhSl5Dg==
+X-Received: by 2002:a05:622a:594:b0:549:bbb2:d050 with SMTP id
+ d75a77b69052e-5608c97d7a8mr374937281cf.18.1798513277246; Mon, 28 Dec 2026
+ 19:01:17 -0800 (PST)
 X-Mailing-List: regressions@lists.linux.dev
 List-Id: <regressions.lists.linux.dev>
 List-Post: <mailto:regressions@lists.linux.dev>
@@ -103,56 +105,158 @@ List-Unsubscribe: <mailto:regressions+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:regressions+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+References: <CAN9h2y54SuvCw03U_TNb7CQOu2ThQ9hFGmOXnCGKhBX2Gj-8SA@mail.gmail.com>
+ <CAB8ipk-VYx8QmiQiqn276TCrBz+9ywfdn11ek5_8E-ymGJ4SyA@mail.gmail.com>
+In-Reply-To: <CAB8ipk-VYx8QmiQiqn276TCrBz+9ywfdn11ek5_8E-ymGJ4SyA@mail.gmail.com>
+From: Xuewen Yan <xuewen.yan94@gmail.com>
+Date: Tue, 29 Dec 2026 11:01:06 +0800
+X-Gm-Features: Aa3M54qOrA5rP6euFKYVHHgZFTqFS2dgqHk4_Gd1Qw0PpoAfe3mBmf4W_vKMeBo
+Message-ID: <CAB8ipk9EkZuD_xQVyPwwHOqjNqKyjnjs805AnV20CuARfo=0ZA@mail.gmail.com>
+Subject: Re: [REGRESSION] epoll: WF_SYNC cuts AF_UNIX proxy throughput by 36%
+ on v7.4
+To: =?UTF-8?B?6KKB5bSH5p2w?= <ychongjie@gmail.com>
+Cc: xuewen.yan@unisoc.com, brauner@kernel.org, vinicius.gomes@intel.com, 
+	krisman@kernel.org, peterz@infradead.org, vincent.guittot@linaro.org, 
+	regressions@lists.linux.dev, linux-fsdevel@vger.kernel.org, 
+	linux-kernel@vger.kernel.org
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
 
-This reverts commit 32d0b58079eda1019c0c6d012d8a13f74852b532.
+On Tue, Dec 29, 2026 at 10:08=E2=80=AFAM Xuewen Yan <xuewen.yan94@gmail.com=
+> wrote:
+>
+> Hi chongjie,
+>
+> Have you tried reverting preempt_sync to test it out? I suspect this
+> feature might be causing issues. Currently, it doesn't check whether
+> the WF_SYNC task actually gets scheduled on the current CPU. If a
+> wake-up has the sync flag but the task isn't placed on the current
+> CPU, it could trigger unnecessary preemptions.
+>
 
-The reverted commit relies on commit 0a44dfc07074 ("wifi: mac80211:
-simplify non-chanctx drivers"), which removed the last caller passing
-NULL. That one isn't in 6.6.y, where ieee80211_chsw_switch_hwconf()
-still passes NULL and has been failing with -EINVAL since 6.6.97.
+Or apply this patch:
 
-Drivers without channel context support (most of them in 6.6, e.g. rtw88
-and mt7915) now warn and disconnect when the AP moves to another channel.
+--->
+diff --git a/kernel/sched/fair.c b/kernel/sched/fair.c
+index 580df9545dec..ced40d2a865d 100644
+--- a/kernel/sched/fair.c
++++ b/kernel/sched/fair.c
+@@ -10313,7 +10313,7 @@ static void wakeup_preempt_fair(struct rq *rq,
+struct task_struct *p, int wake_f
+                 * buddies are ignored as they may not be relevant to the
+                 * waker and less likely to be cache hot.
+                 */
+-               if (wake_flags & WF_SYNC)
++               if ((wake_flags & WF_SYNC) && cpu_of(rq) =3D=3D
+raw_smp_processor_id())
+                        preempt_action =3D preempt_sync(rq, wake_flags, pse=
+, se);
+        }
 
-The reverted commit was only picked as a dependency of commit
-d87c3ca0f8f1 ("wifi: mac80211: finish link init before RCU publish"),
-which doesn't need it.
 
-Newer trees have the missing commit and 6.1.y never got the reverted
-one, so only 6.6.y is affected.
 
-Tested on 6.6.166 with hostap's hwsim tests. 9 of the 11 ap_csa_* tests
-fail without this revert and all of them pass with it.
-
-Fixes: 32d0b58079ed ("wifi: mac80211: chan: chandef is non-NULL for reserved")
-Reported-by: Walter McKelvie <walt@mckelvie.org>
-Closes: https://lore.kernel.org/stable/b9a73b8f-d8bb-4967-a2ed-b81f41c68f18@app.fastmail.com/
-Suggested-by: Walter McKelvie <walt@mckelvie.org>
-Signed-off-by: Augusto Cesar Perin <augustocesarperin@gmail.com>
----
- net/mac80211/chan.c | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
-
-diff --git a/net/mac80211/chan.c b/net/mac80211/chan.c
-index 29a6ad65c9a8..9ae0ca1a528a 100644
---- a/net/mac80211/chan.c
-+++ b/net/mac80211/chan.c
-@@ -89,11 +89,11 @@ ieee80211_chanctx_reserved_chandef(struct ieee80211_local *local,
- 
- 	lockdep_assert_held(&local->chanctx_mtx);
- 
--	if (WARN_ON(!compat))
--		return NULL;
--
- 	list_for_each_entry(link, &ctx->reserved_links,
- 			    reserved_chanctx_list) {
-+		if (!compat)
-+			compat = &link->reserved_chandef;
-+
- 		compat = cfg80211_chandef_compatible(&link->reserved_chandef,
- 						     compat);
- 		if (!compat)
--- 
-2.98.0
-
+> Thanks!
+>
+> On Mon, Dec 28, 2026 at 2:40=E2=80=AFPM =E8=A2=81=E5=B4=87=E6=9D=B0 <ycho=
+ngjie@gmail.com> wrote:
+> >
+> > Hi,
+> >
+> > Resending as plain text because the lists reject HTML mail. Sorry for t=
+he
+> > duplicate.
+> >
+> > Peak HTTP throughput on an nginx-based proxy is about 13% lower on a
+> > distro 6.8 kernel carrying a backport of 900bbaae67e9 ("epoll: Add
+> > synchronous wakeup support for ep_poll_callback") than on the same
+> > kernel with only that backport reverted.
+> >
+> > The attached AF_UNIX reproducer shows a 36% throughput loss on vanilla
+> > v7.4 (68.4k vs 106.4k req/s). For comparison, I built a second v7.4
+> > kernel with just one change in ep_poll_callback(). I replaced
+> > wake_up_sync(&ep->wq) with wake_up(&ep->wq). The commit first appeared
+> > in v6.13 and the code is unchanged in current mainline.
+> >
+> > This may be related to the OpenResty regression described in Vinicius
+> > Costa Gomes' RFC [1] and the localhost TCP database regression
+> > described by Gabriel Krisman Bertazi [2]. I also tested the scheduler
+> > change from [1] on v7.4. It recovers about half of the loss (87.6k
+> > req/s).
+> >
+> > The reproducer needs no NIC or external traffic.
+> >
+> >   gcc -O2 -pthread -o epoll-sync-repro epoll-sync-repro.c
+> >   ./epoll-sync-repro
+> >
+> > By default, 24 proxy threads use epoll_pwait2() and 24 backend threads
+> > use epoll_wait(). Each of 200 AF_UNIX stream connections carries one
+> > request at a time. A request takes three round trips. The next request
+> > on that connection is due 1.2 ms after the previous one completes.
+> >
+> > I alternated boots A-B-C-A-B-C on one dual-socket Xeon Silver 4214
+> > system (24 cores, 48 logical CPUs, 2 NUMA nodes). All builds used the
+> > same config and default boot options. Each layout ran three times per
+> > boot (six runs per kernel), with 1 s of warm-up and 5 s of measurement.
+> > Throughput is the mean. The other rows are ranges over all layouts.
+> >
+> >                               A: v7.4       B: wake_up()  C: v7.4 + [1]
+> >   req/s, one process (-p 0)   68.1k         106.5k        86.8k
+> >   req/s, two processes (-p 1) 68.5k         106.3k        88.4k
+> >   req/s, process/proxy (-p 2) 68.5k         106.5k        87.6k
+> >   p50 request latency (us)    1545-1695     660-670       865-960
+> >   p99 request latency (us)    3685-3780     1020-1250     2645-3150
+> >   Proxy runqueue delay
+> >     per switch-in (us)        129-148       0.6-2.0       41-59
+> >   Overall CPU utilization     49-51%        78-79%        61-65%
+> >
+> > Latency includes any delay between the scheduled start and the proxy
+> > actually starting the request. Runqueue delay is the sum of the proxy
+> > threads' run_delay deltas divided by the sum of their pcount deltas
+> > from /proc/<tid>/schedstat.
+> >
+> > With 150 connections (-c 150, one run per layout per boot), throughput
+> > was 61.9k, 85.0k and 73.4k req/s respectively.
+> >
+> > About half of the CPU time is idle on A, yet proxy threads wait more
+> > than 100 us per switch-in. The load was also uneven across the two
+> > nodes on A. One 2 s sample per boot showed 27%/71% and 40%/58% busy,
+> > compared with 78%/79% and 81%/76% on B.
+> >
+> > In separate -p 0 runs, I traced select_task_rq_fair() with kprobes for
+> > 0.4 s per boot. These figures are system-wide and include unrelated
+> > tasks.
+> >
+> >                               A: v7.4       B: wake_up()  C: v7.4 + [1]
+> >   Wakeups with WF_SYNC        85-89%        0%            87-88%
+> >   Waker's CPU selected        39%           11%           14-16%
+> >
+> > On C, sched_llc_over_commited() returned true in about 3% of its calls.
+> >
+> > On this path, sock_def_readable() uses a synchronous wakeup and
+> > ep_poll_callback() propagates the hint. A proxy can still have several
+> > other connections to service before it blocks. I suspect that placing
+> > the wakee on the waker's CPU contributes to the longer runqueue delays.
+> > I haven't isolated the effects of CPU selection and wakeup preemption.
+> >
+> > An earlier build of the reproducer lost only about 9% on Ubuntu
+> > 6.8.0-151, where I cleared the hint at runtime with a kprobe. I haven't
+> > looked into why v7.4 is affected more.
+> >
+> > I understand that the commit helps other workloads, so a plain revert
+> > may not be the right answer. Is [1] the preferred direction, or should
+> > the hint be dropped earlier for this kind of wakeup? I can test patches
+> > on this machine.
+> >
+> > I ran olddefconfig and localmodconfig starting from Ubuntu's 6.8
+> > config. All builds had CONFIG_HZ=3D1000, CONFIG_PREEMPT_LAZY=3Dy and
+> > CONFIG_SCHED_CACHE=3Dy. I can share the full config.
+> >
+> > [1] https://lore.kernel.org/all/20260804-epoll-wasync-fix-v1-v1-1-a83b4=
+c8e08ba@intel.com/
+> > [2] https://ratatoskr.run/linux-doc/2026/04/347598
+> >     ("[PATCH] eventpoll: Add sysctl quirk to avoid synchronous wakeup")
+> >
+> > #regzbot introduced: 900bbaae67e9
+> >
+> > Thanks,
+> > Chongjie Yuan
