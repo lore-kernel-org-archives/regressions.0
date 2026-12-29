@@ -1,49 +1,101 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798501206;
-	b=h6+89P1UpGQ0Yc3Csvt03nwxGAZkFJ2MO4I+HPoXvpX9VeVQntW23Ps5OmX3hhFbtnJf
-	 nvL6Hom0KDAG7YEwqnM7sMwrV3H1oFFVOKZ+mLNuqyfOLJum9ErK1VgTwXpubsrPJhb6n
-	 P0bp4W/xvLO8lRwBPpIDEcAmIQqCPSJ9aDFvqvI31nGrzLKUquTs5HsbByZL/T2/8q3w5
-	 Yf1izbile9mGPL7L4lZEB6asd1Xjs+NZX2w/x3L8GedcL5Y4c5PRyTkis/j1rgnEz5Ve1
-	 L4a3Ea+hO0RvRLZgnxTTzyW5SUzhWDYdkGtVkcYDkJJ0gioypFGYH0FStFIhNxRN8jw==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798501206;
-	h=Received:DKIM-Signature:Received:Content-Type:MIME-Version:
-	 Content-Transfer-Encoding:Subject:From:Message-Id:Date:References:
-	 In-Reply-To:To:Cc;
-	bh=nNBfGltfRQYtssyKCkQIgUp2ex+cvMOrqwkPqcDItGg=;
-	b=2RDMSjRQsieI/8oxhmy05txyXXk5smTm8qMpFJx3EV9hbIMvBOzgqF5jFYoBiLdSaYe6
-	 9HvHyVGU1spwWnS37Pp8Zy/IFSBDM/C9reYxTXsugM1AyRKpO9CUP+6UC3aCgeLqZBOiW
-	 NjLimPJZAwUnoBJd8yz977izWBrGkvYN5AysdLb6I02zVuXMh210UoYaiPCPEDlEOBTDv
-	 siYzgZ4VWsbyD0DbwTrMpGUHUH5qlXyUs1t5xP0nx0xOvxQNB7Fx8ExSOT5ZGIAH4gKb4
-	 XTQnCOkQpcRQ/O4Ltz7ANtPFxGbWqsQEMejZ1DA9fHYODoIi35QZ2cdpFSE1o2Hwa/A==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=UUCbDq32;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.160.172
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1798510102;
+	b=CsYTtfGmBOT2MTf4mSMMHMWiy8OPyjgh/Q44vyRC42ik/HtOpoAlLPnK+YWpB+lHYpBw
+	 s7AV+1lzdEGq+OMmJO3PRoypWJfUFTrImTbB44tvX7EtfVQuDzvsgrxWkB93nlknC1rKH
+	 Ehb7Q0x41yIfQGDARVNNpxAchUzxkP8DQTC1sY2wXRCwCvgHsRLEOCJS4ysBqko0Huevo
+	 seNS+tRcoHZxbo3ItCwY/mKVUN4HoTQr2GSoKulY+fEcugx+xMeRzGHq4BS+Tv+XgealH
+	 eOvgr8c3XWldJV2iCq6fkmXZamIZWZvhNXcgcdJtW62Vb7hRN1X6LKx8gDWsfBX3vjg==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798510102;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
+	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
+	 Message-ID:Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
+	bh=wn+umESwaK8cPSAeEMc3s+3fHr2Qdu0YJJUTNF72cg4=;
+	b=GrAysGtC2IomJd4FYXjF/jIja1On6XK375y+R035GCDg1108vPfrQ4UaEtZDbq4eo4MM
+	 2WEe5Ko8oK2JCO9iRnzR9GX/trRCn3OhI5s2GHSO5FWkpZ7KkqwzD2bPMRhcwVqX5GEGV
+	 Trc39am+XLjnCRbo6LB/eBSBreKMITYtVavJ1f1BQRgpJMZEgjyeZZXI4R94CwCecWurA
+	 JyHDfu/hLdINlQZ7/NS39WZZcTgDTPiv/FSxZM5WzwJvS28VFfFdxPyV9D0SBLRM8D6Jg
+	 hE3snbM3DUl3s5lSsu9BZHMIlnaic5gx++pQVtzrr7crucmiHpCbO3Qd+yW5rrcgjVw==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=jUByl3pY;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.160.172
+Received: from mail-qt1-f172.google.com (mail-qt1-f172.google.com [209.85.160.172])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8461C606A31F;
-	Mon, 28 Dec 2026 23:40:06 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 222A1606A68D
+	for <regressions@lists.linux.dev>; Tue, 29 Dec 2026 02:08:21 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 222A1606A68D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=UUCbDq32
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 10A521F000DA;
-	Mon, 28 Dec 2026 23:40:06 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798501206;
-	bh=nNBfGltfRQYtssyKCkQIgUp2ex+cvMOrqwkPqcDItGg=;
-	h=Subject:From:Date:References:In-Reply-To:To:Cc;
-	b=UUCbDq32dkx5x81FXbv+l/itkNxKSWY0UaJivWUOyFEiUd3sStdSdUwJK9QnBUAeh
-	 aNnIJdhr17e2ffFSnTtmKKeYOzo3ZFtxp2wzhPJUI8MCPHsmlK+ROrfyPuQ/nNQNMa
-	 wCBqjIxVIBXMjvPiWnd9rNeA/vST82AijJ/Hu/GRRo5VBsD5e2Qy/ukYyvHd+lhAmF
-	 ZyP4WFdCC7VdnH037/GLY1uvQeJ7AXoAAcr3TLd8ExBTDCs84LxCr1ZR+QpA2oXYss
-	 BxM81CGsJqHdEZRoPFPTp6Bf0YsLxWxgfQGM1Y5zkaRpH4tZYmOKDmZWX7lvX8yLvl
-	 MM5BAxx5P8+pA==
-Received: from [10.30.226.235] (localhost [IPv6:::1])
-	by aws-us-west-2-korg-oddjob-rhel9-1.codeaurora.org (Postfix) with ESMTP id F3D58393106A;
-	Mon, 28 Dec 2026 23:40:05 +0000 (UTC)
-Content-Type: text/plain; charset="utf-8"
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=jUByl3pY
+Received: by mail-qt1-f172.google.com with SMTP id d75a77b69052e-56076c6532dso64578841cf.0
+        for <regressions@lists.linux.dev>; Mon, 28 Dec 2026 18:08:21 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1798510101; cv=none;
+        d=google.com; s=arc-20260327;
+        b=L6VO/3pvTHki/Q/YhRnC/suDUJyFC93o4xUdoWAgSme/r30jSnDIU9ZBM1h7YM805N
+         zfeXYrL89yO+hUwRQtvk6IqVLjUFVDb+Avf3UcEKRqydGkLObEWr/3/frzjBwfvu6huG
+         T0GNGAqWpu+9patZw4ySgjfcbN6W9HSXRefk7oSpwMIefcIKESp41Q4dUFb0I0pfEvsM
+         EtekjEtXb/ljVTLz+t3UfNtGBYARX0VPdy0/s/boSpB8+PkH6ChADj8NJ0rAm10HdYoM
+         0CUITiK4Q0g76dos429fZrZtk6cmE0ht2WpSRcN2oqmhXYjOPtEef3kH9+a17a6wbwRJ
+         aorg==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
+        h=content-transfer-encoding:cc:to:subject:message-id:date:from
+         :in-reply-to:references:mime-version:dkim-signature;
+        bh=wn+umESwaK8cPSAeEMc3s+3fHr2Qdu0YJJUTNF72cg4=;
+        fh=rREieE1jeYzu4KsAJnsaiFGYh1ttXGpyMIQSjg0TV48=;
+        b=q0aE4U9mjEzbgKsgUKToqM9lZxHewDb1TZCXJEOtRqRtPOG6lELCioJ9DJOuSqk/o2
+         zSjwEZ46RfdjSUWOigdyLUxLAkhdg216dAT7pMSh+X6V8i9zEIxkq9fhRU5TQCKueyo3
+         uCyIdawrBaoum0/E/dkYV2iw+pBPaszaq0T5zNfoWWxLgp72HYEf99u7sBE63Qn0Xt8n
+         vbhHSXksgvnKUiEPxW3rN8wXqH1pkIgW69txaPp4V93VMOhnM3eZ5He4XTkuHoiVWKDH
+         fjX7zsGFWB28hdC2Rcpm0Ne67UBmo1TUWktKoLXjVGVyGfWPZB7jh9jt0/WlYetk26au
+         BZig==;
+        darn=lists.linux.dev
+ARC-Authentication-Results: i=1; mx.google.com; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1798510101; x=1799114901; darn=lists.linux.dev;
+        h=content-transfer-encoding:content-type:cc:to:subject:message-id
+         :date:from:in-reply-to:references:mime-version:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=wn+umESwaK8cPSAeEMc3s+3fHr2Qdu0YJJUTNF72cg4=;
+        b=jUByl3pYJwW+vwaLIDBmswR/bBGSPXs/0oW6gy6KeZ4v2q4UNutB1vJfZAMO/NuMZu
+         +oBI4yLfqUiwsFPt0vZPIJJdkufrbQK/NNuP2/Lt4ZrTaR21CuLDpDR/8K9wULOxd0ID
+         4RS3vYuRm0DA7GjzozbH3ZW1l0GXr+qJgofj9luP1m6Hgu6+2cX8WF+6kRszqZC3qfAb
+         wq1zDihuoSQWIXs1LE/BiePDGnz78KMQzJrNWPR9f9OnN7Nd5SB1QsEncZb/M+TVMDMk
+         JKSVenm13wYJ0qptroW1kONS/99dG4V1Srp2+X0Cfh3pXpgexLEFU8SuEAgZ6a6kDhGn
+         MCIA==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1798510101; x=1799114901;
+        h=content-transfer-encoding:content-type:cc:to:subject:message-id
+         :date:from:in-reply-to:references:mime-version:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=wn+umESwaK8cPSAeEMc3s+3fHr2Qdu0YJJUTNF72cg4=;
+        b=INtm5RTorQ40VlrHXFwxKqCQZfKc49+KBItNbo7fUHMHZtMABjZlp8qpgicRBY1so0
+         IhVJFjC4z7Qruv2FFy3jAwVXRGMVWvnX706/fNwaEWl20z9kCjlvvTNJ4hOahywu6Z76
+         V5LJkx9sayVEzw5auAmi3Lg3oKBjt5vIZbImTYrUzpxg31nF7JGIRtIlGS7v09o310xD
+         E5k+pvs/ToD+AiPfaBUapabrF38Zihe0+Cn7jL2B+ZBPNsRGWzJ1ICqZt5cZ3KoDOb//
+         MigYW0cwMo45tKDVWbZQKVMSDvUnMvENndg7Du/2JbqvHDas6vfIRIe/fxx7A3kpwUde
+         6T2A==
+X-Forwarded-Encrypted: i=1; AL+hErH9Qv273QrvcqBvkmHkXF1IP9E3txUdgy9hatzDVKwDop6jfJiXztVGk1Jllmcy7yik5XE54f7iXYpfXg==@lists.linux.dev
+X-Gm-Message-State: AB4q+uGs4zo3hEjRNY1mTee7KXVk4AJygIBxddM+ol5qwhyAgnZPaLgX
+	lP7X1mwHKF3DRwrTls+AA5qduIeroYVczdb6sDtHABAdm5WjYFsCKdeFPLB+wB2GehW/nCEl6Sp
+	0dbPyuTV7PpDyH8m1gsRgsrpReYg34a4=
+X-Gm-Gg: AZFdTZeTodHZ6FzddUNGhjBy/IiEq4aCFojKTL+S++zAWiAXnS1zlok7bdo8a7RsgJ+
+	sOUvrojmt5Ui6x/w9IkuuXe2C7DMh7HgdyGDP10SUYcBagV/B4D6dPBVoqkXXNROhuFf8xUtOQ5
+	A0SHzotpMST6gZcZ9gSUDUy9sAmI63BEmZOyq/CrBNHlVDbNmxw9guRCRFz2EbX59bj+Bs8eeSk
+	WyfaL3iiFdfPpBr6CMf7hkiSkekJejIA9ocD8LzA7HRLqnoS4ah7dCQ6eTW77V45vKeX45w5/Km
+	gFgoR/YJMXwi3XdsBFEPR6O/ZX/5fhMg2UboKb69yPr2buGT/6xdCnJHDaWcCzdsGZVh/Gt1qBe
+	lqrjvCqz9oijm9AxoXU+J1BtNvUgMcyfmlzatAJ2OQmeeB7MNq++7T7R9IKSsW7XpCFnWA954VB
+	Ntx29FmQ==
+X-Received: by 2002:a05:622a:50f:b0:55f:e4d8:5b32 with SMTP id
+ d75a77b69052e-5608f50e5b3mr344420201cf.48.1798510100987; Mon, 28 Dec 2026
+ 18:08:20 -0800 (PST)
 X-Mailing-List: regressions@lists.linux.dev
 List-Id: <regressions.lists.linux.dev>
 List-Post: <mailto:regressions@lists.linux.dev>
@@ -53,46 +105,131 @@ List-Unsubscribe: <mailto:regressions+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:regressions+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
-Subject: Re: [PATCH net] Revert "r8152: Use BMSR to detect the link state"
-From: patchwork-bot+netdevbpf@kernel.org
-Message-Id: 
- <179850120454.2065759.16492729939769862892.git-patchwork-notify@kernel.org>
-Date: Mon, 28 Dec 2026 23:40:04 +0000
-References: <20261221024059.3427569-1-lilinmao@kylinos.cn>
-In-Reply-To: <20261221024059.3427569-1-lilinmao@kylinos.cn>
-To: Linmao Li <lilinmao@kylinos.cn>
-Cc: andrew+netdev@lunn.ch, davem@davemloft.net, edumazet@kernel.org,
- kuba@kernel.org, pabeni@redhat.com, hayeswang@realtek.com,
- nic_swsd@realtek.com, hsu.chih.kai@realtek.com, mail@birger-koblitz.de,
- vladimir@vtimofeenko.com, sashal@kernel.org, regressions@lists.linux.dev,
- stable@vger.kernel.org, linux-usb@vger.kernel.org, netdev@vger.kernel.org,
- linux-kernel@vger.kernel.org
+References: <CAN9h2y54SuvCw03U_TNb7CQOu2ThQ9hFGmOXnCGKhBX2Gj-8SA@mail.gmail.com>
+In-Reply-To: <CAN9h2y54SuvCw03U_TNb7CQOu2ThQ9hFGmOXnCGKhBX2Gj-8SA@mail.gmail.com>
+From: Xuewen Yan <xuewen.yan94@gmail.com>
+Date: Tue, 29 Dec 2026 10:08:09 +0800
+X-Gm-Features: Aa3M54rjU7-ixAbs2PeERtSptzg7VAL1XAq_dBzM93UEoiOodAJxFtTz6kH-OXc
+Message-ID: <CAB8ipk-VYx8QmiQiqn276TCrBz+9ywfdn11ek5_8E-ymGJ4SyA@mail.gmail.com>
+Subject: Re: [REGRESSION] epoll: WF_SYNC cuts AF_UNIX proxy throughput by 36%
+ on v7.4
+To: =?UTF-8?B?6KKB5bSH5p2w?= <ychongjie@gmail.com>
+Cc: xuewen.yan@unisoc.com, brauner@kernel.org, vinicius.gomes@intel.com, 
+	krisman@kernel.org, peterz@infradead.org, vincent.guittot@linaro.org, 
+	regressions@lists.linux.dev, linux-fsdevel@vger.kernel.org, 
+	linux-kernel@vger.kernel.org
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
 
-Hello:
+Hi chongjie,
 
-This patch was applied to netdev/net.git (main)
-by Jakub Kicinski <kuba@kernel.org>:
+Have you tried reverting preempt_sync to test it out? I suspect this
+feature might be causing issues. Currently, it doesn't check whether
+the WF_SYNC task actually gets scheduled on the current CPU. If a
+wake-up has the sync flag but the task isn't placed on the current
+CPU, it could trigger unnecessary preemptions.
 
-On Mon, 21 Dec 2026 10:40:59 +0800 you wrote:
-> This reverts commit 85b4bc79dde77aadda0929a22f3532b208a3e1f8.
-> 
-> With that commit, the carrier of an RTL8156B never comes up: the link
-> partner sees the link, but the interface stays NO-CARRIER. The commit
-> turns the carrier on only when BMSR_LSTATUS is set, and PLA_PHYSTATUS
-> only triggers a recheck, so the carrier stays off if BMSR keeps
-> reporting link down. The reporter confirmed that reverting the commit
-> on top of 6.18.68 restores the link.
-> 
-> [...]
+Thanks!
 
-Here is the summary with links:
-  - [net] Revert "r8152: Use BMSR to detect the link state"
-    https://git.kernel.org/netdev/net/c/0c82fd813518
-
-You are awesome, thank you!
--- 
-Deet-doot-dot, I am a bot.
-https://korg.docs.kernel.org/patchwork/pwbot.html
-
-
+On Mon, Dec 28, 2026 at 2:40=E2=80=AFPM =E8=A2=81=E5=B4=87=E6=9D=B0 <ychong=
+jie@gmail.com> wrote:
+>
+> Hi,
+>
+> Resending as plain text because the lists reject HTML mail. Sorry for the
+> duplicate.
+>
+> Peak HTTP throughput on an nginx-based proxy is about 13% lower on a
+> distro 6.8 kernel carrying a backport of 900bbaae67e9 ("epoll: Add
+> synchronous wakeup support for ep_poll_callback") than on the same
+> kernel with only that backport reverted.
+>
+> The attached AF_UNIX reproducer shows a 36% throughput loss on vanilla
+> v7.4 (68.4k vs 106.4k req/s). For comparison, I built a second v7.4
+> kernel with just one change in ep_poll_callback(). I replaced
+> wake_up_sync(&ep->wq) with wake_up(&ep->wq). The commit first appeared
+> in v6.13 and the code is unchanged in current mainline.
+>
+> This may be related to the OpenResty regression described in Vinicius
+> Costa Gomes' RFC [1] and the localhost TCP database regression
+> described by Gabriel Krisman Bertazi [2]. I also tested the scheduler
+> change from [1] on v7.4. It recovers about half of the loss (87.6k
+> req/s).
+>
+> The reproducer needs no NIC or external traffic.
+>
+>   gcc -O2 -pthread -o epoll-sync-repro epoll-sync-repro.c
+>   ./epoll-sync-repro
+>
+> By default, 24 proxy threads use epoll_pwait2() and 24 backend threads
+> use epoll_wait(). Each of 200 AF_UNIX stream connections carries one
+> request at a time. A request takes three round trips. The next request
+> on that connection is due 1.2 ms after the previous one completes.
+>
+> I alternated boots A-B-C-A-B-C on one dual-socket Xeon Silver 4214
+> system (24 cores, 48 logical CPUs, 2 NUMA nodes). All builds used the
+> same config and default boot options. Each layout ran three times per
+> boot (six runs per kernel), with 1 s of warm-up and 5 s of measurement.
+> Throughput is the mean. The other rows are ranges over all layouts.
+>
+>                               A: v7.4       B: wake_up()  C: v7.4 + [1]
+>   req/s, one process (-p 0)   68.1k         106.5k        86.8k
+>   req/s, two processes (-p 1) 68.5k         106.3k        88.4k
+>   req/s, process/proxy (-p 2) 68.5k         106.5k        87.6k
+>   p50 request latency (us)    1545-1695     660-670       865-960
+>   p99 request latency (us)    3685-3780     1020-1250     2645-3150
+>   Proxy runqueue delay
+>     per switch-in (us)        129-148       0.6-2.0       41-59
+>   Overall CPU utilization     49-51%        78-79%        61-65%
+>
+> Latency includes any delay between the scheduled start and the proxy
+> actually starting the request. Runqueue delay is the sum of the proxy
+> threads' run_delay deltas divided by the sum of their pcount deltas
+> from /proc/<tid>/schedstat.
+>
+> With 150 connections (-c 150, one run per layout per boot), throughput
+> was 61.9k, 85.0k and 73.4k req/s respectively.
+>
+> About half of the CPU time is idle on A, yet proxy threads wait more
+> than 100 us per switch-in. The load was also uneven across the two
+> nodes on A. One 2 s sample per boot showed 27%/71% and 40%/58% busy,
+> compared with 78%/79% and 81%/76% on B.
+>
+> In separate -p 0 runs, I traced select_task_rq_fair() with kprobes for
+> 0.4 s per boot. These figures are system-wide and include unrelated
+> tasks.
+>
+>                               A: v7.4       B: wake_up()  C: v7.4 + [1]
+>   Wakeups with WF_SYNC        85-89%        0%            87-88%
+>   Waker's CPU selected        39%           11%           14-16%
+>
+> On C, sched_llc_over_commited() returned true in about 3% of its calls.
+>
+> On this path, sock_def_readable() uses a synchronous wakeup and
+> ep_poll_callback() propagates the hint. A proxy can still have several
+> other connections to service before it blocks. I suspect that placing
+> the wakee on the waker's CPU contributes to the longer runqueue delays.
+> I haven't isolated the effects of CPU selection and wakeup preemption.
+>
+> An earlier build of the reproducer lost only about 9% on Ubuntu
+> 6.8.0-151, where I cleared the hint at runtime with a kprobe. I haven't
+> looked into why v7.4 is affected more.
+>
+> I understand that the commit helps other workloads, so a plain revert
+> may not be the right answer. Is [1] the preferred direction, or should
+> the hint be dropped earlier for this kind of wakeup? I can test patches
+> on this machine.
+>
+> I ran olddefconfig and localmodconfig starting from Ubuntu's 6.8
+> config. All builds had CONFIG_HZ=3D1000, CONFIG_PREEMPT_LAZY=3Dy and
+> CONFIG_SCHED_CACHE=3Dy. I can share the full config.
+>
+> [1] https://lore.kernel.org/all/20260804-epoll-wasync-fix-v1-v1-1-a83b4c8=
+e08ba@intel.com/
+> [2] https://ratatoskr.run/linux-doc/2026/04/347598
+>     ("[PATCH] eventpoll: Add sysctl quirk to avoid synchronous wakeup")
+>
+> #regzbot introduced: 900bbaae67e9
+>
+> Thanks,
+> Chongjie Yuan
