@@ -1,99 +1,96 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.54
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.180
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798579513;
-	b=Vsn0KdG7YSwlmUgO103zPomGJirr6WjiC16qIRzs39iOves9xymnPk9FKYDdAQJKiRp0
-	 uTQT8BH42ej8bWbFcLs1k37y4ZF935232y4dqQDkqi+atTBPmdr/joG9nLSQSTrRqoTzL
-	 GNTP975MxFDxP78pfko9YvMDBLqL9rldg8WTU57d5AUbIeV/HlEHVaA+xCVSTdyXcVVMu
-	 ReUJOdY6ZBUrAjHsNY12oY+9sTH18NHCSZdr568PS6FIl8ZjhtmSAQLMssyJIq/W9ZDnw
-	 f0OtAa5NGwLL5pwXTPIF75e3IFI5rEjxikpPb/HWQnrCmT4ux/A0D85z4yBkucTmuDA==
+	t=1798582382;
+	b=kB1QLRXyq62UyWtdzC8KMznWVh0mFAiKBZx2SMlEQKYE+kPiHOTH78v7dEBoiz7b33PU
+	 ehL2tKw0MAW+TeuhM7/7RYpYjqOEasuut8ku8cCpsCIo7nIz3J+Ve6mEhV9ZjGmx7Qm5n
+	 RGmAwqx3eu0nRMI1/fi8q8RNlPuUnWJyKKrWv18NBC/AyzXIVh/34GmRvwCKs2L0Nby+3
+	 h8vhncqcAdfabxVlwYn0q0cgPGXoHAmeE7IAgRiMNY4/tNVVBQM6xRnnuX16m/eeZIrnu
+	 xqgDBy6l4r89X3WKcQNasOMVNgFOf7r91L2B6thv78m9ihjFQuhZsS0hYbcMpL1BmTA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798579513;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798582382;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
-	 MIME-Version:Content-Transfer-Encoding;
-	bh=hhkbgApY2D8nFievO18B4uE/dTD2xYZ+RFcs9WbfKfM=;
-	b=QKApyGG/m+4DQfZvNMJaYYNvgFaZKdz5HveKQ9CD4dA6qXIp7+rw1MU8LUkX949hw3OC
-	 ruR/pm+vqVGAJ4cIidoGuXC5MRJYC5t3G3l/6TRwUPiVUzUdqp1dpmbgpHNbiWHwmYvjY
-	 q+f4bmBzK4N07H46If61K298XTJkYbBIon1DRI/oBhKAitg5qnuS7yPOl2XtPdJcKOaRy
-	 hbtBFehdVuoi8TId8scDJ0dzj64ni89seLw/2rPRsPoZY70hpuZv3Mcpkowiw1TFIs+3H
-	 QNgeU6WkaJz/BbSbHS481u9hSj7aVd1Xx2GkELpQD77Djj16V0xxic/ld2KIhZCFceQ==
+	 From:To:Cc:In-Reply-To:References:Subject:Message-Id:Date:
+	 MIME-Version:Content-Type:Content-Transfer-Encoding:X-Mailer;
+	bh=/eK5HblD1qvseLxPiyzF68ynhYVhQ2moffeQ3YMwQJY=;
+	b=INBFW+2cCnykKsSYmCMKrxhyDrdwbpVEPESeoSuRqn4lJS/j7TQqhAaJrP26cLpi+UYL
+	 09S1n96ErshRKMMl2X3XhjALa3xCuobj1sQOeIAeaWe0x+rqDf7fhTR8D1YtmkpoR75vR
+	 BcienyIkHnynCxOQmgjuBzHKgtQdXMYMWT5hnzJgbr7NMnkjMbwWzgLXQinnFGSAaUJmp
+	 lAvFgBekPhXkCS27QwhO8ObJEGClv1x6hT/NUt6ko6yD0vNWLdNYDmYf3V0kwTBFzSg75
+	 oiGKsStWPMN4HLKiGLPmZWiACrwGpdsJk+TtAv7mJzLANhd9pLvTFlMFELRisbk4Qkg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=C+P61hod;
-	arc=none smtp.remote-ip=209.85.128.54
-Received: from mail-wm1-f54.google.com (mail-wm1-f54.google.com [209.85.128.54])
+	dmarc=pass header.from=kernel.dk;
+	spf=pass smtp.mailfrom=kernel.dk;
+	dkim=pass header.d=kernel.dk header.i=@kernel.dk header.a=rsa-sha256 header.s=google header.b=SZ4R+DSc;
+	arc=none smtp.remote-ip=74.125.82.180
+Received: from mail-dy1-f180.google.com (mail-dy1-f180.google.com [74.125.82.180])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 01F61606A682
-	for <regressions@lists.linux.dev>; Tue, 29 Dec 2026 21:25:12 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 01F61606A682
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6935A606A68E
+	for <regressions@lists.linux.dev>; Tue, 29 Dec 2026 22:13:02 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 6935A606A68E
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=kernel.dk
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=kernel.dk
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=C+P61hod
-Received: by mail-wm1-f54.google.com with SMTP id 5b1f17b1804b1-4bcb9d0f8c0so47484855e9.0
-        for <regressions@lists.linux.dev>; Tue, 29 Dec 2026 13:25:12 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=kernel.dk header.i=@kernel.dk header.a=rsa-sha256 header.s=google header.b=SZ4R+DSc
+Received: by mail-dy1-f180.google.com with SMTP id 5a478bee46e88-38af265f23cso14630226eec.1
+        for <regressions@lists.linux.dev>; Tue, 29 Dec 2026 14:13:02 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1798579511; x=1799184311; darn=lists.linux.dev;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
+        d=kernel.dk; s=google; t=1798582381; x=1799187181; darn=lists.linux.dev;
+        h=content-transfer-encoding:content-type:mime-version:date:message-id
+         :subject:references:in-reply-to:cc:to:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=hhkbgApY2D8nFievO18B4uE/dTD2xYZ+RFcs9WbfKfM=;
-        b=C+P61hodBie/7n9GyZeWqzjsC+fay1Xn6SYeGWyreZfU1PqqCuFJvBCAZZl5/a4SWi
-         05w7tj9xpsLmf5FVjRAeIxAx/AFohYSOuZMAWOhy4RRElFtGRDXHjr7F4vRsF3hcPTGl
-         9HzDbHNSCFGcsreCqPL6oQoPTfWtLu5ytM4dDubtM0aErkf/c/cJaSvEHCR+Nc94J44q
-         SR/cM3vjtnPALb2xPkEK2p4MAIKZ7rNw7llbTqXhTOOFNM5IDBq8RORNAv92YAtWtJCv
-         cg9/k5Gi62k/ykCp0qpb/ska7sev8Dfe2gW9MHNWnCRW9RLdBXedJD/DwF6aZKTLJF5+
-         X0OA==
+        bh=/eK5HblD1qvseLxPiyzF68ynhYVhQ2moffeQ3YMwQJY=;
+        b=SZ4R+DScMZsPNdWSoGqaX9n6/NyUF6kycOyLDsNfDUNkp8TfCQkcwnUTEVXArQNlyG
+         L4kIcSET3gLaB9+HJEmSAb0u6Vtr7Xo5v7Tj5CKY7jHWuu+p1zMp0qiBT2UTTuNQEeBW
+         3KfkN7LYsYjy5/ldTfMfrvTdFIbsxSLnPLiXWbJsK1v59Ze5lXWGI1PwzZoZfR1/4LT3
+         rV9odvjnGLiKtoVER6IGvco7zZ0y/GpqCmKUzOxZ4svUG5ZQVeKoAjrvCU++SZYYVdMO
+         rYvJOV85bIv2Dnswz8eDKu6QTcIth0Ln/rRlpjnq73SxCWB2YiyEKCD6Z57tLlwnqs2G
+         zAyA==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798579511; x=1799184311;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
-         :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=hhkbgApY2D8nFievO18B4uE/dTD2xYZ+RFcs9WbfKfM=;
-        b=eyane0V/S0SM19DbFLluAVjW3b2ZrFd1oWgqap49RBfdZli9n8IS71yCoKKwITC5Ge
-         Ld9tkASA9pV25OQqoLf/T2NDyFF8ymo987jreICZWuFDUayxOEQwToxbO87gzxWA035/
-         zMk0wJHaS5eZo1IbT1qj7rtJpj5lHIgpgUEd0VjXzG9QOztNlUbtJFMqpJgpsW3p29tV
-         i/lVrB8DxoVb1Zcw4v4QUXGIGCT/oYhAJ8ovt4qAduo6luj1CZfSnFrbBofqJtAspeRJ
-         dYgJ7Q91CDgIxuzQJXDzdKOju69d9uDhHmZIuRzXsH7SUYzz0q5jABxv47e0yk7peYf2
-         LbMg==
-X-Forwarded-Encrypted: i=1; AL+hErGySqouG5xwJUN8rZJbKe3KA6MsOW975P4dnaXPNGRoFvmgQvwj+Qsmvv1X8oZartSEk0VrR+0b/rWnPg==@lists.linux.dev
-X-Gm-Message-State: AB4q+uFsnSq+fkEmYwtdMV1gWMv7vSJ1k6PoT1DZxhYtvVcm48tjQMNz
-	3MEKUCNvEIejsH6LpzYxar2XqMPP8oYrVgKpycienav4nA4vHF4zpkSgeChjLg==
-X-Gm-Gg: AZFdTZdLvDRqK2pHdEQ2Pd5DcxxqJGw1xA3S7qwXPw9ytb5cHXES6hNV+aBXbWQA/Rh
-	XAjo8yzAl5dgt8CHcd7wASW7i4J1x8qPCNfJdSqfJD/7F4TCFdmrNSapLCWQ8YxM3pq2FbSnP0g
-	SSn22kvKmkacO+ffFxHKTC624taMtaa7g7mjoe87lUS9A9nQdriB9J8It88oTELcTlhphDJQksf
-	5354Y/7AyY3p2GFKKSgo8a9yiHTwd13cL8HXa+cT0rKBfyhF/ToKMxb9A+uCgkwJrWAjbrsnSHj
-	d67ja2SKfQEh3ZdMN06pyTSIcCLLgIJ9ITZuOh2gvATga5nnIUKbAgCEh3elOUNEvuhXx0tcQfu
-	27l4Pity+POtTQYlhxc+vVIqKsyRl4V3bvWOdRok95Bei7krhU3GiKcIdgCHrDgbfhk24XC3iFt
-	pKGq27YJOV3+HYntRBMBkEXECuVTHNWHZuNo0IAc+2X+0WMmnPUiDDqCt9BIS1inoHfEqMHnyX2
-	IimvXnUxy1c9NH5UjwrspzTotPsWsxmF91RlQjtoEFqaxl3uVDDubVr11aBXP2ATpUf/xLS5VBB
-	E0SIkvT5LJu2K8klIHFWbtlW3t6xKvZoGTOYCQZ/3koKdifnJeQqyCKynfNwJ4Vg18zybQG8Wzd
-	dcw6P9dFD0+lO+cLTNu0=
-X-Received: by 2002:a05:600c:4690:b0:4bd:bae4:b9cc with SMTP id 5b1f17b1804b1-4bdcf8ab6c0mr411899145e9.13.1798579511264;
-        Tue, 29 Dec 2026 13:25:11 -0800 (PST)
-Received: from andrewsalko.domain.foss.kharkov.ua ([188.190.249.216])
-        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bdb101d0a1sm810063555e9.5.2026.12.29.13.25.09
+        d=1e100.net; s=20260707; t=1798582381; x=1799187181;
+        h=content-transfer-encoding:content-type:mime-version:date:message-id
+         :subject:references:in-reply-to:cc:to:from:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=/eK5HblD1qvseLxPiyzF68ynhYVhQ2moffeQ3YMwQJY=;
+        b=SoLFBGQCFuYWmGYxEGxbYjzX6L3+djr6yTiaqu7ipiaaymGLtZOzjuAG0pERT4LGTL
+         aUGXOuUWkp16FCXab4zm+bfayC1divz8Pce1ZaejHWtkf+RovKkzYLtPmYBJz3ejn48y
+         Ha6j/AXKkLA4JVKJrOXjjYKDPAkATxsjaBfqSi7Ot8ot6PGJe+k5fpqwN4uxwt+aRBV+
+         Nf+sXEOm16mt8rU0/+cHn4NPJdXbGFTIIvRKdl6Rru09L+NNRHvDnQd8am2jbgXgxZYH
+         zLdNF4kN0i9YZK3lEGaLaChAGk15jBdXqKMKVhz8OdedW+hRlr2+qJ6x5MLWNHArsrwK
+         nF8Q==
+X-Forwarded-Encrypted: i=1; AL+hErGbfiMUSB0Bo9sDmIGsJk3x2eNYxE6xndWohvktsiV9AqRkKbEMRZiOEqfl04pnyCIwSnrHV6z8yShGVg==@lists.linux.dev
+X-Gm-Message-State: AB4q+uEqJAVO3jl8MQZsym1lXBhCF0lFNMo0FZ7afIQ1+qFLqijgHnNm
+	G/UBnoUbuYJmpFYVxrvCWCIDV/A1XzXRQIHX3PsySxH/8NeK7kQqMyqBHxN/C/vdEwdzJFxHXr5
+	Vf3VYl8o=
+X-Gm-Gg: AZFdTZeS0C8LxUlmN7nifw/8UB1H992rTdaX+3junQWslxTX0pzULcwIBU5yRV2gZPj
+	AgI+QVkOeNfW2X8Ch8CTxu5t9sTRUHP81ImLEtrtkUltkdIEfpoZXQeQH70//IsGmhKpVM7+t9K
+	w48JEZhCh3+YmFH0gWq0uhe5Uc+mgSktIrNpARVRH5xiTqlrP6C0iqSCkXLC+0lOlndt0rTF+Lv
+	pTi4zDunarCJEcP2Q8F9EEbgD4mshsPE+rAFhDvDaOWBMRcHRWKzVhsJh9YQaICoCNlVO07tNKh
+	3Cfq8sLHIbv6TVgNETmFifh7HlKMxGWvnMhsiv1ons7+4BilEPrwQLZVnuVLZHCJ51s79gyLNtw
+	rBFPMLzBOQUnBq0aY+5e/OCQcq+w3R6DJmu8fFNT0hxT/kzZkBegMJ26yj+qAnREmZfaWv2RQAP
+	pB/KrRKFGpqZqMa4QPFpfyiHkrPhfBlqJkpFkmdxDig1RbQp8ViNMI49sLevQrC8v0h/YZ13IYj
+	fTUWKRyMYVRXX8Tnt6oklXXRdOQR+AhrOZSUntp5/u78KVokJP1MpADP9r9de2o9fMkLcxHVrei
+	a8dU3pu7FfRTmQmX8DnvSOzGa5wF3npKgxuwb8Rhb3GRRfrRu/16LLLekFHfDe7qlnS0DTCmqg0
+	+p2oujA83YXodsp7Lj6aUwVYCVY8uB75sKLruQM+D5RHybEKzZrCYnxs7GkflP7uYFCOqBGE6
+X-Received: by 2002:a05:7300:7486:b0:386:a8de:2bfc with SMTP id 5a478bee46e88-38b182d1fc9mr34512205eec.6.1798582381359;
+        Tue, 29 Dec 2026 14:13:01 -0800 (PST)
+Received: from [192.168.1.142] ([198.8.77.135])
+        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-38d065532a6sm63048518eec.25.2026.12.29.14.13.00
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Tue, 29 Dec 2026 13:25:10 -0800 (PST)
-From: Vladyslav Tymoshchuk <tvlad744@gmail.com>
-To: sfsarfe@gmail.com
-Cc: srini@kernel.org,
-	broonie@kernel.org,
-	linux-sound@vger.kernel.org,
-	srinivas.kandagatla@oss.qualcomm.com,
-	linux-arm-msm@vger.kernel.org,
-	regressions@lists.linux.dev,
-	stable@vger.kernel.org
-Subject: Re: [REGRESSION] ASoC: qcom: q6asm-dai: playback stalls on MSM8974 after 222d04cf55bc
-Date: Tue, 29 Dec 2026 23:25:01 +0200
-Message-ID: <20261229212501.383-1-tvlad744@gmail.com>
-X-Mailer: git-send-email 2.45.1.windows.1
-In-Reply-To: <CANcvtg1-60ekRS0MgeDHxR2A_WuyP+gZBuSg1f-WaMW+w_FcRA@mail.gmail.com>
-References: <CANcvtg1-60ekRS0MgeDHxR2A_WuyP+gZBuSg1f-WaMW+w_FcRA@mail.gmail.com>
+        Tue, 29 Dec 2026 14:13:00 -0800 (PST)
+From: Jens Axboe <axboe@kernel.dk>
+To: Ardit Dulemata <a.dulemata@endian.com>
+Cc: Pavel Begunkov <asml.silence@gmail.com>, io-uring@vger.kernel.org, 
+ regressions@lists.linux.dev, stable@vger.kernel.org
+In-Reply-To: <20261229-sqpoll-32bit-spin-v2-1-23cecf4eb849@endian.com>
+References: <20261229-sqpoll-32bit-spin-v2-1-23cecf4eb849@endian.com>
+Subject: Re: [PATCH v2] io_uring/sqpoll: fix unused SQPOLL thread spinning
+ on 32-bit
+Message-Id: <179858238052.82088.15319003859215101111.b4-ty@b4>
+Date: Tue, 29 Dec 2026 15:13:00 -0700
 X-Mailing-List: regressions@lists.linux.dev
 List-Id: <regressions.lists.linux.dev>
 List-Post: <mailto:regressions@lists.linux.dev>
@@ -103,48 +100,23 @@ List-Unsubscribe: <mailto:regressions+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:regressions+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
+X-Mailer: b4 0.15.2
 
-Hi,
+On Tue, 29 Dec 2026 16:57:42 +0100, Ardit Dulemata wrote:
+> io_sq_thread() starts with timeout = 0 and only sleeps once jiffies is
+> past it. On 32-bit, jiffies starts 300 seconds before it wraps to 0, so
+> an unused SQPOLL thread spins until then. Start with jiffies - 1 instead.
 
-Thanks for the report and for testing the changes one by one. That
-commit is mine. I have no Q6ASM hardware, so it was only compile-tested,
-and I can't reproduce this here.
+Applied to io_uring-7.5, thanks!
 
-> - New hardware pointer calculation only: playback stalls.
+[1/1] io_uring/sqpoll: fix unused SQPOLL thread spinning on 32-bit
+      commit: 7608734c1361e30b96e21a0d55cb599f4c7abd6a
 
-I may have an explanation for this case. Before the commit, the position
-stopped one frame short of the queued data, so the buffer never looked
-empty after an underrun. Now it does, and userspace can recover by
-preparing the stream again. Without the queue_ptr reset, queue_ptr stays
-ahead of the new appl_ptr. Both are unsigned, so this in q6asm_dai_ack()
+Best regards,
+-- 
+Jens Axboe
 
-	avail_periods = (runtime->control->appl_ptr - prtd->queue_ptr)/runtime->period_size;
 
-underflows, and the quotient becomes a large positive int on 32-bit. The
-driver then keeps queuing writes until the SMD channel is full and
-qcom_smd returns -EAGAIN (-11 in your log). The ALSA core then restores
-the old appl_ptr, but queue_ptr is not rolled back, so the following
-writes can fail the same way.
 
-That does not explain what starts the stall on unmodified 7.3.11, where
-prepare resets queue_ptr. Could you please send, from that kernel:
-
-- Whether it prints the -11 error too, or only goes silent.
-- The full dmesg from the start of playback.
-- hw_params, sw_params and status from /proc/asound/card*/pcm*p/sub*/,
-  with status read a few times after the sound stops.
-- If CONFIG_SND_PCM_XRUN_DEBUG is enabled, a trace of the snd_pcm events
-  (/sys/kernel/tracing/events/snd_pcm) from the start of playback until
-  it stalls.
-- Whether plain aplay on the hw device, without a sound server, stalls
-  too.
-
-If the -11 error is there, it would also help to print appl_ptr,
-queue_ptr, avail_periods and i next to the "Error queuing playback
-buffer" message in q6asm_dai_ack().
-
-A link to your kernel source would be useful as well.
-
-Thanks,
-Vladyslav
