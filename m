@@ -1,79 +1,75 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=165.173.180.11
 ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1798559872;
-	b=lPnzyBP18B/JCyaW1IPo0rOort2Q243aBTa10sFk9cCV7W67gQxIKdKD77/7iQGwZCM1
-	 spCSKYPqJadOcJG72lEmbHS2VAchLgxA1BMp0z3kN76LXZtYSoxIaRiwJZd3/nDQZHU7B
-	 FslqOsUXiDAjDUj/0YXI+vJxxM6l209vPrs3KPq8biT1Xcx0y0xI04adtuAjd4a9hwAm2
-	 gL+myKuJvxP+NJixorkaYbnmHu9LeycEbgF8Adiq+Oot3PNC+Ctctwt/axecI2oyQ745J
-	 voVPrBRKLHaqsD9ir6GH9Z3VbRR+6+3CXXEEtTgyP3SbmwkxBZy+72p7h63++7I3yow==
+	t=1798566536;
+	b=jLHEk0eUPxz45ipckvf9hDN5O/DMuhJ7R4/LITjwFaCnK9MmIqbwsDLmaMmyhHwB9OBS
+	 HANLsW2UT0LVR4lWLr+/P1P2txPG09qMruBBOwPfVA5MdEN/xSMDmq2QKmBPEKhPX5UWE
+	 Ck5gv/LnjoRPLULxDB/1iPBJfI44RPY2xkr6lIx1tdszHgHLWHdIo8RoV/v8tmqQDGONR
+	 37SpWOZzc+5oNNyyoOsbzM3e0bPFpw8eTh8YYdaP9I/SB/dXMSiTUAwGtgs2VLcvVcjPf
+	 EhVSDp+Lis3oIc3seDF4YNw4hN2wtcqhc9cfaEamEft3n3ix8Syc5DipD7JA7ukIOlw==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798559872;
-	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
-	 Content-Type:Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=jP6I8qN3AsOkFWVCofHYv7Y6OKfvfMEDvuIBsaaNLWw=;
-	b=Eh4YuVHppYrx8EbMUDwk6xEpxGZNUqjuXjTFA4La3xQ2dpwta1EDDHTbTtT7p4GXfig6
-	 T9SIeH3T6tAM667ZTuedVuf+z3B58WCjG+M2NOPwk12otiETXqomA+7zNqm2tYijCdeeA
-	 6RrxjAbau9Stm8Bu0HIm/+Eh3cRU+8AsRp8haD+X2guXNxpJgfP8WTnpBG1JoDUjgijeR
-	 eVhbcnS6s4PmlB1hIJh6uYbSuHKKmyMGTR/s2nIsLFYsZ0Uhjbvl/phXrpbG7mLgNjaQk
-	 uMsSgxey9EVmMPsSGvKLyD2HWQPj+rAK6ZSFjb6TqLapBNlo1ZSQp09SZitxnk6aRyw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798566536;
+	h=DMARC-Filter:DKIM-Signature:Received:Message-ID:Subject:From:To:Cc:
+	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:Date:
+	 MIME-Version:User-Agent:X-ZohoMailClient;
+	bh=c0eFNNE5vV6JotUow9JC9oneq5CGmhZc+9pFEs7lucA=;
+	b=oBm1Hz5hanbUMgzO7Zpo1TWsdp6ELhF/tuU8aXkVCRxKP5kGu5Xb9j2Yej/PtBWfBijc
+	 jmeRIMrDk5/z3cxX38MSIk9TbSQEQY09JSON45AL1Mw/FJb4Ei4WsHmeYKGhQ90ovhxWr
+	 7HnZN6HnD9xpEgby4GGvfIdd9hBzZAkMJWf1G0EyK2O62TQavG2vzUgdc6X9OkNqcjzeB
+	 I91Q60kswwBNAotA4dC/iY89l8ezYSe3zfh62HzQAPe9NSozJpsYtHjLPfg8fWGts6uzW
+	 dJ+osSHaeWIXE8yO+XtAqvrAz1kJGEDCzlKmrCIlHD7xwtCQ63Cqe6umUbrYbLgC0Bg==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=QVGlHGbj;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
-	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 741C7606A31F;
-	Tue, 29 Dec 2026 15:57:52 +0000 (UTC)
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=QVGlHGbj
-Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
-ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1798559872;
-	b=Kf9MrmbbVJ0UUnKrPuJZ57qCXXx5RK/Xq+VeRRbGMk1c3aN8/jjYQyPCrKT3KsQC4piv
-	 CJoMhgiP/dEpMHKQ6QBKk4DmuaQhnJOjt+0Xh2KFYYN+DmR/kXR9GMEYsucO+G9Xo6+hk
-	 hZklcrw6hQYCO//NVeK4QieoOOBhj7eWeWpUU2u9rTLPqWOzFdsApggO+wSOwwHvh2EYM
-	 Z41QAqY31Szu80HQL/8EvivD9pM7WzEgAyD/3BHXkiDIfY7Cas8ABrUnGCjRdH6Jou2Bx
-	 lwKq9DQqIQ9x31X2ZjuPrJocs15FjjHTI3h7kClcJ93IIxTuzmM9oc5ofaLyEQ3Hg2A==
-ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1798559872;
-	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
-	 Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=jP6I8qN3AsOkFWVCofHYv7Y6OKfvfMEDvuIBsaaNLWw=;
-	b=a6YpCqf6d3kqAS3TOlvnKps0bLq2GcVkpQQtlmQNPun0Ls2eIJEpt5M4HjmerIgpJ8my
-	 YS9NYp5VZTwMac5kowmXjmY5+TX+6skdTC9RBPr0tc/52tqOcj2wKfp4LQEjwM+I0I0tp
-	 WeZcnIVMYUlpq8ojQlpdTtSNWlsNZv729OT5r69YcWzd3EFqbPnrZuvk2BP611fboWFMT
-	 1Yt3MJ8AsYWiNOgGNV2t2wm4ykK3p6bYWa1bDVnMlsgquwMOTsuNqMj93rPFdkL6YaIMZ
-	 rBNxaDHmXbzQEQiCsxzRgZY9HDqszCyJ/1PQu+QVfeqEmDdtePh0s3ne1XkHjTWV2+A==
-ARC-Authentication-Results: i=1; smtp.kernel.org; 
-	arc=none smtp.remote-ip=100.80.115.77
-Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
+	dmarc=pass header.from=rong.moe;
+	spf=pass smtp.mailfrom=rong.moe;
+	dkim=pass header.d=rong.moe header.i=@rong.moe header.a=rsa-sha256 header.s=zmail2048 header.b=fXX34JvK;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=165.173.180.11
+Received: from sender6-op-o11.zoho.com (sender6-op-o11.zoho.com [165.173.180.11])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id 89A721F000D9;
-	Tue, 29 Dec 2026 15:57:51 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798559872;
-	bh=jP6I8qN3AsOkFWVCofHYv7Y6OKfvfMEDvuIBsaaNLWw=;
-	h=From:Date:Subject:To:Cc:Reply-To;
-	b=QVGlHGbjT/rFYKqNzCgTJG5m8CeXo6d6f0XjM1bvjP71Gcg5rP/7hucTKLxNAnRjf
-	 ml6Xus2UfTuU8o1PF/8ECkWZMNvkUaMtP0LrfCgGVbLsafWr77NwuyK63yw4AmkN0z
-	 fK/i0/xa+PAe31nJIXJOvD585y1mMiJp1Wh5pG039vcosqzp344qeaQQKxTY90436L
-	 0Ci/RXfQnSgREFSvWNJNVEJ/FTPOgpWl3OZPlwv7dSh0Pkt1dh3Jcf7vnHKNg+SWeH
-	 ZiPSB+JHH/oLY1cMDdZx9EgHW3JcUK+W8EHGm6LUy0f5oL+mMIVM9m6kWmqZBNalWX
-	 iaKIBIws476og==
-Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id DF4D95871B;
-	Tue, 29 Dec 2026 15:57:50 +0000 (UTC)
-From: Ardit Dulemata via B4 Relay <devnull+a.dulemata.endian.com@kernel.org>
-Date: Tue, 29 Dec 2026 16:57:42 +0100
-Subject: [PATCH v2] io_uring/sqpoll: fix unused SQPOLL thread spinning on
- 32-bit
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B5654606A31F
+	for <regressions@lists.linux.dev>; Tue, 29 Dec 2026 17:48:55 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B5654606A31F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=rong.moe
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=rong.moe
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key, unprotected) header.d=rong.moe header.i=@rong.moe header.a=rsa-sha256 header.s=zmail2048 header.b=fXX34JvK
+ARC-Seal: i=1; a=rsa-sha256; t=1798566528; cv=none; 
+	d=zohomail.com; s=zohoarc; 
+	b=bg27vykuo8WXTQF3aZrdGU6CZFmiiFx37LFcW01nvm2Po4Z5ER9zrR12+07fdFK2jpVvFoC1y4J3Wm0H4Fdn4Xt3S577hBfOV42Eo/FAeuWwxWSUBZipK68h3th2BqyMyp1pd+3MONK3/8uDIm8ziCqv3bbulPIwczj7Y4FSbrg=
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=zohomail.com; s=zohoarc; 
+	t=1798566528; h=Content-Type:Content-Transfer-Encoding:Cc:Cc:Date:Date:From:From:In-Reply-To:MIME-Version:Message-ID:Subject:Subject:To:To:Message-Id:Reply-To; 
+	bh=c0eFNNE5vV6JotUow9JC9oneq5CGmhZc+9pFEs7lucA=; 
+	b=m9UfLZOP8gKz3Bh90JzoBDAAS9Q8BsLsCNUTFiie7gj6meyJFYivKXIi8wNwwSWxNRTiQvOM+ajbMYj2BBmTmf2JDfpMBQu3ROFTVbTfEO/O3ydRpEBTKKpPe8ZSNWwOmhycGbDn9bL7uhAfKhE3aNqZIQrQW8ljMdNUav3o7EU=
+ARC-Authentication-Results: i=1; mx.zohomail.com;
+	dkim=pass  header.i=rong.moe;
+	spf=pass  smtp.mailfrom=i@rong.moe;
+	dmarc=pass header.from=<i@rong.moe>
+DKIM-Signature: a=rsa-sha256; b=fXX34JvKPIVlaLGuEMJWpSsAhXGn+rzYed/bBpD/Oe1Bre5IDdwCYHvUj07T4hfygrcaBh/p9Je3THlhe+gceX74z7KlzjpWqdThJZy1MhqD9SEgxWx6BiFZ8gx4ns7cdqeTp1KsLZY5Xb5wM7vk1gGqKGHthGpU+dX8A/JJKZivJI8bGyeKET4cIlpaPKo52uQGDdKD4cEIAT8biSgYjI6IjpsJybt9pjQKlmKh/cL5E9ChIM9V27XEt7WtnUFppYqv0OCb1urirAxJBZIHKvonhWibgjphpU2ors5lVhNpc3pGVjqC05NYpCAoO2DmRap7IVpZRImEmNKCZS2z6g==; c=relaxed/relaxed; s=zmail2048; d=rong.moe; v=1; bh=c0eFNNE5vV6JotUow9JC9oneq5CGmhZc+9pFEs7lucA=; h=Content-Description:Content-ID:Content-Type:Content-Transfer-Encoding:Cc:Date:From:In-Reply-To:MIME-Version:Message-ID:Reply-To:Sender:Subject:To:Date:From:Message-Id:Reply-To:Subject:To:Cc;
+Received: by smtp.zohomail.com with SMTPS id 1798566527188544.9001220090684;
+	Tue, 29 Dec 2026 09:48:47 -0800 (PST)
+Message-ID: <3862174935121050f8ee30a0390cbc4c2fa6fa00.camel@rong.moe>
+Subject: Re: [PATCH] platform/x86: thinkpad_acpi: Sync initial switch states
+From: Rong Zhang <i@rong.moe>
+To: CKMz17 <CKMz17@protonmail.com>, Karlos Abel <kabel@voidship.net>
+Cc: Ilpo =?ISO-8859-1?Q?J=E4rvinen?= <ilpo.jarvinen@linux.intel.com>, Hans
+ de Goede <hansg@kernel.org>, Dmitry Torokhov <dmitry.torokhov@gmail.com>,
+ Mark Pearson	 <mpearson-lenovo@squebb.ca>, Henrique de Moraes Holschuh
+ <hmh@hmh.eng.br>,  "Derek J. Clark" <derekjohn.clark@gmail.com>,
+ "platform-driver-x86@vger.kernel.org"	
+ <platform-driver-x86@vger.kernel.org>,
+ "ibm-acpi-devel@lists.sourceforge.net"	
+ <ibm-acpi-devel@lists.sourceforge.net>, "linux-input@vger.kernel.org"	
+ <linux-input@vger.kernel.org>, "linux-kernel@vger.kernel.org"	
+ <linux-kernel@vger.kernel.org>, "stable@vger.kernel.org"	
+ <stable@vger.kernel.org>, "sashiko-bot@kernel.org"
+ <sashiko-bot@kernel.org>,  "regressions@lists.linux.dev"	
+ <regressions@lists.linux.dev>
+In-Reply-To: <2k2eIBI1Roojs3A6fAVtqh770YbDkNe2pFFD2h7ldMmKV7KcQt6c6DvO5nRbOrbVnPtgue5Jw7uZzpkw1z9m-edJsk1fHvO2EAKI4mmb3Ok=@protonmail.com>
+References: 
+	<2k2eIBI1Roojs3A6fAVtqh770YbDkNe2pFFD2h7ldMmKV7KcQt6c6DvO5nRbOrbVnPtgue5Jw7uZzpkw1z9m-edJsk1fHvO2EAKI4mmb3Ok=@protonmail.com>
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
+Date: Wed, 30 Dec 2026 01:43:40 +0800
 X-Mailing-List: regressions@lists.linux.dev
 List-Id: <regressions.lists.linux.dev>
 List-Post: <mailto:regressions@lists.linux.dev>
@@ -83,64 +79,56 @@ List-Unsubscribe: <mailto:regressions+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:regressions+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Message-Id: <20261229-sqpoll-32bit-spin-v2-1-23cecf4eb849@endian.com>
-X-B4-Tracking: v=1; b=H4sIAAAAAAAC/32NQQ6CMBBFr0JmbQ0dKUFX3MOwgHaQMdhiB4mGc
- HcB9y5f8v77MwhFJoFLMkOkiYWDXwEPCdiu9jdS7FYGTDHXiGclzyH0vTphw6OSgb3SWteErs2
- dMbDuhkgtv/fmtfqxvJo72XELbUbHMob42U8nvXn/+pNWWjVFZtPCoDVtVpJ3XPujDQ+olmX5A
- h8rtUfFAAAA
-X-Change-ID: 20261229-sqpoll-32bit-spin-111ae2df6d55
-To: Jens Axboe <axboe@kernel.dk>
-Cc: Pavel Begunkov <asml.silence@gmail.com>, io-uring@vger.kernel.org, 
- regressions@lists.linux.dev, stable@vger.kernel.org, 
- Ardit Dulemata <a.dulemata@endian.com>
-X-Mailer: b4 0.15.2
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1798559870; l=1028;
- i=a.dulemata@endian.com; s=20261229; h=from:subject:message-id;
- bh=eZZ9xeFpZuolrqgqnqIfDY7JCI5mZ+8DNFPfVB+pvlo=;
- b=6NRdgVdRYMSbw3swKV1LFO4BY1whXoTS+dchb+SuuEj9U4hOSACP9pmT2/0cLJwKBs84C8Wq1
- IgvAdOrfNT1ARqHhYRzB7KN/x7tGPLietQV8EVg9zWuc+F+MFAlNRIf
-X-Developer-Key: i=a.dulemata@endian.com; a=ed25519;
- pk=4iHuIIZA5p/nOXAozNIc6mjZwVRwjMCLWIXMfo8oS+Y=
-X-Endpoint-Received: by B4 Relay for a.dulemata@endian.com/20261229 with
- auth_id=2036
-X-Original-From: Ardit Dulemata <a.dulemata@endian.com>
-Reply-To: a.dulemata@endian.com
-Content-Transfer-Encoding: 7bit
+User-Agent: Evolution 3.62.2-1 
+X-ZohoMailClient: External
 
-From: Ardit Dulemata <a.dulemata@endian.com>
+Hi CKMz17,
 
-io_sq_thread() starts with timeout = 0 and only sleeps once jiffies is
-past it. On 32-bit, jiffies starts 300 seconds before it wraps to 0, so
-an unused SQPOLL thread spins until then. Start with jiffies - 1 instead.
+On Mon, 2026-12-28 at 16:00 +0000, CKMz17 wrote:
+> Hi,
+>=20
+> This is a reply to the patch at
+> https://lore.kernel.org/r/20261014014409.14579-1-kabel@voidship.net/
+> sent as a new thread because my webmail can't set In-Reply-To.
+>=20
+> I hit this on my ThinkPad with 6.18.68 (Arch linux-lts), which already
+> has the backport of c1d13bfdb9c7 ("Input: always accept EV_SYN in
+> input_event()"). Radios soft-blocked at boot get unblocked once per
+> boot. Xorg sets the keyboard LEDs after login, and that first
+> SYN_REPORT delivers the stale SW_RFKILL_ALL=3D1 to rfkill-input.
+>=20
+> I tested the same fix, an input_sync() right after the initial switch
+> reports, on 6.18.68 with rfkill.master_switch_mode=3D0 removed from the
+> command line. Writing one SYN_REPORT to the "ThinkPad Extra Buttons"
+> device from a text console no longer returns anything, and Bluetooth
+> stays blocked after login. Without the fix the same write returns
+> EV_SW SW_RFKILL_ALL 1 and Bluetooth gets unblocked.
+>=20
+> The input core change is in mainline now, so this patch can go in on
+> its own. Could it be applied?=C2=A0
+>=20
 
-Fixes: 7d41e8543d80 ("io_uring: remove indirect ctx into sqo injection")
-Cc: stable@vger.kernel.org
-Signed-off-by: Ardit Dulemata <a.dulemata@endian.com>
----
- io_uring/sqpoll.c | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+Usually the most efficient way to push others' patches forward is to
+reply with your Tested-by tag.
 
-diff --git a/io_uring/sqpoll.c b/io_uring/sqpoll.c
-index 4e31474121..e783576ffe 100644
---- a/io_uring/sqpoll.c
-+++ b/io_uring/sqpoll.c
-@@ -304,7 +304,7 @@ static int io_sq_thread(void *data)
- {
- 	struct io_sq_data *sqd = data;
- 	struct io_ring_ctx *ctx;
--	unsigned long timeout = 0;
-+	unsigned long timeout = jiffies - 1;
- 	char buf[TASK_COMM_LEN] = {};
- 	DEFINE_WAIT(wait);
- 
+If you can't set In-Reply-To anyway, the webmail interface is really
+really really bad. I'd suggest you pay for its paid plan to get SMTP
+access or migrate to other mail hosting service if you are interested in
+contributing to the kernel.
 
----
-base-commit: ec4bfec84a86f7dc056c3d44d7bf27e394e2c2d7
-change-id: 20261229-sqpoll-32bit-spin-111ae2df6d55
+With that said, I will check the patch and review it.
 
-Best regards,
---  
-Ardit Dulemata <a.dulemata@endian.com>
+Thanks,
+Rong
 
-
+> It already has the Fixes: tag and the
+> stable Cc.
+>=20
+> I used an LLM for the analysis and the reproducer. The test ran on my
+> laptop.
+>=20
+> #regzbot introduced: 0cd587735205
+> #regzbot title: thinkpad_acpi: stale switch event unblocks radios
+> #regzbot fix: platform/x86: thinkpad_acpi: Sync initial switch states
+>=20
+> Thanks
