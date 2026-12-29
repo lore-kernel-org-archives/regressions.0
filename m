@@ -1,70 +1,79 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=216.40.44.15
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798558141;
-	b=30IMXYrWTWKvos52rHTofjs23vHu2JpKhTESdF9DBfe3im2lxS3Qt16tDtFoE0t5/MR6
-	 xNfN0Uarocxc8Sz/YuX6RxOObrVE2XlwPurJ/BzeiSWe9K9giudTnjosHLMi706UAPy86
-	 hOGe+YyypgwOz9HdQ/kCrLeGLdSy3q+HV7MWnlJgfTfpQ//in119xaUjWjEEKjRr2/qV/
-	 OVaIPfvIxf8CCW5rurZeTmYGhU2MG8D6RcoSiYhsfv4N1xLkSXOqIDCQSd04oJOLYGdD5
-	 lsnrVyqNZpVziE+m5YV7jrYMfkvAz9nnLYzJd/5RaYiKYvazieJ2d0yZndZrOkCp9Wg==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798558141;
-	h=DMARC-Filter:Received:Received:Date:From:To:Cc:Subject:Message-ID:
-	 In-Reply-To:References:X-Mailer:MIME-Version:Content-Type:
-	 Content-Transfer-Encoding:X-Stat-Signature:X-Rspamd-Server:
-	 X-Rspamd-Queue-Id:X-Spam-Status:X-Session-Marker:X-Session-ID:
-	 DKIM-Signature:X-HE-Tag:X-HE-Meta;
-	bh=AJ6bEOG+DmABIHALCAzUg9sFWAfX+oIhau1EZM6Uw7Y=;
-	b=bY32d7UMw9mOz4I+EfAuJxJdjmAgDbMvesnyp1crxoab+b3f6/Gxzdc0FAbFwBR9jSos
-	 88OUggaugGcFYL+9nMcWTJQRFUuLJKzA97rwvXbMYphpqfCPHeSr/e78YOqxHZ/HO08aO
-	 hBVxRU5QtLx11d6FicPHWqQwkFgin/n6xeR3i6OOAVYcR6qG3BNZ0HiQim76H+QrCQTj8
-	 OxhJnJreEXfAJHcUcOK7yRv59iqEDV5wUvWeu85IwEsfu6c8tyBXuGKAUHF4KoXVo5UPf
-	 sbWf7vYbqPdxd4Is4YFXCBdXkAeqqoEKEyBfdH/uv7lsV3qpy9JJg2mE9Pgzq5a4CrA==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=goodmis.org;
-	spf=pass smtp.mailfrom=goodmis.org;
-	dkim=pass header.d=goodmis.org header.i=@goodmis.org header.a=rsa-sha256 header.s=dkim1 header.b=5Myfmisi;
-	arc=none smtp.remote-ip=216.40.44.15
-Received: from relay.hostedemail.com (smtprelay0015.hostedemail.com [216.40.44.15])
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1798559872;
+	b=lPnzyBP18B/JCyaW1IPo0rOort2Q243aBTa10sFk9cCV7W67gQxIKdKD77/7iQGwZCM1
+	 spCSKYPqJadOcJG72lEmbHS2VAchLgxA1BMp0z3kN76LXZtYSoxIaRiwJZd3/nDQZHU7B
+	 FslqOsUXiDAjDUj/0YXI+vJxxM6l209vPrs3KPq8biT1Xcx0y0xI04adtuAjd4a9hwAm2
+	 gL+myKuJvxP+NJixorkaYbnmHu9LeycEbgF8Adiq+Oot3PNC+Ctctwt/axecI2oyQ745J
+	 voVPrBRKLHaqsD9ir6GH9Z3VbRR+6+3CXXEEtTgyP3SbmwkxBZy+72p7h63++7I3yow==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798559872;
+	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
+	 Content-Type:Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=jP6I8qN3AsOkFWVCofHYv7Y6OKfvfMEDvuIBsaaNLWw=;
+	b=Eh4YuVHppYrx8EbMUDwk6xEpxGZNUqjuXjTFA4La3xQ2dpwta1EDDHTbTtT7p4GXfig6
+	 T9SIeH3T6tAM667ZTuedVuf+z3B58WCjG+M2NOPwk12otiETXqomA+7zNqm2tYijCdeeA
+	 6RrxjAbau9Stm8Bu0HIm/+Eh3cRU+8AsRp8haD+X2guXNxpJgfP8WTnpBG1JoDUjgijeR
+	 eVhbcnS6s4PmlB1hIJh6uYbSuHKKmyMGTR/s2nIsLFYsZ0Uhjbvl/phXrpbG7mLgNjaQk
+	 uMsSgxey9EVmMPsSGvKLyD2HWQPj+rAK6ZSFjb6TqLapBNlo1ZSQp09SZitxnk6aRyw==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=QVGlHGbj;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	(No client certificate requested)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 741C7606A31F;
+	Tue, 29 Dec 2026 15:57:52 +0000 (UTC)
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=QVGlHGbj
+Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
+ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
+	t=1798559872;
+	b=Kf9MrmbbVJ0UUnKrPuJZ57qCXXx5RK/Xq+VeRRbGMk1c3aN8/jjYQyPCrKT3KsQC4piv
+	 CJoMhgiP/dEpMHKQ6QBKk4DmuaQhnJOjt+0Xh2KFYYN+DmR/kXR9GMEYsucO+G9Xo6+hk
+	 hZklcrw6hQYCO//NVeK4QieoOOBhj7eWeWpUU2u9rTLPqWOzFdsApggO+wSOwwHvh2EYM
+	 Z41QAqY31Szu80HQL/8EvivD9pM7WzEgAyD/3BHXkiDIfY7Cas8ABrUnGCjRdH6Jou2Bx
+	 lwKq9DQqIQ9x31X2ZjuPrJocs15FjjHTI3h7kClcJ93IIxTuzmM9oc5ofaLyEQ3Hg2A==
+ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
+	c=relaxed/relaxed; t=1798559872;
+	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
+	 Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=jP6I8qN3AsOkFWVCofHYv7Y6OKfvfMEDvuIBsaaNLWw=;
+	b=a6YpCqf6d3kqAS3TOlvnKps0bLq2GcVkpQQtlmQNPun0Ls2eIJEpt5M4HjmerIgpJ8my
+	 YS9NYp5VZTwMac5kowmXjmY5+TX+6skdTC9RBPr0tc/52tqOcj2wKfp4LQEjwM+I0I0tp
+	 WeZcnIVMYUlpq8ojQlpdTtSNWlsNZv729OT5r69YcWzd3EFqbPnrZuvk2BP611fboWFMT
+	 1Yt3MJ8AsYWiNOgGNV2t2wm4ykK3p6bYWa1bDVnMlsgquwMOTsuNqMj93rPFdkL6YaIMZ
+	 rBNxaDHmXbzQEQiCsxzRgZY9HDqszCyJ/1PQu+QVfeqEmDdtePh0s3ne1XkHjTWV2+A==
+ARC-Authentication-Results: i=1; smtp.kernel.org; 
+	arc=none smtp.remote-ip=100.80.115.77
+Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 326B2606A31F
-	for <regressions@lists.linux.dev>; Tue, 29 Dec 2026 15:28:59 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 326B2606A31F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=goodmis.org
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=goodmis.org
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=goodmis.org header.i=@goodmis.org header.a=rsa-sha256 header.s=dkim1 header.b=5Myfmisi
-Received: from omf03.hostedemail.com (lb01a-stub [10.200.18.249])
-	by unirelay04.hostedemail.com (Postfix) with ESMTP id 83CA01A0994;
-	Tue, 29 Dec 2026 15:28:52 +0000 (UTC)
-Received: from [HIDDEN] (Authenticated sender: rostedt@goodmis.org) by omf03.hostedemail.com (Postfix) with ESMTPA id 4DDD96000B;
-	Tue, 29 Dec 2026 15:28:50 +0000 (UTC)
-Date: Tue, 29 Dec 2026 10:28:48 -0500
-From: Steven Rostedt <rostedt@goodmis.org>
-To: Chaosheng Qu <chaosheng.qu.linux@gmail.com>
-Cc: Peter Zijlstra <peterz@infradead.org>, Juri Lelli
- <juri.lelli@redhat.com>, Sebastian Andrzej Siewior <bigeasy@linutronix.de>,
- Martin King <martin3kx@gmail.com>, Thorsten Leemhuis
- <regressions@leemhuis.info>, David Fisk <lord.xidious@gmail.com>,
- regressions@lists.linux.dev, linux-kernel@vger.kernel.org,
- linux-rt-users@vger.kernel.org
-Subject: Re: [PATCH v2] sched/rt: push a queued task when its priority is
- boosted
-Message-ID: <20261229102848.48af3810@gandalf.local.home>
-In-Reply-To: <1798345728.74227.127490358758355@gmail.com>
-References: <CAEB5A_91hob8ddOhW=PrO1=O7GrFmSxY3r1-_Ard6x8KHHuJGA@mail.gmail.com>
-	<20260814183652.611e7ecf@gandalf.local.home>
-	<6db9c47f-a1f8-49dd-9e80-f9014d75f9e8@leemhuis.info>
-	<20260903092037.5b739980@gandalf.local.home>
-	<20261015061915.126442-1-chaosheng.qu.linux@gmail.com>
-	<20261015084615.05957ae3@gandalf.local.home>
-	<179526068763.97100.12205093734161349836@gmail.com>
-	<20261124120829.53F8ppqc@linutronix.de>
-	<1795844918.22303.56574936672463@163.com>
-	<CAJiLh+0QvskU67x2y8mpryq1XHg+f68o=ofynyX_0+bb=myA5w@mail.gmail.com>
-	<1798345728.74227.127490358758355@gmail.com>
-X-Mailer: Claws Mail 3.20.0git84 (GTK+ 2.24.33; x86_64-pc-linux-gnu)
+	by smtp.kernel.org (Postfix) with ESMTPS id 89A721F000D9;
+	Tue, 29 Dec 2026 15:57:51 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1798559872;
+	bh=jP6I8qN3AsOkFWVCofHYv7Y6OKfvfMEDvuIBsaaNLWw=;
+	h=From:Date:Subject:To:Cc:Reply-To;
+	b=QVGlHGbjT/rFYKqNzCgTJG5m8CeXo6d6f0XjM1bvjP71Gcg5rP/7hucTKLxNAnRjf
+	 ml6Xus2UfTuU8o1PF/8ECkWZMNvkUaMtP0LrfCgGVbLsafWr77NwuyK63yw4AmkN0z
+	 fK/i0/xa+PAe31nJIXJOvD585y1mMiJp1Wh5pG039vcosqzp344qeaQQKxTY90436L
+	 0Ci/RXfQnSgREFSvWNJNVEJ/FTPOgpWl3OZPlwv7dSh0Pkt1dh3Jcf7vnHKNg+SWeH
+	 ZiPSB+JHH/oLY1cMDdZx9EgHW3JcUK+W8EHGm6LUy0f5oL+mMIVM9m6kWmqZBNalWX
+	 iaKIBIws476og==
+Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
+	by lkml.kernel.org (Postfix) with ESMTP id DF4D95871B;
+	Tue, 29 Dec 2026 15:57:50 +0000 (UTC)
+From: Ardit Dulemata via B4 Relay <devnull+a.dulemata.endian.com@kernel.org>
+Date: Tue, 29 Dec 2026 16:57:42 +0100
+Subject: [PATCH v2] io_uring/sqpoll: fix unused SQPOLL thread spinning on
+ 32-bit
 X-Mailing-List: regressions@lists.linux.dev
 List-Id: <regressions.lists.linux.dev>
 List-Post: <mailto:regressions@lists.linux.dev>
@@ -74,36 +83,64 @@ List-Unsubscribe: <mailto:regressions+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:regressions+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=US-ASCII
+Content-Type: text/plain; charset="utf-8"
+Message-Id: <20261229-sqpoll-32bit-spin-v2-1-23cecf4eb849@endian.com>
+X-B4-Tracking: v=1; b=H4sIAAAAAAAC/32NQQ6CMBBFr0JmbQ0dKUFX3MOwgHaQMdhiB4mGc
+ HcB9y5f8v77MwhFJoFLMkOkiYWDXwEPCdiu9jdS7FYGTDHXiGclzyH0vTphw6OSgb3SWteErs2
+ dMbDuhkgtv/fmtfqxvJo72XELbUbHMob42U8nvXn/+pNWWjVFZtPCoDVtVpJ3XPujDQ+olmX5A
+ h8rtUfFAAAA
+X-Change-ID: 20261229-sqpoll-32bit-spin-111ae2df6d55
+To: Jens Axboe <axboe@kernel.dk>
+Cc: Pavel Begunkov <asml.silence@gmail.com>, io-uring@vger.kernel.org, 
+ regressions@lists.linux.dev, stable@vger.kernel.org, 
+ Ardit Dulemata <a.dulemata@endian.com>
+X-Mailer: b4 0.15.2
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1798559870; l=1028;
+ i=a.dulemata@endian.com; s=20261229; h=from:subject:message-id;
+ bh=eZZ9xeFpZuolrqgqnqIfDY7JCI5mZ+8DNFPfVB+pvlo=;
+ b=6NRdgVdRYMSbw3swKV1LFO4BY1whXoTS+dchb+SuuEj9U4hOSACP9pmT2/0cLJwKBs84C8Wq1
+ IgvAdOrfNT1ARqHhYRzB7KN/x7tGPLietQV8EVg9zWuc+F+MFAlNRIf
+X-Developer-Key: i=a.dulemata@endian.com; a=ed25519;
+ pk=4iHuIIZA5p/nOXAozNIc6mjZwVRwjMCLWIXMfo8oS+Y=
+X-Endpoint-Received: by B4 Relay for a.dulemata@endian.com/20261229 with
+ auth_id=2036
+X-Original-From: Ardit Dulemata <a.dulemata@endian.com>
+Reply-To: a.dulemata@endian.com
 Content-Transfer-Encoding: 7bit
-X-Stat-Signature: bbxwdbczmcumei3o6nt9kzg4t7pnctpo
-X-Rspamd-Server: rspamout08
-X-Rspamd-Queue-Id: 4DDD96000B
-X-Session-Marker: 726F737465647440676F6F646D69732E6F7267
-X-Session-ID: U2FsdGVkX18tsSDj0ifbMw6cBIoI5R+wxN3qGtKqZEA=
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=goodmis.org; h=date:from:to:cc:subject:message-id:in-reply-to:references:mime-version:content-type:content-transfer-encoding; s=dkim1; bh=AJ6bEOG+DmABIHALCAzUg9sFWAfX+oIhau1EZM6Uw7Y=; b=5MyfmisixKu99SFueFRXX4b/i/p6PsqKaUcsQX8e7UAIbNtgXqJwDqXep2wXrWVnzSD2b13zOK0DC0J0r3KK91sjpE2PMDt6mdidG9FFasSE+H/6WXKdMu40bMvVwK9iwHm3l+Ne74XRwREXE0JeLhwbr6FGWHi4JOL/KFbZR5E=
-X-HE-Tag: 1798558130-635131
-X-HE-Meta: U2FsdGVkX18lvzBD3vn4KuwB3ss4eIN2tRqIFcm3EVBum30ReQSy8rn9A9cskDc5uoUUNZm/g5HsbHtrnqSMloMPWp33BT9gi93GuOStndjIF2S0+fPr4kka0BKFMkGEIfTswBlR/0lxseB5d2wSh5TNPmWHNVIvPpuA3ykI8EsHev/bs6PTdm9zWWTz04GvmbMpPlACoHezeuwTt5jWD9iSFzFU57MFUh7Pu2FQo+SOUnaz/6IieCtcFgodEDk7+PHMOYA4gSjO1IJ6Zryf5pnnH+d+TgOc8Y+SK2vWL6VXnJEeYVsk77szydoLExO1fWBdDuH+8FZogtU2uOXTxwOKj8YiwG0dJnMwLl7jYvWF4gRPo07Ybcbboxkjh1McCAy4U10A5I2MTQhyc5XCpw==
 
-On Sun, 27 Dec 2026 12:28:48 +0800
-Chaosheng Qu <chaosheng.qu.linux@gmail.com> wrote:
+From: Ardit Dulemata <a.dulemata@endian.com>
 
-> A PI boost can make a queued task the highest-priority RT task while it
-> still cannot run on its own rq. prio_changed_rt() only calls resched_curr()
-> in that case, so the task waits for the current task to schedule out.
-> 
-> The pull side may not rescue it: pull_rt_task() only picks a task whose
-> affinity includes the pulling CPU. With RT_PUSH_IPI off, a task whose mask
-> excludes the idle CPUs can wait behind the hog.
-> 
-> Queue a push when the priority of a queued, non-current RT task goes up.
-> Refresh its pushable entry first, since it still carries the priority from
-> enqueue time. push_rt_task() then decides whether a target exists.
+io_sq_thread() starts with timeout = 0 and only sleeps once jiffies is
+past it. On 32-bit, jiffies starts 300 seconds before it wraps to 0, so
+an unused SQPOLL thread spins until then. Start with jiffies - 1 instead.
 
-As, so if a task just became RT the RT overload mask isn't updated so it
-can be missed.
+Fixes: 7d41e8543d80 ("io_uring: remove indirect ctx into sqo injection")
+Cc: stable@vger.kernel.org
+Signed-off-by: Ardit Dulemata <a.dulemata@endian.com>
+---
+ io_uring/sqpoll.c | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
-Reviewed-by: Steven Rostedt <rostedt@goodmis.org>
+diff --git a/io_uring/sqpoll.c b/io_uring/sqpoll.c
+index 4e31474121..e783576ffe 100644
+--- a/io_uring/sqpoll.c
++++ b/io_uring/sqpoll.c
+@@ -304,7 +304,7 @@ static int io_sq_thread(void *data)
+ {
+ 	struct io_sq_data *sqd = data;
+ 	struct io_ring_ctx *ctx;
+-	unsigned long timeout = 0;
++	unsigned long timeout = jiffies - 1;
+ 	char buf[TASK_COMM_LEN] = {};
+ 	DEFINE_WAIT(wait);
+ 
 
--- Steve
+---
+base-commit: ec4bfec84a86f7dc056c3d44d7bf27e394e2c2d7
+change-id: 20261229-sqpoll-32bit-spin-111ae2df6d55
+
+Best regards,
+--  
+Ardit Dulemata <a.dulemata@endian.com>
+
 
