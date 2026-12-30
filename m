@@ -1,23 +1,23 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.48
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
 	t=1798624781;
-	b=eEY+g+jQDbs6oG7GyPgT+tg5Kz4YQ9/v4vCfupwH+nLLQVL6TCu7pmJyLT/Hw7np5wkC
-	 NlUcktPOIPPnNfh76gldJGGZ85ujsbxk3ZxZTo8yDxyBUsbW0px1JzKDO9y3IL2CtdLH4
-	 PxGQKLVSR1c2+JBDf6+goBNriJxzVcajp6gGzJdN6huq6BXh+Ql4KQVx58ogur0yeR6i2
-	 sRHq/X9ggHz8zs9Z88N55FSzwSlBApRHEpC7Xk5MYJIi2yVZUHAtWfTlwYWDJxs90Q/Vn
-	 zwSqmUrQ5taOLSfpMILGCWRpP9mDyM1yJLpKA5d5i4eIKIG59S5sBfF9kkFlBfwzOPA==
+	b=ZeyNeOUuc5PxQdfV+hELUn9JVnsBMmOZQSO6d1hc1f0Cql9zVLpdVpXjJVVTFwR+4SWA
+	 4qwo527HmG2Da0cLemt2NEo0LXxPAI6xYNApLW5hgimWWA9glIXhG/nPfpVPq4nid0O6e
+	 dX7VhVnn/f56LBNmFQm1FUaqVEielfXjcgnM1iumGQA46IVLsgK5iuHQLv5jpC/JktO/Y
+	 emjbMY7Vtw2zbO4vWGdH3mZ1zXgq903hIHjnueYPHkIuWFBtfVBfcWPzrKlEU56wizO69
+	 ZEqidr8BjtNaJBpnAKKBNNpgeptItzeqo+17yZgKXiFYGGorqCaBwf6+iaoIMvCXGNw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
 	a=rsa-sha256; c=relaxed/relaxed; t=1798624781;
 	h=DMARC-Filter:Received:X-Google-DKIM-Signature:X-Forwarded-Encrypted:
 	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:To:Cc:Subject:
 	 Date:Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
 	 Content-Transfer-Encoding;
-	bh=SOjb5XVR+ZvdTZZ5ppTVF6UqPqMnA60NBkw35rPF+sw=;
-	b=GCWYqRLoh7XSq4BJn5z+gEjfLZybBxXKBkTDS650QpZ4yYeyvmM9TNWlqXKXyBXZSGYr
-	 syuAcspUOKxC59RSLs1Yb9WGYwUla1h8teY5l6atSDzg/d17zblNa/mzjOm0AwPcZUx6J
-	 E/h+zNTv4yQGm//xnYJHvsYXqi99F0srUDiBeBHsPf2nbdXzX5KvdBlvtNBGI+98/yt5Q
-	 j2+wXzoFi++qaf1335TTNKXzeT82TQNW+gvFwCORkdl/36e+NEkTyUFRwAJzNefJTaKq1
-	 6ztX5T+Qatgr625ThDbZq6QZuAiiRRE4O8DrinRgpTSIarDKFnn1BTTVxFPf1VhyVGg==
+	bh=9YIkhJCqzOqUCthf/G0Jd+SncYQ1TlZZ1LqrafrtctM=;
+	b=N0XAh/SSSVlwRCI1G8b8vogvkm+iK1f6+9gmHVGFPma8g14HTQ1knMNn6tHWL+kaRvI8
+	 oNG2Qgxj/hyPeJ2LhdNltd2juGN4CFRr5F4ffCpOy3Y3gyjj3BlvWbmi1oIV2c73Y34Yb
+	 BNQ86PTuLT7GenfKuuSPBdew71VypinEhx+qJ7pGFJ1EvkqNoIzNAOMKy6NY6l25baJKE
+	 bMClAfRJkqh4WVOua6kJXMB8P+wF1tj1sQ+9BPSpnCjiUmOj2d2D6jaKS0yG6PjtTFA97
+	 z/mwg53Uirjt7wH0Qc2ZYyKinUiaGMdKV08eUnmnhg5ugkA3a66cbUpGIWt951sFEEg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=fail header.from=kernel.org;
 	spf=pass smtp.mailfrom=gmail.com;
@@ -26,43 +26,43 @@ Received: from mail-wr1-f48.google.com (mail-wr1-f48.google.com [209.85.221.48])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4BE5C606A69C
-	for <regressions@lists.linux.dev>; Wed, 30 Dec 2026 09:59:40 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 4BE5C606A69C
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2B857606A6B0
+	for <regressions@lists.linux.dev>; Wed, 30 Dec 2026 09:59:41 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 2B857606A6B0
 Authentication-Results: smtp.subspace.kernel.org; dmarc=fail (p=quarantine dis=none) header.from=kernel.org
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
-Received: by mail-wr1-f48.google.com with SMTP id ffacd0b85a97d-4ef5f92842eso5075050f8f.3
+Received: by mail-wr1-f48.google.com with SMTP id ffacd0b85a97d-4f13c94e364so3177843f8f.0
         for <regressions@lists.linux.dev>; Wed, 30 Dec 2026 01:59:40 -0800 (PST)
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
         d=1e100.net; s=20260707; t=1798624779; x=1799229579;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
          :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=SOjb5XVR+ZvdTZZ5ppTVF6UqPqMnA60NBkw35rPF+sw=;
-        b=C4XVLmS7X87r8pC/VoY/ODDsshl0j0oqOA7yp9aY0g4+JUC2EhA0Rgjt9cZaLtg1vy
-         n9utZ1A+wXSTZPKH3pSGE95o1NEl05tL1UlqHzmFIezycNdZ/NTi2QNM3SEw2nxsOG2R
-         hkQxQXRNBdv2/ImpVc9SD1kNs7j3heT0m7m8EoGhnl3HCoOKj/vZfwbsdMsDHGfXYfw/
-         5l/0NnPLPEvkdiApw6R+UrQpzArIGfkYw/LN37dNhOFxoyEEZvTv82H3wBTJQ03vaLp2
-         HcGc0uqvPBXH3hDsA7iQhHKQSpDk9jfr8acB894jpUCZ7Lig8ESmEnHhA2Q6QKj/rflp
-         /SOg==
-X-Forwarded-Encrypted: i=1; AL+hErGSXu3TB6+aD0dZBa3byK2D7nmojgIPQliWA9o2JE//xqOFrPuy7KYMhS5yaWnrvLaLr3HRbTrVAaCGKw==@lists.linux.dev
-X-Gm-Message-State: AB4q+uFN4pRzohrgBcXaDQewyB1zYaEaRkuYRcQVaSziDCJIoN2mshiD
-	/fjFBF8exbjLHg3a1yuT0Z+dq/RiJyOjy8ttsq/i1BqFJXnkd1rK7YJ3
-X-Gm-Gg: AZFdTZfE2W6DVtUgrzEyvD7izU+chxd/NpTxdCdFLVRpiBNviN3013l5mLR2LaLhUZ2
-	ItZlKxHCEzj811E2g9KWJF3JBIV0o6qOdVaS4s9VidDrQQ0M9cyhT8PuCg55l/KgXYi8xfClXNp
-	JXkfSY4oigVhwi/MEetULPhXXI7vAIOPcwXByV9hWSJj/xgHLTkCddyC5fSUJsVmql/Zk0gJZrE
-	HnVJ2etdaUbrWr+YkL0wy/1YnG4VX9Hq5tk6JO4emWMZKp9+hNhw141bSJx3zisEUAwBNugyF/6
-	aQFC4ozCS6RAexDGCDrXQYDc3gIW9nz/zO02b/lfgt3K5LB59goBAgIUco18lBUhinN+T49COd4
-	roX4vBSLp+2pOKZVRh/MOm9uTpovKIm4wcX01PsXbyeleeIEAxTpM9cWKc2KeZN/IqxnjLbndte
-	egyvZtsRgWcjyTiOuPyPPwkOUgLoR6grBalDTMzPdo/tdcJOgw9NzgM4iHl55gYm1qxrI0/9c/2
-	+feUHcmJIGfFahndBiLXDF2SqeyqfPetX7TgV2BhWMt9+MAsXShR99q1x4FaezaKQ9Hq+a5MkjU
-	B6OqTjUlXAYrBhYoriPqVsdec7iU97xD343AwGsg9Geehwvp8imrRO1BN+vsxKIi
-X-Received: by 2002:a05:600c:4e08:b0:4bd:8168:edab with SMTP id 5b1f17b1804b1-4bdcf891506mr402291665e9.6.1798624778414;
-        Wed, 30 Dec 2026 01:59:38 -0800 (PST)
+        bh=9YIkhJCqzOqUCthf/G0Jd+SncYQ1TlZZ1LqrafrtctM=;
+        b=CvufdK2AgIrj4nd+i4IZ3vnQo/qPnpQyF7JYi8iv30G1y2CLfl28ClxFAHDOp8tuZf
+         yxO+ixc1PaPCmvlCZ6kO/tPRhq5xRd3Ol1bfMYCBt49WSGwxRigWRcqNWlsc2sPkbXg4
+         FzXCgnvGUmseHxxwva1wjnOPy/XmMP3CFnHR0ipHOhWuDec8oHDcSfmUNSUOf1s8Boio
+         4kyJR4Yy1vZ7nx5iqAzIefidYyE++GAK4+PCsszz40ajnLJWTY40RvdLaRsS9qHCRv9X
+         oimBTH/fHvmkhcgjNIzBulKowGspyf3lFOPQKludYGGuAdEkCNvR5yMr9e8tmT8HTZRv
+         kgtg==
+X-Forwarded-Encrypted: i=1; AL+hErHOHmMXl10iYheYohlufaGXapWyAze/aB4vWZvnd1HXT+vuYoS0GeYj/JDY57QkRdRHhxo8ojYx7gUe2g==@lists.linux.dev
+X-Gm-Message-State: AB4q+uG+vv8swERag2LC/yvXMRZQqZkEwdTDleXRN2j6y1cTzDuj5NZp
+	ChGNvZv8JVBvyxd4SQhtP7CCeS5jaVbfe+J4Dlvu8HWF2yDNNioWpMVQh0c2ZQ==
+X-Gm-Gg: AZFdTZcik7V+qoirx4QlIsq+VRrEDMCSXeYxSUzfwCx9qOBD7029SJwKjgLSNC5Z2vp
+	h34vkPRnqXDUCG8wSqc4x9QI8aCj7iIf/6vbjYuwOAH0NY/VcJZzNsDJ8WmaFL91eBgEcx4T/VM
+	hZ2qqPaI/Cxn8DP3ceBMWidWtsVX7t8VM9gsHQOzQm4gkI+8emtWx0nubFfJlPJYj3ibN1iK8Bo
+	YD+pMR9SQeuG17TqFozNsxc98RNYATXH+LHGwOgs93DTtSlZsluv+E87s1TBXoUX3xgye67kZAV
+	xhWPG3s5VNCjl4wPXcA/1sR7tdHgdpEzlan8+VPM35EgpwLncTUxK9HRLuXI68N8ydfIsKhpHns
+	bBSHd5qNSA2L7Jjjl+lnvF+Ke7ohPcqXsYi/swm2I9Ckuzo1Yaq/6zO9GuTawbHspg+2/JDsXPa
+	C5nzkrHuqv+Cq6qflih4F3vuNdjLBke7HbQKFy3moEdRaJM1Zem+u5l9k2MkPsQAyAMHYimna6T
+	ONpzpqH1kgZHsRZlMm5UBFOXghzrc6/nm4LzwwsfdWjn+MY9By/B9JAfy+FPPX1FyDIGfsa0CGf
+	pgUkgH7rzRfzxp0ZdGNkBoYpJvVm+L4FByKmc5FJgK8iT6I6zdS24FvuFFEkD92g
+X-Received: by 2002:a05:600c:470d:b0:4bd:96bb:ce59 with SMTP id 5b1f17b1804b1-4bdcf8e3af8mr417947115e9.26.1798624779514;
+        Wed, 30 Dec 2026 01:59:39 -0800 (PST)
 Received: from tiehlicka (109-81-35-19.rct.o2.cz. [109.81.35.19])
-        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bdd83888d2sm502784865e9.4.2026.12.30.01.59.37
+        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bdd83888d2sm502784865e9.4.2026.12.30.01.59.38
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Wed, 30 Dec 2026 01:59:38 -0800 (PST)
+        Wed, 30 Dec 2026 01:59:39 -0800 (PST)
 From: Michal Hocko <mhocko@kernel.org>
 To: <linux-mm@kvack.org>,
 	Robert Kolchmeyer <rkolchmeyer@google.com>,
@@ -74,9 +74,9 @@ Cc: Muchun Song <muchun.song@linux.dev>,
 	regressions@lists.linux.dev,
 	LKML <linux-kernel@vger.kernel.org>,
 	Michal Hocko <mhocko@suse.com>
-Subject: [PATCH 2/3] memcg: make memcg_wq WQ_MEM_RECLAIM
-Date: Wed, 30 Dec 2026 10:59:26 +0100
-Message-ID: <20261230095927.237372-2-mhocko@kernel.org>
+Subject: [PATCH 3/3] memcg: do not skip draining completely on contention
+Date: Wed, 30 Dec 2026 10:59:27 +0100
+Message-ID: <20261230095927.237372-3-mhocko@kernel.org>
 X-Mailer: git-send-email 2.98.0
 In-Reply-To: <20261230095927.237372-1-mhocko@kernel.org>
 References: <20261228175443.1531068-1-rkolchmeyer@google.com>
@@ -94,30 +94,113 @@ Content-Transfer-Encoding: 8bit
 
 From: Michal Hocko <mhocko@suse.com>
 
-memcg_wq is used to drain pcp cache charges. This is called also from
-the charge path which is a deep callpath of memory allocation and we
-are going to wait that draining work so we shouldn't go through a system
-wide WQ but rather use WQ_MEM_RECLAIM to avoid any dependencies.
+since 6d3d6aa22af3 ("mm: memcontrol: remove synchronous stock draining
+code") drain_all_stock bails out if there is other caller trying to do
+the same. try_charge_memcg and other callers will not try to drain more
+than once. If the initial run bailed early while contending caller
+ran under an unrelated hierarchy we end up reclaiming or even OOMing
+while there are pcp cached charges still lingering.
+
+Fix this by returing early returin from drain_all_stock so that callers
+can decide to retry later on.
 
 Reported-by: Andrew Morton <akpm@linux-foundation.org>
+Fixes: 6d3d6aa22af3 ("mm: memcontrol: remove synchronous stock draining code")
 Signed-off-by: Michal Hocko <mhocko@suse.com>
 ---
- mm/memcontrol.c | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+ mm/memcontrol-v1.c |  3 +--
+ mm/memcontrol-v1.h |  2 +-
+ mm/memcontrol.c    | 16 ++++++++--------
+ 3 files changed, 10 insertions(+), 11 deletions(-)
 
+diff --git a/mm/memcontrol-v1.c b/mm/memcontrol-v1.c
+index b7f286888507..332b3ea6c99f 100644
+--- a/mm/memcontrol-v1.c
++++ b/mm/memcontrol-v1.c
+@@ -1457,8 +1457,7 @@ static int mem_cgroup_resize_max(struct mem_cgroup *memcg,
+ 		if (memcg_is_dying(memcg))
+ 			break;
+ 
+-		if (!drained) {
+-			drain_all_stock(memcg);
++		if (!drained && drain_all_stock(memcg)) {
+ 			drained = true;
+ 			continue;
+ 		}
+diff --git a/mm/memcontrol-v1.h b/mm/memcontrol-v1.h
+index 820139657184..98ad73ed298e 100644
+--- a/mm/memcontrol-v1.h
++++ b/mm/memcontrol-v1.h
+@@ -18,7 +18,7 @@
+ 	     iter != NULL;				\
+ 	     iter = mem_cgroup_iter(root, iter, NULL))
+ 
+-void drain_all_stock(struct mem_cgroup *root_memcg);
++bool drain_all_stock(struct mem_cgroup *root_memcg);
+ 
+ int memory_stat_show(struct seq_file *m, void *v);
+ 
 diff --git a/mm/memcontrol.c b/mm/memcontrol.c
-index 7e6406805f3b..9b568475fc9c 100644
+index 9b568475fc9c..51f6aed05df0 100644
 --- a/mm/memcontrol.c
 +++ b/mm/memcontrol.c
-@@ -6028,7 +6028,7 @@ int __init mem_cgroup_init(void)
- 	cpuhp_setup_state_nocalls(CPUHP_MM_MEMCQ_DEAD, "mm/memctrl:dead", NULL,
- 				  memcg_hotplug_cpu_dead);
+@@ -2408,14 +2408,15 @@ static bool schedule_drain_work(int cpu, struct work_struct *work)
+ /*
+  * Drains all per-CPU charge caches for given root_memcg resp. subtree
+  * of the hierarchy under it.
++ * Returns false if bailed out due to contention.
+  */
+-void drain_all_stock(struct mem_cgroup *root_memcg)
++bool drain_all_stock(struct mem_cgroup *root_memcg)
+ {
+ 	int cpu, curcpu;
  
--	memcg_wq = alloc_workqueue("memcg", WQ_PERCPU, 0);
-+	memcg_wq = alloc_workqueue("memcg", WQ_PERCPU|WQ_MEM_RECLAIM, 0);
- 	WARN_ON(!memcg_wq);
+ 	/* If someone's already draining, avoid adding running more workers. */
+ 	if (!mutex_trylock(&percpu_charge_mutex))
+-		return;
++		return false;
+ 	/*
+ 	 * Notify other cpus that system-wide "drain" is running
+ 	 * We do not care about races with the cpu hotplug because cpu down
+@@ -2452,6 +2453,8 @@ void drain_all_stock(struct mem_cgroup *root_memcg)
+ 	}
+ 	migrate_enable();
+ 	mutex_unlock(&percpu_charge_mutex);
++
++	return true;
+ }
  
- 	for_each_possible_cpu(cpu) {
+ static int memcg_hotplug_cpu_dead(unsigned int cpu)
+@@ -2906,8 +2909,7 @@ static int try_charge_memcg(struct mem_cgroup *memcg, gfp_t gfp_mask,
+ 	if (mem_cgroup_margin(mem_over_limit) >= nr_pages)
+ 		goto retry;
+ 
+-	if (!drained) {
+-		drain_all_stock(mem_over_limit);
++	if (!drained && drain_all_stock(mem_over_limit)) {
+ 		drained = true;
+ 		goto retry;
+ 	}
+@@ -5056,8 +5058,7 @@ static ssize_t memory_high_write(struct kernfs_open_file *of,
+ 		if (memcg_is_dying(memcg))
+ 			break;
+ 
+-		if (!drained) {
+-			drain_all_stock(memcg);
++		if (!drained && drain_all_stock(memcg)) {
+ 			drained = true;
+ 			continue;
+ 		}
+@@ -5114,8 +5115,7 @@ static ssize_t memory_max_write(struct kernfs_open_file *of,
+ 		if (memcg_is_dying(memcg))
+ 			break;
+ 
+-		if (!drained) {
+-			drain_all_stock(memcg);
++		if (!drained && drain_all_stock(memcg)) {
+ 			drained = true;
+ 			continue;
+ 		}
 -- 
 2.98.0
 
