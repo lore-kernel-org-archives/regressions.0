@@ -1,67 +1,59 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798663504;
-	b=2rjDIpSRqv4pa/RQ3lRy6rvnjJCEjRFtW5uZm4/H7JmULshuAYyfO0O5IB7sf058mjDy
-	 W9ce03Fbq3709+Qspy0+bcxcSFU2KoqSFaC6ePv1nV3mVF89z4XEVT3EeH9lhUWPa0vpC
-	 pVNRMQtrR+KpRd9ZQZHLYTC0H9yxJ7HVaNP1DdD6TRJMoBjG9liSmjIc37pkR0Ec8rm0v
-	 fh0TuxnjB0VrlzM6vtp9Svj4yYmteOV9QMs82593zAAApwAsn7tsFF68Y8gCZFQg4QMp/
-	 pLSIdrUSlfAu7MrrezBUg6/3l1uLwSt0Axz/iSwaOjy0f8VHa2qp+jigt+Y//ntYL7Q==
+	t=1798663522;
+	b=FnnrXnZcBxgA9WDHbm5rTM0cID8u14P0SsJRXEFW1k7JYUIYpqmBUME5gAbRRvFOMZ2r
+	 J8ylN0t5stI0C2t3oQlW34x3JrMxMxwTEAqHK0znThPTBUWS3s5wrIC2IWChprqXMFEiQ
+	 xu5LvbAxTht6UBGWJSBptW53PXbO6+i9xmeiURvh6R85pLUd408LS3B3LgXy6o0Fj6cUh
+	 pae5sHZmE6Ut5+nahicXGC3SOAqPC5sioitNrJ+vt23Iho4rW9p8maomlEvZhIuZxUPr2
+	 3oEduvYmRD5zZeqAnrF1pF/O96fy+hZvZ1zw70hlYybpOYzZ1c1PQsjLicG4+Ha4bKw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798663504;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798663522;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding;
-	bh=iolhbONClF8QxC6Wcdtq1/xltgDFfsjtw6cUb70EWu0=;
-	b=QINI+qEX7SOp2kbpNTWKVK2ew92FwQFpMrWj77LobrWcj0FGIvNUeVm4IRqKi8Ud4Iet
-	 a3QH2+lNSrdDe680bRNb0SQv8KIjBFQ/l+7IqUJjrYJyIV/9bI0jbFyhIaMwPUPOJ7l5H
-	 H4c0+5wRbWFc9uhQRMlHc5aKNqcJN3Neb7F5OhFKgucnblJBSzWrs2I10s0FO7WfbLThV
-	 mJjmUm/U0D72de+vb+XlauILp5UUaTN+0+3szZhAAQqn4/NVEV886f21FlG6HfDxgG8g0
-	 4Az2QTubSsinMKgrTTkbODLskX6bUK7XvMC47SP/+N7L23/wgnEgZwIdMK9ltyDquNg==
+	bh=CKJPVRywpP7+937+6RU0jQ0TY2AUHhXtx1k8QDZ8CsQ=;
+	b=iyyoclniQ3WluG5J8azxrx+WZjxMgGrvQyErmRwVHFIiOghKy6wFRLDH9olocCU71gMK
+	 IwtfFTuAPnyjfvIQVC1UNSSP4PFcbkZOJYTZkgUBbe95CzhlfGm8CaWDts8DlJotuf/rq
+	 HgknKUVsSbZ4iKJWfZ14mWyvbIdgFQbdGvJHv4KNpMhfjxYvlSEoVaL8PWYmmpPYe4DoX
+	 eDoimj58mQ773qWm0nUNdMNJFj8ShNnVoWIxECLj0OoNdYXOa/31CgPAatlaRNvbM7Tyn
+	 dF7mVjKFjIN+vw+j4ZZk0MMHNAxXMS21F7OQSe95uyFK/JopPFwLSeEGJ7yyPS0MpAg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="JWa/oRQd";
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=RPERUsY4;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B7F86606A31F;
-	Wed, 30 Dec 2026 20:45:04 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 680A5606A683;
+	Wed, 30 Dec 2026 20:45:22 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=JWa/oRQd
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id ABFA71F000DA;
-	Wed, 30 Dec 2026 20:45:02 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=RPERUsY4
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 5C2FA1F000DE;
+	Wed, 30 Dec 2026 20:45:21 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798663504;
-	bh=iolhbONClF8QxC6Wcdtq1/xltgDFfsjtw6cUb70EWu0=;
+	s=k20260515; t=1798663522;
+	bh=CKJPVRywpP7+937+6RU0jQ0TY2AUHhXtx1k8QDZ8CsQ=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=JWa/oRQd1pTWSBUX+D//xzg3bAf9lSr6BCpoLfHr5v+2Ur2byXuOVGiDX2WEIB4g3
-	 Qy2Cw2xVaUeQkx6NMpitvplSCcaRNRyL70k1D0XsnJDGWlMLt2s/d8EQsofnXTgYIR
-	 w16FRvIIO75VN1kKBJjWzmhyPqWv4QBEI8930p1wvpSwy6M1TeGxqZdmzpjSyRKIkR
-	 lPPKi/HqfQzC4p2ZMcGFiD0zf+4ec/xc1F7tZdlkJwh6hr6EY5efI6+W852S2JXF18
-	 8YUFBSoCefGnHeDPEEdRcT/dC9WE1W8B2VGh8VEy3a2nzZqiVvrAfztOVXnFd7NUh3
-	 TRd0qUlg74Ibw==
+	b=RPERUsY4RuDNQ0HtvqaDXcrJruNNCnjZiXQFs/ckHL5aJrah2hpyc84tj1uu5SIVr
+	 L4/4l5dw33DFmU0QJHVOVqeRRaMUOXev+MghU62BQdMwVIjY4tS4v/+ZEKVD2z8UDh
+	 4RRDytRK6SQkNPppcpDJ1ICyGXiogiOkCh309y4NY/gvLz9U3OE0S9eL6w86k3Z9Yj
+	 9VlT36C7WHEW7eOtk+e3RZI67DWa6ZiO2hhb5P2JaYfEbAusdAEHVISOfb45JI9cdG
+	 bO/cpIIyNi4Gr/BX64B9tOyJMNtPFxWIeqi69OJ1VUjgsewv/hA6qlLPTrakdS1hjw
+	 TpuktnbsY+TLA==
 From: Sasha Levin <sashal@kernel.org>
-To: Yun Wang <arsenova@a7snv.com>
+To: Augusto Cesar Perin <augustocesarperin@gmail.com>,
+	stable@vger.kernel.org
 Cc: Sasha Levin <sashal@kernel.org>,
-	stable@vger.kernel.org,
-	Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
-	Luiz Augusto von Dentz <luiz.dentz@gmail.com>,
-	Marcel Holtmann <marcel@holtmann.org>,
-	Bartosz Golaszewski <brgl@kernel.org>,
-	YuanZhe Liu <25031212351@stu.xidian.edu.cn>,
-	ZhaoJinming <zhaojinming@uniontech.com>,
-	Michael McAllister <me@michaelmcallister.org>,
-	Ibrahim Abdelkader <iabdelka@qti.qualcomm.com>,
-	linux-bluetooth@vger.kernel.org,
-	linux-arm-msm@vger.kernel.org,
+	gregkh@linuxfoundation.org,
+	johannes@sipsolutions.net,
+	linux-wireless@vger.kernel.org,
 	regressions@lists.linux.dev,
-	Zhao Li <enderaoelyther@gmail.com>,
-	Shuai Zhang <shuai.zhang@oss.qualcomm.com>
-Subject: Re: [PATCH 6.12.y v2 0/5] Bluetooth: hci_serdev: fix hang when unbinding during setup
-Date: Wed, 30 Dec 2026 15:44:33 -0500
-Message-ID: <2026-12-30-1-daily-reply-0001@kernel.org>
+	walt@mckelvie.org
+Subject: Re: [PATCH 6.6.y] Revert "wifi: mac80211: chan: chandef is non-NULL for reserved"
+Date: Wed, 30 Dec 2026 15:44:49 -0500
+Message-ID: <2026-12-30-1-daily-reply-0017@kernel.org>
 X-Mailer: git-send-email 2.53.0
-In-Reply-To: <mjDo960Edrk-ApEpEpPDNxU3JgaJ6m3yYhLQxHYvi-ocfRrny8YvCImbSQCMkspnAcpGh3uTe5udsN76UBmzkQ2jEtJXWkYNHwMtOOFHK70=@a7snv.com>
-References: <mjDo960Edrk-ApEpEpPDNxU3JgaJ6m3yYhLQxHYvi-ocfRrny8YvCImbSQCMkspnAcpGh3uTe5udsN76UBmzkQ2jEtJXWkYNHwMtOOFHK70=@a7snv.com>
+In-Reply-To: <20261229024424.981-1-augustocesarperin@gmail.com>
+References: <20261229024424.981-1-augustocesarperin@gmail.com>
 X-Mailing-List: regressions@lists.linux.dev
 List-Id: <regressions.lists.linux.dev>
 List-Post: <mailto:regressions@lists.linux.dev>
@@ -73,29 +65,18 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-On Sun, Dec 27, 2026 at 07:13:04PM +0000, Yun Wang wrote:
-> I reproduced it, and the problem is real. When the controller stops
-> taking data, close and reset hang on mainline (19ccdec18fd3) and on
-> 6.12.123 with my v2.
+On Mon, Dec 28, 2026 at 11:44:24PM -0300, Augusto Cesar Perin wrote:
+> The reverted commit relies on commit 0a44dfc07074 ("wifi: mac80211:
+> simplify non-chanctx drivers"), which removed the last caller passing
+> NULL. That one isn't in 6.6.y, where ieee80211_chsw_switch_hwconf()
+> still passes NULL and has been failing with -EINVAL since 6.6.97.
 
-Thanks for reproducing it.
+That matches the 6.6 code. With the NULL still passed, a channel switch on
+a driver without channel contexts fails with -EINVAL.
 
-> A small change to patch 3 removes it, and I'll send v3 of both series
-> with that if you'd like.
-
-Yes please, and a v3 for 6.12 as well. I'm not taking the v2 series as
-they are.
-
-For 6.12, please use the form of the 6.6 series, without these two:
-
-  ee43bade37c4 ("Bluetooth: hci_serdev: serialize flush with transmit work")
-  62fd917f6d2d ("Bluetooth: hci_serdev: stop write_work before closing the port")
-
-and with the fix for the HCI_UNREGISTER race in the last patch, as on 6.6
-and 6.1. 6.12 can get those two once the hang is fixed upstream.
-
-Could you also report the hang to linux-bluetooth with your reproducer,
-or send a fix there?
+Johannes, this is a stable-only revert for 6.6.y of
+32d0b58079ed ("wifi: mac80211: chan: chandef is non-NULL for reserved").
+Could you ack it? I'll queue it once you do.
 
 -- 
 Thanks,
