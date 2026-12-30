@@ -1,67 +1,82 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=57.103.64.33
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=192.198.163.11
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798613072;
-	b=UJcXQgW++KZdVtua19TxpOm7vfMlSFjIIMrheEJ3+S/26a16oIvIJHRDIifxsx/SSDMQ
-	 5C6diZPEZvETt3AWoFFx3XvHvUJD291Z5ctVLT0t34k3ASUVuSllDwQAO6ve+XumD54k0
-	 B4t5YI/oMWS8yNwdNpKtI42+fopzzJ5+l886uzEn9T6vxLndY6xhrbQRnNEKs6rlWzN8q
-	 oxd5aG7BjvUk5ACnjn9okun6vaVwg0tzas9B/H5jlXgUw/eIW1T6vgcmA4LEUHO5pajgR
-	 KBun/nJlAwrtvlT7Xtv87oG1FqxQzJD2ms64WhyBfk2tvGC7sid4mkO0s646Xp5PduQ==
+	t=1798617671;
+	b=LNRuNkYkNIiCIQ3uafitCtAK+R7/REqYwBIJer0nFfqhNNxqGIkdwWO08aZTXK354gK0
+	 gbtAcVoHjOB6kfbrw5La51Yz9A94f3nS9WjwipVNcjSRFMdNKNS1k9cP1Ba0aHVmilA9p
+	 KrmVXlObINO2ouMMUxt1qBB7Rd8RDIf9kAtLAG/ftm7zFbc9WmDXe5vNXVJK58C9Y28nV
+	 hpDI4G5y2btAIzGE2yEjbevC3LUa7FEV4jGPqpXZMmyo1DZrQhNSPV95t01FUZ5xdZXw8
+	 lqgosPStll7IEAoy8SMAadhIugVEhicAgb6tAmG/wL4wG1rZLU3aSw+pREbpXuGrJXQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798613072;
-	h=DMARC-Filter:Received:X-ICL-RepId:Dkim-Signature:Received:From:To:Cc:
-	 Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
-	 Content-Transfer-Encoding:X-Proofpoint-Spam-Info:
-	 X-Proofpoint-Spam-Details-Enc:X-Proofpoint-GUID:
-	 X-Proofpoint-ORIG-GUID:X-Authority-Info-Out:X-JNJ;
-	bh=yJNNTral9XZ9iKsQBsmIKxspxeyFxKeOK2XDl5ic7Rc=;
-	b=3QjIh3IKAZwFv/d8Iz6XiKAg9RmbUbz2RD4zvG6PAeLdNca6rAqUxN9Jwjb6LnlaDiQ8
-	 6d0PFeZlKnvtfgUWN3PUwmM55Nv+xBFpKQ+zwXY3zjOT8JnlGGH3ErMRLahLs3mCzUD1L
-	 Uxq4q4nhPEn80EGJl/uR3dU6JHSe1I5ix6CNcPQcy3pKN9+P6kBYue1HtpjLlJpyQgbTE
-	 Oo37rlqfhpSKtm1N8sGTYODaVCUX8AN3sx0tJLoWow2Ugucrw3BcWbLt3pcn7BjlwCEjl
-	 Z+ibRNrt7tYvjo9ASVUvTc18gR4ys7lBrU9D9+LLRFBO+VEuML5PjDZIRTujoRGxuCg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798617671;
+	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
+	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
+	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Message-ID:Subject:
+	 From:To:Cc:In-Reply-To:References:Organization:Content-Type:
+	 Content-Transfer-Encoding:MIME-Version:Date:User-Agent;
+	bh=PsmN71JoYJr7lIfAamG2KDAI1CJ3n5Qa+g1KpDG0cEE=;
+	b=GA+yr9NVpefXurC+vuIrQLNBcnG1KxDF9Z89H+iB+pajOrNH+Jnrrg6Nd1KYS6Bve89Z
+	 FN2ChXtQv3f5iAWK+z8N+JUao5ifBjrIFsCk3zjEDxYKgiD892fgmGfJYfR2CC529QIg4
+	 h6B78t8swnZQ51OFLWbs5eQj0P4y343922VjCmgOUJ998oChLH9nH209wKnZO/gIJ9+iL
+	 XrjNvpLtib2PeVOD5uSvlhuAtAOvQ2ZWN4Ecgtzlwvykz1DIJ+/EQDYlfNf83YW+8mO+W
+	 6Ga2bVeODZnpQnnv/07Yu3HrzIQ0gEfZDK2jwRnZV1ubeCZetZ4Ie04kntHe5UzEPxQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=icloud.com;
-	spf=pass smtp.mailfrom=icloud.com;
-	dkim=pass header.d=icloud.com header.i=@icloud.com header.a=rsa-sha256 header.s=1a1hai header.b=CBNLIsfP;
-	arc=none smtp.remote-ip=57.103.64.33
-Received: from outbound.pv.icloud.com (pv-2001g-snip4-11.eps.apple.com [57.103.64.33])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dmarc=pass header.from=linux.intel.com;
+	spf=pass smtp.mailfrom=linux.intel.com;
+	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=jgYJwf33;
+	arc=none smtp.remote-ip=192.198.163.11
+Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.11])
+	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id F36CB606A682
-	for <regressions@lists.linux.dev>; Wed, 30 Dec 2026 06:44:31 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org F36CB606A682
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=icloud.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=icloud.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B1291606A31F
+	for <regressions@lists.linux.dev>; Wed, 30 Dec 2026 08:01:10 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B1291606A31F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.intel.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.intel.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=icloud.com header.i=@icloud.com header.a=rsa-sha256 header.s=1a1hai header.b=CBNLIsfP
-Received: from outbound.pv.icloud.com (unknown [127.0.0.2])
-	by p00-icloudmta-asmtp-us-west-1a-60-percent-3 (Postfix) with ESMTPS id 312BF1800220;
-	Wed, 30 Dec 2026 06:44:26 +0000 (UTC)
-X-ICL-RepId: 01a2c5b1-6531-761e-8118-8159be631948
-Dkim-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=icloud.com; s=1a1hai; t=1798613071; x=1830149071; bh=yJNNTral9XZ9iKsQBsmIKxspxeyFxKeOK2XDl5ic7Rc=; h=From:To:Subject:Date:Message-ID:MIME-Version:x-icloud-hme; b=CBNLIsfPazU0qAP7G6J+zJTmpqZXBczGJyuk+MhDadtFBJ1qXuBigS0G7tFafq8PnrihgOqoJ9g5pNsmT1fLEgQiQXcxCZtCrJT8r2lgp3auUdbdcZUZkDFYYVZfmsyp9L+9Ac4KiOvE92y0lYM5TPD+SSoNUpRtTCUcHWspfuav9f/vfK+sIHlvE/qGam1UWnP6YowP7CA+AJzn65SBtDwqeEH2EnF3KoQFhu+/1G1ys33dFIKiCZS8tbHb3X3O0y1/TNo7spL5cj/bRbstcVdapd/cNU4tUIMdNYaw2z0kgryNXJYYlNYNiUjmTTCvM6CpK0X8dcHo3DzYLh+FOw==
-Received: from fedora (unknown [17.156.192.29])
-	by p00-icloudmta-asmtp-us-west-1a-60-percent-3 (Postfix) with ESMTPSA id AEA3018000AE;
-	Wed, 30 Dec 2026 06:44:22 +0000 (UTC)
-From: "Yuxiang (Kurath) Ji" <kurath0307@icloud.com>
-To: tytso@mit.edu
-Cc: adilger.kernel@dilger.ca,
-	baokun.li@linux.dev,
-	jack@suse.cz,
-	yi.zhang@huaweicloud.com,
-	ojaswin@linux.ibm.com,
-	ritesh.list@gmail.com,
-	haru@ten.jp,
-	linux-ext4@vger.kernel.org,
-	regressions@lists.linux.dev,
-	linux-kernel@vger.kernel.org,
-	stable@vger.kernel.org
-Subject: [PATCH] ext4: set BH_Unwritten again when unwritten extents were not converted
-Date: Wed, 30 Dec 2026 14:44:11 +0800
-Message-ID: <20261230064411.4064260-1-kurath0307@icloud.com>
-X-Mailer: git-send-email 2.98.0
-In-Reply-To: <20261230143000.417029-1-kurath0307@icloud.com>
-References: <20261230143000.417029-1-kurath0307@icloud.com>
+	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=jgYJwf33
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
+  t=1798617670; x=1830153670;
+  h=message-id:subject:from:to:cc:in-reply-to:references:
+   content-transfer-encoding:mime-version:date;
+  bh=PsmN71JoYJr7lIfAamG2KDAI1CJ3n5Qa+g1KpDG0cEE=;
+  b=jgYJwf33DNBI7aFOxeT4T6m+F9tsOFP5LI3vzptYFZT2iwmT14SXLzgS
+   9jXD1fbVjd7jeUoDvnDKRMf2qenZJ7kkcoawcoDtPxEPyapo1dPtQO+/S
+   Ca3uAEFaB27fB9RHpWb/e4+i2W8G0GvdBPTQD4DjIqvDcFkogMUwDzj1y
+   5xdeapyvbMRgsecefaYWYrwkmawoFJ3UeroYm60zCCwKa550v4+Vpfah4
+   8G2AdarWYdF0aRFpN/UYFSHjFvA7F2MPBnl6S6Y/Q5fSoR3FVx/BVMAu6
+   404iuzHr8JRf6em65zpU1lHCiyF7mMNszluAkqwrc8AvntGcGeVawHzaE
+   g==;
+X-CSE-ConnectionGUID: 0jvCkMGeRJGd9PEP59Bgfw==
+X-CSE-MsgGUID: cBMV3P34RRGdhj291zSjHA==
+X-IronPort-AV: E=McAfee;i="6800,10657,12010"; a="7457435"
+X-IronPort-AV: E=Sophos;i="6.29,135,1794902400"; 
+   d="scan'208";a="7457435"
+Received: from fmviesa006.fm.intel.com ([10.60.135.146])
+  by fmvoesa105.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 30 Dec 2026 00:01:09 -0800
+X-CSE-ConnectionGUID: jkqHOw/BRT+Q9xzA9CoUHA==
+X-CSE-MsgGUID: SjI6YwoFTGe2FLScsXG/KQ==
+X-ExtLoop1: 1
+X-IronPort-AV: E=Sophos;i="6.29,135,1794902400"; 
+   d="scan'208";a="21152807"
+Received: from abityuts-desk1.ger.corp.intel.com (HELO [10.245.244.59]) ([10.245.244.59])
+  by smtpauth.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 30 Dec 2026 00:01:08 -0800
+Message-ID: <1550a009a9a27efbab5a58217a8b02d0e6ef6faa.camel@linux.intel.com>
+Subject: Re: [REGRESSION] mm/hmm: faulting a never-touched shared shmem
+ range is quadratic since hmm_range_fault_unlocked_timeout()
+From: Thomas =?ISO-8859-1?Q?Hellstr=F6m?= <thomas.hellstrom@linux.intel.com>
+To: David Melikidze <mezigore@gmail.com>, Stanislav Kinsburskii
+	 <skinsburskii@gmail.com>, Jason Gunthorpe <jgg@ziepe.ca>, Leon Romanovsky
+	 <leon@kernel.org>, Andrew Morton <akpm@linux-foundation.org>
+Cc: Matthew Brost <matthew.brost@intel.com>, Himal Prasad Ghimiray
+	 <himal.prasad.ghimiray@intel.com>, Rodrigo Vivi <rodrigo.vivi@intel.com>, 
+	linux-mm@kvack.org, dri-devel@lists.freedesktop.org, 
+	intel-xe@lists.freedesktop.org, regressions@lists.linux.dev
+In-Reply-To: <20261229142605.32508-1-mezigore@gmail.com>
+References: <20261229142605.32508-1-mezigore@gmail.com>
+Organization: Intel Sweden AB, Registration Number: 556189-6027
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: regressions@lists.linux.dev
 List-Id: <regressions.lists.linux.dev>
 List-Post: <mailto:regressions@lists.linux.dev>
@@ -71,155 +86,337 @@ List-Unsubscribe: <mailto:regressions+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:regressions+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
-X-Proofpoint-Spam-Info: AW1haW4tMjYxMjMwMDAyNiBTYWx0ZWRfX7DqjnKJeelVl
- /5RglLn4IzsLArjouzdtYhzIt6gbaK6fQnU7UPPlDpFJkcs7XNTh4QVssFsGCRTn3fCm6G1QYe6
- zzc5fvvDmmN0J3drnc5QvM23xwWayok=
-X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjMwMDAyNiBTYWx0ZWRfX4RBpSduHkrD7
- raMuTdqa1QRMUzo6EjsI9Ts/nv368a8fNNHob4aHwRny11Beh2TjgTjHXdSyxnY+5oEykJEKiT4
- 5ESqVp4FFPySmDW/XER3zxMJz0qVbkoVoynxearIyYecFMmrjlZguP2BShE69ndLWimbYIPGF51
- HCIUxXPXz8shlZ3CCmFVIYEOAG6o9Z8tvI4Ej5oh/sFSxY0PAMx24akOe4BHphVsqU1hoDQP1sa
- Cxne0StSz1Jb+GwTKacWGMb1wOkxqORXPmioQbs6JumG5T774H/dhYD/uM2ax9nXoITwZfBpwNs
- ukLB+rXNedqu99hY4vnC/jmVQsEn11QzuNE0jRUwh1Qk3AjhjYM8YwrAxroFDw=
-X-Proofpoint-GUID: qKG2jLUEyNHO3ejT64zXFSsA1zQxn2og
-X-Proofpoint-ORIG-GUID: qKG2jLUEyNHO3ejT64zXFSsA1zQxn2og
-X-Authority-Info-Out: v=2.4 cv=JespPkKV c=1 sm=1 tr=0 ts=6b34a84d
- cx=c_apl:c_pps:t_out a=aW9mcIavGNWWFvFFKOxBSA==:117
- a=aW9mcIavGNWWFvFFKOxBSA==:17 a=pUM-KoujPXoA:10 a=x7bEGLp0ZPQA:10
- a=O1aR1u3RWL4A:10 a=VkNPw1HP01LnGYTKEx00:22 a=51JdnUhQRHFq8RItG6ly:22
- a=WPebEea6oYzwWx9jdHmQ:22 a=VwQbUJbxAAAA:8 a=v3ZZPjhaAAAA:8
- a=MgxDkC761STRua4d004A:9
-X-JNJ: AAAAAAABTlG+P0/r5cxhj2vTI+fxSrJxzvHIsgz+QN003e+MPxy6MxsVGbBJD1PtPY1Zus
- B8CRsfOW3Ky91uRqLePAQ2Yim32rJR+c68bv107Z9GdBJV3gG7mcPzwVa5Fb6B6dpGbhxH
- KLTAVFAgUTeeCOLDRfEaNuXH1QQisvs/KhWp9jK+mi9/9oZnz5ys4b88s1njcW2tvxbcYW
- mHqTaNs5LY2QBmxE6h+M/Dxxhe3spLbrrvX8MS9rWsCjKZQngXI8m2iCYdL3GGuCn8F8Jz
- mmfIxS6mhbAWuh4HKHUY9ZtOZvaKtb1ohii1MP98Ad77juD3ZoYlcHug2fqwZ/K+PmRdKv
- Rbjp4baes/+6io++q1bB1Cc2XSUZby4lf1cViumpIA0choWMyacFYjWBWN8iGoHlHPInyt
- gTeihLpbRiB6+NXnJWIBs7UsEFs3O3WkQ7xhGrQInBmzhLoK1VZF7KalSo/4ULFSJh7EoX
- zWGehXDIrjKRQHERjXFWTOBm10gxkpBejndrbLmpTsbYD2YFZd1I4ZnsQdMMmooldK0dEX
- V6R4u62KkSgTZkPbhgX+RbXxyZooZ+fGi9nCpxy2tdLVM7PsHka9DZZHTJmHqb6HdbaAN8
- PUO1AMFMaa9e7kvfW1Nk2b+KDDUDn0owddUv6WmfmimoomW51fpXubzrbLLk649AZBTL/h
- 7vBPxWnEeplIKx3G2SSqdhQEwJ2RDBgwJRJNVUTIFZzg2ZLNh80T1p7LjVazeA7ygh/wHK
- wD3Fsu/c5Y5V5oMX5Xu0waTqG79YlXBEUtfUTLulVeZ/oYFSwadaqeStSsUII/xNBjy04z
- XZ1K/nJYIDf12OGNy4WmD8uw2YI3JdOcM3V1y4pIIP/B5/JG8mvoiqyW3WbeOybMloENRy
- tk2+qW+JvanwNDvsHDK5WaA+mIMX5ZLryv001nZYfiqGn8vOW0xc2Jo54edOJZbsHY1KqH
- CHU6+b+dkE/jI6E/bOXlUHpVu0vKzW37ENX36nnnn9+kE+JCyinY5q9NHvB2M01oec1gJo
- 7n2yXb/AkzZBOolT2X5DXvJpQl87KQKRuxn56YJVY5Qt5eWiOwN/Enm+dZmFmsZMnn5ISF
- wCT154Um7iBoTKR5A+XEzoACqlcY4xeqnWd6jPjCH7ioy4esu7HYo7VKW/pQZWP6Z0l3zd
- I5XMHP/OavalsEgpa3DjDWgVuPXs6kD4MVkTBztMPZQMtNVh5sI2lAphhNh9y836y4aXEg
- MyBs5ExUdV2V9T7hX87AEQJdnWiLrpwEQnx11t7uRthw3BUqXu6bP2B4cFCMbAJwmb4U9U
- vtFe4hWrKL6RtiJ50CPwm+iBhmZ/MFonKtBk9uWclGuayOEzcWgFvR3LFXQ9Izf7kNK87k
- vYyz75u0nvsBHZMl8w==
+Date: Wed, 30 Dec 2026 08:49:46 +0100
+User-Agent: Evolution 3.58.3 (3.58.3-2.fc43) 
 
-mpage_process_folio() clears BH_Unwritten before the I/O is submitted.
-When the write then fails, or when the conversion of the extents fails,
-the extents stay unwritten, but nothing sets the flag again.  The buffers
-look like buffers of written blocks: a later write does not look the
-blocks up, the next writeback submits the folio without mapping it, and
-its io_end has nothing to convert.
+Hi!
 
-So data that a program writes again after fsync() has failed reaches the
-disk and is lost all the same.  The second fsync() returns 0, the page
-cache returns the data, and once the pages are dropped, or after a
-remount, the file reads as zeroes.  Appending to a block whose writeback
-has failed does the same.  Until commit e856f93e0fb2 ("ext4: do not
-convert the unwritten extents if data writeback fails") the extents were
-converted in spite of the I/O error, which stored data written again but
-exposed stale data when nobody wrote it.
+On Tue, 2026-12-29 at 14:26 +0000, David Melikidze wrote:
+> Hi,
+>=20
+> Since 7.3, binding never-faulted shmem (memfd, MAP_SHARED) pages as
+> an xe
+> userptr takes time quadratic in the size. Mesa's ANV turns a Vulkan
+> host-pointer import (VK_EXT_external_memory_host) into such a bind;
+> 172 MiB
+> take about 5 s on 7.3.9, while the same range takes 2 ms when it is
+> prefaulted first.
+>=20
+> Hardware: Acer Predator Atlas 8, Intel Arc B390 (Panther Lake,
+> 0xb082)
+> Kernel:=C2=A0=C2=A0 7.3.9 (Bazzite's 7.3.9-ogc2.1, the Open Gaming Collec=
+tive
+> kernel;
+> =C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0 its mm/hmm.c, mm/m=
+emory.c, mm/shmem.c, drm_gpusvm.c and
+> =C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0 xe_userptr.c are i=
+dentical to stable v7.3.9)
+> Mesa:=C2=A0=C2=A0=C2=A0=C2=A0 26.3.3 and 27.0.0-devel (c3d4571); same num=
+bers with both
+>=20
+> vkAllocateMemory with VkImportMemoryHostPointerInfoEXT, timed alone:
+>=20
+> =C2=A0 memfd, never faulted=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0 16 =
+MiB=C2=A0=C2=A0=C2=A0 58-165 ms
+> =C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=
+=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=
+=A0=C2=A0=C2=A0=C2=A0=C2=A0 32 MiB=C2=A0=C2=A0 180-256 ms
+> =C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=
+=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=
+=A0=C2=A0=C2=A0=C2=A0=C2=A0 64 MiB=C2=A0=C2=A0 702-890 ms
+> =C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=
+=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=
+=A0=C2=A0=C2=A0=C2=A0 128 MiB=C2=A0 2771-2773 ms
+> =C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=
+=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=
+=A0=C2=A0=C2=A0=C2=A0 172 MiB=C2=A0 4969-4979 ms
+> =C2=A0 memfd, MADV_POPULATE_WRITE 172 MiB=C2=A0=C2=A0=C2=A0 2.0-2.3 ms (m=
+advise 33 ms)
+> =C2=A0=C2=A0=C2=A0 first=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=
+=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=
+=A0 1 GiB=C2=A0=C2=A0=C2=A0=C2=A0 13-18 ms (madvise 201 ms)
+> =C2=A0 memfd, written first=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0 172 MiB=
+=C2=A0=C2=A0=C2=A0 1.8-2.0 ms
+> =C2=A0 anonymous, never faulted=C2=A0=C2=A0=C2=A0 16 MiB=C2=A0=C2=A0=C2=
+=A0 2.2 ms
+> =C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=
+=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=
+=A0=C2=A0=C2=A0=C2=A0 172 MiB=C2=A0=C2=A0 23.5 ms (0.14 ms/MiB, linear)
+>=20
+> 128 -> 172 MiB is 1.34x the size and 1.79x the time. Another user
+> measured
+> the same on the same GPU with Fedora's kernels: 172 MiB took 12.7 s
+> on
+> 7.3.3-200.fc44 and were linear (0.42 ms/MiB) on 7.2.15-200.fc44, also
+> seen
+> on an Arc B580:
+> https://github.com/droogie/bbhost/issues/242
+> A third report has a perf profile (39 % hmm_vma_handle_pte, 28 %
+> vm_normal_page under xe_vma_userptr_pin_pages, Ubuntu 7.3.0-9):
+> https://github.com/Wooloomooloo2/bloodborne_pc_linux_intelArc/blob/main/d=
+ocs/INTEL_ARC_PLAN.md
+>=20
+> I have not bisected it and have no 7.2 kernel on this device. Reading
+> v7.3, the cause looks like the series that added
+> hmm_range_fault_unlocked_timeout()
+> (
+> https://lore.kernel.org/20260723-hmm-v10-v11-8-c55b003a4b61@gmail.com)
+> :
+>=20
+> =C2=A0 121170831228 ("mm/hmm: add hmm_range_fault_unlocked_timeout() for
+> mmap
+> =C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=
+=C2=A0=C2=A0 lock-drop support")
+> =C2=A0 aa8543e66268 ("drm/gpusvm: use hmm_range_fault_unlocked_timeout()
+> for
+> =C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=
+=C2=A0=C2=A0 range faults")
+>=20
+> drm_gpusvm_get_pages(), which xe's userptr pin uses, now calls
+> hmm_range_fault_unlocked_timeout(). A write fault on a never-touched
+> page
+> of a shared shmem mapping goes through do_shared_fault() and
+> fault_dirty_shared_page(), which drops mmap_lock for the dirty
+> accounting, so the fault returns with the lock dropped and
+> hmm_range_fault_locked() returns -EBUSY. The loop in
+> hmm_range_fault_unlocked_timeout() then takes the lock again and
+> calls
+> hmm_range_fault_locked(), which starts with .last =3D range->start, so
+> every page already faulted is walked again: one walk of the whole
+> range
+> per newly faulted 4 KiB page, about N^2/2 PTE visits. That fits the
+> numbers: about 5 ns per PTE visit at both 128 and 172 MiB. Anonymous
+> memory does not drop the lock (linear), and a prefaulted range needs
+> no
+> faults (one walk). On 7.2 the range was faulted under the lock
+> without
+> FAULT_FLAG_ALLOW_RETRY and the walk continued from where it stopped.
+>=20
+> If that is right, every user of the helper is affected (drm_gpusvm,
+> RDMA
+> ODP, nouveau), not only xe. Perhaps the walk could continue from
+> where
+> it stopped when the notifier sequence is still valid after a fault
+> that
+> only dropped the lock, and restart from range->start only after an
+> invalidation, as GUP does after VM_FAULT_COMPLETED.
+>=20
+> Applications hit this hard: bbhost, which imports its memfd-backed
+> game
+> memory this way (about 6.7 GB), never shows a first frame on 7.3; it
+> now
+> prefaults with MADV_POPULATE_WRITE as a workaround.
+>=20
+> The reproducer, a small Vulkan program, is below the signature
+> (gcc -O2 -o xe-userptr-probe xe-userptr-probe.c -lvulkan). I can test
+> a patch or a revert on this device.
+>=20
+> #regzbot introduced: v7.2..v7.3
+>=20
+> This report was prepared with an LLM coding assistant (opencode with
+> Claude Opus 5.5); I reviewed it and ran the measurements on the
+> device.
 
-Set BH_Unwritten again on the buffers in the ranges of the io_end while
-their folios are still under writeback.  The next writeback of a buffer
-that is dirtied again then maps it and converts its extent.  Blocks that
-nobody writes again stay unwritten and read as zeroes, as before.  The
-path where the I/O and the conversion succeed does not change.
+We've noted the quadratic behaviour as well but then only in terms of
+NUMA faults where migration triggered an invalidation and where we
+assumed the quadratic term was O(N_pmd=C2=B2) where N_pmd is the number of
+PMDs populated, and prefixed with a small constant and hence barely
+significant.
 
-If the conversion fails half way, some of the buffers belong to extents
-that have been converted.  That is harmless: the next writeback finds the
-blocks written.
+For this issue it sounds like the range to be faulted needs to be
+adjusted after a lock drop. For the NUMA issue we've been considering
+continuing the walk to fault in pages even after an invalidation, and
+restart at the end of the walk. Tradeoffs need to be considered though.
 
-Kernels before 7.3 write encrypted data from bounce pages, whose private
-pointer is not a list of buffers.  A backport to them has to look up the
-pagecache folio first, as ext4_finish_bio() does there.
+Thanks,
+Thomas
 
-Found with a test that fails the first writeback of a file and writes the
-data again.  Assisted by Claude Code.
 
-Tested on v7.4 in an x86_64 KVM guest with dm-flakey (error_writes) and
-with a loop device on a full tmpfs, without and with the patch: 4k and 1k
-blocks, preallocated and encrypted files, no journal, several bios of
-which some fail, folios dirtied again during the failing writeback, a
-write through mmap, and a conversion that gets ENOSPC.  xfstests on ext4
-(groups quick, eio and shutdown) gives the same results without and with
-the patch.
 
-Fixes: e856f93e0fb2 ("ext4: do not convert the unwritten extents if data writeback fails")
-Closes: https://lore.kernel.org/r/20261230143000.417029-1-kurath0307@icloud.com/
-Cc: stable@vger.kernel.org # 7.3.x
-Signed-off-by: Yuxiang (Kurath) Ji <kurath0307@icloud.com>
----
- fs/ext4/page-io.c | 42 ++++++++++++++++++++++++++++++++++++++++++
- 1 file changed, 42 insertions(+)
-
-diff --git a/fs/ext4/page-io.c b/fs/ext4/page-io.c
-index 059827b96..c03e64388 100644
---- a/fs/ext4/page-io.c
-+++ b/fs/ext4/page-io.c
-@@ -158,6 +158,46 @@ static void ext4_release_io_end(ext4_io_end_t *io_end)
- 	kmem_cache_free(io_end_cachep, io_end);
- }
- 
-+/*
-+ * The extents of this io_end stay unwritten, but mpage_process_folio() has
-+ * cleared BH_Unwritten on their buffers before the IO was submitted. Set it
-+ * again. Otherwise, a later writeback would find the buffers mapped, submit
-+ * them right away and never convert the extents, so that data written again
-+ * would read as zeroes once it has left the page cache, without any error.
-+ *
-+ * The folios are still under writeback, so neither truncate nor another
-+ * writeback can get at the buffers before we are done. A buffer that was
-+ * dirtied again in the meantime stays dirty and gets mapped next time.
-+ */
-+static void ext4_restore_unwritten_buffers(ext4_io_end_t *io_end)
-+{
-+	struct ext4_io_end_vec *vec;
-+	struct folio_iter fi;
-+	struct bio *bio;
-+
-+	for (bio = io_end->bio; bio; bio = bio->bi_private) {
-+		bio_for_each_folio_all(fi, bio) {
-+			struct buffer_head *head = folio_buffers(fi.folio);
-+			struct buffer_head *bh = head;
-+
-+			do {
-+				loff_t pos = folio_pos(fi.folio) + bh_offset(bh);
-+
-+				if (bh_offset(bh) < fi.offset ||
-+				    bh_offset(bh) >= fi.offset + fi.length)
-+					continue;
-+				list_for_each_entry(vec, &io_end->list_vec, list) {
-+					if (pos >= vec->offset &&
-+					    pos < vec->offset + vec->size) {
-+						set_buffer_unwritten(bh);
-+						break;
-+					}
-+				}
-+			} while ((bh = bh->b_this_page) != head);
-+		}
-+	}
-+}
-+
- /*
-  * On successful IO, check a range of space and convert unwritten extents to
-  * written. On IO failure, check if journal abort is needed. Note that
-@@ -202,6 +242,8 @@ static int ext4_end_io_end(ext4_io_end_t *io_end)
- 			 "extents -- potential data loss!  "
- 			 "(inode %llu, error %d)", inode->i_ino, ret);
- 	}
-+	if (ret < 0 && io_end->flag & EXT4_IO_END_UNWRITTEN)
-+		ext4_restore_unwritten_buffers(io_end);
- 
- 	ext4_clear_io_unwritten_flag(io_end);
- 	ext4_release_io_end(io_end);
--- 
-2.98.0
-
+>=20
+> Thanks,
+> David
+>=20
+> ---8<--- xe-userptr-probe.c ---8<---
+> // xe-userptr-probe: times Vulkan host-pointer imports
+> (VK_EXT_external_memory_host) of memfd and anonymous
+> // memory, never touched, written first, or populated with
+> MADV_POPULATE_WRITE first. On xe such an import
+> // becomes a userptr bind, so the time shows how the kernel pins the
+> pages.
+> // Build: gcc -O2 -o xe-userptr-probe xe-userptr-probe.c
+> /usr/lib64/libvulkan.so.1
+> // Usage: xe-userptr-probe [max fresh MiB, default 172]
+> #define _GNU_SOURCE
+> #include <vulkan/vulkan.h>
+> #include <stdio.h>
+> #include <stdlib.h>
+> #include <string.h>
+> #include <sys/mman.h>
+> #include <sys/utsname.h>
+> #include <time.h>
+> #include <unistd.h>
+>=20
+> #ifndef MADV_POPULATE_WRITE
+> #define MADV_POPULATE_WRITE 23
+> #endif
+>=20
+> static double now_ms(void)
+> {
+> 	struct timespec ts;
+> 	clock_gettime(CLOCK_MONOTONIC, &ts);
+> 	return ts.tv_sec * 1e3 + ts.tv_nsec / 1e6;
+> }
+>=20
+> #define CHECK(x) do { VkResult r_ =3D (x); if (r_ !=3D VK_SUCCESS) {
+> fprintf(stderr, "%s failed: %d\n", #x, r_); exit(1); } } while (0)
+>=20
+> static VkDevice dev;
+> static VkPhysicalDevice phys;
+> static PFN_vkGetMemoryHostPointerPropertiesEXT get_host_props;
+>=20
+> enum mode { MEMFD_FRESH, MEMFD_WRITTEN, MEMFD_POPULATE, ANON_FRESH };
+> static const char *mode_name[] =3D { "memfd, never faulted", "memfd,
+> written first", "memfd, MADV_POPULATE_WRITE first",
+> 				=C2=A0=C2=A0 "anonymous, never faulted" };
+>=20
+> static void run(enum mode m, size_t mib)
+> {
+> 	size_t size =3D mib << 20;
+> 	int fd =3D -1;
+> 	void *p;
+>=20
+> 	if (m =3D=3D ANON_FRESH) {
+> 		p =3D mmap(NULL, size, PROT_READ | PROT_WRITE,
+> MAP_PRIVATE | MAP_ANONYMOUS, -1, 0);
+> 	} else {
+> 		fd =3D memfd_create("xe-userptr-probe", 0);
+> 		if (fd < 0 || ftruncate(fd, size) !=3D 0) {
+> perror("memfd"); exit(1); }
+> 		p =3D mmap(NULL, size, PROT_READ | PROT_WRITE,
+> MAP_SHARED, fd, 0);
+> 	}
+> 	if (p =3D=3D MAP_FAILED) { perror("mmap"); exit(1); }
+>=20
+> 	double prep =3D 0;
+> 	if (m =3D=3D MEMFD_WRITTEN) {
+> 		double t =3D now_ms();
+> 		memset(p, 1, size);
+> 		prep =3D now_ms() - t;
+> 	} else if (m =3D=3D MEMFD_POPULATE) {
+> 		double t =3D now_ms();
+> 		if (madvise(p, size, MADV_POPULATE_WRITE) !=3D 0) {
+> perror("madvise"); exit(1); }
+> 		prep =3D now_ms() - t;
+> 	}
+>=20
+> 	VkMemoryHostPointerPropertiesEXT hp =3D { .sType =3D
+> VK_STRUCTURE_TYPE_MEMORY_HOST_POINTER_PROPERTIES_EXT };
+> 	CHECK(get_host_props(dev,
+> VK_EXTERNAL_MEMORY_HANDLE_TYPE_HOST_ALLOCATION_BIT_EXT, p, &hp));
+> 	VkPhysicalDeviceMemoryProperties mp;
+> 	vkGetPhysicalDeviceMemoryProperties(phys, &mp);
+> 	uint32_t idx =3D UINT32_MAX;
+> 	for (uint32_t i =3D 0; i < mp.memoryTypeCount; i++)
+> 		if (hp.memoryTypeBits & (1u << i)) { idx =3D i; break;
+> }
+> 	if (idx =3D=3D UINT32_MAX) { fprintf(stderr, "no memory type for
+> the host pointer\n"); exit(1); }
+>=20
+> 	VkImportMemoryHostPointerInfoEXT imp =3D {
+> 		.sType =3D
+> VK_STRUCTURE_TYPE_IMPORT_MEMORY_HOST_POINTER_INFO_EXT,
+> 		.handleType =3D
+> VK_EXTERNAL_MEMORY_HANDLE_TYPE_HOST_ALLOCATION_BIT_EXT,
+> 		.pHostPointer =3D p,
+> 	};
+> 	VkMemoryAllocateInfo mai =3D {
+> 		.sType =3D VK_STRUCTURE_TYPE_MEMORY_ALLOCATE_INFO,
+> .pNext =3D &imp,
+> 		.allocationSize =3D size, .memoryTypeIndex =3D idx,
+> 	};
+> 	VkDeviceMemory mem;
+> 	double t =3D now_ms();
+> 	CHECK(vkAllocateMemory(dev, &mai, NULL, &mem));
+> 	double import =3D now_ms() - t;
+> 	vkFreeMemory(dev, mem, NULL);
+> 	munmap(p, size);
+> 	if (fd >=3D 0)
+> 		close(fd);
+>=20
+> 	if (prep > 0)
+> 		printf("%5zu MiB=C2=A0 %-34s import %9.1f ms=C2=A0=C2=A0 (prepare
+> %.1f ms)=C2=A0 %6.3f ms/MiB\n", mib, mode_name[m], import, prep, import /
+> mib);
+> 	else
+> 		printf("%5zu MiB=C2=A0 %-34s import %9.1f ms=C2=A0=C2=A0 %31s%6.3f
+> ms/MiB\n", mib, mode_name[m], import, "", import / mib);
+> 	fflush(stdout);
+> }
+>=20
+> int main(int argc, char **argv)
+> {
+> 	size_t max_fresh =3D argc > 1 ? strtoul(argv[1], NULL, 10) :
+> 172;
+> 	struct utsname u;
+> 	uname(&u);
+>=20
+> 	VkApplicationInfo app =3D { .sType =3D
+> VK_STRUCTURE_TYPE_APPLICATION_INFO, .apiVersion =3D VK_API_VERSION_1_3
+> };
+> 	VkInstanceCreateInfo ici =3D { .sType =3D
+> VK_STRUCTURE_TYPE_INSTANCE_CREATE_INFO, .pApplicationInfo =3D &app };
+> 	VkInstance inst;
+> 	CHECK(vkCreateInstance(&ici, NULL, &inst));
+> 	uint32_t n =3D 8;
+> 	VkPhysicalDevice devs[8];
+> 	CHECK(vkEnumeratePhysicalDevices(inst, &n, devs));
+> 	phys =3D VK_NULL_HANDLE;
+> 	for (uint32_t i =3D 0; i < n; i++) {
+> 		VkPhysicalDeviceProperties pr;
+> 		vkGetPhysicalDeviceProperties(devs[i], &pr);
+> 		if (pr.vendorID =3D=3D 0x8086) { phys =3D devs[i]; break;
+> }
+> 	}
+> 	if (!phys) { fprintf(stderr, "no Intel Vulkan device\n");
+> return 1; }
+>=20
+> 	VkPhysicalDeviceDriverProperties drv =3D { .sType =3D
+> VK_STRUCTURE_TYPE_PHYSICAL_DEVICE_DRIVER_PROPERTIES };
+> 	VkPhysicalDeviceProperties2 pr2 =3D { .sType =3D
+> VK_STRUCTURE_TYPE_PHYSICAL_DEVICE_PROPERTIES_2, .pNext =3D &drv };
+> 	vkGetPhysicalDeviceProperties2(phys, &pr2);
+> 	printf("kernel %s, %s, %s %s\n", u.release,
+> pr2.properties.deviceName, drv.driverName, drv.driverInfo);
+>=20
+> 	float prio =3D 1.0f;
+> 	VkDeviceQueueCreateInfo qci =3D { .sType =3D
+> VK_STRUCTURE_TYPE_DEVICE_QUEUE_CREATE_INFO, .queueFamilyIndex =3D 0,
+> 					.queueCount =3D 1,
+> .pQueuePriorities =3D &prio };
+> 	const char *ext[] =3D {
+> VK_EXT_EXTERNAL_MEMORY_HOST_EXTENSION_NAME };
+> 	VkDeviceCreateInfo dci =3D { .sType =3D
+> VK_STRUCTURE_TYPE_DEVICE_CREATE_INFO, .queueCreateInfoCount =3D 1,
+> 				=C2=A0=C2=A0 .pQueueCreateInfos =3D &qci,
+> .enabledExtensionCount =3D 1, .ppEnabledExtensionNames =3D ext };
+> 	CHECK(vkCreateDevice(phys, &dci, NULL, &dev));
+> 	get_host_props =3D
+> (PFN_vkGetMemoryHostPointerPropertiesEXT)vkGetDeviceProcAddr(dev,
+> "vkGetMemoryHostPointerPropertiesEXT");
+>=20
+> 	static const size_t fresh[] =3D { 16, 32, 64, 128, 172 };
+> 	for (size_t i =3D 0; i < sizeof(fresh) / sizeof(fresh[0]);
+> i++)
+> 		if (fresh[i] <=3D max_fresh)
+> 			run(MEMFD_FRESH, fresh[i]);
+> 	run(MEMFD_WRITTEN, 172);
+> 	run(MEMFD_POPULATE, 172);
+> 	run(MEMFD_POPULATE, 1024);
+> 	run(ANON_FRESH, 16);
+> 	run(ANON_FRESH, 172);
+>=20
+> 	vkDestroyDevice(dev, NULL);
+> 	vkDestroyInstance(inst, NULL);
+> 	return 0;
+> }
