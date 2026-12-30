@@ -1,63 +1,101 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798643917;
-	b=5gNxWMKMFH+Z3N+CCagzau32P2jcSMOvfnG2Qgw7VCvKSVSVlN/mDcf21U2uaq9pbpUX
-	 kVQwcBSd3mwQHVmtni6ij2HqklLua/3YNYRli+s4vPosk1N1CAV/tL0LfIp9C4djdAFZw
-	 ie+FWVaBB1cUiJtVHsQVSZ4BA0qFXEBMpsHhj8kK2aNhzBavi4GOtDh8EY036xPB878bT
-	 JdRA/3J7YXLWKjiUPVNBQ00P7vooBSMVvb8AR53Z3G8vc8TQ7QqnrUMqau4/2gvC3y0Ud
-	 mN/3VshDbbiX+ETQW0I2Flrtu++1zywu06BqbDE+f1h/PnG6TH3HNpEdku2QLn010Sg==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798643917;
-	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 In-Reply-To:References:MIME-Version:Content-Type:
-	 Content-Transfer-Encoding;
-	bh=YwnBa+ksUulb+pKTyaQK7G/DnfOn1z5wR4ekn+TzhPw=;
-	b=CpEPX5P5uya+RyhzYb7GAAuqYdFjtOtdHov9yNUXutqfAtZyEJRE96EpdX0E1rdAdd9z
-	 qZlZXNvJOUbHZB1wK8gfWZgpkg4Q08Wbvkd28yBqBo2a8aLkKQQBWFMHZjXHYKAfmVaqv
-	 rJLiIGJuH7Jn7aniulBOSjXjJUOOGEuSX+fH7aEGfOqutNQ9T5QmORnZ4GeNCIVRL6i8e
-	 iU2vtvOoLTbk9H6JofH2cZht7Gz9rFFzn52GwS80nfqnQmnXW/97oA1EAQlH/t0gJg3qf
-	 6Zv9yn5chwx7rrLZMgD8hEHmYJSwc5VnTU0ImwsHyeN2scdFjqgGlNHKPdWGcw3psGA==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=RzMd27JD;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.214.176
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1798648041;
+	b=DZNMyXITyqJYQ6tk7ia8mGtl1ZdZ+pFjGausTbK8gQEwrb1Ab2JForAgBr9lH0xuDHiZ
+	 /L5HZF9hapm9aEuoSUqIrp+cda4jBg+Myv4w+d4Vn0uojEvXkMAaS3lrI65OvvkvG4Q9+
+	 zMeGg+YDmjqCY+bQc0qSPZmZQxSGOmXOeEo8D5W2AJXsaoL9Sw4VnwPQtGe9PYOp41PWu
+	 cwBjUBEOePMAmCazpVxxQh+jSruFu2on3LghdbvDKbRPtBhatkojlzj8YpC7LXcF1q9Ki
+	 HDdWOd53i0itFaY9RlfiBAmYKGMXfNniKDPRqIc/VJwj+fYMNOf4ksyS1tnnvLnkAHQ==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798648041;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
+	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
+	 Message-ID:Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
+	bh=K74/Pntmduho8JZH4WUW2QlZYEnj3Nn+GWuBiuySo1o=;
+	b=Y5x+OvdOoix+Tjdt7oFNXDUmbvdFn2FegxnU7Na072AjCKeJApdyT+yOJl2/R+LEbhB+
+	 sfLjH4YRGhaK0W+UaXEBK+c3VNoFvHoKOp9OS0pbEy8rBWWnWpnEV8aXufhdI3jgM9Djj
+	 xNaTOAX7btC9HYKstp7Vmtid8ZsQV7p9wDKJaWa8b+fyF7KOgq8AOu+toSsbn59DuMVKM
+	 y48/cb735FA/7R6O4B0IKN1WlpTk8QVpS8YTxpwFDxDT656BpeV2hXpQ5lADOR+504L/r
+	 jXUQ7AmiJ5L4752GVxKuynfu8EO4J0qM148zOEneTausC6xLdZOooYzIL+LHWmj11cw==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=paul-moore.com;
+	spf=pass smtp.mailfrom=paul-moore.com;
+	dkim=pass header.d=paul-moore.com header.i=@paul-moore.com header.a=rsa-sha256 header.s=google header.b=TNVqFKCa;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.214.176
+Received: from mail-pl1-f176.google.com (mail-pl1-f176.google.com [209.85.214.176])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1E4BA606A683;
-	Wed, 30 Dec 2026 15:18:37 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 59D0B606A685
+	for <regressions@lists.linux.dev>; Wed, 30 Dec 2026 16:27:20 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 59D0B606A685
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=paul-moore.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=paul-moore.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=RzMd27JD
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id A1EC11F000DA;
-	Wed, 30 Dec 2026 15:18:36 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798643917;
-	bh=YwnBa+ksUulb+pKTyaQK7G/DnfOn1z5wR4ekn+TzhPw=;
-	h=Date:From:To:Cc:Subject:In-Reply-To:References;
-	b=RzMd27JDqLZGL2x4jYa7aAh4AkL6cPXDmsEffU/m4AwsXZ7lwqtpCcqU689eHbUWh
-	 Y1AXW/8xf4rksRhL9bgx0VfuCDoJlLXpHdXyWi+UahtLuEZfaAJiFcUHnZe6R4MeiQ
-	 MbAAxZrO8/Ut7LlDR2+MvKow37yYEU70xwxuEDr0YcDHso2ciWsJjrUKOvW7+2XREZ
-	 865r7U7X9TK3wiGHBXE4pKJ0DaE5yGyK3+TQoxVNXHjFANeOrwP7XS7LLufs3FfZMZ
-	 tRylIzUgKDiUCKZKeZFZmAXCocl4on6NZCq+htvtgIzpomiRxtBlPHR7UY/sPHuh9L
-	 D4e1b9Hg2Qykg==
-Date: Wed, 30 Dec 2026 07:18:35 -0800
-From: Jakub Kicinski <kuba@kernel.org>
-To: Jiayuan Chen <jiayuan.chen@linux.dev>
-Cc: James Sawyer <jamessawyer@outlook.com>, Eric Dumazet
- <edumazet@kernel.org>, Neal Cardwell <ncardwell@google.com>, Kuniyuki
- Iwashima <kuniyu@google.com>, "David S. Miller" <davem@davemloft.net>,
- Paolo Abeni <pabeni@redhat.com>, Simon Horman <horms@kernel.org>,
- "netdev@vger.kernel.org" <netdev@vger.kernel.org>,
- "regressions@lists.linux.dev" <regressions@lists.linux.dev>,
- "linux-kernel@vger.kernel.org" <linux-kernel@vger.kernel.org>
-Subject: Re: [REGRESSION] tcp: loopback throughput down 38% with 4K reads
- since d59fc95be9d0
-Message-ID: <20261230071835.2855e6bb@kernel.org>
-In-Reply-To: <64ed1d6e-91de-4a34-b322-5cf77d5eb9c1@linux.dev>
-References: <DU4P194MB29717D76C0E77493B341D365A724A@DU4P194MB2971.EURP194.PROD.OUTLOOK.COM>
-	<66eded1a-9192-43cb-aa04-5d1caba5cd4e@linux.dev>
-	<20261229144606.38012a6a@kernel.org>
-	<64ed1d6e-91de-4a34-b322-5cf77d5eb9c1@linux.dev>
+	dkim=pass (2048-bit key) header.d=paul-moore.com header.i=@paul-moore.com header.a=rsa-sha256 header.s=google header.b=TNVqFKCa
+Received: by mail-pl1-f176.google.com with SMTP id d9443c01a7336-2f59c999af7so50852945ad.2
+        for <regressions@lists.linux.dev>; Wed, 30 Dec 2026 08:27:20 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1798648040; cv=none;
+        d=google.com; s=arc-20260327;
+        b=FmBBp3CrazkG91fKpoJS9qn5dL4NLOaZqwSFgT5EVykbxh5xqvu9F4tjIiC3c5B+bq
+         VNEbJ7d32TM7Cpqo5AYu9o3mWw5cC6gJzpFaMfb/iIozi5eN8Z01nJ/KuJ2bYaQ9/U4X
+         pwW9cJTKy58eazMmhmJIKocIxpDP2ma/6TfYsoHeB7+Os5yMNHs8Unu2UXgwgsrZPmKB
+         jlxHFinLYdyjquO4ujKpNIqIKB6g3VNBX+sWTVmt0pHb2JeLJ2C5+h6diKLVjhSx2J3j
+         jVvz4Akrc3qIPBVzfT1notYKqV5SHy8s/3vTgnDU0M0S1r8+4wQRF9jmy6K2Ja9xh7mJ
+         5xjw==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
+        h=content-transfer-encoding:cc:to:subject:message-id:date:from
+         :in-reply-to:references:mime-version:dkim-signature;
+        bh=K74/Pntmduho8JZH4WUW2QlZYEnj3Nn+GWuBiuySo1o=;
+        fh=c7v3it5d46OINzp3DTgXrPn6u8GHj6Hr/hOYkjohk9g=;
+        b=g/YLPQNcMwpWKJH5MqqaObmSXor4n5DHe9/Y0qz5niejU2zZ6q1yfWnoAtNu+UWmvt
+         LVRUf4EgLpQnvFSk/qVPzLWvaxbAGd6CmjniEAYQnlv5fIDGebG3J6N45OPDmXeCerV3
+         gS77NjtLVGm9jsTCDehsIwpDSQ/gsdhBDZwOvjja+7w1p9dHFQTtCY7hteO2qsHje7tb
+         /2Km3pyXJMBSVDvGFxuYoUEDUxreIC3aAQi96U7/V2lBg6fvVJWv2iUR5obMIhMtF9vw
+         Ed9PJAW84jYHSNjge02ZMu/5HdJrLmfSQo8C8X5pc8UTAEVi3sKPmcDyW86z5Tp010Ou
+         r9sg==;
+        darn=lists.linux.dev
+ARC-Authentication-Results: i=1; mx.google.com; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=paul-moore.com; s=google; t=1798648039; x=1799252839; darn=lists.linux.dev;
+        h=content-transfer-encoding:content-type:cc:to:subject:message-id
+         :date:from:in-reply-to:references:mime-version:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=K74/Pntmduho8JZH4WUW2QlZYEnj3Nn+GWuBiuySo1o=;
+        b=TNVqFKCaKBBAxlreyB/Rmu8/uow1Op9QIo4Bi4ShriLeb+oPrxMYW6zSBLsAOfvhx7
+         zKhCQ8f6byyyQi/G6Z112AysxwcE/b6YHOzPQPB9gYSKc1oIyaasqKFwZhKRs/DfbVuT
+         /dFVXyT3f4BFrBbx9zGOjXkrBTT8Ehg0wi+DeKN0/9V8jRdf/Gt7HSPThPjgyIigKtSJ
+         49AG/a5J5Dc40nKHJA58DcoEC3LJK8+wA4HDH7sl5BZ9LWXqTJ9iL/c/V4E1w1Kj0k+b
+         RY8Gsd1fsDv9ff3su9gtThdd+fQ7AuiFzWI5aYw7Ayf8pGzA/EjOcq9TuzinTqnXf+oR
+         awIQ==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1798648040; x=1799252840;
+        h=content-transfer-encoding:content-type:cc:to:subject:message-id
+         :date:from:in-reply-to:references:mime-version:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=K74/Pntmduho8JZH4WUW2QlZYEnj3Nn+GWuBiuySo1o=;
+        b=DeXmr4yssvHM7tWg7Va+wVWfcIGW/qlQeFYpujtJGmSzIrDn2eJa2dc3MUu2LqQJYK
+         hGgL9iOFPeSL1wFa6ILaSD6aowg9GEAS6f+dDGS9yps7gX3EeQpC/SNSCvigmkWttZg9
+         z/3WeilbdlH6M8216PP7YjcW6PT5Dv8mXBKirqscfkbnFyJSRBvQk76ShxWKRtnBCUWm
+         vvWrGkRPEQlY2CLg6898zHQoomr3QYHSUpYwJaHWEvb0oq/FAnSGM9A1AXDhL1WVHedw
+         HBwkB0PnVdwWqHKPXTfjfNzRzVUUjra0+uhdmtZKQN4ynsNal0sg61/r8F5Ctbp4vLdJ
+         pCIg==
+X-Forwarded-Encrypted: i=1; AL+hErFs52jpoBeM3IWKz2Bs5MZTNIwNSDECCjAvdFqjKF2BRufUU5lZBq+tApSLdwmpLRLZkzXDl+waF8xjcg==@lists.linux.dev
+X-Gm-Message-State: AB4q+uHudIkHY/sJImfF2bsf+4fYdiVcgtxpAUKz6r3RrB6y77T/+Hb8
+	pfC47Ob0fBk/FB7dKlItiFMFR6cn3Ki7U45vDR7xiiJjcjr7NWEB3ixryo3t6b48BO3r5mtB4qw
+	99dzpa9dg6MPihStR4vBZyHzC7PjZEAtdsD8Xzaky/swyeM0JexXBgWCY
+X-Gm-Gg: AZFdTZfDb90u7hm8EiYowrCd9oYKZ5NBcIc98xJBvUIghc/eATvfYTBXff4/JAWF+wI
+	N8c3J4zMZXDjM9RmeLpP6mTzhnfzNBrdXh1oePwgHmnjLuyCqjFu9+ITglBiU3udXit7QJMz5gE
+	7URUIqViR7IXJmgKQ1ZUxacA5fVWP5XrQz2X9CFftIovVLvoaUbKklZOJ+aAJ5gM2I83M8A/g72
+	LbIliNGM5nzvdTk1ofUd82ZhFYzU/1oZ4TKRbjatOksmmsAJ8RW7ImY3hoBarlG6p0fDJlkUKKn
+	OKUDTNaLKnu8g/Zi9wsft0ABxK8m+LDvbxQKCXmjjdNmSrk1QMISUUoR06QcroBrXIRBHqstZd/
+	U1G8p/Zt4nQneyWXKhCoJfrCdb0d64DoNQjWywgEiNx9DbfHrOhBCznc8K5iQx244OrZ3AcH+0S
+	GyI74pl/k046G2+3wpHtsNm26U0FY3HAjCckBebNjmmuLimkiupw==
+X-Received: by 2002:a17:90b:5606:b0:3bc:1581:1bb5 with SMTP id
+ 98e67ed59e1d1-3bc15811df6mr15802720a91.65.1798648039383; Wed, 30 Dec 2026
+ 08:27:19 -0800 (PST)
 X-Mailing-List: regressions@lists.linux.dev
 List-Id: <regressions.lists.linux.dev>
 List-Post: <mailto:regressions@lists.linux.dev>
@@ -67,131 +105,129 @@ List-Unsubscribe: <mailto:regressions+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:regressions+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=US-ASCII
-Content-Transfer-Encoding: 7bit
+References: <20261230130025.11225-1-danishkhateeb03@gmail.com>
+In-Reply-To: <20261230130025.11225-1-danishkhateeb03@gmail.com>
+From: Paul Moore <paul@paul-moore.com>
+Date: Wed, 30 Dec 2026 11:27:06 -0500
+X-Gm-Features: Aa3M54rzIp6knKYFRN3y5fIydQ_hh8005yCnkUNj0QzduPqTVJbu-L_UGqxA5-8
+Message-ID: <CAHC9VhRq0Q3xXzY0ov+d4tZf=PBkR25rGPNJMF=DzraPWec0Ow@mail.gmail.com>
+Subject: Re: [PATCH v2 1/2] selinux: don't check setfcap when creating a
+ nested user namespace
+To: Danish Khateeb <danishkhateeb03@gmail.com>
+Cc: Stephen Smalley <stephen.smalley.work@gmail.com>, 
+	John Johansen <john.johansen@canonical.com>, Georgia Garcia <georgia.garcia@canonical.com>, 
+	=?UTF-8?B?T25kcmVqIE1vc27DocSNZWs=?= <omosnacek@gmail.com>, 
+	=?UTF-8?B?TWlja2HDq2wgU2FsYcO8bg==?= <mic@digikod.net>, 
+	Christian Brauner <brauner@kernel.org>, Serge Hallyn <serge@hallyn.com>, 
+	Bradley Morgan <bradley.morgan@linux.dev>, "Dr. David Alan Gilbert" <linux@treblig.org>, 
+	Adam Williamson <adamwill@fedoraproject.org>, selinux@vger.kernel.org, 
+	apparmor@lists.ubuntu.com, linux-security-module@vger.kernel.org, 
+	regressions@lists.linux.dev, linux-kernel@vger.kernel.org
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
 
-On Wed, 30 Dec 2026 12:19:46 +0800 Jiayuan Chen wrote:
-> >> +       inq -= min_t(int, inq, inet_csk(sk)->icsk_ack.rcv_mss);
-> >>         copied -= inq;
-> >>         if (copied <= tp->rcvq_space.space)
-> >>                 goto new_measure;  
-> > 
-> > I was hoping to take a closer look but seems like that's not happening..
-> > 
-> > Does this work for all local connections or mostly for loopback because
-> > loopback has 64k MTU / MSS?  Similar thing happens on veth which is much  
-> 
-> veth with the default MTU is not affected, sk_rcvbuf grows fine there.
-> If I raise the veth MTU to 65535 it stalls the same way as lo, and lo
-> with TCP_MAXSEG <= 32K does not stall. So the problem is the 64k MSS,
-> not loopback.
+On Wed, Dec 30, 2026 at 8:00=E2=80=AFAM Danish Khateeb
+<danishkhateeb03@gmail.com> wrote:
+>
+> Since commit 2397c70f7645 ("userns: Let LSMs deny the CAP_SETFCAP
+> snapshot for mapping uid 0"), creating a user namespace asks the LSMs for
+> CAP_SETFCAP, and if they deny it, the namespace can't map uid 0.
 
-I should have mentioned - the problems I was seeing were related to
-mismatched MTUs and poor scaling_ratio. Off the top of my head outside
-those conditions we just hit the initial DRS threshold of 10 MSS and
-we're off to the races.
+Looking at this quickly I don't really like the special casing with
+CAP_OPT_USERNS_CREATE in the SELinux code.  (Re)reading commit
+2397c70f7645 and the motivation in the description, I think the best
+option now is to revert 2397c70f7645 and find a different way to
+handle this.
 
-> > more likely to have a normal MTU and IDK if single MSS is going to work
-> > there?  
-> 
-> tcp_rcv_space_adjust() runs on every read and sizes sk_rcvbuf from how
-> fast the application reads. About once per RTT it does:
-> 
-> 	  copied = bytes read since the last check
-> 	  inq    = bytes still in the receive queue
-> 	  if (copied - inq > rcvq_space.space)
-> 			  grow sk_rcvbuf, rcvq_space.space = copied - inq
-> 
-> So if the reader took more than the largest amount seen so far, it is
-> fast and the buffer grows. If not, or if data is left in the queue, the
-> reader is seen as the bottleneck and nothing changes.
-> 
-> With a 1448 MSS rcvq_space.space starts at 14480, far below the window,
-> so the check passes and sk_rcvbuf grows from there.
-> 
-> With a 64k MSS it starts at one MSS, 65483, which is most of the
-> window. The sender caps its segments to half of the window
-> (tcp_bound_to_half_wnd()), so the receive queue only ever holds one or
-> two segments. At least one of them is still queued when the check is
-> done, so copied - inq is about half of the window at best and most of
-> the time does not reach rcvq_space.space.
+> Existing policies never had to allow that.  In Fedora, xdm_t can create
+> user namespaces and has cap_userns { sys_admin }, but not setfcap, so
+> bubblewrap fails there:
+>
+>   bwrap: setting up uid map: Operation not permitted
+>
+> "bwrap --dev" maps the user to uid 0 in one namespace, and then maps that
+> uid 0 back to the user in a second one.  It has all capabilities in the
+> first one, so this used to work.  GTK loads images in such a sandbox, so
+> lightdm-gtk-greeter aborts and there is no login screen.  The check isn't
+> audited, so nothing is logged either.
+>
+> Only skip it if the parent isn't the initial user namespace, so that root
+> without setfcap still can't map uid 0.
+>
+> Fixes: 2397c70f7645 ("userns: Let LSMs deny the CAP_SETFCAP snapshot for =
+mapping uid 0")
+> Reported-by: "Dr. David Alan Gilbert" <linux@treblig.org>
+> Closes: https://lore.kernel.org/all/ayr3aPtaYJyujvp4@gallifrey/
+> Signed-off-by: Danish Khateeb <danishkhateeb03@gmail.com>
+> ---
+>
+> Notes:
+>     v2:
+>     - Only skip the check if the parent isn't init_user_ns. With v1, root=
+ in a
+>       domain without setfcap could map uid 0 again, like before 2397c70f7=
+645.
+>       Found by Sashiko.
+>     - I didn't add the Reviewed-by tags for v1, because the check has cha=
+nged.
+>
+>     v1: https://lore.kernel.org/all/20261225024254.88465-1-danishkhateeb0=
+3@gmail.com/
+>
+>     Serge: I kept CAP_OPT_USERNS_CREATE, because SELinux needs it to tell=
+ this
+>     check from a normal CAP_SETFCAP one. If you'd rather do it another wa=
+y, I
+>     can change it.
+>
+>     Reverting 2397c70f7645 would fix this too, but then a task that Landl=
+ock
+>     denies CAP_SETFCAP (new in 7.5) could still map uid 0. With this seri=
+es
+>     that is still refused.
+>
+>     2397c70f7645 is marked for stable. If it gets backported, it needs th=
+is
+>     series and 8db7265b44a2, which adds CAP_OPT_USERNS_CREATE.
+>
+>     Tested in a VM with Fedora 45 (selinux-policy 45.23-1, enforcing) and
+>     a79543c10b20, with KASAN and lockdep:
+>
+>                                       before    v1      v2
+>       lightdm login screen            missing   shown   shown
+>       in xdm_t, as user lightdm:
+>         bwrap --unshare-all --dev     EPERM     ok      ok
+>         unshare -r unshare -r         EPERM     ok      ok
+>       in xdm_t, as root:
+>         unshare -r                    EPERM     ok      EPERM
+>
+>     The namespaces setfcap_test selftest passes, and the results of Landl=
+ock's
+>     cap_test are the same before and after.
+>
+>     An LLM was used to help with this patch.
+>
+>  security/selinux/hooks.c | 4 ++++
+>  1 file changed, 4 insertions(+)
+>
+> diff --git a/security/selinux/hooks.c b/security/selinux/hooks.c
+> index 54bec0ff7680..1b105d705fbc 100644
+> --- a/security/selinux/hooks.c
+> +++ b/security/selinux/hooks.c
+> @@ -2261,6 +2261,10 @@ static int selinux_capset(struct cred *new, const =
+struct cred *old,
+>  static int selinux_capable(const struct cred *cred, struct user_namespac=
+e *ns,
+>                            int cap, unsigned int opts)
+>  {
+> +       /* Policies that allow creating user namespaces may lack setfcap.=
+ */
+> +       if ((opts & CAP_OPT_USERNS_CREATE) && ns !=3D &init_user_ns)
+> +               return 0;
+> +
+>         return cred_has_capability(cred, cap, opts, ns =3D=3D &init_user_=
+ns);
+>  }
 
-Yes, but IMHO the problem is that we count the "just arrived" data as
-"reader not keeping up". I've seen it playing around with veth with
-mismatched MTU & scaling_ratio depressed by attaching XDP.
-
-> So the diff ignores one rcv_mss in inq. With a small MSS that is 1448
-> bytes, far less than the window, so it changes almost nothing, but
-> nothing needs fixing there. With a 64k MSS it is the one segment that
-> is always queued, and the check can pass again.
-> 
-> 
-> It is a heuristic, but tcp_rcv_space_adjust is heuristic too......
-
-Yes, and I hate them. We should probably wait for Eric to come back
-and tell us what to do.
-
-FWIW I have this queued waiting for a coworker to test:
-
---->8-----
-
-Subject: tcp: keep rcvq_space below window_clamp after scaling_ratio update
-
-When tcp_measure_rcv_mss() lowers scaling_ratio, it also lowers
-rcvq_space.space (since commit f5da7c45188e ("tcp: adjust rcvq_space
-after updating scaling ratio")). A window-limited sender can't deliver
-more than window_clamp per RTT, which tcp_rcv_space_adjust() needs
-to grow the buffer. DRS never starts and sk_rcvbuf stays at tcp_rmem[1].
-
-To reproduce we used two hosts 160 ms apart, MTU 9000 receiver,
-1500 sender, rcv_wscale 7. We installed a XDP_PASS program
-on bnxt to depress the scaling_ratio.
-
-Around half of the time sk_rcvbuf grows within first two RTTs,
-but half of the time it's still stuck at the initial 128kB
-when the test ends (after 64 RTTs).
-
-Note that the advertised window is rounded up to rcv_wscale
-so higher the scale the less likely the issue is to occur.
-Unfortunately, 1500 MTU segment per page ends up with
-a neat scaling_ratio of 84 (33%). tcp_rmem[1] of 128kB
-gives us a wclamp of 43008. That's divisible by 2048
-so we won't see any rounding "luck" up to wscale of 12
-(tcp_rmem[2] >= 128 MiB).
-
-Keep rcvq_space.space one segment below window_clamp, so that a full
-window delivered in one RTT is enough to start growing the buffer.
-Full segment of headroom avoids the issue reoccuring if sender
-wants to only send full segments (we mean: clamp - 1 - (mss - 1)).
-
-[...]
----
- net/ipv4/tcp_input.c | 10 ++++++++--
- 1 file changed, 8 insertions(+), 2 deletions(-)
-diff --git a/net/ipv4/tcp_input.c b/net/ipv4/tcp_input.c
-index ac236ec958a8..a0ab7afb152e 100644
---- a/net/ipv4/tcp_input.c
-+++ b/net/ipv4/tcp_input.c
-@@ -284,12 +284,18 @@ static void tcp_measure_rcv_mss(struct sock *sk, const struct sk_buff *skb)
- 
- 			if (old_ratio != tcp_sk(sk)->scaling_ratio) {
- 				struct tcp_sock *tp = tcp_sk(sk);
-+				u32 seg, cap;
- 
- 				val = tcp_win_from_space(sk, sk->sk_rcvbuf);
- 				WRITE_ONCE(tp->window_clamp, val);
- 
--				if (tp->window_clamp < tp->rcvq_space.space)
--					tp->rcvq_space.space = tp->window_clamp;
-+				/* "Round down" to full segments. */
-+				cap = tp->window_clamp;
-+				seg = min_t(u32, len, tp->advmss);
-+				if (cap > seg)
-+					cap -= seg;
-+				if (tp->rcvq_space.space > cap)
-+					tp->rcvq_space.space = cap;
- 			}
- 		}
- 		icsk->icsk_ack.rcv_mss = min_t(unsigned int, len,
--- 
-2.98.0
+--=20
+paul-moore.com
