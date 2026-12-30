@@ -1,63 +1,54 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=95.215.58.202
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798602164;
-	b=jguvURB2R/kVEIHtMrhv7vkpVZF4c/4NvfQ/J3kVYtfB+X8c52tcQXeT9+MTL97F/PW9
-	 1+nWi+o4cgYhhM46btl2dfiWvSHFVTgYWAs9SQWtsPqHuLTTTGZ7yxfabCIWCBMwof117
-	 os8d1JtM6Sfb/E96B7X1EDwViuzuOJJHpMMQHE5fRrAHFWrOSP0J6lmR0k645qGRSCuhX
-	 uJfQ/yG03xGQ3o+niJrHpDPsdG215tTKeJ+1sICHAwJTzcx3XJsm5Ma9C9hBD0VTIoYAR
-	 NxqrDsRcyepl3m9NOMeUBxKTETMif1a4iCgudvK6o4O5ytlmsVFyZJmI9GJswYil+9Q==
+	t=1798604400;
+	b=Z8cdA/uZRbh5eI6ksfp4JBknYVY05jCn1muYnMR+yJeUaxGZsbWKYX6h/5PVV4N3ZlvW
+	 jIEiIPcl1DDtLgkVIoA6RQOjfuv7gXy6hLWuUKizrQHMWoZ0naNwDUnus0upb16knEuBr
+	 Rxk8wiosETiOXhGYDJaDtEN9DrcpiquvwuyNPQbzoijZ2bDFdEvIeLYATFSKEQbCWnzzU
+	 NB0ia0GrwJy4zXEQJoD/u5+n2A4wqpQEqYjOqPF/wetkYFGY6ghORPTeHY8GBow9fdl+W
+	 MXTx9kPXMkOWv50dog0fg0dFQtbI53wCVplA8ypspMvf7HyqmxGCzLdnZGfe+RlUUvQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798602164;
-	h=Received:DKIM-Signature:Subject:From:To:Cc:Date:Message-ID:
-	 In-Reply-To:References:X-sashiko-severity:Content-Type:
-	 Content-Transfer-Encoding:MIME-Version;
-	bh=xIuQS2MbCGXflAjMMRfyFXm1YIN9RZSTrzy9uNN4Y68=;
-	b=I5giDq7RdfdXiNoBeZMM5yxyMF4gU4sW/0SrFXSr+acy72+HVqDV0yP1EmWPHKHZiJEl
-	 oJz+uqbCLkR2loLA9klmOEr4rzR8ULwNcD8uVuepZY/yQyp9eigd7tJSa7dMsI2l1kDZp
-	 xVGM8OgHVm7wNZt4uIn0pcT3meG75YVKvKp7ad8lo2oKOioKghbPKPnpeQu8J+w4ywwdx
-	 S7Fx+kJOgiGu9jk1Mtr/OseGXuPUF2w/dxEMcx0dsTFqYqdThEMeosdIDAdLi9T2WvPP1
-	 5r2hcERZqORxuJ+VGRB1+PzW++SKAvNgRC7tVGgLKFuOqtP0svpZXwfNe8+6RF+2O7Q==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798604400;
+	h=DMARC-Filter:X-Envelope-To:DKIM-Signature:X-Envelope-To:Received:
+	 X-Mizu-Trace-ID:X-Migadu-Flow:Message-ID:Date:MIME-Version:User-Agent:
+	 Subject:To:Cc:References:From:In-Reply-To:Content-Type:
+	 Content-Transfer-Encoding;
+	bh=IPMH2GR0q2a2jNMbxFgcJDfQrsfcDoqeOdWXkHdcoEA=;
+	b=KQcnmit1KJkNnsU6RPSbVO4GMIARloSq1pLNjrgZ1Bn98GTcYWsNKbi/+hFvS0QlEx7X
+	 RENR+tah81CPSnPUJPHMRNYMPMN461RDU7vVFFpa1b8mTZBIUmWQNiH/M829c0PD/AoAw
+	 jHazzfAFDREwbFs7S9mEpJRiXFBSud0GakWTqHwr4VKnBKSBZphxs1UBMyXzD7ewFW5U5
+	 E87AWqgh7oVZGmPXyfgNLv2g301HLzJev0bk8wGK+Rri2vhLo2nS4er1WqhuRqZQ5JhFC
+	 Nl+aAcE4bKTz2WIRBT1rfaLPFbBzdMrqOtn2LrLUhy1GY+VaWtoDs66IOAI4QIJoIWw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=i41ft7kT;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=linux.dev;
+	spf=pass smtp.mailfrom=linux.dev;
+	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=tZ63Np2r;
+	arc=none smtp.remote-ip=95.215.58.202
+Received: from out-202.mta1.migadu.com (out-202.mta1.migadu.com [95.215.58.202])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4A333606A31F;
-	Wed, 30 Dec 2026 03:42:43 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8788F606A335
+	for <regressions@lists.linux.dev>; Wed, 30 Dec 2026 04:19:58 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 8788F606A335
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.dev
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.dev
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=i41ft7kT
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id DC2DA1F000DB;
-	Wed, 30 Dec 2026 03:42:42 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798602163;
-	bh=xIuQS2MbCGXflAjMMRfyFXm1YIN9RZSTrzy9uNN4Y68=;
-	h=Subject:From:To:Cc:Date:In-Reply-To:References;
-	b=i41ft7kTq7nS5+jISWXfUpJUvcmHky59x3VxrLQ+mrCWfL00P5OvrqIZqFNYUJ7Aa
-	 gs6vbPL4Uu0KxI1BkrYmfbaffAuoeYGhfFqIzFrcnxh7/XAe6N90a5ExC9o5Wmu/Wx
-	 8MeDkd3y50AwU4YfkDSUrfVt/5h/WtAYE18Afy+JS7EUVDmqyazDtui97onJY/pIZ3
-	 JIbQPOiBIkCwOWbr5SuHdo7Jy3A4sa2fQwpK1K8K9vGa1cKDtZJlQ0z6JdGeqTWDBm
-	 rueJs+P4Pd4mdVUJcY8Pak57TJtsc+ij8Rv5IUn34Zo5NaaZ95KmtnEzMwArZbfSOK
-	 nZhQqwi9S6cOA==
-Subject:
- Re: [PATCH net v2] udp: gso: Fix checksums of tunneled GSO_PARTIAL packets
-From: netdev-bot+sashiko@kernel.org
-To: danishkhateeb03@gmail.com
-Cc: willemb@google.com, davem@davemloft.net, edumazet@kernel.org,
- kuba@kernel.org, pabeni@redhat.com, horms@kernel.org, andrew+netdev@lunn.ch,
- gal@nvidia.com, alice.kernel@fastmail.im, alexanderduyck@fb.com,
- daniel.zahka@gmail.com, anthony.l.nguyen@intel.com, sonunix@gmail.com,
- kernel-team@meta.com, netdev@vger.kernel.org,
- intel-wired-lan@lists.osuosl.org, regressions@lists.linux.dev,
- stable@vger.kernel.org
-Date: Wed, 30 Dec 2026 03:42:42 +0000
-Message-ID: <179860216244.2435140.9791820808404960681@kernel.org>
-In-Reply-To: <20261226032603.36997-1-danishkhateeb03@gmail.com>
-References: <20261226032603.36997-1-danishkhateeb03@gmail.com>
-X-sashiko-severity: Medium
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 8bit
+	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=tZ63Np2r
+X-Envelope-To: regressions@lists.linux.dev
+DKIM-Signature: a=rsa-sha256; bh=nB3eQLaWD2OAmfGp2YsCnvPjZJsP0YdRirN7pKNA0Ck=;
+ c=simple/simple; d=linux.dev;
+ h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
+ t=1798604396; v=1; x=1799209196;
+ b=tZ63Np2r07I/UH3Sl5GiImCiKkQbjz/FvgljEtupXIazW4r7MRU1fyeFPdo4QGSQWm0g6I1r
+ 00LD1g6/Uuq7ML6imiPtQ4Aw8LeaqrEtP6zNs/6f08+5KGaQtmp9D0OCYJ1b36Lpd0+y4HltJAy
+ I67YafiLdxRdQPj3ONU/yTBg=
+X-Envelope-To: regressions@lists.linux.dev
+Received: by smtp.migadu.com with ESMTPS id 45a46c730d6b8d6c;
+	Wed, 30 Dec 2026 04:19:56 +0000
+X-Mizu-Trace-ID: 45a46c730d6b8d6c
+X-Migadu-Flow: FLOW_OUT
+Message-ID: <64ed1d6e-91de-4a34-b322-5cf77d5eb9c1@linux.dev>
+Date: Wed, 30 Dec 2026 12:19:46 +0800
 X-Mailing-List: regressions@lists.linux.dev
 List-Id: <regressions.lists.linux.dev>
 List-Post: <mailto:regressions@lists.linux.dev>
@@ -67,194 +58,85 @@ List-Unsubscribe: <mailto:regressions+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:regressions+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
+User-Agent: Mozilla Thunderbird
+Subject: Re: [REGRESSION] tcp: loopback throughput down 38% with 4K reads
+ since d59fc95be9d0
+To: Jakub Kicinski <kuba@kernel.org>
+Cc: James Sawyer <jamessawyer@outlook.com>, Eric Dumazet
+ <edumazet@kernel.org>, Neal Cardwell <ncardwell@google.com>,
+ Kuniyuki Iwashima <kuniyu@google.com>, "David S. Miller"
+ <davem@davemloft.net>, Paolo Abeni <pabeni@redhat.com>,
+ Simon Horman <horms@kernel.org>,
+ "netdev@vger.kernel.org" <netdev@vger.kernel.org>,
+ "regressions@lists.linux.dev" <regressions@lists.linux.dev>,
+ "linux-kernel@vger.kernel.org" <linux-kernel@vger.kernel.org>
+References: <DU4P194MB29717D76C0E77493B341D365A724A@DU4P194MB2971.EURP194.PROD.OUTLOOK.COM>
+ <66eded1a-9192-43cb-aa04-5d1caba5cd4e@linux.dev>
+ <20261229144606.38012a6a@kernel.org>
+From: Jiayuan Chen <jiayuan.chen@linux.dev>
+In-Reply-To: <20261229144606.38012a6a@kernel.org>
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 7bit
 
-Thank you for your contribution! Sashiko AI review found 2 potential
-issue(s) to consider.
 
-Critical: 0 · High: 0 · Medium: 1 (1) · Low: 1
 
-If you believe none of the issues are legitimate, please reply to each
-issue of Medium severity or higher and explain why the AI is wrong.
-If any of them are legitimate and you plan to respin, please let patchwork
-know by including "pw-bot: cr" as a separate line at the end of your reply
-(one such reply per series is enough).
+On 12/30/26 6:46 AM, Jakub Kicinski wrote:
+> On Mon, 28 Dec 2026 20:52:16 +0800 Jiayuan Chen wrote:
+>> possible solution is that we ignore one mss in inq.
+>>
+>>
+>> diff --git a/net/ipv4/tcp_input.c b/net/ipv4/tcp_input.c
+>> index ac236ec958a8..e21f5fc22f9e 100644
+>> --- a/net/ipv4/tcp_input.c
+>> +++ b/net/ipv4/tcp_input.c
+>> @@ -1021,6 +1021,7 @@ void tcp_rcv_space_adjust(struct sock *sk)
+>>         copied = tp->copied_seq - tp->rcvq_space.seq;
+>>         /* Number of bytes in receive queue. */
+>>         inq = tp->rcv_nxt - tp->copied_seq;
+>> +       inq -= min_t(int, inq, inet_csk(sk)->icsk_ack.rcv_mss);
+>>         copied -= inq;
+>>         if (copied <= tp->rcvq_space.space)
+>>                 goto new_measure;
+> 
+> I was hoping to take a closer look but seems like that's not happening..
+> 
+> Does this work for all local connections or mostly for loopback because
+> loopback has 64k MTU / MSS?  Similar thing happens on veth which is much
 
-New issues:
-- [Medium] The patch is tagged Cc: stable but silently depends on
-  335a0378a755 ("net: gso: clear the GSO state of the last output…
-- [Low] In __udp_gso_segment() (net/ipv4/udp_offload.c:586-587 and
-  617-618), the patch assigns the 32-bit aggregate length `len` to the…
+veth with the default MTU is not affected, sk_rcvbuf grows fine there.
+If I raise the veth MTU to 65535 it stalls the same way as lo, and lo
+with TCP_MAXSEG <= 32K does not stall. So the problem is the 64k MSS,
+not loopback.
 
-Pre-existing issues:
-- [Medium] This problem wasn't introduced by this patch, but
-  __skb_udp_tunnel_segment() (net/ipv4/udp_offload.c:200-204 and…
+> more likely to have a normal MTU and IDK if single MSS is going to work
+> there?
 
---
+tcp_rcv_space_adjust() runs on every read and sizes sk_rcvbuf from how
+fast the application reads. About once per RTT it does:
 
-udp: gso: Fix checksums of tunneled GSO_PARTIAL packets
+	  copied = bytes read since the last check
+	  inq    = bytes still in the receive queue
+	  if (copied - inq > rcvq_space.space)
+			  grow sk_rcvbuf, rcvq_space.space = copied - inq
 
-This commit makes the UDP checksum of a GSO_PARTIAL skb cover the whole skb
-again instead of a single segment, and uses skb->len rather than uh->len as
-the old length. Only GSO_PARTIAL outputs keep a one-segment uh->len, other GSO
-outputs go back to the full length. The mpnic driver is adjusted to match.
+So if the reader took more than the largest amount seen so far, it is
+fast and the buffer grows. If not, or if data is left in the queue, the
+reader is seen as the bottleneck and nothing changes.
 
-Closes: https://lore.kernel.org/netdev/CAMTpurBvr-ebHNMB-KF_JD9O2sWL6ydvoqB45uVw8cfZcA4eRA@mail.gmail.com/
+With a 1448 MSS rcvq_space.space starts at 14480, far below the window,
+so the check passes and sk_rcvbuf grows from there.
 
-> diff --git a/net/ipv4/udp_offload.c b/net/ipv4/udp_offload.c
-> index 8c77f6f95fb1a..efd69bf2836a7 100644
-> --- a/net/ipv4/udp_offload.c
-> +++ b/net/ipv4/udp_offload.c
+With a 64k MSS it starts at one MSS, 65483, which is most of the
+window. The sender caps its segments to half of the window
+(tcp_bound_to_half_wnd()), so the receive queue only ever holds one or
+two segments. At least one of them is still queued when the check is
+done, so copied - inq is about half of the window at best and most of
+the time does not reach rcvq_space.space.
 
-[ ... ]
+So the diff ignores one rcv_mss in inq. With a small MSS that is 1448
+bytes, far less than the window, so it changes almost nothing, but
+nothing needs fixing there. With a 64k MSS it is the one segment that
+is always queued, and the check can pass again.
 
-> @@ -545,6 +546,12 @@ struct sk_buff *__udp_gso_segment(struct sk_buff *gso_skb,
->  						  ip_hdr(gso_skb)->daddr, 0);
->  	}
->  
-> +	/* The checksum covers the whole skb, but after GSO_PARTIAL, uh->len is
-> +	 * the length of one segment.
-> +	 */
-> +	partial = csum_sub(csum_unfold(udp_hdr(gso_skb)->check),
-> +			   (__force __wsum)htonl(gso_skb->len));
-> +
 
-[Severity: Medium]
-This is a pre-existing issue and was not introduced by this patch, but can
-__skb_udp_tunnel_segment() in net/ipv4/udp_offload.c still produce a wrong
-outer UDP checksum when a tunnel skb that already went through GSO_PARTIAL is
-segmented again in software?
-
-With SKB_GSO_UDP_TUNNEL_CSUM set, the first pass writes a one-segment uh->len
-and stores a finished checksum:
-
-	if (gso_partial && skb_is_gso(skb)) {
-		udp_set_len_short(uh, skb_shinfo(skb)->gso_size +
-				  SKB_GSO_CB(skb)->data_offset +
-				  skb->head - (unsigned char *)uh);
-	...
-	if (skb->encapsulation || !offload_csum) {
-		uh->check = gso_make_checksum(skb, ~uh->check);
-
-The second pass then treats that finished checksum as a pseudo-header sum
-covering uh->len:
-
-	if (skb_shinfo(skb)->gso_type & SKB_GSO_PARTIAL)
-		partial = (__force __wsum)uh->len;
-	else
-		partial = (__force __wsum)htonl(skb->len);
-	partial = csum_sub(csum_unfold(uh->check), partial);
-
-and gso_make_checksum() folds it in again. Using skb->len there, as this hunk
-does in __udp_gso_segment(), would not be enough, since the stored value is no
-longer a pseudo-header sum.
-
->From reading the code, one possible path is bnxt_vf_rep_xmit() in
-drivers/net/ethernet/broadcom/bnxt/bnxt_vfr.c. The representor copies
-gso_partial_features from the PF but not its segment limit, and passes the skb
-on without clearing the tunnel GSO flags:
-
-bnxt_vf_rep_xmit()
-  dev_queue_xmit()        (PF limited to 64 segments when
-                           BNXT_FLAG_UDP_GSO_CAP is absent)
-    software GSO
-      __skb_udp_tunnel_segment()
-
-This path has not been run.
-
-The notes below the --- line say that this outer checksum is still wrong with
-and without the patch, but the changelog doesn't mention it. Could the
-limitation be described in the changelog, given the subject "Fix checksums of
-tunneled GSO_PARTIAL packets"?
-
->  	skb_pull(gso_skb, sizeof(*uh));
->  
->  	/* clear destructor to avoid skb_segment assigning it to tail */
-> @@ -573,7 +580,12 @@ struct sk_buff *__udp_gso_segment(struct sk_buff *gso_skb,
->  
->  	/* compute checksum adjustment based on old length versus new */
->  	newlen = sizeof(*uh) + mss;
-> -	check = csum16_add(csum16_sub(uh->check, uh->len), htons(newlen));
-> +	if (skb_is_gso(segs))
-> +		mss *= skb_shinfo(segs)->gso_segs;
-> +	len = sizeof(*uh) + mss;
-> +	if (!(skb_shinfo(segs)->gso_type & SKB_GSO_PARTIAL))
-> +		newlen = len;
-
-[Severity: Low]
-Should newlen in __udp_gso_segment() (net/ipv4/udp_offload.c) be an unsigned
-int now that the 32-bit len is assigned to it, both here and for the trailing
-segment after the loop?
-
-newlen is still a u16, so a GSO output without SKB_GSO_PARTIAL and with a UDP
-length of 65536 or more would have its length truncated. For example, 66008
-would become 472.
-
-The truncation also happens before the range check in udp_set_len_short(), so
-the warning could not fire:
-
-	DEBUG_NET_WARN_ON_ONCE(len >= GRO_LEGACY_MAX_SIZE);
-	uh->len = htons(len);
-
-udp_set_len() encodes such oversized lengths as 0 instead.
-
-This would need a UDP_L4 GSO skb over 64K with a frag_list that is split into
-outputs of 64K or more. No in-tree path that builds one was found, so this is
-a consistency question rather than a demonstrated failure.
-
-> +	check = ~csum_fold(csum_add(partial, (__force __wsum)htonl(len)));
->  
->  	for (;;) {
->  		if (copy_dtor) {
-> @@ -601,9 +613,10 @@ struct sk_buff *__udp_gso_segment(struct sk_buff *gso_skb,
->  	/* Unless skb fits perfectly as GSO_PARTIAL, the trailing
->  	 * segment may not be full MSS, account for that in the checksum
->  	 */
-> -	if (!skb_is_gso(seg))
-> -		newlen = skb_tail_pointer(seg) - skb_transport_header(seg) + seg->data_len;
-> -	check = csum16_add(csum16_sub(uh->check, uh->len), htons(newlen));
-> +	len = skb_tail_pointer(seg) - skb_transport_header(seg) + seg->data_len;
-> +	if (!(skb_shinfo(seg)->gso_type & SKB_GSO_PARTIAL))
-> +		newlen = len;
-
-[Severity: Medium]
-Does this check in __udp_gso_segment() (net/ipv4/udp_offload.c) depend on
-335a0378a755 ("net: gso: clear the GSO state of the last output segment")?
-
-The patch is tagged for stable, but that commit isn't listed as a
-prerequisite, and it has neither a Fixes nor a stable tag itself.
-
-In this tree, skb_segment() in net/core/skbuff.c clears gso_type on a tail of
-one MSS or less:
-
-	if (tail->len - doffset <= gso_size)
-		skb_gso_reset(tail);
-
-Before 335a0378a755 it only cleared gso_size:
-
-	if (tail->len - doffset <= gso_size)
-		skb_shinfo(tail)->gso_size = 0;
-
-On such a tree SKB_GSO_PARTIAL stays set in the gso_type of the tail. The old
-skb_is_gso(seg) test handled that case, but with the new test newlen would
-keep the one-segment value of 8 + gso_size.
-
-For example, with gso_size 1200 and 3 * 1200 + 500 bytes of payload, wouldn't
-the 508 byte tail datagram be sent with uh->len = 1208 and be dropped by the
-receiver as truncated?
-
-Would it make sense to test both conditions:
-
-	if (!skb_is_gso(seg) ||
-	    !(skb_shinfo(seg)->gso_type & SKB_GSO_PARTIAL))
-		newlen = len;
-
-or to list 335a0378a755 as a stable prerequisite? The stable trees themselves
-were not checked for this.
-
-> +	check = ~csum_fold(csum_add(partial, (__force __wsum)htonl(len)));
->  
->  	udp_set_len_short(uh, newlen);
->  	uh->check = check;
-
--- 
-Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20261226032603.36997-1-danishkhateeb03%40gmail.com
+It is a heuristic, but tcp_rcv_space_adjust is heuristic too......
