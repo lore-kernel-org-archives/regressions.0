@@ -1,57 +1,87 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=84.255.244.189
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.214.182
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798713179;
-	b=hDNKwA7C9qbXzlRRZ5+RkRfRZKKzrKArCHnwhg+cUtb2iE1iQM3U8/N0oN3CTUjMY8UB
-	 drcVrONUux0g985yfEMTH0FSIIJUMEGkfI8EsDVmgX6WAyOEhieeIH+DIZ5aQssondZw/
-	 KxnCB1w391EVO40tR/20KqkN4oG9st7w6lbXvPrRg8qYehL+VIqdnDjkhlemtHyKZBEd0
-	 jBGUUhN1nYclZkKG58UyW1EJoqW4w4HyYYXXSfhrZLWN38L5EV+rKJMiyUlPegey8aH9C
-	 n7Oy48htd/rUEfyXjWwTXtNrsMmXWjkXwzms5i1HW/i00RcQwGhMxaw0xSG7DFmemmA==
+	t=1798713821;
+	b=LfaTd3LJLfW0c6b9WuJCYr/jtsF89QX9jueBZvl+UkGR2ArVCj/q+iZSKIeAazlD7/86
+	 sCgDjXtPzjOVzRxOCvze4m1LGbH/pTkpTmkQL668m7R0gc490LWdDxO1KRpjkXgMSBalV
+	 73/wm2BE723pr6n7YBI4gQKiABBtyS/EjXerXwO9+nhm2G7ezt2uk1bjVzjjdqOv3EeKk
+	 VSCkFCbmtCuO7O6GBhCJjZmVvtZW8qvDRj4ysYDEvBe/u0X2toJGbz7PrjHBij2oRVyJS
+	 beOIAEpL6kgkUNnw5JMIBpJgdLgQSSv+2pZIb7b67oND166UuAP5vxvzDLJ9crtApyQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798713179;
-	h=DMARC-Filter:DKIM-Signature:Received:From:To:Cc:Subject:Date:
-	 Message-ID:X-Mailer:MIME-Version:Content-Type:
-	 Content-Transfer-Encoding:X-Greylist:X-Virus-Scanned:X-Virus-Status;
-	bh=PIq1/OAdxAXzX1vMpsB8qMRn2WoccBM6eE1ATv/Cn4k=;
-	b=00WffFylZn5fT2XrHonCe0Lw8qJwXB0wY3whNLbUN4QlxJRTVsANzD5u1JfqNsupXrUm
-	 VTUnoej+MHMfnVNqHl6Lz9ztHR5oiEXcJxQGeFe0QR/4UhrZ3coUxAi2VsPOqAznO4ZH2
-	 4emaFWtGo4HCMB94u0HUUDrzvGJxKISMtCbJGIZJzVZHY3L4+00vvWKJqGTTm3sr9LZA9
-	 vfkYW0EA//7OeZsSNIZmHejUG/gsCcSr+LDbpqcxSJukzRU6IKGYf16BgzKaoFwFC5Rw5
-	 NvlamjXhyZFrJxDwLU6KfdbAqUdyuI4HCLi10e6b3H4UUh2GItKQz7fGjgFmNxDy5SQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798713821;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 Message-ID:Date:MIME-Version:User-Agent:To:Cc:Subject:
+	 Content-Language:From:Content-Type:Content-Transfer-Encoding;
+	bh=2BdMNIz4mMH5td6diBzh+1NoM9EtHC7a0O/rdM5qwG8=;
+	b=b43lDo8NM7kc3kpgXmpjFO798KcOMyqsZtIu17Cu3rByHR9+uQybNzSm1MhUHkJF9ypM
+	 NkFUCxG7OovZuEuiS4YwHC3fApT6H91623bbUsb7jxIMaWcOHL+NjgzHiFaJO8eSk36hj
+	 d0VXenrV2oPBH3RFlamg/U2OYFuwirh+vGt3fqNkcW022TG89Q+ahhkUjRImIs3A7n5/r
+	 Us1yerQLardwZRBVSEd91bxT272ybe1kbUyMyuynnSdSH0SYC74IWgX3g8ZMWCVDbHD7g
+	 QNKBeLJEmcNK4WhhaVTnI/s0Na2LOxdHztouhH/V2rrM9eglgfVL8lWLcxj71IQGANA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gzt.si;
-	spf=pass smtp.mailfrom=gzt.si;
-	dkim=pass header.d=gzt.si header.i=@gzt.si header.a=rsa-sha256 header.s=default header.b=fYS78162;
-	arc=none smtp.remote-ip=84.255.244.189
-Received: from mail.gzt.si (mail.gzt.si [84.255.244.189])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=gAjBPNHA;
+	arc=none smtp.remote-ip=209.85.214.182
+Received: from mail-pl1-f182.google.com (mail-pl1-f182.google.com [209.85.214.182])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 88A86606A683
-	for <regressions@lists.linux.dev>; Thu, 31 Dec 2026 10:32:58 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 88A86606A683
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=gzt.si
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gzt.si
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 24C41606A68E
+	for <regressions@lists.linux.dev>; Thu, 31 Dec 2026 10:43:40 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 24C41606A68E
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=gzt.si header.i=@gzt.si header.a=rsa-sha256 header.s=default header.b=fYS78162
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=gzt.si; s=default;
-	t=1798713170; bh=MsJOLu2GlgowtFV59q4uU4R/IUqvXTfefCUmFDWQhYc=;
-	h=From:To:Cc:Subject:Date:From;
-	b=fYS78162UIkfI8kOEO6Ty7uVbqwJ6E/q3MHJmYQfPRNz4ksLXkC6GjmNFQdErTYMi
-	 F8jymJu8aBWYnhLUuRlS7jyGkZwoXZrC6W9nk9f2IAEp2YonB8FNgtOS9cO7DTn04r
-	 BxAqYVJO7x8GT4Ziruz9l7RvhsXfF3pyohfG38p0=
-Received: from MagicQ.lan (rtr.gzt.si [10.10.0.1])
-	by mail.gzt.si (Postfix) with ESMTPSA id 241392C537D;
-	Thu, 31 Dec 2026 11:32:50 +0100 (CET)
-From: =?UTF-8?q?Ga=C5=A1per=20Doljak?= <gasper@gzt.si>
-To: hansg@kernel.org,
-	ilpo.jarvinen@linux.intel.com
-Cc: platform-driver-x86@vger.kernel.org,
-	regressions@lists.linux.dev,
-	=?UTF-8?q?Ga=C5=A1per=20Doljak?= <gasper@gzt.si>
-Subject: [RFC PATCH] platform/x86: hp-wmi: Restore tablet state on HP TouchSmart tm2
-Date: Thu, 31 Dec 2026 11:32:43 +0100
-Message-ID: <20261231103243.7968-1-gasper@gzt.si>
-X-Mailer: git-send-email 2.43.0
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=gAjBPNHA
+Received: by mail-pl1-f182.google.com with SMTP id d9443c01a7336-2f45de3b78eso15525765ad.2
+        for <regressions@lists.linux.dev>; Thu, 31 Dec 2026 02:43:40 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1798713820; x=1799318620; darn=lists.linux.dev;
+        h=content-transfer-encoding:content-type:from:content-language
+         :subject:cc:to:user-agent:mime-version:date:message-id:from:to:cc
+         :subject:date:message-id:reply-to:content-type;
+        bh=2BdMNIz4mMH5td6diBzh+1NoM9EtHC7a0O/rdM5qwG8=;
+        b=gAjBPNHAb/XnHeIkHLAn3Duvi8TIpkMf+LOoQC1NYmsMi9a88W0fq8UM6byrr7ImGu
+         jGIiOFDBEkTTuQfDkYiE3dRNtqTaNFcCDPp95mHdt4w/PMMcjkXGEiS4zLJ6uHAt8of6
+         gJDqTW1Ntb6a5hhBHbIb4Q2YNom7egDRi9V1KR/GjGvh6bEgr8RN47AI2W6sQkrvrgba
+         ICVkGh9p+TFcbh//p9kPMOpZs8KFVxZ81aO+SYscOlvcAp36GX2/A4SWUkOZyl7XkkAI
+         pwetENzsjfrp2ovhd3Q/Ne2FuVsatqXo95k0AoIg8+8qX/hVx9bvh/g2sT3e84NlBiIn
+         lzDA==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1798713820; x=1799318620;
+        h=content-transfer-encoding:content-type:from:content-language
+         :subject:cc:to:user-agent:mime-version:date:message-id:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=2BdMNIz4mMH5td6diBzh+1NoM9EtHC7a0O/rdM5qwG8=;
+        b=uflV51ZASMYvqZ9Fj2W5HMNpoO2XD9fkJ1DiC0I/PGwaQqJIPtM0CtSnqmDudIBsyO
+         EKV1CKhQBwZzecXCXNmp7rioG6YkIPKXvHCTPMW3sXBnkZUqK70ezG0iOmeE1ZSTq/Nz
+         W9VzvrpsX6oSSpjagYBE5EZIeOwiqTl0rZ9VWh5byvG86AICVMpgSQNVvXxAt7hQscUw
+         XRtDLqjlJ335KF/NktwZRMERrVx2HKE5vCRWF1A1ajNW+qIcXFauGULJWGtag/A9TJ2a
+         YmUGYiGVdws4OeotT0H0Efn/SLU0WhR61ThNgIPhTuTITtnFPA71P6DyVyIrCRK3v59u
+         wl0Q==
+X-Forwarded-Encrypted: i=1; AL+hErGc/6Mzlb1K57n06w89lNa1DRfHkuLbZGpXYFo/KmSRxF2CFcOkDbsHVFHXODlf0dMIiJUc9TVI0Vxsjw==@lists.linux.dev
+X-Gm-Message-State: AB4q+uEFEA+2ZnPvdgWA9a26FCFSohtf4Zag5d16q7ig8/fY7Rcoa3j7
+	9BMA5ikNuq5GNvYGhCTfiLiOfCZUiv0xOIBlUwRbjddpVnLt00BAr81Z
+X-Gm-Gg: AZFdTZfLVXlCTkLGrwM+xemELOCqtRcXsyT9TQZwz9bXmlhpmfzClQxzRkQozvC7s4B
+	MBiaAinT4nl/f+BfbI4U38awl+lYyPVQxgANhI+MTqeVNNurrxUYJPvKa20rs6GW7nICRv3laV2
+	3KsN52jIJrKDc6iNilfbSw60+ujCfWt3HOfkM07JakGZANPvSOfSYbWJW5udqXQW46SXtBfUScO
+	5otEnRef4p3XvjQeDsHiuu5Bk6L5zDOs0xDqZxp7+47I4Nn7Vy/V1P+qJnlkwtuEOINr00t8nja
+	P4aG00ubtz3cJxculkDlQL7YF9Kk8Qe6caOij6If5q0vlIbgqvOaGNfhuv9XYtO5cr8L3OzYUKF
+	3hb1JL3tcZmfbNeSyooYXKsAggGZoa+VyO9fzcFawweAE8N7sz04E0TFZBv7wR/jXvjuBKZTfqb
+	tP6eWqom51KLLgmR49XjFXa0ftO5MvLKqJpN2m0hMtSY3rUky6zsyAMJrMYGGuDYQ7CF7KePH5e
+	hsyHN+ng5uoMrkh/JnXqYkM/IXYcf+gToGpYNWnQ2JWM7PWkZsRWzes/u3h0jmae0yoYBiAZxPD
+	pO0QodSu1Fr1xcw5YdUmYePZLAR3eWWpQ/TXNYATOAMf5wIR+SxGP/mAMHb4jProTzvWchJsRF/
+	WkVJ9Xx9qqJvxgsqHrJAJ5rbjU5ey6fjKPmt2speFjZk=
+X-Received: by 2002:a17:902:db0a:b0:2f7:202b:1da9 with SMTP id d9443c01a7336-2f7722cff4dmr394937685ad.2.1798713820338;
+        Thu, 31 Dec 2026 02:43:40 -0800 (PST)
+Received: from [192.168.29.105] ([49.43.117.78])
+        by smtp.gmail.com with ESMTPSA id d9443c01a7336-2f58a212449sm248324675ad.25.2026.12.31.02.43.36
+        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
+        Thu, 31 Dec 2026 02:43:39 -0800 (PST)
+Message-ID: <1090bb48-924d-4582-b090-1d705f69e931@gmail.com>
+Date: Thu, 31 Dec 2026 16:13:33 +0530
 X-Mailing-List: regressions@lists.linux.dev
 List-Id: <regressions.lists.linux.dev>
 List-Post: <mailto:regressions@lists.linux.dev>
@@ -61,84 +91,53 @@ List-Unsubscribe: <mailto:regressions+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:regressions+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
+User-Agent: Mozilla Thunderbird
+To: sgarzare@osdev.it, edumazet@kernel.org
+Cc: stefanha@redhat.com, bobbyeshleman@meta.com, mst@redhat.com,
+ pabeni@redhat.com, kuba@kernel.org, netdev@vger.kernel.org,
+ virtualization@lists.linux.dev, kvm@vger.kernel.org,
+ regressions@lists.linux.dev, stable@vger.kernel.org
+Subject: [REGRESSION] vsock/virtio: SEQPACKET connection closed after 456
+ small messages
+Content-Language: en-US
+From: Rahul Kumar Rai <learn.rahul.rai@gmail.com>
 Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 8bit
-X-Greylist: Sender succeeded SMTP AUTH, not delayed by milter-greylist-4.6.4 (mail.gzt.si [0.0.0.0]); Thu, 31 Dec 2026 11:32:50 +0100 (CET)
-X-Virus-Scanned: clamav-milter 1.4.6 at Postar
-X-Virus-Status: Clean
+Content-Transfer-Encoding: 7bit
 
-The HP TouchSmart tm2 Notebook PC with board 1486 reports SMBIOS
-chassis type 10 (Notebook), despite being a convertible.
+Hi,
 
-The current hp_wmi_get_tablet_mode() implementation rejects this
-chassis type with -ENODEV. Consequently, userspace can no longer
-read the tablet state from the hp-wmi sysfs attribute to determine
-screen orientation.
+On 6.18.71 and 7.4, all 456 send() calls succeed, but the first
+recv() fails with ENOBUFS. With 455 messages, all 455 arrive.
 
-Restore the legacy HPWMI_HARDWARE_QUERY bit 2 lookup for this
-specific machine using a DMI quirk in tablet_show().
+This is AF_VSOCK/SOCK_SEQPACKET over vsock_loopback with default
+buffer sizes. Each message is 100 bytes. The receiver waits one
+second before reading.
 
-Restrict the fallback to the sysfs attribute to avoid changing
-SW_TABLET_MODE input event reporting or behavior on other models.
+Ubuntu mainline kernels under QEMU, 456 messages of 100 bytes each:
 
-Tested on HP TouchSmart tm2, board 1486, BIOS F.25:
-- Ubuntu 5.15.0-217-generic: works without patch.
-- Ubuntu 6.8.0-163-generic: fails without patch, works with patch.
-- Ubuntu 7.0.0-56-generic: fails without patch, works with patch.
+  kernel     sent    received
+  7.0-rc4     456         456
+  7.4         456           0  (ENOBUFS)
+  6.18.71     456           0  (ENOBUFS)
 
-The patch applies cleanly to the platform-drivers-x86 for-next
-tree at 47c288728, but has not been built or runtime-tested
-against that tree.
+In a separate run with 2,000 messages of the same size, 6.18.0
+received all 2,000 and 6.18.71 received none. I haven't bisected it.
 
-ChatGPT was used to investigate the regression, compare driver
-implementations, propose the DMI quirk and draft this changelog.
-Testing was performed by the submitter on physical hardware.
+The sender has used only 45,600 of 262,144 bytes of credit, but the
+receiver also limits the number of packets to
+buf_alloc / SKB_TRUESIZE(0), which is 455 here. From reading the code,
+059b7dbd20a6 ("vsock/virtio: fix potential unbounded skb queue") added
+that check and a4f0b001782b ("vsock/virtio: reset connection on
+receiving queue overflow") resets the connection when it is hit.
 
-Fixes: 520ee4ea1cc6 ("platform/x86: hp-wmi: Fix SW_TABLET_MODE detection method")
-Signed-off-by: Gašper Doljak <gasper@gzt.si>
----
- drivers/platform/x86/hp/hp-wmi.c | 25 ++++++++++++++++++++++++-
- 1 file changed, 24 insertions(+), 1 deletion(-)
+2a12c05aef21 ("vsock/virtio: collapse receive queue under memory
+pressure") doesn't help here, because it leaves packets marked
+VIRTIO_VSOCK_SEQ_EOM alone. That is every packet in this test.
 
-diff --git a/drivers/platform/x86/hp/hp-wmi.c b/drivers/platform/x86/hp/hp-wmi.c
-index 2c242b121..c8b54ed01 100644
---- a/drivers/platform/x86/hp/hp-wmi.c
-+++ b/drivers/platform/x86/hp/hp-wmi.c
-@@ -1463,10 +1463,33 @@ static ssize_t dock_show(struct device *dev, struct device_attribute *attr,
- 	return sysfs_emit(buf, "%d\n", value);
- }
- 
-+/*
-+ * Older HP TouchSmart convertibles use the legacy hardware
-+ * query and predate the convertible SMBIOS chassis type.
-+ */
-+static const struct dmi_system_id hp_wmi_legacy_tablet_quirks[] = {
-+	{
-+		.matches = {
-+			DMI_EXACT_MATCH(DMI_SYS_VENDOR, "Hewlett-Packard"),
-+			DMI_MATCH(DMI_PRODUCT_NAME, "HP TouchSmart tm2 Notebook PC"),
-+			DMI_EXACT_MATCH(DMI_BOARD_NAME, "1486"),
-+		},
-+	},
-+	{ }
-+};
-+
- static ssize_t tablet_show(struct device *dev, struct device_attribute *attr,
- 			   char *buf)
- {
--	int value = hp_wmi_get_tablet_mode();
-+	int value;
-+
-+	if (dmi_check_system(hp_wmi_legacy_tablet_quirks)) {
-+		value = hp_wmi_read_int(HPWMI_HARDWARE_QUERY);
-+		if (value >= 0)
-+			value = !!(value & BIT(2));
-+	} else {
-+		value = hp_wmi_get_tablet_mode();
-+	}
- 
- 	if (value < 0)
- 		return value;
--- 
-2.43.0
+Do you see it the same way?
 
+I can share the test script. AI assistants helped with the analysis,
+test and write-up.
+
+Thanks,
+Rahul
