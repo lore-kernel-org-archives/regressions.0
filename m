@@ -1,97 +1,57 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.53
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=84.255.244.189
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798706494;
-	b=wuxiFrw+Hpo7c7UJ+gxfQs1bOTQXarowyUUvWpgSr4+n05edSWV8sqtNVlj692kmaI9S
-	 7jLV1dpsFlFogPGlKhNQ8zDz8SSCiNkCALN8VKV3TDifHAJq4vKX7NZvWN3x0I8eHbzk7
-	 khoyVqK8q582ZMuS6TOpoHYsOprxs6Viwnp4p8ssBN3vaHIJX21DyBvAw5kJIe33o7nMy
-	 Alwv8mQPDN6dc/UAcSP4w3LHL1Pt5kr4zJybnEiBnLe5i2TOtFoS3OC9SkV9vYT1l5edQ
-	 cMkpugKddx7OWj+zx8aQWdkG/GiM82tVkdT8ExPm3dbkeTRU+2qCU3jykXlEZSg/n6g==
+	t=1798713179;
+	b=hDNKwA7C9qbXzlRRZ5+RkRfRZKKzrKArCHnwhg+cUtb2iE1iQM3U8/N0oN3CTUjMY8UB
+	 drcVrONUux0g985yfEMTH0FSIIJUMEGkfI8EsDVmgX6WAyOEhieeIH+DIZ5aQssondZw/
+	 KxnCB1w391EVO40tR/20KqkN4oG9st7w6lbXvPrRg8qYehL+VIqdnDjkhlemtHyKZBEd0
+	 jBGUUhN1nYclZkKG58UyW1EJoqW4w4HyYYXXSfhrZLWN38L5EV+rKJMiyUlPegey8aH9C
+	 n7Oy48htd/rUEfyXjWwTXtNrsMmXWjkXwzms5i1HW/i00RcQwGhMxaw0xSG7DFmemmA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798706494;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 Date:From:To:Cc:Subject:Message-ID:References:MIME-Version:
-	 Content-Type:Content-Disposition:In-Reply-To;
-	bh=9mEVRXBfqMl0+UTmIfP/RPwrSu+kfCaSVoJtdX/bZeI=;
-	b=L6W0kq5+LS1eNsKkRkUSLu4TiDtzmHm+yJbxZX+RdXvNuCuxzvlu4k+P4hdoaPLI/hi3
-	 qOcgw95OopJCETgbyivhuc6fEZRtLY8VFT2AsCqLp/BeGWaqFNeKXdofonYMJYXuP2SvT
-	 WRhr0Fbv8cxxwLpXd8MS/TnXmXbAttoC//gBrxJqMiPtKeE065IgOQOk5GmGWZR96ZvM1
-	 4kW+cLzfCtJ4i08me6Z0yBE53Wd72ba98l6dAb34Uv9yEnW5QNmhIX4Q8WFIpAwdFyWEp
-	 1ePPsiGAtlKHwqoJcLRoECaqmJ2KIrDDzYySW4yXn421dxLcbtuyEzyp+KSyGr91xug==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798713179;
+	h=DMARC-Filter:DKIM-Signature:Received:From:To:Cc:Subject:Date:
+	 Message-ID:X-Mailer:MIME-Version:Content-Type:
+	 Content-Transfer-Encoding:X-Greylist:X-Virus-Scanned:X-Virus-Status;
+	bh=PIq1/OAdxAXzX1vMpsB8qMRn2WoccBM6eE1ATv/Cn4k=;
+	b=00WffFylZn5fT2XrHonCe0Lw8qJwXB0wY3whNLbUN4QlxJRTVsANzD5u1JfqNsupXrUm
+	 VTUnoej+MHMfnVNqHl6Lz9ztHR5oiEXcJxQGeFe0QR/4UhrZ3coUxAi2VsPOqAznO4ZH2
+	 4emaFWtGo4HCMB94u0HUUDrzvGJxKISMtCbJGIZJzVZHY3L4+00vvWKJqGTTm3sr9LZA9
+	 vfkYW0EA//7OeZsSNIZmHejUG/gsCcSr+LDbpqcxSJukzRU6IKGYf16BgzKaoFwFC5Rw5
+	 NvlamjXhyZFrJxDwLU6KfdbAqUdyuI4HCLi10e6b3H4UUh2GItKQz7fGjgFmNxDy5SQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=suse.com;
-	spf=pass smtp.mailfrom=suse.com;
-	dkim=pass header.d=suse.com header.i=@suse.com header.a=rsa-sha256 header.s=google header.b=BkHucYLd;
-	arc=none smtp.remote-ip=209.85.221.53
-Received: from mail-wr1-f53.google.com (mail-wr1-f53.google.com [209.85.221.53])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	dmarc=pass header.from=gzt.si;
+	spf=pass smtp.mailfrom=gzt.si;
+	dkim=pass header.d=gzt.si header.i=@gzt.si header.a=rsa-sha256 header.s=default header.b=fYS78162;
+	arc=none smtp.remote-ip=84.255.244.189
+Received: from mail.gzt.si (mail.gzt.si [84.255.244.189])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D3B24606A31F
-	for <regressions@lists.linux.dev>; Thu, 31 Dec 2026 08:41:33 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D3B24606A31F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=suse.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=suse.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 88A86606A683
+	for <regressions@lists.linux.dev>; Thu, 31 Dec 2026 10:32:58 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 88A86606A683
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=gzt.si
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gzt.si
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=suse.com header.i=@suse.com header.a=rsa-sha256 header.s=google header.b=BkHucYLd
-Received: by mail-wr1-f53.google.com with SMTP id ffacd0b85a97d-4f16819c856so2802790f8f.1
-        for <regressions@lists.linux.dev>; Thu, 31 Dec 2026 00:41:33 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=suse.com; s=google; t=1798706492; x=1799311292; darn=lists.linux.dev;
-        h=in-reply-to:content-disposition:content-type:mime-version
-         :references:message-id:subject:cc:to:from:date:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=9mEVRXBfqMl0+UTmIfP/RPwrSu+kfCaSVoJtdX/bZeI=;
-        b=BkHucYLd73YR5KzyDn1dlBcYMUgcdKASYJx2GbVa4otf6FHeEypGN3/SGrBv138P1A
-         x4tsSZ5caxUsh1h/ZNZwM5+Yx6znpIxkIwi40VwXgxnkgpqX1Ve5Q5SxGWVebUpRaSfS
-         A4klUJTrlwtOWmnQZyyxsaIcm+Rhy918Kq1u2gZY/fNpEk/++8OvZOzz+N+rhjWRUhT2
-         8np6k96Hdloj3kuQS/HTfA/aWcTE2m2ZPpjvaueWlZ58Q6eB1mDEuden7xpDllrXriV2
-         v6H3VDnE4DVmSyYtOJN0H2JKGSeuh9CSQBzElGAjryWkcje7l6Pvm/w/ymil9TPj9b+F
-         M0Vw==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798706492; x=1799311292;
-        h=in-reply-to:content-disposition:content-type:mime-version
-         :references:message-id:subject:cc:to:from:date:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=9mEVRXBfqMl0+UTmIfP/RPwrSu+kfCaSVoJtdX/bZeI=;
-        b=VKWsZQtDT865ykBQzI96lTM8DqUd1PdVUnRQlv5Q6NNKtd1fSJHPovuJ2ylpChturF
-         ZM1AFFp8/7ssG0XtHSBAQbMYwymV51eRQhvEc5rJaULa4cQx8pBzNeJWOi1pDaJmM3P4
-         KWaFebj+f2WEZltvybXlbGY7kO3Bf65kyWhFq82+4fs83sbDZ0a8SwOR5nhyyI3nO0al
-         cGIisObHgl9Mo73o2Cq9Ws0IRQDg3qsVGm6g9FfEa71vCZhGuw+so/8dij21OkOpuLj2
-         iWFBc6ozgEYxa/sijGfJPYq/a1yf6s9/pS1ggZR4A5AC6ofhaf/1IyIH7XGjHydBxdY2
-         7N0w==
-X-Forwarded-Encrypted: i=1; AL+hErFZr9kYmCdt9JVlM8DYACUUb/0aLig3rAExlj8oKh/ZnpBCmDvd6FTQjWE3PNZJulZ6zXdK7wloqbW5ag==@lists.linux.dev
-X-Gm-Message-State: AB4q+uELvOrvJFIECV+OosTvyme7yX8i+8MPVBDVBjO58oqZvOrr2xC9
-	RLCt5sJyeiZvh5SZpRJsBk9VxMvlnk4lp5JnpO/9nqFdw+Y6MghklHwBgs7mHD4jTLg=
-X-Gm-Gg: AZFdTZePeLJ3No2EhCicKcStmxTxOm+V8HVx4sxY9/FvY4qkb2KYSxEZb2WlOLa153k
-	yDGUgVWH7n+qgSJ9YSbwBHVbuacFgjTxHszQ15PUgLDjYS6NAJ5X8KDVE2kloSqKTVwbPOEP2h5
-	5vTqN0BORfjnLyuwGXbIpSSm5+0UmYX+dinUkYS0buMpCXCPoNxmEuypM2TuMxJhjpU9GZy7ozs
-	WQygOuNPy4sFT6TQIf661serWHmWulX1JONSfU3jTdObJZf8Ck9rlTLKEtrgEy3xFhdpFqqdPex
-	xtS8k7V173dmDqRqY0SPGFmlb3MuKX0bFWY1in9Ik3z3DsnJvu30sbX7PCRRpYwPCTlHLEpPLLw
-	1bvIInYjPJOpVTsqfq4Fj3i3qctyDEPyfrJsIG9oYX/bwdPQAnTpODw0SeWNE9RfFmetrbAwzZX
-	9OVUuf3t/ibSjIiZ7ycUT2lXT29AixERp7mr+ZETKoBh76+lU096RPxg2UrA3ylT8TFHm05KM2r
-	88voj9KsVdiZxvu3rM4/aX7eZ7hEqUZfejmJOlnvK/HdpEeXt4vqoCXuk/tXD+yS2QdcavWW3cG
-	/lIpfhOjarUyNYxGusfjmfh1O0QjapjS4+b/FoGeCdTOuXifKZa3bhxgSnSYLw==
-X-Received: by 2002:a05:6000:4509:b0:4f1:6fe3:203f with SMTP id ffacd0b85a97d-4f16fe32149mr10687225f8f.3.1798706492323;
-        Thu, 31 Dec 2026 00:41:32 -0800 (PST)
-Received: from localhost (109-81-35-19.rct.o2.cz. [109.81.35.19])
-        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4efe6eb15bbsm68849468f8f.42.2026.12.31.00.41.31
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Thu, 31 Dec 2026 00:41:32 -0800 (PST)
-Date: Thu, 31 Dec 2026 09:41:31 +0100
-From: Michal Hocko <mhocko@suse.com>
-To: Robert Kolchmeyer <rkolchmeyer@google.com>
-Cc: linux-mm@kvack.org, cgroups@vger.kernel.org,
-	Shakeel Butt <shakeel.butt@linux.dev>,
-	Andrew Morton <akpm@linux-foundation.org>,
-	Johannes Weiner <hannes@cmpxchg.org>,
-	Roman Gushchin <roman.gushchin@linux.dev>,
-	Muchun Song <muchun.song@linux.dev>, regressions@lists.linux.dev
-Subject: [PATCH 4/4] memcg: wait for stock draining before retrying the
- reclaim loop kernels after f735eebe55f8
-Message-ID: <azYVO9bBB32BOeqn@tiehlicka>
-References: <20261228175443.1531068-1-rkolchmeyer@google.com>
+	dkim=pass (1024-bit key, unprotected) header.d=gzt.si header.i=@gzt.si header.a=rsa-sha256 header.s=default header.b=fYS78162
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=gzt.si; s=default;
+	t=1798713170; bh=MsJOLu2GlgowtFV59q4uU4R/IUqvXTfefCUmFDWQhYc=;
+	h=From:To:Cc:Subject:Date:From;
+	b=fYS78162UIkfI8kOEO6Ty7uVbqwJ6E/q3MHJmYQfPRNz4ksLXkC6GjmNFQdErTYMi
+	 F8jymJu8aBWYnhLUuRlS7jyGkZwoXZrC6W9nk9f2IAEp2YonB8FNgtOS9cO7DTn04r
+	 BxAqYVJO7x8GT4Ziruz9l7RvhsXfF3pyohfG38p0=
+Received: from MagicQ.lan (rtr.gzt.si [10.10.0.1])
+	by mail.gzt.si (Postfix) with ESMTPSA id 241392C537D;
+	Thu, 31 Dec 2026 11:32:50 +0100 (CET)
+From: =?UTF-8?q?Ga=C5=A1per=20Doljak?= <gasper@gzt.si>
+To: hansg@kernel.org,
+	ilpo.jarvinen@linux.intel.com
+Cc: platform-driver-x86@vger.kernel.org,
+	regressions@lists.linux.dev,
+	=?UTF-8?q?Ga=C5=A1per=20Doljak?= <gasper@gzt.si>
+Subject: [RFC PATCH] platform/x86: hp-wmi: Restore tablet state on HP TouchSmart tm2
+Date: Thu, 31 Dec 2026 11:32:43 +0100
+Message-ID: <20261231103243.7968-1-gasper@gzt.si>
+X-Mailer: git-send-email 2.43.0
 X-Mailing-List: regressions@lists.linux.dev
 List-Id: <regressions.lists.linux.dev>
 List-Post: <mailto:regressions@lists.linux.dev>
@@ -101,94 +61,84 @@ List-Unsubscribe: <mailto:regressions+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:regressions+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <20261228175443.1531068-1-rkolchmeyer@google.com>
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 8bit
+X-Greylist: Sender succeeded SMTP AUTH, not delayed by milter-greylist-4.6.4 (mail.gzt.si [0.0.0.0]); Thu, 31 Dec 2026 11:32:50 +0100 (CET)
+X-Virus-Scanned: clamav-milter 1.4.6 at Postar
+X-Virus-Status: Clean
 
-After Robert's confirmation that the batch size change alone fixes the
-issue for him I have updated the changelog also for the originally
-proposed patch to wait for draining. While we are still discussing
-details and will wait for Andrew's patches he is working on, let me just
-repost this one as 4th one in the series. I will defer to other memcg
-maintainers to decide which patches we will get merged in the end.
---- 
-From d3dd6f2037bd1f72cb6870a1ffad1d6b88537f38 Mon Sep 17 00:00:00 2001
-From: Michal Hocko <mhocko@suse.com>
-Date: Tue, 29 Dec 2026 10:16:53 +0100
-Subject: [PATCH] memcg: wait for stock draining before retrying the reclaim
- loop
+The HP TouchSmart tm2 Notebook PC with board 1486 reports SMBIOS
+chassis type 10 (Notebook), despite being a convertible.
 
-Robert has noticed that their workload with many small memcgs (~50MB
-limit) on a large CPU machines and 64kB pages has regressed after
-f735eebe55f8 ("memcg: multi-memcg percpu charge cache") and resulted in
-way more memcg OOMs.
+The current hp_wmi_get_tablet_mode() implementation rejects this
+chassis type with -ENODEV. Consequently, userspace can no longer
+read the tablet state from the hp-wmi sysfs attribute to determine
+screen orientation.
 
-While setting NR_MEMCG_STOCK back to 1 eliminates the problem the async
-nature of the underlying draining makes the whole operation very time
-sensitive. Especially with smaller memcgs reclaim rounds turnaround migt
-be quick enough to be faster than the draining work to finish.
+Restore the legacy HPWMI_HARDWARE_QUERY bit 2 lookup for this
+specific machine using a DMI quirk in tablet_show().
 
-Fix this by waiting for draining if the reclaim path hasn't made a
-sufficient progress. Waiting for workers on (potentially) many CPUs
-might take quite some time to do this only after the reclaim has already
-been active and we checked the success. In most typical case draining
-would be done by this time already and there will be nothing to wait
-for.
+Restrict the fallback to the sysfs attribute to avoid changing
+SW_TABLET_MODE input event reporting or behavior on other models.
 
-Reported-by: Robert Kolchmeyer <rkolchmeyer@google.com>
-Signed-off-by: Michal Hocko <mhocko@suse.com>
+Tested on HP TouchSmart tm2, board 1486, BIOS F.25:
+- Ubuntu 5.15.0-217-generic: works without patch.
+- Ubuntu 6.8.0-163-generic: fails without patch, works with patch.
+- Ubuntu 7.0.0-56-generic: fails without patch, works with patch.
+
+The patch applies cleanly to the platform-drivers-x86 for-next
+tree at 47c288728, but has not been built or runtime-tested
+against that tree.
+
+ChatGPT was used to investigate the regression, compare driver
+implementations, propose the DMI quirk and draft this changelog.
+Testing was performed by the submitter on physical hardware.
+
+Fixes: 520ee4ea1cc6 ("platform/x86: hp-wmi: Fix SW_TABLET_MODE detection method")
+Signed-off-by: Gašper Doljak <gasper@gzt.si>
 ---
- mm/memcontrol.c | 26 ++++++++++++++++++++++++++
- 1 file changed, 26 insertions(+)
+ drivers/platform/x86/hp/hp-wmi.c | 25 ++++++++++++++++++++++++-
+ 1 file changed, 24 insertions(+), 1 deletion(-)
 
-diff --git a/mm/memcontrol.c b/mm/memcontrol.c
-index 51f6aed05df0..56bfb621034a 100644
---- a/mm/memcontrol.c
-+++ b/mm/memcontrol.c
-@@ -2457,6 +2457,24 @@ bool drain_all_stock(struct mem_cgroup *root_memcg)
- 	return true;
+diff --git a/drivers/platform/x86/hp/hp-wmi.c b/drivers/platform/x86/hp/hp-wmi.c
+index 2c242b121..c8b54ed01 100644
+--- a/drivers/platform/x86/hp/hp-wmi.c
++++ b/drivers/platform/x86/hp/hp-wmi.c
+@@ -1463,10 +1463,33 @@ static ssize_t dock_show(struct device *dev, struct device_attribute *attr,
+ 	return sysfs_emit(buf, "%d\n", value);
  }
  
-+static bool wait_for_stock_drain(struct mem_cgroup *root_memcg)
-+{
-+	bool ret = false;
-+	int cpu;
++/*
++ * Older HP TouchSmart convertibles use the legacy hardware
++ * query and predate the convertible SMBIOS chassis type.
++ */
++static const struct dmi_system_id hp_wmi_legacy_tablet_quirks[] = {
++	{
++		.matches = {
++			DMI_EXACT_MATCH(DMI_SYS_VENDOR, "Hewlett-Packard"),
++			DMI_MATCH(DMI_PRODUCT_NAME, "HP TouchSmart tm2 Notebook PC"),
++			DMI_EXACT_MATCH(DMI_BOARD_NAME, "1486"),
++		},
++	},
++	{ }
++};
 +
-+	for_each_online_cpu(cpu) {
-+		struct memcg_stock_pcp *memcg_st = &per_cpu(memcg_stock, cpu);
-+		struct obj_stock_pcp *obj_st = &per_cpu(obj_stock, cpu);
-+
-+		if (is_memcg_drain_needed(memcg_st, root_memcg) && flush_work(&memcg_st->work))
-+			ret = true;
-+		if (obj_stock_flush_required(obj_st, root_memcg) && flush_work(&obj_st->work))
-+			ret = true;
-+	}
-+
-+	return ret;
-+}
-+
- static int memcg_hotplug_cpu_dead(unsigned int cpu)
+ static ssize_t tablet_show(struct device *dev, struct device_attribute *attr,
+ 			   char *buf)
  {
- 	struct memcg_stock_pcp *memcg_st = &per_cpu(memcg_stock, cpu);
-@@ -2928,6 +2946,14 @@ static int try_charge_memcg(struct mem_cgroup *memcg, gfp_t gfp_mask,
- 	if (nr_reclaimed && nr_pages <= (1 << PAGE_ALLOC_COSTLY_ORDER))
- 		goto retry;
- 
-+	/*
-+	 * pcp stock draining is async. We are failing to make a sufficient
-+	 * progress through memory reclaim so wait for those workers to
-+	 * flush their cached charges and retry.
-+	 */
-+	if (wait_for_stock_drain(mem_over_limit))
-+		goto retry;
+-	int value = hp_wmi_get_tablet_mode();
++	int value;
 +
- 	if (nr_retries--)
- 		goto retry;
++	if (dmi_check_system(hp_wmi_legacy_tablet_quirks)) {
++		value = hp_wmi_read_int(HPWMI_HARDWARE_QUERY);
++		if (value >= 0)
++			value = !!(value & BIT(2));
++	} else {
++		value = hp_wmi_get_tablet_mode();
++	}
  
+ 	if (value < 0)
+ 		return value;
 -- 
-2.98.0
+2.43.0
 
-
--- 
-Michal Hocko
-SUSE Labs
