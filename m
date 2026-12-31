@@ -1,93 +1,56 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.180
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798677776;
-	b=GUGK06sYwGm0fVBdJieaNpxOWo34gJ0bcLaoxiTZ45I/kqEEjeq4Md15XSsZ0spOlks3
-	 h1CTmDtNR2rFm4rGvBcBsjx7HktKrmJiC1Nxnaw6WOu1d/ACQcU1I9qSipX2Lqzc2+k3N
-	 6ilOj6TLuGZRja3hC8aXQy3yvV6iVY68J9H7d4dBZtjlWnC23A/MW5K4ky+7AT/7fX3bI
-	 p5yARHezev2tbkI9yU5n7IlWGJv2hfZqdZx0C1lTu4O2oyKU0TWdG7LTTFxmrQYCzgIcH
-	 +/ms78JXnXWAVmcxfpnclu1c88Qm4gRjEcniY6sCUAjcNZRfir71TfoKzRYUqNPk8nQ==
+	t=1798680828;
+	b=BR/xZ4kMoz7Z6NrllME7YNF2YC4bKOa9EqYQVtkinCMRtd/PRlM+tLqFDD5DLwEGpNpL
+	 fleuPfv/ZSoG6aOx2I/MTu+L6QxpaV15XlCNZy5N9xAFAwbamHdCbI/Arz9o9T+HGb8Gp
+	 SZ0P7N7+/DItjupeP+pZqGC4627BxTMYHPnobwiEBB/xM+YQL29U/BjBcSMgfsfrkuJ5/
+	 QBUDsy0cjmuDR9M1Ur8z+DMD5OgHgGh6QIbhCruhj/KpRLVgjOWsvqPUjC5MELzgtt1oP
+	 ECssaGFL3ue2NPiMRUyMWNjs07HeRgxHIAHEh6FV9t5GVIljoxk6fzK5/Yve20xrfCA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798677776;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
+	a=rsa-sha256; c=relaxed/relaxed; t=1798680828;
+	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-Id:
+	 In-Reply-To:References:X-Mailer:Mime-Version:Content-Type:
 	 Content-Transfer-Encoding;
-	bh=yMIPPY8T7vWy2r5tJzHNv0v5UPX1Kj1x1uKOC4htxuE=;
-	b=cB2tzEmnCMF3BteLOEluHTrghrutcgQo6IYey9yUSeBC3Een17h5xjzK9nPsCtEAIJ9Y
-	 JhGCbeyUPfkbG8YwoQyR085GbQka7P1/Hza7M3nC4ZOKmhkmBBYBcKNezCwz5r6F44R6z
-	 a19vlBjfyvMNjPlsbcj54LzUQ0kjuSbLpGUI7yqn9hBsl+UU514eMPEfYrL6ogrGDcqh/
-	 618C4GUdW4I3aqOQ+nH1jTMcJe/08ZCpsplSK36W05EdiO4MDY0XAUAUy1BoPMmWoHYT8
-	 Fs9dVCZhJCqrC8mM4BSa719AD85DJsXLnCASZX54Jyzsotaq6MKLP7b6pZOVPvWqzzg==
+	bh=Qas2eE+Spi3YsXP6WIf/U3UkxRAyKSRIS0eGi5XaX/U=;
+	b=ciQDhoBLv7OklSrg3ojBUYUtbUbTAsZHHBdPpWcOxETBToTR4kZ3ownDzS/Zli2jIVLZ
+	 N3yjWV43u+gFr+LVaTimHr+6Ooo/RU6R93f5KLUR9Dx0vSwTKYg1Z4mN9pYTKHTkBPUJl
+	 g9RVq06wVjlxO4ythZesYa03LqTUz7CMsroaVjfBNXfAOgW1Aqs4aK5pLS9zV87U/fjFC
+	 u2i5WHnTW49Y4W/WqqAR5tgicqUHQ7zeEik/dooLo0pEweDgm5qFABvyQ29HpOJvIS25F
+	 KLfdKWbLpgRCx4AlWYuQmXJwg5eOW+obc+alJbRUmjUTyBa8iu+41HfjRh1l9gpXS0w==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=lCqLx4nI;
-	arc=none smtp.remote-ip=74.125.82.180
-Received: from mail-dy1-f180.google.com (mail-dy1-f180.google.com [74.125.82.180])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dkim=pass header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=EfYPhPTS;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 53079606A683
-	for <regressions@lists.linux.dev>; Thu, 31 Dec 2026 00:42:56 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 53079606A683
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 28FC5606A31F;
+	Thu, 31 Dec 2026 01:33:47 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=lCqLx4nI
-Received: by mail-dy1-f180.google.com with SMTP id 5a478bee46e88-38ab8092b33so11623962eec.1
-        for <regressions@lists.linux.dev>; Wed, 30 Dec 2026 16:42:56 -0800 (PST)
+	dkim=pass (1024-bit key, unprotected) header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=EfYPhPTS
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 4F0931F000DA;
+	Thu, 31 Dec 2026 01:33:47 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1798677775; x=1799282575; darn=lists.linux.dev;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=yMIPPY8T7vWy2r5tJzHNv0v5UPX1Kj1x1uKOC4htxuE=;
-        b=lCqLx4nICzIwrI+y+KWCBLlYTauXunekmtjgnty4QLRilLGYpUJ/fxVk+jhAjKfhwY
-         wlCJfPtVyDoZIomjhv1dpi3WXJ9THfxV1DAivb+t6pPUznrQqwfzlXWDCCYPzViz5P9a
-         jeLfHd16sS6vbQ9f31ct2VvVsVbr3IT5m6dxz5ix/KNlJAXSK1Mf9H8ybtmzNTkj1wli
-         D1N0I4SF+NpAetuU/CmBfCsLx+glOwASeJ2ydhdzYWgJy7xAL7OyZ8uBfWHDmBeOtwl3
-         GxYD7wThIi3GTqXYv3XL9tT6LdJDb4cr1ZptaOZcMXa6qlzlk1gaip0rNieUUe5kr7cP
-         c97g==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798677775; x=1799282575;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=yMIPPY8T7vWy2r5tJzHNv0v5UPX1Kj1x1uKOC4htxuE=;
-        b=XT2RSwdDGQHJnLMVgBMFoe1pnH26qZDnGfiHWPr2dVtoT8cGXMP82gljK/sTA9s5ol
-         KyaXe7mj/cRKa+grQwFFVNMjopQalsQkwHugPlpzHxUw6An1uqxEHMtdDdcwuM3AQpyp
-         XGtgiER7ZwZzqYiYdhRcFLCB4lMU8Yz2P/a4W9/7RaUMQ7wAoegS5l6OkyBDbfmGGFJ2
-         XByxVnh1K4xOhoUlXrDX6Am9GTPPdfoTS8Mutsxj2BoiaiVje2MQ3+7JmKv1NvzVTHgg
-         R6pSwoPySWBomPG35hVG06PHtQt6u6Nt01S+lUs25QWpITnF82YEA9kUvzOJy6BTkFm9
-         ku2Q==
-X-Forwarded-Encrypted: i=1; AL+hErEMUMmMiP3rhOrTA4ZI4wNJyoq1XrS365jkaWlocnYLzYmseVMh7YakG4TrxEq52HycHovLL+4BKvOy8A==@lists.linux.dev
-X-Gm-Message-State: AB4q+uH8m4VcvzltHRavVhNovhN4xJNQ3viT43WBPZ2erXEWDfw1gfGQ
-	cHg5Qgz47pOWOhZXB5/1UrKKIODkMoyrupy/9bOKlPsBqyiNrs4NTM1x
-X-Gm-Gg: AZFdTZerJ103WapoZ8J5jbxZHAk0AMhOgrq3TMF71Rofnp6PvSXYZCybgZZ8DYMYsFX
-	gSgKX8AGqRKQOJRduXgGBDc6JNsomvszStbSslot2HOlFusnqcwZRiD/5o4HmyYuTIaW+tlIQvp
-	5y0ABh5lhXNn5ydmot3vseeNEHFVq1QyK2hdMSQb6Jol8fhCSUvVC0UrqBYWnfmENrWK6RK1bZB
-	Ij2m2xD5eTCkbLwXyKRO6gWazrGiwwcRWMkUsTO6eVLPE+ysk0tQFnQMwVLCFeHgReMF6MyHBNV
-	UPQ5mIzkVp//D4+stwxXv9yY7jGCGE2C3XkG3qs3iGAtQ9PGAxk6L+e11FAf61prm8wfodcfjd5
-	vOu8pNSsMmhffdZYiD1pdwo+mdc+egChBQ/TQUUuZ/0Lq0/pqzKlxKU+Vy1Ryq79Z85/hZETcUY
-	xcgAwA1wTtq77p+R1ewUbL3g3IQfd1pkzlQcFqEU99L0CCMPQuVU5W0nkw4aCigLWd4CbTAxoGd
-	b9rRGSKVDZSMul2U9W6ih0rZcdEC+dAvmOwMVZUYo8Aq5AsbNYvP43TZelRIfbROWNpQrJ3ClaR
-	1rAu94ymSahupdhnmOTmkvMDLoqxDmcbnw0Cohluyrop1nQb4pnYYimkZ0js10herDcHuvlvBhp
-	9bZivCVeyPTREopR5uHE=
-X-Received: by 2002:a05:7300:f692:b0:38a:808c:bc57 with SMTP id 5a478bee46e88-38b278e403cmr39059740eec.22.1798677775342;
-        Wed, 30 Dec 2026 16:42:55 -0800 (PST)
-Received: from mpc.phoenix-boa.ts.net ([105.208.111.25])
-        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-38d4f4535c9sm32540939eec.5.2026.12.30.16.42.51
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Wed, 30 Dec 2026 16:42:54 -0800 (PST)
-From: Denver A <denvera@gmail.com>
-To: johannes@sipsolutions.net
-Cc: linux-wireless@vger.kernel.org,
-	regressions@lists.linux.dev,
-	Denver A <denvera@gmail.com>,
-	stable@vger.kernel.org
-Subject: [PATCH wireless] wifi: cfg80211: clear wdev->connected when reassociation fails
-Date: Thu, 31 Dec 2026 02:42:37 +0200
-Message-ID: <20261231004237.1120734-1-denvera@gmail.com>
-X-Mailer: git-send-email 2.98.0
+	d=linux-foundation.org; s=korg; t=1798680827;
+	bh=Qas2eE+Spi3YsXP6WIf/U3UkxRAyKSRIS0eGi5XaX/U=;
+	h=Date:From:To:Cc:Subject:In-Reply-To:References;
+	b=EfYPhPTSwnQojnEoNxyh3vIzaBEWObTQ8U+EtL5ZW+pudIrJ+bI4pbTbjVUBPIDNf
+	 eSAFYLolYtaIoLyICn++W7YvHfhaga8zahsYsP+AwW0ETXXytjpEUkfIY5ji7uYFrp
+	 hvlQeOFdlaDgGllZKdLx6eNX3rEpf8v9xF5mFIa4=
+Date: Wed, 30 Dec 2026 17:33:46 -0800
+From: Andrew Morton <akpm@linux-foundation.org>
+To: Michal Hocko <mhocko@kernel.org>
+Cc: <linux-mm@kvack.org>, Robert Kolchmeyer <rkolchmeyer@google.com>,
+ Johannes Weiner <hannes@cmpxchg.org>, Shakeel Butt
+ <shakeel.butt@linux.dev>, Roman Gushchin <guroan@gmail.com>, Muchun Song
+ <muchun.song@linux.dev>, regressions@lists.linux.dev, LKML
+ <linux-kernel@vger.kernel.org>, Michal Hocko <mhocko@suse.com>
+Subject: Re: [PATCH 1/3] memcg: make MEMCG_CHARGE_BATCH page size aware
+Message-Id: <20261230173346.7dbb7f2a18f90f268d453bdb@linux-foundation.org>
+In-Reply-To: <20261230095927.237372-1-mhocko@kernel.org>
+References: <20261228175443.1531068-1-rkolchmeyer@google.com>
+	<20261230095927.237372-1-mhocko@kernel.org>
+X-Mailer: Sylpheed 3.8.0beta1 (GTK+ 2.24.33; x86_64-pc-linux-gnu)
 X-Mailing-List: regressions@lists.linux.dev
 List-Id: <regressions.lists.linux.dev>
 List-Post: <mailto:regressions@lists.linux.dev>
@@ -96,71 +59,81 @@ List-Subscribe: <mailto:regressions+subscribe@lists.linux.dev>
 List-Unsubscribe: <mailto:regressions+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:regressions+owner@lists.linux.dev>
 Precedence: list
-MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+Mime-Version: 1.0
+Content-Type: text/plain; charset=US-ASCII
+Content-Transfer-Encoding: 7bit
 
-When a driver that implements .connect reports a failed connection
-attempt while the interface was already connected,
-__cfg80211_connect_result() drops the old BSS and clears ssid_len, but
-leaves wdev->connected set. 
+On Wed, 30 Dec 2026 10:59:25 +0100 Michal Hocko <mhocko@kernel.org> wrote:
 
-From then on:
+> From: Michal Hocko <mhocko@suse.com>
+> 
+> Robert has noticed that their arm64 systems with many cpus cache
+> excessively and this is especially noticeable with smaller memcgs. This
+> causes a bigger discrepancies between memory.current and memory.stat as
+> well as cause early OOMs.
+> 
+> There is no specific reason to cache 64 pages. This turned out to work
+> quite well on typical 4kB page size systems. With 64kB pages this is 4MB
+> which is a lot even for systems with moderate number of CPUs.
+> 
+> Fix this by making MEMCG_CHARGE_BATCH page size aware and keep the
+> current 256kB size so there is no difference on 4kB page size systems.
+> Long term we likely want to make this more dynamic.
 
- - cfg80211_connect() returns -EALREADY, because wdev->connected is set;
- - cfg80211_disconnect() returns 0 without calling the driver, because
-   ssid_len is 0.
+Some testing results.
 
-wpa_supplicant reacts to -EALREADY by disconnecting and trying again, so
-it never gets out of this state:
+The series addresses Robert's report.  Heavy and broad stress testing
+didn't turn up any surprises so the code is robust.
 
-  wlan0: CTRL-EVENT-ASSOC-REJECT bssid=xx:xx:xx:xx:xx:xx status_code=16
-  wlan0: Trying to associate with xx:xx:xx:xx:xx:xx (SSID='xxx' freq=2437 MHz)
-  wlan0: Association request to the driver failed
 
-So one failed roam keeps the interface offline until the driver happens to
-report a disconnection or is reloaded.
+There are a few minor issues which required weird source-level delay
+injections to demonstrate - they're robustness concerns under extreme
+load, not described here.
 
-This path used to clear wdev->current_bss, which was also what
-cfg80211_connect() checked. The commit below split that into the
-per-link BSS pointers and added the connected flag, but did not clear the
-flag here. Clear it, as __cfg80211_disconnected() already does.
+The remaining issues:
 
-LLM assistance was used here.
+1: When a reader polled memory.stat while other tasks updated a
+   cgroup, flushes rose from about 10/s to 160/s because "memcg: make
+   MEMCG_CHARGE_BATCH page size aware" reduced the statistics threshold
+   from 64 pages to four.  The extra flushes cost time, while making
+   some small allocations visible in memory.stat sooner.
 
-Fixes: 7b0a0e3c3a88 ("wifi: cfg80211: do some rework towards MLO link APIs")
-Cc: stable@vger.kernel.org
-Signed-off-by: Denver A <denvera@gmail.com>
----
-This was discovered on rtl8723bs, where an unrelated driver bug made every roam
-fail, and reproduced with brcmfmac and virt_wifi.
+2: When BPF proactive reclaim was called with 32 MiB of ext4 file
+   cache present, one call reclaimed 113 pages before the series and 57
+   with it.  The first patch reduced its nominal per-call limit from 64
+   pages to four.  Users seeking the earlier amount of reclaim may need
+   more calls.
 
-Tested with virt_wifi and on a Raspberry Pi 3 (brcmfmac, 6.18): without the
-patch, a failed roam leaves it stuck offline. With it, wpa_supplicant
-reconnects by itself.
+3: When a task faulted in 16 MiB with memory.high=8M and
+   memory.max=50M on a 64 KiB-page guest, median completion time rose
+   from 8.07 s to 68.00 s with all three patches.  The smaller charge
+   batch caused much more frequent high-limit handling.  With
+   memory.high=max, the same allocation took about 14 ms on both
+   kernels.
 
-This used to work: 5.19 recovers, 6.0.1 gets stuck (both unpatched,
-virt_wifi). I have a reproducer if it's useful.
+1: and 2: are caused by the global nature of the MEMCG_CHARGE_BATCH
+charge and are fixed by the split approach in
+https://lore.kernel.org/20261229123532.bd718769c9f2c443fb01e0f7@linux-foundation.org
 
-mac80211 drivers are not affected, as mac80211 reports the disconnection from
-the old AP before it tries the new one.
+3: is a serious regression, partially caused by that global nature -
+~40% of the slowdown is attributable to this.
 
-Not tested: ath6kl and wilc1000, which look affected from reading the code.
+The remaining slowdown occurs because reducing the charge batch from 64
+pages to four causes much more frequent calls to
+__mem_cgroup_handle_over_high() on return to userspace.
 
- net/wireless/sme.c | 2 ++
- 1 file changed, 2 insertions(+)
+calculate_high_delay() scales the delay in proportion to the number of
+pages charged.  However, the two-second upper limit on that delay is
+applied independently to each sleep.  Once the cgroup is sufficiently
+far over memory.high, a task can sleep for two seconds every four pages
+instead of every 64 pages.
 
-diff --git a/net/wireless/sme.c b/net/wireless/sme.c
-index 7a6cbc2e0..50bbad20c 100644
---- a/net/wireless/sme.c
-+++ b/net/wireless/sme.c
-@@ -840,6 +840,8 @@ void __cfg80211_connect_result(struct net_device *dev,
- 		wdev->connect_keys = NULL;
- 		wdev->u.client.ssid_len = 0;
- 		wdev->conn_owner_nlportid = 0;
-+		/* a failed reassociation also ends the old connection */
-+		wdev->connected = false;
- 		cfg80211_connect_result_release_bsses(wdev, cr);
- 		cfg80211_sme_free(wdev);
- 		return;
+I made some modifications to this series
 
-base-commit: 82d24687e952478cfa364386f16db49a3e55ade9
+- Patch 1 was altered to constrain the MEMCG_CHARGE_BATCH change to
+  just consume_stock(), refill_stock() and try_charge_memcg().  This
+  fixes 1:, 2: and 40% of 3:.
+
+- A new patch 4 fixes the remaining 60% of 3:.
+
+I'll send those 4 out now.
