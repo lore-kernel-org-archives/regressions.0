@@ -1,84 +1,84 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.210.42
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.161.41
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798743633;
-	b=U7gVUXI4gSAjgYjcc43GK9aF+TzzQnDGOzHWSYaaAMaiHTV8wSLMQFvKZufqOGUcbg5l
-	 fxl9D/+lwvdJGDNMS2pqnh754l4RSRA64hLqSQCmu225bCV1lrpKmW533E5Q9o1um199X
-	 fhAFEAfI91k3v2VywBcXEJguWTyIRKs0RE+5qw443L4AJtfG67dL1nkHGMTrtqBaYZnd4
-	 ztB5QhfkIrkV78UpkzWNytJKM2qbQbMBlY2K79Wb2AzZkXB7OcObd68ENXa0nqKRLTKWN
-	 GVxsLGckfKSZAjfHRYETHPv37bPbzzG70WaSw6LCjCr+jOFndKAE4UOeVro13PKlJWw==
+	t=1798743637;
+	b=vqJFXGw/5eJ0FkQQ0mnL0IbNvxYKS3GftGyYsUgSoeTRlwxebm8OKYlWFli/OVs6QsI7
+	 SgKOEgty3nSL4CUTtUVnWjWAjJGqTBS/F8tH+WS+fbdd0/AH68oNrnAcN/ifMVH+OEssZ
+	 qWycL7ns7/2KtiksVdJGUNj4BoKeMbtaR5/KE/ameEjNqPFyTMmkSR04ad5ktjRykgnez
+	 ZnM2/7oFWFLWj4AIufr/N5q5MzbcbvTzqF48NaqdcTACTOu69Dcy5nUdeUisBvQ41OHpa
+	 cnGTG1hIooTXwre8dooEIf5ISLdaf2cnRA5mepwJoXF+QNDR5JEZOKKHT9UeSjhfRMg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798743633;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798743637;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
 	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=jznmhFzwvRWuG4eaTtLUzSCm3xzXTa5H64i4vMegXTs=;
-	b=NBdhfCnZJql4GgPPCihxTNzxWpwsyYElc/LsULwy6ZyVpNWsh83gvch5+TuvDAdJlOki
-	 2Zo6wNlj9enw1uuAWYATMZiIA6S+MGv3eBEPaNxcCgfZeXmMnAONa2nAaA7gHURTwC6wH
-	 1XugOTx65VXFv/ebiyxe5QCsyZH3QwZ5qt5/bzo0qAKcWoHrJU39omCSfXlS2Jvt8gY+2
-	 0jchH9fO2kKBXl9spFxdqbLez0TT0YgyccC5Udgt8JHLypFxGQ7Pcc7Or7XWPwchpe5/6
-	 NT17sA2CRRwCuK/XIaRD37h8P6UtqtfbpF0rVMJitt26nON6MDDv0nD34lauJenLXDQ==
+	bh=rOBk/sI2QrzleHAnKTnKQfnX1BbUrj/JVQQBMe9q+Zg=;
+	b=xkRz0Kw5P5pbjjShdR1dZivk6/0Q0pS4l2X4+dyZDiqzKfiMNMNAIlnyywhwVzvc4ldv
+	 E6EHawNeGd1CAyEk29dnMR4FuVYGq192jssLuHnoP2eOxmLfpaZxME6w5wGU8rlSKyGrA
+	 fS2ZwEQc7vLGX6Hbpq9paSMySFQ4H1OMIy3EYRbOpoCo9Ms1MUUThaTTcV310lc3zLY1P
+	 7UTngFrhGtjcXyB0AypRm2Dvdx8rO1LMcvUJd2zcu2sKgwa5VE2OJj6RijivZdhJDKn/z
+	 gJShv8ssjuXOzQO0+ReI3FwU/+9TtJLVcp21YJDfqXXtcsQCoyg4qhTiUbKc+Bl1Gog==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=GLFbVLuv;
-	arc=none smtp.remote-ip=209.85.210.42
-Received: from mail-ot1-f42.google.com (mail-ot1-f42.google.com [209.85.210.42])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=F+uucic2;
+	arc=none smtp.remote-ip=209.85.161.41
+Received: from mail-oo1-f41.google.com (mail-oo1-f41.google.com [209.85.161.41])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D7CAF606A31F
-	for <regressions@lists.linux.dev>; Thu, 31 Dec 2026 19:00:32 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D7CAF606A31F
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B9C05606A689
+	for <regressions@lists.linux.dev>; Thu, 31 Dec 2026 19:00:36 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B9C05606A689
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=GLFbVLuv
-Received: by mail-ot1-f42.google.com with SMTP id 46e09a7af769-8665653f0b6so5912811a34.1
-        for <regressions@lists.linux.dev>; Thu, 31 Dec 2026 11:00:32 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=F+uucic2
+Received: by mail-oo1-f41.google.com with SMTP id 006d021491bc7-730d908d5bdso4593766eaf.0
+        for <regressions@lists.linux.dev>; Thu, 31 Dec 2026 11:00:36 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1798743632; x=1799348432; darn=lists.linux.dev;
+        d=gmail.com; s=20260707; t=1798743636; x=1799348436; darn=lists.linux.dev;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=jznmhFzwvRWuG4eaTtLUzSCm3xzXTa5H64i4vMegXTs=;
-        b=GLFbVLuvxduhyJcIbuuz1qnTWzyBYh9PfqcTvreba/wEpCLRuY/joQAasv6hkRYiW/
-         tce1srH6XcZIgmsIJWvIqAMyzA6fkYyoMrWmgLcheZdOe3Z7BZ2mEG52Xmxl5PEo9RlR
-         +faVDzjIwx6QMZkui6Lrm6iZdkepVgisz6qGK9to+HK1P+C9zDw8q/Flh9L+Ng5cBe7E
-         uSrp4Vkybh0jsvNW0G4IGkFVoK+u7zO5ZxBIHPNU9Z8VcXx/YawHfLRplUscFlPbChrD
-         9givNi+Ud81g0NKL36DqpN1kEF6dWErE9vs4C1UPh37WsiYMmSomCTsGSeZ/RTRBncYX
-         R9pg==
+        bh=rOBk/sI2QrzleHAnKTnKQfnX1BbUrj/JVQQBMe9q+Zg=;
+        b=F+uucic2IgR7VDVkkoFqBMLdSxnwnj3bKEk3pIqViQFxf25YD9Rikax6AQ7h3of/Ha
+         VZaLX4OvlzZOEUp9f2V3k97/+sANy9CNK9R9PZKymT8+XDFoIE8z66cRUfVlQ0xDaZyr
+         pdx2ok663HJv+M4bAyRu/ZJjUoaMeZU4rtaeocESsFNtImEfvWr2Ois9JA123ZiseTd/
+         Yx8VS7dBzkZYup1rERniTzeKMU29RCHBEDquYd5FJeSPDjaM4Mz5LBCU/93blEwY7vUT
+         bhkTLWX1wEHrByuh5yyFWU/ZYIxhEblgF4CZQeX+/MiDxWEU8A9yA8HiIop5NDjV+TZU
+         P8+w==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798743632; x=1799348432;
+        d=1e100.net; s=20260707; t=1798743636; x=1799348436;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
          :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=jznmhFzwvRWuG4eaTtLUzSCm3xzXTa5H64i4vMegXTs=;
-        b=cLVfDsyc0ybiK9jPMOwPu/pkCKDXaYs1/8dRtg7MojUknN6Tj6EqVMQ//OTyzJAAbz
-         reL+1WASgCBow5pBaH2CFvcSIUq2s4XC3fJ4aSiHCCyYTi441nN5OJJxJNGkOSraPLLy
-         R+h8pkpGuZRhO8BkIc/CSN0oYt51OOT21KIB8jSyHRWJebPimGiq+rL26nPtKH916YCY
-         1nmczMlJbpnqMhKBI9UyfYpAcrSWSjcI43FZf40ua+AtXdaMJEtknIjmuK3b+S9Aq1oU
-         gcv2PDU+gCr3yarIAU75fPtjSqrbGlmBxa09E5SUXKGEIy8VrpfEeyl9IsNU6hWnwh6d
-         PB7g==
-X-Forwarded-Encrypted: i=1; AL+hErHkDKQWYMx4plQygKlSQK0Xv2vqxG/Ia51ju7Eh0/Bm6NZjIblUkIj3ejiCqJo93u0uVGZONfzx/r1KIQ==@lists.linux.dev
-X-Gm-Message-State: AB4q+uFJ5VHRfZi6HI2hDRD5b2kdup0ItHJ1Y6NDspnUeuRYaoNoFBdI
-	9iqH6JIIDNKGnE6XN4p+i4/N99FzbJcHrivxyOMDqxYk/NgkKIMwNYsc
-X-Gm-Gg: AZFdTZfRFj7K6kpq9IKKKmXjZu+2gQldnb4NLeHSm7FiPVwIyOfP3UW4Cv/t36TqpmX
-	cYIcGZe0vs77ATNuQzYD5mJH3m1Y7X9T9sx+cPJBuyN1RtQQdJeai9Oh0ZF67PM35HOcJoIzkEG
-	Bv9/U/vyzIA/d5WJh3john4tzEatVh7KxKHc2I6mq5lTSx6tuFuWAhAHHSfUadVCR+9PlWQJy++
-	6kYvvlY640BVfodjYsLCTOwSrLO27uWGey9wnntkvLqw79lDpXqsRxsAkZySKqJWmXICYoCW1CI
-	8nADWBTVYVERZy8TnnIKRx4OtqDIpjnDetM17WlNj+iRbl/EOIpP14fwOhPHofVhw8vKGXFw7BN
-	Dbjg87+2xbC8pIMXdHfRha17eTlQw198ohsy5XonyaxNUN6oIqzIMZHP8I7tEdOGAok2u57vUm8
-	AEf1edSB5KyEYFdDQITNaUEcF3Hj7kinp+jqusov5VJrvua+wkEUDdD4em9UfzplZYlrQqj3GbV
-	qVvmYmRIU034YE5VVTst11NGjGCAk7CspbJArW6fnh8X/vbk3WFVImRw+5LaL0GYW8TgTHdHcGz
-	geA+1w9RaP1zlEko5n87XLofW6jbQHcyyHyDe8NbR++Fni22iBzAXoC7bJeAJKBYGup+35+TMzv
-	xbPNDUN+jjV/x6K5Oyw==
-X-Received: by 2002:a05:6820:200a:b0:735:90de:a0fb with SMTP id 006d021491bc7-73abcd62dc6mr21297318eaf.3.1798743631846;
-        Thu, 31 Dec 2026 11:00:31 -0800 (PST)
+        bh=rOBk/sI2QrzleHAnKTnKQfnX1BbUrj/JVQQBMe9q+Zg=;
+        b=QgzWm1VphuGO2IVfm53v9k4OYxSIAc5bt78X7Kn7xSTCkC+hbPQVC5fm+mwBoOF7ZV
+         LPTzXqXnaoojw56LZ5eJYPW6+HQx+zvAPPXg5tMd3BuEWK3iwxoVat+eHOtQgNn4hcuB
+         ZeYfZWWeomXcjvlcHEBg2+SpMeMXnhw8oAS6Qi6CnqPgai3luIRlQq4K834Qg7jdSqy6
+         z42I5veRjJWDqsHklWaGgW0RGxI/ygoZgb+mEHHc3tjjfjQMVWDFeV64lAOZyTnD4P82
+         HTjGcyzciF3fjpqqHaTwarvDqPmXoc4nrWTCjt6Zaxhf4qkc1sCWNaoyy0muYNCj9c3Y
+         unbQ==
+X-Forwarded-Encrypted: i=1; AL+hErEsG8T/r1OZ4lqG57b1TuCLtXOOnKzF/SuSvRUyw6QO9rZYK07K9MpqC39MtfJWcYnHJ9GtpdKPq61sMQ==@lists.linux.dev
+X-Gm-Message-State: AB4q+uHLLFNUVPh8PhUPB/cbuBgD+T/7ns3vWh/rAl2mporlDFosIWxQ
+	v0dmApZMxBT8SwwFqIngCu1GDrJ3VeeNWZZfL5+ALA5rAh0ojxu0Q+Ek
+X-Gm-Gg: AZFdTZfk97oF2AhOhL8FXsZbovwDg8eEgbo7SmHg3cfXW3VYCz8aIjic3r+CdmqLrdl
+	FCn9SKArhHzGy4b5RgZdpMBXi/ugzqWK3o/lL4OHruTkI2mlvdGhs+/fKCdXtmIhYTvUQ4AK/mv
+	+c4Z43kM2s2ggtWhkoZhvw1x22ZWmuIO1d+R5bM/SRX7i6PoDwEJgCedinwIumMLLbyVVNIC/gW
+	s7XBu7pw0autihmu/0QP4SSUELkylozlhAbrC40YJ67auTAVoahJ9Er6duPIQ73zcGjk3wzYtb8
+	22EnZjQvzBf/YPOWxyHjMEJrWKS4z0cvLHBNtQ8Z47E9hRwGIXLPgaSYoO1DSVt1bBpO6GV56to
+	2OQiocun+ytOFoTtLIz1pjWUcn8IKToXgLgPqiup1K7eLF1twTYW0+mvz1fTIe038HDrVAcmUdp
+	UOpOnkmtbWeMh3fxD4lwVd9haiM6yK7NQRXfqeaYIG9zkRl+bYyivhwPMTxQ5R4h1HFUMXURhkg
+	iZ5Bs+aRp4TWd916xAC+B2vMe7eOPy0527G62dgmQj/Kdx87SWbor1yarS5+vINKuMRRJWl9OV1
+	xKJtiySiyof7pFM+MHi2jJeI15pn8Tswd5nBG8pYOTTytYa8XBoiUJgbcrrIDPrv5zR38U5V2x5
+	uUM/sDxR19RVF40ZGMw==
+X-Received: by 2002:a4a:ee0a:0:b0:750:d75d:c46a with SMTP id 006d021491bc7-750d75dca0dmr12792475eaf.37.1798743635565;
+        Thu, 31 Dec 2026 11:00:35 -0800 (PST)
 Received: from archlinux.lan ([136.34.156.120])
-        by smtp.gmail.com with ESMTPSA id 006d021491bc7-72e6735cd73sm29624629eaf.5.2026.12.31.11.00.28
+        by smtp.gmail.com with ESMTPSA id 006d021491bc7-72e6735cd73sm29624629eaf.5.2026.12.31.11.00.31
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Thu, 31 Dec 2026 11:00:30 -0800 (PST)
+        Thu, 31 Dec 2026 11:00:34 -0800 (PST)
 From: Danish Khateeb <danishkhateeb03@gmail.com>
 To: Christian Brauner <brauner@kernel.org>,
 	Paul Moore <paul@paul-moore.com>,
@@ -99,9 +99,9 @@ Cc: Bradley Morgan <bradley.morgan@linux.dev>,
 	regressions@lists.linux.dev,
 	linux-kernel@vger.kernel.org,
 	Danish Khateeb <danishkhateeb03@gmail.com>
-Subject: [PATCH v3 1/2] Revert "userns: security: Inform LSMs of capability check during userns creation"
-Date: Thu, 31 Dec 2026 13:00:22 -0600
-Message-ID: <20261231190023.147890-2-danishkhateeb03@gmail.com>
+Subject: [PATCH v3 2/2] Revert "userns: Let LSMs deny the CAP_SETFCAP snapshot for mapping uid 0"
+Date: Thu, 31 Dec 2026 13:00:23 -0600
+Message-ID: <20261231190023.147890-3-danishkhateeb03@gmail.com>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261231190023.147890-1-danishkhateeb03@gmail.com>
 References: <20261231190023.147890-1-danishkhateeb03@gmail.com>
@@ -116,45 +116,89 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-This reverts commit 8db7265b44a2fcf613aaf0666573b256bb94520b.
+This reverts commit 2397c70f76451e3d6b8f85458229b8f93b1f5cb7.
 
-The next patch removes the only check that passes CAP_OPT_USERNS_CREATE,
-and no LSM looks at it.
+That commit asks the LSMs for CAP_SETFCAP whenever a user namespace is
+created, and if they deny it, the namespace can't map uid 0. Existing
+policies never had to allow that. In Fedora, xdm_t can create user
+namespaces but lacks cap_userns { setfcap }, so bubblewrap, which nests
+two of them, fails there:
 
+  bwrap: setting up uid map: Operation not permitted
+
+GTK loads images in such a sandbox, so lightdm-gtk-greeter aborts and
+there is no login screen.
+
+This reopens the gap that the commit closed. As in v7.4, a task can map
+uid 0 in a namespace it creates even if an LSM denies it CAP_SETFCAP.
+Fixing that needs a way that doesn't break existing policies.
+
+Fixes: 2397c70f7645 ("userns: Let LSMs deny the CAP_SETFCAP snapshot for mapping uid 0")
+Reported-by: "Dr. David Alan Gilbert" <linux@treblig.org>
+Closes: https://lore.kernel.org/all/ayr3aPtaYJyujvp4@gallifrey/
+Suggested-by: Paul Moore <paul@paul-moore.com>
 Signed-off-by: Danish Khateeb <danishkhateeb03@gmail.com>
 ---
 
 Notes:
+    Tested in VMs on 98540d5e5c12, with KASAN and lockdep:
+    
+                                          before    after
+      Fedora 45, SELinux enforcing:
+        lightdm login screen              missing   shown
+        in xdm_t, as user lightdm:
+          bwrap --unshare-all --dev       EPERM     ok
+          unshare -r unshare -r           EPERM     ok
+        in xdm_t, as root:
+          unshare -r                      EPERM     ok
+      AppArmor, profile without setfcap:
+        bwrap --unshare-all --dev         EPERM     ok
+        unshare -r unshare -r             EPERM     ok
+      Landlock without CAP_SETFCAP:
+        mapping uid 0                     EPERM     ok
+    
+    The root and Landlock lines are the gap that this reopens. The namespaces
+    setfcap_test selftest passes, and the results of Landlock's cap_test are
+    the same before and after.
+    
     An LLM was used to help with this patch.
 
- include/linux/security.h | 2 --
- kernel/user_namespace.c  | 3 +--
- 2 files changed, 1 insertion(+), 4 deletions(-)
+ include/linux/user_namespace.h | 5 ++---
+ kernel/user_namespace.c        | 8 +-------
+ 2 files changed, 3 insertions(+), 10 deletions(-)
 
-diff --git a/include/linux/security.h b/include/linux/security.h
-index 16483d552be6..1b58f53cce16 100644
---- a/include/linux/security.h
-+++ b/include/linux/security.h
-@@ -75,8 +75,6 @@ struct nsset;
- #define CAP_OPT_NOAUDIT BIT(1)
- /* If capable is being called by a setid function */
- #define CAP_OPT_INSETID BIT(2)
--/* Is capable being called from the user namespace creation path? */
--#define CAP_OPT_USERNS_CREATE BIT(3)
+diff --git a/include/linux/user_namespace.h b/include/linux/user_namespace.h
+index 370961fde45f..91232053775d 100644
+--- a/include/linux/user_namespace.h
++++ b/include/linux/user_namespace.h
+@@ -86,9 +86,8 @@ struct user_namespace {
+ 	kgid_t			group;
+ 	struct ns_common	ns;
+ 	unsigned long		flags;
+-	/* parent_could_setfcap: true if the creator of this ns could use
+-	 * CAP_SETFCAP in the parent ns at the child ns creation time.
+-	 */
++	/* parent_could_setfcap: true if the creator if this ns had CAP_SETFCAP
++	 * in its effective capability set at the child ns creation time. */
+ 	bool			parent_could_setfcap;
  
- /* LSM Agnostic defines for security_sb_set_mnt_opts() flags */
- #define SECURITY_LSM_NATIVE_LABELS	1
+ #ifdef CONFIG_KEYS
 diff --git a/kernel/user_namespace.c b/kernel/user_namespace.c
-index 2a5ae7f338f9..46e0ea2bcad0 100644
+index 46e0ea2bcad0..7491dc4c05b2 100644
 --- a/kernel/user_namespace.c
 +++ b/kernel/user_namespace.c
-@@ -134,8 +134,7 @@ int create_user_ns(struct cred *new)
- 	 * audit: the creator may never map uid 0.
- 	 */
- 	ns->parent_could_setfcap =
--		!security_capable(new, parent_ns, CAP_SETFCAP,
--				  CAP_OPT_NOAUDIT | CAP_OPT_USERNS_CREATE);
-+		!security_capable(new, parent_ns, CAP_SETFCAP, CAP_OPT_NOAUDIT);
+@@ -128,13 +128,7 @@ int create_user_ns(struct cred *new)
+ 	if (!ns)
+ 		goto fail_dec;
+ 
+-	/*
+-	 * verify_root_map() relies on this once the creator only has
+-	 * capabilities in the new namespace.  Let LSMs deny it, but do not
+-	 * audit: the creator may never map uid 0.
+-	 */
+-	ns->parent_could_setfcap =
+-		!security_capable(new, parent_ns, CAP_SETFCAP, CAP_OPT_NOAUDIT);
++	ns->parent_could_setfcap = cap_raised(new->cap_effective, CAP_SETFCAP);
  
  	ret = ns_common_init(ns);
  	if (ret)
