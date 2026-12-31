@@ -1,77 +1,93 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=212.227.15.15
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.180
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798673406;
-	b=C9CdBQuEROFqa3DkqmZ0LWJg0TUeaKxTMwmmtE4nTqX+r90QqjQOFCMnGPcptfn23NR6
-	 LmlLrrL0PANqR4kc1Zrlh1WV4Cj7s9fKmdZsEizsoaaJfCa4fIab10hgHHiGXWa95QQza
-	 uhB4YXuWlGIXQtG6QqPfRdezDmYAhwH0jtx3PjmteF5/yADsI6OOgdvNFU9cmzwsgkJbz
-	 wfd+FskFKvnFt39/hbp4AVk8qjB0QTBs0wnI9DTvTVr6wj0QIjnXFXw7NK+QnsFj96DUS
-	 x3XVv1VcQYgnyZ86CDyepMmEjjt7y1Dcrh9TTJqg0pdTQ78Vx2aEfsRi8Caaic6URBg==
+	t=1798677776;
+	b=GUGK06sYwGm0fVBdJieaNpxOWo34gJ0bcLaoxiTZ45I/kqEEjeq4Md15XSsZ0spOlks3
+	 h1CTmDtNR2rFm4rGvBcBsjx7HktKrmJiC1Nxnaw6WOu1d/ACQcU1I9qSipX2Lqzc2+k3N
+	 6ilOj6TLuGZRja3hC8aXQy3yvV6iVY68J9H7d4dBZtjlWnC23A/MW5K4ky+7AT/7fX3bI
+	 p5yARHezev2tbkI9yU5n7IlWGJv2hfZqdZx0C1lTu4O2oyKU0TWdG7LTTFxmrQYCzgIcH
+	 +/ms78JXnXWAVmcxfpnclu1c88Qm4gRjEcniY6sCUAjcNZRfir71TfoKzRYUqNPk8nQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798673406;
-	h=DMARC-Filter:DKIM2-Signature:Message-Instance:DKIM-Signature:
-	 X-UI-Sender-Class:Received:Message-ID:Date:MIME-Version:User-Agent:
-	 Subject:To:Cc:References:Content-Language:From:In-Reply-To:
-	 Content-Type:Content-Transfer-Encoding:X-Provags-ID:X-Spam-Flag:
-	 UI-OutboundReport;
-	bh=jOILxImB7Ri43DwFBS0b8RWKTe7ZeXodP6IdZK1VVtM=;
-	b=SZH/0jiOQgSUxISHJvVGGkfBFI71VT91FriGwPcNeHaW1FcOnUdsP5rohAwrLXTuSqAf
-	 sg+Ml+TB20D2bSjuv6xz7GT1Y22A4s4E7OFjm7BdDKcXWOIf7Yh+TXx6aqXgDjRUF6twp
-	 WddHg/khMDa4GG0yjM/TwqWMLiv7yPSqvMHOPph68NGGnE9DEas/h9vf42nI/9Z5Xas6r
-	 oUeaxjb1Wz4MzQtn8uJCkmNbTINQLBNVwgBix2TECxnBdR3VE+KolJpKBR+bOSH3urrgE
-	 EqbvvljoT55A8Jiw2qzNby9MIodWXirKD3ziZUL8ZT3OZoDYCC8E+n7UeFcBkK3Zhcg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798677776;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=yMIPPY8T7vWy2r5tJzHNv0v5UPX1Kj1x1uKOC4htxuE=;
+	b=cB2tzEmnCMF3BteLOEluHTrghrutcgQo6IYey9yUSeBC3Een17h5xjzK9nPsCtEAIJ9Y
+	 JhGCbeyUPfkbG8YwoQyR085GbQka7P1/Hza7M3nC4ZOKmhkmBBYBcKNezCwz5r6F44R6z
+	 a19vlBjfyvMNjPlsbcj54LzUQ0kjuSbLpGUI7yqn9hBsl+UU514eMPEfYrL6ogrGDcqh/
+	 618C4GUdW4I3aqOQ+nH1jTMcJe/08ZCpsplSK36W05EdiO4MDY0XAUAUy1BoPMmWoHYT8
+	 Fs9dVCZhJCqrC8mM4BSa719AD85DJsXLnCASZX54Jyzsotaq6MKLP7b6pZOVPvWqzzg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmx.de;
-	spf=pass smtp.mailfrom=gmx.de;
-	dkim=pass header.d=gmx.de header.i=w_armin@gmx.de header.a=rsa-sha256 header.s=s31663417 header.b=HIKw7SJz;
-	arc=none smtp.remote-ip=212.227.15.15
-Received: from mout.gmx.net (mout.gmx.net [212.227.15.15])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange ECDHE (prime256v1) server-signature ECDSA (prime256v1) server-digest SHA256)
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=lCqLx4nI;
+	arc=none smtp.remote-ip=74.125.82.180
+Received: from mail-dy1-f180.google.com (mail-dy1-f180.google.com [74.125.82.180])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 91B32606A683
-	for <regressions@lists.linux.dev>; Wed, 30 Dec 2026 23:30:05 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 91B32606A683
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=gmx.de
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmx.de
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 53079606A683
+	for <regressions@lists.linux.dev>; Thu, 31 Dec 2026 00:42:56 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 53079606A683
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmx.de header.i=w_armin@gmx.de header.a=rsa-sha256 header.s=s31663417 header.b=HIKw7SJz
-DKIM2-Signature:  i=1; m=1; t=1798673403;
- mf=PFdfQXJtaW5AZ214LmRlPg==;
- rt=PHJlZ3Jlc3Npb25zQGxpc3RzLmxpbnV4LmRldj4=;
- d=gmx.de;
- s=s31663417:rsa-sha256:RcC82EwvoU2yI/knix+3MNtpvGs/
-   sUE+oKB3H9OQFfwTSFZuvE1D8BYRe0NlDA3jLkmkQWMLFMjNKouSoSp6TZQgJUj4983SLD7+O30
-   3QaS+LWFixlxG6UBOyq6cymAfB8X4lqn/nziNc4D9ffseTikHPWeH46MNGxQs2VtbuKXQa+ACbR
-   fgGC3LGGhIqKEgPWQzhRcFvR+KBmwLUCKh2zIj2mJ1B7w25q2IfLcA9y22569IuhxcZHjx00psQ
-   E+RZOIq4YUJdzgVCzO2QL8fpdB5qpvWarlfNl0GPG7i9pvisW353zffz8chH686jd7YOs1p5his
-   SDa1eO7epWVx1w==;
-Message-Instance:  m=1;
- h=sha256:
-   JFh+haXHsfKmCcDj2B/2PuWT5+bY2uV0UNSGQ51QbvE=:
-   jOILxImB7Ri43DwFBS0b8RWKTe7ZeXodP6IdZK1VVtM=,
-  sha512:
-   vDGR/ItAZgPo3uyQ5Q/LdowtLqvK79R4+SaM0ELhwoxPo8VvaFx/iev4VQgePsKbyuNrYgxbsBBicpiTIPqZfQ==:
-   ETId7iuPQZsYYEcH5Y/WJ02r8RoV7oSRlUEIbmlcvqJTHC5FcILAGAdWXKAQD07UTGCb6RE6N5TVy+isSfrShQ==;
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmx.de;
-	s=s31663417; t=1798673395; x=1799278195; i=w_armin@gmx.de;
-	bh=jOILxImB7Ri43DwFBS0b8RWKTe7ZeXodP6IdZK1VVtM=;
-	h=X-UI-Sender-Class:Message-ID:Date:MIME-Version:Subject:To:Cc:
-	 References:From:In-Reply-To:Content-Type:
-	 Content-Transfer-Encoding:cc:content-transfer-encoding:
-	 content-type:date:from:message-id:mime-version:reply-to:subject:
-	 to;
-	b=HIKw7SJzncrwQRPSNOxnOt28WcGe60JJC5LDWlLnoPnkBpTgWrZD7H5gRBdPBYRy
-	 +iI7tLoP1puQWu8YzgxhguSMOeQWgjM/V2tHchDkJFdNJ6eiRebkGPhwmEpXpAf5q
-	 aIZ+w06blecIyw2tuvOiFlyG0DMY+kpQQqlF4ZAk3vTr+AxeC9rDfhb0zbFJNvr8Q
-	 8YzikMa2PzYlteg5Gf6REV6O3w5EQYv0c0o8oz47JuGJyItBRbnK4SrHeLFfimAwf
-	 e9Z6IhnrT8DASQOkH66oMumSHgvTgRSmDahgfnkutiZZXQ7YbGEWa05rn4m7FK84B
-	 H7aRyKuslP+gvAgD7Q==
-X-UI-Sender-Class: 724b4f7f-cbec-4199-ad4e-598c01a50d3a
-Received: from client.hidden.invalid by mail.gmx.net (mrgmx004
- [212.227.17.190]) with ESMTPSA (Nemesis) id 1MeU0k-1yH0tC2Iom-00k8ql; Thu, 31
- Dec 2026 00:29:54 +0100
-Message-ID: <42f7ce5f-71b5-4ca2-9ff5-9d9d3e76a491@gmx.de>
-Date: Thu, 31 Dec 2026 00:29:53 +0100
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=lCqLx4nI
+Received: by mail-dy1-f180.google.com with SMTP id 5a478bee46e88-38ab8092b33so11623962eec.1
+        for <regressions@lists.linux.dev>; Wed, 30 Dec 2026 16:42:56 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1798677775; x=1799282575; darn=lists.linux.dev;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=yMIPPY8T7vWy2r5tJzHNv0v5UPX1Kj1x1uKOC4htxuE=;
+        b=lCqLx4nICzIwrI+y+KWCBLlYTauXunekmtjgnty4QLRilLGYpUJ/fxVk+jhAjKfhwY
+         wlCJfPtVyDoZIomjhv1dpi3WXJ9THfxV1DAivb+t6pPUznrQqwfzlXWDCCYPzViz5P9a
+         jeLfHd16sS6vbQ9f31ct2VvVsVbr3IT5m6dxz5ix/KNlJAXSK1Mf9H8ybtmzNTkj1wli
+         D1N0I4SF+NpAetuU/CmBfCsLx+glOwASeJ2ydhdzYWgJy7xAL7OyZ8uBfWHDmBeOtwl3
+         GxYD7wThIi3GTqXYv3XL9tT6LdJDb4cr1ZptaOZcMXa6qlzlk1gaip0rNieUUe5kr7cP
+         c97g==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1798677775; x=1799282575;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=yMIPPY8T7vWy2r5tJzHNv0v5UPX1Kj1x1uKOC4htxuE=;
+        b=XT2RSwdDGQHJnLMVgBMFoe1pnH26qZDnGfiHWPr2dVtoT8cGXMP82gljK/sTA9s5ol
+         KyaXe7mj/cRKa+grQwFFVNMjopQalsQkwHugPlpzHxUw6An1uqxEHMtdDdcwuM3AQpyp
+         XGtgiER7ZwZzqYiYdhRcFLCB4lMU8Yz2P/a4W9/7RaUMQ7wAoegS5l6OkyBDbfmGGFJ2
+         XByxVnh1K4xOhoUlXrDX6Am9GTPPdfoTS8Mutsxj2BoiaiVje2MQ3+7JmKv1NvzVTHgg
+         R6pSwoPySWBomPG35hVG06PHtQt6u6Nt01S+lUs25QWpITnF82YEA9kUvzOJy6BTkFm9
+         ku2Q==
+X-Forwarded-Encrypted: i=1; AL+hErEMUMmMiP3rhOrTA4ZI4wNJyoq1XrS365jkaWlocnYLzYmseVMh7YakG4TrxEq52HycHovLL+4BKvOy8A==@lists.linux.dev
+X-Gm-Message-State: AB4q+uH8m4VcvzltHRavVhNovhN4xJNQ3viT43WBPZ2erXEWDfw1gfGQ
+	cHg5Qgz47pOWOhZXB5/1UrKKIODkMoyrupy/9bOKlPsBqyiNrs4NTM1x
+X-Gm-Gg: AZFdTZerJ103WapoZ8J5jbxZHAk0AMhOgrq3TMF71Rofnp6PvSXYZCybgZZ8DYMYsFX
+	gSgKX8AGqRKQOJRduXgGBDc6JNsomvszStbSslot2HOlFusnqcwZRiD/5o4HmyYuTIaW+tlIQvp
+	5y0ABh5lhXNn5ydmot3vseeNEHFVq1QyK2hdMSQb6Jol8fhCSUvVC0UrqBYWnfmENrWK6RK1bZB
+	Ij2m2xD5eTCkbLwXyKRO6gWazrGiwwcRWMkUsTO6eVLPE+ysk0tQFnQMwVLCFeHgReMF6MyHBNV
+	UPQ5mIzkVp//D4+stwxXv9yY7jGCGE2C3XkG3qs3iGAtQ9PGAxk6L+e11FAf61prm8wfodcfjd5
+	vOu8pNSsMmhffdZYiD1pdwo+mdc+egChBQ/TQUUuZ/0Lq0/pqzKlxKU+Vy1Ryq79Z85/hZETcUY
+	xcgAwA1wTtq77p+R1ewUbL3g3IQfd1pkzlQcFqEU99L0CCMPQuVU5W0nkw4aCigLWd4CbTAxoGd
+	b9rRGSKVDZSMul2U9W6ih0rZcdEC+dAvmOwMVZUYo8Aq5AsbNYvP43TZelRIfbROWNpQrJ3ClaR
+	1rAu94ymSahupdhnmOTmkvMDLoqxDmcbnw0Cohluyrop1nQb4pnYYimkZ0js10herDcHuvlvBhp
+	9bZivCVeyPTREopR5uHE=
+X-Received: by 2002:a05:7300:f692:b0:38a:808c:bc57 with SMTP id 5a478bee46e88-38b278e403cmr39059740eec.22.1798677775342;
+        Wed, 30 Dec 2026 16:42:55 -0800 (PST)
+Received: from mpc.phoenix-boa.ts.net ([105.208.111.25])
+        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-38d4f4535c9sm32540939eec.5.2026.12.30.16.42.51
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Wed, 30 Dec 2026 16:42:54 -0800 (PST)
+From: Denver A <denvera@gmail.com>
+To: johannes@sipsolutions.net
+Cc: linux-wireless@vger.kernel.org,
+	regressions@lists.linux.dev,
+	Denver A <denvera@gmail.com>,
+	stable@vger.kernel.org
+Subject: [PATCH wireless] wifi: cfg80211: clear wdev->connected when reassociation fails
+Date: Thu, 31 Dec 2026 02:42:37 +0200
+Message-ID: <20261231004237.1120734-1-denvera@gmail.com>
+X-Mailer: git-send-email 2.98.0
 X-Mailing-List: regressions@lists.linux.dev
 List-Id: <regressions.lists.linux.dev>
 List-Post: <mailto:regressions@lists.linux.dev>
@@ -81,231 +97,70 @@ List-Unsubscribe: <mailto:regressions+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:regressions+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [REGRESSION] platform/x86: lg-laptop: KEY_UNKNOWN on Caps Lock
- LED changes since native ACPI events
-To: =?UTF-8?Q?Jes=C3=BAs_Rodr=C3=ADguez_Gonz=C3=A1lez-Cuadros?=
- <jesus.rguezglezcuadros@gmail.com>, matan@svgalib.org
-Cc: hansg@kernel.org, ilpo.jarvinen@linux.intel.com,
- platform-driver-x86@vger.kernel.org, regressions@lists.linux.dev,
- linux-kernel@vger.kernel.org
-References: <CALLhKK=PUxo4ByfM4f+C2HHdcP2qJLKZsiDPzjx0kRPSTjpGmg@mail.gmail.com>
-Content-Language: en-US
-From: Armin Wolf <W_Armin@gmx.de>
-In-Reply-To: <CALLhKK=PUxo4ByfM4f+C2HHdcP2qJLKZsiDPzjx0kRPSTjpGmg@mail.gmail.com>
-Content-Type: text/plain; charset=UTF-8; format=flowed
-Content-Transfer-Encoding: quoted-printable
-X-Provags-ID: V03:K1:kObsmc3fe+fcazDVHNbd7DlUl80vXAAtyAAIGB3uz8W3KL7kX/g
- drnUDYDR/BjDeBZyNoq0crUhNMMH14JtcdG8i6H0I7ZE2fZmaUq2Nyad8hckeQDtsGxoMKn
- fGS1KtM0hV/wlG/g5iNXdYek+ltSCaCwKDfUs2aICfn1AVCu3xWD9QAzhwbC1yduuE5jiA6
- Vw2qt/tE2KM2j/BAtPwkw==
-X-Spam-Flag: NO
-UI-OutboundReport: notjunk:1;M01:P0:Bd52iv3Rr3g=;9IzSqzPItRdxprABwpB+LADcK86
- FiMuPoZqC90Uehv5cmmXY9gaOi1b9gDPHaP3bkmzyLL8A4djiwH11/HHT+aiVmyDaRL7loOzo
- mqdX+i9LHMx8YEpqZmHV5ZFAc4GjGDziRw9WIE+zR+reU/m/IqeIYZh1M/iAfdBcZwpZweZcb
- F2/HBxQe1RKAJkE3Gsi+AaWf4TTzcp4rQmT0m8IUH9cg8PzQoOp1xEBpI4cQkZLISh8vEIzO2
- MWKQdgstyTCnHmyUC41Sgfddr/Hx08oYWYk2EtbMODq3Tk+aMGvBb2eCbWOnAurLis1DYgjSH
- 2sCwi6eyBNSv/s0Y8F64Ox67ELmeZzJpevIoM0l9hCZWhUWW48dDIyPFtVgqWjwyU4UuzQ274
- oAyNcDjTVcRpvzOUkWRAPC/p6U2dwrLE2DwpyXM4uJJIMnhxLA83LU5U3tN0AJg8vMCLTFRhb
- tthL14jShOs5EZuyt8wpa/faXZZG1NZVK9a9+zJYq9n72hXINPMDG5a2XMR8CdL4Ui3XyYwdn
- NgpZ2IMEGAOlYM22uUCQkhMSt1oVhxWTLM/5sjtd5oVMwYmC8eDNuG4PG0lLUdOLm8+mwouY3
- QeVLHirdmsJjwvVlPxYcWL3zS+DbKxpaNwpNj58h0thb0QLBGtauBEGcgtOHzWv6mCtq5aypH
- he8ZAs2QMxk8vANzq/je732u44NitRpSKf9mxl5iZpW/Z06xwJXYGsbJhgODHRpShqzTAgHUO
- 9VD3Y2eIiU3RO3piJVWfDi1zziCNOmEglIXFcER91cv+Aum84/3HQOW8DQIBn0QmS7OlBag0j
- YjPiW/LTZsAMaw7+H12L6XR4NH/FrSCo+MMnjWmeSVaicfOwq71mIqtZOgKYedmusxEapgCy5
- ytwTGAOSp6zMavsmBKfcoSltmMHKSOjLxXby+48sCzXwHEoV+9HzqDO5joSU3/fdrP5CJzKto
- TDQ/dpys8ptoqbUR1Y48kQg3P0BDLLKw/Elm8IYYKz6g5Q0I/Ad10e7CFqs6s4F0pRsFiEBN6
- B2e1pTQlsp5YVbGDKmTcz81QSc0hoQT7gFFHunOLTjEzOdzEchtAqm+Zszf1fAJcEPpgRbOBd
- OHwUqnxfT3HZpA04+LXZ+mC6Usuinz6SKeDTJypM88pnBo3uOVdEZEc0Y5gp/UcTMcd4rIft1
- vbJc2BGmqfrXNnfrze3jjhFKNnuilJGTdYj0LU0BhLMLol8jqm/5MIrQLw6JBwe6kL5fToL0d
- vfRnGpJKL1e3pGEEPNyyQY/Ipy6M0j25u4AfLUuppbtSgYLw5wM6h7Z8fFbhxDu29ZazJYAir
- 9cOxnyRUZywpbi3g7oXmFYJNr5JrMt1Yeanfa7o0hmQWjiJ03SUKKuiES8ahfkz711kxFWP7C
- kJJ2YITb15qNXgIefhVHyuVXFbPcOpieoFqS+GKHvFvWtPngEyU7qXnrS94v6nFdGpPLkmgGi
- 4eldPaTmQmdU9skyLzhz9rh/E/L5GNzjczEXEH5Y25n3wi+ETNRhRGNTcxEvkObrh4J3pqxkn
- a2WF7I6NVWwOwUiLetDOvi2oua/2TUVtoULp47lzJ4dLybwjRuxVDPwyVAX5P+OOHuc7M65Xw
- Xn8HjTcTxYct6DFfkV0qLAP8IJn3J2PYHk2l9uPhxN1Ykmr/P6FNc7sYuihaiZkwvSEdW6evT
- H0dmcGZD6p51pHY1+PodUvBMiNVWX0C4ImhGY0KJL6vjxbSZDHt4NxcX/jEVr99FYdHa+JyGu
- xWxE5EclotBSGaT2oJc5dQkqNROX2YJ07gaiahcuysAsw6ZyKkWUYG6r2MXAOpsOFVZlZIv/4
- fJxSQ6H93aGXJ2ftG0xGCsBN4+m2ykmcNce9+njwEw7B6LmAvhe0ZWq6Z+axyRPto1r/n+Ai/
- 9eIy8SVRar9gIuY3dVQOIQoL0+EONMlvWVPK/hWXCOBn+z/G/v5k16NDzBKMUycDcLPDOx5gR
- Vt3QcmOH17343qp6UJDJUEO2SnSzHj4hA+LMhkxYtYz2CxwjmU/FIrB5PAIv2pFxZzEypqpMA
- 9AVZsGAdrVFh9+4OKRi6jVbjZaeJNuQqFNazMsyLTAcJTFSsJtzIAcCtK6TbHnamjC/4/uoAS
- 686KdPhqWTngvRQVK6mqXNO4qpbm/J47TpXPLoxastqBPfhke68icL7ZfgkHuUM1e3/vFT3QH
- kprPKchOSlgwuFdM/5uzkZNKi2C0DUx2u1VDdsHjvuMOVTHa02QnrBRbHpfWWIrsb2Po9MIev
- pfJkVUBndxQXuKEOv+WyQNHy/VcRZf/6DeymarnxLctbC/tdZrbAAXk/wtv/49051ZuC+t7h3
- HssyIct9pZ1J0HtLwRbvwjsv1vO59M7nhfZXrO6mlWBnlHU9SwqJFo+CEeatYiEbAF+U8342+
- DGT61PaKJo3bTGM4xvaY8X8UYfmsb04NCLU9UkOpej35Wz/fUbp4grwiISodkqfTv/hq0gZwO
- GkQ5WOPNWfbt8og0suoWEt9hXIGh+1mElmGe/Zq982FzFXdQlgh5IBAXAfdKNgdk+gZ4WTXDe
- zzx4utZEI0eDNl4JASSmvfBtJ4sbilAyGW1XA1mIQ9jhjOSdieWk9u7HAd9Osxj2TpWjJEkxF
- knOu7HIuqOplfhLfXYB3wYFIEsNIoAwBXkHUCiqUIGpGdOq16fNaefnRxskjThZIRUo7v4C82
- e05npraJd/9atLENrx3olA/e2TNZ/Lc7xjHuSGIfW1jj0AoNUmNGsWImRKmw0Du3OKXBpTPOw
- weoNaSLanw5QGcvYC9/tqW02lCcm0IysOY242Ywrqm1It26l9mVKrZg370+1u7RgBu2oVsNVU
- ZseUmDnByLjTmecZGapUdCXvxo6101wLtJkcJPcJU0dzJhMl9htbkjrRX76OFStshD8oFabps
- jjEk/VWZ2FBO8d00S0+YjWHp5THZeuh2GtfMXZB2WOL51eSKx2FoKmQJKUsVMzvZ6TQ7BhwIf
- wtkPUjQLuEUTCQYkwBSxkRSteSefbYsBo6BJ7oTJs08nYNeJSZ4UEubpOJ2YLiQ/o5ZliF7V3
- mPF+v840gvNp7zRxQw7/0Ejlkv/kTilxaxkv6GhSrwlMvbNfYbu+cLJAJ1OvDEcuslhL/2nYH
- sJr/vx+1vjvMU4LZ7DZZi72HKZsMLt0Md7vQrpNqtt4COi8MUX7YFmncYkFY/m3HdinHyGkaL
- RVmD9UEXxSJpoqw7tyS3kkXRFBjvmkkQ9S7NT6lLoyXnAfHU6EKgEI5eZs0j39r/acFOFRzoA
- ewognRN3GKU4Tbt4xuh5MfqsckB80rHsXc8U2ugbgBzj17gmb5wDS1kVszdqYlyleWBsBqqw5
- 8B+7DnKk2oapm1roZDLcz0GLpJJ5zMiPuCrV48c3qOoOqZBwL7aUphBDDS7FsyGH1aJqVAoG0
- 3z7LP6v3GI3/nfSKbYVzudhQm89pmTlkMvGpKkfdfKAr23wXR3DikeBVtsIlGlcddFcgu0/dC
- 5fOH3bG2dBexHR7lP9sZqxF2HU95/ly4EcuveD9Fzvr+BtftGDhGxHT1EAJoVlZoQUuKgMUnB
- i1/bL9xZ+CACsq7SeWIVvaJA38j55FZN2TJOPOg7CYmlJbRhNgU6lKjRUzec4pLtcJCEj/1d3
- WxZVjnLowDKKtqW+uiTb1OAkC7w7StSlVGdVPGWGcXCfe0AVIHvLdZ+g1RCBCzAtGL1Ya2cyH
- 0/KU765IhE7krqWusC4Sc59uZPhJGe0UyYMER3R6Rt/4dI/FnDaOnqai1S6E/XbxE0RQHyC+8
- jyIXKb/agE+5hvHfkuSbOiyNUvWy6SmaP6uL0SMb1+OJmYqLLsRo+WhQC3UJwaeBkplV3PBh7
- 7TLqcUQmYq+C6I0wLflmgHLwxs+EilPY45nV44dXMSTSdGstxSyZnS61KM+A/kuym6x4FaSoL
- 5ib+aTtGHy0MaBVCRAlG92lT7RLm6BjZMSNs9Hqg5QyHxZjpUFUP92FWC70HP9nq29v63rc78
- QIk61/tlrZgLN89MEjnz5Q7/yo9DkvQqBZwid9P7h4A3NTLeqKFskdxZF8ptcXC16nyTPjl8q
- NuV+P3r+L6BXZHskR1n9xiv32rns05l5E/1ww6AtfZW4vA7dw1beLxKeBbOOpPVOa744vDNWt
- YraweMKkI9oNr+13RrqTrrIhc01Dm3VfDA47aaWxv0PK0YgLBjxGRWE3gsOmTYBTNJ7eQ3bdJ
- n6b6mprioih4cMYeXwUlo62W0BRiKpBMGcUO129WH9TjsdWTtuV+Cv5r0pELhuONieM/5Ljqo
- zXJvVw3WlGt9xtpn0TpJh+3P+G8P66rFk5OtUrB6XtcTvbms/meEm2YZX7CqqHgtchwi2+T5J
- 8929N+z6DUJqM15zzRKtiDbMbsS+rywVd/tpRscSAdp3pstpbP/QifNiv4pWkhGRE7eiQjv3Q
- QyIswhicrwulPC0/1Ua9LWiPJ9BBVbSEY6FScCnMcEj0MQyIFn+7yJ37AM/UawzjmihUmalK/
- JXQz3w6fy3M+NTnnG97jAmUwC6G22rDkShWaHoIvJ7q4sdOSEFPnPvq1KYoFao/Z0fPWFKl7c
- aLp+3CL9vHsoqDfSOSwu0ZuvdZx5oUaORKqloxxZ17PDn9Ux7n898K/ailLRgeIUime4iPoDF
- 2nCzvoCwkMBhvcxztNdFLU9ffUl69A57bTdPv2/+CURecWVCMuiG8Kot8jGB5nANxIEcUU/89
- uqgeRnuOxJMRss0JI9sHmS8dxIvskv+oVgXO/AlXbbbK/FTeaWvxySMHA2UyseMwTI0THCM4e
- tY6zmvlnMdxSR+DKLuVTYQSVjhssGwBk1aOYfrFRzWG0++BAxzlXieu0KgKRP3w6vAC0V9yFb
- T9jvkAOQuaU+usP87bf+neLkj4wTawautCxICUvtv4fqhhVjOhnbNvkooo4SNl8/7eoUxZq7t
- dVZtTnM+sX3p0rJLFyPHTCv24Ye/T2GPGfq+g/ChdgvvPX5P3vAVjKy4C468rtK/27PeNpVl1
- 79H92GrTlpt8SXDPAEFED/uJNzPqGJ7u+riUQSGnhbJkzaUL+Fz9BeCAyTqwYooh5URkT6k64
- mt/yEjNlHQMCpS+VDkExBEbPckaPqbkMLedHQfi99hlZDYKZsaLai5W/CZZgvIImU/nxlKD1l
- MxrE1imgxejKIKD1FmUSlRlDqaE71T3s8JsU+u+O08HM0zEDBIrVNaNSAfzjJuV9oxP0FnTX2
- P+lmgclaVkzMMDvKewR0Cki7tL+Z/LweMtwguPoPZECLTUMczucKoqBsDPi7VMtc6G2rPgyFG
- QKY2NBPpBXI7D46tiyNouiRjdKW0F1icRSZqhP/2SCByC36Dvlhlq8L5uRlqwHmXoVZHrRdfq
- JN2+cFmW5aZEcLwdZ6Ptwc63gC1NDgfrN+WjdOoW4zfxbVvq/2MYBDKByVkGy+wOUqf/vKELu
- aW9qoEvXXLX2jAhrvFCht3zvVnO60YwCCXrXYL/31OU8s11wA05rnR+RfumRJxdNCSm2Dg7WH
- /qixbrWhYGa83REXnMsdlld6bCGKTxP32s11kjesAtfAyW+YE7XDT8WC3ge8uHBmhjUgD1+th
- Nievp1XWLBZqCLJQDgX75TvncPdHnP0pM4ivC8hjhSbQ+9ZPfr/JFJeV5nc8au2lbk488Qk4Q
- SY45y9a1nwv48ceUZKc6Vcszdg5teAS7E7vE3IBMpFxS4FLDScxNke68Co8eQlAsZdMmFbjpP
- ur7TSf/+xwrI9J65G5TJvulfKTH7gGYXD0Ibrr7kXvLPT2h2oMy2V2gMz3v+Q4wf1VzBsG8OB
- 7mPMTMo63P+PW+sZ306T2x7fubYTU22xauEuzL2F5SnyTC3Z3G0NnTi90hSL1ouUf0hkRDr2G
- z6s4iUlCuiU4U+pTU7BKYZvkg6SUgyjXHT/MFzXqUeuFD57OPaugjnv7w8HX6TIDmGDFiF4hC
- 31GrxTqrBUyV3q9gisvNh+PMQ6USZB1DUrKAQgZ+uBINWM5tt60d7rcDq7zEYxW1MyEFXnx+c
- m2jZ71g8w2vO0K+rgg9BkuIHqqfTxT38L4/6yty4KH1cKlhWnltoPVNVEvbROenmGCsw/qVIT
- eKs2nzyqx/+CNvIUjvk02YHm4bTJ5YIaP44URW7xm3EpKiPcmPU39Aw/rCZG82YXcxDOiWVFf
- sa40YOylJUOv9u1hXpvxPxOTl6iL9iw+Wv7BhnSaMRK0wmWi+7FGFkHo1s4euOroP5uUHKWmc
- Vr005jbKatVNmK+5NjWOaR6bRQFudrMPa6uLvdMM+wXhBwsqQUgc4lC7S/l3lqYEWGymYBCVx
- +1uPHD6eTxpSrlpjxa6Xp0PjG1K8MXlJpWDAq1OvWd72BxNCHijmxiFYiMSKRbRno1BgUDGBR
- 4kyo/XkHCfcLW7qMKKRyaD8UjjRdH/EnNekoSPWbbBp3Dbv1uEqStS3NDK5zY/5uy8+cxYZ23
- cA2E4ghKCRpdGYChrAbg1InlJU6DZuRyO1DfwS0LwK5q2TRTUikSpVDEyhEJTNEcTfrObPC/F
- Y+HlUL3O4STGe8851uKXHxwVLMKfIV3TTMJ8cYYeH8XBjeU62xTBiCjJPokOL5DXm0cR+u+v+
- ZQIbawCCBbkqpF88QOjA7kxpVofF3sFg92tWzty1opOknqR21I0//1XETndjdqZKbfe6M0QoV
- 06UreXhh66YQK/h5r6V12eWPzFvQXvMvj+utj1oX3q6R4b8Ua6OO/rQM2FvwDrpJDXFFzNJl+
- xdoqjD1/MKj48fMTzNxLlvo/7u/h28x/mXCm5LExGxksNjFSrVdv8fh6Tl0i6yXolcS5gZuye
- LqTFj5v+2MEENtQ01oG6X6RCJm9ITKjQ7bDSu8+L5erhuBzpRjWMSdf9N4/kRN2tQaMQZThbm
- iOTwAFfcYJky4SK5Ig3Ri4toO1epjOZatYPkWXe2btZSzqR4VzTNiuueovUX5HrmCbNvMDk+a
- B0+FjdSRobb+lDcx7gMrQgxC8Gmcf6hc29Q170nu48w6Fkn9BAzKm6zcOaTwqhyO8c71GHrFf
- SlOe0MlREZnFoCh7FrswutNgPvuEdwTdPMpYCIqloK65gGNj2hzIFiOIf0lSSvwcgQoN0f/E6
- w64eJvvdW4cyLrn9gpjIiMLkqlWjx/wWZeX38iWpVFj5F3T17OBvF8KoFt1VLQCaRhJcmcmEP
- 2JMlfLFqAeVEAsQyn863Jl52dDe5XOT3UbmoP2CE6HR79MDtNSWYYu2gFfTiBYMNNtqfixCzv
- WufcHlAwdGPjlMxCOeEGrFsYJMiAvam01+7NzWbGnFNeQbpXzWJ0rw5fvHOwWHyDdMrRNuKx3
- E5dmdhaneIEK1jHZW9VsO5MI+3Vox8Cpj5Z6+l8t4EIrcgOdOSIy4qSmuTN3beQiP6tZdwvAz
- RkJL/kv1vpKL77Lt1xYGQBtJcwj4jd0VzttWwjKs4Tk7Srp4Esm30iXQFIUIfNvSuZwySf/p2
- Qb6Lxv
+Content-Transfer-Encoding: 8bit
 
-Am 26.12.26 um 12:44 schrieb Jes=C3=BAs Rodr=C3=ADguez Gonz=C3=A1lez-Cuadr=
-os:
+When a driver that implements .connect reports a failed connection
+attempt while the interface was already connected,
+__cfg80211_connect_result() drops the old BSS and clears ssid_len, but
+leaves wdev->connected set. 
 
-> Hello,
->
-> Since Linux 7.3, lg-laptop reports KEY_UNKNOWN each time the Caps Lock L=
-ED
-> changes on LG gram laptops, which makes the LED flicker and end up off.
->
-> The firmware sends an event when the keyboard lock LEDs change. The driv=
-er
-> has no keymap entry for it, so userspace gets a stray KEY_UNKNOWN press
-> from "LG WMI hotkeys". On Hyprland this starts a loop: the compositor
-> switches to that "keyboard", whose Caps Lock is off, and clears the LED
-> again. Caps Lock stays active, but the LED says it is off. On another LG
-> gram the same events also break Korean input while Caps Lock is on [1].
->
-> This looks like the same root cause as the Super key problem fixed by
-> 9e60bf3fb734 ("platform/x86: lg-laptop: Fix input of super key"). That f=
-ix
-> does not cover these scancodes, and mainline as of a79543c10b20 has no
-> entry for them.
->
-> Hardware: LG gram 14Z90P-G.AA89B (2021), BIOS T2ZF0360, x86_64
-> Distribution: Omarchy (Arch Linux based)
-> Kernel: 7.3.10-6-omarchy, gcc 16.2.1
-> Driver: also reproduced with lg-laptop.c from mainline a79543c10b20,
-> built as a module for that kernel
->
-> How to reproduce:
->
-> 1. Run evtest on the "LG WMI hotkeys" device.
-> 2. Press Caps Lock twice.
->
-> Result with the mainline driver (only the scancode and key press lines,
-> Num Lock was on):
->
-> Caps Lock on:
-> type 4 (EV_MSC), code 4 (MSC_SCAN), value d000006
-> type 1 (EV_KEY), code 240 (KEY_UNKNOWN), value 1
->
-> Caps Lock off:
-> type 4 (EV_MSC), code 4 (MSC_SCAN), value d000002
-> type 1 (EV_KEY), code 240 (KEY_UNKNOWN), value 1
->
-> Expected: no key event, because no hotkey was pressed.
->
-> The owner of an LG gram 14ZD90R (BIOS R0ZH0330) sees the same two
-> scancodes. According to the ACPI tables of that machine, the event is
-> 0xd000000 plus a 3-bit LED state, so 0xd000000 to 0xd000007 are possible
-> [1]. Only 0xd000002 and 0xd000006 have been seen so far.
->
-> Why I think it is a regression: up to 7.2, wmi_notify() reported an even=
-t
-> only if the keymap had a KE_KEY entry for it, so unknown codes were
-> dropped. Since ad873d634095 ("platform/x86: lg-laptop: Add support for
-> native ACPI events") the driver calls sparse_keymap_report_event(), whic=
-h
-> sends KEY_UNKNOWN for unknown codes. This comes from reading the code. I
-> have not bisected it or tested 7.2 on this machine.
->
-> Possible fix: ignore the eight codes in wmi_keymap, like the Super key
-> codes:
->
-> /* Lock LEDs changed, low 3 bits are the new LED state */
-> { KE_IGNORE, 0xd000000, { KEY_UNKNOWN }},
-> ... same for 0xd000001 to 0xd000007
->
-> I tested this on top of the same mainline driver: Caps Lock no longer
-> produces any event on "LG WMI hotkeys", and the touchpad toggle key stil=
-l
-> sends KEY_F21.
->
-> Limits of this report: only the driver was from mainline. The kernel is =
-a
-> distribution kernel, not a vanilla one, and it was tainted by the
-> VirtualBox modules.
->
-> I can test patches on this laptop and send dmesg or the kernel config if
-> they help.
+From then on:
 
-Hi,
+ - cfg80211_connect() returns -EALREADY, because wdev->connected is set;
+ - cfg80211_disconnect() returns 0 without calling the driver, because
+   ssid_len is 0.
 
-can you please share the output of acpidump? Additionally, could you pleas=
-e
-check if any other normal keyboard keys also send some kind of WMI hotkey =
-events?
+wpa_supplicant reacts to -EALREADY by disconnecting and trying again, so
+it never gets out of this state:
 
-Thanks,
-Armin Wolf
+  wlan0: CTRL-EVENT-ASSOC-REJECT bssid=xx:xx:xx:xx:xx:xx status_code=16
+  wlan0: Trying to associate with xx:xx:xx:xx:xx:xx (SSID='xxx' freq=2437 MHz)
+  wlan0: Association request to the driver failed
 
-> I used an AI assistant (Claude Opus 5.6 in Claude Code) to analyse the
-> driver, prepare the possible fix and write this report. I recorded the
-> evtest output myself with real key presses.
->
-> [1] https://www.google.com/url?q=3Dhttps://github.com/omacom/omarchy/iss=
-ues/22824&source=3Dgmail&ust=3D1798371771759000&sa=3DE
->
-> #regzbot introduced: ad873d634095
->
-> Thanks,
-> Jesus Rodriguez (GitHub: 5d0tal1gat0r)
->
+So one failed roam keeps the interface offline until the driver happens to
+report a disconnection or is reloaded.
+
+This path used to clear wdev->current_bss, which was also what
+cfg80211_connect() checked. The commit below split that into the
+per-link BSS pointers and added the connected flag, but did not clear the
+flag here. Clear it, as __cfg80211_disconnected() already does.
+
+LLM assistance was used here.
+
+Fixes: 7b0a0e3c3a88 ("wifi: cfg80211: do some rework towards MLO link APIs")
+Cc: stable@vger.kernel.org
+Signed-off-by: Denver A <denvera@gmail.com>
+---
+This was discovered on rtl8723bs, where an unrelated driver bug made every roam
+fail, and reproduced with brcmfmac and virt_wifi.
+
+Tested with virt_wifi and on a Raspberry Pi 3 (brcmfmac, 6.18): without the
+patch, a failed roam leaves it stuck offline. With it, wpa_supplicant
+reconnects by itself.
+
+This used to work: 5.19 recovers, 6.0.1 gets stuck (both unpatched,
+virt_wifi). I have a reproducer if it's useful.
+
+mac80211 drivers are not affected, as mac80211 reports the disconnection from
+the old AP before it tries the new one.
+
+Not tested: ath6kl and wilc1000, which look affected from reading the code.
+
+ net/wireless/sme.c | 2 ++
+ 1 file changed, 2 insertions(+)
+
+diff --git a/net/wireless/sme.c b/net/wireless/sme.c
+index 7a6cbc2e0..50bbad20c 100644
+--- a/net/wireless/sme.c
++++ b/net/wireless/sme.c
+@@ -840,6 +840,8 @@ void __cfg80211_connect_result(struct net_device *dev,
+ 		wdev->connect_keys = NULL;
+ 		wdev->u.client.ssid_len = 0;
+ 		wdev->conn_owner_nlportid = 0;
++		/* a failed reassociation also ends the old connection */
++		wdev->connected = false;
+ 		cfg80211_connect_result_release_bsses(wdev, cr);
+ 		cfg80211_sme_free(wdev);
+ 		return;
+
+base-commit: 82d24687e952478cfa364386f16db49a3e55ade9
