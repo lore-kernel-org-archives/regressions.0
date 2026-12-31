@@ -1,55 +1,69 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=178.63.66.53
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798745594;
-	b=IfJga4zcze2nhJkKcx/dJIeSbXsZUjEO7fY5xzXkN3V8PYMZGiB1WTpGRTQIuSr61vEQ
-	 rB8KCDOJXRE5dyuejqnomV4u/JUsd/Juhy0xB64JfZB0CxAfavdfsEunybX0sj9oeiuMp
-	 9Cmn3UnGVLH8B0i5aN5MIQhJ00IkPCCDbbix1UvpFiCO7zKewcoMtgiRDBTP5b0ZA2JSb
-	 bKUDqhQ+nUVtTu+S71kBGqQtomAvhfbuYNKSyYpGIQ6g3Is2RBUCtXuxJm94SICEI/9T+
-	 afXecscPOjyA4IfsU29jLrNrxZHqK3kw/GbMQHoFQH0zr1d88j5tBipP6mWvBQSUb5w==
+	t=1798752494;
+	b=LmwGxTY3nJfgUQs3eP+wHFWKfq4FVWh67ZWNUa7VlgpD1As0dAAH1rum+HJRPqzU/kmQ
+	 GYib22a+xex7klTR34OShNM7yUEOgD7FRtOW3JIXVyCrLeHOPKXjdlCbhMXk4SF2/O/Xr
+	 H09mu7s/33UEpZ1fnW3G/lfXGXHA/FrLsmfAUzZOrHOCxRf+LdlP+pqU9PATaAZf49XH4
+	 jJNzQTdeeoKIX1RRovsD/o/ylyffZSB3ZMJvr+mU6hT/0d2hRMvz516f4xhgIZNVE46TQ
+	 cBq4T3As60M84+EfMVVqgRbqgFmPNSrDEDTlmGTMRlfPFp+Qq0DB0NGPaJpy6wW75bA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798745594;
-	h=Received:DKIM-Signature:Received:X-Forwarded-Encrypted:
-	 X-Gm-Message-State:X-Received:MIME-Version:References:In-Reply-To:
-	 From:Date:X-Gmail-Original-Message-ID:X-Gm-Features:Message-ID:
-	 Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
-	bh=8mComv1a/7+eIymEYi48rqqYrpdbNhIXBLPyBYsnjTY=;
-	b=ORWnu8HFwCed7tEg3hDI4uYmCbOMJHZApWMR9kMUIYW/0WBeCb7Sy5uggZSSA0DslhUk
-	 xvm3bGUJpxUzLwBTkVXISJ82ZByBNSfdcC5hxB0cexiRbzD28nowxRmnxBPuu5aLHm7z9
-	 kiauJMExPqkjE7pknlH6lHAaEeuHSYxqVECP2MZWyvt0+rQ9FSKYGiz3ebRPlrvAhIpPv
-	 5KX/DvPzU4CDlIehw7ZppqLuHI1SXhvdohmKYInQzuvQ2FRYNtOAec2eoL3yWMc8pVP6L
-	 IkbexemDns20k4XtPK79hZS5UIxuuU0Gvj1f/1UsmjEH/C3XIUjZW9WZEyWcWq4wI2Q==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798752494;
+	h=DMARC-Filter:DKIM-Signature:Received:Date:From:To:Cc:Subject:
+	 Message-ID:References:MIME-Version:Content-Type:Content-Disposition:
+	 In-Reply-To;
+	bh=ZE1ivmUAoE7RL6l1zxEDljO0/5W0m4hAUcFY1eUlNiw=;
+	b=BASlG258D1zBO5Y/+fx2ZTq5jxbYx2Mm8wRT1eElBSyvjG7H4VuhUFpthvOP9QjW+EU4
+	 gLb0q9fNm/kQZ8R+6zOPQ980w+Nk+2/ROn2S+dNcvF4NnA+vYr0YNcGPac/FxFjBK+fxX
+	 UsWi2BBhyjwbYdilNKJqtDIbDIx09ECMHIqe0E3D2tmIsLxt+/V04+PP11DpV5YqTzdCP
+	 D++wnXd/V3hBdZM60Mm8uKJkKcY6MJBM62aOsQL1aX/v3p73skkpCzDqvYwdZQAqUbTKg
+	 UWfXRXtYG4epM05NZkdB4EGRXsvJ5qVOdTsIemG4K3D85l18MI5PhLY3mQPiuqOiaIw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=OjBS+lci;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=pass header.from=hallyn.com;
+	spf=(null) smtp.mailfrom=hallyn.com;
+	dkim=pass header.d=hallyn.com header.i=@hallyn.com header.a=rsa-sha256 header.s=mail header.b=tnvLsB4K;
+	arc=none smtp.remote-ip=178.63.66.53
+Received: from mail.hallyn.com (mail.hallyn.com [178.63.66.53])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4D9A0606A31F
-	for <regressions@lists.linux.dev>; Thu, 31 Dec 2026 19:33:14 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 27690606A683
+	for <regressions@lists.linux.dev>; Thu, 31 Dec 2026 21:28:11 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 27690606A683
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=hallyn.com
+Authentication-Results: smtp.subspace.kernel.org; spf=tempfail smtp.mailfrom=hallyn.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=OjBS+lci
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id E961B1F000C4
-	for <regressions@lists.linux.dev>; Thu, 31 Dec 2026 19:33:13 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798745593;
-	bh=8mComv1a/7+eIymEYi48rqqYrpdbNhIXBLPyBYsnjTY=;
-	h=References:In-Reply-To:From:Date:Subject:To:Cc;
-	b=OjBS+lciRtc51XkyE7l3AZh5/katRMrll4aBEWbCaMD9ZWX/a7+MFfKk/jQrUN7pk
-	 xiK1vnDkv3kgGEgOM61ZA9KfKpCt/4oi3TvyuH1+Y9gbcnEgawTkYbscsQ9IcbjclS
-	 NriiEhNHEP0U/SnA6P17gw6j++3lC18zITkrW2a77Qjk5aqiH+xY9NetzKSOWiJoes
-	 rAWF8OfLy9UVeuunZdtZ/GxVTeuXZoztWEfmEJLKx9vkPSTIfMGLj2U+eJF+puekBV
-	 +1ZvIJ6y3FKaEfQGC/OrVwLnt5u4+K7hsbPadRIof0nT1oNwXrpsVjAJNNk9nYipGT
-	 0haB5kMcqo7aw==
-Received: by mail-lf1-f42.google.com with SMTP id 2adb3069b0e04-5c56e8381bbso6815874e87.1
-        for <regressions@lists.linux.dev>; Thu, 31 Dec 2026 11:33:13 -0800 (PST)
-X-Forwarded-Encrypted: i=1; AL+hErGVKaqx6MdX6Z0EcBt41zopQ7A/OTIpJDQV/D0vzH3IujaHI5OMi9+iczyzS5TNSq8D2cmHSYTW+LKdlg==@lists.linux.dev
-X-Gm-Message-State: AB4q+uEwlhuRIse5saqO7cyfhJ/ca9GRxOZhSeL8zrhVwZ9m8AW3EMVZ
-	bctls3a/+Bt7mizi1tyqrynojs8HO6f2s08RbGeFX34Rnt1Y0Dq3NFP/rJq4snL+tFBnCGZXbXE
-	rKAHjY4lj6IHMNsRJp1Luu9Q6NJgRJMA=
-X-Received: by 2002:a05:6512:b07:b0:5c7:53f2:4985 with SMTP id
- 2adb3069b0e04-5c753f24aebmr1763505e87.7.1798745592255; Thu, 31 Dec 2026
- 11:33:12 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=hallyn.com header.i=@hallyn.com header.a=rsa-sha256 header.s=mail header.b=tnvLsB4K
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=hallyn.com; s=mail;
+	t=1798752483; bh=/JC9VVVHd+G9S7lvaatvrT7SMQ4PCqFYV6u1FFS0aHw=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To:From;
+	b=tnvLsB4KtB+VuUtwgUgnW0k2n7CHC190PH50C2QQftq39HEMSa8ioo8K1qdii/WGs
+	 NZkKEZpdtm8k5lG3c98CqaaeCLdN+d2tO6syD0Fg8RVoeZAQiZhnPq6Fo4MS2KMkjw
+	 5oX1+qIBHojokCaP2/9m8ZrJ4ekcm4xYJRu6IpXrrWAOt0oAvtxba8ji5DZlVa51mr
+	 UlFeYONL+38ZhIdgACSjjv3cbYbkS8xMbeS9v2v4mn67i0QtOwnzgC6pTGmWo4tI8j
+	 rcSIzK+oyF0n4Mr5iO7AyTbuKjEBVhuHtDoiBUIvb08DoS3vqxrrILJ0s6/zUsfI4a
+	 mmmhBUAjj6i0w==
+Received: by mail.hallyn.com (Postfix, from userid 1001)
+	id D166CF03; Thu, 31 Dec 2026 15:28:03 -0600 (CST)
+Date: Thu, 31 Dec 2026 15:28:03 -0600
+From: "Serge E. Hallyn" <serge@hallyn.com>
+To: Danish Khateeb <danishkhateeb03@gmail.com>
+Cc: Paul Moore <paul@paul-moore.com>,
+	Stephen Smalley <stephen.smalley.work@gmail.com>,
+	John Johansen <john.johansen@canonical.com>,
+	Georgia Garcia <georgia.garcia@canonical.com>,
+	Ondrej =?utf-8?B?TW9zbsOhxI1law==?= <omosnacek@gmail.com>,
+	=?iso-8859-1?Q?Micka=EBl_Sala=FCn?= <mic@digikod.net>,
+	Christian Brauner <brauner@kernel.org>,
+	Bradley Morgan <bradley.morgan@linux.dev>,
+	"Dr. David Alan Gilbert" <linux@treblig.org>,
+	Adam Williamson <adamwill@fedoraproject.org>,
+	selinux@vger.kernel.org, apparmor@lists.ubuntu.com,
+	linux-security-module@vger.kernel.org, regressions@lists.linux.dev,
+	linux-kernel@vger.kernel.org
+Subject: Re: [PATCH 1/2] selinux: don't check setfcap when creating a user
+ namespace
+Message-ID: <azbI4ydIgHV3WwhX@hallyn.com>
+References: <20261225024254.88465-1-danishkhateeb03@gmail.com>
 X-Mailing-List: regressions@lists.linux.dev
 List-Id: <regressions.lists.linux.dev>
 List-Post: <mailto:regressions@lists.linux.dev>
@@ -59,112 +73,89 @@ List-Unsubscribe: <mailto:regressions+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:regressions+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-References: <CA+WDs20cUSM48PMf5yFuEpot1-Mz6v3FDpCkpnuj7nMSSrUagw@mail.gmail.com>
- <ayr0ZezQFInyqjLb@kernel.org> <CA+WDs22wgKgT3D2XN6JF54RY43R_qKh0WAQThGrddjAA-LPDgQ@mail.gmail.com>
- <aysuYwNC4RNZ8VVR@kernel.org> <CAJZ5v0ipvau+qJ-ievph_+rGDstAn5X_tbcwqU0tebFWh9L1Xw@mail.gmail.com>
- <azRe543QHs_DKaTv@kernel.org>
-In-Reply-To: <azRe543QHs_DKaTv@kernel.org>
-From: "Rafael J. Wysocki (Intel)" <rafael@kernel.org>
-Date: Thu, 31 Dec 2026 20:32:59 +0100
-X-Gmail-Original-Message-ID: <CAJZ5v0hSegFvrhgruX_o1iXAg5=uFc=v+0WYXi-V1YcspU85Dg@mail.gmail.com>
-X-Gm-Features: Aa3M54qu4ywLOMt9xam7ng4yWopcJO0ZTFo6LwWk-ai-A72nWvdTTVizgPXacP8
-Message-ID: <CAJZ5v0hSegFvrhgruX_o1iXAg5=uFc=v+0WYXi-V1YcspU85Dg@mail.gmail.com>
-Subject: Re: [REGRESSION] tpm_crb: missing /dev/tpm0 on MSFT0101 with _CID
- PNP0C31 after platform_driver conversion
-To: Jarkko Sakkinen <jarkko@kernel.org>
-Cc: "Rafael J. Wysocki (Intel)" <rafael@kernel.org>, Brian Cardozo Unrein <cardozounreinbrian@gmail.com>, 
-	Peter Huewe <peterhuewe@gmx.de>, linux-acpi@vger.kernel.org, 
-	linux-integrity@vger.kernel.org, regressions@lists.linux.dev, 
-	Thorsten Leemhuis <linux@leemhuis.info>, Jason Gunthorpe <jgg@ziepe.ca>, Len Brown <lenb@kernel.org>
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <20261225024254.88465-1-danishkhateeb03@gmail.com>
 
-On Wed, Dec 30, 2026 at 2:31=E2=80=AFAM Jarkko Sakkinen <jarkko@kernel.org>=
- wrote:
->
-> On Wed, Dec 23, 2026 at 08:06:07PM +0100, Rafael J. Wysocki (Intel) wrote=
-:
-> > On Wed, Dec 23, 2026 at 3:13=E2=80=AFAM Jarkko Sakkinen <jarkko@kernel.=
-org> wrote:
-> > >
-> > > On Tue, Dec 22, 2026 at 09:49:36PM -0300, Brian Cardozo Unrein wrote:
-> > > > Sorry about the previous email, English is not my first language so=
- I
-> > > > used an LLM to write it. Here is a short summary translated from
-> > > > Spanish:
-> > > >
-> > > > On 6.18.66-2-cachyos-lts my TPM 2.0 (Intel PTT) works and creates
-> > > > /dev/tpm0. On 7.3.x (and Arch 7.3.6-arch1-2) /dev/tpm0 is missing a=
-nd
-> > > > there is nothing from tpm_crb in dmesg, so I can't use the
-> > > > linux-cachyos-eac kernel (eac-setup fails with no TPM 2.0 found).
-> > > >
-> > > > My hardware is a Gigabyte H110M-H (BIOS F28a, i5-7600) with Intel P=
-TT
-> > > > enabled. In sysfs, MSFT0101:00 has hid MSFT0101 and cid PNP0C31, an=
-d
-> >
-> > If PNP0C31 is listed by _CID, acpi_pnp_handler will prevent a platform
-> > device from being created for the device object in question.
-> >
-> > There are a few different things that can be done to work around this
-> > issue, but I'd prefer to start with adding a list of device IDs for
-> > which there is a known platform driver in the tree, including MSFT0101
-> > for starters, to acpi_pnp.c and making acpi_pnp_attach() return false
-> > if the given device matches that list.
-> >
-> > I rather won't be able to get to that before Jan 10 though.
-> >
-> > > > points to pnp0/00:00 with no driver. Booting with pnpacpi=3Doff sti=
-ll
-> > > > doesn't create /dev/tpm0.
-> >
-> > Definitely a mistake.  The attached (untested) patch should at least
-> > make this work.
-> >
-> > > > Other users on Intel 100-series boards (H110/Z170) reported the sam=
-e
-> > > > thing in my CachyOS issue:
-> > > > https://github.com/CachyOS/linux-cachyos/issues/1200
->
-> > From: "Rafael J. Wysocki" <rafael.j.wysocki@intel.com>
-> > Subject: [PATCH] ACPI: PNP: Do not use acpi_pnp_handler unnecessarily
-> >
-> > Do not build acpi_pnp.c if CONFIG_PNP is unset and do not add
-> > acpi_pnp_handler in acpi_pnp_init() if pnpacpi_disabled is set.
-> >
-> > Signed-off-by: Rafael J. Wysocki <rafael.j.wysocki@intel.com>
-> > ---
-> >  drivers/acpi/Makefile   |    2 +-
-> >  drivers/acpi/acpi_pnp.c |    3 +++
-> >  2 files changed, 4 insertions(+), 1 deletion(-)
-> >
-> > --- a/drivers/acpi/Makefile
-> > +++ b/drivers/acpi/Makefile
-> > @@ -51,7 +51,7 @@ acpi-$(CONFIG_PCI)          +=3D pci_root.o pci_li
-> >  obj-$(CONFIG_ACPI_MCFG)              +=3D pci_mcfg.o
-> >  acpi-y                               +=3D acpi_apd.o
-> >  acpi-y                               +=3D acpi_platform.o
-> > -acpi-y                               +=3D acpi_pnp.o
-> > +acpi-$(CONFIG_PNP)           +=3D acpi_pnp.o
-> >  acpi-y                               +=3D power.o
-> >  acpi-y                               +=3D event.o
-> >  acpi-y                               +=3D evged.o
-> > --- a/drivers/acpi/acpi_pnp.c
-> > +++ b/drivers/acpi/acpi_pnp.c
-> > @@ -359,5 +359,8 @@ EXPORT_SYMBOL_GPL(acpi_is_pnp_device);
-> >
-> >  void __init acpi_pnp_init(void)
-> >  {
-> > +     if (pnpacpi_disabled)
-> > +             return;
-> > +
-> >       acpi_scan_add_handler(&acpi_pnp_handler);
-> >  }
->
-> LGTM, are you planning to send this to LKML, or?
+On Fri, Dec 25, 2026 at 08:12:53AM +0530, Danish Khateeb wrote:
+> Since commit 2397c70f7645 ("userns: Let LSMs deny the CAP_SETFCAP
+> snapshot for mapping uid 0"), creating a user namespace asks the LSMs for
+> CAP_SETFCAP, and if they deny it, the namespace can't map uid 0.
+> 
+> Existing policies never had to allow that.  In Fedora, xdm_t can create
+> user namespaces and has cap_userns { sys_admin }, but not setfcap, so
+> bubblewrap fails there:
+> 
+>   bwrap: setting up uid map: Operation not permitted
+> 
+> "bwrap --dev" maps the user to uid 0 in one namespace, and then maps that
+> uid 0 back to the user in a second one.  It has all capabilities in the
+> first one, so this used to work.  GTK loads images in such a sandbox, so
+> lightdm-gtk-greeter aborts and there is no login screen.  The check isn't
+> audited, so nothing is logged either.
 
-Posted:
+I'm curious, what is the goal of this mapping?  Is there a reason why it
+can't use a different uid than 0 for the nested mapping out uid?  Because
+using host-uid-0 means it can of course write to any host-0 owned files,
+among other things, and giving it setfcap means it can add file capabilities
+to executables as well.  So it seems less than ideal, and I'm wondering
+whether there is some other API we could provide, long term, to avoid this.
 
-https://lore.kernel.org/linux-acpi/13049360.O9o76ZdvQC@rafael.j.wysocki/T/#=
-u
+> Skip it.  Policies still control the creation of user namespaces with
+> user_namespace { create }.
+> 
+> Fixes: 2397c70f7645 ("userns: Let LSMs deny the CAP_SETFCAP snapshot for mapping uid 0")
+> Reported-by: "Dr. David Alan Gilbert" <linux@treblig.org>
+> Closes: https://lore.kernel.org/all/ayr3aPtaYJyujvp4@gallifrey/
+> Signed-off-by: Danish Khateeb <danishkhateeb03@gmail.com>
+> ---
+> 
+> Notes:
+>     Checking cap_raised() first, as suggested in the report's thread, doesn't
+>     help because bwrap does have CAP_SETFCAP in the first namespace.
+>     
+>     Reverting 2397c70f7645 would fix this too, but then a task that Landlock
+>     denies CAP_SETFCAP (new in 7.5) could still map uid 0. With this series
+>     that is still refused.
+>     
+>     2397c70f7645 is marked for stable. If it gets backported, it needs this
+>     series and 8db7265b44a2, which adds CAP_OPT_USERNS_CREATE.
+>     
+>     Tested in a VM with Fedora 45 (selinux-policy 45.23-1, enforcing) and
+>     a79543c10b20, with KASAN and lockdep:
+>     
+>                                       before    after
+>       lightdm login screen            missing   shown
+>       in xdm_t:
+>         bwrap --unshare-all           ok        ok
+>         bwrap --unshare-all --dev     EPERM     ok
+>         unshare -r unshare -r         EPERM     ok
+>     
+>     The namespaces setfcap_test selftest passes, and the results of Landlock's
+>     cap_test are the same before and after. I didn't look into the HDMI audio
+>     problem from the report.
+>     
+>     An LLM was used to help with this patch.
+> 
+>  security/selinux/hooks.c | 4 ++++
+>  1 file changed, 4 insertions(+)
+> 
+> diff --git a/security/selinux/hooks.c b/security/selinux/hooks.c
+> index 54bec0ff7680..31315f7e5e92 100644
+> --- a/security/selinux/hooks.c
+> +++ b/security/selinux/hooks.c
+> @@ -2261,6 +2261,10 @@ static int selinux_capset(struct cred *new, const struct cred *old,
+>  static int selinux_capable(const struct cred *cred, struct user_namespace *ns,
+>  			   int cap, unsigned int opts)
+>  {
+> +	/* Policies that allow creating user namespaces may lack setfcap. */
+> +	if (opts & CAP_OPT_USERNS_CREATE)
+> +		return 0;
+> +
+>  	return cred_has_capability(cred, cap, opts, ns == &init_user_ns);
+>  }
+>  
+> 
+> base-commit: a79543c10b2022bbe6bc557a4c2f945f3b959e9e
+> -- 
+> 2.98.0
