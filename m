@@ -1,107 +1,109 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.161.48
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.161.53
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798755650;
-	b=kF4P7zkTJZCO7wLYrshzH/XXaCREHpR0WEXzduBBIJ+kyM8Tow3SKp8uXyzQE0VvgX9y
-	 2afmIo0EPlYjrmL+2ZKv9WxppZVtPj0IASrK8azUETZ7poTsY3/+HFg3yNEJdfOhLVp5d
-	 4lWv1G3BMC2sBCi6NZ/p/IJwzIifTVwiiydzF/Xav5X0f2CJ1E3/IB8E/fzanI4eLoW0M
-	 y734go7dDqoUQKu27xnnkXEevmrVz7+SpSeTP1cb5xhlPMQu9dfv22gc5D/7Es+r2k8ny
-	 XgCe9ihlXWywlJnuyaxEOUkrSsSWM9BQlJFLSEIgVnGG6hpUsqc1t00WTCrX0XnQRFQ==
+	t=1798756004;
+	b=PySM5aS18uGIXFTyGSxtR4HLZfie7EgtA6J7DAZ1vaNajy47qx6csJ+ak1YixvFnFVun
+	 pakz02NovyPZr/AiXO7PGet9db0SQb1+S8ccdsQVUGJifcpbQdl1oKdLIYs4Pl4Xlb1AY
+	 lJ7H1th7fCRy98Q0a2p5NrGzO8DqP5pDuLI2vcurTlkRIz9adTOB6a6Au1EtgbFAUBbwJ
+	 d7fCvsyJkzzTO3twxLE+dlQJQnWnvOY31SbGrd8sh7ZUOZVAzr9RrojrIKAu6Ggx/4XXo
+	 0p7gkEfQopNAUtyUOe5y26AAa7zM3BB/+DCU5BxX1dHMKW6nSt50+YZoGAn7skKjScA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798755650;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798756004;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
 	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=BxOMqfQPoh6dhAwlwLP9/HHnJB6B1F18GAXe4n0nCew=;
-	b=yuFko0faTDG8yhxR5cVWIuIiMcMvijIiwhNzvhsLs/nIdll/4R/s52SgjEbrZupgmY3z
-	 fqTAsxVzUCL2lQKAYub+wQDZJU1vSnptlFcVAynpAQR9mZRkujkKDyEkkyfYuqy0IMFpL
-	 euFuk8NXn7f9iRSCyEdhcNRvvJTNtJ3gyGO3A/bB94hPzk5Od2ndDzgriOhDdDexcobyh
-	 hhx4+rXtqPTNgSkOO5YA9WEorCKnsdGSnpy8eVpfzONSjIL6Y7iHAdpqTXgAM9T+/Su50
-	 AV0n3J7AD5JGhlxSnAChY/sB+Un72xZm8vYvIGm5W+e404utsxCtjmQTnoR9VAAxHCA==
+	bh=4qNBO9iWfymn2aHnk6s6KKZaBV+47dFxVtZVg677Rfs=;
+	b=HLKI6WUj0ipk0s6iUospavzkzBCY7bhPIHc1IpBAiCbQDuL+vQhM8UJKRJ9DKjicE/VE
+	 ze25VmPtr2AUxW8crl//UwnhI5NGO6znYh02fA3hTigzl2JVfAzkKNF7idk10+Bl2kan4
+	 2VZ6qR5YrTkhmWGNAuaghWZ5GofseFhri2UvZQOFa5moL8W4SlWHnvHoV+wz+K3TqZVu7
+	 WRxlabSTpjQzvlrneCORVS0foWJQ86okPwVcPu21lJo47WaUKTJEkbisnm369YX5fjNLq
+	 VDtulxMUt759shUiE7fpy99Q2eJmLzBbuzXPTx8EapnNJIZHlZ61V+BznnZu6cCv0Mw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=PneSlgBK;
-	arc=none smtp.remote-ip=209.85.161.48
-Received: from mail-oo1-f48.google.com (mail-oo1-f48.google.com [209.85.161.48])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=gTbmo1pC;
+	arc=none smtp.remote-ip=209.85.161.53
+Received: from mail-oo1-f53.google.com (mail-oo1-f53.google.com [209.85.161.53])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 018E3606A683
-	for <regressions@lists.linux.dev>; Thu, 31 Dec 2026 22:20:49 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 018E3606A683
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 84CEB606A683
+	for <regressions@lists.linux.dev>; Thu, 31 Dec 2026 22:26:44 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 84CEB606A683
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=PneSlgBK
-Received: by mail-oo1-f48.google.com with SMTP id 006d021491bc7-70059e4dab6so4337719eaf.3
-        for <regressions@lists.linux.dev>; Thu, 31 Dec 2026 14:20:49 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=gTbmo1pC
+Received: by mail-oo1-f53.google.com with SMTP id 006d021491bc7-7576cea030fso1960552eaf.1
+        for <regressions@lists.linux.dev>; Thu, 31 Dec 2026 14:26:44 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1798755649; x=1799360449; darn=lists.linux.dev;
+        d=gmail.com; s=20260707; t=1798756003; x=1799360803; darn=lists.linux.dev;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=BxOMqfQPoh6dhAwlwLP9/HHnJB6B1F18GAXe4n0nCew=;
-        b=PneSlgBKIF2TFzIRKNPwxcEKip+U6Zd2BbR3E8jJVTJTGemVqzdXvEzxlHTPUyOwYh
-         4IuKzjtwP8LfWL/apEDc4cZXAWlYoo/DHAxNjffMFaIAp7qox7HGBxpSQ8qMUs4qlayi
-         atFPYXEManUsL+JrwBGOQ9RgU6sp+UU02P3TT4jIN4gw7UosktCASWb0KSz+e8F4ZOwX
-         kmaKpdJg1OxIHPMsFA4GJTCo24OWC1gQ895oXAjRsGq5PDja10OeGaOrF6MZrPmPy8wB
-         gYFr0kBhnC2r6Go2djAHuIGZ7ZZTXsKzGH6LvqSELhuRCfA3wrNhyz4tcnJxW1Y+SdMb
-         yzjg==
+        bh=4qNBO9iWfymn2aHnk6s6KKZaBV+47dFxVtZVg677Rfs=;
+        b=gTbmo1pCJTBT24rS+SzLtRibbazy4WLahLTdhJyuyMIldbOAN52sxiGoUWtfUWjZg3
+         GJiMUb3laV96MSjODwdt3mZYLrA4rtmkwQzKzfVl0UVbQgs3393mhfvOhrg71bxssna7
+         Q2rx/OUFDlkl3HCHDAEPnCZO+bc/5dKsQarl5aAXmKWVjvpBAwcDY4Rw7oQSLXhN31g4
+         rtOulHs8Y/cWTa5N1t0dMLVOF4+tTDhXkQgaU15r62q6Ladg1B1JzIxFyMJEkBjUe0Oy
+         IwRDzqle67BiNe6BsjTjK1l9gMn9GI58L2PNCgWpZXovwbLbInD+JB9Lz466UOTFtgb9
+         yytQ==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798755649; x=1799360449;
+        d=1e100.net; s=20260707; t=1798756003; x=1799360803;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
          :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=BxOMqfQPoh6dhAwlwLP9/HHnJB6B1F18GAXe4n0nCew=;
-        b=no98lgQDp/bfSXqyMZeIsesOiwJNzAzQu8kKpvX8afzrK1QcaKrxo2ITD+CvZHKh5m
-         7cABC9jAY7Q99D2LuA5i/AH3iYp49/TpNw0VoquJwN9mVPuFwS5LYleYCiioJ82wOG9P
-         yUJuliJQZjgBjG6LfLnH82afsPpejGUReQQG3KwVNkgIs4Z+3iHz5mwcqQDx/DpSjO7O
-         noNf5r10AaZ9hbvVVXS3Y1WpErDxTDo3qAipta21CAvbB7+kwpGWtGn2qvnXlhZAIIm2
-         CEhur0uacbLg2OY4WarExopyO+VtIXCFMbb6OSirUnqXOCNHdc4aigiRyOiPb3Fo14q7
-         H1IQ==
-X-Forwarded-Encrypted: i=1; AL+hErFggAkBZmtXWzTClDKnpyA3Yp6mxyD1l3AyjVR+jvSOGCqLoh/OcoJ+uLH0noND3hIbs/KYCxQ37m4XQQ==@lists.linux.dev
-X-Gm-Message-State: AB4q+uELaZPfxqCF7cGVCBL2YS0Jtvv1vkYMJWBYCArxGT5woHsYTngS
-	DsE7IczOvb86tEeS7lXWUtBfZ054aT8IKkUvgBiinaEOnlsW0YXqagl6
-X-Gm-Gg: AZFdTZdu4QVczx63hTDTKEUoBBm/G4IWA4DKEY6y7Q5XRPbRDH4hWLVntwuVSmGlzVp
-	3iNY6v8e1LnN8K+DHgLeYHROj+xOPiMa+VET38kmGGnsbYPaGcKv4EmfSxtfGmJ1ckaCnPHjXf+
-	dhjGq23RMykT4bgBWE2pgBF/hoVkGOvi/V+Q2mQPGa34WXakNC2D9QwjmsLCYXR4LAaP9xlJta/
-	gC9FzZ5pPo2NcL7g0+w/GWZmrI0DZH46VPXHnppQOxDB+F8IjbgOHrdKdSzFmeIGnWpvY9I7rPS
-	7O59XT6Z7d7B0TCY26sJhcwOKxtLfQ6tKS6I8Q7OR+ey9khmj3TqNoxqTWLwWwFSdQYmOCSqWMS
-	m6DqyiHwkREilSuchgrB/SF/MIAGouyxkx2mUFqPkKfTSava5+jSW3hvHyRUbE1ImdH/B/zJjO2
-	KvAwjuZh7WUr4D87e3U37gQC6AjoyZqfdTGGWJdnD++rNHdTMOdXze1MbI8/F0rHelRKNlmLhuc
-	8Utz14ZeVq3wBW10kG9vYzFOFpKd9O8ggMVf+tHnbwhW4o87AFROqkspF0K+lkN9vFjNGez+7BZ
-	kY4jNWRCs9YHgQgPEUml8QplMI64+6L6IadXeiR80z3HwmObDpwfg+D4hHQ4p8fXVCwvIG6oK1R
-	tWkcFcTAP3anGP0CkEw==
-X-Received: by 2002:a05:6820:61d:b0:726:f21d:d2fd with SMTP id 006d021491bc7-73ac49a2620mr23786890eaf.19.1798755648935;
-        Thu, 31 Dec 2026 14:20:48 -0800 (PST)
+        bh=4qNBO9iWfymn2aHnk6s6KKZaBV+47dFxVtZVg677Rfs=;
+        b=g7+69ckoMX5WUhAfwSsitFaTcGt67FpZ7CpzzYZUWhqONTu3A/barN0++mWfOoezdQ
+         X2DNxOe/cWYXZ59PXj1dnelac1/dQ84Pz2GU29zp59OZYixDPivbMU4K3A8HVNeqCFFe
+         3ZU4ctNtzJ7IYvojYGIsX6jgHTvViIQyQk6fabm83Wykju97YvYLN0yALp8TxGa9Uyv/
+         6iww3WdTU6MYdmhTCDr5AoH4EL26NXD/WbywgyH4eMhcDDq55tQIb/LPVJIkq3WBq6LF
+         M1K9ODUjpja18tNS+sdNnhyjIG4VADEKxguhj//JZeexvbGvCzx4u1mT4Pe60dU66Lak
+         6HZg==
+X-Forwarded-Encrypted: i=1; AL+hErF8OjMbP5NXBg5UHGKs7um1m9ljbRmnsANRwbZZpk5ggXj7eG+Z/BGcAI948kMkuf7aW3cgks+lj54vzw==@lists.linux.dev
+X-Gm-Message-State: AB4q+uGyElRZTdLMXy71V866VzUcq4FJogj1hSfLR5OtMNlDlnGE1tvE
+	bl/FEVWOJBf6ro0rR5BGZnSKTZo1+80jJwd6n1XRNChs6hn7wJm8nPze
+X-Gm-Gg: AZFdTZegZZNlyitDx4pff8Uww0wTmBrqhHyv9qYDqhzwdrNZmjBrrss7FTXX4wwEWpO
+	hHcTZV1iZbUPux84EryscX74BT4CXTMmTna2K0YcZgHxzsiwbmwfuWBBlMcNThBSGNNQB80Gt5p
+	rL/+sjG3rJmOnZ1aPMf0UVtOSnIeZ+Z/ecT3X53SAJCr0eodfFYOOSjTH9h7/2hTpmNRC7yuud8
+	fHzvSPp9KRgCET0TtxiNA34jJLNpP8p0UJlT4gXAnQWBU85Am4TaQwsQyg4D3eWwzLN6QCkRrMD
+	VlX3ABQwxIZcTKYzWNMZFClfx0JOBdIMnpVjALtxZEz/cpWutTr/uQ/m9GSysvq0chAPWTyN+rp
+	upF38yKs5XjsFL7dQfRLxXq/fZhOlVFBt7q3M6+7olCU2yrYA+n6HGdvHBEOR5KsWjzELoEzsaI
+	nWf0xr0BcjUxAW3ko5BybKXdrIGBCx7ureaKAF3Gpx4nDEATmZw23JDs1AOyzQwwcBiJ010ZmSC
+	cVQaaqXTd0rerFYSuracCAaGpp/DM623W5Mg09aIhFrvng3+w3pdKVljotbcGv2cuQUu9r49t13
+	QHiN99wcpcwXDMJTNuddjAbCkoGDlbiDFMqKuGp/7fwpJBjX0run9OZQ94tu6faKWi36Skh3CrK
+	eefP+XmzIN+0dvw4KmA==
+X-Received: by 2002:a05:6820:201a:b0:725:897d:d877 with SMTP id 006d021491bc7-73ac7113273mr21671544eaf.71.1798756003538;
+        Thu, 31 Dec 2026 14:26:43 -0800 (PST)
 Received: from archlinux.lan ([136.34.156.120])
-        by smtp.gmail.com with ESMTPSA id 46e09a7af769-8664d1dbed4sm37097685a34.17.2026.12.31.14.20.46
+        by smtp.gmail.com with ESMTPSA id 006d021491bc7-732d3ee8ac4sm26027079eaf.8.2026.12.31.14.26.40
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Thu, 31 Dec 2026 14:20:48 -0800 (PST)
+        Thu, 31 Dec 2026 14:26:42 -0800 (PST)
 From: Danish Khateeb <danishkhateeb03@gmail.com>
-To: "Serge E . Hallyn" <serge@hallyn.com>
-Cc: Paul Moore <paul@paul-moore.com>,
+To: Bradley Morgan <bradley.morgan@linux.dev>
+Cc: Christian Brauner <brauner@kernel.org>,
+	Paul Moore <paul@paul-moore.com>,
+	Serge Hallyn <serge@hallyn.com>,
+	=?UTF-8?q?Micka=C3=ABl=20Sala=C3=BCn?= <mic@digikod.net>,
 	Stephen Smalley <stephen.smalley.work@gmail.com>,
+	=?UTF-8?q?Ondrej=20Mosn=C3=A1=C4=8Dek?= <omosnacek@gmail.com>,
 	John Johansen <john.johansen@canonical.com>,
 	Georgia Garcia <georgia.garcia@canonical.com>,
-	=?UTF-8?q?Ondrej=20Mosn=C3=A1=C4=8Dek?= <omosnacek@gmail.com>,
-	=?UTF-8?q?Micka=C3=ABl=20Sala=C3=BCn?= <mic@digikod.net>,
-	Christian Brauner <brauner@kernel.org>,
-	Bradley Morgan <bradley.morgan@linux.dev>,
-	"Dr . David Alan Gilbert" <linux@treblig.org>,
+	James Morris <jmorris@namei.org>,
+	"Dr. David Alan Gilbert" <linux@treblig.org>,
 	Adam Williamson <adamwill@fedoraproject.org>,
+	linux-security-module@vger.kernel.org,
 	selinux@vger.kernel.org,
 	apparmor@lists.ubuntu.com,
-	linux-security-module@vger.kernel.org,
+	linux-fsdevel@vger.kernel.org,
 	regressions@lists.linux.dev,
 	linux-kernel@vger.kernel.org
-Subject: Re: [PATCH 1/2] selinux: don't check setfcap when creating a user namespace
-Date: Thu, 31 Dec 2026 16:20:45 -0600
-Message-ID: <20261231222045.157917-1-danishkhateeb03@gmail.com>
+Subject: Re: [PATCH v3 1/2] Revert "userns: security: Inform LSMs of capability check during userns creation"
+Date: Thu, 31 Dec 2026 16:26:39 -0600
+Message-ID: <20261231222639.161011-1-danishkhateeb03@gmail.com>
 X-Mailer: git-send-email 2.56.1
-In-Reply-To: <azbI4ydIgHV3WwhX@hallyn.com>
-References: <azbI4ydIgHV3WwhX@hallyn.com>
+In-Reply-To: <EE1D338B-6727-40C1-AD95-4ADDC4967C20@linux.dev>
+References: <EE1D338B-6727-40C1-AD95-4ADDC4967C20@linux.dev>
 X-Mailing-List: regressions@lists.linux.dev
 List-Id: <regressions.lists.linux.dev>
 List-Post: <mailto:regressions@lists.linux.dev>
@@ -113,15 +115,15 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-On Thu, Dec 31, 2026 at 03:28:03PM -0600, Serge E. Hallyn wrote:
-> I'm curious, what is the goal of this mapping?  Is there a reason why it
-> can't use a different uid than 0 for the nested mapping out uid?
+On Thu, Dec 31, 2026 at 07:11:17PM +0000, Bradley Morgan wrote:
+> Huh?? What does this have to do with the bug??????
 
-It's only there to mount devpts, which needed uid 0 mapped before v4.9.
-bwrap --dev still works here without it, so no new API is needed. That uid 0
-is just the user's own uid on the host, not host root.
+Nothing, the fix is 2/2. I only reverted this because nothing uses the flag
+after that.
 
-Existing bwrap versions still do this, so the revert is needed either way.
+> NAK. This will have a user later
+
+I can drop this patch and keep the flag if preferred.
 
 Thanks,
 Danish
