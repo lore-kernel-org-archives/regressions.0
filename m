@@ -1,98 +1,97 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.47
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.53
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798706286;
-	b=TQT1Yc61A0Xy9oOMpN8YaFt9T47TcVSASheXXKgn8JZDn1NKun1hYNLgOrzBEwzUnPYM
-	 Yj5Jq0OC5KX1eBAXLVxcxtZWj3XzFGLQh6AyGsBQz33BQrqGbUYVegYZdE4eMEflgVwrr
-	 D0CpwJmTkwm0uwDslIAo7n2hgg3v9AdGLwgTpmcrr+i/a5xXB0lWicqorgUGjhmrqrSdb
-	 +DAKb/bquhZLTep1zG3W9Tp8Kvjf9/jaYUuay7WBBNazJrm9zc6MgJpUCJlS0BHBDcNwn
-	 bwxK7KBjIKM+UcCa5EMHpXrpHDLIMyOzmmfRp2h/pXJFTW0mxIy9A2lcg3AH40m4UWw==
+	t=1798706494;
+	b=wuxiFrw+Hpo7c7UJ+gxfQs1bOTQXarowyUUvWpgSr4+n05edSWV8sqtNVlj692kmaI9S
+	 7jLV1dpsFlFogPGlKhNQ8zDz8SSCiNkCALN8VKV3TDifHAJq4vKX7NZvWN3x0I8eHbzk7
+	 khoyVqK8q582ZMuS6TOpoHYsOprxs6Viwnp4p8ssBN3vaHIJX21DyBvAw5kJIe33o7nMy
+	 Alwv8mQPDN6dc/UAcSP4w3LHL1Pt5kr4zJybnEiBnLe5i2TOtFoS3OC9SkV9vYT1l5edQ
+	 cMkpugKddx7OWj+zx8aQWdkG/GiM82tVkdT8ExPm3dbkeTRU+2qCU3jykXlEZSg/n6g==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798706286;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798706494;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
 	 Date:From:To:Cc:Subject:Message-ID:References:MIME-Version:
 	 Content-Type:Content-Disposition:In-Reply-To;
-	bh=QjH/WBPpjDAwlN0zVYNzdYH66Fnjwsr92jIxgIiNtnY=;
-	b=Wqjh5Xta/+Fi6Pkl6mwIpFFzsDt495OIIoCJ2IauVSR3bvQQK8LeZwaMU53sQV94v/CC
-	 9j0i35t8x+r48OBPRCr2PqmHwZW0uCyWhaZOOelPlIn5k+keQvJs2/fS2+qIz7EtZDNAD
-	 14mbmTSYX50982kLHmIy9FcxtBsNGnvoJ4wQSU5FoRMoNZRtqGCPRiHMKOCCdjiE/SIu6
-	 dXoX8eXuOE6+jf9YLnezi1rdQaQLi3aSa9dg8dOf/09wCzP+8W1Q+OjCYCMx+nIczxQLd
-	 6IpO9XXSKCcxXCWs0ZOMHlCXut/PiTwHbrw22NxJeUkmLznfZD5EyGNczTI4rluvAEA==
+	bh=9mEVRXBfqMl0+UTmIfP/RPwrSu+kfCaSVoJtdX/bZeI=;
+	b=L6W0kq5+LS1eNsKkRkUSLu4TiDtzmHm+yJbxZX+RdXvNuCuxzvlu4k+P4hdoaPLI/hi3
+	 qOcgw95OopJCETgbyivhuc6fEZRtLY8VFT2AsCqLp/BeGWaqFNeKXdofonYMJYXuP2SvT
+	 WRhr0Fbv8cxxwLpXd8MS/TnXmXbAttoC//gBrxJqMiPtKeE065IgOQOk5GmGWZR96ZvM1
+	 4kW+cLzfCtJ4i08me6Z0yBE53Wd72ba98l6dAb34Uv9yEnW5QNmhIX4Q8WFIpAwdFyWEp
+	 1ePPsiGAtlKHwqoJcLRoECaqmJ2KIrDDzYySW4yXn421dxLcbtuyEzyp+KSyGr91xug==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=suse.com;
 	spf=pass smtp.mailfrom=suse.com;
-	dkim=pass header.d=suse.com header.i=@suse.com header.a=rsa-sha256 header.s=google header.b=cSm7pP21;
-	arc=none smtp.remote-ip=209.85.128.47
-Received: from mail-wm1-f47.google.com (mail-wm1-f47.google.com [209.85.128.47])
+	dkim=pass header.d=suse.com header.i=@suse.com header.a=rsa-sha256 header.s=google header.b=BkHucYLd;
+	arc=none smtp.remote-ip=209.85.221.53
+Received: from mail-wr1-f53.google.com (mail-wr1-f53.google.com [209.85.221.53])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 68898606A68B
-	for <regressions@lists.linux.dev>; Thu, 31 Dec 2026 08:38:06 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 68898606A68B
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D3B24606A31F
+	for <regressions@lists.linux.dev>; Thu, 31 Dec 2026 08:41:33 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D3B24606A31F
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=suse.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=suse.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=suse.com header.i=@suse.com header.a=rsa-sha256 header.s=google header.b=cSm7pP21
-Received: by mail-wm1-f47.google.com with SMTP id 5b1f17b1804b1-4bf3a271d7aso28044885e9.3
-        for <regressions@lists.linux.dev>; Thu, 31 Dec 2026 00:38:06 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=suse.com header.i=@suse.com header.a=rsa-sha256 header.s=google header.b=BkHucYLd
+Received: by mail-wr1-f53.google.com with SMTP id ffacd0b85a97d-4f16819c856so2802790f8f.1
+        for <regressions@lists.linux.dev>; Thu, 31 Dec 2026 00:41:33 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=suse.com; s=google; t=1798706285; x=1799311085; darn=lists.linux.dev;
+        d=suse.com; s=google; t=1798706492; x=1799311292; darn=lists.linux.dev;
         h=in-reply-to:content-disposition:content-type:mime-version
          :references:message-id:subject:cc:to:from:date:from:to:cc:subject
          :date:message-id:reply-to:content-type;
-        bh=QjH/WBPpjDAwlN0zVYNzdYH66Fnjwsr92jIxgIiNtnY=;
-        b=cSm7pP21KrDaRgcv+otbJ6FeVPe6y1YVhZMDuZBHZCBtMc7JY4Olmw9bIbBcYph66R
-         eodGhdRUfVmog3/039xFTyjYlxZk4yve+qK5iSVmt/ZBF/l1ydRksVqRmc04dsAO8jof
-         6H6VG8tarVxpRKTsjE4sHnSw0cZHb21IExCmSdTxQSv8ctjmcaHGb6iJ6eN/cw1jPmnN
-         MWU+DhxHGWBOiTqk8GJY7RwrB/El8thfBSgccuGLLu8q90slm83qJVEE4OxdnQ9kOQPC
-         iV7ZWSArEvAn5gM3Z5DYZAY6t4ZWcCkQHhrs8ZWHBHL7FZMcUYvBGf6BVCKDKPJGi1zh
-         7+cw==
+        bh=9mEVRXBfqMl0+UTmIfP/RPwrSu+kfCaSVoJtdX/bZeI=;
+        b=BkHucYLd73YR5KzyDn1dlBcYMUgcdKASYJx2GbVa4otf6FHeEypGN3/SGrBv138P1A
+         x4tsSZ5caxUsh1h/ZNZwM5+Yx6znpIxkIwi40VwXgxnkgpqX1Ve5Q5SxGWVebUpRaSfS
+         A4klUJTrlwtOWmnQZyyxsaIcm+Rhy918Kq1u2gZY/fNpEk/++8OvZOzz+N+rhjWRUhT2
+         8np6k96Hdloj3kuQS/HTfA/aWcTE2m2ZPpjvaueWlZ58Q6eB1mDEuden7xpDllrXriV2
+         v6H3VDnE4DVmSyYtOJN0H2JKGSeuh9CSQBzElGAjryWkcje7l6Pvm/w/ymil9TPj9b+F
+         M0Vw==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798706285; x=1799311085;
+        d=1e100.net; s=20260707; t=1798706492; x=1799311292;
         h=in-reply-to:content-disposition:content-type:mime-version
          :references:message-id:subject:cc:to:from:date:x-gm-gg
          :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=QjH/WBPpjDAwlN0zVYNzdYH66Fnjwsr92jIxgIiNtnY=;
-        b=A2MMBuAA0A6FbxVurJLAqb9yZ7w0vCCooEAUZ7EnFGd2DhOo0gq/MN6nqNazPZJN7A
-         PITQpiTgh5FQ9zzYIf+gdEs0tYpxymd8ySNoQx+zyniT9IHHHze+m4s0KdIjjEzhgneQ
-         PF4W+MZXe/pbyUJcpvEkLYBHxygEuvwhoqW5ASR3kZaXtH4cug4T1eowrkbGhKBUhT0D
-         ajOfXYxxiyIr3s9l3tY1xzqjU5SXCLsGwa44+UR+IcCQSo+ttSLqBy0q6GQHq6fCQNJD
-         neak7qW/amNvTVEjaDDcQXSq/Sgxioj8fnv7if15HP79GqA2ThSN95fE0qEU19gurqe0
-         Md1A==
-X-Forwarded-Encrypted: i=1; AL+hErEBt7SPinf7hrTYDifxfqws1X3NcOQpBCjgW6VHoGSidGV9eMlgWgnGepsGKXLUj67uMIFEtGKt5yX1jA==@lists.linux.dev
-X-Gm-Message-State: AB4q+uFGdQ99krY7lEyY3bovB8hOm1IP2YvhqHNkF8vLP68aC6bvDQt1
-	VsEhSECiY4PjIwc68vPHedm55OeDUBiW1RHxLLfiafk3AeYS4qjAYVJeh87DutcE/BduSafqlh6
-	kTDNAAm4=
-X-Gm-Gg: AZFdTZcMRPjxD7/WzAdULWDhrDKJ325qcDpKmw9cvF58hUxEfWsFnxhEEPKnfet6iMR
-	5Qy7wxEKbbq99lzIT1GHI/sicFA3LRhDoq0ouC/qzJDSuEKEgpUxJO9nz1CIUizS2gDzfRg0BzO
-	ncJtEk/tpzxe1QGhr/PArdMdywseFtwQWDErNlVaA4LEsb7tYfBXfUuXf1jtJ/MkD2jXIPjmAEF
-	4dDiA0ANrBeI1yTygO6JX3Z6BC7tlGTH/BvrWS5kgtJVnQYIfFkIV39SrO2AtI8f0f7DZR/F7F1
-	qyhqEd0CqldSQgVeIgLA1Jca38B/SO0gIpJzE2v551+ujh9qOBpYCllt7elENgUobhfXaSxmnIs
-	PkB+i47h0jpFXBmtIhaB7MmMf6FiEa9yReIcr3BvLrakhMsc43dN1xeqyh8rPWTgbVtX8eWS5B5
-	9HRTe+GmuCDc0HSMnjjpQn3h/vvX/hVeuhoisqmeCRXwKejIym3snj+V7PhWOkAiO2FVy7fW7Sq
-	trzzOAD943m9BX+993xTbkyzgkqcooViZsvwTwz/+kX5Zg9gS6C6/kQ1zBkULD5mUqkQuf+Xq5l
-	iWUkhu2bulvrVG1CdO7N4j6T4tNWcz6Z0CxJyMo5b9QowQl7k70mIvrgzYEOHw==
-X-Received: by 2002:a05:600c:e546:b0:4bd:8494:a60a with SMTP id 5b1f17b1804b1-4bdcf8b1a80mr321519675e9.23.1798706284829;
-        Thu, 31 Dec 2026 00:38:04 -0800 (PST)
+        bh=9mEVRXBfqMl0+UTmIfP/RPwrSu+kfCaSVoJtdX/bZeI=;
+        b=VKWsZQtDT865ykBQzI96lTM8DqUd1PdVUnRQlv5Q6NNKtd1fSJHPovuJ2ylpChturF
+         ZM1AFFp8/7ssG0XtHSBAQbMYwymV51eRQhvEc5rJaULa4cQx8pBzNeJWOi1pDaJmM3P4
+         KWaFebj+f2WEZltvybXlbGY7kO3Bf65kyWhFq82+4fs83sbDZ0a8SwOR5nhyyI3nO0al
+         cGIisObHgl9Mo73o2Cq9Ws0IRQDg3qsVGm6g9FfEa71vCZhGuw+so/8dij21OkOpuLj2
+         iWFBc6ozgEYxa/sijGfJPYq/a1yf6s9/pS1ggZR4A5AC6ofhaf/1IyIH7XGjHydBxdY2
+         7N0w==
+X-Forwarded-Encrypted: i=1; AL+hErFZr9kYmCdt9JVlM8DYACUUb/0aLig3rAExlj8oKh/ZnpBCmDvd6FTQjWE3PNZJulZ6zXdK7wloqbW5ag==@lists.linux.dev
+X-Gm-Message-State: AB4q+uELvOrvJFIECV+OosTvyme7yX8i+8MPVBDVBjO58oqZvOrr2xC9
+	RLCt5sJyeiZvh5SZpRJsBk9VxMvlnk4lp5JnpO/9nqFdw+Y6MghklHwBgs7mHD4jTLg=
+X-Gm-Gg: AZFdTZePeLJ3No2EhCicKcStmxTxOm+V8HVx4sxY9/FvY4qkb2KYSxEZb2WlOLa153k
+	yDGUgVWH7n+qgSJ9YSbwBHVbuacFgjTxHszQ15PUgLDjYS6NAJ5X8KDVE2kloSqKTVwbPOEP2h5
+	5vTqN0BORfjnLyuwGXbIpSSm5+0UmYX+dinUkYS0buMpCXCPoNxmEuypM2TuMxJhjpU9GZy7ozs
+	WQygOuNPy4sFT6TQIf661serWHmWulX1JONSfU3jTdObJZf8Ck9rlTLKEtrgEy3xFhdpFqqdPex
+	xtS8k7V173dmDqRqY0SPGFmlb3MuKX0bFWY1in9Ik3z3DsnJvu30sbX7PCRRpYwPCTlHLEpPLLw
+	1bvIInYjPJOpVTsqfq4Fj3i3qctyDEPyfrJsIG9oYX/bwdPQAnTpODw0SeWNE9RfFmetrbAwzZX
+	9OVUuf3t/ibSjIiZ7ycUT2lXT29AixERp7mr+ZETKoBh76+lU096RPxg2UrA3ylT8TFHm05KM2r
+	88voj9KsVdiZxvu3rM4/aX7eZ7hEqUZfejmJOlnvK/HdpEeXt4vqoCXuk/tXD+yS2QdcavWW3cG
+	/lIpfhOjarUyNYxGusfjmfh1O0QjapjS4+b/FoGeCdTOuXifKZa3bhxgSnSYLw==
+X-Received: by 2002:a05:6000:4509:b0:4f1:6fe3:203f with SMTP id ffacd0b85a97d-4f16fe32149mr10687225f8f.3.1798706492323;
+        Thu, 31 Dec 2026 00:41:32 -0800 (PST)
 Received: from localhost (109-81-35-19.rct.o2.cz. [109.81.35.19])
-        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bf2bab3baesm538944975e9.9.2026.12.31.00.38.04
+        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4efe6eb15bbsm68849468f8f.42.2026.12.31.00.41.31
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Thu, 31 Dec 2026 00:38:04 -0800 (PST)
-Date: Thu, 31 Dec 2026 09:38:03 +0100
+        Thu, 31 Dec 2026 00:41:32 -0800 (PST)
+Date: Thu, 31 Dec 2026 09:41:31 +0100
 From: Michal Hocko <mhocko@suse.com>
-To: linux-mm@kvack.org, Robert Kolchmeyer <rkolchmeyer@google.com>,
-	Johannes Weiner <hannes@cmpxchg.org>,
+To: Robert Kolchmeyer <rkolchmeyer@google.com>
+Cc: linux-mm@kvack.org, cgroups@vger.kernel.org,
 	Shakeel Butt <shakeel.butt@linux.dev>,
-	Roman Gushchin <guroan@gmail.com>,
-	Andrew Morton <akpm@linux-foundation.org>
-Cc: Muchun Song <muchun.song@linux.dev>, regressions@lists.linux.dev,
-	LKML <linux-kernel@vger.kernel.org>
-Subject: Re: [PATCH 1/3] memcg: make MEMCG_CHARGE_BATCH page size aware
-Message-ID: <azYUa0VRsYN8Z1gg@tiehlicka>
+	Andrew Morton <akpm@linux-foundation.org>,
+	Johannes Weiner <hannes@cmpxchg.org>,
+	Roman Gushchin <roman.gushchin@linux.dev>,
+	Muchun Song <muchun.song@linux.dev>, regressions@lists.linux.dev
+Subject: [PATCH 4/4] memcg: wait for stock draining before retrying the
+ reclaim loop kernels after f735eebe55f8
+Message-ID: <azYVO9bBB32BOeqn@tiehlicka>
 References: <20261228175443.1531068-1-rkolchmeyer@google.com>
- <20261230095927.237372-1-mhocko@kernel.org>
 X-Mailing-List: regressions@lists.linux.dev
 List-Id: <regressions.lists.linux.dev>
 List-Post: <mailto:regressions@lists.linux.dev>
@@ -104,60 +103,92 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset=us-ascii
 Content-Disposition: inline
-In-Reply-To: <20261230095927.237372-1-mhocko@kernel.org>
+In-Reply-To: <20261228175443.1531068-1-rkolchmeyer@google.com>
 
-I have updated the changelog after Robert's confirmation this alone
-fixes his issue as follows:
+After Robert's confirmation that the batch size change alone fixes the
+issue for him I have updated the changelog also for the originally
+proposed patch to wait for draining. While we are still discussing
+details and will wait for Andrew's patches he is working on, let me just
+repost this one as 4th one in the series. I will defer to other memcg
+maintainers to decide which patches we will get merged in the end.
+--- 
+From d3dd6f2037bd1f72cb6870a1ffad1d6b88537f38 Mon Sep 17 00:00:00 2001
+From: Michal Hocko <mhocko@suse.com>
+Date: Tue, 29 Dec 2026 10:16:53 +0100
+Subject: [PATCH] memcg: wait for stock draining before retrying the reclaim
+ loop
 
-memcg: make MEMCG_CHARGE_BATCH page size aware
+Robert has noticed that their workload with many small memcgs (~50MB
+limit) on a large CPU machines and 64kB pages has regressed after
+f735eebe55f8 ("memcg: multi-memcg percpu charge cache") and resulted in
+way more memcg OOMs.
 
-Robert has noticed that their arm64 systems with many cpus cache
-excessively and this is especially noticeable with smaller memcgs. This
-causes a bigger discrepancies between memory.current and memory.stat as
-well as cause early OOMs.
+While setting NR_MEMCG_STOCK back to 1 eliminates the problem the async
+nature of the underlying draining makes the whole operation very time
+sensitive. Especially with smaller memcgs reclaim rounds turnaround migt
+be quick enough to be faster than the draining work to finish.
 
-: Environment & workload
-: ----------------------
-: - High-CPU ARM64 nodes (72 to 352 CPUs) running 64K page kernels
-: - Standard Kubernetes containers under cgroup v2 with small memory limits
-:
-: Before / after observations (6.12 vs. 6.18)
-: -------------------------------------------
-: 1. Higher memory.current without a matching change in memory.stat:
-:    On identical hardware and workloads, system containers reported a mean
-:    memory.current of ~78 MiB on 6.12 versus ~282 MiB on 6.18, while
-:    memory.stat remained unchanged.
-:
-: 2. OOM kills on small-limit containers:
-:    - In production, a container with memory.max=50M was OOM-killed on ~96% of
-:      nodes over 24 hours on 6.18, compared to 0 OOM kills on 6.12.
-:    - In a local repro on a 72-CPU ARM64 64K page machine running 6.18, a
-:      container with memory.max=50M was OOM-killed while actual memory usage
-:      was ~29 MiB.
-:
-: Reproducer
-: ----------
-: On a 72+ CPU 64K page host, run a long-lived process in a cgroup v2 with
-: memory.max=50M using ~25-30 MiB of memory while scheduled across CPUs on a
-: lightly loaded system. memory.current climbs to 50 MiB and triggers OOM while
-: memory.stat stays near actual usage.
+Fix this by waiting for draining if the reclaim path hasn't made a
+sufficient progress. Waiting for workers on (potentially) many CPUs
+might take quite some time to do this only after the reclaim has already
+been active and we checked the success. In most typical case draining
+would be done by this time already and there will be nothing to wait
+for.
 
-They have noticed this happening especiall after f735eebe55f8 ("memcg:
-multi-memcg percpu charge cache") which allows to cache multiple memcgs
-at the same time so the cumulative effect is larger.
-
-There is no specific reason to cache 64 pages. This turned out to work
-quite well on typical 4kB page size systems. With 64kB pages this is 4MB
-which is a lot even for systems with moderate number of CPUs.
-
-Fix this by making MEMCG_CHARGE_BATCH page size aware and keep the
-current 256kB size so there is no difference on 4kB page size systems.
-Long term we likely want to make this more dynamic.
-
-Cc: stable
 Reported-by: Robert Kolchmeyer <rkolchmeyer@google.com>
-Suggested-by: Robert Kolchmeyer <rkolchmeyer@google.com>
 Signed-off-by: Michal Hocko <mhocko@suse.com>
+---
+ mm/memcontrol.c | 26 ++++++++++++++++++++++++++
+ 1 file changed, 26 insertions(+)
+
+diff --git a/mm/memcontrol.c b/mm/memcontrol.c
+index 51f6aed05df0..56bfb621034a 100644
+--- a/mm/memcontrol.c
++++ b/mm/memcontrol.c
+@@ -2457,6 +2457,24 @@ bool drain_all_stock(struct mem_cgroup *root_memcg)
+ 	return true;
+ }
+ 
++static bool wait_for_stock_drain(struct mem_cgroup *root_memcg)
++{
++	bool ret = false;
++	int cpu;
++
++	for_each_online_cpu(cpu) {
++		struct memcg_stock_pcp *memcg_st = &per_cpu(memcg_stock, cpu);
++		struct obj_stock_pcp *obj_st = &per_cpu(obj_stock, cpu);
++
++		if (is_memcg_drain_needed(memcg_st, root_memcg) && flush_work(&memcg_st->work))
++			ret = true;
++		if (obj_stock_flush_required(obj_st, root_memcg) && flush_work(&obj_st->work))
++			ret = true;
++	}
++
++	return ret;
++}
++
+ static int memcg_hotplug_cpu_dead(unsigned int cpu)
+ {
+ 	struct memcg_stock_pcp *memcg_st = &per_cpu(memcg_stock, cpu);
+@@ -2928,6 +2946,14 @@ static int try_charge_memcg(struct mem_cgroup *memcg, gfp_t gfp_mask,
+ 	if (nr_reclaimed && nr_pages <= (1 << PAGE_ALLOC_COSTLY_ORDER))
+ 		goto retry;
+ 
++	/*
++	 * pcp stock draining is async. We are failing to make a sufficient
++	 * progress through memory reclaim so wait for those workers to
++	 * flush their cached charges and retry.
++	 */
++	if (wait_for_stock_drain(mem_over_limit))
++		goto retry;
++
+ 	if (nr_retries--)
+ 		goto retry;
+ 
+-- 
+2.98.0
+
+
 -- 
 Michal Hocko
 SUSE Labs
