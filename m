@@ -1,74 +1,55 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=91.218.175.177
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798744279;
-	b=JzjW3YmVf9l8htF429R3a5h8vxpR3xTGZK9CO+pCEUufw3D8XQQ9N1vF8vcyHJvzCzls
-	 6Kx/fyl2bw25tm2zwh3CoN6wWBR6q6i9uI3Jw1iNlu7nLr6tlPQsqTi8hQYyUBNyCJimC
-	 S7g7uOBth3LPOB6WqZujgM5OdUdFX9yW8v/sUk68GS4YWa1l5CQz0J1ERmx/2bzSa8e+L
-	 4MufvAIYPlsbp81bjNaHPcwqL8RoOlbJ3MEpBeMAZbR9t6IGkA2cc8PBUkQWyVtpvrI7y
-	 XMFVL66ASEHP4UNp/jj7vGS5Xd1o7JI9Gzd4Mjp8Y/cxj6AXTBJzCndSlSr7QY1kAyQ==
+	t=1798745594;
+	b=IfJga4zcze2nhJkKcx/dJIeSbXsZUjEO7fY5xzXkN3V8PYMZGiB1WTpGRTQIuSr61vEQ
+	 rB8KCDOJXRE5dyuejqnomV4u/JUsd/Juhy0xB64JfZB0CxAfavdfsEunybX0sj9oeiuMp
+	 9Cmn3UnGVLH8B0i5aN5MIQhJ00IkPCCDbbix1UvpFiCO7zKewcoMtgiRDBTP5b0ZA2JSb
+	 bKUDqhQ+nUVtTu+S71kBGqQtomAvhfbuYNKSyYpGIQ6g3Is2RBUCtXuxJm94SICEI/9T+
+	 afXecscPOjyA4IfsU29jLrNrxZHqK3kw/GbMQHoFQH0zr1d88j5tBipP6mWvBQSUb5w==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798744279;
-	h=DMARC-Filter:X-Envelope-To:DKIM-Signature:X-Envelope-To:Received:
-	 X-Mizu-Trace-ID:X-Migadu-Flow:Date:From:To:CC:Subject:In-Reply-To:
-	 References:Message-ID:MIME-Version:Content-Type:
-	 Content-Transfer-Encoding;
-	bh=+4t1etEKfgTkRXrDp7nhKGaGIc+8kzU4gc1UvJRyshA=;
-	b=dHDfzDNIGe+/Y9Q1kerxdr/l8Y6qVbqWEkjpYA3MSWDyo3397s7tkkKAkbUAfOLocfK/
-	 D97ATYkUW1M7Agaj93tY9TEl87HbDS2HuLpu6KE4FDP6Br9lpXPrW3XFGbFS9rvAGcH23
-	 UkY75onzpcHUl0t4kOyBfWpDSHtTVIUVzuBGd2kUJbG75UoM0ujBF4yhL1/tqbQYAH6cP
-	 OdIRBrG4FAPzlxH4MCOFafxBxu5eahdBXcR2rkjDJGhsAMQu7j7hd5zBnemXlcUvBaPWQ
-	 Sf3M/xw7MrYIAho18bC1tclniyF27BiMALxDzBQ9yqxDaSc6DdOP2/2ZCECR3pxgZBA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798745594;
+	h=Received:DKIM-Signature:Received:X-Forwarded-Encrypted:
+	 X-Gm-Message-State:X-Received:MIME-Version:References:In-Reply-To:
+	 From:Date:X-Gmail-Original-Message-ID:X-Gm-Features:Message-ID:
+	 Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
+	bh=8mComv1a/7+eIymEYi48rqqYrpdbNhIXBLPyBYsnjTY=;
+	b=ORWnu8HFwCed7tEg3hDI4uYmCbOMJHZApWMR9kMUIYW/0WBeCb7Sy5uggZSSA0DslhUk
+	 xvm3bGUJpxUzLwBTkVXISJ82ZByBNSfdcC5hxB0cexiRbzD28nowxRmnxBPuu5aLHm7z9
+	 kiauJMExPqkjE7pknlH6lHAaEeuHSYxqVECP2MZWyvt0+rQ9FSKYGiz3ebRPlrvAhIpPv
+	 5KX/DvPzU4CDlIehw7ZppqLuHI1SXhvdohmKYInQzuvQ2FRYNtOAec2eoL3yWMc8pVP6L
+	 IkbexemDns20k4XtPK79hZS5UIxuuU0Gvj1f/1UsmjEH/C3XIUjZW9WZEyWcWq4wI2Q==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linux.dev;
-	spf=pass smtp.mailfrom=linux.dev;
-	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=KJ0xyw4W;
-	arc=none smtp.remote-ip=91.218.175.177
-Received: from out-177.mta0.migadu.com (out-177.mta0.migadu.com [91.218.175.177])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=OjBS+lci;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CAE7A606A685
-	for <regressions@lists.linux.dev>; Thu, 31 Dec 2026 19:11:18 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org CAE7A606A685
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.dev
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.dev
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4D9A0606A31F
+	for <regressions@lists.linux.dev>; Thu, 31 Dec 2026 19:33:14 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=KJ0xyw4W
-X-Envelope-To: regressions@lists.linux.dev
-DKIM-Signature: a=rsa-sha256; bh=CAoOTlWWzWuaujlKKt03wrBmFBRLkdwR/jCnOWmcQUk=;
- c=simple/simple; d=linux.dev;
- h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
- t=1798744276; v=1; x=1799349076;
- b=KJ0xyw4Wn6sQaTivFDGlAeMDP0tBFCRPRZOWJ0BBG2KZMmmqPzo9RlFBmHS009vwbWzcRWMX
- D+gg9pSrHs6A4p0EuHTKYYx/YBugwdjqSu6D7PDJ5hSaIpi5B4rdDgEqjNyuGdHY7C5F3qGKDgW
- +VJ5dJ88dGnrwoyo8E08mAQc=
-X-Envelope-To: regressions@lists.linux.dev
-Received: by smtp.migadu.com with ESMTPS id b2d6e1c6c739c43f;
-	Thu, 31 Dec 2026 19:11:16 +0000
-X-Mizu-Trace-ID: b2d6e1c6c739c43f
-X-Migadu-Flow: FLOW_OUT
-Date: Thu, 31 Dec 2026 19:11:17 +0000
-From: Bradley Morgan <bradley.morgan@linux.dev>
-To: Danish Khateeb <danishkhateeb03@gmail.com>,
- Christian Brauner <brauner@kernel.org>, Paul Moore <paul@paul-moore.com>,
- Serge Hallyn <serge@hallyn.com>,
- =?ISO-8859-1?Q?Micka=EBl_Sala=FCn?= <mic@digikod.net>
-CC: Stephen Smalley <stephen.smalley.work@gmail.com>,
- =?UTF-8?Q?Ondrej_Mosn=C3=A1=C4=8Dek?= <omosnacek@gmail.com>,
- John Johansen <john.johansen@canonical.com>,
- Georgia Garcia <georgia.garcia@canonical.com>,
- James Morris <jmorris@namei.org>,
- "Dr. David Alan Gilbert" <linux@treblig.org>,
- Adam Williamson <adamwill@fedoraproject.org>,
- linux-security-module@vger.kernel.org, selinux@vger.kernel.org,
- apparmor@lists.ubuntu.com, linux-fsdevel@vger.kernel.org,
- regressions@lists.linux.dev, linux-kernel@vger.kernel.org
-Subject: =?US-ASCII?Q?Re=3A_=5BPATCH_v3_1/2=5D_Revert?=
- =?US-ASCII?Q?_=22userns=3A_security=3A_Infor?=
- =?US-ASCII?Q?m_LSMs_of_capability_check_during_userns_creation=22?=
-In-Reply-To: <20261231190023.147890-2-danishkhateeb03@gmail.com>
-References: <20261231190023.147890-1-danishkhateeb03@gmail.com> <20261231190023.147890-2-danishkhateeb03@gmail.com>
-Message-ID: <EE1D338B-6727-40C1-AD95-4ADDC4967C20@linux.dev>
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=OjBS+lci
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id E961B1F000C4
+	for <regressions@lists.linux.dev>; Thu, 31 Dec 2026 19:33:13 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1798745593;
+	bh=8mComv1a/7+eIymEYi48rqqYrpdbNhIXBLPyBYsnjTY=;
+	h=References:In-Reply-To:From:Date:Subject:To:Cc;
+	b=OjBS+lciRtc51XkyE7l3AZh5/katRMrll4aBEWbCaMD9ZWX/a7+MFfKk/jQrUN7pk
+	 xiK1vnDkv3kgGEgOM61ZA9KfKpCt/4oi3TvyuH1+Y9gbcnEgawTkYbscsQ9IcbjclS
+	 NriiEhNHEP0U/SnA6P17gw6j++3lC18zITkrW2a77Qjk5aqiH+xY9NetzKSOWiJoes
+	 rAWF8OfLy9UVeuunZdtZ/GxVTeuXZoztWEfmEJLKx9vkPSTIfMGLj2U+eJF+puekBV
+	 +1ZvIJ6y3FKaEfQGC/OrVwLnt5u4+K7hsbPadRIof0nT1oNwXrpsVjAJNNk9nYipGT
+	 0haB5kMcqo7aw==
+Received: by mail-lf1-f42.google.com with SMTP id 2adb3069b0e04-5c56e8381bbso6815874e87.1
+        for <regressions@lists.linux.dev>; Thu, 31 Dec 2026 11:33:13 -0800 (PST)
+X-Forwarded-Encrypted: i=1; AL+hErGVKaqx6MdX6Z0EcBt41zopQ7A/OTIpJDQV/D0vzH3IujaHI5OMi9+iczyzS5TNSq8D2cmHSYTW+LKdlg==@lists.linux.dev
+X-Gm-Message-State: AB4q+uEwlhuRIse5saqO7cyfhJ/ca9GRxOZhSeL8zrhVwZ9m8AW3EMVZ
+	bctls3a/+Bt7mizi1tyqrynojs8HO6f2s08RbGeFX34Rnt1Y0Dq3NFP/rJq4snL+tFBnCGZXbXE
+	rKAHjY4lj6IHMNsRJp1Luu9Q6NJgRJMA=
+X-Received: by 2002:a05:6512:b07:b0:5c7:53f2:4985 with SMTP id
+ 2adb3069b0e04-5c753f24aebmr1763505e87.7.1798745592255; Thu, 31 Dec 2026
+ 11:33:12 -0800 (PST)
 X-Mailing-List: regressions@lists.linux.dev
 List-Id: <regressions.lists.linux.dev>
 List-Post: <mailto:regressions@lists.linux.dev>
@@ -78,61 +59,112 @@ List-Unsubscribe: <mailto:regressions+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:regressions+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain;
- charset=utf-8
-Content-Transfer-Encoding: 8bit
+References: <CA+WDs20cUSM48PMf5yFuEpot1-Mz6v3FDpCkpnuj7nMSSrUagw@mail.gmail.com>
+ <ayr0ZezQFInyqjLb@kernel.org> <CA+WDs22wgKgT3D2XN6JF54RY43R_qKh0WAQThGrddjAA-LPDgQ@mail.gmail.com>
+ <aysuYwNC4RNZ8VVR@kernel.org> <CAJZ5v0ipvau+qJ-ievph_+rGDstAn5X_tbcwqU0tebFWh9L1Xw@mail.gmail.com>
+ <azRe543QHs_DKaTv@kernel.org>
+In-Reply-To: <azRe543QHs_DKaTv@kernel.org>
+From: "Rafael J. Wysocki (Intel)" <rafael@kernel.org>
+Date: Thu, 31 Dec 2026 20:32:59 +0100
+X-Gmail-Original-Message-ID: <CAJZ5v0hSegFvrhgruX_o1iXAg5=uFc=v+0WYXi-V1YcspU85Dg@mail.gmail.com>
+X-Gm-Features: Aa3M54qu4ywLOMt9xam7ng4yWopcJO0ZTFo6LwWk-ai-A72nWvdTTVizgPXacP8
+Message-ID: <CAJZ5v0hSegFvrhgruX_o1iXAg5=uFc=v+0WYXi-V1YcspU85Dg@mail.gmail.com>
+Subject: Re: [REGRESSION] tpm_crb: missing /dev/tpm0 on MSFT0101 with _CID
+ PNP0C31 after platform_driver conversion
+To: Jarkko Sakkinen <jarkko@kernel.org>
+Cc: "Rafael J. Wysocki (Intel)" <rafael@kernel.org>, Brian Cardozo Unrein <cardozounreinbrian@gmail.com>, 
+	Peter Huewe <peterhuewe@gmx.de>, linux-acpi@vger.kernel.org, 
+	linux-integrity@vger.kernel.org, regressions@lists.linux.dev, 
+	Thorsten Leemhuis <linux@leemhuis.info>, Jason Gunthorpe <jgg@ziepe.ca>, Len Brown <lenb@kernel.org>
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
 
-On 31 December 2026 19:00:22 GMT, Danish Khateeb
-<danishkhateeb03@gmail.com> wrote:
->This reverts commit 8db7265b44a2fcf613aaf0666573b256bb94520b.
+On Wed, Dec 30, 2026 at 2:31=E2=80=AFAM Jarkko Sakkinen <jarkko@kernel.org>=
+ wrote:
 >
->The next patch removes the only check that passes CAP_OPT_USERNS_CREATE,
->and no LSM looks at it.
+> On Wed, Dec 23, 2026 at 08:06:07PM +0100, Rafael J. Wysocki (Intel) wrote=
+:
+> > On Wed, Dec 23, 2026 at 3:13=E2=80=AFAM Jarkko Sakkinen <jarkko@kernel.=
+org> wrote:
+> > >
+> > > On Tue, Dec 22, 2026 at 09:49:36PM -0300, Brian Cardozo Unrein wrote:
+> > > > Sorry about the previous email, English is not my first language so=
+ I
+> > > > used an LLM to write it. Here is a short summary translated from
+> > > > Spanish:
+> > > >
+> > > > On 6.18.66-2-cachyos-lts my TPM 2.0 (Intel PTT) works and creates
+> > > > /dev/tpm0. On 7.3.x (and Arch 7.3.6-arch1-2) /dev/tpm0 is missing a=
+nd
+> > > > there is nothing from tpm_crb in dmesg, so I can't use the
+> > > > linux-cachyos-eac kernel (eac-setup fails with no TPM 2.0 found).
+> > > >
+> > > > My hardware is a Gigabyte H110M-H (BIOS F28a, i5-7600) with Intel P=
+TT
+> > > > enabled. In sysfs, MSFT0101:00 has hid MSFT0101 and cid PNP0C31, an=
+d
+> >
+> > If PNP0C31 is listed by _CID, acpi_pnp_handler will prevent a platform
+> > device from being created for the device object in question.
+> >
+> > There are a few different things that can be done to work around this
+> > issue, but I'd prefer to start with adding a list of device IDs for
+> > which there is a known platform driver in the tree, including MSFT0101
+> > for starters, to acpi_pnp.c and making acpi_pnp_attach() return false
+> > if the given device matches that list.
+> >
+> > I rather won't be able to get to that before Jan 10 though.
+> >
+> > > > points to pnp0/00:00 with no driver. Booting with pnpacpi=3Doff sti=
+ll
+> > > > doesn't create /dev/tpm0.
+> >
+> > Definitely a mistake.  The attached (untested) patch should at least
+> > make this work.
+> >
+> > > > Other users on Intel 100-series boards (H110/Z170) reported the sam=
+e
+> > > > thing in my CachyOS issue:
+> > > > https://github.com/CachyOS/linux-cachyos/issues/1200
+>
+> > From: "Rafael J. Wysocki" <rafael.j.wysocki@intel.com>
+> > Subject: [PATCH] ACPI: PNP: Do not use acpi_pnp_handler unnecessarily
+> >
+> > Do not build acpi_pnp.c if CONFIG_PNP is unset and do not add
+> > acpi_pnp_handler in acpi_pnp_init() if pnpacpi_disabled is set.
+> >
+> > Signed-off-by: Rafael J. Wysocki <rafael.j.wysocki@intel.com>
+> > ---
+> >  drivers/acpi/Makefile   |    2 +-
+> >  drivers/acpi/acpi_pnp.c |    3 +++
+> >  2 files changed, 4 insertions(+), 1 deletion(-)
+> >
+> > --- a/drivers/acpi/Makefile
+> > +++ b/drivers/acpi/Makefile
+> > @@ -51,7 +51,7 @@ acpi-$(CONFIG_PCI)          +=3D pci_root.o pci_li
+> >  obj-$(CONFIG_ACPI_MCFG)              +=3D pci_mcfg.o
+> >  acpi-y                               +=3D acpi_apd.o
+> >  acpi-y                               +=3D acpi_platform.o
+> > -acpi-y                               +=3D acpi_pnp.o
+> > +acpi-$(CONFIG_PNP)           +=3D acpi_pnp.o
+> >  acpi-y                               +=3D power.o
+> >  acpi-y                               +=3D event.o
+> >  acpi-y                               +=3D evged.o
+> > --- a/drivers/acpi/acpi_pnp.c
+> > +++ b/drivers/acpi/acpi_pnp.c
+> > @@ -359,5 +359,8 @@ EXPORT_SYMBOL_GPL(acpi_is_pnp_device);
+> >
+> >  void __init acpi_pnp_init(void)
+> >  {
+> > +     if (pnpacpi_disabled)
+> > +             return;
+> > +
+> >       acpi_scan_add_handler(&acpi_pnp_handler);
+> >  }
+>
+> LGTM, are you planning to send this to LKML, or?
 
-Huh?? What does this have to do with the bug?????? 
+Posted:
 
-Unless I'm dumb and this is a hidden cause
-
-NAK. This will have a user later
-
->
->Signed-off-by: Danish Khateeb <danishkhateeb03@gmail.com>
->---
->
->Notes:
->    An LLM was used to help with this patch.
->
-> include/linux/security.h | 2 --
-> kernel/user_namespace.c  | 3 +--
-> 2 files changed, 1 insertion(+), 4 deletions(-)
->
->diff --git a/include/linux/security.h b/include/linux/security.h
->index 16483d552be6..1b58f53cce16 100644
->--- a/include/linux/security.h
->+++ b/include/linux/security.h
->@@ -75,8 +75,6 @@ struct nsset;
-> #define CAP_OPT_NOAUDIT BIT(1)
-> /* If capable is being called by a setid function */
-> #define CAP_OPT_INSETID BIT(2)
->-/* Is capable being called from the user namespace creation path? */
->-#define CAP_OPT_USERNS_CREATE BIT(3)
-> 
-> /* LSM Agnostic defines for security_sb_set_mnt_opts() flags */
-> #define SECURITY_LSM_NATIVE_LABELS	1
->diff --git a/kernel/user_namespace.c b/kernel/user_namespace.c
->index 2a5ae7f338f9..46e0ea2bcad0 100644
->--- a/kernel/user_namespace.c
->+++ b/kernel/user_namespace.c
->@@ -134,8 +134,7 @@ int create_user_ns(struct cred *new)
-> 	 * audit: the creator may never map uid 0.
-> 	 */
-> 	ns->parent_could_setfcap =
->-		!security_capable(new, parent_ns, CAP_SETFCAP,
->-				  CAP_OPT_NOAUDIT | CAP_OPT_USERNS_CREATE);
->+		!security_capable(new, parent_ns, CAP_SETFCAP, CAP_OPT_NOAUDIT);
-> 
-> 	ret = ns_common_init(ns);
-> 	if (ret)
->
-
---- Thanks!
+https://lore.kernel.org/linux-acpi/13049360.O9o76ZdvQC@rafael.j.wysocki/T/#=
+u
