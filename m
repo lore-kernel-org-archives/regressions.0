@@ -1,37 +1,38 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=192.99.251.43
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
 	t=1798835336;
-	b=i/RAiLqRvwrbHaJA6ChlS9fKe652SPd1MVMWV7dAGaBUYgdOl7Zb1m2hbFM2xSHgSJtH
-	 aF1anYlIwW1lOAs+BG48pz5FTxbABAA3XMEqKGxLlzStpuXBbxueX8TWwCm1KvNhHSgnW
-	 Y7nhy+Yqaz9jnlhjxwDqkGVtx/gqwR1BPjhgRFI/yocndnqlad4T0UkfgdtmZttbvqqHZ
-	 2ELaJM+uTaTI/V2hfakhmdFmqalJYWwb0WnDRJumdf1R5nIG6e7NUryu5Zx/ue76SjDb1
-	 UWMs3JObpILyxfozEYEmtC2x7gouwuSNGCALXdH9IKlS+liMpHwfm0+YD8vxYGBlXLA==
+	b=DIW9ZyJDSNw0Yb6RBiS9kdpsxqFFCUF8rQwzID4Ll2Y1X59qy5NRY98GTy8qDp0s7dYT
+	 CpeZXTVMHY1OQjUG8Ztig4a14vxFl3vhTW8qyC0X5P8Qh+OwcvZ6bnCDVUCe43u5hLdYz
+	 T1N/AYXDqAIiKDRDkDM+4LMKSjG9aXiW0JXKKTp1GKDiuhuDiZpuIMnmwlo2Jif9vCCLT
+	 enn3TRRf+2yPuMSGcg9p6c6ffCRQlCDjshk6RlhsXddPdqik+dPpkjYAVX4XNQI16FXOh
+	 kQox9qXa/SKRpOTizS5A9zCU5VC1PIBRAEjNaYyozmqKwtPb6fUZ9ExChfrGG064IjA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
 	a=rsa-sha256; c=relaxed/relaxed; t=1798835336;
 	h=DMARC-Filter:Received:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
-	 MIME-Version:Content-Transfer-Encoding:DKIM-Signature;
-	bh=dFuJ/vKJ+nOzmVcOktBD2P8Ky1W3+xSmjibGFfdnkeE=;
-	b=dxCFDBJy46j58x1Q36PFqKbEQ5+c/U//JkF6LD+Ww5JC3xs0F6U0/pDqUjM8rsdVEpxr
-	 Tx9ZDwI1TStfpdq3SeeO7uag4QjZ+HCnHSC4/oDsit+EZ8ezcMjfzhHR1p6R7MLkd2nqe
-	 0ioC5isD7f2j0qR7oeovHoKMNjD5T5adw7Ef3GsSq/Bh0jOLSBJB/xmitTrKpb3rseE6/
-	 /8cpLGkoBhFOel93Jih14zhVXejqCDfBnarUtrLDICSRS2ZIXvKx4ShnAfinvt68O/Ay2
-	 rohOE45fZH68+YaUgUsX+klIHzQL7NUKgB8YAm3AG38TiZqemwMUwIL6iUOe6VUV/AA==
+	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding:
+	 DKIM-Signature;
+	bh=IY9ljh0gsg9abb2DoeW2XJMye58/gHX59/+aTL29arY=;
+	b=hmxalxl3gKXHCf5zsWeKzwUiydoHToiIBVhJxyVEXl9V6tllWeXXsBlGGaLpsQFRW1h9
+	 Fh6yZyPihxOO/qex2zjL4TLxUmjL9yOPjGXLPmTAxk9EXjNrjL8ybyMYrdZK832EkZ7VC
+	 bItjDkbcC4aLSL9xvCGeBi8E7KdNmXmbqIWs/QmSALjR14NIcg7yTj0lYqLsni5oab6au
+	 8/Juq1TMCS/o04YEjgrJfr4dsMeDRYHTc5yeFfB6wydEU5oeLg4YQlLPo6K0wQzEIGfHU
+	 UIrkglI2eosK2F+ZDhspj5X/o7DthmKx0Wb9pcRlm/NuWSd39EmKiB1g72xuC7cnwFQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=fyffe.ca;
 	spf=pass smtp.mailfrom=fyffe.ca;
-	dkim=pass header.d=fyffe.ca header.i=@fyffe.ca header.a=rsa-sha256 header.s=20180930 header.b=xSi5M0bc;
+	dkim=pass header.d=fyffe.ca header.i=@fyffe.ca header.a=rsa-sha256 header.s=20180930 header.b=s4XkRq18;
 	arc=none smtp.remote-ip=192.99.251.43
 Received: from mail.itperspective.ca (mail.itperspective.ca [192.99.251.43])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id 53254606A31F
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id 5581E606A687
 	for <regressions@lists.linux.dev>; Fri,  1 Jan 2027 20:28:55 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 53254606A31F
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 5581E606A687
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=fyffe.ca
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=fyffe.ca
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=fyffe.ca header.i=@fyffe.ca header.a=rsa-sha256 header.s=20180930 header.b=xSi5M0bc
+	dkim=pass (1024-bit key) header.d=fyffe.ca header.i=@fyffe.ca header.a=rsa-sha256 header.s=20180930 header.b=s4XkRq18
 Received: from gentoosaurus.woody.pithed.org (bras-base-toroon0569w-grc-48-174-95-154-24.dsl.bell.ca [174.95.154.24])
-	by mail.itperspective.ca (Postfix) with ESMTPSA id 3DB0D7FEE7;
-	Fri,  1 Jan 2027 15:28:45 -0500 (EST)
+	by mail.itperspective.ca (Postfix) with ESMTPSA id 38AFB800DD;
+	Fri,  1 Jan 2027 15:28:48 -0500 (EST)
 From: Ian Fyffe <kernel@fyffe.ca>
 To: netdev@vger.kernel.org,
 	regressions@lists.linux.dev
@@ -47,10 +48,12 @@ Cc: Heiner Kallweit <hkallweit1@gmail.com>,
 	Brian Norris <briannorris@chromium.org>,
 	Thorsten Leemhuis <linux@leemhuis.info>,
 	stable@vger.kernel.org
-Subject: [PATCH net v3 0/2] r8169: fix slow link after system suspend
-Date: Fri,  1 Jan 2027 15:28:39 -0500
-Message-ID: <20270101202841.17175-1-kernel@fyffe.ca>
+Subject: [PATCH net v3 2/2] r8169: suspend and resume phylink during system sleep
+Date: Fri,  1 Jan 2027 15:28:41 -0500
+Message-ID: <20270101202841.17175-3-kernel@fyffe.ca>
 X-Mailer: git-send-email 2.56.1
+In-Reply-To: <20270101202841.17175-1-kernel@fyffe.ca>
+References: <20270101202841.17175-1-kernel@fyffe.ca>
 X-Mailing-List: regressions@lists.linux.dev
 List-Id: <regressions.lists.linux.dev>
 List-Post: <mailto:regressions@lists.linux.dev>
@@ -61,59 +64,172 @@ List-Owner: <mailto:regressions+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=fyffe.ca; s=20180930; t=1798835327; bh=dFuJ/vKJ+nOzmVcOktBD2P8Ky1W3+xSmjibGFfdnkeE=; h=From:To:Cc:Subject:Date:Message-ID:MIME-Version:Content-Transfer-Encoding; b=xSi5M0bcdbMoJA98/2ro1o/LovtaRh5em0JoOusbG/eGSh1XVXy4ojy9oKn9OLqF5D+XtQjE/SQR3XnSnZCHoOowPGRhvwzpXWeezjV0M07Pt80Pc6j9cDSMz2xnZ8pBt1qB9PpAO4vBgmqXMk4QLSCQmQQw8zI+0yrZwOvtBdw=
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=fyffe.ca; s=20180930; t=1798835328; bh=IY9ljh0gsg9abb2DoeW2XJMye58/gHX59/+aTL29arY=; h=From:To:Cc:Subject:Date:Message-ID:In-Reply-To:References:MIME-Version:Content-Transfer-Encoding; b=s4XkRq18991HdjjZaHqF4l8Qb/mUNMGXnd7PY5FaY522IlT87bQX0y78C4VRXzT3vRkGq9leHD/uvu7iK9f9NZa+tVUvnwTilnGuqnmZeSH3+cXaqx80jy8ae45u7VTqAaSV9PlxrwOaXO4+tCiaLgdOvT5r+/PDkc4ErjoEG5A=
 
-With Wake-on-LAN disabled, a 2.5Gbps or 1Gbps link on my RTL8125B
-comes back at 100Mbps after suspend to RAM. The phylink conversion
-removed the PHY restart that restored the advertisement on resume.
+I noticed SMB transfers topping out at about 12 MB/s after resume on an
+RTL8125B. With Wake-on-LAN disabled, a link that was up at 2.5Gbps
+before suspend to RAM comes back at 100Mbps, and no link change is
+logged across the resume. A 1Gbps link drops to 100Mbps the same way. I
+reproduced this on v7.4, net and net-next, and on a second machine
+running Ubuntu's 7.0 kernel, which has the phylink conversion
+backported.
 
-Patch 2 restores the restart for system sleep. That leaves the PHY
-halted when the MAC enables interrupts on resume, so patch 1 first
-guards against forwarding link changes in that window. Please keep
-the two patches together when backporting.
+After resume, mii-tool shows 10Mbps and 100Mbps in the local
+advertisement but no 1000baseT-FD, although the link partner still
+offers it. I suspect the PHY also loses the 2.5Gbps advertisement, but
+mii-tool can't read that mode. ethtool still lists the faster modes
+because it reports phylib's copy. Setting the advertisement again with
+ethtool restores 2.5Gbps without taking the interface down.
 
-I tested the series on net a3aa9c4fb3 with an RTL8125B. All 13
-suspend-to-RAM cycles passed. These included five at 2.5Gbps with WoL
-disabled, three with WoL enabled, a magic-packet wake, two cable
-disconnect tests, one with the interface down and one at 1Gbps.
-The switch showed 10Mbps during sleep with WoL enabled and after
-poweroff. A magic packet also powered the machine back on.
+Before commit 8a3c76523e44 ("r8169: add support for phylink"),
+rtl8169_down() called phy_stop() and rtl8169_up() called phy_start(),
+which makes phylib write the advertisement back to the PHY. These
+functions run during system suspend and resume also. The phylink
+conversion moved the stop and start calls to the close and open paths,
+so with WoL disabled, nothing restores the advertisement on resume. And
+since r8169 sets mac_managed_pm, phylib doesn't do it either.
 
-Before the first system suspend I checked cable removal and reconnection
-both with power/control set to on and with it set to auto. In the
-latter case the device went from suspended to active on reconnection
-and the link came back at 2.5Gbps.
+Call phylink_suspend() and phylink_resume() during system sleep if the
+interface is running. As in v7.3, this stops the PHY before shutting
+down the MAC.
 
-CONFIG_PROVE_LOCKING and CONFIG_DEBUG_ATOMIC_SLEEP were enabled.
-debug_locks stayed at 1 and I saw no warnings from these paths.
-I didn't run the networking selftests.
+This patch depends on the previous one, "r8169: ignore link changes
+while the PHY is stopped". Without it, a link change during resume
+could leave the PHY powered down.
 
-One question for reviewers concerns DASH. After enabling WoL and then
-disabling it, ethtool can clear wol_enabled even on a DASH adapter.
-With this series, system suspend can then power down the PHY,
-as in v7.3. I don't have DASH hardware to check the effect on management
-traffic. Would you prefer the flag handling fixed separately?
+Stopping the PHY while the link is up clears the link partner's
+advertisement, which phylink_speed_down() needs to reduce the link
+speed for WoL. Move that call out of rtl_prepare_power_down() so that
+it runs before phylink is stopped. Runtime suspend and shutdown don't
+stop phylink, so call phylink_speed_down() after rtl8169_net_suspend()
+has masked interrupts in those paths. Drop the call on close, where
+phylink has already been stopped.
 
-Claude Code wrote the patches. Sashiko identified the resume race
-during review of v2. Claude and Codex helped with review and drafting,
-and Codex checked the test logs. I reproduced the regression and ran
+On system resume, rtl8169_runtime_resume() brings up the MAC and
+reattaches the device. Hold RTNL across that call and phylink_resume()
+so an open or close can't race with ring setup or the phylink restart.
+
+Runtime resume lost the same phy_stop()/phy_start() pair. I couldn't
+reproduce the slow link there on the RTL8125B, so it is deliberately
+left unchanged.
+
+Pass false for mac_wol even with WoL armed. The PHY is reset on resume,
+so it needs the full restart. With mac_wol set, phylink restored the
+old link state instead, and the carrier stayed up after the cable was
+pulled during sleep. The PHY stays powered for WoL because
+phy_suspend() leaves it alone while wol_enabled is set.
+
+I tested both patches on an RTL8125B. The link came back at 2.5Gbps
+with WoL disabled and enabled, and at 1Gbps when I limited the
+advertisement to 1Gbps. With WoL enabled the switch showed 10Mbps
+during sleep and after poweroff. A magic packet woke the machine from
+both states. When I unplugged the cable before or during sleep, carrier
+stayed down on resume until I plugged it back in. The link then came
+back at 2.5Gbps. I also suspended with the interface down and brought
+it up after resume.
+
+Claude Code analyzed the source, wrote the patch and ran build checks.
+Codex and Claude helped review the code and draft this description.
+Codex also checked the test logs. I reproduced the regression and ran
 the hardware tests.
 
-Changes since v2:
- - Split out the link interrupt check as patch 1 (Sashiko).
- - Move WoL speed reduction after interrupt masking in runtime suspend
-   and shutdown (Sashiko).
- - Hold RTNL across rtl8169_runtime_resume() and phylink_resume() on
-   system resume (Sashiko).
- - Explain why mac_wol is false and why runtime resume is unchanged.
+Fixes: 8a3c76523e44 ("r8169: add support for phylink")
+Cc: stable@vger.kernel.org
+Signed-off-by: Ian Fyffe <kernel@fyffe.ca>
+---
+Holding RTNL during bring-up can serialize resume on multi-port
+systems. rtl8169_init_phy() already calls phy_resume() before PHY
+configuration, and phy_start() calls __phy_resume() again. This also
+happened in v7.3. For PHYs using rtlgen_resume() the second call
+includes a 20 ms sleep. I haven't measured multi-port resume time.
 
-v2: https://lore.kernel.org/netdev/20261223024427.8663-1-kernel@fyffe.ca/
-v1: https://lore.kernel.org/netdev/20261218010636.260827-1-kernel@fyffe.ca/
+ drivers/net/ethernet/realtek/r8169_main.c | 33 ++++++++++++++++++++---
+ 1 file changed, 29 insertions(+), 4 deletions(-)
 
-Ian Fyffe (2):
-  r8169: ignore link changes while the PHY is stopped
-  r8169: suspend and resume phylink during system sleep
-
- drivers/net/ethernet/realtek/r8169_main.c | 61 +++++++++++++++++------
- 1 file changed, 45 insertions(+), 16 deletions(-)
-
+diff --git a/drivers/net/ethernet/realtek/r8169_main.c b/drivers/net/ethernet/realtek/r8169_main.c
+index e964eb5926..5679e7226b 100644
+--- a/drivers/net/ethernet/realtek/r8169_main.c
++++ b/drivers/net/ethernet/realtek/r8169_main.c
+@@ -3001,10 +3001,8 @@ static void rtl_prepare_power_down(struct rtl8169_private *tp)
+ 	    tp->mac_version == RTL_GIGA_MAC_VER_33)
+ 		rtl_ephy_write(tp, 0x19, 0xff64);
+ 
+-	if (device_may_wakeup(tp_to_dev(tp))) {
+-		phylink_speed_down(tp->phylink, false);
++	if (device_may_wakeup(tp_to_dev(tp)))
+ 		rtl_wol_enable_rx(tp);
+-	}
+ }
+ 
+ static void rtl_set_tx_config_registers(struct rtl8169_private *tp)
+@@ -5927,6 +5925,16 @@ rtl8169_get_stats64(struct net_device *dev, struct rtnl_link_stats64 *stats)
+ 	pm_runtime_put_noidle(&pdev->dev);
+ }
+ 
++/*
++ * Reduce the link speed for WoL. Must run before phy_stop(), which clears
++ * the link partner's advertisement that phy_speed_down() needs.
++ */
++static void rtl_wol_speed_down(struct rtl8169_private *tp)
++{
++	if (netif_running(tp->dev) && device_may_wakeup(tp_to_dev(tp)))
++		phylink_speed_down(tp->phylink, false);
++}
++
+ static void rtl8169_net_suspend(struct rtl8169_private *tp)
+ {
+ 	netif_device_detach(tp->dev);
+@@ -5955,6 +5963,14 @@ static int rtl8169_suspend(struct device *device)
+ 	struct rtl8169_private *tp = dev_get_drvdata(device);
+ 
+ 	rtnl_lock();
++	rtl_wol_speed_down(tp);
++	/*
++	 * mac_managed_pm is set, so phylib won't stop the PHY for us.
++	 * mac_wol is false even with WoL armed, because the PHY is reset on
++	 * resume and needs a full restart.
++	 */
++	if (netif_running(tp->dev))
++		phylink_suspend(tp->phylink, false);
+ 	rtl8169_net_suspend(tp);
+ 	if (!device_may_wakeup(tp_to_dev(tp)))
+ 		clk_disable_unprepare(tp->clk);
+@@ -5966,6 +5982,7 @@ static int rtl8169_suspend(struct device *device)
+ static int rtl8169_resume(struct device *device)
+ {
+ 	struct rtl8169_private *tp = dev_get_drvdata(device);
++	int ret;
+ 
+ 	if (!device_may_wakeup(tp_to_dev(tp)))
+ 		clk_prepare_enable(tp->clk);
+@@ -5976,7 +5993,13 @@ static int rtl8169_resume(struct device *device)
+ 	if (rtl_is_8116af(tp))
+ 		rtl_lowpower_hidden_functions(tp->pci_dev);
+ 
+-	return rtl8169_runtime_resume(device);
++	rtnl_lock();
++	ret = rtl8169_runtime_resume(device);
++	if (netif_running(tp->dev))
++		phylink_resume(tp->phylink);
++	rtnl_unlock();
++
++	return ret;
+ }
+ 
+ static int rtl8169_runtime_suspend(struct device *device)
+@@ -5991,6 +6014,7 @@ static int rtl8169_runtime_suspend(struct device *device)
+ 	rtnl_lock();
+ 	__rtl8169_set_wol(tp, WAKE_PHY);
+ 	rtl8169_net_suspend(tp);
++	rtl_wol_speed_down(tp);
+ 	rtnl_unlock();
+ 
+ 	return 0;
+@@ -6007,6 +6031,7 @@ static void rtl_shutdown(struct pci_dev *pdev)
+ 
+ 	rtnl_lock();
+ 	rtl8169_net_suspend(tp);
++	rtl_wol_speed_down(tp);
+ 	rtnl_unlock();
+ 
+ 	/* Restore original MAC address */
