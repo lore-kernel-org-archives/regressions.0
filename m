@@ -1,60 +1,60 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=79.135.106.26
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=79.135.106.100
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798801869;
-	b=Ymq6CNDrDkAI51SsA10KuVFQCAo2XILgC9kEXrHUI8eYnfjL1TQ4h5qjfCArjBB3OWZh
-	 kh19B/GQCfaSCz34HhCVBo3Aa1VF/oz1ZZHH3MgpIo0XE9fTupPmsmTpOKsQ5PNgr1ZKE
-	 HW00r///yVIJED+YRssrxq26Afn+I8Qzaz/2pPU/Z7zpLd48BpToWHIIPVP3VV29lHmSY
-	 Rg0uE0qIpziGV/9BcQqHAdhJ3Mm+FkOhzdZtCDIfv7zFSWxdVfm9mbKfASBMgj9v8Ko2z
-	 kizRIZw+qFTT+vYdndiTJN3PKUaV+SVV6sKU1rVH9aMrwJsALKdEgudsSJkG9cROVCg==
+	t=1798806021;
+	b=RweoI8yiFOsat8O8ojBtNCkqI4IIJdx3bIG38fIxg/AL0qmYBTwoKcqbwLJhb19z3M9j
+	 b5xp46dylYZ2kY9v2V9OO5/O0Dc3H+ofdtfoL8N9jSj4yNiDbCrjL1zCfuqDNOtEAFNKi
+	 8HhrO6GE7Q1lqNzHHnPDRF5iuChk7Ln0wmTckFuXQFA86Y+apJBV20JZCc8Sl0m6Z+ZOC
+	 eMyK2r8g5/KgLBs5pMhIdlVqrzatPeADoHdP2adtcorLzMtHOhUp+YnrVW7qWfye5C2Cv
+	 h+VdPPDujbtPjM10PQ5fSVOupqLtGePLh5Qec7vd7bB7xruop7dFr+uOwol3icvYAsg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798801869;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798806021;
 	h=DMARC-Filter:DKIM-Signature:Date:To:From:Cc:Subject:Message-ID:
 	 In-Reply-To:References:Feedback-ID:X-Pm-Message-ID:MIME-Version:
 	 Content-Type:Content-Transfer-Encoding;
-	bh=BJ2UuTIEJr6UVrzTRvDWnL1yMtl4dgoLULIe6jqNbhw=;
-	b=Snd86ebDc0S7ONDNhVi5eq+uk3QvQDmI4Iv5Ng1sASr3TIdn0hcZDsV+07/qf7jzT6VH
-	 NiUoqJdUMiUqvKgucE+DKJhztqIOMYMtkwzGXZnqGH3DaH/edZypMYHJdwUCzkWgWGd41
-	 TLWWrcPYRVRvhApYXOQL+RtGr+I9TWU5B+ethiLr7P9GSs5EGuMizKXzXGI85SZ6oVJK5
-	 BTRUvSsDH6Aj1Q1KmaBv8fUptonAPSf6QwM+OyhRvQg7QHGQZLd4uwjCOVwCr97iePhiZ
-	 Q6UyS+33fn9HlmpmqgLdCymBwJiedb6gQb14WOE2wvWVGMi1tkdwHZT0I7iYHCpudrw==
+	bh=vB6nedcIW7NerUL33LUJVuH8aDKqF8eENrpGnUuhtJw=;
+	b=2wf6Wff+bjXJOP2iFzyEuUiuYXAB8gAS3weivlahLtZc7VVKps4TTd9kTovxUxkvw5cP
+	 S3o2kTmXRTBDzEBjtwy+bhn3sy598MTkdj82vviVCNGXtiEJbSHmz4rrf1d1aFZ2z4Gi3
+	 FCZqjozDsRaF8jusH3bfY4pqf4lI8ZTJF4w2L+fjP2ZgStsnc/PfI3eHS2tgLYT3EwERw
+	 x4ym8/3wxw66GnT9FFLE70c1VoB6BMPQ6to/ZRiMHLlvu2ca3T6QxmWSyWPp++k49MUkL
+	 WFs3qu16xkj9Ab/5EVrcBjqFf8H96YGjDTtqx5oqUH99lRTQGrmPkMi8cAkYqMLvxYw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=a7snv.com;
 	spf=pass smtp.mailfrom=a7snv.com;
-	dkim=pass header.d=a7snv.com header.i=@a7snv.com header.a=rsa-sha256 header.s=protonmail header.b=XgXw0EGr;
-	arc=none smtp.remote-ip=79.135.106.26
-Received: from mail-10626.protonmail.ch (mail-10626.protonmail.ch [79.135.106.26])
+	dkim=pass header.d=a7snv.com header.i=@a7snv.com header.a=rsa-sha256 header.s=protonmail header.b=BZZXA+vZ;
+	arc=none smtp.remote-ip=79.135.106.100
+Received: from mail-106100.protonmail.ch (mail-106100.protonmail.ch [79.135.106.100])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5E5A9606A684
-	for <regressions@lists.linux.dev>; Fri,  1 Jan 2027 11:11:08 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 5E5A9606A684
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4B0D5606A683
+	for <regressions@lists.linux.dev>; Fri,  1 Jan 2027 12:20:19 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 4B0D5606A683
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=a7snv.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=a7snv.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=a7snv.com header.i=@a7snv.com header.a=rsa-sha256 header.s=protonmail header.b=XgXw0EGr
+	dkim=pass (2048-bit key, unprotected) header.d=a7snv.com header.i=@a7snv.com header.a=rsa-sha256 header.s=protonmail header.b=BZZXA+vZ
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=a7snv.com;
-	s=protonmail; t=1798801864; x=1799061064;
-	bh=BJ2UuTIEJr6UVrzTRvDWnL1yMtl4dgoLULIe6jqNbhw=;
+	s=protonmail; t=1798806016; x=1799065216;
+	bh=vB6nedcIW7NerUL33LUJVuH8aDKqF8eENrpGnUuhtJw=;
 	h=Date:To:From:Cc:Subject:Message-ID:In-Reply-To:References:
 	 Feedback-ID:From:To:Cc:Date:Subject:Reply-To:Feedback-ID:
 	 Message-ID:BIMI-Selector;
-	b=XgXw0EGr+t23XMmJWDgXCLGinp2p1W4BVtHBnGylH40pKpvaiWaYndikoIbyEPyqh
-	 qggTyh2SFPMN8P3q2B5m1w4nKgA3bZ9dfFBK4VglLvCIk1eFHmZvn4hkmXnu9qH+wX
-	 T049H1N1Hq8rbCKcOKMQgshRigraZSzZ2078Lju73h1pclTmSfFioS2GDJewESFxDY
-	 BigXmq0X4knrqX+FhaPpzRqVbWA2wC5rRiETjCPdZ2AMKkFwZl/9AgAvmOWzO2tQD2
-	 el4vSk7z1DNB/oV5GwunFpH/kllH3uDuU2ATYekKW8j2HTsIdUrOwjQfcf69RMDFdW
-	 LgaMxdP4Ogzkg==
-Date: Fri, 01 Jan 2027 11:10:55 +0000
-To: Sasha Levin <sashal@kernel.org>
+	b=BZZXA+vZFXZ5kiZYCZfwuhGNiptw0G9utneztWu6iUJxBcvR3H/BfD9zpzT4jtQJF
+	 +27pb/q1ML81672qTMflAa48zLX73ccsms1SstPgYggQd+DxAIrPtfkro0RJfoekar
+	 P4cGPOnu4kJkzPl55oQnBGO4yw4XbhlUPCusx+V+4lexpioVem94LQm4/kRom0NBw+
+	 gWpCC7yeNlG2d1F/LS/o8fu9Mzairgzuo3xCBnAH8RKBgcxz7OHxBMsbGzv3o1o61v
+	 uvkkjjxXw0ytFiX8QceHLsd3SPN/1i+/hnIUjq+Q8tbQWFni9RDlBvFb9jCzHx0VOu
+	 z9EcNXcjCPHrw==
+Date: Fri, 01 Jan 2027 12:20:09 +0000
+To: Sasha Levin <sashal@kernel.org>, stable@vger.kernel.org
 From: Yun Wang <arsenova@a7snv.com>
-Cc: stable@vger.kernel.org, Greg Kroah-Hartman <gregkh@linuxfoundation.org>, Luiz Augusto von Dentz <luiz.dentz@gmail.com>, Marcel Holtmann <marcel@holtmann.org>, Bartosz Golaszewski <brgl@kernel.org>, YuanZhe Liu <25031212351@stu.xidian.edu.cn>, ZhaoJinming <zhaojinming@uniontech.com>, Michael McAllister <me@michaelmcallister.org>, Ibrahim Abdelkader <iabdelka@qti.qualcomm.com>, linux-bluetooth@vger.kernel.org, linux-arm-msm@vger.kernel.org, regressions@lists.linux.dev, Zhao Li <enderaoelyther@gmail.com>, Shuai Zhang <shuai.zhang@oss.qualcomm.com>
-Subject: Re: [PATCH 6.12.y v2 0/5] Bluetooth: hci_serdev: fix hang when unbinding during setup
-Message-ID: <zrEfKg5xM-EaG89cs8HCYuZson2up7ytgBb9QO4hz28SPfQ4n9SlcymCnsNEvVWMvSY1Fh4yNj4nKfD99I2rVWklqsmplR7bIflexByFqfo=@a7snv.com>
+Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>, Luiz Augusto von Dentz <luiz.dentz@gmail.com>, Marcel Holtmann <marcel@holtmann.org>, Bartosz Golaszewski <brgl@kernel.org>, YuanZhe Liu <25031212351@stu.xidian.edu.cn>, ZhaoJinming <zhaojinming@uniontech.com>, Michael McAllister <me@michaelmcallister.org>, Ibrahim Abdelkader <iabdelka@qti.qualcomm.com>, linux-bluetooth@vger.kernel.org, linux-arm-msm@vger.kernel.org, regressions@lists.linux.dev, Zhao Li <enderaoelyther@gmail.com>, Shuai Zhang <shuai.zhang@oss.qualcomm.com>
+Subject: [PATCH 6.12.y v3 0/3] Bluetooth: hci_serdev: fix hang when unbinding during setup
+Message-ID: <20270101122000.3353833-1-arsenova@a7snv.com>
 In-Reply-To: <2026-12-30-1-daily-reply-0001@kernel.org>
 References: <mjDo960Edrk-ApEpEpPDNxU3JgaJ6m3yYhLQxHYvi-ocfRrny8YvCImbSQCMkspnAcpGh3uTe5udsN76UBmzkQ2jEtJXWkYNHwMtOOFHK70=@a7snv.com> <2026-12-30-1-daily-reply-0001@kernel.org>
 Feedback-ID: 235448903:user:proton
-X-Pm-Message-ID: 97a9627318b227d134b32b5b83d21da4782be1ec
+X-Pm-Message-ID: 07f622504fcb6cd8d528ca1e13291459de60583d
 X-Mailing-List: regressions@lists.linux.dev
 List-Id: <regressions.lists.linux.dev>
 List-Post: <mailto:regressions@lists.linux.dev>
@@ -67,20 +67,72 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
 
-On Thursday, December 31st, 2026 at 4:45 AM, Sasha Levin <sashal@kernel.org=
-> wrote:
-> Yes please, and a v3 for 6.12 as well.
+These are the backports for 6.12.y, on top of 6.12.124. As you asked, they =
+match the 6.6.y series: ee43bade37c4 ("Bluetooth:
+hci_serdev: serialize flush with transmit work") and 62fd917f6d2d
+("Bluetooth: hci_serdev: stop write_work before closing the port") are left=
+ out, so
+the two races they fix stay open for now. I sent a fix for the hang on hci_=
+nokia to linux-bluetooth [1].
 
-v3 of all three series will follow later. The 6.12 one matches the 6.6 seri=
-es,
-without ee43bade37c4 and 62fd917f6d2d, and with the fix for the
-HCI_UNREGISTER race.
+6.12.124 has 21139b3ac62a ("Bluetooth: hci_serdev: Fix use-after-free in
+hci_uart_unregister_device()"). It fixes the oops I reported, but now unbin=
+d hci_uart_qca during the controller setup can hang forever. Patch 3 fixes =
+that. Patches 1 and 2 keep hci_qca from using the serial port after it is c=
+losed or could not be reopened; 7.3 and 6.18 already have them.
 
-> Could you also report the hang to linux-bluetooth with your reproducer,
-> or send a fix there?
+Tested on 6.12.124 in arm64 QEMU with KASAN and lockdep and an emulated WCN=
+3990. Boots that hung while unbinding during setup:
 
-I sent a fix to linux-bluetooth:
-https://lore.kernel.org/all/20270101110226.3329362-1-arsenova@a7snv.com/
+  Unbinds per boot                  6.12.124    with the series
+  10, at fixed delays after bind     3 of 8       0 of 8
+  14, aimed at the baudrate change   4 of 4       0 of 4
 
-Thanks,
-Yun
+When reopening the port fails (forced with a test-only change in serdev-tty=
+port), KASAN reports a UAF in all 6 boots of 6.12.124 and in none of 6 with=
+ the series
+
+The same tests pass with 54334774f6fa ("Bluetooth: hci_serdev: serialize
+receive callbacks with protocol teardown") from the stable queue added.
+
+Closing and resetting hci_nokia do not hang when the controller stops takin=
+g data (tested with an emulated controller).
+
+An older race is still there: qca_serdev_remove() powers the chip off while=
+ setup may be reopening the port. Michael McAllister's pending series [2] f=
+ixes it.
+
+Changes since v2 [3]:
+- Dropped ee43bade37c4 and 62fd917f6d2d (patches 3 and 4).
+- Patch 3 (was 5): split __hci_uart_flush() out of hci_uart_flush(), so
+  that hci_uart_close() checks HCI_UNREGISTER only once. This avoids the
+  race that Sashiko found in the 6.6.y and 6.1.y series [4].
+- Based on 6.12.124.
+
+[1] https://lore.kernel.org/all/20270101110226.3329362-1-arsenova@a7snv.com=
+/
+[2] https://lore.kernel.org/all/179571958163.81221.3368253997777320112.wcn3=
+950-poweroff-v4-0@michaelmcallister.org/
+[3] https://lore.kernel.org/all/20261226112640.1319452-1-arsenova@a7snv.com=
+/
+[4] https://lore.kernel.org/all/sashiko-outbox-288864@kernel.org/
+
+Ibrahim Abdelkader (1):
+  Bluetooth: hci_qca: Do not write to the serial port after it is closed
+
+Michael McAllister (1):
+  Bluetooth: hci_serdev: Unregister HCI before freeing the TX buffer
+
+Shuai Zhang (1):
+  Bluetooth: hci_qca: Don't use the serdev port after a failed reopen
+
+ drivers/bluetooth/hci_qca.c    | 47 ++++++++++++++++++++++++++--------
+ drivers/bluetooth/hci_serdev.c | 33 ++++++++++++++++++------
+ 2 files changed, 62 insertions(+), 18 deletions(-)
+
+
+base-commit: 09a2004a91529cb0d1d87b7b0b10c9c344595113
+--=20
+2.98.0
+
+
