@@ -1,99 +1,60 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=185.125.188.123
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=185.70.43.99
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798807206;
-	b=PuW6PwTR046/tMmM4ISdKChWPBYz4RQb2XlAv/Ill2tMKrrMJSPHO8NrDI2gr/+8Jzhk
-	 k9FAk73YJ7JHwKv720mhdK2PTN8x6I1nMD/vAkjrkClWaKCTFoVT8rwyckHf4iTw/Gqo+
-	 LOQbqoNc47NHIdpL+mXG/0ujuzVY9HbXRGnsoNbgESqExmRDvHYuxkNX9ByFPgmxZR1Iz
-	 8KiY0NlKX+eN7Ge8VGt3ym2I/yBLNgbUkIcSb4GhXBx0Jkg6zspUX694KfeI5wJ4yKShi
-	 YpFIZCH9L1lbLdvbZ68EfG9IPMDroIizNisUHQdmsGkLO2x97H8MIQV7yKaqX/ls9bA==
+	t=1798807852;
+	b=PtOXw+kRj2MzJfhwmGLxDcgODPaQeaDSNUlycU6ocUNDVqKUOA3zC4oNl2rZLmn5tYOO
+	 7bg7B4AhiCCLaMtnaetr2gqRe/Wk3T2rnmLC3o9rw46vJ/Sbm28uLYEvlPt6iju4FHDA8
+	 HvpzkyYsrZRKJFSLAq+DrWNmSIFXiMGqTbZqDdaCH4yHK3VAbTyFpogB4G6I7Rk3C+f+T
+	 Wzf31CCl+oi/5s2IKhGGIGsYqUBoXIF06oyPRiHPqhemnCyGc0Exc6390cAiwl4W2F17s
+	 ykY/K9GinEy8wZymIFh1qIPf6H0K+h+sD6FX3OTFSWfe8pjO/ybYTrlJamC9Ew/pj4g==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798807206;
-	h=DMARC-Filter:Received:DKIM-Signature:Received:
-	 X-Google-DKIM-Signature:X-Forwarded-Encrypted:X-Gm-Message-State:
-	 X-Gm-Gg:X-Received:X-Received:Received:Message-ID:Date:MIME-Version:
-	 User-Agent:Subject:To:Cc:References:Content-Language:From:Autocrypt:
-	 Organization:In-Reply-To:Content-Type:Content-Transfer-Encoding;
-	bh=4+PLx4yITHWMvd0WAYwP2mBN0zq9kDxKgriNVFFerbo=;
-	b=ax3pqOqsq1FWncwCZX/3Olcl0YVz3DbQGzFeICdPvHCxJQQ01U/x7VaN8viaO/h7gRYl
-	 9UdIr54CXwyq7QMidgEwJADmP1e4JyikDVfpt7Uf3EpCpljtLnjKLulDfrct6kGxDjnyn
-	 xCK22rZJ54B9A2UhHItJYi9vFoe+Y+giCexnZ7bnTSqnzOLpp+wsN3Uio39HKOlM42nyr
-	 Be3VbibUODOZr8TGe36fiazM7kcKOYXegB/oQDyGdkBe2iUEgqlbN+aKlGqjmI+norMCr
-	 eLmSgeSe2gMFNrtK5skZ+i33mzQAuOd0VBVX4Wb1wpdvxBM1QkeBky+bztXbIe08dSw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798807852;
+	h=DMARC-Filter:DKIM-Signature:Date:To:From:Cc:Subject:Message-ID:
+	 In-Reply-To:References:Feedback-ID:X-Pm-Message-ID:MIME-Version:
+	 Content-Type:Content-Transfer-Encoding;
+	bh=g1llvxdF4e7uCZS/buxC88k/CKY5aRgtDHVXECoLaao=;
+	b=2jXFe8FbEaJirOPcGNQX1DQuXR5PTBHLlEypFpaQ//SZqr9j1XVfF7So/EYzQd7HuHGX
+	 CcMDtaJX9g2hKNGVxtnFmw/K6SOXJPfEr8L7Hb2WMBxYdpTKzWWtLw3SMF0I5e4Y8UjKI
+	 nmNZoL2TS3K8OB5rLMLNXPjOK9pPlfpOzFAiuBroYImxVThYBWWq5oev3d9V44PifCmeR
+	 LSeBUHm10j1xDgH2VuhPIF5G8Oe2Q72bXZlVLEe3C+QRf8F2ktZjxMs/BB7IGjxZYrbfq
+	 qI8SM0SFgy32T4PBPK3mBXtTFQMXG5uNUDqDQUzfePi7rVWwM8aWzCMbjwEOfzOv/YA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=canonical.com;
-	spf=pass smtp.mailfrom=canonical.com;
-	dkim=pass header.d=canonical.com header.i=@canonical.com header.a=rsa-sha256 header.s=20251003 header.b=dtgf4Gkj;
-	arc=none smtp.remote-ip=185.125.188.123
-Received: from smtp-relay-internal-1.canonical.com (smtp-relay-internal-1.canonical.com [185.125.188.123])
+	dmarc=pass header.from=a7snv.com;
+	spf=pass smtp.mailfrom=a7snv.com;
+	dkim=pass header.d=a7snv.com header.i=@a7snv.com header.a=rsa-sha256 header.s=protonmail header.b=ZdgqMz8A;
+	arc=none smtp.remote-ip=185.70.43.99
+Received: from mail-4399.protonmail.ch (mail-4399.protonmail.ch [185.70.43.99])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 902E7606A685
-	for <regressions@lists.linux.dev>; Fri,  1 Jan 2027 12:40:05 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 902E7606A685
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=canonical.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=canonical.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0186B606A683
+	for <regressions@lists.linux.dev>; Fri,  1 Jan 2027 12:50:50 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 0186B606A683
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=a7snv.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=a7snv.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (4096-bit key, unprotected) header.d=canonical.com header.i=@canonical.com header.a=rsa-sha256 header.s=20251003 header.b=dtgf4Gkj
-Received: from mail-pg1-f199.google.com (mail-pg1-f199.google.com [209.85.215.199])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature RSA-PSS (2048 bits) server-digest SHA256)
-	(No client certificate requested)
-	by smtp-relay-internal-1.canonical.com (Postfix) with ESMTPS id DD99B3FFD1
-	for <regressions@lists.linux.dev>; Fri,  1 Jan 2027 12:40:03 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=canonical.com;
-	s=20251003; t=1798807203;
-	bh=4+PLx4yITHWMvd0WAYwP2mBN0zq9kDxKgriNVFFerbo=;
-	h=Message-ID:Date:MIME-Version:Subject:To:Cc:References:From:
-	 In-Reply-To:Content-Type;
-	b=dtgf4GkjiWO+Rc4Of4x2kCC3WJlcWZCjW/EFl4ZjYDeimVGz57LBfHknSWsCqaVWc
-	 ZFn6GQ/Rr8qs1nydhi+qhHbLpoMJRiWV25tydqewujOnVMZijRyVLt/Ha3u3J5X7+2
-	 6QDfhRhYhXLW8RWEv4I2H1X0ygJenHrQ/vT+zLlzlgIVMh8cRAkF6Vg8GXRDTxDrZx
-	 M2k3B9EQ5ugtQs/R8wRPcFpytPtoM/SUIUZ6cQOMkhBXSo50ilq11+ItcM6nRXM4Zy
-	 UDqppq2gZk/CxqGN9K4eSJ+AtYRYg+jTjeGFI7V+9gJdLrQkd9O4Ejr0dt40DSaeyR
-	 soaEKwMjI1YWVyNX/FpgwuIH7656YFAGmlXp0glnZAOa3fQmmkBNrnaouss2zT4Bbx
-	 fV9miIvQeMvVSQkqQMVeGfNcB9NpT9MieL4Fou5gyu4CJ76hKghRp0z8T8tyeKpwJz
-	 lft8d6BTCYTwHVpYh/JBaD8+toX5qpXtwCT75ZJ3EMHWptWxdsuyvx6U0jBOULsirh
-	 GoTQal0Spz/i6x1HUSWpgP2nFA+WXvwZoqoAKWXc/kmsBm9oG4cH3OQbGamIo2/+t5
-	 NaGDS+aXPJE4S56YDTgdoadRyys/h4MNXVHyvvf0lVcTkwWX4Smv0X2VwsQbA5LY1t
-	 35Bdu+Vgs8v4gycfMUosp1FE=
-Received: by mail-pg1-f199.google.com with SMTP id 41be03b00d2f7-ce138f05715so8210830a12.0
-        for <regressions@lists.linux.dev>; Fri, 01 Jan 2027 04:40:03 -0800 (PST)
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798807202; x=1799412002;
-        h=content-transfer-encoding:content-type:in-reply-to:organization
-         :autocrypt:from:content-language:references:cc:to:subject:user-agent
-         :mime-version:date:message-id:x-gm-gg:x-gm-message-state:from:to:cc
-         :subject:date:message-id:reply-to:content-type;
-        bh=4+PLx4yITHWMvd0WAYwP2mBN0zq9kDxKgriNVFFerbo=;
-        b=GrcWGm0/rijFfjL8MfMZthRAUMGL6vZA9dKdJ6a/BxDidhC2BmsUtXD8YdXaNhla83
-         3cbo/ImOpDCcoCIEReuh5YHL5fJaBpkPKlLL/PUzqU42DLeCuGAp9YmwJ8/Uo9Vd3UT4
-         ztTmG9wXsA0mUZ04Ht2BZf/lq+Y3rr8fclD0wD1nCMecmLf13Q1j21dx55XL/fJldzOL
-         ez2m/3lKU307IeLkDyI/ehHx7hc06ZLDqDWdqhYFQTIGBC6FPd93ovzyrF+TscADwv5p
-         0wlHtB1PtjM/M4b9d8Pxle40DpaaJzZ0W+s6mc1dRH9S/fuNBxZ16jIQON1aJIHvF147
-         cuiQ==
-X-Forwarded-Encrypted: i=1; AL+hErGjCXWgmrNQXYPyPvBhCHgZsJzy5zYQqEyexGFymuL5+aukia6jJL1I4G5XuW8xZaaDrRSTFaXbe/6Sxw==@lists.linux.dev
-X-Gm-Message-State: AB4q+uFiijFXElUna/NlDu8tvTTwA+ZBX6hxpvDTB07x/E90LF8BPjDx
-	vm+DF1Arc39IMq1FKLQXqfsxM2Fo5+rObj1l41SFWBnfg6KbSFwtFWKP10iRpqs7CQojStQbIyO
-	cVngezi9QhDsm0UmqDr77W5b8pG5xLg/T/b7Q0SOx+8cJ7Gg4pz74RNwfqZo7btb1QSArSksiVi
-	WHzBBG
-X-Gm-Gg: AZFdTZfS/9cW0BF11rlbEz+bhdKbKTvrwLcBfealIB+Saru7xhLRlek/Xi1emaAGNXw
-	0DIF1dpH+KVLmm8KsiXliDqgFdOqZqEEsT/rcVtJKTW68iVIV+bZ2agaCrbC1mW3gzcp00BHs01
-	PtA+fB4ScQlzU2JXKbyJk2Jxhwa/ETrAgHsPTS20/YkDF+uBMIX8IY9l2J8/zgNO2Hffdb2f5Ud
-	l+AQLWTUBOXgQqnwiE4ZwJ+sopkrGpckFXlULcmm81f/sA6sBextXAsux7uqtrAbyZXPhF5+tR7
-	hCqCseV0qhG8VlC7qBTtgFTj+rgOL8OKQE5CIwIahv0WcNAUurOxVANNR/G8KrIgRqKRvCDonQI
-	8z+sYCMFdOQ6WeiEV7jY0R90mJvmbGXMQYUQ4VV5PUfDRrQa2sTOyaENK2ziH6o2Uo+LB1rviyQ
-	==
-X-Received: by 2002:a17:90a:d2d0:b0:3bc:ce5b:1f0d with SMTP id 98e67ed59e1d1-3bcce5b2106mr7101097a91.0.1798807201861;
-        Fri, 01 Jan 2027 04:40:01 -0800 (PST)
-X-Received: by 2002:a17:90a:d2d0:b0:3bc:ce5b:1f0d with SMTP id 98e67ed59e1d1-3bcce5b2106mr7101086a91.0.1798807201428;
-        Fri, 01 Jan 2027 04:40:01 -0800 (PST)
-Received: from [192.168.192.72] ([50.47.133.238])
-        by smtp.googlemail.com with ESMTPSA id 98e67ed59e1d1-3bae938e379sm36087928a91.4.2027.01.01.04.40.00
-        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
-        Fri, 01 Jan 2027 04:40:00 -0800 (PST)
-Message-ID: <cec5251c-e72b-4df7-9578-c2aa8470c403@canonical.com>
-Date: Fri, 1 Jan 2027 04:39:59 -0800
+	dkim=pass (2048-bit key, unprotected) header.d=a7snv.com header.i=@a7snv.com header.a=rsa-sha256 header.s=protonmail header.b=ZdgqMz8A
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=a7snv.com;
+	s=protonmail; t=1798807848; x=1799067048;
+	bh=g1llvxdF4e7uCZS/buxC88k/CKY5aRgtDHVXECoLaao=;
+	h=Date:To:From:Cc:Subject:Message-ID:In-Reply-To:References:
+	 Feedback-ID:From:To:Cc:Date:Subject:Reply-To:Feedback-ID:
+	 Message-ID:BIMI-Selector;
+	b=ZdgqMz8ApFk4wHY6hYr3nLS+ZzB8xww7hAOxCqCUA7vH1OSfAH5uHGSbLn0WIffUd
+	 5NMJgDntexD6X9+waeOSwFz5YJurA4svaUMmBZJHU6G4mRNKKnPpk5BH6uyNXKQM5F
+	 E7qgPsdyNpOoivVRQNtfkfUDck6SVzsUlESqpycQuDgyd9dg16SNTEfkYL8M92LQfp
+	 a8D+JKCXQAL1xoTVT5M/OlLPXDivdXoBaumLbYwvpRNyV3iFZH/PJK1MDuxrE8k246
+	 W52rWV2VNoDYTvbq990rSv1mExRacCEYmaID8a7FtPICb7SNoEQHfqLh2dXfwjilce
+	 cYKDwki9lwbYA==
+Date: Fri, 01 Jan 2027 12:50:41 +0000
+To: Sasha Levin <sashal@kernel.org>, stable@vger.kernel.org
+From: Yun Wang <arsenova@a7snv.com>
+Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>, Luiz Augusto von Dentz <luiz.dentz@gmail.com>, Marcel Holtmann <marcel@holtmann.org>, Bartosz Golaszewski <brgl@kernel.org>, YuanZhe Liu <25031212351@stu.xidian.edu.cn>, ZhaoJinming <zhaojinming@uniontech.com>, Michael McAllister <me@michaelmcallister.org>, Ibrahim Abdelkader <iabdelka@qti.qualcomm.com>, linux-bluetooth@vger.kernel.org, linux-arm-msm@vger.kernel.org, regressions@lists.linux.dev, Shuai Zhang <shuai.zhang@oss.qualcomm.com>
+Subject: [PATCH 6.6.y v3 0/3] Bluetooth: hci_serdev: fix hang when unbinding during setup
+Message-ID: <20270101125030.3405472-1-arsenova@a7snv.com>
+In-Reply-To: <2026-12-30-1-daily-reply-0001@kernel.org>
+References: <mjDo960Edrk-ApEpEpPDNxU3JgaJ6m3yYhLQxHYvi-ocfRrny8YvCImbSQCMkspnAcpGh3uTe5udsN76UBmzkQ2jEtJXWkYNHwMtOOFHK70=@a7snv.com> <2026-12-30-1-daily-reply-0001@kernel.org>
+Feedback-ID: 235448903:user:proton
+X-Pm-Message-ID: 76b419557ee3f432269b29d4ae80b3b1cfe8486b
 X-Mailing-List: regressions@lists.linux.dev
 List-Id: <regressions.lists.linux.dev>
 List-Post: <mailto:regressions@lists.linux.dev>
@@ -103,209 +64,77 @@ List-Unsubscribe: <mailto:regressions+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:regressions+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH v3 2/2] Revert "userns: Let LSMs deny the CAP_SETFCAP
- snapshot for mapping uid 0"
-To: "Dr. David Alan Gilbert" <linux@treblig.org>
-Cc: Danish Khateeb <danishkhateeb03@gmail.com>,
- Christian Brauner <brauner@kernel.org>, Paul Moore <paul@paul-moore.com>,
- Serge Hallyn <serge@hallyn.com>, =?UTF-8?Q?Micka=C3=ABl_Sala=C3=BCn?=
- <mic@digikod.net>, Bradley Morgan <bradley.morgan@linux.dev>,
- Stephen Smalley <stephen.smalley.work@gmail.com>,
- =?UTF-8?B?T25kcmVqIE1vc27DocSNZWs=?= <omosnacek@gmail.com>,
- Georgia Garcia <georgia.garcia@canonical.com>,
- James Morris <jmorris@namei.org>,
- Adam Williamson <adamwill@fedoraproject.org>,
- linux-security-module@vger.kernel.org, selinux@vger.kernel.org,
- apparmor@lists.ubuntu.com, linux-fsdevel@vger.kernel.org,
- regressions@lists.linux.dev, linux-kernel@vger.kernel.org
-References: <20261231190023.147890-1-danishkhateeb03@gmail.com>
- <20261231190023.147890-3-danishkhateeb03@gmail.com>
- <8b597657-1547-4df4-a900-f82a18b4647a@canonical.com>
- <azbz2NP8DM9r5wCs@gallifrey>
-Content-Language: en-US
-From: John Johansen <john.johansen@canonical.com>
-Autocrypt: addr=john.johansen@canonical.com; keydata=
- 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 lT9Q
-Organization: Canonical
-In-Reply-To: <azbz2NP8DM9r5wCs@gallifrey>
-Content-Type: text/plain; charset=UTF-8; format=flowed
-Content-Transfer-Encoding: 7bit
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
 
-On 12/31/26 16:31, Dr. David Alan Gilbert wrote:
-> * John Johansen (john.johansen@canonical.com) wrote:
->> On 12/31/26 11:00, Danish Khateeb wrote:
->>> This reverts commit 2397c70f76451e3d6b8f85458229b8f93b1f5cb7.
->>>
->>> That commit asks the LSMs for CAP_SETFCAP whenever a user namespace is
->>> created, and if they deny it, the namespace can't map uid 0. Existing
->>> policies never had to allow that. In Fedora, xdm_t can create user
->>> namespaces but lacks cap_userns { setfcap }, so bubblewrap, which nests
->>> two of them, fails there:
->>>
->>>     bwrap: setting up uid map: Operation not permitted
->>>
->>> GTK loads images in such a sandbox, so lightdm-gtk-greeter aborts and
->>> there is no login screen.
->>>
->>> This reopens the gap that the commit closed. As in v7.4, a task can map
->>> uid 0 in a namespace it creates even if an LSM denies it CAP_SETFCAP.
->>> Fixing that needs a way that doesn't break existing policies.
->>>
->>
->> 1. There are valid reasons to deny it. Mapping uid 0 is a security sensitive
->>     operation, and it should be controlled.
->> 2. LSMs don't have to deny it. It is determined by the policy.
->>
->> So why shouldn't this be done at the LSM policy level, which is possible,
->> instead of taking away the ability for the LSM to mediate the usage.
->>
->> The argument for the revert could be applied to almost every LSM hook.
-> 
-> I think the argument for the revert is it's broken existing userspace
-> and it takes some thinking to figure out a clean fix.
-> 
-I get that. The point I was making is security systems/policy do that
-all the time. Some times the correct solution is to fix policy, some
-times its fixing the kernel.
+These are the backports for 6.6.y, on top of 6.6.167. v3 fixes the race
+in patch 3 that Sashiko found [1].
 
-In this case I do think fixing the kernel is likely the better solution,
-as the new CAP_SETFCAP check, conflates (at least from the LSMs pov) a
-previously existing check with this new use case. So we already have
-existing policy that doesn't want to allow CAP_SETFCAP and that is being
-applied to this use case.
+6.6.167 has 21139b3ac62a ("Bluetooth: hci_serdev: Fix use-after-free in
+hci_uart_unregister_device()"). It fixes the oops I reported, but now
+unbinding hci_uart_qca during the controller setup can hang forever.
+Patch 3 fixes that. Patches 1 and 2 keep hci_qca from using the serial
+port after it is closed or could not be reopened; 7.3 and 6.18 already
+have them.
 
-But I would like to hear from Serge on this. The specific patch being
-reverted is a fix to db2e718a47984b9d71ed890eb2ea36ecf150de18. being a fix
-I don't think a simple revert to just 2397c70f76451e3d6b8f85458229b8f93b1f5cb7
-is necessarily the correct solution here.
+Upstream, patch 3 comes after ee43bade37c4 ("Bluetooth: hci_serdev:
+serialize flush with transmit work") and 62fd917f6d2d ("Bluetooth:
+hci_serdev: stop write_work before closing the port"). Both need
+disable_work(), which 6.6.y does not have. Patch 3 is adapted to work
+without them, and the two races they fix stay open.
 
->> Now if the argument is lets not conflate CAP_SETFCAP, and add a new LSM
->> hook for this instead. That is something I can agree with.
-> 
-> I don't know the LSM detail; but generally if you're adding a new check
-> you can't break existing (sane) userspace. This is of course a pain,
+Tested on 6.6.167 in arm64 QEMU with KASAN and lockdep and an emulated
+WCN3990. Boots that hung while unbinding during setup:
 
-but it doesn't break systems that don't have an LSM enabled. That is the
-case that can't break. An LSM should enforce its policy, and that can
-cause failures.
+  Unbinds per boot                  6.6.167     with the series
+  10, at fixed delays after bind     1 of 8       0 of 8
+  14, aimed at the baudrate change   4 of 4       0 of 4
 
-Its easy to have an LSM fail new checks, and from a security pov failing
-closed is the correct thing todo. We tend not to do that as it is painful
-and breaks people (and annoys devs).
+When reopening the port fails (forced with a test-only change in
+serdev-ttyport), KASAN reports a UAF in all 6 boots of 6.6.167 and in
+none of 6 with the series.
 
-Breaking existing (sane) userspace is something LSMs do all the time. It
-is just the nature of having a tighter security policy than the system an
-application was developed on. As for what is "sane" that will often depend
-on the use case.
+The same tests pass with 54334774f6fa ("Bluetooth: hci_serdev: serialize
+receive callbacks with protocol teardown") from the stable queue added.
 
-> especially with multiple LSMs which interact in random ways.
-> 
-> Dave
-> 
->>
->>> Fixes: 2397c70f7645 ("userns: Let LSMs deny the CAP_SETFCAP snapshot for mapping uid 0")
->>> Reported-by: "Dr. David Alan Gilbert" <linux@treblig.org>
->>> Closes: https://lore.kernel.org/all/ayr3aPtaYJyujvp4@gallifrey/
->>> Suggested-by: Paul Moore <paul@paul-moore.com>
->>> Signed-off-by: Danish Khateeb <danishkhateeb03@gmail.com>
->>> ---
->>>
->>> Notes:
->>>       Tested in VMs on 98540d5e5c12, with KASAN and lockdep:
->>>                                             before    after
->>>         Fedora 45, SELinux enforcing:
->>>           lightdm login screen              missing   shown
->>>           in xdm_t, as user lightdm:
->>>             bwrap --unshare-all --dev       EPERM     ok
->>>             unshare -r unshare -r           EPERM     ok
->>>           in xdm_t, as root:
->>>             unshare -r                      EPERM     ok
->>>         AppArmor, profile without setfcap:
->>>           bwrap --unshare-all --dev         EPERM     ok
->>>           unshare -r unshare -r             EPERM     ok
->>>         Landlock without CAP_SETFCAP:
->>>           mapping uid 0                     EPERM     ok
->>>       The root and Landlock lines are the gap that this reopens. The namespaces
->>>       setfcap_test selftest passes, and the results of Landlock's cap_test are
->>>       the same before and after.
->>>       An LLM was used to help with this patch.
->>>
->>>    include/linux/user_namespace.h | 5 ++---
->>>    kernel/user_namespace.c        | 8 +-------
->>>    2 files changed, 3 insertions(+), 10 deletions(-)
->>>
->>> diff --git a/include/linux/user_namespace.h b/include/linux/user_namespace.h
->>> index 370961fde45f..91232053775d 100644
->>> --- a/include/linux/user_namespace.h
->>> +++ b/include/linux/user_namespace.h
->>> @@ -86,9 +86,8 @@ struct user_namespace {
->>>    	kgid_t			group;
->>>    	struct ns_common	ns;
->>>    	unsigned long		flags;
->>> -	/* parent_could_setfcap: true if the creator of this ns could use
->>> -	 * CAP_SETFCAP in the parent ns at the child ns creation time.
->>> -	 */
->>> +	/* parent_could_setfcap: true if the creator if this ns had CAP_SETFCAP
->>> +	 * in its effective capability set at the child ns creation time. */
->>>    	bool			parent_could_setfcap;
->>>    #ifdef CONFIG_KEYS
->>> diff --git a/kernel/user_namespace.c b/kernel/user_namespace.c
->>> index 46e0ea2bcad0..7491dc4c05b2 100644
->>> --- a/kernel/user_namespace.c
->>> +++ b/kernel/user_namespace.c
->>> @@ -128,13 +128,7 @@ int create_user_ns(struct cred *new)
->>>    	if (!ns)
->>>    		goto fail_dec;
->>> -	/*
->>> -	 * verify_root_map() relies on this once the creator only has
->>> -	 * capabilities in the new namespace.  Let LSMs deny it, but do not
->>> -	 * audit: the creator may never map uid 0.
->>> -	 */
->>> -	ns->parent_could_setfcap =
->>> -		!security_capable(new, parent_ns, CAP_SETFCAP, CAP_OPT_NOAUDIT);
->>> +	ns->parent_could_setfcap = cap_raised(new->cap_effective, CAP_SETFCAP);
->>>    	ret = ns_common_init(ns);
->>>    	if (ret)
->>
+Two problems remain:
+- Unbinding during setup can leave the regulators on and print a warning
+  from _regulator_put(): in 12 of 15 boots with the series, in 0 of 15
+  without it. 9ff5ff0b9175 ("Bluetooth: hci_qca: Fix BT not getting
+  powered-off on rmmod") fixes that. 6.18.y and 6.12.y do not have it
+  either, so I will send it separately for all four trees. This series
+  can go in first.
+- An older race: qca_serdev_remove() powers the chip off while setup may
+  be reopening the port. Michael McAllister's pending series [2] fixes
+  it.
+
+Changes since v2 [3]:
+- Patch 3: split __hci_uart_flush() out of hci_uart_flush(), so that
+  hci_uart_close() checks HCI_UNREGISTER only once.
+- Based on 6.6.167.
+
+[1] https://lore.kernel.org/all/sashiko-outbox-288864@kernel.org/
+[2] https://lore.kernel.org/all/179571958163.81221.3368253997777320112.wcn3=
+950-poweroff-v4-0@michaelmcallister.org/
+[3] https://lore.kernel.org/all/20261226113021.1323598-1-arsenova@a7snv.com=
+/
+
+Ibrahim Abdelkader (1):
+  Bluetooth: hci_qca: Do not write to the serial port after it is closed
+
+Michael McAllister (1):
+  Bluetooth: hci_serdev: Unregister HCI before freeing the TX buffer
+
+Shuai Zhang (1):
+  Bluetooth: hci_qca: Don't use the serdev port after a failed reopen
+
+ drivers/bluetooth/hci_qca.c    | 47 ++++++++++++++++++++++++++--------
+ drivers/bluetooth/hci_serdev.c | 33 ++++++++++++++++++------
+ 2 files changed, 62 insertions(+), 18 deletions(-)
+
+
+base-commit: dc1e444b4f6a788a92def580e7e41aa4046745a7
+--=20
+2.98.0
+
 
