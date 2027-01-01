@@ -1,96 +1,100 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.54
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798821824;
-	b=JLwJXQ09qQom+Xmxy+cnSh8n+NZIqdPeRuJChuNeqtqijWXffO4tbCaQ8BKGoWSD++2l
-	 mUyyYSaQlec+3kIJUYQV9L2BnGHTcebmSR7d79OYVkjBLN224AJN0rqPdg9boIChzjURh
-	 /N1Xt10GIWcg2cL2IRqrgo+40m8kzHgxH+Cz370zHF7acDRG4uFemFczMfQE46eM9KgAb
-	 dtuXLrPQ9L/qnNn7SvPkefXBihnVyRaBjAhtmZkHcsYqSl8SBGQhM2p+hxDvWkhAz/zmq
-	 F6ykolG8eRvuR3sRxXFQf5fFdad1NywnQoWKdJe0lTVVChsZF8Q9f7bFQmx4dB6H/SQ==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798821824;
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.210.50
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1798830399;
+	b=PtW0g339XcEBuucRHbivcJlqS5JebVYKwjPSRcu7YX+4mVpDPv0kAjKq0YHZ8CyFzlv6
+	 Ehx9QnzXHduxeBLT5mLInI66h0DsohI5GQsr/72W1CycsSdktSmSa5s488kSigtcJnthL
+	 fJ3dy9GtatDweRy3j4tpbePPIZKfx1yxTJ4NgSa5zLgm5Z7eznfmGVOcrdngKNPK/x5Z+
+	 ll4ALIBHxdup4NZ4WWCi/9A9W9eIxXanVsUKRJF4VMI6h0TWAyYQNCDxaoG34C27sP/D5
+	 0WEXn24gfFK9ppnaX9+AHjHazRcwfWyVqcbQ3gOe0NhG/ZNWtKuzBHDKEKGGK3vmLTA==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798830399;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
-	 MIME-Version:Content-Transfer-Encoding;
-	bh=O8lacNLk2V46a6keQvyOV930R8LILO1HzR3ywGD3UwM=;
-	b=4D8cSkmFNyDhFwC2OVfVAHZQr7xbEnm+arWPHY4YJxX9Ly3yqM43SiqVsA6fxXPwpaQO
-	 vVKMwQlA7j6IfUy+pf7Lq2ah0YodxSwYc+qXXhvWQPECs37YAlXdYvlElZtF11cnHgk07
-	 wfmdm9BF1iWBES6svF/iawcffIB8SxzRTYBNXs/P3qWpBVcMQEZEoxgkONIG1Yg49tdzv
-	 hGJX5TD0qFAAZFZrhwO4Vke3EEw+cJEDW1p7hPECFHZkJOlKEo1PIeoGsQ7/30G4gnH3l
-	 c/2yd42aubTDHYyXaiSQpwuNlxFFi+IifM53EZdjICG+KXcCkSMBKx4Qj4QLYfvYINA==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
+	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
+	 Message-ID:Subject:To:Cc:Content-Type;
+	bh=xMcAzyMoeCd2Lps1yRbOVYqoIGl2cywlXH7o23N3hVs=;
+	b=I8WL431qetCXV/NXsJS8fJ2tffmWYo70NfPFkvLwUoBSOF6irk+x1a5UxKM1eONbeoAv
+	 g07Aa4jQygvx+DOqQuIOtZg5AL0dw54YRKr3ina9bcsDDGt3a5kIoFP09qb+9d1SfjqvG
+	 IWsyR2aueJxXkGNeAvOFtk8FxcfewKGP48Zv/K1hkpwPzwGh9OWlJWWsjpwDbRuD0V4Ef
+	 2s9o2MdMTOj3iIe32PQyQDnSJ+bIPp0Z9K4QqOSvj95QcrcPwz+gnx/J40GvYy4RqdXo5
+	 NjQhCm6wa7r7BFxHPIjfMez0QjKVHOyvSrDTciu5OZy0QJdjhO4DgUDetCcs5Zap9aQ==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=gubTzjVF;
-	arc=none smtp.remote-ip=209.85.221.54
-Received: from mail-wr1-f54.google.com (mail-wr1-f54.google.com [209.85.221.54])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=RKy8Rdvh;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.210.50
+Received: from mail-ot1-f50.google.com (mail-ot1-f50.google.com [209.85.210.50])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 68C61606A689
-	for <regressions@lists.linux.dev>; Fri,  1 Jan 2027 16:43:44 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 68C61606A689
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EDD42606A31F
+	for <regressions@lists.linux.dev>; Fri,  1 Jan 2027 19:06:38 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org EDD42606A31F
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=gubTzjVF
-Received: by mail-wr1-f54.google.com with SMTP id ffacd0b85a97d-4f1507310a7so4044832f8f.0
-        for <regressions@lists.linux.dev>; Fri, 01 Jan 2027 08:43:44 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=RKy8Rdvh
+Received: by mail-ot1-f50.google.com with SMTP id 46e09a7af769-864d8135184so5174630a34.2
+        for <regressions@lists.linux.dev>; Fri, 01 Jan 2027 11:06:38 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1798830398; cv=none;
+        d=google.com; s=arc-20260327;
+        b=UyVysXxH2XYkSWGlIYTfqt+Ormwfywc0GYEd/R9d9kS7ma7z90wWDoPi0zrVyIKwBX
+         b8K9Ws0czqcDF3crrmqMBvVuxtqlmuNEcHtWZ5nUA8AQtPnodwU1U+a3KAj03PjA+HFT
+         SwWCs15uQXG2szm2NrQtZiWifBRT0T98YNCyfbyHcw50EPvBTzGiIAK2uNEeQT+uuyBx
+         ThRw/4A6rgCjpBlIzI0OqG2jUOqfOaDDD/r2Sx9l/c0ovDi49UkopIvZVrj/9pJb4IBG
+         IePTuQLZXvtDAyaWGqlN26cEQBIE1ZrNyHXTyYSWrSI53U2OfGEA6I4+L1k+fX1Auo7F
+         Tf0g==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
+        h=cc:to:subject:message-id:date:from:in-reply-to:references
+         :mime-version:dkim-signature;
+        bh=xMcAzyMoeCd2Lps1yRbOVYqoIGl2cywlXH7o23N3hVs=;
+        fh=lqbn4cExJxT9DUOmXrPjOV6jpwkGbJnWFmm25kjqGdM=;
+        b=oJeUoWA+9Tkcxo24B9r7bAZEZqZa5hpgS7pVZJ0GwmdZe2RpC8IJ8LnMVJ4B1gRHu7
+         9X3miY9+gQJzZr9cscKMPwHQlb1w1rECL6jpADp/QSCKUSmg/Od6FU1NnFEK1kqo6gld
+         Yxi9EJ4q86SOdvg31OAOVr+8ZloE3cJXImkB6zPncdqetQln5D2LFJx8Zs5nT6yD8veE
+         ZiOlTp3kg6DvvdrMnkqrrNgvOUIfnnRTdPF/YvCCzIrDAGUuuEbIKChcMqPlZVAEDOEX
+         Sg1pJR75yVsJrrD6X02NJGTKfLb8TFrLp7skJ/p1ywICeZ3JzBs3WQ+hz33c0wTl2ZcE
+         mc5A==;
+        darn=lists.linux.dev
+ARC-Authentication-Results: i=1; mx.google.com; arc=none
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1798821823; x=1799426623; darn=lists.linux.dev;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=O8lacNLk2V46a6keQvyOV930R8LILO1HzR3ywGD3UwM=;
-        b=gubTzjVFBd+ATjdpTiyf3BGvd77bhFp2gph0oxZaUs1clq22Spr/Ew2Nj1dmrXCxwv
-         hcD+A/POlvYJegjvthyfObU0eAM/hJIZPUZnbc+GzZG2IV2ynp+TYtVeVPNbw1al+m6B
-         7cVXmcoUQseKkmHdb9lbx+MuRObuE15SJeQEnHOTxBxAgigiwXNqLCm0+Bl+hk7jsPTR
-         EUzyJKgSgTWbHin5an72xA0lFVtCM846UylU7KsiXqofKaPglwXwady+fLOfK97r4RcZ
-         7lsnxcnSgFJo77Ayr1Bmr8BFU7QYXyVpNTXC+AokmY0UVWsjnuVy6GhWaid8BY9M0whJ
-         6H5w==
+        d=gmail.com; s=20260707; t=1798830398; x=1799435198; darn=lists.linux.dev;
+        h=content-type:cc:to:subject:message-id:date:from:in-reply-to
+         :references:mime-version:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=xMcAzyMoeCd2Lps1yRbOVYqoIGl2cywlXH7o23N3hVs=;
+        b=RKy8RdvhSWxlJIL1bvyg+eAMkWo6jFIEPei0NJcVzbjMn+jyIwzQvz4hYPcEF0fDB4
+         /fFPXWjpCehJOqZApnCiuBZ90x+7gTK2e2pppAxdoENUlZ/2D98/DQB4ClfP0e5s341q
+         2UMQiPKjd+GkhHaGfnBaQ+M+E0s/g0fLBStZMmt1ir2664eeaiqfG/WbmarY1c/uRI3+
+         AYfBp1ob0066L+yfxvQA35x4pLIWlKTFJnfWkjoRnTXCNVurJEMQ/v5hGgPL707sYWkt
+         uGCFwOaJr1kYsdZxenkm1E7IUSBuUXOxdjEzQctCwbLfO/HZMQbz2QD3p9NbdfHs7cCC
+         6g4w==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798821823; x=1799426623;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
-         :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=O8lacNLk2V46a6keQvyOV930R8LILO1HzR3ywGD3UwM=;
-        b=fDDuuArjQzCL+VsdXchMDm5bZUIvHKCRue0l+rRSiOabv2zHopz51oiC6aFZSYW3w2
-         Ys7m6ABkKnm5RdBaHEvDfn7fgbz6+ldwbM9XI5fjXzbgfZRuAlPY9THpYfqpykoBrSiy
-         IVT4H9HXf4CPJecBGnrFITOZSnrR5ugHtRCO+UcIof1Z6dNNIHuopMHbw218GFmSL7fM
-         g7Pkc1FbhY4CD9jxFb5PK83VUm0Ah5jY+fwT7AhRBnByjJ3Sjan5BgPSs3oIDBIIqXbc
-         zB0tQEMNUUxZKDmXap7/Lujak4k394gHAD8HU64dWpSkpOCGpEWVP/inILpdeAFx+E1s
-         nnWA==
-X-Forwarded-Encrypted: i=1; AL+hErFJFL47vEt6lDbYhRvIhGpxHCD6pkvmbCuCGWAt9FSSq5JsbdixvVuQPvhnTQdnDc74qdegOVO36nNckw==@lists.linux.dev
-X-Gm-Message-State: AB4q+uG/kRCpzlWagOnUzmNW9hcuhrjcjDkA0T4iHntI43M5poRdSfX1
-	R307gOqj+3IgctRHP+k5uXaxHLvTyqJyfuOP2Us34zIRl0kqWyTDGvTVTp80kHLZR0A=
-X-Gm-Gg: AZFdTZdV/LAoT/R9aSj5pqQhVRSHGTE8sgiA8+T3Z0fQZ0tqDxnPptiBO1zEgSoDfMg
-	+VTSnJF1H1q5mXqQMWAQmk/VdOLiyAqgukQZVEpSlRsXZ41KyMWBJgm2ELb0Njl8Yc1OauKnhmu
-	uyAhXoI67scPze9hSIc4P5Ga2fH+hj8OW5tD4pduChEXgiES7MaFRDYRDis0iW0hIR2tQksNxHE
-	u0xwev28U+dVMjntWTUj90+fPkS7vA1yZrIauyS2iQVa9pc+NclgWGwjmbqRy0/WhukVGuIrTHm
-	l+a/6hcBoeyzo1lR5WqQOwN+ePBbxjjyfvqPOLSRRZtjDgY0TWX5V+gDBQg4lGRqGGwL/3cuLiR
-	SV7q3+dSPJW4nVyP2aY9HvNStv1oq1Fu+GvJrUtF/FVbB7VvFrP0s4xrqPUVJL9F1bXaDA5lY+i
-	z/9ooe033E1sFdl91z68uTwHo8an7Uo6/bTB6jh7/PlVsKKUmh7XwyNvtWV5EtW55BohIV54P1P
-	ZZrTlC48uxaD6WXSua0sZLq0bInn3zTSnlvRxzHug3+CLyIi8D8zNUxT66ZStpfd7dFMoY2TXkM
-	VcBN+FFk/8LwgPt1fC54NUzn3knaXS9BrT+cZ6jQMhcxj59lSq8FGu4H2nFdk0w=
-X-Received: by 2002:a5d:5c03:0:b0:4f1:43f3:7956 with SMTP id ffacd0b85a97d-4f143f379f5mr44992379f8f.16.1798821822799;
-        Fri, 01 Jan 2027 08:43:42 -0800 (PST)
-Received: from LENOVO.localdomain ([185.81.140.122])
-        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4ef02241455sm80906173f8f.23.2027.01.01.08.43.41
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Fri, 01 Jan 2027 08:43:42 -0800 (PST)
-From: Karim Al Houssam al Jobeily <karimjobeily@gmail.com>
-To: Hengyu Liang <hengyul@cs.unc.edu>
-Cc: Jaegeuk Kim <jaegeuk@kernel.org>,
-	Chao Yu <chao@kernel.org>,
-	linux-f2fs-devel@lists.sourceforge.net,
-	linux-kernel@vger.kernel.org,
-	regressions@lists.linux.dev
-Subject: Re: [f2fs-dev] [PATCH] f2fs: fix data loss when zeroing post-EOF data of a compressed file
-Date: Fri,  1 Jan 2027 18:43:39 +0200
-Message-ID: <20270101164339.472348-1-karimjobeily@gmail.com>
-X-Mailer: git-send-email 2.43.0
-In-Reply-To: <20261117023917.1583819-1-hengyul@cs.unc.edu>
-References: <20261117023917.1583819-1-hengyul@cs.unc.edu>
+        d=1e100.net; s=20260707; t=1798830398; x=1799435198;
+        h=content-type:cc:to:subject:message-id:date:from:in-reply-to
+         :references:mime-version:x-gm-gg:x-gm-message-state:from:to:cc
+         :subject:date:message-id:reply-to:content-type;
+        bh=xMcAzyMoeCd2Lps1yRbOVYqoIGl2cywlXH7o23N3hVs=;
+        b=tVQG+RYXQs2z0vj4KgyLzk7Sz09liGVXDDn7nbYk/+GLyfmNC70KNSBLdG06J6lAsC
+         qEoGTTsNAQkkcWjfv9n5oTPqTMENmCY2mRTscSSQ7D/g5+Jsa6GpG2rp8AuUpioXv9aD
+         vRGv5DLRx30lVqEjgGL3NquE0dH+b9tcM2dPDvKZhi9FHmW/StoCeybM5lzX/sZMvQea
+         IBPjHegio1GVjApHKqED7Vwx0pEiaKwGteMSYny50LYVlfJuI8Yozl+VR5w8HL72EiQr
+         xDmdUHodRaMGR3/21fjA5shVwpTHmm3W/KLENIWgSkWRBKwpQTNryJ90vVKlSyqPlCBM
+         DHKA==
+X-Forwarded-Encrypted: i=1; AL+hErHeFJGkVkVD9qRgFd00aVhDIxEXXqAAYU4SsjWLelRnKBIl3ZiWaJOGJDD38cHgYKWykE+1u6CMaLXAmQ==@lists.linux.dev
+X-Gm-Message-State: AB4q+uHffSW7HDS6qcQ9nkTGP2+7err7ZB1VdKZR+tbA6Php+0MxuhNb
+	mHc15N2jQv6dvk1YHX9ExVj+4oWzFvI+AKazaUoEU4kF6IqBgYUkZl/TERET2J4zrCfPaU/Xa/I
+	KQFQPJK0Z3YiemZNo9CsNXcMgCkdM19aDpZrFqyM=
+X-Gm-Gg: AZFdTZf4DVCcwtb2gjfQELjLXD+1XuBTpNv6/BhnmJ8NyAUpW5mTEqWrKtiA4ztvehS
+	zPTbPokGzQczHueRfvxj2gxWYio6CKmjzLnq8tG9rxGJH/jvBpWPxLBNbyI5dk3NeGluGg4mJDq
+	aWtSKQMUC05PYI43FpjIdZUtBDGYwkHjnsGADwUjvBt6slI6bs+ndwpd7PPZBEZ60rsj4kVLgEb
+	QO9ep8tjIFgwCh4Mi7gLoVxA8MnVAE+2mO1FMj4Msay2wN4P3Xv+Jsu63W7BRX1NAlvNgCxy374
+	QqL2b25Di8iwmSePCAeEVoIw04wGyhOeh1NH9iDcqJg8KH10sbRAMINH8cyXTgcEmIB0ZVA55xj
+	7s7aS13ANBBXf77uRwJQX0UH9e9u7roG8bAV5VY1GdAFB3+vHmhqFhMdYDwn8UCB35UbnG8UYkI
+	+ncjj2Wk2NC+8S+eHnAXMHL2PjYCE=
+X-Received: by 2002:a05:6809:a07:10b0:58d:17c6:59d6 with SMTP id
+ 5614622812f47-58d17c65c0amr12763671b6e.28.1798830397967; Fri, 01 Jan 2027
+ 11:06:37 -0800 (PST)
 X-Mailing-List: regressions@lists.linux.dev
 List-Id: <regressions.lists.linux.dev>
 List-Post: <mailto:regressions@lists.linux.dev>
@@ -100,63 +104,16 @@ List-Unsubscribe: <mailto:regressions+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:regressions+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+References: <CALzkJEKmOfH+R4GVTuO0G2p-EPc3Q1Z4N322_DD1jucemXjFDg@mail.gmail.com>
+In-Reply-To: <CALzkJEKmOfH+R4GVTuO0G2p-EPc3Q1Z4N322_DD1jucemXjFDg@mail.gmail.com>
+From: Vansh Kasera <kaseravanshnsut@gmail.com>
+Date: Sat, 2 Jan 2027 00:36:23 +0530
+X-Gm-Features: Aa3M54ocT6po1HoA7KgKDRBmFa1a7jAwd2-Gw-Fid5kZ4NW5jwax3KPKFQ3PwSU
+Message-ID: <CALzkJEJ=p09wa-NOiNFNs7TnWeUtDmQ0APHes+sjbbuRs--k+w@mail.gmail.com>
+Subject: Re: [BUG] media: rc: ir-xmp-decoder rejects every signal since 5.10
+To: sean@mess.org
+Cc: mchehab@kernel.org, linux-media@vger.kernel.org, 
+	regressions@lists.linux.dev
+Content-Type: text/plain; charset="UTF-8"
 
-Hi Hengyu, Jaegeuk, Chao,
-
-I ran into the same corruption independently and found this patch when I
-went to report it. Three things that may help it along:
-
-1. It is now in mainline with default mount options. fda0c0dcefc2 ("f2fs:
-   do f2fs_zero_post_eof_page for all the time") came in with the
-   f2fs-for-7.5-rc1 pull (merge 29cdc8230e13), so on f69035c81d74 a
-   compressed file loses data on extension without fsync_mode=strict:
-
-     mkfs.f2fs -q -f -O extra_attr,compression /dev/vdb
-     mount -o compress_extension=txt /dev/vdb /mnt
-     yes | head -c 16000 > /mnt/a.txt
-     umount /mnt; mount -o compress_extension=txt /dev/vdb /mnt
-     md5sum < /mnt/a.txt; echo end >> /mnt/a.txt
-     head -c 16000 /mnt/a.txt | md5sum          # differs
-
-   5eced87b7d19 itself is in v7.3 and v7.4 and was also picked up by
-   6.6.y, 6.12.y and 6.18.y (6882d458d2e4, 32c7f11a2426, 91ec55ddc097),
-   where fsync_mode=strict is still needed to hit it.
-
-2. The damage is not always zeros. fill_zero() reads the block the slot
-   points to. When the old EOF is in the last block of a cluster and that
-   slot holds one of the cluster's compressed blocks (easy to get with
-   lz4), the page is filled with those raw compressed bytes and written
-   back as file data. When the slot is NULL_ADDR it is zeros, as in your
-   report. fsck.f2fs finds nothing wrong in either case.
-
-3. The patch no longer applies to mainline, but only because of context:
-   "index" is now "bidx" in do_zero_post_eof_page(). With that renamed it
-   builds without warnings. (I also wrote sbi->log_blocksize instead of
-   PAGE_SHIFT for the cluster start; same value on my 4k setup, your
-   call which is right.)
-
-Tested the rebased patch on f69035c81d74 (User Mode Linux, x86-64, 4k
-blocks, lz4 and zstd):
-
- - 37 scripted sequences that extend a compressed file by write,
-   O_DIRECT write, truncate and fallocate, with cached and uncached
-   tails, each followed by a full compare: 19 fail before, 0 fail
-   after, the same with lz4 and with zstd.
- - a randomized single-file exerciser that compares every read with an
-   in-memory model (buffered, direct and mmap I/O, truncate, fallocate
-   modes, remounts): 75 runs of 2500 operations, lz4 and zstd, no
-   mismatch. One of 40 runs fails without the patch.
-
-Not tested: real hardware, xfstests, the stable trees.
-
-Tested-by: Karim Al Houssam al Jobeily <karimjobeily@gmail.com>
-
-For transparency: I used an AI coding assistant (Claude) to write the
-test programs and to analyse the failures. The results above are from
-runs made with it on my machine, and I can share the test programs.
-
-#regzbot ^introduced: 5eced87b7d19
-
-Thanks,
-Karim
+Resending as plain text, because the lists refused my first mail.
