@@ -1,176 +1,96 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=52.103.43.76
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1798872274;
-	b=o6ams066nLnWgTSk3PoX6wnfuI2BtA3xVXvcGv568YvrYLj6wCC6sPtmQrQS7fqKyglm
-	 ia3rMFTyCLu429AHk2jDa8a5B/wlGVhVlGmy/IB6VPe3yd02Yr+xPBe4S7nwylsqiuf6y
-	 PDiZj1y27uJ7pQTU+4JxXUI/pbKSHrCq/ibTHbVD2HU+pYo4w56vBAA5s4o97vSwuroPZ
-	 P3OysLidKaFmdsqlxwUmWlhHyc4rSk28dO4nk8OoEoqSICkT7R9D2IYd9RbWZNl1X4ZfE
-	 A4As6SEermAlMZncRFPH3n172iuwVSBNDRFGegU5UuvS932gWvUr3+WXabZ8RIxK3mg==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798872274;
-	h=DMARC-Filter:DKIM-Signature:Received:Received:From:To:CC:Subject:
-	 Thread-Topic:Thread-Index:Date:Message-ID:References:In-Reply-To:
-	 Accept-Language:Content-Language:X-MS-Has-Attach:X-MS-TNEF-Correlator:
-	 msip_labels:x-ms-traffictypediagnostic:x-ms-publictraffictype:
-	 client-request-id:request-id:x-ms-office365-filtering-correlation-id:
-	 x-microsoft-antispam:x-microsoft-antispam-message-info:
-	 x-ms-exchange-antispam-messagedata-chunkcount:
-	 x-ms-exchange-antispam-messagedata-0:Content-Type:MIME-Version:
-	 X-OriginatorOrg:X-MS-Exchange-CrossTenant-AuthAs:
-	 X-MS-Exchange-CrossTenant-AuthSource:
-	 X-MS-Exchange-CrossTenant-RMS-PersistedConsumerOrg:
-	 X-MS-Exchange-CrossTenant-Network-Message-Id:
-	 X-MS-Exchange-CrossTenant-originalarrivaltime:
-	 X-MS-Exchange-CrossTenant-fromentityheader:
-	 X-MS-Exchange-CrossTenant-id:
-	 X-MS-Exchange-CrossTenant-rms-persistedconsumerorg:
-	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
-	bh=5PVxZDLUvkC1oWQ30bA7msemhUAg3IZnnImhta8HvhQ=;
-	b=Z4o5SfXIzqdoqTeU4Dc3gEzHftdYlXM0MOmgsyaw8KmgZ+7o5hDBjSK0oQQImRMVJOny
-	 hpZCYwLNjy5tTPlGGcn6do3y+qWx9TETM1qNgdF3FwD4Obps4Q8wkQD0qOPiU5bNnlbqp
-	 pGvAIMRWJm1y4fryG7CCkv7VrBOHANqVDpMYmFgjIOUaoMXRn34wLYcgk0QvAgapDD6HQ
-	 YOAgrg3CsCkoQodHtPFVQH1R5cZUuXycDvUtCuPjR8QqxVR04I2LP6IbWNzJD35xY4DOt
-	 Rk6wVjXn0ySpMlhZzkOh8/8UCbwPkRg0gV5aeWLCNNkRnCj2Ot2Uajv/FqaVNeLyDWg==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=outlook.com;
-	spf=pass smtp.mailfrom=outlook.com;
-	dkim=pass header.d=outlook.com header.i=@outlook.com header.a=rsa-sha256 header.s=selector1 header.b=V2LxUWmZ;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=52.103.43.76
-Received: from TYDPR03CU002.outbound.protection.outlook.com (mail-japaneastazolkn19013076.outbound.protection.outlook.com [52.103.43.76])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.51
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1798884771;
+	b=gnYyb13Y13Tx6rgLg2igLfUxGTM5aAQ8uk8C3AtAjRT+jxdt07PL7R9B0kEGgRlb5LYf
+	 /WYvuhRjWh00yGFb8J56GfyAOkLF+vgaYgXHlHvrpMpzHcFnzm9Y3x3lLu6bzmGffqzS6
+	 Oo8ywyzRbibjbkaAmC4Q0JZ1Uk7B2H086CZu39EBBZ0QqExndnXPGP4OnbXQTxwKW6yoH
+	 HpqijdiXDHmZLIIYIwdS+VoeKf7sZ/o6YkPdYjX0YY+jTOnGu/iOlwkeoYM9SOTWSbDm5
+	 mfVWtgro8tPZA3BTT8kF7+/4T8EebGfNvt+gxcoTztgzoDU1wFIoFSCvyUpIn7RJo6Q==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798884771;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=BZFgb18aiUXDP15H8c3maoPOoOW1an5ykJPkojPX8Os=;
+	b=cUZFYq5wblNfQh4w2fcnZQBJPZg0F+7s4n59UejWPRtW8c83Jmp4YRvczeb9NDxiFbCn
+	 Zose5nnwdS/BylOxNVYoMEtp43WaQgrmrCF1YHb8fDMMOqLqvxKvAkXuHvOjfDJfXqk7t
+	 GXmXHLXh3AkJOG8ceqxaiBLqKlgtnzjj/336dg/papMH4Z4Xkan5yj4BuFO3tuWi6VVde
+	 mDnVB22fTB+j7gUcbUtDpocHDUiwCddQiSodmzwxlnc/PiDB30MBZpUM/fehTAmIr69Bb
+	 5M4Cbr6Y1OU7iSj/ncAs4ouWYT2J8aZUQLXbWERfBU06RHaHhlr02nRiUNT2WhAHQlQ==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=T0tF+5Ar;
+	arc=none smtp.remote-ip=209.85.128.51
+Received: from mail-wm1-f51.google.com (mail-wm1-f51.google.com [209.85.128.51])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 84940606A31F
-	for <regressions@lists.linux.dev>; Sat,  2 Jan 2027 06:44:33 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 84940606A31F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=outlook.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=outlook.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2D501606A685
+	for <regressions@lists.linux.dev>; Sat,  2 Jan 2027 10:12:50 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 2D501606A685
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=outlook.com header.i=@outlook.com header.a=rsa-sha256 header.s=selector1 header.b=V2LxUWmZ
-ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=kS6u8E7WUcQCDQoM3Vw3hW7opYxWtAWKjPdyK16j3NnB6c1x/Zq30kK7+fu+vvvZil24kiQz7RmZ/vQSxNfvHSRzSMb3wCg6SJiDHCvKKWoyYMBOQ9GFJtVW5Vxr8rsgPjprwKLOI6ZtDxFm9KipZEazNxOZiL1cPHZaMrrnCd/6tJ7kPk8PnT3M0pA1KmC+MIsAaa9jpOIjop3Wu/lW7asnxxlSH8d8rOovjZEIHbfaH6XWWQQZ4OoIIyFt1+J0d8Oc/eltYjS0tcG/ZcddvECWfo9+LOiAUzRhTPZcyF7nm6/o0vlddQm7LHb31EGfwoUvMYnfsF1gonvjhv6pVA==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
- s=arcselector10001;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=5PVxZDLUvkC1oWQ30bA7msemhUAg3IZnnImhta8HvhQ=;
- b=fSxlVyKLEHRSbp9LyL7AIJZ13Qv5uG2dYethazbbnLYrXtCSuOeVbROM2LyMKtkChHp0aQJAmflyFjyBT3qHFtjX1gXGPrptMrgwy1WzEF727CdNTwo5cwBF18JsiZdIeGiQemWOJU6+ok6Azh1ZaybNJaqcPSi6O8KrEBD6m91mgWNFKVc0spvh2bAZVzlyRJWnm+n1TSQqKysdXZizeUaJeU6ZtwK01SAYUAjBucZCHJltp8iL3OXW8WLf1WWKmU2ylXKffVx30ayo0xKYTxfiQt3RKkoao925xEpX1ngUou1iPg+wqR3v+ebTkksUZ3gPFTaVUcdNjFW10v4yag==
-ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=none; dmarc=none;
- dkim=none; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=outlook.com;
- s=selector1;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
- bh=5PVxZDLUvkC1oWQ30bA7msemhUAg3IZnnImhta8HvhQ=;
- b=V2LxUWmZyZFv3GfrZrKNej1nw6fBXIWk5pBZXa4TJklWIKZ3iIoGzfxHZHNVS1gjntsKysdkhYgPRQuQ4vJfkWnliHCgov8cH0wRx+IUvwuQZDOnrYCZqPRtefLVrcKS1wwtfpDEMMlP9cgMjjySLnR3BpiMwA/lBSClzKPId4DyYT6teGBPzVO25Z2Up3/F0+nJByRAXXHKwmFozCBV+mTlS0laD+IyCeTr1QXB4SJn1dq+0CW9CBh/DyxgX18/OdWxJIkLlviBFglFEE0uI0/DOBZhRtt1WBCpQJNE8Ck5ZdtrhZl+7V022myyMeYYI/waiCVDa2VJUc5mKHst3g==
-Received: from TY0PR02MB6831.apcprd02.prod.outlook.com (2603:1096:405:14::13)
- by SE3PR02MB9538.apcprd02.prod.outlook.com with HTTP via P2P; Sat, 2 Jan 2027
- 06:44:28 +0000
-Received: from TY0PR02MB6831.apcprd02.prod.outlook.com
- ([fe80::754:dca1:729e:31a2]) by TY0PR02MB6831.apcprd02.prod.outlook.com
- ([fe80::754:dca1:729e:31a2%6]) with mapi id 15.21.0779.012; Sat, 2 Jan 2027
- 06:44:28 +0000
-From: ju jb <jujb233@outlook.com>
-To: Ping-Ke Shih <pkshih@realtek.com>
-CC: "kvalo@kernel.org" <kvalo@kernel.org>, "johannes@sipsolutions.net"
-	<johannes@sipsolutions.net>, "regressions@lists.linux.dev"
-	<regressions@lists.linux.dev>
-Subject:
- =?gb2312?B?u9i4tDogW0JVR10gcnR3ODk6IHNvZnQgbG9ja3VwIGluIHJ0dzg5X2NvcmVf?=
- =?gb2312?B?ZnJlZV9zdGFfcGVuZGluZ19mb3JiaWRfYmEgIChSVEw4ODUyQ0UpIGR1cmlu?=
- =?gb2312?B?ZyBkZWF1dGgsIHRyaWdnZXJlZCBieSBhIFNFUi9wb3dlci1zYXZlIGZhaWx1?=
- =?gb2312?Q?re_storm?=
-Thread-Topic: [BUG] rtw89: soft lockup in
- rtw89_core_free_sta_pending_forbid_ba  (RTL8852CE) during deauth, triggered
- by a SER/power-save failure storm
-Thread-Index:
- AQHdh8oKJwM1R+GU7kiP3ygGRFHn6LdVcBLggAnbKgCACCICgoAKXJwggAHeSxeAAThIIIAFGOUx
-Date: Sat, 2 Jan 2027 06:44:28 +0000
-Message-ID:
- <TY0PR02MB68311A7D66F633DA75A5D76EF92DA@TY0PR02MB6831.apcprd02.prod.outlook.com>
-References:
- <TY0PR02MB68310C08D595B80DDB5151BEF9552@TY0PR02MB6831.apcprd02.prod.outlook.com>
- <0e6e9bfa60b9469ebe5d2bcfd9e4fba2@realtek.com>
- <c7c1aa667dba42f5af6fdae3b6a98675@realtek.com>
- <TY0PR02MB68316256BD9430EEB3E2E002F9592@TY0PR02MB6831.apcprd02.prod.outlook.com>
- <f23169c22eec4731b9ffb83765159a4c@realtek.com>
- <TY0PR02MB683146C8A8DABD7DAB5570C5F921A@TY0PR02MB6831.apcprd02.prod.outlook.com>
- <b667a988687e42b8934aad21556cbd08@realtek.com>
-In-Reply-To: <b667a988687e42b8934aad21556cbd08@realtek.com>
-Accept-Language: zh-CN, en-US
-Content-Language: zh-CN
-X-MS-Has-Attach: yes
-X-MS-TNEF-Correlator:
-msip_labels:
-x-ms-traffictypediagnostic: TY0PR02MB6831:EE_|SE3PR02MB9538:EE_
-x-ms-publictraffictype: Email
-client-request-id: eb9396ab-ffb3-4c74-9a69-aab7dd96a322
-request-id: 814e08ce-a146-41bf-2988-08df689bd93d
-x-ms-office365-filtering-correlation-id: 814e08ce-a146-41bf-2988-08df689bd93d
-x-microsoft-antispam:
- BCL:0;ARA:14566002|25010399006|12121999013|45011099003|22091999003|24121999003|261223233016899003|6092099016|15080799012|15030799006|51005399006|19110799012|8060799015|8062599012|7042599007|31061999003|102099032|26121999007|26104999009|440099028|3412199025|40105399003|12091999003|11031999003;
-x-microsoft-antispam-message-info:
- =?gb2312?B?ODN1TTdlcmIwN3J5N1RnNmg3a3E5alVNTDJHYnhBd1Y2cjZRM01QbFpPb0tH?=
- =?gb2312?B?SUhmb3M1YnJOQ2pmQnJ5QVhpUXU5UlFlaWI4Mmx4OE1HM0tzNmlpUHFhNnN0?=
- =?gb2312?B?MGdzNFBvTEdvWXVuSHY2MitvT2xQUTlReWhUZWdaYjVvQkM1QVF2MzlKbGFa?=
- =?gb2312?B?NmtHOFhUdUFtYzhJREdKVHpXd0RRdG56Tnl0RitBUGYvWW9RN09wU3EwSlFV?=
- =?gb2312?B?THZnVVZLK0Y0Ump3bVU1Wkhtcm5jVHhZTXJMU29RWGljczRJSyt3bElQdXM1?=
- =?gb2312?B?clRIZlFJZ01WLzJibDQwVVdqbUZTVTRpK2drSE1JY2JlWHN1Ri9IVUxHVnVZ?=
- =?gb2312?B?MTlDSmF4MXBXbkZacFhkSXZTZStOMmw1Q3NOT29SMXhJemlEQXlLeGF5Wkhw?=
- =?gb2312?B?dTNTUkg2VmswVUFBYk55UmpwK0NaYjFXbWVRNmtKRGllZnJoNDRzSVNyL2Zr?=
- =?gb2312?B?YVBpNkZsMURTOWR2NzRVUjgweGZvS1VlbUhwODhjWUltVEFvd3JKVTNuS3dn?=
- =?gb2312?B?ZFdrQ0dlaEQ5VllDTHhRbXdQVGdvUmlrODAvNXpHdXI4WDJXZkg2MXhuVE9m?=
- =?gb2312?B?MVk2eWViVmNYSlZuYTVIZ2s2T2lEN2dDK0JCZ3E5cjI4d2EyWnVDbG4xNDRU?=
- =?gb2312?B?ZnFyT05ZM2YyMmxqSDZKb2xaS29XTVdOSlczS28xTlh2dEtyRXZmb1hzSWhj?=
- =?gb2312?B?S3ZPakNLa0lzVGhLTHpTNk55V2RQaFBnS01lRFZ6WU5FTzcvRmYzaVh2L1RE?=
- =?gb2312?B?YzlDUW9OZWMvRHFtcDBKTnI3VWRjQTFhRWs2QkRBZzlsT095bGtjMjcxaTlC?=
- =?gb2312?B?SVBlaGg4d0RmM0l0NWtLNVU5QUFPKy80TWU5Y0FnTW1VTnZnK2lMeS92WE13?=
- =?gb2312?B?NUxmQnNQcWNNQjJ5Mm5hRGpQcFA1S2pZTHYrWG1wbm1pQjQrMFFXK1dXK0tD?=
- =?gb2312?B?eENKcnNvL0IwMDNKNEZQK3BjV2k5YVgyanJvLzBQbnBXbjNjY0ZlbzUySWVu?=
- =?gb2312?B?QlphbUpMOHplWEVYZVQ3ZXVRM0QyZnV2NGVGT1lXOUd4c1BKNDFGNnUza3py?=
- =?gb2312?B?TGF5US9oNXMvVmwzbHd3SHhkVFVlbXB2b2JyaGRsaGNOOG5ub2FMbUlVNHFM?=
- =?gb2312?B?L2dOc3ZLbEdSOHllUjZQTXpOT2pleFZHVmtPRVAwUURBeVNDQW9QbFFoeXJh?=
- =?gb2312?B?OHFydFNQNlpkR25adjhHekRZVldqTm9OdXNOZlFyUnhTaTMxc01QWnBzMEVz?=
- =?gb2312?B?ZjFtUk12TW8zYkVIOGE0R2x2NnFaNmpSQ0lFWk1CNEtuNmVPOGJ6c0xxVzBu?=
- =?gb2312?B?eGI5bURsb3NmSFdrZ3N2UTY5dTBmY1MyT2RNZXVxNnZialJCYm1Na2hsZ2R3?=
- =?gb2312?B?c2dhSnBDM1locHBPUUlySVI4ZmxYSk84QXBwcnFEZTY3UytRdUMxcDBaYnBm?=
- =?gb2312?B?UVlGZHQ0Y1RxcVQ5cEJiQlVualVVTUs4M241TVpOUklKZzRaQjVvY3NZOFdO?=
- =?gb2312?B?LzZSemZBVWwza05oOFdscXFGVThaQUV5VTNqUjVuQUlBVGo4cUtVaFB0NXZO?=
- =?gb2312?B?SERXNytvQmw5ZUVLUjA1dGdXcEVnaDFibkVRYi9WRWl1NDlhMDZDamdjelpt?=
- =?gb2312?B?QVF2UzFoSXVCTlB2MDlQSDVRSEJCVEE9PQ==?=
-x-ms-exchange-antispam-messagedata-chunkcount: 1
-x-ms-exchange-antispam-messagedata-0:
- =?gb2312?B?cGVYbHRVbjl5dWltMmNjMm53S3BiVnZVWWpmREdXWUNqM2s1TE91WGFibGxB?=
- =?gb2312?B?QW8xd3RDNngzSkZLZUc1UytZdUFhVjIxbkhRVityM2JrTXB3bC84d21XZ1RF?=
- =?gb2312?B?QWV1N1ZFbXpLeWFTc2RXQ3BHbCs4S1BzTkVPUytYdFo5ZUFPaXRkME5pV2tq?=
- =?gb2312?B?SkRqTGpmQVRGcGl6RkFpYVVwWm80Mi9jSmpDcFo3a0doYTdKRHA3c2FlUXhu?=
- =?gb2312?B?RG5vb2x4Tk90TzV5eFFna3UxY0FRWlprMGgrM0F0T3hKRnVsaVRMSldsSVp2?=
- =?gb2312?B?cFdlU0JEcnA3MUxqTktYcnRVRmRobXM0OHRsTUtkMTBiSkRNUk5VZVJWbCtY?=
- =?gb2312?B?ZWl6V3ZBUlBpNG52ODF6R3FwcFRuVGlidVlyRnI2NlNNZ3E0Z3prbGZ5eTY0?=
- =?gb2312?B?dlkzWVVrRWRaRWd2VGdOa1UzYVpHWXIyNFV2UU5Nd2U3ci9vanZKN1dxU1ky?=
- =?gb2312?B?UElUclhEZzlrYnNQUHRkVzRhUER5UlcySTR2aHlzdVYrc2ZyRTBWQ1JpaFpM?=
- =?gb2312?B?eWlPbU5JaDg0RytucWlvbFRuWUtnRmliWW9xSTFiVnBtNktMa0NDa0pDcjRx?=
- =?gb2312?B?UERPa3hjaVUrVFE3UWpLSnJ6VjJPUkE3RUxLd3d6KytoVXlrb2NTMVBldGxY?=
- =?gb2312?B?ZDhjU2hjMkFYeEgyck4zaEhudHB3Qi8yVC9LWDlSS0R1ZytYZXY0bjRtaFcz?=
- =?gb2312?B?QW9TQnc2N3dtWVVORFh2WXdyWVVZLzBOY0lSLzVLZzgwTlFNSUxnemNzSHRs?=
- =?gb2312?B?c2x4ZGZoTzR0SERVUmhnbm8vOGRhSXEvanVlOWlhKzNNcU9qV2NnZ1BUeWhk?=
- =?gb2312?B?UU8rQUR1TmtHL1ZxRlBEamFYSEM2N2lTTUd5U2x3MEVYVGJoYy9uTzA3dDRM?=
- =?gb2312?B?WFNCMXB2L2NTOGhGb0NyREF2cXdocEdOamJmTDdVM0I1SEZqanRJVWE5Q29E?=
- =?gb2312?B?MUNmRVorcjdFSHBzRWk0YjJmTmQ3WlN3bmdaSDRCOVh0ZWd4MTRKRTRYaGtD?=
- =?gb2312?B?Q3VncFBRMTRJQW9uUWNjU3lMOU1IeFRtNzhSRXFjcGFXemFRdHdCOXNpa1A1?=
- =?gb2312?B?d05pQ3hjWWVqRzdSWVhXTUJUTFRoTmdFMHdDQXZMTjU1ZDU2ZE9sU0NyZ3V1?=
- =?gb2312?B?SStkNXJBOVlRb0hlNCtzTlpjUGZxVHRtZG5NQ3krYTNqQkZ6SkFPaXBqSjdN?=
- =?gb2312?B?SmtDR1dZcG01WXpRWUNsZllPQVVMS2FoM0ZuMmFtckh4MEUreWx2VHJHbkVv?=
- =?gb2312?B?MUdNK25nK0ZVMzk3MHhiTExYWVhjZ29oZ3N2QTZ1Ly9Wc3RPWUJES3BraUZt?=
- =?gb2312?B?eTRJamdlNjNqRkVSYkk5UzBnSWpMQjE2M2JQc05URFJvUFBaUTEzdk1uL05S?=
- =?gb2312?B?b0theDRwQjhpZS94Z3JVTUhxY3M4OW5EYU04ZGlNdmNDNnJYcmhOWWVVanZQ?=
- =?gb2312?B?aWcrVk5La0thWG9FY1JpMXhhNkVNYlN0S3RGdmh5L3Y3WHVRWkZIaXhLaVVw?=
- =?gb2312?B?b1JKcEhPcWFORkozMVY3RU8xajMwTnZMLys4dHlPdFQxdTVsMzVneDR2YmZl?=
- =?gb2312?B?cWFvd3FsQUxhQ3dnbkJMT01sZ0JlVnI4elcrcU1icms2MnEvSys1blNDOWMz?=
- =?gb2312?B?Y1QyemlZYmVabVhrZGM4M1NBdjNpSi9vSUtzYUx3UnYyUGdHb2RwS1VUbTN5?=
- =?gb2312?B?TW52QitSK0h1cnNpYS9Vc01JZnovTSsxdDB0YUord3FLcFh4S0JMdllJT24w?=
- =?gb2312?B?a2ZIVkpsZ2dPSEZoUFNyd055VUZHS3lqWmdaUmJtR0ZYSFZPYVY2WmdEVVJ1?=
- =?gb2312?Q?iNeJuW4YB795ZAzIbyVSjs9nO/RSWJD8jtiAI=3D?=
-Content-Type: multipart/mixed;
-	boundary="_002_TY0PR02MB68311A7D66F633DA75A5D76EF92DATY0PR02MB6831apcp_"
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=T0tF+5Ar
+Received: by mail-wm1-f51.google.com with SMTP id 5b1f17b1804b1-4bd88ecdb6cso84890685e9.0
+        for <regressions@lists.linux.dev>; Sat, 02 Jan 2027 02:12:49 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1798884768; x=1799489568; darn=lists.linux.dev;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=BZFgb18aiUXDP15H8c3maoPOoOW1an5ykJPkojPX8Os=;
+        b=T0tF+5ArrYZgod02YZpJZskfJg+L1cWQj940TeK7GcWRfinLdBYc8EcSK53YMRHsmJ
+         g4BBeq2fEcagbMOxW0u67UEKCFHOvV6fZUSQwX1yT/Qk1v5dyrvWOk8uGrT5ji74XlMp
+         a4rh+rbFq6UZIxj9os5CmtWdIK1pDXXP92Ypd7+dpZVrLTu2KR4ajYHRrGhZKi27wP0j
+         XFdHfS8227tCGFIB1lQAdwFAFcamE0/Ktkt92altVitWRaVBs0H6Y7dTFvC5sVbf14OW
+         07S2lIOXg/h83TAFrwdUIb8Zy0wPgxawjm7vOf7QMzB/3u1/kXy4Nw9K7LCqiZ8mOwSF
+         xboA==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1798884768; x=1799489568;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=BZFgb18aiUXDP15H8c3maoPOoOW1an5ykJPkojPX8Os=;
+        b=jZwaT6xBdg4tiwRtXf8rHaiTxY+5ZIt3U8WMuCFBD3lKWIgA1HC3aSCc5kJ7T6s2EV
+         21BzI5SaQ1fUDhSdDpQ7oUhJbi8m1TWmslt4ef/Sr+Fmqx5h/+cRJW2wGNCLpAlSHI/d
+         qEHsN+BVWGpBP2eDIGJR184RvEvzVw1h7mADwIrZn+Z3olvfk36tPUip8cV0sJEkGQxn
+         FoTZ0vzg7VhZR/PCd1NTE4R77IYyJGLpnRbZ7gLeegRbGmPLNCb722BO+++qvwbnnjvM
+         ln1jzWplC5TbiYsDg6TC6MPUvBnJLA9KU7r9mjyihyG/6cIlZr6sG69meQwjIHw4/hNZ
+         5d/g==
+X-Forwarded-Encrypted: i=1; AL+hErGPJkWTSId5vznKL6LMz3lmLbORcggj+M+gqK8zU4JUiG8Rz2g0Rr7dROXFY/UYRGuMLZaJ+WxqyNRAyQ==@lists.linux.dev
+X-Gm-Message-State: AB4q+uGy3BVWCxw+FYrO3A6kosuUP0q+fleYp/RovpZdxzleV9ZaiNuv
+	6ekJnl0thylPfxrZCQgDOgKJyIpLJx39BE5oCro1rWqXO4LDp4NLjxDH
+X-Gm-Gg: AZFdTZdYlrWAKYhtfbck+mXZvN1f3HEhPlqO30UOE5CvW+3Gxs003qIxQA6BD1en68I
+	0FjNrl+Bcj+Rl5eEnklJi54yttMZBt3qVG/ZqElSt9ssBWLcRLDIqKKLeYC2Fh15a6B3o/TWjNe
+	xTlX+46RZEJ+xz100EuvXeOVnXCQdP+8+gM423AGSWPNzeya6BzXui3E2TB/vtB28pUNFWIOI7M
+	a1XzTFwmWwzxeDapkESSHp55enKJ+qm5+fpy7hyFzeZ9UblBMtpQZHE903G6+bg0RVPM9h+TW/t
+	rzioovqjopFcsVNnpY4OIyBSMZUTKF+edIlIMGbHSHrAdQk+SOesTB1NR3sHTK+5PaOCjtZugMb
+	SyDUvb5g3Y3B/GWJ1HvLQnoAuAHCKEJBnrdX+n2YAmdYen3L/d/QOhKfxMga/DxUfqTBjgX4IeC
+	8Eavb/E2Y5eh4r0fI60R43fEDQR5Zjy7yXbTF2QQ8txcnG7CaWQ98A8AqVCxRP7J6wZAHKZO4/I
+	1+2af85Y8cxupTnls23jnX21sAre/f9uueGHMMqiN4z+IZ3BwDR4UqztH0caB3ztH5nDIxFUdPH
+	g81RML8J2tLMkMLeX9thgDP4uGEdvCcPQw==
+X-Received: by 2002:a05:600c:e547:10b0:4bd:d033:5ba5 with SMTP id 5b1f17b1804b1-4bdd0335e38mr331621045e9.29.1798884768137;
+        Sat, 02 Jan 2027 02:12:48 -0800 (PST)
+Received: from LENOVO.zte.com.cn ([178.135.20.28])
+        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bdb95c42e5sm831458615e9.10.2027.01.02.02.12.46
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Sat, 02 Jan 2027 02:12:47 -0800 (PST)
+From: Karim Al Houssam al Jobeily <karimjobeily@gmail.com>
+To: Carlos Maiolino <cem@kernel.org>
+Cc: Brian Foster <bfoster@redhat.com>,
+	Christoph Hellwig <hch@lst.de>,
+	"Darrick J. Wong" <djwong@kernel.org>,
+	Jan Kara <jack@suse.cz>,
+	linux-xfs@vger.kernel.org,
+	linux-fsdevel@vger.kernel.org,
+	regressions@lists.linux.dev,
+	stable@vger.kernel.org
+Subject: [PATCH v2] xfs: fix stale data and lost mmap writes after a direct write beyond EOF
+Date: Sat,  2 Jan 2027 12:12:44 +0200
+Message-ID: <20270102101244.533969-1-karimjobeily@gmail.com>
+X-Mailer: git-send-email 2.43.0
 X-Mailing-List: regressions@lists.linux.dev
 List-Id: <regressions.lists.linux.dev>
 List-Post: <mailto:regressions@lists.linux.dev>
@@ -180,452 +100,477 @@ List-Unsubscribe: <mailto:regressions+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:regressions+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-X-OriginatorOrg: outlook.com
-X-MS-Exchange-CrossTenant-AuthAs: Internal
-X-MS-Exchange-CrossTenant-AuthSource: TY0PR02MB6831.apcprd02.prod.outlook.com
-X-MS-Exchange-CrossTenant-RMS-PersistedConsumerOrg: 00000000-0000-0000-0000-000000000000
-X-MS-Exchange-CrossTenant-Network-Message-Id: 814e08ce-a146-41bf-2988-08df689bd93d
-X-MS-Exchange-CrossTenant-originalarrivaltime: 02 Jan 2027 06:44:28.3741
- (UTC)
-X-MS-Exchange-CrossTenant-fromentityheader: Hosted
-X-MS-Exchange-CrossTenant-id: 84df9e7f-e9f6-40af-b435-aaaaaaaaaaaa
-X-MS-Exchange-CrossTenant-rms-persistedconsumerorg: 00000000-0000-0000-0000-000000000000
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: SE3PR02MB9538
+Content-Transfer-Encoding: 8bit
 
---_002_TY0PR02MB68311A7D66F633DA75A5D76EF92DATY0PR02MB6831apcp_
-Content-Type: text/plain; charset="gb2312"
-Content-Transfer-Encoding: base64
+With blocksize < PAGE_SIZE, the folio that straddles EOF can hold data
+in blocks beyond EOF that are holes: a store through a shared mapping
+can go anywhere up to the end of the page, while ->page_mkwrite only
+reserves blocks up to EOF.
 
-Ly8gVGhpcyBlbWFpbCBpcyBiZWluZyByZXNlbnQgaW4gcGxhaW4gdGV4dCBmb3JtYXQgKG5vdCBI
-VE1MKSwgd2l0aCB0aGUgc2FtZSBjb250ZW50IGFzIGJlZm9yZS4NCg0KSGkgUGluZy1LZSwNCg0K
-R29vZCBuZXdzLiBQYXRjaDMgd29ya3Mgb24gbXkgbWFjaGluZS4gV2l0aCBwYXRjaDIgcmV2ZXJ0
-ZWQgYW5kIHBhdGNoMyBhcHBsaWVkDQpvbiB0b3Agb2YgdGhlIGZvcmJpZCBCQSBwYXRjaCwgdGhl
-IFNFUiBzdG9ybSBzdGlsbCByZXByb2R1Y2VzLCBidXQgMjIgZGVhdXRoDQphbmQgcmVjb25uZWN0
-IGN5Y2xlcyBvdmVyIDQxIG1pbnV0ZXMgb2YgdXB0aW1lIGNhdXNlZCBubyBoYW5nIGF0IGFsbC4N
-Cg0KU2V0dXANCg0KTGVub3ZvIExlZ2lvbiBZNzAwMFAgSVJYOSB3aXRoIFJUTDg4NTJDRSwgUENJ
-IDEwZWM6Yzg1Miwgc3Vic3lzdGVtIDE3YWE6NTg1Mi4NCk5peE9TIDI3LjA1LCBrZXJuZWwgNy4z
-LjExIGZyb20gbGludXhQYWNrYWdlc183XzMuDQpQYXRjaGVzIGFwcGxpZWQ6IHlvdXIgZm9yYmlk
-IEJBIGNsZWFudXAgcGF0Y2ggZm9yIHJ0dzg5X2NvcmVfc3RhcnQsIGFuZCB5b3VyDQoyMDI2IDEy
-IDMwIHBhdGNoMyBmb3IgcnR3ODlfZW50aXR5X3JlY2FsYywgY292ZXJpbmcgZW50aXR5X2luaXQs
-DQphZGRfaW50ZXJmYWNlLCByZW1vdmVfaW50ZXJmYWNlIGFuZCB1dGlsLmguIFBhdGNoMiB3YXMg
-cmV2ZXJ0ZWQuDQpJIHZlcmlmaWVkIGluIHRoZSBydW5uaW5nIG1vZHVsZSB0aGF0IHJ0dzg5X2Vu
-dGl0eV9pbml0IGhhcyB0aGUgbGlzdF9kZWxfaW5pdA0KbG9vcCwgYW5kIHRoYXQgcnR3ODlfb3Bz
-X3JlbW92ZV9pbnRlcmZhY2Ugbm93IGNvbnRhaW5zIHR3byBsaXN0X2RlbF9pbml0DQpjYWxscywg
-b25lIGZvciB0aGUgcnR3dmlmIGxpc3QgZmllbGQgYW5kIG9uZSBmb3IgdGhlIHJ0d3ZpZiBtZ250
-X2VudHJ5IGZpZWxkLg0KRmlybXdhcmUgdjAuMjcuMTM4LjEsIGJ1aWxkIDNlNmZlODM4LCB0aGUg
-U0VSIHN0b3JtIGZpcm13YXJlLg0KUG93ZXIgc2F2ZSBhbmQgQVNQTSBwYXJhbWV0ZXJzIGxlZnQg
-YXQgZGVmYXVsdHM6IGRpc2FibGVfcHNfbW9kZT1OLA0KZGlzYWJsZV9hc3BtX2wxPU4sIGRpc2Fi
-bGVfYXNwbV9sMXNzPU4sIGRpc2FibGVfY2xrcmVxPU4uDQpEZWJ1ZzogQ09ORklHX1JUVzg5X0RF
-QlVHTVNHPXkgYW5kIHJ0dzg5X2NvcmUuZGVidWdfbWFzaz0weDEyMDgwMCBmb3INClJUVzg5X0RC
-R19TRVIsIFJUVzg5X0RCR19TVEFURSBhbmQgUlRXODlfREJHX0NIQU4sIGFzIHJlcXVlc3RlZC4g
-UlRXODlfREVCVUdNU0cNCmlzIGRpc2FibGVkIGluIHRoZSBkZWZhdWx0IE5peE9TIGtlcm5lbCBj
-b25maWcsIHNvIEkgZW5hYmxlZCBpdCBmb3IgdGhpcyB0ZXN0Lg0KDQpSZXN1bHQNCg0KQXQgMTQ6
-MzksIDQxIG1pbnV0ZXMgYWZ0ZXIgYm9vdDoNCg0KVGhlIFNFUiBzdG9ybSByZXByb2R1Y2VkIGNv
-bnRpbnVvdXNseSwgd2l0aCA2Mjk4IFNFUiBjYXRjaGVzIGFuZCAyOTM5IEhhcmR3YXJlDQpyZXN0
-YXJ0IG1lc3NhZ2VzLg0KSSBkaWQgMjIgZGVhdXRoIGFuZCByZWNvbm5lY3QgY3ljbGVzLCBhbmQg
-ZXZlcnkgb25lIHJlY29ubmVjdGVkIGluIGFib3V0IDgNCnNlY29uZHMuDQpUaGVyZSB3YXMgbm8g
-aGFuZyBhdCBhbGw6IHNvZnQgbG9ja3VwIDAsIHJjdSBzdGFsbCAwLCBodW5nIHRhc2sgMCwNCnJ0
-dzg5X2VudGl0eV9yZWNhbGMgMCwgZm9yYmlkX2JhIDAuDQpEZWJ1ZyBjb3VudGVycyBzaG93IHRo
-ZSBwYXRocyB3ZXJlIGV4ZXJjaXNlZDogYWRkIHZpZiAyOTg4LCByZW1vdmUgdmlmIDQ2LA0KcmVj
-YWxjIG1sbyBkYmNjIG1vZGUgMzEwMi4gU28gdGhlIG5ldyBsaXN0X2RlbF9pbml0IGZvciBtZ250
-X2VudHJ5IGluDQpyZW1vdmVfaW50ZXJmYWNlIHdhcyBhY3R1YWxseSBydW4uIFRoZSBTRVIgc3Rh
-dGUgbWFjaGluZSBrZWVwcyBjeWNsaW5nIGJldHdlZW4NClNFUl9JRExFX1NUIGFuZCBTRVJfTDJf
-UkVTRVRfU1Qgd2l0aCBTRVJfRVZfU1RBVEVfSU4sIFNFUl9FVl9MMl9SRVNFVCwNCkwyX1JFQ0ZH
-X0RPTkUsIFNUQVRFX09VVCBhbmQgSURMRSwgYW5kIGVudGl0eSByZWNhbGMgcnVucyBub3JtYWxs
-eSB3aXRob3V0DQpsb29waW5nLg0KDQpGb3IgY29tcGFyaXNvbiwgd2l0aCB0aGUgc2FtZSBzdG9y
-bSBhbmQgdGhlIHNhbWUgZGVhdXRoIHRyaWdnZXJzOg0KDQpXaXRoIHBhdGNoMSBvbmx5LCB0aGUg
-bWFjaGluZSBodW5nIGF0IHRoZSAzcmQgZGVhdXRoIGluIGFib3V0IDIgbWludXRlcywgYW5kIGF0
-DQp0aGUgNnRoIGRlYXV0aCBpbiBhYm91dCAzNyBtaW51dGVzLCBib3RoIGluIHJ0dzg5X2VudGl0
-eV9yZWNhbGMuDQpXaXRoIHBhdGNoMSBhbmQgcGF0Y2gyLCBpdCBodW5nIGF0IHRoZSAzcmQgZGVh
-dXRoIGFuZCBhdCB0aGUgNnRoIGRlYXV0aCwgYWdhaW4NCmluIHJ0dzg5X2VudGl0eV9yZWNhbGMu
-DQpXaXRoIHBhdGNoMSBhbmQgcGF0Y2gzLCAyMiBkZWF1dGggY3ljbGVzIG92ZXIgNDEgbWludXRl
-cyBwcm9kdWNlZCBubyBoYW5nLg0KDQpUaGUgYXR0YWNoZWQgZXhjZXJwdCBoYXMgdGhlIGNvdW50
-ZXJzLCB0aGUgZGVhdXRoIHRpbWVsaW5lIGFuZCBhIHJlcHJlc2VudGF0aXZlDQpkZWJ1ZyBsb2cg
-d2luZG93IGFyb3VuZCBvbmUgZGVhdXRoIGFuZCByZWNvbm5lY3QuIFRoZSBmdWxsIGtlcm5lbCBs
-b2cgb2YgdGhpcw0KYm9vdCBpcyBhYm91dCAxNDVrIGxpbmVzIGluY2x1ZGluZyBkZWJ1ZyBhbmQg
-U0VSLCBhbmQgSSBjYW4gc2VuZCBpdCBpZiB1c2VmdWwuDQpJIHdpbGwga2VlcCB0aGUgdGVzdCBz
-eXN0ZW0gcnVubmluZyBhIGJpdCBsb25nZXIgYW5kIHdpbGwgbGV0IHlvdSBrbm93IGlmDQphbnl0
-aGluZyBzaG93cyB1cC4gSWYgeW91IHdhbnQgYW55IHNwZWNpZmljIGRlYnVnIGJpdHMsIGZvciBl
-eGFtcGxlDQpSVFc4OV9EQkdfUFMsIG9yIGEgbG9uZ2VyIHNvYWssIEkgYW0gaGFwcHkgdG8gZG8g
-dGhhdC4NCg0KVGhhbmsgeW91IGZvciB5b3VyIGhhcmQgd29yayBvbiB0aGUgZml4ZXMsIGFuZCBI
-YXBweSBOZXcgWWVhciChqiB3aXNoaW5nIHlvdSBhIGdyZWF0IHllYXIgYWhlYWQuDQoNCkJlc3Qg
-cmVnYXJkcywNCmp1amIyMzNAb3V0bG9vay5jb20NCg0KX19fX19fX19fX19fX19fX19fX19fX19f
-X19fX19fX19fX19fX19fXw0Kt6K8/sjLOiBQaW5nLUtlIFNoaWggPHBrc2hpaEByZWFsdGVrLmNv
-bT4NCreiy83KsbzkOiAyMDI2xOoxMtTCMzDI1SAwOjU4DQrK1bz+yMs6IGp1IGpiDQqzrcvNOiBr
-dmFsb0BrZXJuZWwub3JnOyBqb2hhbm5lc0BzaXBzb2x1dGlvbnMubmV0OyByZWdyZXNzaW9uc0Bs
-aXN0cy5saW51eC5kZXYNCtb3zOI6IFJFOiBbQlVHXSBydHc4OTogc29mdCBsb2NrdXAgaW4gcnR3
-ODlfY29yZV9mcmVlX3N0YV9wZW5kaW5nX2ZvcmJpZF9iYSAgKFJUTDg4NTJDRSkgZHVyaW5nIGRl
-YXV0aCwgdHJpZ2dlcmVkIGJ5IGEgU0VSL3Bvd2VyLXNhdmUgZmFpbHVyZSBzdG9ybQ0KDQovLyBw
-bGVhc2UgcmVwbHkgaW4gcGxhaW4gdGV4dCBtb2RlLg0KDQpGcm9tOiBqdSBqYiA8anVqYjIzM0Bv
-dXRsb29rLmNvbT4gd3JvdGU6DQo+IEhpIFBpbmctS2UsDQo+IEkgdGVzdGVkIHRoZSBhdHRhY2hl
-ZCBwYXRjaCAoZW50aXR5X3JlY2FsYyBsaXN0IGZpeCkgdG9nZXRoZXIgd2l0aCB5b3VyDQo+IHBy
-ZXZpb3VzIGZvcmJpZC1CQSBwYXRjaC4gUmVzdWx0OiB0aGUgcnR3ODlfY29yZV9mcmVlX3N0YV9w
-ZW5kaW5nX2ZvcmJpZF9iYSAoKQ0KPiBzb2Z0IGxvY2t1cCBpcyBnb25lLCBidXQgdGhlIHJ0dzg5
-X2VudGl0eV9yZWNhbGMoKSBoYW5nIHN0aWxsIGhhcHBlbnMgLS0gdGhlDQo+IG5ldyBwYXRjaCBk
-aWQgbm90IHByZXZlbnQgdGhlIGFjdGl2ZV9saXN0IGxvb3Agb24gbXkgbWFjaGluZS4NCj4NCj4g
-QSBub3RlIG9uIHRoZSBrZXJuZWwgdmVyc2lvbiBmaXJzdDogSSBpbml0aWFsbHkgdHJpZWQgb24g
-bXkgY3VycmVudCBkYWlseQ0KPiBzeXN0ZW0gKDcuNC4wKSwgYnV0IHdpdGggdGhlIGZpcm13YXJl
-IHJldmVydGVkIHRvIDAuMjcuMTM4LjEgdGhlIFNFUiBzdG9ybQ0KPiBkaWQgbm90IHJlcHJvZHVj
-ZSBvbiA3LjQuMCBhdCBhbGwgKDAgIlNFUiBjYXRjaGVzIiwgMCAiSGFyZHdhcmUgcmVzdGFydCIg
-aW4gMysNCj4gbWludXRlcywgMiBkZWF1dGggY3ljbGVzIE9LKS4gQ29tcGFyaW5nIDcuMy43IGFu
-ZCA3LjQuMCBydHc4OSBzb3VyY2VzLCA3LjQuMA0KPiBjaGFuZ2VkIHRoZSBMUFMgbG9naWM6IHJ0
-dzg5X3JlY2FsY19scHMoKSBub3cgc2tpcHMgPiBOTDgwMjExX0lGVFlQRV9QMlBfREVWSUNFDQo+
-IHZpZnMgYW5kIG5vIGxvbmdlciBjaGVja3MgdGhlIE1DQyBlbnRpdHkgbW9kZSwgYW5kIHJ0dzg5
-X3RyYWNrX3dvcmsoKXJldHVybnMNCj4gZWFybHkgd2hlbiBydHc4OV9jaGFuY3R4X3BhdXNlZCgp
-LiAoQWxzbyBuZWl0aGVyIG9mIHRoZSB0d28gcGF0Y2hlcyBpcyBpbg0KPiA3LjQuMC4pIFNvIEkg
-c3dpdGNoZWQgdG8gNy4zLjExIChzdGlsbCB0aGUgb2xkIExQUyBsb2dpYzsgYm90aCBwYXRjaGVz
-IGFwcGx5DQo+IGNsZWFubHkpIHRvIHJlcHJvZHVjZSB0aGUgc2FtZSBlbnZpcm9ubWVudCBhcyBi
-ZWZvcmUuDQo+IFNldHVwDQo+DQo+ICogICAgIExlbm92byBMZWdpb24gWTcwMDBQIElSWDksIFJU
-TDg4NTJDRSAxMGVjOmM4NTIgLyAxN2FhOjU4NTINCj4gKiAgICAgTml4T1MgMjcuMDUsIGtlcm5l
-bCA3LjMuMTEgKGxpbnV4UGFja2FnZXNfN18zKSwgd2l0aCBib3RoIHBhdGNoZXM6DQo+IG8gICAg
-IDEpICJ3aWZpOiBydHc4OTogc2VyOiBjbGVhbiB1cCBwZW5kaW5nIGZvcmJpZCBCQSBpZiBhbnkg
-d2hlbiBjb3JlDQo+IHN0YXJ0Ig0KPiAyKSB5b3VyIDIwMjYtMTItMjggdGVzdCBwYXRjaCBmb3Ig
-cnR3ODlfZW50aXR5X3JlY2FsYyAoZW50aXR5X2luaXQgLw0KPiBhZGRfaW50ZXJmYWNlIC8gdXRp
-bC5oKQ0KPiBWZXJpZmllZCBpbiB0aGUgcnVubmluZyBtb2R1bGU6IHJ0dzg5X2NvcmVfc3RhcnQg
-Y29udGFpbnMgdGhlIGZvcmJpZF9iYV9saXN0DQo+IGNsZWFudXAgdW5kZXIgYmFfbG9jazsgcnR3
-ODlfZW50aXR5X2luaXQgZ3JldyA0OCAtPiA3MiBhc20gbGluZXMgd2l0aCB0aGUNCj4gbGlzdF9k
-ZWxfaW5pdCBsb29wOyBydHc4OV9vcHNfYWRkX2ludGVyZmFjZSAxNTAgLT4gMTYyIGxpbmVzLg0K
-PiAqICAgICBGaXJtd2FyZSBmb3JjZWQgdG8gdjAuMjcuMTM4LjEgKDNlNmZlODM4KTsgcG93ZXIt
-c2F2ZS9BU1BNIHBhcmFtcyBhdA0KPiBvICAgICBkZWZhdWx0cyAoZGlzYWJsZV9wc19tb2RlPU4s
-IGRpc2FibGVfYXNwbV9sMT1OLCBkaXNhYmxlX2FzcG1fbDFzcz1OLA0KPiBkaXNhYmxlX2Nsa3Jl
-cT1OKQ0KPiAqICAgICBrZXJuZWwuaHVuZ190YXNrX3RpbWVvdXRfc2Vjcz0zMCAoc28gdGhlIGJs
-b2NrZWQtdGFzayByZXBvcnRzIGFuZCBibG9ja2VyDQo+IG8gICAgIHN0YWNrIGFyZSBwcmludGVk
-IHF1aWNrbHk7IG15IHByZXZpb3VzIHRyYWNlIHdhcyBsb3N0IGJlY2F1c2UgSSByZWJvb3RlZA0K
-PiBiZWZvcmUgdGhlIGRlZmF1bHQgMTIyIHMgdGltZW91dCkNCj4gUmVzdWx0DQo+ICogICAgIFNF
-UiBzdG9ybSByZXByb2R1Y2VkIGFzIGV4cGVjdGVkOiAxMzcgIlNFUiBjYXRjaGVzIiAvIDY1ICJI
-YXJkd2FyZSA+IHJlc3RhcnQiDQo+IG8gICAgIGluIDcuNSBtaW51dGVzLg0KPiAqICAgICBQYXRj
-aDEgaG9sZHM6IG5vIHNvZnQgbG9ja3VwLCBubyBSQ1Ugc3RhbGwsIGFuZCBubyBzdGFjayBpbg0K
-PiBvICAgICBydHc4OV9jb3JlX2ZyZWVfc3RhX3BlbmRpbmdfZm9yYmlkX2JhKCkgZHVyaW5nIHRo
-ZSB3aG9sZSBib290LiAoSW4gPiBhIGZpcnN0DQo+IDcuMy4xMSBydW4gd2l0aCBib3RoIHBhdGNo
-ZXMgSSBkaWQgNSBkZWF1dGgvcmVjb25uZWN0IGN5Y2xlcyBvdmVyIH4zNyBtaW4NCj4gd2l0aG91
-dCBhbnkgbG9ja3VwOyB0aGVuIHRoZSA2dGggY3ljbGUgaHVuZyAtLSBzZWUgYmVsb3cuIFRoaXMg
-aW5zdHJ1bWVudGVkDQo+IHJ1biBodW5nIG9uIHRoZSAzcmQgY3ljbGUuKQ0KPiAqICAgICBQYXRj
-aDIgZG9lcyBOT1QgcHJldmVudCB0aGUgaGFuZy4gQWZ0ZXIgdGhlIDNyZCBkZWF1dGggKDEzOjU1
-OjU0KSwNCj4gbyAgICAgTmV0d29ya01hbmFnZXIgZ290IHN0dWNrIGluIHJ0dzg5X2VudGl0eV9y
-ZWNhbGMoKToNCj4gdGFzazpOZXR3b3JrTWFuYWdlciBzdGF0ZTpSIHBpZDoxMjc4DQo+IENhbGwg
-VHJhY2U6DQo+IHJ0dzg5X2VudGl0eV9yZWNhbGMrMHgyMDcvMHg1NjAgW3J0dzg5X2NvcmVdDQo+
-IHJ0dzg5X3NldF9jaGFubmVsKzB4NDYvMHhkMCBbcnR3ODlfY29yZV0NCj4gcnR3ODlfY2hhbmN0
-eF9wcm9jZWVkKzB4MmEvMHhhMCBbcnR3ODlfY29yZV0NCj4gcnR3ODlfaHdfc2Nhbl9hYm9ydCsw
-eDY5LzB4OTAgW3J0dzg5X2NvcmVdDQo+IChfX3BmeF9ydHc4OV9od19zY2FuX2NvbXBsZXRlX2Ni
-KQ0KPiBpZWVlODAyMTFfc2Nhbl9jYW5jZWwrMHgxNDIvMHgxZjAgW21hYzgwMjExXQ0KPiBpZWVl
-ODAyMTFfZG9fc3RvcCsweDk5Ny8weGIwMCBbbWFjODAyMTFdDQo+IGllZWU4MDIxMV9zdG9wKzB4
-NmYvMHgxMDAgW21hYzgwMjExXQ0KPiBfX2Rldl9jbG9zZV9tYW55IC0+IF9fZGV2X2NoYW5nZV9m
-bGFncyAtPiBuZXRpZl9jaGFuZ2VfZmxhZ3MNCj4gLT4gZG9fc2V0bGluayAtPiBydG5sX25ld2xp
-bmsgLT4gcnRuZXRsaW5rX3Jjdl9tc2cNCj4gTGF0ZXIgc2FtcGxlczogcnR3ODlfZW50aXR5X3Jl
-Y2FsYysweDFlYiBhbmQgKzB4MjE5IChzYW1lIGFjdGl2ZV9saXN0DQo+IHRyYXZlcnNhbCBsb29w
-KS4NCj4gSXQgaG9sZHMgdGhlIHdpcGh5IG11dGV4OyBrd29ya2VyIChjZmc4MDIxMV9yZmtpbGxf
-cG9sbCksIGt3b3JrZXINCj4gKGNmZzgwMjExX3dpcGh5X3dvcmspLCB3cGFfc3VwcGxpY2FudCAo
-bmw4MDIxMV9wcmVfZG9pdCksIGN1cHMtYnJvd3NlZCBhbmQNCj4gdGhlIGFkZHJjb25mIHdvcmtl
-ciBhbGwgYmxvY2tlZCBvbiBpdC4gQWdhaW4gbm8gc29mdCBsb2NrdXAvUkNVIHN0YWxsDQo+ICh0
-aGUgdGFzayBpcyBSIGFuZCB5aWVsZHMgdG8gdGltZXIgaW50ZXJydXB0cyk7IGFmdGVyIH41IG1p
-biBJIHJlYm9vdGVkIHZpYQ0KPiBTeXNScS4NCj4NCj4gKiAgICAgRGlmZmVyZW5jZSBmcm9tIHRo
-ZSBwcmV2aW91cyBoYW5nOiBsYXN0IHRpbWUgaXQgd2FzDQo+IG8gICAgIGNmZzgwMjExX3dpcGh5
-X3dvcmsgLT4gcnR3ODlfbWFjX2MyaF9zY2Fub2ZsZF9yc3AgLT4gPiBydHc4OV9od19zY2FuX2Nv
-bXBsZXRlDQo+IC0+IC4uLiAtPiBydHc4OV9lbnRpdHlfcmVjYWxjOyB0aGlzIHRpbWUgaXQgaXMg
-TmV0d29ya01hbmFnZXIgZG9pbmcNCj4gImlwIGxpbmsgc2V0IHdscDhzMCBkb3duIiAocnRubCBw
-YXRoKSAtPiBpZWVlODAyMTFfZG9fc3RvcCAtPg0KPiBpZWVlODAyMTFfc2Nhbl9jYW5jZWwgLT4g
-cnR3ODlfaHdfc2Nhbl9hYm9ydCAtPiBydHc4OV9jaGFuY3R4X3Byb2NlZWQgLT4NCj4gcnR3ODlf
-c2V0X2NoYW5uZWwgLT4gcnR3ODlfZW50aXR5X3JlY2FsYy4gQm90aCBlbmQgaW4gdGhlIHNhbWUN
-Cj4gbGlzdF9mb3JfZWFjaF9lbnRyeShyb2xlLCAmbWdudC0+YWN0aXZlX2xpc3QsIG1nbnRfZW50
-cnkpIGxvb3AuDQo+IFBvc3NpYmxlIHJlbWFpbmluZyBwYXRoIChzcGVjdWxhdGlvbiwgcGxlYXNl
-IGNoZWNrKQ0KPiBydHc4OV9vcHNfcmVtb3ZlX2ludGVyZmFjZSgpIGRvZXMgbm90IHJlbW92ZSBy
-dHd2aWYtPm1nbnRfZW50cnkgZnJvbQ0KPiBtZ250LT5hY3RpdmVfbGlzdCAoaXQgb25seSBsaXN0
-X2RlbF9pbml0KCZydHd2aWYtPmxpc3QpKS4gbWFjODAyMTEncw0KPiBpZWVlODAyMTFfZG9fc3Rv
-cCgpIGNhbGxzIGRydl9yZW1vdmVfaW50ZXJmYWNlKCkgYW5kIHRoZW4gaW1tZWRpYXRlbHkNCj4g
-bWVtc2V0cyB2aWYtPmRydl9wcml2IHRvIHplcm8gKCJDbGVhciBwcml2YXRlIGRyaXZlciBkYXRh
-IHRvIHByZXZlbnQgcmV1c2UiOw0KPiBuZXQvbWFjODAyMTEvaWZhY2UuYykuIHJ0dzg5IHN0b3Jl
-cyBydHd2aWYgaW4gdmlmLT5kcnZfcHJpdi4gSWYgbWdudF9lbnRyeSA+IGlzDQo+IHN0aWxsIGxp
-bmtlZCBpbiBhY3RpdmVfbGlzdCBhdCB0aGF0IHBvaW50IChlLmcuIHVuYXNzaWduX3ZpZl9jaGFu
-Y3R4IHdhcyBub3QNCj4gY2FsbGVkLCBvciBpdHMgbGlzdF9kZWxfaW5pdCB3YXMgc2tpcHBlZCks
-IHRoZSBtZW1zZXQgemVyb2VzDQo+IG1nbnRfZW50cnkubmV4dC9wcmV2IHdoaWxlIGFjdGl2ZV9s
-aXN0IHN0aWxsIHBvaW50cyB0byBpdC4gT24gdGhlIG5leHQNCj4gYWRkX2ludGVyZmFjZSwgcnR3
-ODlfbGlzdF9uZWVkX2luaXQoKSBzZWVzIE5VTEwgYW5kIElOSVRfTElTVF9IRUFEKClzIGEgbm9k
-ZQ0KPiB0aGF0IGlzIHN0aWxsIHJlYWNoYWJsZSBmcm9tIGFjdGl2ZV9saXN0IC0+IHNlbGYtbG9v
-cCAtPiB0aGUgaW5maW5pdGUgbG9vcCA+IGluDQo+IHJ0dzg5X2VudGl0eV9yZWNhbGMoKS4gVGhh
-dCB3b3VsZCBleHBsYWluIHdoeSB0aGUgZ3VhcmRlZCBpbml0IGluIHBhdGNoMg0KPiBzdGlsbCBl
-bmRzIHVwIHNlbGYtbGlua2luZyB0aGUgbm9kZS4gSSBjb3VsZCBub3QgcHJvdmUgaXQgZnJvbSBs
-b2dzIGFsb25lLg0KPiBRdWVzdGlvbnMNCj4NCj4gMS4gICAgRG9lcyB0aGUgYWJvdmUgbWF0Y2gg
-eW91ciB1bmRlcnN0YW5kaW5nPyBJZiBzbywgd291bGQgeW91IG1ha2UNCj4gMS4gICAgcmVtb3Zl
-X2ludGVyZmFjZSB1bmNvbmRpdGlvbmFsbHkgbGlzdF9kZWxfaW5pdCgpIHJ0d3ZpZi0+bWdudF9l
-bnRyeSAob3INCj4gb3RoZXJ3aXNlIHN0b3AgcmVseWluZyBvbiBuZXh0L3ByZXYgIT0gTlVMTCBp
-biBhZGRfaW50ZXJmYWNlKT8NCj4gMi4gICAgSSBjYW4gdGVzdCBhIG5ldyBwYXRjaDsgSSBzdGls
-bCBoYXZlIHRoZSA3LjMuMTEgYnVpbGQgcmVjaXBlIChhbmQgY2FuIGdvDQo+IDEuICAgIGJhY2sg
-dG8gNy4zLjcgaWYgeW91IHByZWZlciB0aGUgb3JpZ2luYWwga2VybmVsKS4NCj4gMy4gICAgSSBh
-bSBiYWNrIG9uIDcuNC4wICsgZ29vZCBmaXJtd2FyZSAoMC4yNy4xMzguMykgZm9yIGRhaWx5IHVz
-ZS4gVGhlIDcuNC4wDQo+IDEuICAgIG5vLXN0b3JtIGJlaGF2aW9yIG1pZ2h0IGJlIHVzZWZ1bCB0
-byBrbm93IG9uIHRoZSBmaXJtd2FyZSBzaWRlIHRvby4NCj4gQXR0YWNoZWQgaXMgYW4gZXhjZXJw
-dCB3aXRoIHRoZSBodW5nLXRhc2sgcmVwb3J0cyBhbmQgdGhlIE5ldHdvcmtNYW5hZ2VyDQo+IHN0
-YWNrICgxNTQgbGluZXMpLiBGdWxsIGtlcm5lbCBsb2cgb2YgdGhhdCBib290IGlzIH4xOWsgbGlu
-ZXM7IEkgY2FuIHNlbmQgaXQNCj4gb24gcmVxdWVzdC4NCj4NCg0KUGxlYXNlIHJldmVydCBwYXRj
-aDIgYW5kIGFwcGx5IGFuZCB0ZXN0IGF0dGFjaGVkIHBhdGNoMy4NCg0KSWYgaXQgc3RpbGwgZG9l
-c24ndCB3b3JrLCBwbGVhc2Ugc2hhcmUgbG9nIChpbmNsdWRpbmcgY29udGludWFsIFNFUiBhdCBs
-ZWFzdCkNCndpdGggYmVsb3cgZGVidWcgbWFzayBlbmFibGVkOg0KDQpSVFc4OV9EQkdfQ0hBTg0K
-UlRXODlfREJHX1NUQVRFDQpSVFc4OV9EQkdfU0VSDQoNClBpbmctS2UNCg0KDQo=
+When a write moves EOF beyond such blocks, what was stored there has to
+be zeroed, and the folio has to be write-protected so that the next
+store calls ->page_mkwrite again. For a buffered write iomap does that
+with pagecache_isize_extended(), and truncate does it from
+truncate_setsize(). A direct write that starts beyond EOF does neither,
+and it writes back and invalidates the page cache over its own range
+only.
 
---_002_TY0PR02MB68311A7D66F633DA75A5D76EF92DATY0PR02MB6831apcp_
-Content-Type: text/plain; name="patch3-test-pass-excerpt.txt"
-Content-Description: patch3-test-pass-excerpt.txt
-Content-Disposition: attachment; filename="patch3-test-pass-excerpt.txt";
-	size=14638; creation-date="Sat, 02 Jan 2027 06:44:23 GMT";
-	modification-date="Sat, 02 Jan 2027 06:44:23 GMT"
-Content-Transfer-Encoding: base64
+Until commit c770f997a422 ("xfs: only flush when COW fork blocks overlap
+data fork holes") most of this was covered by the zero range in
+xfs_file_write_zero_eof(): it flushed dirty page cache over a hole, and
+writeback zeroes the folio beyond EOF and write-protects it. Since that
+commit the folio stays as it is:
 
-cnR3ODkgcGF0Y2gtMyB0ZXN0IHJlc3VsdCAoMjAyNy0wMS0wMSk6IFBBU1MgLS0gbm8gaGFuZwoK
-U2V0dXA6IE5peE9TIDI3LjA1LCBrZXJuZWwgNy4zLjExIChsaW51eFBhY2thZ2VzXzdfMyksIHBh
-dGNoZXM6CiAgcGF0Y2gxOiB3aWZpOiBydHc4OTogc2VyOiBjbGVhbiB1cCBwZW5kaW5nIGZvcmJp
-ZCBCQSBpZiBhbnkgd2hlbiBjb3JlIHN0YXJ0CiAgcGF0Y2gzOiAyMDI2LTEyLTMwIHRlc3QgcGF0
-Y2ggZm9yIHJ0dzg5X2VudGl0eV9yZWNhbGMgKGVudGl0eV9pbml0L2FkZF9pbnRlcmZhY2UvcmVt
-b3ZlX2ludGVyZmFjZS91dGlsLmgpCkZpcm13YXJlOiB2MC4yNy4xMzguMSAoM2U2ZmU4MzgpIC0t
-IHRoZSBTRVItc3Rvcm0gZmlybXdhcmU7IHBvd2VyLXNhdmUvQVNQTSBhdCBkZWZhdWx0cwpEZWJ1
-ZzogQ09ORklHX1JUVzg5X0RFQlVHTVNHPXksIHJ0dzg5X2NvcmUuZGVidWdfbWFzaz0weDEyMDgw
-MCAoU0VSfFNUQVRFfENIQU4pCgpDb3VudGVycyBhdCAyMDI3LTAxLTAxIDE0OjM5ICh1cHRpbWUg
-NDEgbWluLCBib290IDEzOjU4OjQ3KToKICBTRVIgY2F0Y2hlcyA9IDYyOTgsIEhhcmR3YXJlIHJl
-c3RhcnQgPSAyOTM5IChzdG9ybSBjb250aW51b3VzbHkgcHJlc2VudCkKICBkZWF1dGgvcmVjb25u
-ZWN0IGN5Y2xlcyA9IDIyIChhbGwgcmVjb25uZWN0ZWQgaW4gfjggcykKICBkZWJ1ZzogYWRkIHZp
-ZiA9IDI5ODgsIHJlbW92ZSB2aWYgPSA0NiwgJ3JlY2FsYyBtbG8gZGJjYyBtb2RlJyA9IDMxMDIK
-ICBzb2Z0IGxvY2t1cCA9IDAsIHJjdSBzdGFsbCA9IDAsIGh1bmcgdGFzayA9IDAKICBydHc4OV9l
-bnRpdHlfcmVjYWxjID0gMCwgcnR3ODlfY29yZV9mcmVlX3N0YV9wZW5kaW5nX2ZvcmJpZF9iYSA9
-IDAKCmRlYXV0aCB0aW1lcyAoYWxsIGJ5IGxvY2FsIGNob2ljZSwgZWFjaCByZWNvbm5lY3RlZCk6
-CiAgMeaciCAwMSAxNDowNjozMi40Njk0MzQgbml4b3Mga2VybmVsOiB3bHA4czA6IGRlYXV0aGVu
-dGljYXRpbmcgZnJvbSA3YzpjMjpmZTpiMTozNDpjZSBieSBsb2NhbCBjaG9pY2UgKFJlYXNvbjog
-Mz1ERUFVVEhfTEUKICAx5pyIIDAxIDE0OjA2OjU1LjQ1MzQwNyBuaXhvcyBrZXJuZWw6IHdscDhz
-MDogZGVhdXRoZW50aWNhdGluZyBmcm9tIDdjOmMyOmZlOmIxOjM0OmNlIGJ5IGxvY2FsIGNob2lj
-ZSAoUmVhc29uOiAzPURFQVVUSF9MRQogIDHmnIggMDEgMTQ6MDc6MDUuOTYxMzMzIG5peG9zIGtl
-cm5lbDogd2xwOHMwOiBkZWF1dGhlbnRpY2F0aW5nIGZyb20gN2M6YzI6ZmU6YjE6MzQ6Y2UgYnkg
-bG9jYWwgY2hvaWNlIChSZWFzb246IDM9REVBVVRIX0xFCiAgMeaciCAwMSAxNDowNzoyMy40MTIz
-MDMgbml4b3Mga2VybmVsOiB3bHA4czA6IGRlYXV0aGVudGljYXRpbmcgZnJvbSA3YzpjMjpmZTpi
-MTozNDpjZSBieSBsb2NhbCBjaG9pY2UgKFJlYXNvbjogMz1ERUFVVEhfTEUKICAx5pyIIDAxIDE0
-OjA4OjE5LjcyMDI5MSBuaXhvcyBrZXJuZWw6IHdscDhzMDogZGVhdXRoZW50aWNhdGluZyBmcm9t
-IDdjOmMyOmZlOmIxOjM0OmNlIGJ5IGxvY2FsIGNob2ljZSAoUmVhc29uOiAzPURFQVVUSF9MRQog
-IDHmnIggMDEgMTQ6MTA6MDUuNjcxMjkyIG5peG9zIGtlcm5lbDogd2xwOHMwOiBkZWF1dGhlbnRp
-Y2F0aW5nIGZyb20gN2M6YzI6ZmU6YjE6MzQ6Y2UgYnkgbG9jYWwgY2hvaWNlIChSZWFzb246IDM9
-REVBVVRIX0xFCiAgMeaciCAwMSAxNDoxMToxNi45MTczODkgbml4b3Mga2VybmVsOiB3bHA4czA6
-IGRlYXV0aGVudGljYXRpbmcgZnJvbSA3YzpjMjpmZTpiMTozNDpjZSBieSBsb2NhbCBjaG9pY2Ug
-KFJlYXNvbjogMz1ERUFVVEhfTEUKICAx5pyIIDAxIDE0OjEyOjEzLjIxMDg0OSBuaXhvcyBrZXJu
-ZWw6IHdscDhzMDogZGVhdXRoZW50aWNhdGluZyBmcm9tIDdjOmMyOmZlOmIxOjM0OmNlIGJ5IGxv
-Y2FsIGNob2ljZSAoUmVhc29uOiAzPURFQVVUSF9MRQogIDHmnIggMDEgMTQ6MTQ6MjQuODgzMzk1
-IG5peG9zIGtlcm5lbDogd2xwOHMwOiBkZWF1dGhlbnRpY2F0aW5nIGZyb20gN2M6YzI6ZmU6YjE6
-MzQ6Y2UgYnkgbG9jYWwgY2hvaWNlIChSZWFzb246IDM9REVBVVRIX0xFCiAgMeaciCAwMSAxNDox
-ODozNS43NzEzNTEgbml4b3Mga2VybmVsOiB3bHA4czA6IGRlYXV0aGVudGljYXRpbmcgZnJvbSA3
-YzpjMjpmZTpiMTozNDpjZSBieSBsb2NhbCBjaG9pY2UgKFJlYXNvbjogMz1ERUFVVEhfTEUKICAx
-5pyIIDAxIDE0OjI0OjAwLjMxNDU3OCBuaXhvcyBrZXJuZWw6IHdscDhzMDogZGVhdXRoZW50aWNh
-dGluZyBmcm9tIDdjOmMyOmZlOmIxOjM0OmNlIGJ5IGxvY2FsIGNob2ljZSAoUmVhc29uOiAzPURF
-QVVUSF9MRQogIDHmnIggMDEgMTQ6MjQ6NTUuMTc3NDg1IG5peG9zIGtlcm5lbDogd2xwOHMwOiBk
-ZWF1dGhlbnRpY2F0aW5nIGZyb20gN2M6YzI6ZmU6YjE6MzQ6Y2UgYnkgbG9jYWwgY2hvaWNlIChS
-ZWFzb246IDM9REVBVVRIX0xFCiAgMeaciCAwMSAxNDoyNzoxNC4yMzU0ODIgbml4b3Mga2VybmVs
-OiB3bHA4czA6IGRlYXV0aGVudGljYXRpbmcgZnJvbSA3YzpjMjpmZTpiMTozNDpjZSBieSBsb2Nh
-bCBjaG9pY2UgKFJlYXNvbjogMz1ERUFVVEhfTEUKICAx5pyIIDAxIDE0OjMwOjEzLjc0MjY3OSBu
-aXhvcyBrZXJuZWw6IHdscDhzMDogZGVhdXRoZW50aWNhdGluZyBmcm9tIDdjOmMyOmZlOmIxOjM0
-OmNlIGJ5IGxvY2FsIGNob2ljZSAoUmVhc29uOiAzPURFQVVUSF9MRQogIDHmnIggMDEgMTQ6Mzc6
-NDIuNzc3NTc4IG5peG9zIGtlcm5lbDogd2xwOHMwOiBkZWF1dGhlbnRpY2F0aW5nIGZyb20gN2M6
-YzI6ZmU6YjE6MzQ6Y2UgYnkgbG9jYWwgY2hvaWNlIChSZWFzb246IDM9REVBVVRIX0xFCiAgMeac
-iCAwMSAxNDozNzo1My41MjA0ODIgbml4b3Mga2VybmVsOiB3bHA4czA6IGRlYXV0aGVudGljYXRp
-bmcgZnJvbSA3YzpjMjpmZTpiMTozNDpjZSBieSBsb2NhbCBjaG9pY2UgKFJlYXNvbjogMz1ERUFV
-VEhfTEUKICAx5pyIIDAxIDE0OjM4OjAxLjQwMDc2OSBuaXhvcyBrZXJuZWw6IHdscDhzMDogZGVh
-dXRoZW50aWNhdGluZyBmcm9tIDdjOmMyOmZlOmIxOjM0OmNlIGJ5IGxvY2FsIGNob2ljZSAoUmVh
-c29uOiAzPURFQVVUSF9MRQogIDHmnIggMDEgMTQ6Mzg6MDguNzYwNDk2IG5peG9zIGtlcm5lbDog
-d2xwOHMwOiBkZWF1dGhlbnRpY2F0aW5nIGZyb20gN2M6YzI6ZmU6YjE6MzQ6Y2UgYnkgbG9jYWwg
-Y2hvaWNlIChSZWFzb246IDM9REVBVVRIX0xFCiAgMeaciCAwMSAxNDozODoxOC43MzE1NTEgbml4
-b3Mga2VybmVsOiB3bHA4czA6IGRlYXV0aGVudGljYXRpbmcgZnJvbSA3YzpjMjpmZTpiMTozNDpj
-ZSBieSBsb2NhbCBjaG9pY2UgKFJlYXNvbjogMz1ERUFVVEhfTEUKICAx5pyIIDAxIDE0OjM4OjI4
-LjkwOTU2MyBuaXhvcyBrZXJuZWw6IHdscDhzMDogZGVhdXRoZW50aWNhdGluZyBmcm9tIDdjOmMy
-OmZlOmIxOjM0OmNlIGJ5IGxvY2FsIGNob2ljZSAoUmVhc29uOiAzPURFQVVUSF9MRQogIDHmnIgg
-MDEgMTQ6Mzg6MzkuNDg0NTc4IG5peG9zIGtlcm5lbDogd2xwOHMwOiBkZWF1dGhlbnRpY2F0aW5n
-IGZyb20gN2M6YzI6ZmU6YjE6MzQ6Y2UgYnkgbG9jYWwgY2hvaWNlIChSZWFzb246IDM9REVBVVRI
-X0xFCiAgMeaciCAwMSAxNDozODo0OS4zNTE0NzYgbml4b3Mga2VybmVsOiB3bHA4czA6IGRlYXV0
-aGVudGljYXRpbmcgZnJvbSA3YzpjMjpmZTpiMTozNDpjZSBieSBsb2NhbCBjaG9pY2UgKFJlYXNv
-bjogMz1ERUFVVEhfTEUKICAx5pyIIDAxIDE0OjQwOjE4LjQwMTE0MiBuaXhvcyBzeXN0ZW1kWzIz
-NjVdOiBTdGFydGVkIFtzeXN0ZW1kLXJ1bl0gL2hvbWUvanVqYjIzMy8ubG9jYWwvb3B0L25vZGUt
-djI0LjIxLjAtbGludXgteDY0L2Jpbi9ubwoKPT0gcmVwcmVzZW50YXRpdmUgZGVidWcgbG9nIGFy
-b3VuZCBhIGRlYXV0aC9yZWNvbm5lY3QgKDE0OjM4OjQ3IC0gMTQ6Mzg6NTYpID09CjHmnIggMDEg
-MTQ6Mzg6NDcuMDk5NTk3IG5peG9zIGtlcm5lbDogd2xwOHMwOiBzZW5kIGF1dGggdG8gN2M6YzI6
-ZmU6YjE6MzQ6Y2UgKHRyeSAyLzMpCjHmnIggMDEgMTQ6Mzg6NDcuMTA2OTk3IG5peG9zIHdwYV9z
-dXBwbGljYW50WzEzNDRdOiB3bHA4czA6IFRyeWluZyB0byBhc3NvY2lhdGUgd2l0aCA3YzpjMjpm
-ZTpiMTozNDpjZSAoU1NJRD0nanVqYjIzM1x4ZTdceDlhXHg4NFB1cmEgNzAnIGZyZXE9NTc0NSBN
-SHopCjHmnIggMDEgMTQ6Mzg6NDcuMTA3NDgyIG5peG9zIGtlcm5lbDogd2xwOHMwOiBhdXRoZW50
-aWNhdGVkCjHmnIggMDEgMTQ6Mzg6NDcuMTA3NTIxIG5peG9zIGtlcm5lbDogd2xwOHMwOiBhc3Nv
-Y2lhdGUgd2l0aCA3YzpjMjpmZTpiMTozNDpjZSAodHJ5IDEvMykKMeaciCAwMSAxNDozODo0Ny4x
-MTg1NzMgbml4b3Mga2VybmVsOiB3bHA4czA6IFJYIEFzc29jUmVzcCBmcm9tIDdjOmMyOmZlOmIx
-OjM0OmNlIChjYXBhYj0weDUzMSBzdGF0dXM9MCBhaWQ9MSkKMeaciCAwMSAxNDozODo0Ny4yMjc1
-MjUgbml4b3Mga2VybmVsOiB3bHA4czA6IGFzc29jaWF0ZWQKMeaciCAwMSAxNDozODo0Ny4yMjc3
-NTQgbml4b3Mga2VybmVsOiB3bHA4czA6IExpbWl0aW5nIFRYIHBvd2VyIHRvIDI3ICgyNyAtIDAp
-IGRCbSBhcyBhZHZlcnRpc2VkIGJ5IDdjOmMyOmZlOmIxOjM0OmNlCjHmnIggMDEgMTQ6Mzg6NDcu
-MjI4NTQ1IG5peG9zIHdwYV9zdXBwbGljYW50WzEzNDRdOiB3bHA4czA6IEFzc29jaWF0ZWQgd2l0
-aCA3YzpjMjpmZTpiMTozNDpjZQox5pyIIDAxIDE0OjM4OjQ3LjIyODc3MCBuaXhvcyB3cGFfc3Vw
-cGxpY2FudFsxMzQ0XTogd2xwOHMwOiBDVFJMLUVWRU5ULVNVQk5FVC1TVEFUVVMtVVBEQVRFIHN0
-YXR1cz0wCjHmnIggMDEgMTQ6Mzg6NDcuMjI4ODUyIG5peG9zIHdwYV9zdXBwbGljYW50WzEzNDRd
-OiB3bHA4czA6IENUUkwtRVZFTlQtUkVHRE9NLUNIQU5HRSBpbml0PUNPVU5UUllfSUUgdHlwZT1D
-T1VOVFJZIGFscGhhMj1DTgox5pyIIDAxIDE0OjM4OjQ3LjI2MDUzMCBuaXhvcyB3cGFfc3VwcGxp
-Y2FudFsxMzQ0XTogd2xwOHMwOiBXUEE6IEtleSBuZWdvdGlhdGlvbiBjb21wbGV0ZWQgd2l0aCA3
-YzpjMjpmZTpiMTozNDpjZSBbUFRLPUNDTVAgR1RLPUNDTVBdCjHmnIggMDEgMTQ6Mzg6NDcuMjYw
-NTQ3IG5peG9zIHdwYV9zdXBwbGljYW50WzEzNDRdOiB3bHA4czA6IENUUkwtRVZFTlQtQ09OTkVD
-VEVEIC0gQ29ubmVjdGlvbiB0byA3YzpjMjpmZTpiMTozNDpjZSBjb21wbGV0ZWQgW2lkPTAgaWRf
-c3RyPV0KMeaciCAwMSAxNDozODo0Ny4yNzkzNjcgbml4b3MgYXZhaGktZGFlbW9uWzk3OF06IEpv
-aW5pbmcgbUROUyBtdWx0aWNhc3QgZ3JvdXAgb24gaW50ZXJmYWNlIHdscDhzMC5JUHY2IHdpdGgg
-YWRkcmVzcyBmZTgwOjo5MTUwOjgzYzk6NjZlMDozNDQ4Lgox5pyIIDAxIDE0OjM4OjQ3LjI3OTM5
-NCBuaXhvcyBhdmFoaS1kYWVtb25bOTc4XTogTmV3IHJlbGV2YW50IGludGVyZmFjZSB3bHA4czAu
-SVB2NiBmb3IgbUROUy4KMeaciCAwMSAxNDozODo0Ny4yNzk0NDUgbml4b3MgYXZhaGktZGFlbW9u
-Wzk3OF06IFJlZ2lzdGVyaW5nIG5ldyBhZGRyZXNzIHJlY29yZCBmb3IgZmU4MDo6OTE1MDo4M2M5
-OjY2ZTA6MzQ0OCBvbiB3bHA4czAuKi4KMeaciCAwMSAxNDozODo0Ny40NTcxNzAgbml4b3MgYXZh
-aGktZGFlbW9uWzk3OF06IEpvaW5pbmcgbUROUyBtdWx0aWNhc3QgZ3JvdXAgb24gaW50ZXJmYWNl
-IHdscDhzMC5JUHY0IHdpdGggYWRkcmVzcyAxOTIuMTY4LjQzLjM1Lgox5pyIIDAxIDE0OjM4OjQ3
-LjQ1NzIwOCBuaXhvcyBhdmFoaS1kYWVtb25bOTc4XTogTmV3IHJlbGV2YW50IGludGVyZmFjZSB3
-bHA4czAuSVB2NCBmb3IgbUROUy4KMeaciCAwMSAxNDozODo0Ny40NTcyODAgbml4b3MgYXZhaGkt
-ZGFlbW9uWzk3OF06IFJlZ2lzdGVyaW5nIG5ldyBhZGRyZXNzIHJlY29yZCBmb3IgMTkyLjE2OC40
-My4zNSBvbiB3bHA4czAuSVB2NC4KMeaciCAwMSAxNDozODo0OS4yNjAxMDcgbml4b3MgYXZhaGkt
-ZGFlbW9uWzk3OF06IFdpdGhkcmF3aW5nIGFkZHJlc3MgcmVjb3JkIGZvciAxOTIuMTY4LjQzLjM1
-IG9uIHdscDhzMC4KMeaciCAwMSAxNDozODo0OS4yNjAxOTMgbml4b3MgYXZhaGktZGFlbW9uWzk3
-OF06IExlYXZpbmcgbUROUyBtdWx0aWNhc3QgZ3JvdXAgb24gaW50ZXJmYWNlIHdscDhzMC5JUHY0
-IHdpdGggYWRkcmVzcyAxOTIuMTY4LjQzLjM1Lgox5pyIIDAxIDE0OjM4OjQ5LjI2MDI0MiBuaXhv
-cyBhdmFoaS1kYWVtb25bOTc4XTogSW50ZXJmYWNlIHdscDhzMC5JUHY0IG5vIGxvbmdlciByZWxl
-dmFudCBmb3IgbUROUy4KMeaciCAwMSAxNDozODo0OS4zNTE0NzYgbml4b3Mga2VybmVsOiB3bHA4
-czA6IGRlYXV0aGVudGljYXRpbmcgZnJvbSA3YzpjMjpmZTpiMTozNDpjZSBieSBsb2NhbCBjaG9p
-Y2UgKFJlYXNvbjogMz1ERUFVVEhfTEVBVklORykKMeaciCAwMSAxNDozODo0OS40Mzk1Njcgbml4
-b3Mga2VybmVsOiBydHc4OV84ODUyY2UgMDAwMDowODowMC4wOiByZWNhbGMgbWxvIGRiY2MgbW9k
-ZSB0byAxCjHmnIggMDEgMTQ6Mzg6NDkuNDU3NzQ1IG5peG9zIHdwYV9zdXBwbGljYW50WzEzNDRd
-OiB3bHA4czA6IENUUkwtRVZFTlQtRElTQ09OTkVDVEVEIGJzc2lkPTdjOmMyOmZlOmIxOjM0OmNl
-IHJlYXNvbj0zIGxvY2FsbHlfZ2VuZXJhdGVkPTEKMeaciCAwMSAxNDozODo0OS40NTgxOTcgbml4
-b3Mgd3BhX3N1cHBsaWNhbnRbMTM0NF06IHdscDhzMDogQ1RSTC1FVkVOVC1EU0NQLVBPTElDWSBj
-bGVhcl9hbGwKMeaciCAwMSAxNDozODo0OS40NTg1NDMgbml4b3Mgd3BhX3N1cHBsaWNhbnRbMTM0
-NF06IHdscDhzMDogQ1RSTC1FVkVOVC1SRUdET00tQ0hBTkdFIGluaXQ9Q09SRSB0eXBlPVdPUkxE
-CjHmnIggMDEgMTQ6Mzg6NDkuNDU4OTI2IG5peG9zIGF2YWhpLWRhZW1vbls5NzhdOiBXaXRoZHJh
-d2luZyBhZGRyZXNzIHJlY29yZCBmb3IgZmU4MDo6OTE1MDo4M2M5OjY2ZTA6MzQ0OCBvbiB3bHA4
-czAuCjHmnIggMDEgMTQ6Mzg6NDkuNDU4OTY1IG5peG9zIGF2YWhpLWRhZW1vbls5NzhdOiBMZWF2
-aW5nIG1ETlMgbXVsdGljYXN0IGdyb3VwIG9uIGludGVyZmFjZSB3bHA4czAuSVB2NiB3aXRoIGFk
-ZHJlc3MgZmU4MDo6OTE1MDo4M2M5OjY2ZTA6MzQ0OC4KMeaciCAwMSAxNDozODo0OS40NTg5ODMg
-bml4b3MgYXZhaGktZGFlbW9uWzk3OF06IEludGVyZmFjZSB3bHA4czAuSVB2NiBubyBsb25nZXIg
-cmVsZXZhbnQgZm9yIG1ETlMuCjHmnIggMDEgMTQ6Mzg6NDkuNDY3NDgxIG5peG9zIGtlcm5lbDog
-cnR3ODlfODg1MmNlIDAwMDA6MDg6MDAuMDogcmVtb3ZlIHZpZiA3MDowODo5NDoxMzozYjoyZCB0
-eXBlIDIgcDJwIDAKMeaciCAwMSAxNDozODo0OS42NTg1NzEgbml4b3Mga2VybmVsOiBydHc4OV84
-ODUyY2UgMDAwMDowODowMC4wOiBhZGQgdmlmIDZlOjMzOjIxOmZlOjA5OjM1IHR5cGUgMiwgcDJw
-IDAKMeaciCAwMSAxNDozODo0OS44NTg3MzYgbml4b3Mga2VybmVsOiBydHc4OV84ODUyY2UgMDAw
-MDowODowMC4wOiByZWNhbGMgbWxvIGRiY2MgbW9kZSB0byAxCjHmnIggMDEgMTQ6Mzg6NDkuODY0
-NTc0IG5peG9zIGtlcm5lbDogcnR3ODlfODg1MmNlIDAwMDA6MDg6MDAuMDogY2hhbmN0eCBwYXVz
-ZSAocnNuOiAwKQox5pyIIDAxIDE0OjM4OjUwLjc3MDEyNCBuaXhvcyB3cGFfc3VwcGxpY2FudFsx
-MzQ0XTogd2xwOHMwOiBDVFJMLUVWRU5ULVJFR0RPTS1DSEFOR0UgaW5pdD1CRUFDT05fSElOVCB0
-eXBlPVVOS05PV04KMeaciCAwMSAxNDozODo1MC43NzAxMzUgbml4b3Mgd3BhX3N1cHBsaWNhbnRb
-MTM0NF06IHdscDhzMDogQ1RSTC1FVkVOVC1SRUdET00tQkVBQ09OLUhJTlQgYmVmb3JlIGZyZXE9
-NTE4MCBtYXhfdHhfcG93ZXI9MjAwMCBub19pcj0xCjHmnIggMDEgMTQ6Mzg6NTAuNzcwMTM5IG5p
-eG9zIHdwYV9zdXBwbGljYW50WzEzNDRdOiB3bHA4czA6IENUUkwtRVZFTlQtUkVHRE9NLUJFQUNP
-Ti1ISU5UIGFmdGVyIGZyZXE9NTE4MCBtYXhfdHhfcG93ZXI9MjAwMAox5pyIIDAxIDE0OjM4OjUx
-LjAwMzQwNCBuaXhvcyB3cGFfc3VwcGxpY2FudFsxMzQ0XTogd2xwOHMwOiBDVFJMLUVWRU5ULVJF
-R0RPTS1DSEFOR0UgaW5pdD1CRUFDT05fSElOVCB0eXBlPVVOS05PV04KMeaciCAwMSAxNDozODo1
-MS4wMDM0MTUgbml4b3Mgd3BhX3N1cHBsaWNhbnRbMTM0NF06IHdscDhzMDogQ1RSTC1FVkVOVC1S
-RUdET00tQkVBQ09OLUhJTlQgYmVmb3JlIGZyZXE9NTIyMCBtYXhfdHhfcG93ZXI9MjAwMCBub19p
-cj0xCjHmnIggMDEgMTQ6Mzg6NTEuMDAzNDIwIG5peG9zIHdwYV9zdXBwbGljYW50WzEzNDRdOiB3
-bHA4czA6IENUUkwtRVZFTlQtUkVHRE9NLUJFQUNPTi1ISU5UIGFmdGVyIGZyZXE9NTIyMCBtYXhf
-dHhfcG93ZXI9MjAwMAox5pyIIDAxIDE0OjM4OjUxLjE3ODE2MyBuaXhvcyB3cGFfc3VwcGxpY2Fu
-dFsxMzQ0XTogd2xwOHMwOiBDVFJMLUVWRU5ULVJFR0RPTS1DSEFOR0UgaW5pdD1CRUFDT05fSElO
-VCB0eXBlPVVOS05PV04KMeaciCAwMSAxNDozODo1MS4xNzgxNzUgbml4b3Mgd3BhX3N1cHBsaWNh
-bnRbMTM0NF06IHdscDhzMDogQ1RSTC1FVkVOVC1SRUdET00tQkVBQ09OLUhJTlQgYmVmb3JlIGZy
-ZXE9NTI0MCBtYXhfdHhfcG93ZXI9MjAwMCBub19pcj0xCjHmnIggMDEgMTQ6Mzg6NTEuMTc4MTc5
-IG5peG9zIHdwYV9zdXBwbGljYW50WzEzNDRdOiB3bHA4czA6IENUUkwtRVZFTlQtUkVHRE9NLUJF
-QUNPTi1ISU5UIGFmdGVyIGZyZXE9NTI0MCBtYXhfdHhfcG93ZXI9MjAwMAox5pyIIDAxIDE0OjM4
-OjUyLjczODUwMSBuaXhvcyBrZXJuZWw6IHJ0dzg5Xzg4NTJjZSAwMDAwOjA4OjAwLjA6IGNoYW5j
-dHggcHJvY2VlZAox5pyIIDAxIDE0OjM4OjUyLjczOTE0NyBuaXhvcyBrZXJuZWw6IHJ0dzg5Xzg4
-NTJjZSAwMDAwOjA4OjAwLjA6IHJlY2FsYyBtbG8gZGJjYyBtb2RlIHRvIDEKMeaciCAwMSAxNDoz
-ODo1Mi43NDQ1OTEgbml4b3Mga2VybmVsOiBydHc4OV84ODUyY2UgMDAwMDowODowMC4wOiByZW1v
-dmUgdmlmIDZlOjMzOjIxOmZlOjA5OjM1IHR5cGUgMiBwMnAgMAox5pyIIDAxIDE0OjM4OjUyLjk0
-MjU0OSBuaXhvcyBrZXJuZWw6IHJ0dzg5Xzg4NTJjZSAwMDAwOjA4OjAwLjA6IGFkZCB2aWYgNzA6
-MDg6OTQ6MTM6M2I6MmQgdHlwZSAyLCBwMnAgMAox5pyIIDAxIDE0OjM4OjUyLjk1OTAxNSBuaXhv
-cyB3cGFfc3VwcGxpY2FudFsxMzQ0XTogd2xwOHMwOiBTTUU6IFRyeWluZyB0byBhdXRoZW50aWNh
-dGUgd2l0aCA3YzpjMjpmZTpiMTozNDpjZSAoU1NJRD0nanVqYjIzM1x4ZTdceDlhXHg4NFB1cmEg
-NzAnIGZyZXE9NTc0NSBNSHopCjHmnIggMDEgMTQ6Mzg6NTMuMTQ1NTUwIG5peG9zIGtlcm5lbDog
-cnR3ODlfODg1MmNlIDAwMDA6MDg6MDAuMDogcmVjYWxjIG1sbyBkYmNjIG1vZGUgdG8gMQox5pyI
-IDAxIDE0OjM4OjUzLjE0ODUxOSBuaXhvcyBrZXJuZWw6IHJ0dzg5Xzg4NTJjZSAwMDAwOjA4OjAw
-LjA6IHJlY2FsYyBtbG8gZGJjYyBtb2RlIHRvIDEKMeaciCAwMSAxNDozODo1My4yMjc1Nzkgbml4
-b3Mga2VybmVsOiB3bHA4czA6IGF1dGhlbnRpY2F0ZSB3aXRoIDdjOmMyOmZlOmIxOjM0OmNlIChs
-b2NhbCBhZGRyZXNzPTcwOjA4Ojk0OjEzOjNiOjJkKQox5pyIIDAxIDE0OjM4OjUzLjIyNzYxNCBu
-aXhvcyBrZXJuZWw6IHdscDhzMDogc2VuZCBhdXRoIHRvIDdjOmMyOmZlOmIxOjM0OmNlICh0cnkg
-MS8zKQox5pyIIDAxIDE0OjM4OjUzLjMyNjAyNiBuaXhvcyB3cGFfc3VwcGxpY2FudFsxMzQ0XTog
-d2xwOHMwOiBUcnlpbmcgdG8gYXNzb2NpYXRlIHdpdGggN2M6YzI6ZmU6YjE6MzQ6Y2UgKFNTSUQ9
-J2p1amIyMzNceGU3XHg5YVx4ODRQdXJhIDcwJyBmcmVxPTU3NDUgTUh6KQox5pyIIDAxIDE0OjM4
-OjUzLjMyNjYyMyBuaXhvcyBrZXJuZWw6IHdscDhzMDogYXV0aGVudGljYXRlZAox5pyIIDAxIDE0
-OjM4OjUzLjMyNjY5OCBuaXhvcyBrZXJuZWw6IHdscDhzMDogYXNzb2NpYXRlIHdpdGggN2M6YzI6
-ZmU6YjE6MzQ6Y2UgKHRyeSAxLzMpCjHmnIggMDEgMTQ6Mzg6NTMuMzMyNjA0IG5peG9zIGtlcm5l
-bDogd2xwOHMwOiBSWCBBc3NvY1Jlc3AgZnJvbSA3YzpjMjpmZTpiMTozNDpjZSAoY2FwYWI9MHg1
-MzEgc3RhdHVzPTAgYWlkPTEzKQox5pyIIDAxIDE0OjM4OjUzLjQ0MzQxOSBuaXhvcyB3cGFfc3Vw
-cGxpY2FudFsxMzQ0XTogd2xwOHMwOiBDVFJMLUVWRU5ULVJFR0RPTS1DSEFOR0UgaW5pdD1CRUFD
-T05fSElOVCB0eXBlPVVOS05PV04KMeaciCAwMSAxNDozODo1My40NDM3NTMgbml4b3Mga2VybmVs
-OiB3bHA4czA6IGFzc29jaWF0ZWQKMeaciCAwMSAxNDozODo1My40NDM0MzMgbml4b3Mgd3BhX3N1
-cHBsaWNhbnRbMTM0NF06IHdscDhzMDogQ1RSTC1FVkVOVC1SRUdET00tQkVBQ09OLUhJTlQgYmVm
-b3JlIGZyZXE9NTc0NSBtYXhfdHhfcG93ZXI9MjAwMCBub19pcj0xCjHmnIggMDEgMTQ6Mzg6NTMu
-NDQzODI5IG5peG9zIGtlcm5lbDogd2xwOHMwOiBMaW1pdGluZyBUWCBwb3dlciB0byAyNyAoMjcg
-LSAwKSBkQm0gYXMgYWR2ZXJ0aXNlZCBieSA3YzpjMjpmZTpiMTozNDpjZQox5pyIIDAxIDE0OjM4
-OjUzLjQ0MzQ0MSBuaXhvcyB3cGFfc3VwcGxpY2FudFsxMzQ0XTogd2xwOHMwOiBDVFJMLUVWRU5U
-LVJFR0RPTS1CRUFDT04tSElOVCBhZnRlciBmcmVxPTU3NDUgbWF4X3R4X3Bvd2VyPTIwMDAKMeac
-iCAwMSAxNDozODo1My40NDQ1MTUgbml4b3Mgd3BhX3N1cHBsaWNhbnRbMTM0NF06IHdscDhzMDog
-QXNzb2NpYXRlZCB3aXRoIDdjOmMyOmZlOmIxOjM0OmNlCjHmnIggMDEgMTQ6Mzg6NTMuNDQ0ODA5
-IG5peG9zIHdwYV9zdXBwbGljYW50WzEzNDRdOiB3bHA4czA6IENUUkwtRVZFTlQtU1VCTkVULVNU
-QVRVUy1VUERBVEUgc3RhdHVzPTAKMeaciCAwMSAxNDozODo1My40NDQ4MzYgbml4b3Mgd3BhX3N1
-cHBsaWNhbnRbMTM0NF06IHdscDhzMDogQ1RSTC1FVkVOVC1SRUdET00tQ0hBTkdFIGluaXQ9Q09V
-TlRSWV9JRSB0eXBlPUNPVU5UUlkgYWxwaGEyPUNOCjHmnIggMDEgMTQ6Mzg6NTMuNDcwNjA4IG5p
-eG9zIHdwYV9zdXBwbGljYW50WzEzNDRdOiB3bHA4czA6IFdQQTogS2V5IG5lZ290aWF0aW9uIGNv
-bXBsZXRlZCB3aXRoIDdjOmMyOmZlOmIxOjM0OmNlIFtQVEs9Q0NNUCBHVEs9Q0NNUF0KMeaciCAw
-MSAxNDozODo1My40NzA2MjUgbml4b3Mgd3BhX3N1cHBsaWNhbnRbMTM0NF06IHdscDhzMDogQ1RS
-TC1FVkVOVC1DT05ORUNURUQgLSBDb25uZWN0aW9uIHRvIDdjOmMyOmZlOmIxOjM0OmNlIGNvbXBs
-ZXRlZCBbaWQ9MCBpZF9zdHI9XQox5pyIIDAxIDE0OjM4OjUzLjQ4OTc0MCBuaXhvcyBhdmFoaS1k
-YWVtb25bOTc4XTogSm9pbmluZyBtRE5TIG11bHRpY2FzdCBncm91cCBvbiBpbnRlcmZhY2Ugd2xw
-OHMwLklQdjYgd2l0aCBhZGRyZXNzIGZlODA6OjkxNTA6ODNjOTo2NmUwOjM0NDguCjHmnIggMDEg
-MTQ6Mzg6NTMuNDg5NzYyIG5peG9zIGF2YWhpLWRhZW1vbls5NzhdOiBOZXcgcmVsZXZhbnQgaW50
-ZXJmYWNlIHdscDhzMC5JUHY2IGZvciBtRE5TLgox5pyIIDAxIDE0OjM4OjUzLjQ4OTgwNyBuaXhv
-cyBhdmFoaS1kYWVtb25bOTc4XTogUmVnaXN0ZXJpbmcgbmV3IGFkZHJlc3MgcmVjb3JkIGZvciBm
-ZTgwOjo5MTUwOjgzYzk6NjZlMDozNDQ4IG9uIHdscDhzMC4qLgox5pyIIDAxIDE0OjM4OjUzLjYz
-NTI1MiBuaXhvcyBhdmFoaS1kYWVtb25bOTc4XTogSm9pbmluZyBtRE5TIG11bHRpY2FzdCBncm91
-cCBvbiBpbnRlcmZhY2Ugd2xwOHMwLklQdjQgd2l0aCBhZGRyZXNzIDE5Mi4xNjguNDMuMzUuCjHm
-nIggMDEgMTQ6Mzg6NTMuNjM1Mjg0IG5peG9zIGF2YWhpLWRhZW1vbls5NzhdOiBOZXcgcmVsZXZh
-bnQgaW50ZXJmYWNlIHdscDhzMC5JUHY0IGZvciBtRE5TLgox5pyIIDAxIDE0OjM4OjUzLjYzNTQz
-NiBuaXhvcyBhdmFoaS1kYWVtb25bOTc4XTogUmVnaXN0ZXJpbmcgbmV3IGFkZHJlc3MgcmVjb3Jk
-IGZvciAxOTIuMTY4LjQzLjM1IG9uIHdscDhzMC5JUHY0Lgox5pyIIDAxIDE0OjM4OjU1LjUxMjQx
-MCBuaXhvcyBhdmFoaS1kYWVtb25bOTc4XTogTGVhdmluZyBtRE5TIG11bHRpY2FzdCBncm91cCBv
-biBpbnRlcmZhY2Ugd2xwOHMwLklQdjYgd2l0aCBhZGRyZXNzIGZlODA6OjkxNTA6ODNjOTo2NmUw
-OjM0NDguCjHmnIggMDEgMTQ6Mzg6NTUuNTEyNDQ5IG5peG9zIGF2YWhpLWRhZW1vbls5NzhdOiBK
-b2luaW5nIG1ETlMgbXVsdGljYXN0IGdyb3VwIG9uIGludGVyZmFjZSB3bHA4czAuSVB2NiB3aXRo
-IGFkZHJlc3MgMjQwZTo0NWQ6YzcwOmRlZToxYTgxOjdlYWQ6OTg0Yzo1NzMuCjHmnIggMDEgMTQ6
-Mzg6NTUuNTEyNDk4IG5peG9zIGF2YWhpLWRhZW1vbls5NzhdOiBSZWdpc3RlcmluZyBuZXcgYWRk
-cmVzcyByZWNvcmQgZm9yIDI0MGU6NDVkOmM3MDpkZWU6MWE4MTo3ZWFkOjk4NGM6NTczIG9uIHds
-cDhzMC4qLgox5pyIIDAxIDE0OjM4OjU1LjUxMjU0OSBuaXhvcyBhdmFoaS1kYWVtb25bOTc4XTog
-V2l0aGRyYXdpbmcgYWRkcmVzcyByZWNvcmQgZm9yIGZlODA6OjkxNTA6ODNjOTo2NmUwOjM0NDgg
-b24gd2xwOHMwLgox5pyIIDAxIDE0OjM4OjU2Ljk3MjYzNyBuaXhvcyBrZXJuZWw6IHJ0dzg5Xzg4
-NTJjZSAwMDAwOjA4OjAwLjA6IEZXIHN0YXR1cyA9IDB4YjkwMDEyMjgKMeaciCAwMSAxNDozODo1
-Ni45NzMzNTEgbml4b3Mga2VybmVsOiBydHc4OV84ODUyY2UgMDAwMDowODowMC4wOiBGVyBCQURB
-RERSID0gMHgwCjHmnIggMDEgMTQ6Mzg6NTYuOTczNzUyIG5peG9zIGtlcm5lbDogcnR3ODlfODg1
-MmNlIDAwMDA6MDg6MDAuMDogRlcgRVBDL1JBID0gMHgyMDE0OGJiMgox5pyIIDAxIDE0OjM4OjU2
-Ljk3NDA4OSBuaXhvcyBrZXJuZWw6IHJ0dzg5Xzg4NTJjZSAwMDAwOjA4OjAwLjA6IEZXIE1JU0Mg
-PSAweDAKMeaciCAwMSAxNDozODo1Ni45NzQzOTQgbml4b3Mga2VybmVsOiBydHc4OV84ODUyY2Ug
-MDAwMDowODowMC4wOiBSX0FYX0hBTFRfQzJIID0gMHgzMDAwMDAzNgox5pyIIDAxIDE0OjM4OjU2
-Ljk3NDg5NSBuaXhvcyBrZXJuZWw6IHJ0dzg5Xzg4NTJjZSAwMDAwOjA4OjAwLjA6IFJfQVhfSEFM
-VF9DMkhfQ1RSTCA9IDB4MAox5pyIIDAxIDE0OjM4OjU2Ljk3NTE3OSBuaXhvcyBrZXJuZWw6IHJ0
-dzg5Xzg4NTJjZSAwMDAwOjA4OjAwLjA6IFJfQVhfSEFMVF9IMkMgPSAweDAKMeaciCAwMSAxNDoz
-ODo1Ni45NzUzODAgbml4b3Mga2VybmVsOiBydHc4OV84ODUyY2UgMDAwMDowODowMC4wOiBSX0FY
-X0hBTFRfSDJDX0NUUkwgPSAweDAKMeaciCAwMSAxNDozODo1Ni45NzU1Njkgbml4b3Mga2VybmVs
-OiBydHc4OV84ODUyY2UgMDAwMDowODowMC4wOiBSX0FYX1NFUl9EQkdfSU5GTyA9IDB4MAox5pyI
-IDAxIDE0OjM4OjU2Ljk3NTc1OCBuaXhvcyBrZXJuZWw6IHJ0dzg5Xzg4NTJjZSAwMDAwOjA4OjAw
-LjA6IFtFUlJdZncgUEMgPSAweDIwMTUwYjZhCjHmnIggMDEgMTQ6Mzg6NTYuOTc1OTQ2IG5peG9z
-IGtlcm5lbDogcnR3ODlfODg1MmNlIDAwMDA6MDg6MDAuMDogW0VSUl1mdyBQQyA9IDB4MjAxNTBi
-NmEKMeaciCAwMSAxNDozODo1Ni45NzYxMTIgbml4b3Mga2VybmVsOiBydHc4OV84ODUyY2UgMDAw
-MDowODowMC4wOiBbRVJSXWZ3IFBDID0gMHgyMDE1MGI2YQox5pyIIDAxIDE0OjM4OjU2Ljk3NjI3
-NyBuaXhvcyBrZXJuZWw6IHJ0dzg5Xzg4NTJjZSAwMDAwOjA4OjAwLjA6IFtFUlJdZncgUEMgPSAw
-eDIwMTUwYjZhCjHmnIggMDEgMTQ6Mzg6NTYuOTc2NDQ0IG5peG9zIGtlcm5lbDogcnR3ODlfODg1
-MmNlIDAwMDA6MDg6MDAuMDogW0VSUl1mdyBQQyA9IDB4MjAxNTBiNmEKMeaciCAwMSAxNDozODo1
-Ni45NzY2MTkgbml4b3Mga2VybmVsOiBydHc4OV84ODUyY2UgMDAwMDowODowMC4wOiBbRVJSXWZ3
-IFBDID0gMHgyMDE1MGI2YQox5pyIIDAxIDE0OjM4OjU2Ljk3NzAyMSBuaXhvcyBrZXJuZWw6IHJ0
-dzg5Xzg4NTJjZSAwMDAwOjA4OjAwLjA6IFtFUlJdZncgUEMgPSAweDIwMTUwYjZhCjHmnIggMDEg
-MTQ6Mzg6NTYuOTc3MjE1IG5peG9zIGtlcm5lbDogcnR3ODlfODg1MmNlIDAwMDA6MDg6MDAuMDog
-W0VSUl1mdyBQQyA9IDB4MjAxNTBiNmEKMeaciCAwMSAxNDozODo1Ni45NzczODEgbml4b3Mga2Vy
-bmVsOiBydHc4OV84ODUyY2UgMDAwMDowODowMC4wOiBbRVJSXWZ3IFBDID0gMHgyMDE1MGI2YQox
-5pyIIDAxIDE0OjM4OjU2Ljk3NzU1NyBuaXhvcyBrZXJuZWw6IHJ0dzg5Xzg4NTJjZSAwMDAwOjA4
-OjAwLjA6IFtFUlJdZncgUEMgPSAweDIwMTUwYjZhCjHmnIggMDEgMTQ6Mzg6NTYuOTc3NzExIG5p
-eG9zIGtlcm5lbDogcnR3ODlfODg1MmNlIDAwMDA6MDg6MDAuMDogW0VSUl1mdyBQQyA9IDB4MjAx
-NTBiNmEKMeaciCAwMSAxNDozODo1Ni45Nzc4NzAgbml4b3Mga2VybmVsOiBydHc4OV84ODUyY2Ug
-MDAwMDowODowMC4wOiBbRVJSXWZ3IFBDID0gMHgyMDE1MGI2YQox5pyIIDAxIDE0OjM4OjU2Ljk3
-ODAxNiBuaXhvcyBrZXJuZWw6IHJ0dzg5Xzg4NTJjZSAwMDAwOjA4OjAwLjA6IFtFUlJdZncgUEMg
-PSAweDIwMTUwYjZhCjHmnIggMDEgMTQ6Mzg6NTYuOTc4MTYwIG5peG9zIGtlcm5lbDogcnR3ODlf
-ODg1MmNlIDAwMDA6MDg6MDAuMDogW0VSUl1mdyBQQyA9IDB4MjAxNTBiNmEKMeaciCAwMSAxNDoz
-ODo1Ni45NzgzMTAgbml4b3Mga2VybmVsOiBydHc4OV84ODUyY2UgMDAwMDowODowMC4wOiBbRVJS
-XWZ3IFBDID0gMHgyMDE1MGI2YQox5pyIIDAxIDE0OjM4OjU2Ljk3ODQ1NSBuaXhvcyBrZXJuZWw6
-IHJ0dzg5Xzg4NTJjZSAwMDAwOjA4OjAwLjA6IFNFUiBjYXRjaGVzIGVycm9yOiAweDQwMDAKMeac
-iCAwMSAxNDozODo1Ni45Nzg2MjAgbml4b3Mga2VybmVsOiBydHc4OV84ODUyY2UgMDAwMDowODow
-MC4wOiBzZXI6IFNFUl9JRExFX1NUIHJlY2VpdmUgU0VSX0VWX0wyX1JFU0VUCg==
+	pwrite(fd, buf, 1000, 0);		/* 1k blocksize */
+	p = mmap(NULL, 4096, PROT_READ | PROT_WRITE, MAP_SHARED, fd, 0);
+	p[0] = 1;
+	memset(p + 3600, 0xee, 400);
+	pwrite(dfd, abuf, 4096, 8192);		/* O_DIRECT */
+	pread(fd, buf, 4096, 0);		/* 1) */
+	memset(p + 1500, 0x44, 2000);
+	msync(p, 4096, MS_SYNC);		/* 2) */
 
---_002_TY0PR02MB68311A7D66F633DA75A5D76EF92DATY0PR02MB6831apcp_--
+1) Bytes 3600..3999 read back as 0xee instead of zeroes. They are
+   written to disk if a later write allocates that block.
+
+2) The stores to 1500..3499 do not fault, as the folio is still mapped
+   writable, so no blocks are reserved for them. Writeback skips them,
+   msync() returns 0, and they read back as zeroes once the folio is
+   evicted.
+
+The flush never covered a store made while the write is in flight: it
+faults, ->page_mkwrite sees the old i_size, and the folio is writable
+again with blocks reserved up to the old EOF only. So 2) also happens
+before that commit if p[0] is stored between io_submit() and
+io_getevents() of an AIO write.
+
+Handle the folio where the write updates i_size, in ->end_io, with page
+faults locked out: take the MMAPLOCK, write-protect the folio, zero it
+from the old EOF to the start of the write or to the end of the folio,
+update i_size, and drop the lock. A store made before that is zeroed as
+data beyond EOF; a store made after it faults and sees the new i_size.
+
+The zeroing cannot be left for after the update, which is where
+pagecache_isize_extended() does it, and only for a dirty folio. If the
+folio is written back in between, it is clean by then and the stale
+data stays. And a task that sees the new i_size may store to these
+blocks at once; zeroing after that destroys its data.
+
+For the MMAPLOCK to be taken in ->end_io, the write has to complete in
+the context of the task that submitted it, with i_size stable. A write
+that starts beyond EOF already takes the IOLOCK exclusively and waits
+for in-flight direct I/O in xfs_file_write_checks(). If the block size
+is smaller than the page size, keep the lock instead of demoting it and
+wait for the write (IOMAP_DIO_FORCE_WAIT). An unaligned extending write
+is exclusive and synchronous for other reasons already. Everything that
+waits for direct I/O to drain while it holds the MMAPLOCK takes the
+IOLOCK first, so it cannot wait for a write that is about to take the
+MMAPLOCK in its completion.
+
+Nothing changes if the block size is the page size, or for a write that
+does not start beyond EOF.
+
+Found with a randomized file operation tester that compares every read
+with an in-memory model and stores data beyond EOF through mmap, run
+on User Mode Linux; the sequence above was reduced from its failures.
+An AI coding assistant (Claude) was used to write the tester, to
+analyse the failures and to prepare this patch.
+
+Fixes: c770f997a422 ("xfs: only flush when COW fork blocks overlap data fork holes")
+Cc: stable@vger.kernel.org # v7.1+
+Signed-off-by: Karim Al Houssam al Jobeily <karimjobeily@gmail.com>
+---
+v1: https://lore.kernel.org/r/20270101163252.471705-1-karimjobeily@gmail.com
+
+Changes since v1, all of them from the review that Sashiko made of the
+two v1 patches:
+
+ - One patch instead of two. v1 wrote the EOF folio back before the
+   write (patch 1) and called pagecache_isize_extended() once
+   iomap_dio_rw() had returned (patch 2). Now the folio is handled in
+   ->end_io, before i_size is updated, with the MMAPLOCK held.
+
+ - v1 left a window between the i_size update and that call, and a
+   store made in it to the blocks just exposed was zeroed. With a test
+   that stores as soon as fstat() shows the new size, v1 loses the data
+   in 7 of 2000 rounds on 1k blocks, and in 2000 of 2000 rounds if the
+   write is O_SYNC. With this patch: 0 of 2000 in all cases listed
+   below. Writeback in that window cannot leave stale data in the folio
+   any more either, as the folio is zeroed before i_size moves.
+   (Buffered writes, truncate and fallocate have this window on base
+   too, through pagecache_isize_extended(): 1021, 762 and 1310 of 2000
+   rounds in the same test on 1k blocks. That is not touched here.)
+
+ - v1 made the call only if iomap_dio_rw() returned more than 0, so not
+   if an error came back after i_size had been updated. The return
+   value plays no role now.
+
+ - v1 wrote the folio back for every write beyond EOF with blocksize <
+   PAGE_SIZE. There is no writeback now, and the MMAPLOCK is only taken
+   if the page with EOF has a block behind the EOF block and the write
+   starts behind that block, which is the test that
+   pagecache_isize_extended() makes.
+
+ - iolock and dio_flags are set again at the retry label of
+   xfs_file_dio_write_atomic().
+
+ - Not taken over: to keep the exclusive IOLOCK only if that test says
+   so when the write is submitted. Once the lock is dropped, an append
+   can move EOF into another page while the write is in flight, a task
+   can store beyond the new EOF in that page, and the completion, which
+   cannot take the MMAPLOCK then, moves EOF past it: the same bug in a
+   smaller window. So the write stays exclusive whenever it starts
+   beyond EOF with blocksize < PAGE_SIZE, and the test is made at
+   completion, where it is exact. If you prefer the narrower condition
+   and accept that window, it is a small change in
+   xfs_dio_write_extends_eof_folio().
+
+What this costs: a write that starts beyond EOF takes the IOLOCK
+exclusively and drains direct I/O before it is submitted as it is, so
+these writes are serialised against each other today. What changes for
+blocksize < PAGE_SIZE is that other I/O on the file waits until the
+write is done, and that an AIO write of this kind completes before
+io_submit() returns.
+
+Measured with 600 AIO direct writes of 1024 bytes at offsets i * 8192,
+so that each starts beyond EOF, on a dm-delay device that holds writes
+for 2 ms, 1k blocks, 2-CPU guest, six runs each:
+
+                                  base             this patch
+  1 per io_submit()               1.73 - 1.82 s    1.74 - 1.80 s
+  8 per io_submit()               1.63 - 1.81 s    1.75 - 1.80 s
+  8 per io_submit(), and a        1.65 - 1.73 s    1.93 - 2.05 s
+  thread doing O_DIRECT reads     1149 - 1394      600 reads
+
+With 8 per io_submit(), base spends 1.43 to 1.59 s of the time inside
+io_submit() already; with the patch all of it is. With the patch the
+reader gets one read in per write. With 4k blocks these writes are not
+block aligned and take the unaligned path, where nothing changes (600
+to 602 reads with and without the patch).
+
+The loss of stores made while the write is in flight is older than the
+commit in the Fixes tag; it is there since pagecache_isize_extended()
+exists (90a8020278c1). I did not add a second tag, as I do not think
+this part alone is worth a backport further than v7.1. Say if you want
+one.
+
+Testing, all on f69035c81d74 with and without this patch, in a 4-CPU
+KVM guest (x86-64, 4k pages, CONFIG_XFS_DEBUG=y,
+CONFIG_TRANSPARENT_HUGEPAGE=y, xfsprogs 6.6), with -b size=1024, 2048
+and 4096:
+
+ - dio-eof-mmap.c from the v1 cover letter, 1k blocks. "stale" of 400
+   bytes stored beyond EOF before the write, "lost" of 2000 bytes
+   stored after it:
+
+                  base          this patch
+     direct       400 / 2000    0 / 0
+     aio          400 / 2000    0 / 0
+     aio-store    400 / 2000    0 / 0
+     unaligned    400 / 2000    0 / 0
+     atomic       400 / 0       0 / 0
+     buffered     0 / 0         0 / 0
+
+   2k blocks: 400 / 1452 on base, 0 / 0 with the patch. 4k blocks:
+   0 / 0 on both. New in v2: direct, aio and unaligned also with O_SYNC
+   and with O_DSYNC, three runs each: same numbers.
+
+ - The test for the window that v1 left (a thread stores 1000 bytes
+   beyond the old EOF as soon as fstat() shows the new size; they must
+   be in the page cache and, after msync(), on disk), 2000 rounds each
+   without a flag, with O_SYNC and with O_DSYNC: 0 rounds fail on 1k,
+   2k and 4k blocks. v1: 7, 2000 and 1999 of 2000 on 1k blocks.
+
+ - The stress program of v1 (four AIO direct writes beyond EOF
+   submitted at once while a thread stores into the mapped EOF page):
+   300 rounds each on 1k, 2k and 4k blocks without a failure. On base
+   five of the first five rounds fail on 1k and five of the first nine
+   on 2k (the program stops after five).
+
+ - fsx from fstests, 30000 operations per run:
+   fsx -q -S 0 -e 1 -Z with -r/-w/-t 4096, 1024 and 512, two runs each,
+   and fsx -q -S 0 -e 1 (buffered), two runs, on 1k, 2k and 4k blocks:
+   24 of 24 runs pass. On base with 1k blocks, 6 of 6 runs with -Z fail
+   ("READ BAD DATA") within 20000 operations.
+
+ - The tester that found this (buffered, direct and mmap I/O against an
+   in-memory model, data stored beyond EOF up to the end of the page),
+   2500 operations per run, seeds 1 to 7: 21 of 21 runs pass on 1k, 2k
+   and 4k blocks. On base with 1k blocks 3 of 7 fail.
+
+ - With PROVE_LOCKING, DEBUG_ATOMIC_SLEEP and DEBUG_VM in addition: all
+   of the above in shorter form on 1k and 2k blocks, and fsstress -n
+   1500 -p 6 with more weight on dwrite, mwrite, truncate, fallocate,
+   punch and zero. Also a direct write beyond EOF whose source buffer
+   is a shared mapping of the EOF page of the same file, so that the
+   write faults the page in when it is submitted and handles it when it
+   completes, sync and AIO. No hang, right data, no lockdep report,
+   nothing else in the kernel log, xfs_repair -n clean.
+   fstests -g quick with -b size=1024 on that kernel: 1034 tests, 211
+   not run, generic/453 and 454 fail as below.
+
+ - fstests (51346b3cce8c), with the patch:
+
+     -g quick, -b size=1024:          1034 tests, 210 not run, 2 fail
+     -g quick, default mkfs (4k):     1034 tests, 208 not run, 3 fail
+     -g auto -x quick, -b size=1024:   271 tests,  91 not run, 3 fail
+
+   generic/453 and 454 fail in both quick runs, generic/794 with 4k
+   blocks, and generic/753 and 754 in the long run. These are the
+   failures of v1, and they fail in the same way without the patch,
+   see the v1 cover letter. generic/224 was excluded from the long run
+   this time, for the reason given there.
+
+   New in the long run is xfs/155: "Repair failed to clear NEEDSREPAIR
+   on the 196 writes test". The test kills xfs_repair (6.6 here) after
+   a given number of writes. This time that was while it wrote a new
+   log, and the xfs_repair run after it could not find the log head.
+   The file system is not mounted while that happens. In the v1 run
+   xfs_repair got to the end of that step and the test passed, and run
+   alone it passes 5 of 5 times with and 5 of 5 times without the
+   patch.
+
+Not tested: real hardware, page sizes other than 4k, zoned and realtime
+devices, hardware atomic writes (the atomic line above is the COW
+fallback). xfs_zoned_dio_write_end_io() gets the same call as
+xfs_dio_write_end_io(); I have no zoned setup, so that is by reading
+only.
+
+xfs_dio_write_zero_eof_folio() is pagecache_isize_extended() with the
+order changed: write-protect and zero first, then update i_size, with
+faults locked out over both. exfat has exfat_pagecache_isize_extended()
+for the same order. The ext4 series adds the same helper with ext4
+locking; if you would rather have one function next to
+pagecache_isize_extended() in mm/truncate.c that both call, I can do
+that.
+
+The test for the window and dio-eof-mmap.c with the sync flags are in
+one program at the end of the cover letter of the ext4 series, which
+has the same two problems in its own direct write path ("[PATCH v2 0/2]
+ext4: stale data and lost mmap writes when a file grows past a mapped
+EOF folio" on linux-ext4 and linux-fsdevel). I also have it as an
+fstests test; it fails on base with 1k blocks and passes with this
+patch.
+
+ fs/xfs/xfs_file.c | 123 +++++++++++++++++++++++++++++++++++++++++++---
+ 1 file changed, 117 insertions(+), 6 deletions(-)
+
+diff --git a/fs/xfs/xfs_file.c b/fs/xfs/xfs_file.c
+index f55a2de84..0cad5e384 100644
+--- a/fs/xfs/xfs_file.c
++++ b/fs/xfs/xfs_file.c
+@@ -35,6 +35,7 @@
+ #include <linux/backing-dev.h>
+ #include <linux/mman.h>
+ #include <linux/mount.h>
++#include <linux/rmap.h>
+ #include <linux/filelock.h>
+ #include <linux/bio-integrity.h>
+ 
+@@ -562,6 +563,78 @@ xfs_zoned_write_space_reserve(
+ 			flags, ac);
+ }
+ 
++/*
++ * A store through a shared mapping can put data anywhere in the page that
++ * straddles EOF, while ->page_mkwrite only reserves blocks up to EOF.  If the
++ * block size is smaller than the page size, the blocks behind the EOF block in
++ * that page can be holes: data stored there is beyond EOF, and nothing is
++ * reserved to write it back.  A direct write that starts beyond EOF moves
++ * these blocks inside i_size without touching the folio.
++ *
++ * So before such a write updates i_size, write-protect the folio and zero it
++ * from EOF to the start of the write or to the end of the folio.  No stale data
++ * is exposed then, and the next store calls ->page_mkwrite again, which
++ * reserves blocks up to the new EOF.  Page faults are locked out from here
++ * until the caller has updated i_size and drops the MMAPLOCK.
++ *
++ * This is what pagecache_isize_extended() does after an i_size update, with
++ * the same test for when there is nothing to do.  Here it is done before the
++ * update and atomically with it: after the update, the folio could be written
++ * back and a task could store to these blocks before the folio is handled.
++ *
++ * Such a write holds the IOLOCK exclusively until it has completed, see
++ * xfs_dio_write_extends_eof_folio().  So i_size is stable here, this runs in
++ * the context of the task that submitted the write, and no task that holds the
++ * MMAPLOCK can be waiting for direct I/O to drain.
++ *
++ * Returns true if the MMAPLOCK was taken.
++ */
++static bool
++xfs_dio_write_zero_eof_folio(
++	struct xfs_inode	*ip,
++	loff_t			pos)
++{
++	struct inode		*inode = VFS_I(ip);
++	unsigned int		bsize = i_blocksize(inode);
++	loff_t			isize = i_size_read(inode);
++	loff_t			rounded_isize;
++	struct folio		*folio;
++
++	if (bsize >= PAGE_SIZE)
++		return false;
++	/* Is there a block behind the EOF block in the page with EOF? */
++	rounded_isize = round_up(isize, bsize);
++	if (pos <= rounded_isize || !(rounded_isize & (PAGE_SIZE - 1)))
++		return false;
++
++	xfs_assert_ilocked(ip, XFS_IOLOCK_EXCL);
++	xfs_ilock(ip, XFS_MMAPLOCK_EXCL);
++
++	folio = filemap_lock_folio(inode->i_mapping, isize >> PAGE_SHIFT);
++	if (IS_ERR(folio))
++		return true;
++
++	/*
++	 * See folio_clear_dirty_for_io() for details why folio_mark_dirty()
++	 * is needed.
++	 */
++	if (folio_mkclean(folio))
++		folio_mark_dirty(folio);
++
++	/* Writeback has zeroed a clean folio beyond EOF already. */
++	if (folio_test_dirty(folio)) {
++		size_t		offset = isize - folio_pos(folio);
++		size_t		end = min_t(loff_t, pos - folio_pos(folio),
++					    folio_size(folio));
++
++		folio_zero_segment(folio, offset, end);
++	}
++
++	folio_unlock(folio);
++	folio_put(folio);
++	return true;
++}
++
+ /*
+  * We need to lock the test/set EOF update as we can be racing with
+  * other IO completions here to update the EOF. Failing to serialise
+@@ -608,6 +681,7 @@ xfs_zoned_dio_write_end_io(
+ 	struct inode		*inode = file_inode(iocb->ki_filp);
+ 	struct xfs_inode	*ip = XFS_I(inode);
+ 	unsigned int		nofs_flag;
++	bool			mmap_locked;
+ 
+ 	ASSERT(!(flags & (IOMAP_DIO_UNWRITTEN | IOMAP_DIO_COW)));
+ 
+@@ -622,7 +696,10 @@ xfs_zoned_dio_write_end_io(
+ 	XFS_STATS_ADD(ip->i_mount, xs_write_bytes, size);
+ 
+ 	nofs_flag = memalloc_nofs_save();
++	mmap_locked = xfs_dio_write_zero_eof_folio(ip, iocb->ki_pos);
+ 	error = xfs_dio_endio_set_isize(inode, iocb->ki_pos, size);
++	if (mmap_locked)
++		xfs_iunlock(ip, XFS_MMAPLOCK_EXCL);
+ 	memalloc_nofs_restore(nofs_flag);
+ 
+ 	return error;
+@@ -639,6 +716,7 @@ xfs_dio_write_end_io(
+ 	struct xfs_inode	*ip = XFS_I(inode);
+ 	loff_t			offset = iocb->ki_pos;
+ 	unsigned int		nofs_flag;
++	bool			mmap_locked;
+ 
+ 	ASSERT(!xfs_is_zoned_inode(ip));
+ 
+@@ -664,6 +742,7 @@ xfs_dio_write_end_io(
+ 	 * task-wide nofs context for the following operations.
+ 	 */
+ 	nofs_flag = memalloc_nofs_save();
++	mmap_locked = xfs_dio_write_zero_eof_folio(ip, offset);
+ 
+ 	if (flags & IOMAP_DIO_COW) {
+ 		if (iocb->ki_flags & IOCB_ATOMIC)
+@@ -694,6 +773,8 @@ xfs_dio_write_end_io(
+ 	error = xfs_dio_endio_set_isize(inode, offset, size);
+ 
+ out:
++	if (mmap_locked)
++		xfs_iunlock(ip, XFS_MMAPLOCK_EXCL);
+ 	memalloc_nofs_restore(nofs_flag);
+ 	return error;
+ }
+@@ -734,6 +815,29 @@ static const struct iomap_dio_ops xfs_dio_zoned_write_ops = {
+ 	.submit_flags	= IOMAP_SUBMIT_F_IOEND,
+ };
+ 
++/*
++ * A direct write that starts beyond EOF has to handle the folio that straddles
++ * the old EOF when it updates i_size, see xfs_dio_write_zero_eof_folio().  For
++ * that, nothing else may move i_size while the write is in flight, and its
++ * completion must be able to take the MMAPLOCK.  So such a write keeps the
++ * exclusive IOLOCK that xfs_file_write_checks() took for it, and waits for its
++ * completion.
++ *
++ * Whether the folio needs anything depends on where EOF is once the write
++ * completes, and a write at EOF that runs at the same time could move it.  So
++ * the test here does not look at where in its page EOF is now.
++ */
++static inline bool
++xfs_dio_write_extends_eof_folio(
++	struct xfs_inode	*ip,
++	struct kiocb		*iocb,
++	unsigned int		iolock)
++{
++	return iolock == XFS_IOLOCK_EXCL &&
++	       i_blocksize(VFS_I(ip)) < PAGE_SIZE &&
++	       iocb->ki_pos > i_size_read(VFS_I(ip));
++}
++
+ /*
+  * Handle block aligned direct I/O writes.
+  */
+@@ -771,9 +875,12 @@ xfs_file_dio_write_aligned(
+ 	/*
+ 	 * We don't need to hold the IOLOCK exclusively across the IO, so demote
+ 	 * the iolock back to shared if we had to take the exclusive lock in
+-	 * xfs_file_write_checks() for other reasons.
++	 * xfs_file_write_checks() for other reasons.  The exception is a write
++	 * that has to handle the folio with the old EOF when it completes.
+ 	 */
+-	if (iolock == XFS_IOLOCK_EXCL) {
++	if (xfs_dio_write_extends_eof_folio(ip, iocb, iolock)) {
++		dio_flags |= IOMAP_DIO_FORCE_WAIT;
++	} else if (iolock == XFS_IOLOCK_EXCL) {
+ 		xfs_ilock_demote(ip, XFS_IOLOCK_EXCL);
+ 		iolock = XFS_IOLOCK_SHARED;
+ 	}
+@@ -834,9 +941,9 @@ xfs_file_dio_write_atomic(
+ 	struct kiocb		*iocb,
+ 	struct iov_iter		*from)
+ {
+-	unsigned int		iolock = XFS_IOLOCK_SHARED;
++	unsigned int		iolock;
+ 	ssize_t			ret, ocount = iov_iter_count(from);
+-	unsigned int		dio_flags = 0;
++	unsigned int		dio_flags;
+ 	iomap_iter_next_fn	next;
+ 
+ 	/*
+@@ -849,6 +956,8 @@ xfs_file_dio_write_atomic(
+ 		next = xfs_direct_write_iomap_next;
+ 
+ retry:
++	iolock = XFS_IOLOCK_SHARED;
++	dio_flags = 0;
+ 	ret = xfs_ilock_iocb_for_write(iocb, &iolock);
+ 	if (ret)
+ 		return ret;
+@@ -857,8 +966,10 @@ xfs_file_dio_write_atomic(
+ 	if (ret)
+ 		goto out_unlock;
+ 
+-	/* Demote similar to xfs_file_dio_write_aligned() */
+-	if (iolock == XFS_IOLOCK_EXCL) {
++	/* Demote or not as in xfs_file_dio_write_aligned() */
++	if (xfs_dio_write_extends_eof_folio(ip, iocb, iolock)) {
++		dio_flags |= IOMAP_DIO_FORCE_WAIT;
++	} else if (iolock == XFS_IOLOCK_EXCL) {
+ 		xfs_ilock_demote(ip, XFS_IOLOCK_EXCL);
+ 		iolock = XFS_IOLOCK_SHARED;
+ 	}
+
+base-commit: f69035c81d74357401522b7e4275fa6d7f482a85
+-- 
+2.43.0
+
