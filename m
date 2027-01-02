@@ -1,63 +1,67 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798907428;
-	b=aQ0si4WD2cxMBGJOGiOsU2HyiI6+wYfKmHMmWDkkWCsHeejsYx36dcWgOx8e1U40UV0j
-	 vVagemuudt184sGda5j9yx6S5U4wfjpR9wtN1oP2lsvj0UO+lMZVDwgK5zZq5la4Pj9HZ
-	 WE8C3pw2KlDKwLR/VxqFWbKc2ygxRdsTDvSKRMV19feIejUZ5zfDuJ4COWQmPMvz1bEmt
-	 Yq4Ekb2FN3751e78qN8eULPHczdfjIkM+bPyZStIqWTmelu0Jtw+TRlCzLvjPalNK+ZoC
-	 JkYh/H7Bdv6b2iTbg1UReBi2knd6jshtyfEJQyGqEMZ5qkp1tcbP6WNzL4qaswIv6iA==
+	t=1798907430;
+	b=LoF24XSLQh/qxQZGkVzvotA75/LAltjyfyq9Z6ohLEb4zGrq9J2JvM+Z4AaEWsmUR4OW
+	 bXGVgGs/GRqWaqMym92zFcQoFP7tDUNz0EMNpsvHDsBXIV++voLBy6leWqFGcee7RioIx
+	 0IBjFvWJ/uGS3v0Ov1dL308dUgZpc/KIaQ4RUSJsKF1kquYp680eFyJwIjzuRhGpE40he
+	 Joy0sUkB0xUp8SjloUckXMZi4Kyn8zk6/FSWVjgojoMXZHFlHxDC7sdL4qOKJU1nXYB/j
+	 nCq+D0fpwHeU46jCthCprJOETj8xspWX9ULnEo+rR1kFhoo3NK24J6/yWowhR4qWKJw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798907428;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798907430;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding;
-	bh=FBqFIetKozoZML7oOZKXuzwRNIiEJN0TtKpl4tcsGSw=;
-	b=IrQELlIlDe7iqZmzpP8ZoGcGOAxOWiz9p5M3efXP+1sGL9cB62mtCgHZEkOqIIX82E7H
-	 6r04J7N67eT3GT2e+9itJuOg3phMoWbdrZAqXMI3jNyw288Uq7obCf8fVhr5i6R68+x63
-	 2seh1PJHxzVeQO7OQ7KgDVkiFCj2FvI0huqiSxZroqXRy/FX47D1l7us+WCyma20NdBBC
-	 RIRWtl0AGWS9FIPBJzvPzrDJ4bcWekiUhz3m4TxB9M7oHfUL7aQKmtyLkfv5IogZb88Fc
-	 AJm/ksRZlQnaGMaighNs5oLG5Su8uLKg3M4bUl01mRwjDohEM0UDnQoYKVPKzwPL4Pw==
+	bh=L36cvidtcM0uetUGC0QDays9Sf5G2QqoJSHHcmWOSEM=;
+	b=QRHek32D95lyh6Y7Lolib0n4YCB/4diUPi7OLF3nNqyoxDtM2DMPS2Gu6lx7k/yegW07
+	 DiDQHFROFO88mIyTjxwOYXKdIE5pUADNC/EW4/GrdABFcifcBnBJQidQERmJodRkPp+di
+	 wbC3sG/hCeRLnxuF/tlguOJFg7IfcypSGGLsT4u3kQXJ7NDo/E9dxWquB4dm5gxmdvFRG
+	 ouu6XHIu4eWCjrJ38AyM5MG0g+b1+1Jf76R45r9KnZelkS8caemDrG0GcgZXbsBm8FOVC
+	 w/9y0vnUViexocAp6ifUK/YGZ+XRelSeUY60a1+BsjoobXUGLfDHfphStNfajfwkfFw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="dxjv/Hdp";
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=nf8OMm9g;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5622C606A685;
-	Sat,  2 Jan 2027 16:30:28 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2ACB7606A687;
+	Sat,  2 Jan 2027 16:30:29 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=dxjv/Hdp
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id A6ECC1F000D3;
-	Sat,  2 Jan 2027 16:30:26 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=nf8OMm9g
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 2FEE61F000E1;
+	Sat,  2 Jan 2027 16:30:28 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798907427;
-	bh=FBqFIetKozoZML7oOZKXuzwRNIiEJN0TtKpl4tcsGSw=;
+	s=k20260515; t=1798907429;
+	bh=L36cvidtcM0uetUGC0QDays9Sf5G2QqoJSHHcmWOSEM=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=dxjv/HdpXAwbhZUoCo2AmZOH3CcvtBgigGyWcOH7PAPAIsPF8g9GIGmYrtZ2c1qOm
-	 VME+CbLV+bMYjmQABeP6wQgxF9pm69lKURJt26eN39nmTWkp/9glZMgB6bYmBORH7r
-	 0yWlUJCd/HGWUm44XgnBgM0yiSK4Z/EiLzwFN7ZUy6bLZ5PFzVnTNwgimTMxH+xcsg
-	 1T207L8y5PkqzweEu5Fw3dhw2lminNYPmkS1fw2ry9tU0EFjA6IIrw2V5nNMq4UcVB
-	 Z2wyCP6egGjhkCgQ2geiakUoE43Jn6hnJeuTsA92cSzODkJQxsZd/QZZNw/E4DTHd5
-	 tqgXxkrQV6JFw==
+	b=nf8OMm9gHDE8OZP16cpLXJvYusjVmK2oqSMx7iPYgzFYewIcHzW1+EBqNg+yQyCnh
+	 cEo+OuEBs/Mkeq6dZIBsyXjz7jXPuxx7WYYkd6jcbZgbesQF8ie0IDqY7Y2OANkLC8
+	 SQKmaPKDbtkgDcBPQz30DP34tDvki6yoTnEILotr4EEPP/EQDHbKhe3qlHNlomlHNb
+	 SnQ0RHRAFiqiIohSKNDc73zDHEyAWtviJl1jvju3XxIA0HXdlbsxWJCJy5ADmBdNjH
+	 FXdoJDSEkpWfSxMmAe0KyGdWtseIHPQBBqwCCRqKMLtsR6o8cugnqLu1y7N+mqHTHu
+	 YDenN9xNFAF8Q==
 From: Sasha Levin <sashal@kernel.org>
-To: Seke Kazuru <kazuruuni@gmail.com>,
+To: Yun Wang <arsenova@a7snv.com>,
 	stable@vger.kernel.org
 Cc: Sasha Levin <sashal@kernel.org>,
 	Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
-	Song Liu <song@kernel.org>,
-	Steven Rostedt <rostedt@goodmis.org>,
-	Masami Hiramatsu <mhiramat@kernel.org>,
-	Jiri Olsa <jolsa@kernel.org>,
-	live-patching@vger.kernel.org,
-	bpf@vger.kernel.org,
-	linux-trace-kernel@vger.kernel.org,
-	regressions@lists.linux.dev
-Subject: Re: [PATCH 6.1.y] ftrace: Fix BPF fexit with livepatch
-Date: Sat,  2 Jan 2027 11:30:05 -0500
-Message-ID: <2027-01-01-1-daily-reply-0014@kernel.org>
+	Luiz Augusto von Dentz <luiz.dentz@gmail.com>,
+	Marcel Holtmann <marcel@holtmann.org>,
+	Bartosz Golaszewski <brgl@kernel.org>,
+	YuanZhe Liu <25031212351@stu.xidian.edu.cn>,
+	ZhaoJinming <zhaojinming@uniontech.com>,
+	Michael McAllister <me@michaelmcallister.org>,
+	Ibrahim Abdelkader <iabdelka@qti.qualcomm.com>,
+	linux-bluetooth@vger.kernel.org,
+	linux-arm-msm@vger.kernel.org,
+	regressions@lists.linux.dev,
+	Zhao Li <enderaoelyther@gmail.com>,
+	Shuai Zhang <shuai.zhang@oss.qualcomm.com>
+Subject: Re: [PATCH 6.12.y v3 0/3] Bluetooth: hci_serdev: fix hang when unbinding during setup
+Date: Sat,  2 Jan 2027 11:30:06 -0500
+Message-ID: <2027-01-01-1-daily-reply-0015@kernel.org>
 X-Mailer: git-send-email 2.53.0
-In-Reply-To: <20270101082957.105780-1-kazuruuni@gmail.com>
-References: <20270101082957.105780-1-kazuruuni@gmail.com>
+In-Reply-To: <20270101122000.3353833-1-arsenova@a7snv.com>
+References: <20270101122000.3353833-1-arsenova@a7snv.com>
 X-Mailing-List: regressions@lists.linux.dev
 List-Id: <regressions.lists.linux.dev>
 List-Post: <mailto:regressions@lists.linux.dev>
@@ -69,13 +73,13 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-On Fri, Jan 01, 2027 at 10:29:57AM +0200, Seke Kazuru wrote:
-> 6.1.160 picked up 3e9a18e1c3e9 ("ftrace: bpf: Fix IPMODIFY + DIRECT in
-> modify_ftrace_direct()"), but not the patch before it, which was only
-> marked for v6.6+. With just the one, attaching a BPF program to a live
-> patched function can turn ftrace off:
+On Fri, Jan 01, 2027 at 12:20:09PM +0000, Yun Wang wrote:
+> These are the backports for 6.12.y, on top of 6.12.124. As you asked, they match the 6.6.y series: ee43bade37c4 ("Bluetooth:
+> hci_serdev: serialize flush with transmit work") and 62fd917f6d2d
+> ("Bluetooth: hci_serdev: stop write_work before closing the port") are left out, so
+> the two races they fix stay open for now. I sent a fix for the hang on hci_nokia to linux-bluetooth [1].
 
-Queued for 6.1, thanks.
+Queued the series for 6.12, thanks.
 
 -- 
 Thanks,
